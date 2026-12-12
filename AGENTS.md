@@ -229,6 +229,13 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
     Capture now also grabs the shop 0.7 s after B. Weak spots: covered cells are caught only by plausibility
     flags, short OCR numbers are flaky, and nothing on screen marks which column is the local player (while
     dead the HUD shows the spectated teammate), so the local hero is given by hand.
+    **Checked against the match record (2026-12-12, same match, 25 scoreboard frames, `live/NOTES.md`):**
+    items 2,257 confident reads with none wrong, 97.3% of the 2,320 items the record shows found; souls exact
+    on 11 of 11 readings taken next to a record sample (the board rounds to 1k); kills 252/254, deaths 248/254;
+    death-panel killer 6 of 6 and attacker 30 of 32 rows, with about a quarter of damage hidden behind "Show
+    More"; hero names 297/300 by text. On top of the reader: `live/state_read.py` (one reading -> facts),
+    `coach/snapshot_prompt.md` and `live/coach_live.py` (Tab capture -> model -> the hub's Live tab; BYO key,
+    the model call itself untested as of this date). deadlock-api had the match about 2h15m after it ended.
   - *Nothing else live:* no evidence of Valve Game State Integration for Deadlock; `-condebug` console log has
     nothing known to be useful. Post-match: replays download from match history, deadlock-api has the match.
   - No official Valve statement on overlays was found; one unverified report ties a ban to a stats overlay.

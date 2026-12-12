@@ -349,3 +349,25 @@ reading with no id takes the id of the one captured before it. 33-44 lines per r
   more than souls minus visible spend + 1k. The 6:14 value (46) came from a garbled OCR string but passes.
 - **Damage profile** (gun / hybrid / spirit, the "Label" of `ontology/heroes/<hero>.md`) and build lean for all
   12 players.
+
+## Accuracy against the match record, match 1
+
+Checked 2026-12-12 against the deadlock-api record of the same 6v6 match (25 in-game Tab readings, 0:13-32:57;
+details in `data/reviews/153174882_screen_vs_record.md`, gitignored).
+
+- **Items:** 2,257 confident reads, **0 wrong (precision 100%)**; recall 97.3% of the 2,320 items the record says
+  were owned (98.8% counting low-confidence reads, which were right 36 of 38 times). Misses: pale icons always
+  scored low-confidence (Guardian Ward, Healing Rite, Golden Goose Egg), one hover tooltip that hid 22 enemy items
+  in one frame, and 3 items bought 0-4 s before the frame. No sold or consumed item was ever shown; no "?" tiles.
+- **Souls:** the board number is net worth rounded to the nearest 1k (0.1k under 10k). One second from a record
+  sample, 11 of 11 read values equal the record rounded. Elsewhere only interpolation is possible (median ratio
+  0.996). HUD souls in hand agreed within about 100-200 with the record's net worth minus net item spend.
+- **K/D/A:** read on 86% of cells; kills right 252/254, deaths 248/254 (all errors are glyph swaps such as 3/5,
+  5/9, plus one "61"). Assists are only bracketed by the record's samples; none were outside the bracket.
+- **Max HP:** usually record + 1; 9 of 12 within 1 HP at a frame 1 s from a sample.
+- **Death panels:** killer agrees on 6 of 6 panels (the "Killing Blow" row names the record's killer every time it
+  was read); attacker portraits 30/32 rows; amounts equal the record's damage-after-resist where a source can be
+  isolated (e.g. 690 vs 690, 819 vs 819, 1,586 vs 1,583). "Show More" hid 26% of the damage (0-44% per panel). The
+  period a panel covers is not fixed (one panel reached back more than 2 minutes).
+- **Heroes:** name text 297/300 (the 3 misses were covered names), portraits alone 241/300.
+- **Clock:** 24/25 right; the wrong one is caught by capture time.

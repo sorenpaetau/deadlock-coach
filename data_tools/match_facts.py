@@ -134,7 +134,8 @@ if bid:
     bp = os.path.join(A.builds, f"{bid}.json")
     if os.path.exists(bp):
         b = load(bp)
-        if isinstance(b, dict) and "hero_build" in b:
+        # Some ids in hero_build_ids (seen: small ids like 1001, 1020) fetch a build for another hero; skip those.
+        if isinstance(b, dict) and "hero_build" in b and b["hero_build"].get("hero_id") in (None, F["hero_id"]):
             build = b["hero_build"]
             for cat in build["details"].get("mod_categories") or []:
                 for mod in cat.get("mods") or []:
@@ -285,7 +286,9 @@ for n, d in enumerate(deaths, 1):
         if v > 0: con.append((v, HN[dl]))
     con = ", ".join(f"{h} {v:,}" for v, h in sorted(con, reverse=True))
     killer = HN.get(ks, f"non-hero (slot {ks})") if k else f"non-hero/unknown (slot {ks})"
-    w(f"| {n} | {mmss(t)} | {killer} | {d.get('time_to_kill_s', 0):.1f}s | {me:,.0f} | "
+    ttk = d.get("time_to_kill_s")
+    ttk = "n/a" if ttk is None or ttk < 0 else f"{ttk:.1f}s"  # the record uses -1 when it has no value
+    w(f"| {n} | {mmss(t)} | {killer} | {ttk} | {me:,.0f} | "
       f"{'' if kn is None else f'{kn:,.0f}'} | {'' if kn is None else f'{me - kn:+,.0f}'} | "
       f"{', '.join(kb) or '-'} | {lb} | {mmss(lo)}-{mmss(ST[wi])}: {con or '-'} |")
 if not deaths:
@@ -546,7 +549,10 @@ if A.screens:
                 else:
                     kinds["record item missing from the reading"] += 1
             sv = (rp.get("souls") or {}).get("value")
-            if sv:
+            # The record has no sample before the first one (3:00) and stat_at starts at 0, but the scoreboard
+            # starts at the 600 starting souls: compare only from the first sample on.
+            first_s = (p.get("stats") or [{}])[0].get("time_stamp_s", 0)
+            if sv and t >= first_s:
                 souls.append((sv, stat_at(p, "net_worth", t), t, hero))
         match_c += fm; extra_c += fx; miss_c += fmi; unk_c += fu
         rows_out.append(f"| {mmss(t)} | {d.get('file')} | {fm} | {fmi} | {fx} | {fu} |")
@@ -566,9 +572,12 @@ if A.screens:
     if souls:
         rat = sorted(sv / nw for sv, nw, _, _ in souls if nw)
         within = sum(1 for sv, nw, _, _ in souls if nw and abs(sv - nw) <= 500 + 0.05 * nw)
-        w(f"\nScoreboard souls vs record net worth (interpolated at the frame clock): {len(souls)} cells, "
+        w(f"\nScoreboard souls vs record net worth (interpolated at the frame clock; frames before the first "
+          f"stats sample skipped): {len(souls)} cells, "
           f"ratio reader/record median {rat[len(rat) // 2]:.3f}, range {rat[0]:.3f}-{rat[-1]:.3f}; "
-          f"{within} within 500 + 5%. The scoreboard shows k-rounded values.\n")
+          f"{within} within 500 + 5%. The scoreboard rounds to the nearest 1k above 10k (0.1k below). Net worth "
+          "is not linear between samples (kills and objectives pay in lumps), so large gaps far from a sample "
+          "can be interpolation error rather than reader error.\n")
         big = sorted(souls, key=lambda x: -abs(x[0] - x[1]))[:5]
         w("Largest gaps: " + "; ".join(f"{h} at {mmss(t)} reader {sv:,} vs record {nw:,.0f}" for sv, nw, t, h in big))
     w("")
