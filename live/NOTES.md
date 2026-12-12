@@ -321,3 +321,31 @@ calculator's max HP matched the scoreboard exactly at 19:18 and 24:37 but was of
 frames (boons are estimated from souls rounded to 1k, and at 0:13 the 600 starting souls had given no boon
 yet). Not measured: enemy items the game hides ("?" cells, none in this match), sold items (spend counts only
 what is visible), and whether an effect on the pages actually applies in a given fight.
+
+## State read v2 (2026-12-12)
+
+Added after the first snapshot-coach test (`logs/2026-12-12_state_read_v2.md`). Run:
+`python live/state_read.py READING.json --hero Celeste --history data/screens/readings` (`--prev` may also be
+repeated). `--history` takes every in-game Tab reading of the same match captured earlier; match ids within 2
+character edits count as the same match (the OCR gave 133174332, 53174882 and 15317488 for 153174882), and a
+reading with no id takes the id of the one captured before it. 33-44 lines per read on this match.
+
+- **Incoming damage.** From the reading's death panel, else the most recent earlier one (labelled "from an
+  earlier snapshot" with its clock and how long before it was captured); a panel seen in several frames says
+  where it was first seen. Per enemy and per row (source, type, amount, share, resist modifier), and totals
+  bullet (gun + bullet-typed abilities) / melee / spirit / type unknown, as shares of the rows read. Source text
+  is fuzzy-matched (>= 0.6) to "Gun Damage", "Melee", the attacker's 4 abilities and items; the "Killing Blow"
+  stamp is cut off first and reported. Type comes from the damage rows on the ability / item card. Weak spots:
+  only 6 rows show (0-44% of the total behind "Show More" here); two attacker portraits on the 19:18 panel
+  were not enemies in the match (Kelvin, Wraith / The Doorman, sources "neres Sacrific", "Eter Ghoul II"):
+  kept as "attacker unknown" and flagged; cards with two damage types (Rend, Fixation, Exploding Uppercut) give
+  "type unknown"; modifiers are missing on about a quarter of rows.
+- **Inventory.** Every item of the local player by slot with its tier; the calculator gets all of them.
+- **Slots.** Only when the HUD is yours. The flex slots are the HUD cells (0,5), (1,4), (1,5) (seen padlocked
+  in four frames; at 32:01 (1,4) held an item). Padlocked = locked, item = unlocked, empty or unreadable =
+  undecided, so the line is often a range (9-12): of 11 own-HUD frames the detector found all three padlocks
+  in 5, two in 1 (17:22) and none in 5 (6:14, 19:59, 24:37, 26:55, 27:45).
+- **Souls in hand vs tier prices** (800 / 1,600 / 3,200 / 6,400 from the shop data), with a flag when it is
+  more than souls minus visible spend + 1k. The 6:14 value (46) came from a garbled OCR string but passes.
+- **Damage profile** (gun / hybrid / spirit, the "Label" of `ontology/heroes/<hero>.md`) and build lean for all
+  12 players.

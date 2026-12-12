@@ -3,7 +3,17 @@
 For the live coach: the player presses Tab, `live/state_read.py` turns that one scoreboard into a state read,
 and the model writes a short message for a second screen. One snapshot at a time. Do not reconstruct the match
 from earlier snapshots; the only history used is what the state read itself prints (the gap at the previous
-read).
+read, and the last death panel when it is not on screen now, labelled "from an earlier snapshot").
+
+What the state read contains (33-44 lines on the test match): clock, kills, team souls and the gap (ahead /
+behind at >= 5%); all 12 players by souls with K/D/A, fed / poor (25% from the lobby median), each hero's
+damage profile (gun / hybrid / spirit, from `ontology/heroes/`) and the lean of their visible items; per enemy
+the spend by slot, investment steps and items; enemy item effects from the mechanics pages; **incoming damage**
+from the death panel (by enemy, per row with the resist modifier, and bullet / melee / spirit / type-unknown
+totals as shares of the rows read, plus how much sat behind "Show More"); the player's **whole inventory** by
+slot with tiers (the calculator's max HP / resists / EHP use all of it); **slots** owned of available (a range
+when the HUD flex cells are unclear; "not read" while spectating); investment steps; listed answers owned;
+**souls in hand against the tier prices** 800 / 1,600 / 3,200 / 6,400; then every reading flag.
 
 First run and its lessons: `data/reviews/<match>_snapshots.md` (gitignored) and
 `logs/2026-12-12_snapshot_coach.md`.
@@ -27,12 +37,12 @@ Sizes are bytes on disk; tokens are about bytes / 4.
 
 | input | what for | size |
 |---|---|---|
-| the state read (`live/state_read.py READING.json --hero <H> --prev <EARLIER>`) | the game state | 3-6 KB |
+| the state read (`live/state_read.py READING.json --hero <H> --history <readings dir>`) | the game state | 5-8 KB |
 | enemy hero sheets: only section 2 ("Abilities": the "What it does" line and the Dispel lines) for each enemy | what their kit puts on you, and what removes it | about 0.5 KB each if cut, 10-13 KB each whole |
 | `out/items.md`: only the items you can afford now, upgrade targets of items you own, and items named by a matched situation | candidate buys | 5-10 KB if cut; 62 KB whole |
 | the matched sections of `playbook/situations/*.md` (2-4 sections, chosen by state, see below) | opinion, with author counts | 3-6 KB |
 | `macro.md` "Respawn time", "Hero kill bounty", objective timer rows, only when the Play line needs them | timers | 2-4 KB |
-| calculator output (`calc/deadlock_calc.py <H> --souls N --tiers a,b,c,d --items ... --compare ...`) | numbers for 3-6 candidates | 2-4 KB |
+| calculator output (`calc/deadlock_calc.py <H> --souls N --tiers a,b,c,d --items ... --compare ...`; `--items` = the "Items" line of the read, no placeholders) | numbers for 3-6 candidates | 2-4 KB |
 
 Total: about 60-80 KB (15-20k tokens) with whole mechanics pages, of which about 50 KB is cacheable. Do not load
 whole situations group pages (43-61 KB each) or the whole item list in a live call. Do not load `stats/`,
@@ -92,8 +102,9 @@ Reasoning rules:
 
 ## Known limits of this template (from the first run)
 
-- The state read names only the local player's conditional items, so part of the inventory is unknown and the
-  calculator needs placeholders. Fix in `live/state_read.py` before trusting Buy lines late in a match.
-- The Incoming Damage panel is read from the frame but not passed into the state read; it is the input most
-  likely to change a Buy.
-- Slots, ults and objectives are not in the read, so map advice stays generic.
+- Fixed 2026-12-12 (state read v2): the whole inventory, the Incoming Damage panel, slots and souls in hand
+  against tier prices are now in the read. Their weak spots: the panel shows only 6 rows (up to 44% of the
+  total sat behind "Show More" in the test match), attacker portraits can be misread (flagged), and rows
+  whose ability card has two damage types (Rend, Fixation, Exploding Uppercut) count as "type unknown"; the
+  slots line is often a range because an unlocked empty flex cell and a missed padlock look alike.
+- Ults and objectives are not in the read, so map advice stays generic.

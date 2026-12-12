@@ -1,10 +1,17 @@
 """One scoreboard reading -> a compact "state of the game" block (facts and arithmetic only, no advice).
 
 Usage:
-    python live/state_read.py READING.json --hero LocalHero [--prev EARLIER_READING.json] [--json]
+    python live/state_read.py READING.json --hero LocalHero [--prev EARLIER.json ...] [--history DIR] [--json]
 
 READING.json is one Tab frame read by live/read_frame.py. The local player's team is the team whose column
 shows --hero (the program cannot tell which column is "you").
+
+Earlier readings (for the change since the last read, plausibility checks and an earlier death panel):
+  * --prev FILE, may be given several times.
+  * --history DIR: every in-game Tab reading in DIR of the same match, captured before READING. Same match =
+    match ids within MATCH_EDITS (2) character edits of each other (the OCR drops or swaps digits); a reading
+    whose id was not read takes the id of the reading captured just before it.
+  The latest-captured earlier reading is the one used for "since" and the plausibility checks.
 
 Thresholds (all printed again in the output where they are used):
   * ahead / behind: team souls gap >= GAP_PCT (5%) of the enemy team's souls; otherwise "even".
@@ -13,17 +20,30 @@ Thresholds (all printed again in the output where they are used):
     is "<slot>-heavy"; otherwise "mixed". Spend = sum of the shop cost of the items visible now (sold items
     and items behind a covered cell are not counted; an upgrade is counted at its own full cost, which is
     what the investment bonus counts).
+  * damage profile: the "Label" of ontology/heroes/<hero>.md (no items, mid-game point, share of damage from
+    one ability rotation: spirit >= 60%, gun <= 40%, else hybrid).
   * implausible team souls: header value more than TEAM_SUM_PCT (20%) away from the sum of its 6 players.
-  * implausible clock (with --prev): game-time change differs from capture-time change by > CLOCK_SLACK s.
-  * covered cells (with --prev): a player's item list is 2+ shorter than in the previous reading.
+  * implausible clock: game-time change differs from capture-time change by > CLOCK_SLACK s.
+  * covered cells: a player's item list is 2+ shorter than in the previous reading.
   * a souls or K/D/A value lower than in the previous reading is flagged (both only go up in a match).
+  * incoming damage source text is matched to "Gun Damage", "Melee", the attacker's 4 abilities and the
+    attacker's items with similarity >= SRC_MATCH (0.6); below that the row is "unmatched".
 Values the reader did not get print as "not read"; nothing is filled in.
+
+Damage type of an ability or item row = the damage rows on its card in the game files (ability-cards.json /
+item-cards.json): tech_damage = spirit, bullet_damage = bullet, melee_damage = melee, counting only stat keys
+that are damage amounts. A card with two of these types prints "type unknown". Melee is listed apart; per
+ontology/mechanics/damage_and_stacking.md bullet resist also reduces melee.
 
 Effects of enemy items are a lookup of item name -> the row wording in ontology/mechanics/effects.md,
 healing_and_antiheal.md and removal_and_immunity.md (item rows only). "Answers" for the local player are the
 items those pages list against each effect type (ANSWERS below); owning one is reported, not judged.
+Slots: 9 base + 3 flex (one per enemy Walker killed, the 3rd when all are down), from
+ontology/mechanics/economy_and_slots.md; the padlocked flex slots are counted on the HUD when the HUD is yours.
 """
 import argparse
+import difflib
+import glob
 import json
 import os
 import re
@@ -40,10 +60,17 @@ FED_PCT = 25.0
 LEAN_PCT = 50.0
 TEAM_SUM_PCT = 20.0
 CLOCK_SLACK = 45
+SRC_MATCH = 0.6
+MATCH_EDITS = 2
+BASE_SLOTS, FLEX_SLOTS = 9, 3
+# HUD item grid is 2 rows x 6 (row, col). Flex slots are the cells seen padlocked in match 153174882's HUD frames
+# (13:39, 14:41, 20:56, 23:15: (0,5), (1,4), (1,5)); at 32:01 (1,4) held an item and the other two were padlocked.
+FLEX_CELLS = ((0, 5), (1, 4), (1, 5))
 SLOTS = ('Weapon', 'Vitality', 'Spirit')
 SLOT_OF = {'Weapon': 'Weapon', 'Armor': 'Vitality', 'Tech': 'Spirit'}
 INV_UNIT = {'Weapon': '% weapon dmg', 'Vitality': '% base HP', 'Spirit': ' spirit power'}
 MECH = os.path.join(PROJECT, 'ontology', 'mechanics')
+HEROES_DIR = os.path.join(PROJECT, 'ontology', 'heroes')
 
 # effect type per (page, section heading prefix)
 SECTION_CAT = [
@@ -74,6 +101,11 @@ ANSWERS = {
              'Debuff Reducer'],
     'immunity/cleanse': ['Cursed Relic'],
 }
+
+CARD_TYPE = {'tech_damage': 'spirit', 'bullet_damage': 'bullet', 'melee_damage': 'melee'}
+DMG_KEY = re.compile(r'Damage|DPS$|^Dot', re.I)
+NOT_DMG_KEY = re.compile(r'Percent|Pct|Power|Threshold|Amp|Gain|Resist|Reduction', re.I)
+KILL_STAMP = re.compile(r'(?i)[kcj]?i?\(?il+i[no]g|bl[o0q]w|biow')
 
 
 # ------------------------------------------------------------------ helpers
@@ -112,6 +144,17 @@ def val(field):
     return field.get('value') if isinstance(field, dict) else None
 
 
+def edits(a, b):
+    """Levenshtein distance."""
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
 def parse_pages():
     """item name -> list of (category, page, short wording)."""
     eff = {}
@@ -147,9 +190,96 @@ def parse_pages():
     return eff
 
 
+_PROFILE = {}
+
+
+def profile(hero):
+    """Damage-profile label from ontology/heroes/<hero>.md ('gun' / 'hybrid' / 'spirit'), or None."""
+    h = (hero or '').rstrip('?')
+    if h not in _PROFILE:
+        slug = re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-')
+        lab = None
+        p = os.path.join(HEROES_DIR, slug + '.md')
+        if os.path.exists(p):
+            m = re.search(r'\*\*Label: (\w+)\*\*', open(p, encoding='utf-8').read())
+            lab = m.group(1) if m else None
+        _PROFILE[h] = lab
+    return _PROFILE[h]
+
+
 def short(s, n=70):
     s = re.sub(r'\s+', ' ', s)
     return s if len(s) <= n else s[:n - 3].rstrip() + '...'
+
+
+def card_type(card):
+    """Damage type of an ability/item card: 'spirit' / 'bullet' / 'melee', or 'unknown (a+b)' / 'unknown'."""
+    types = set()
+    for _, _, props in C.info_blocks(card or {}):
+        for p in props:
+            t, key = CARD_TYPE.get(p.get('Type')), p.get('Key') or ''
+            if t and DMG_KEY.search(key) and not NOT_DMG_KEY.search(key):
+                types.add(t)
+    if len(types) == 1:
+        return types.pop()
+    return f'unknown ({"+".join(sorted(types))} on the card)' if types else 'unknown (no damage row on the card)'
+
+
+def tier_prices(D):
+    out = {}
+    for it in D.shop.values():
+        out.setdefault(it.get('Tier'), set()).add(it['Cost'])
+    return {t: sorted(c) for t, c in sorted(out.items()) if t is not None}
+
+
+# ------------------------------------------------------------------ earlier readings
+def load(path):
+    d = json.load(open(path, encoding='utf-8'))
+    d['_path'] = os.path.abspath(path)
+    return d
+
+
+def earlier_readings(cur, prev_paths, hist_dir, notes):
+    """Readings captured before `cur`: the --prev files plus same-match Tab readings from --history."""
+    got = {}
+    for p in prev_paths or []:
+        q = load(p)
+        got[q['_path']] = q
+    if hist_dir:
+        tabs = []
+        for p in glob.glob(os.path.join(hist_dir, '*.json')):
+            try:
+                q = load(p)
+            except (ValueError, OSError):
+                continue
+            if q.get('kind') == 'tab' and q.get('captured'):
+                tabs.append(q)
+        if cur['_path'] not in {q['_path'] for q in tabs}:
+            tabs.append(cur)
+        tabs.sort(key=lambda q: cap_sec(q['captured']))
+        last = None
+        for q in tabs:                                # carry the last read id over readings with none
+            mid = val(q.get('match_id'))
+            q['_mid'] = mid if mid else last
+            q['_mid_carried'] = not mid
+            last = q['_mid'] or last
+        me = next(q for q in tabs if q['_path'] == cur['_path'])
+        if me['_mid'] is None:
+            notes.append('history: match id not read here or earlier; no history used')
+        else:
+            if me['_mid_carried']:
+                notes.append(f'match id not read in this snapshot; taken as {me["_mid"]} from the reading before it')
+            n = 0
+            for q in tabs:
+                if q['_path'] != cur['_path'] and q['_mid'] and cap_sec(q['captured']) < cap_sec(cur['captured']) \
+                        and edits(q['_mid'], me['_mid']) <= MATCH_EDITS:
+                    got.setdefault(q['_path'], q)
+                    n += 1
+            notes.append(f'history: {n} earlier readings of match {me["_mid"]} (ids within {MATCH_EDITS} OCR '
+                         f'character errors)')
+    out = [q for q in got.values() if q['_path'] != cur['_path'] and q.get('captured')
+           and cap_sec(q['captured']) < cap_sec(cur['captured'])]
+    return sorted(out, key=lambda q: cap_sec(q['captured']))
 
 
 # ------------------------------------------------------------------ core
@@ -200,8 +330,8 @@ def gap_of(d, D, mine, theirs):
 
 
 def resolve_heroes(d, pv, flags):
-    """Hero per column: OCR'd name text; else the OCR'd name in the same column of --prev; else the portrait
-    guess marked with '?'. Adds a flag for every non-OCR case."""
+    """Hero per column: OCR'd name text; else the OCR'd name in the same column of the previous reading; else
+    the portrait guess marked with '?'. Adds a flag for every non-OCR case."""
     prevmap = {}
     if pv:
         for q in pv['players']:
@@ -215,12 +345,13 @@ def resolve_heroes(d, pv, flags):
         ph = prevmap.get((p['team'], p['index']))
         if ph:
             p['_hero'] = ph
-            if h.get('portrait_guess') != ph:     # portrait agreeing with --prev is not worth a flag
-                flags.append(f'{ph}: name text not read; hero taken from the same column in --prev '
-                         f'(portrait alone said {h.get("portrait_guess")}, score {h.get("portrait_score")})')
+            if flags is not None and h.get('portrait_guess') != ph:
+                flags.append(f'{ph}: name text not read; hero taken from the same column in the previous reading '
+                             f'(portrait alone said {h.get("portrait_guess")}, score {h.get("portrait_score")})')
         else:
             p['_hero'] = f'{h["value"]}?'
-            flags.append(f'{h["value"]}?: hero from portrait only (score {h.get("portrait_score")}); may be wrong')
+            if flags is not None:
+                flags.append(f'{h["value"]}?: hero from portrait only (score {h.get("portrait_score")}); may be wrong')
 
 
 def item_info(D, name):
@@ -275,19 +406,150 @@ def step_str(D, slot, spent):
     return f'{slot[0]} {cur["GoldThreshold"]:,}(+{cur["Bonus"]:g}{INV_UNIT[slot].replace(" spirit power", "SP")})'
 
 
-def build(reading, hero, prev=None):
+# ------------------------------------------------------------------ incoming damage
+def match_source(D, src, attacker, att_items, enemy):
+    """Panel source text -> (name, kind, type, killing_blow, score). kind: gun / melee / ability / item / None."""
+    raw = src or ''
+    kb = bool(KILL_STAMP.search(raw))
+    clean = re.sub(r'[^A-Za-z0-9\' ]+$', '', KILL_STAMP.split(raw)[0]).strip()
+    low = clean.lower()
+    if low.startswith('gun'):
+        return 'Gun Damage', 'gun', 'bullet', kb, 1.0
+    if low.startswith('melee'):
+        return 'Melee', 'melee', 'melee', kb, 1.0
+    cands = []
+    if enemy:
+        hk = None
+        try:
+            hk = D.find_hero(attacker)
+        except SystemExit:
+            pass
+        for s, c in sorted((D.acards.get(hk) or {}).items()):
+            if s in '1234' and c.get('Name'):
+                cands.append((c['Name'], 'ability', c))
+    for n in att_items:
+        ii = item_info(D, n)
+        if ii:
+            cands.append((ii['name'], 'item', D.icards.get(ii['key'])))
+
+    def score(name):
+        nm = name.lower()
+        best = difflib.SequenceMatcher(None, low, nm).ratio()
+        words = low.split()
+        for i in range(1, len(words) + 1):          # a source cut short or ending in garbage
+            part = ' '.join(words[:i])
+            if len(part) >= 5:
+                r = difflib.SequenceMatcher(None, part, nm[:len(part)]).ratio()
+                best = max(best, r * (0.6 + 0.4 * min(1, len(part) / len(nm))))
+        return best
+    scored = sorted(((score(n), n, kd, c) for n, kd, c in cands), key=lambda x: -x[0])
+    if not scored or scored[0][0] < SRC_MATCH:
+        return None, None, 'unknown (source not matched)', kb, scored[0][0] if scored else 0
+    top = [x for x in scored if x[0] >= scored[0][0] - 1e-9 and x[1] != scored[0][1]]
+    sc, n, kd, c = scored[0]
+    t = card_type(c)
+    if top:                                        # a tie between different names
+        types = {t} | {card_type(x[3]) for x in top}
+        n = ' / '.join([n] + [x[1] for x in top])
+        t = types.pop() if len(types) == 1 else 'unknown (tie between sources)'
+    return n, kd, t, kb, round(sc, 2)
+
+
+def damage_panel(D, d, enemies_on_board):
+    """Structured view of a reading's incoming_damage block, or None."""
+    idp = d.get('incoming_damage')
+    if not idp or not idp.get('rows'):
+        return None
+    items_by_hero = {p['_hero'].rstrip('?'): p['items']['value'] for p in d['players'] if '_hero' in p}
+    rows, flags = [], []
+    for r in idp['rows']:
+        att = r.get('attacker')
+        enemy = att in enemies_on_board
+        name, kind, typ, kb, sc = match_source(D, r.get('source'), att, items_by_hero.get(att, []) if enemy else [],
+                                               enemy)
+        m = re.search(r'([+\-—–])\s*(\d+)%', r.get('modifier') or '')
+        mod = (('+' if m.group(1) == '+' else '-') + m.group(2) + '%') if m else None
+        if not enemy:
+            flags.append(f'damage panel: attacker portrait {att} (score {r.get("attacker_score")}) is not on the '
+                         f'enemy team; row "{r.get("source")}" {r.get("amount")} kept as attacker unknown')
+        elif name is None:
+            flags.append(f'damage panel: source "{r.get("source")}" ({att}) matched nothing >= {SRC_MATCH:g}')
+        rows.append({'attacker': att if enemy else f'{att}? (not an enemy on the board)', 'enemy': enemy,
+                     'source_raw': r.get('source'), 'source': name or f'"{r.get("source")}" (unmatched)',
+                     'kind': kind, 'type': typ, 'killing_blow': kb, 'amount': r.get('amount'), 'modifier': mod,
+                     'match_score': sc})
+    amounts = [x['amount'] for x in rows if isinstance(x['amount'], int)]
+    return {'title': idp.get('title'), 'total': idp.get('total'), 'rows': rows, 'rows_sum': sum(amounts),
+            'flags': flags, 'key': (idp.get('total'), tuple(sorted(amounts)))}
+
+
+def damage_section(D, d, earlier, enemies_on_board):
+    """Panel in this reading (with when it was first seen), else the most recent earlier one."""
+    P = damage_panel(D, d, enemies_on_board)
+    if P:
+        P['from'] = 'this snapshot'
+        first = None
+        for q in reversed(earlier):                   # walk back while the same panel is on screen
+            if not q.get('incoming_damage'):
+                continue
+            resolve_heroes(q, None, None)
+            Q = damage_panel(D, q, enemies_on_board)
+            if Q and Q['key'] == P['key']:
+                first = q
+            else:
+                break
+        if first:
+            P['first_seen'] = {'clock': val(first['clock']), 'file': os.path.basename(first['_path']),
+                               'captured_before_s': cap_sec(d['captured']) - cap_sec(first['captured'])}
+        return P
+    for q in reversed(earlier):
+        if q.get('incoming_damage'):
+            resolve_heroes(q, None, None)
+            Q = damage_panel(D, q, enemies_on_board)
+            if Q:
+                Q['from'] = 'an earlier snapshot'
+                Q['source_file'] = os.path.basename(q['_path'])
+                Q['clock'] = val(q['clock'])
+                Q['captured_before_s'] = cap_sec(d['captured']) - cap_sec(q['captured'])
+                return Q
+    return None
+
+
+def damage_totals(P):
+    by_enemy, by_type = {}, {'gun': 0, 'bullet ability/item': 0, 'melee': 0, 'spirit': 0, 'type unknown': 0}
+    for r in P['rows']:
+        a = r['amount'] if isinstance(r['amount'], int) else 0
+        key = r['attacker'] if r['enemy'] else 'attacker unknown'
+        by_enemy[key] = by_enemy.get(key, 0) + a
+        if r['kind'] == 'gun':
+            by_type['gun'] += a
+        elif r['type'] == 'bullet':
+            by_type['bullet ability/item'] += a
+        elif r['type'] in ('melee', 'spirit'):
+            by_type[r['type']] += a
+        else:
+            by_type['type unknown'] += a
+    return by_enemy, by_type
+
+
+# ------------------------------------------------------------------ build
+def build(reading, hero, prevs=None, hist_dir=None):
     D = C.Data(C.DEFAULT_DATA, C.DEFAULT_API)
-    d = json.load(open(reading, encoding='utf-8'))
-    pv = json.load(open(prev, encoding='utf-8')) if prev else None
-    eff = parse_pages()
-    R = {'file': os.path.basename(reading), 'local_hero': hero, 'flags': [], 'thresholds': {
-        'gap_pct': GAP_PCT, 'fed_pct': FED_PCT, 'lean_pct': LEAN_PCT, 'team_sum_pct': TEAM_SUM_PCT,
-        'clock_slack_s': CLOCK_SLACK}}
-    F = R['flags']
+    d = load(reading)
     if d.get('kind') != 'tab':
         raise SystemExit(f'{reading}: kind is {d.get("kind")!r}, not an in-game Tab frame')
+    notes = []
+    earlier = earlier_readings(d, prevs, hist_dir, notes)
+    pv = earlier[-1] if earlier else None
+    eff = parse_pages()
+    R = {'file': os.path.basename(reading), 'local_hero': hero, 'flags': [], 'history': notes, 'thresholds': {
+        'gap_pct': GAP_PCT, 'fed_pct': FED_PCT, 'lean_pct': LEAN_PCT, 'team_sum_pct': TEAM_SUM_PCT,
+        'clock_slack_s': CLOCK_SLACK, 'source_match': SRC_MATCH, 'match_id_edits': MATCH_EDITS}}
+    F = R['flags']
     players = d['players']
     resolve_heroes(d, pv, F)
+    if pv:
+        resolve_heroes(pv, None, None)
     me = next((p for p in players if p['_hero'].rstrip('?').lower() == hero.lower()), None)
     if not me:
         raise SystemExit(f'{hero} not found on the board')
@@ -337,7 +599,7 @@ def build(reading, hero, prev=None):
         if dclock is not None and not clock_ok:
             F.append(f'clock change {fmt_sec(dclock)} vs capture-time change {fmt_sec(dcap)}: one clock is misread '
                      f'(>{CLOCK_SLACK}s apart); using capture time')
-        R['since_prev'] = {'file': os.path.basename(prev), 'clock': val(pv['clock']),
+        R['since_prev'] = {'file': os.path.basename(pv['_path']), 'clock': val(pv['clock']),
                            'elapsed_s': dclock if clock_ok else dcap,
                            'elapsed_source': 'game clock' if clock_ok else 'capture time'}
         if pa is not None and pb is not None and R['gap']:
@@ -360,7 +622,7 @@ def build(reading, hero, prev=None):
             if n1 <= n0 - 2:
                 F.append(f'{h}: {n1} items vs {n0} in the previous reading: cells probably covered (tooltip/banner)')
 
-    # ---- who is rich
+    # ---- who is rich, with damage profile and build lean for everyone
     read = [val(p['souls']) for p in players if val(p['souls']) is not None]
     med = statistics.median(read) if read else None
     R['median_souls'] = med
@@ -373,8 +635,10 @@ def build(reading, hero, prev=None):
                 mark = 'fed'
             elif s < med * (1 - FED_PCT / 100):
                 mark = 'poor'
+        by, _, _, _ = spend(D, p['items']['value'])
         rows.append({'hero': p['_hero'], 'team': 'ours' if p['team'] == mine else 'enemy', 'souls': s,
-                     'kda': val(p['kda']), 'mark': mark, 'you': p is me})
+                     'kda': val(p['kda']), 'mark': mark, 'you': p is me, 'profile': profile(p['_hero']),
+                     'lean': lean(by)})
     rows.sort(key=lambda r: -(r['souls'] if r['souls'] is not None else -1))
     R['players'] = rows
 
@@ -395,18 +659,34 @@ def build(reading, hero, prev=None):
                 if h not in team_eff[cat][n]['owners']:
                     team_eff[cat][n]['owners'].append(h)
         enemies.append({'hero': h, 'souls': val(p['souls']), 'spend': by, 'total_spend': sum(by.values()),
-                        'lean': lean(by), 'steps': {s: (step_now(D, s, by[s])[0] or {}).get('GoldThreshold') for s in SLOTS},
+                        'lean': lean(by), 'profile': profile(h),
+                        'steps': {s: (step_now(D, s, by[s])[0] or {}).get('GoldThreshold') for s in SLOTS},
                         'items': names, 'hidden_cells': hidden, 'unknown_items': unknown})
     R['enemies'] = enemies
     R['enemy_team'] = {'spend': team_by, 'total': sum(team_by.values()), 'lean': lean(team_by)}
     R['enemy_effects'] = team_eff
-    hid = sum(e['hidden_cells'] for e in enemies)
-    R['enemy_hidden_cells'] = hid
+    R['enemy_hidden_cells'] = sum(e['hidden_cells'] for e in enemies)
+
+    # ---- incoming damage
+    enemy_names = {p['_hero'].rstrip('?') for p in players if p['team'] == theirs}
+    P = damage_section(D, d, earlier, enemy_names)
+    if P:
+        F.extend(P['flags'])
+        P['by_enemy'], P['by_type'] = damage_totals(P)
+    R['incoming_damage'] = P
 
     # ---- local player
     my_items = me['items']['value']
-    by, names, _, _ = spend(D, my_items)
-    loc = {'hero': hero, 'souls': val(me['souls']), 'spend': by, 'items': names, 'steps': {}}
+    by, names, hidden, unknown = spend(D, my_items)
+    lc = set(x for x in me['items'].get('low_confidence', []) if x)
+    inv = {s: [] for s in SLOTS}
+    for n in my_items:
+        ii = item_info(D, n)
+        if ii:
+            inv[ii['slot']].append({'name': n, 'tier': ii['tier'], 'cost': ii['cost'], 'low_confidence': n in lc})
+    loc = {'hero': hero, 'souls': val(me['souls']), 'spend': by, 'items': names, 'inventory': inv,
+           'items_read': sum(len(v) for v in inv.values()), 'unseen_cells': hidden, 'unmatched_cells': unknown,
+           'low_confidence': sorted(lc), 'profile': profile(hero), 'lean': lean(by), 'steps': {}}
     for s in SLOTS:
         cur, nxt = step_now(D, s, by[s])
         loc['steps'][s] = {'spent': by[s], 'bonus_now': cur['Bonus'] if cur else 0,
@@ -414,11 +694,12 @@ def build(reading, hero, prev=None):
                            'souls_to_next': (nxt['GoldThreshold'] - by[s]) if nxt else None,
                            'next_bonus': nxt['Bonus'] if nxt else None}
     keys = [item_info(D, n)['key'] for n in my_items if n and n != '?hidden' and item_info(D, n)]
+    loc['calc_items'] = [D.shop[x]['Name'] for x in keys]
     if loc['souls'] is not None:
         hk = D.find_hero(hero)
         boons = D.boons_from_souls(loc['souls'])
         Rc = C.compute(D, hk, keys, boons)
-        loc['calc'] = {'boons': boons, 'max_health': round(Rc['max_health']),
+        loc['calc'] = {'boons': boons, 'items': len(keys), 'max_health': round(Rc['max_health']),
                        'bullet_resist_pct': round(Rc['bullet_resist'] * 100, 1),
                        'spirit_resist_pct': round(Rc['spirit_resist'] * 100, 1),
                        'ehp_bullet': round(Rc['ehp_bullet']), 'ehp_spirit': round(Rc['ehp_spirit']),
@@ -451,11 +732,79 @@ def build(reading, hero, prev=None):
         best = max(players, key=jac)
         if jac(best) >= 0.5:
             loc['hud_shows'] = best['_hero']
+    # slots: padlocked flex slots on the HUD, only when the HUD is yours
+    sl = (hud.get('items') or {}).get('slots') or []
+    owned_n = loc['items_read'] + hidden + unknown
+    slots = {'owned': owned_n, 'base': BASE_SLOTS, 'flex': FLEX_SLOTS, 'available': None}
+    if loc['hud_is_you'] and len(sl) == BASE_SLOTS + FLEX_SLOTS:
+        st = {(s['row'], s['col']): s['state'] for s in sl}
+        flex = [st.get(c) for c in FLEX_CELLS]
+        locked = flex.count('locked')
+        used = flex.count('item')                 # an item in a flex cell proves that slot is unlocked
+        undecided = FLEX_SLOTS - locked - used    # empty or unreadable: unlocked-and-empty and a missed padlock look alike
+        slots.update({'padlocks': locked, 'flex_with_item': used, 'flex_undecided': undecided,
+                      'available': (BASE_SLOTS + used, BASE_SLOTS + used + undecided)})
+        stray = sum(1 for c, s in st.items() if s == 'locked' and c not in FLEX_CELLS)
+        if stray:
+            F.append(f'HUD: {stray} padlock(s) read outside the flex cells (implausible; slots range kept)')
+    loc['slots'] = slots
+    if loc['souls_in_hand'] is not None:
+        loc['tier_prices'] = tier_prices(D)
+        if loc['souls'] is not None and loc['souls_in_hand'] > loc['souls'] - sum(by.values()) + 1000:
+            F.append(f'souls in hand {loc["souls_in_hand"]:,} is more than your souls minus visible spend '
+                     f'({loc["souls"] - sum(by.values()):,}, +1k for rounding) (implausible)')
     R['local'] = loc
     return R, D
 
 
 # ------------------------------------------------------------------ text
+def render_damage(P):
+    L = []
+    W = L.append
+    if not P:
+        W('Incoming damage: no death panel in this snapshot or any earlier reading given')
+        return L
+    tot, rs = P['total'], P['rows_sum']
+    title = (P['title'] or '').strip('() ') or 'damage'
+    if P['from'] == 'this snapshot':
+        fs = P.get('first_seen')
+        head = f'Incoming damage, {title} panel in this snapshot' + \
+            (f' (same panel already in the reading at clock {fs["clock"] or "not read"}, captured '
+             f'{fmt_sec(fs["captured_before_s"])} earlier)' if fs else '')
+    else:
+        head = (f'Incoming damage, {title} panel from an earlier snapshot ({P["source_file"]}, clock '
+                f'{P["clock"] or "not read"}, captured {fmt_sec(P["captured_before_s"])} before this one; not on screen now)')
+    if tot is None:
+        hid = 'panel total not read, so the part behind "Show More" is unknown'
+    elif rs > tot:
+        hid = f'rows sum {rs:,} exceeds the panel total {tot:,} (a number is misread)'
+    else:
+        hid = f'{tot - rs:,} ({(tot - rs) * 100 / tot:.0f}%) behind "Show More", not attributed'
+    W(f'{head}: {len(P["rows"])} rows read = {rs:,} of panel total {tot if tot is None else format(tot, ",")}; '
+      f'{hid}. Shares are of the rows read.')
+    rs = rs or 1
+    W('  By enemy: ' + ' | '.join(f'{h} {v:,} ({v * 100 / rs:.0f}%)'
+                                 for h, v in sorted(P['by_enemy'].items(), key=lambda x: -x[1])))
+    cells = []
+    for r in P['rows']:
+        t = {'gun': 'gun', 'melee': 'melee'}.get(r['kind']) or \
+            (f'{r["kind"]}, {r["type"]}' if r['kind'] else r['type'])
+        a = r['amount'] if isinstance(r['amount'], int) else 0
+        cells.append(f'{r["attacker"].split("?")[0] + "?" if not r["enemy"] else r["attacker"]} {r["source"]} '
+                     f'[{t}] {a:,} {a * 100 / rs:.0f}%, modifier {r["modifier"] or "not read"}'
+                     + (' (killing-blow stamp)' if r['killing_blow'] else ''))
+    W('  Rows: ' + '; '.join(cells[:3]))
+    if cells[3:]:
+        W('        ' + '; '.join(cells[3:]))
+    bt = P['by_type']
+    bullet = bt['gun'] + bt['bullet ability/item']
+    W(f'  By type: bullet {bullet:,} ({bullet * 100 / rs:.0f}%: gun {bt["gun"]:,}, bullet abilities/items '
+      f'{bt["bullet ability/item"]:,}) | melee {bt["melee"]:,} ({bt["melee"] * 100 / rs:.0f}%; bullet resist also '
+      f'reduces melee) | spirit {bt["spirit"]:,} ({bt["spirit"] * 100 / rs:.0f}%) | type unknown '
+      f'{bt["type unknown"]:,} ({bt["type unknown"] * 100 / rs:.0f}%)')
+    return L
+
+
 def render(R, D):
     L = []
     W = L.append
@@ -480,7 +829,8 @@ def render(R, D):
         if 'gap_was' in sp:
             line += f'gap was {signed_k(sp["gap_was"])}, change {signed_k(sp["gap_change"])}'
             if sp['elapsed_s'] >= 60:
-                line += f' (~{round(sp["gap_change"] * 60 / sp["elapsed_s"], -2):+,.0f} souls/min)'
+                rate = round(sp['gap_change'] * 60 / sp['elapsed_s'], -2) + 0.0
+                line += f' (~{rate:+,.0f} souls/min)' if rate else ' (~0 souls/min to the nearest 100)'
             else:
                 line += ' (under 60 s apart: no per-minute rate, the 1k rounding dominates)'
         else:
@@ -488,35 +838,64 @@ def render(R, D):
         W(line)
     med = R['median_souls']
     W(f'Souls ranking (lobby median {k(med)}; fed > +{FED_PCT:g}% = {k(med * (1 + FED_PCT / 100)) if med else "-"}, '
-      f'poor < -{FED_PCT:g}% = {k(med * (1 - FED_PCT / 100)) if med else "-"}; E = enemy, * = you):')
+      f'poor < -{FED_PCT:g}% = {k(med * (1 - FED_PCT / 100)) if med else "-"}; E = enemy, * = you; '
+      f'[hero damage profile from ontology/heroes (no-item ability share of damage: spirit >= 60%, gun <= 40%, '
+      f'else hybrid); lean of the visible items]):')
     cells = []
     for r in R['players']:
         kda = '/'.join(map(str, r['kda'])) if r['kda'] else 'K/D/A not read'
         tag = ('*' if r['you'] else '') + ('E' if r['team'] == 'enemy' else '')
-        cells.append(f'{r["hero"]}{"(" + tag + ")" if tag else ""} {k(r["souls"])} {kda}'
-                     + (f' {r["mark"].upper()}' if r['mark'] else ''))
-    for i in range(0, 12, 4):
-        W('  ' + ' | '.join(cells[i:i + 4]))
+        cells.append(f'{r["hero"]}{"(" + tag + ")" if tag else ""} {k(r["souls"])} {kda} '
+                     f'[{r["profile"] or "profile n/a"}; {r["lean"]}]' + (f' {r["mark"].upper()}' if r['mark'] else ''))
+    for i in range(0, 12, 3):
+        W('  ' + ' | '.join(cells[i:i + 3]))
     W(f'Enemy builds (visible item spend by slot; lean: a slot >= {LEAN_PCT:g}% of spend = <slot>-heavy, '
       f'else mixed; step = investment bonus reached):')
     for e in R['enemies']:
         st = ' '.join(step_str(D, s, e['spend'][s]) for s in SLOTS)
         hid = f', {e["hidden_cells"]} unseen "?" cells' if e['hidden_cells'] else ''
-        W(f'  {e["hero"]} {k(e["souls"])}: spent {k(e["total_spend"])} = {pct_str(e["spend"])} -> {e["lean"]}; '
-          f'steps {st}{hid}')
+        W(f'  {e["hero"]} [{e["profile"] or "profile n/a"} hero] {k(e["souls"])}: spent {k(e["total_spend"])} = '
+          f'{pct_str(e["spend"])} -> {e["lean"]}; steps {st}{hid}')
         W('    ' + ' | '.join(f'{s[0]}: {", ".join(e["items"][s]) or "-"}' for s in SLOTS))
     et = R['enemy_team']
     W(f'Enemy team: spent {k(et["total"])} = {pct_str(et["spend"])} -> {et["lean"]}'
       + (f'; {R["enemy_hidden_cells"]} unseen item cells (the game hides items you have not seen)'
          if R['enemy_hidden_cells'] else '; 0 unseen "?" cells'))
-    W('Enemy item effects (wording from ontology/mechanics/*.md):')
+    effl = []
     for cat in CAT_ORDER:
         its = R['enemy_effects'].get(cat)
-        if not its:
-            continue
-        parts = [f'{n} [{"+".join(v["owners"])}]: {short(v["wording"], 48)}' for n, v in its.items()]
-        W(f'  {cat}: ' + ' ; '.join(parts))
-    W(f'You ({loc["hero"]}, {k(loc["souls"])}): spent {k(sum(loc["spend"].values()))} = {pct_str(loc["spend"])}')
+        if its:
+            effl.append(f'  {cat}: ' + ' ; '.join(f'{n} [{"+".join(v["owners"])}]: {short(v["wording"], 48)}'
+                                                 for n, v in its.items()))
+    W('Enemy item effects (wording from ontology/mechanics/*.md):' + ('' if effl else ' none listed'))
+    L.extend(effl)
+    L.extend(render_damage(R['incoming_damage']))
+    W(f'You ({loc["hero"]} [{loc["profile"] or "profile n/a"} hero], {k(loc["souls"])}): spent '
+      f'{k(sum(loc["spend"].values()))} = {pct_str(loc["spend"])} -> {loc["lean"]}')
+    inv = loc['inventory']
+    extra = []
+    if loc['unseen_cells']:
+        extra.append(f'{loc["unseen_cells"]} unseen "?" cells')
+    if loc['unmatched_cells']:
+        extra.append(f'{loc["unmatched_cells"]} cells not in the shop data')
+    if loc['low_confidence']:
+        extra.append(f'low-confidence (marked ?): {", ".join(loc["low_confidence"])}')
+    W(f'  Items ({loc["items_read"]} read{"; " + "; ".join(extra) if extra else "; 0 unseen or unmatched cells"}): '
+      + ' | '.join(f'{s[0]}: ' + (', '.join(f'{x["name"]}{"?" if x["low_confidence"] else ""} T{x["tier"]}'
+                                            for x in inv[s]) or '-') for s in SLOTS))
+    sl = loc['slots']
+    rule = f'{sl["base"]} base + {sl["flex"]} flex: one per enemy Walker killed, the 3rd when all are down'
+    if sl['available']:
+        lo, hi = sl['available']
+        av = f'{hi}' if lo == hi else f'{lo}-{hi}'
+        W(f'  Slots: {sl["owned"]} items owned of {av} available ({rule}); HUD flex cells: {sl["padlocks"]} '
+          f'padlocked, {sl["flex_with_item"]} holding an item'
+          + (f', {sl["flex_undecided"]} empty or unreadable (a missed padlock looks the same)'
+             if sl['flex_undecided'] else ''))
+    else:
+        why = f'the HUD shows {loc["hud_shows"]}, a spectated teammate' if loc.get('hud_shows') else \
+            'whose HUD it is cannot be told'
+        W(f'  Slots: {sl["owned"]} items owned; slots available not read ({why}; {rule})')
     parts = []
     for s in SLOTS:
         x = loc['steps'][s]
@@ -532,8 +911,8 @@ def render(R, D):
         mh = loc['max_health_read']
         diff = '' if mh is None or mh == c['max_health'] else \
             f', off by {c["max_health"] - mh:+,}: boons are estimated from rounded souls, EHP below uses the calculator HP'
-        W(f'  Calculator ({c["boons"]} boons from {k(loc["souls"])}): max HP {c["max_health"]:,} (scoreboard '
-          f'{mh if mh is not None else "not read"}{diff}), bullet resist '
+        W(f'  Calculator (all {c["items"]} items above, {c["boons"]} boons from {k(loc["souls"])}): max HP '
+          f'{c["max_health"]:,} (scoreboard {mh if mh is not None else "not read"}{diff}), bullet resist '
           f'{c["bullet_resist_pct"]:g}% -> EHP {c["ehp_bullet"]:,}, spirit resist {c["spirit_resist_pct"]:g}% -> EHP {c["ehp_spirit"]:,}'
           + (f'; conditional effects not modelled: {", ".join(c["not_modelled_items"])}' if c['not_modelled_items'] else ''))
     else:
@@ -551,12 +930,19 @@ def render(R, D):
             ap.append(f'{cat}: none owned')
     W('  Listed answers you own: ' + ('; '.join(ap) if ap else 'no enemy item effects listed'))
     if loc['hud_is_you']:
-        W(f'  Souls in hand (HUD): {loc["souls_in_hand"]:,}' if loc['souls_in_hand'] is not None else '  Souls in hand: not read')
+        sih = loc['souls_in_hand']
+        if sih is not None:
+            tp = loc['tier_prices']
+            parts = [f'T{t} {p:,} ' + ('at or above' if sih >= p else f'below ({p - sih:,} short)')
+                     for t, cs in tp.items() for p in cs]
+            W(f'  Souls in hand (HUD): {sih:,}; against the shop tier prices: ' + '; '.join(parts))
+        else:
+            W('  Souls in hand: not read')
     elif loc.get('hud_shows'):
         W(f'  Souls in hand: not read (HUD items match {loc["hud_shows"]}\'s column: a spectated teammate while you are dead)')
     else:
         W('  Souls in hand: not read (HUD items empty or unread, so whose HUD it is cannot be told)')
-    W('Reading quality: ' + ('; '.join(R['flags']) if R['flags'] else 'no flags'))
+    W('Reading quality: ' + ('; '.join(R['flags'] + R['history']) if (R['flags'] or R['history']) else 'no flags'))
     return '\n'.join(L)
 
 
@@ -564,10 +950,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('reading')
     ap.add_argument('--hero', required=True, help='local player\'s hero (its column sets "our" team)')
-    ap.add_argument('--prev', help='an earlier reading of the same match, for changes and plausibility checks')
+    ap.add_argument('--prev', action='append', default=[],
+                    help='an earlier reading of the same match (may be repeated)')
+    ap.add_argument('--history', help='folder of readings; earlier Tab readings of the same match id are used')
     ap.add_argument('--json', action='store_true', help='print the numbers as JSON instead of text')
     a = ap.parse_args()
-    R, D = build(a.reading, a.hero, a.prev)
+    R, D = build(a.reading, a.hero, a.prev, a.history)
     if a.json:
         print(json.dumps(R, indent=1, default=str))
     else:
