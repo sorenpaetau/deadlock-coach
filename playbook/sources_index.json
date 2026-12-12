@@ -18,6 +18,8 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/any_state.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -77,6 +79,228 @@
     "problems": []
   },
   {
+    "id": "reddit_1xvh603",
+    "file": "reddit_1xvh603.md",
+    "kind": "reddit",
+    "title": "Why most builds don't include resistance items",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1xvh603/",
+    "published": "2026-11-13",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1727,
+    "heroes": [
+      "Mina"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1xz1s7e",
+    "file": "reddit_1xz1s7e.md",
+    "kind": "reddit",
+    "title": "Can Someone Sell Me On Midboss?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1xz1s7e/",
+    "published": "2026-11-18",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 3088,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y2732i",
+    "file": "reddit_1y2732i.md",
+    "kind": "reddit",
+    "title": "What do I buy at this point in the game?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y2732i/",
+    "published": "2026-11-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 620,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y383vo",
+    "file": "reddit_1y383vo.md",
+    "kind": "reddit",
+    "title": "The Rejuvenator is not an instant Win Button",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y383vo/",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 826,
+    "heroes": [],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y3h3v7",
+    "file": "reddit_1y3h3v7.md",
+    "kind": "reddit",
+    "title": "Thoughts on URNS(2026?)",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y3h3v7/",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 585,
+    "heroes": [
+      "Dynamo"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y3mm5p",
+    "file": "reddit_1y3mm5p.md",
+    "kind": "reddit",
+    "title": "State of the Item system and the Item update",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y3mm5p/",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1019,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y4rrtn",
+    "file": "reddit_1y4rrtn.md",
+    "kind": "reddit",
+    "title": "Deadlocks design makes no sense, here is how i'd fix it.",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y4rrtn/",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 912,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y4yo29",
+    "file": "reddit_1y4yo29.md",
+    "kind": "reddit",
+    "title": "Teamfighting versus farming... when do you do what?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y4yo29/",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1538,
+    "heroes": [
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y5eiou",
+    "file": "reddit_1y5eiou.md",
+    "kind": "reddit",
+    "title": "Please stop trying to stagger into a walker take with three rejuvs when the enemy is all up",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y5eiou/",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Oracle, Phantom",
+    "patch_era": "pre",
+    "words": 1380,
+    "heroes": [],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y5hfg0",
+    "file": "reddit_1y5hfg0.md",
+    "kind": "reddit",
+    "title": "Why do people care about builds so much?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y5hfg0/",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Eternus, Phantom",
+    "patch_era": "pre",
+    "words": 886,
+    "heroes": [
+      "Venator"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1y61u5z",
     "file": "reddit_1y61u5z.md",
     "kind": "reddit",
@@ -103,6 +327,28 @@
     "problems": []
   },
   {
+    "id": "reddit_1y63zts",
+    "file": "reddit_1y63zts.md",
+    "kind": "reddit",
+    "title": "Items are meta, not characters",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y63zts/",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 868,
+    "heroes": [],
+    "topics": [
+      "itemization",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1y674tb",
     "file": "reddit_1y674tb.md",
     "kind": "reddit",
@@ -117,6 +363,29 @@
     "heroes": [],
     "topics": [
       "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y6ckdc",
+    "file": "reddit_1y6ckdc.md",
+    "kind": "reddit",
+    "title": "The more you learn about characters and items, the more fun it gets, the more you learn about invisible mechanics and optimized play, the worse it gets",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y6ckdc/",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1925,
+    "heroes": [
+      "Viscous"
+    ],
+    "topics": [
+      "patch review"
     ],
     "cited_in": [
       "sources_fetched.md"
@@ -194,6 +463,46 @@
     "problems": []
   },
   {
+    "id": "reddit_1y7u934",
+    "file": "reddit_1y7u934.md",
+    "kind": "reddit",
+    "title": "Deadlock isn’t as strategically deep as people think it is",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y7u934/",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 976,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y9j0iq",
+    "file": "reddit_1y9j0iq.md",
+    "kind": "reddit",
+    "title": "New Patch 11/30 How are feeling about Valve removing rift resist.",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y9j0iq/",
+    "published": "2026-11-30",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1123,
+    "heroes": [],
+    "topics": [
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1y9vh6e",
     "file": "reddit_1y9vh6e.md",
     "kind": "reddit",
@@ -262,6 +571,30 @@
     "problems": []
   },
   {
+    "id": "reddit_1yarj6g",
+    "file": "reddit_1yarj6g.md",
+    "kind": "reddit",
+    "title": "How should you manage waves as a team-fight hero?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yarj6g/",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1574,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1yazqwb",
     "file": "reddit_1yazqwb.md",
     "kind": "reddit",
@@ -281,6 +614,47 @@
       "farming",
       "macro/objectives",
       "itemization",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yb09pb",
+    "file": "reddit_1yb09pb.md",
+    "kind": "reddit",
+    "title": "Yall have GOT to be more aware of long respawn times, especially late game",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yb09pb/",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 690,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ybdsqi",
+    "file": "reddit_1ybdsqi.md",
+    "kind": "reddit",
+    "title": "How do you play against enemies with rejuv late game?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ybdsqi/",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1860,
+    "heroes": [],
+    "topics": [
+      "macro/objectives",
       "team fights"
     ],
     "cited_in": [
@@ -435,6 +809,27 @@
     "problems": []
   },
   {
+    "id": "reddit_1yc8mwg",
+    "file": "reddit_1yc8mwg.md",
+    "kind": "reddit",
+    "title": "Why do you think people dont listen when you recommend to stop with the chases teamfight?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yc8mwg/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 947,
+    "heroes": [],
+    "topics": [
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1ycdcpc",
     "file": "reddit_1ycdcpc.md",
     "kind": "reddit",
@@ -455,6 +850,29 @@
       "laning",
       "farming",
       "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ydlxmt",
+    "file": "reddit_1ydlxmt.md",
+    "kind": "reddit",
+    "title": "Community Feedback Topic #51 - Comeback Mechanics",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ydlxmt/",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 3559,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights"
     ],
     "cited_in": [
       "sources_fetched.md"
@@ -488,6 +906,31 @@
     "problems": []
   },
   {
+    "id": "reddit_1ydtqyo",
+    "file": "reddit_1ydtqyo.md",
+    "kind": "reddit",
+    "title": "How to stay relevant in terms of souls while playing characters with low waveclear/jungle clear?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ydtqyo/",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1011,
+    "heroes": [
+      "Mirage",
+      "Nurse Harrow"
+    ],
+    "topics": [
+      "laning",
+      "farming"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1yemlsy",
     "file": "reddit_1yemlsy.md",
     "kind": "reddit",
@@ -511,6 +954,7 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/any_state.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -590,6 +1034,30 @@
     "problems": []
   },
   {
+    "id": "reddit_1yfzvob",
+    "file": "reddit_1yfzvob.md",
+    "kind": "reddit",
+    "title": "If you are new player and you want to learn the game/improve quickly, worrying about your build/making your own iterations of builds is quite literally a waste of your time.",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yfzvob/",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Eternus, Eternus 6, Oracle, Phantom, Top 1",
+    "patch_era": "post",
+    "words": 2497,
+    "heroes": [
+      "Yamato"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1yg2vzp",
     "file": "reddit_1yg2vzp.md",
     "kind": "reddit",
@@ -641,6 +1109,30 @@
     "problems": []
   },
   {
+    "id": "reddit_1ygjfcv",
+    "file": "reddit_1ygjfcv.md",
+    "kind": "reddit",
+    "title": "Anyone else despise the new meta?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ygjfcv/",
+    "published": "2026-12-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1783,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1ygt0en",
     "file": "reddit_1ygt0en.md",
     "kind": "reddit",
@@ -655,6 +1147,27 @@
     "heroes": [],
     "topics": [
       "laning"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yh3qiz",
+    "file": "reddit_1yh3qiz.md",
+    "kind": "reddit",
+    "title": "tips on when to teamfight vs clear wave?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yh3qiz/",
+    "published": "2026-12-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 628,
+    "heroes": [],
+    "topics": [
+      "team fights"
     ],
     "cited_in": [
       "sources_fetched.md"
@@ -733,6 +1246,27 @@
     "problems": []
   },
   {
+    "id": "reddit_1yifj8s",
+    "file": "reddit_1yifj8s.md",
+    "kind": "reddit",
+    "title": "Rejuv Being Too Strong/Too Snowbally?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yifj8s/",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 823,
+    "heroes": [],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "reddit_1yik0a9",
     "file": "reddit_1yik0a9.md",
     "kind": "reddit",
@@ -775,6 +1309,28 @@
     "problems": []
   },
   {
+    "id": "reddit_1yjaus6",
+    "file": "reddit_1yjaus6.md",
+    "kind": "reddit",
+    "title": "Do souls have too much of an impact in this game?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yjaus6/",
+    "published": "2026-12-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1421,
+    "heroes": [],
+    "topics": [
+      "farming",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "web_bible_guides-laning",
     "file": "web_bible_guides-laning.md",
     "kind": "written",
@@ -793,6 +1349,7 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/early_game.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -817,6 +1374,9 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -841,6 +1401,8 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/any_state.md",
+      "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -865,6 +1427,7 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/map_ahead_behind.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -891,6 +1454,8 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/economy.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -2165,7 +2730,35 @@
       "itemization",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_1b4gSpJqEzI",
+    "file": "yt_1b4gSpJqEzI.md",
+    "kind": "video",
+    "title": "This Paige Build Hands Out MASSIVE Shields in Deadlock",
+    "author": "JBWestside",
+    "url": "https://www.youtube.com/watch?v=1b4gSpJqEzI",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5144,
+    "heroes": [
+      "Vyper",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -2255,7 +2848,9 @@
       "team fights",
       "patch review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -2373,6 +2968,8 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -2409,6 +3006,29 @@
     "cited_in": [
       "heroes/mirage.md",
       "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_5jVFL1h4-KQ",
+    "file": "yt_5jVFL1h4-KQ.md",
+    "kind": "video",
+    "title": "THIS is HOW YOU can have a FLAWLESS Warden Game!!!",
+    "author": "vpizz",
+    "url": "https://www.youtube.com/watch?v=5jVFL1h4-KQ",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1526,
+    "heroes": [
+      "Celeste",
+      "Dynamo",
+      "Pocket"
+    ],
+    "topics": [],
+    "cited_in": [
       "sources_fetched.md"
     ],
     "problems": []
@@ -2480,6 +3100,38 @@
     "problems": []
   },
   {
+    "id": "yt_6d-6FmQcKvI",
+    "file": "yt_6d-6FmQcKvI.md",
+    "kind": "video",
+    "title": "I Got Coached by Deathy in Deadlock..",
+    "author": "Apply",
+    "url": "https://www.youtube.com/watch?v=6d-6FmQcKvI",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 20942,
+    "heroes": [
+      "Abrams",
+      "Billy",
+      "Haze",
+      "Ivy",
+      "Lash",
+      "Mina",
+      "Seven",
+      "Vyper"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "yt_6mWQhT7YkTY",
     "file": "yt_6mWQhT7YkTY.md",
     "kind": "video",
@@ -2502,7 +3154,9 @@
       "itemization",
       "hero guide"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -2528,6 +3182,30 @@
     "problems": []
   },
   {
+    "id": "yt_7O_6-WAqi88",
+    "file": "yt_7O_6-WAqi88.md",
+    "kind": "video",
+    "title": "An Advertiser's Guide to Seven | Deadlock",
+    "author": "Humble Pendant",
+    "url": "https://www.youtube.com/watch?v=7O_6-WAqi88",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1408,
+    "heroes": [
+      "Seven"
+    ],
+    "topics": [
+      "farming",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "yt_7Q5GSaFP0Wo",
     "file": "yt_7Q5GSaFP0Wo.md",
     "kind": "video",
@@ -2544,7 +3222,9 @@
       "laning",
       "farming"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -2561,6 +3241,42 @@
     "words": 7148,
     "heroes": [],
     "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_9SdKexOqOo8",
+    "file": "yt_9SdKexOqOo8.md",
+    "kind": "video",
+    "title": "Deadlock Seven Phantom Macro Breakdown | Educational Gameplay Commentary",
+    "author": "FiveKWatts",
+    "url": "https://www.youtube.com/watch?v=9SdKexOqOo8",
+    "published": "2026-12-07",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 7409,
+    "heroes": [
+      "Abrams",
+      "Apollo",
+      "Calico",
+      "Celeste",
+      "Drifter",
+      "Grey Talon",
+      "Haze",
+      "Kelvin",
+      "Paige",
+      "Seven",
+      "Warden"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "hero guide",
+      "coaching/VOD review"
+    ],
     "cited_in": [
       "sources_fetched.md"
     ],
@@ -2595,6 +3311,9 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -2621,7 +3340,9 @@
       "itemization",
       "hero guide"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -2658,6 +3379,30 @@
       "counter_buying.md",
       "itemization.md",
       "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_CgQgnmJy9F0",
+    "file": "yt_CgQgnmJy9F0.md",
+    "kind": "video",
+    "title": "is Gun Holliday the New Meta?",
+    "author": "Extra Eskay",
+    "url": "https://www.youtube.com/watch?v=CgQgnmJy9F0",
+    "published": "2026-11-19",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 3175,
+    "heroes": [
+      "Mina",
+      "Vyper"
+    ],
+    "topics": [
+      "patch review"
+    ],
+    "cited_in": [
       "sources_fetched.md"
     ],
     "problems": []
@@ -2777,6 +3522,8 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -2798,7 +3545,9 @@
       "Warden"
     ],
     "topics": [],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -2938,6 +3687,9 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -3001,7 +3753,9 @@
       "team fights",
       "patch review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3047,7 +3801,9 @@
     "topics": [
       "itemization"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3096,7 +3852,9 @@
       "macro/objectives",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3124,7 +3882,9 @@
       "itemization",
       "hero guide"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3170,7 +3930,9 @@
     "words": 1387,
     "heroes": [],
     "topics": [],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3257,7 +4019,9 @@
       "team fights",
       "coaching/VOD review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3316,7 +4080,34 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/any_state.md",
       "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_RwLNL_n9u6g",
+    "file": "yt_RwLNL_n9u6g.md",
+    "kind": "video",
+    "title": "I Spent 10 Hours Mastering Rem in Deadlock",
+    "author": "Not Pine Tree",
+    "url": "https://www.youtube.com/watch?v=RwLNL_n9u6g",
+    "published": "2026-11-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 3266,
+    "heroes": [
+      "Deadman Danny",
+      "Rem"
+    ],
+    "topics": [
+      "farming",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [
       "sources_fetched.md"
     ],
     "problems": []
@@ -3345,6 +4136,11 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -3382,7 +4178,9 @@
       "hero guide",
       "coaching/VOD review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3468,6 +4266,7 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -3521,7 +4320,9 @@
       "macro/objectives",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3551,7 +4352,9 @@
       "itemization",
       "hero guide"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -3588,6 +4391,9 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/early_game.md",
+      "situations/map_ahead_behind.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -3789,6 +4595,8 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/any_state.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -3869,6 +4677,8 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/any_state.md",
+      "situations/mid_late_and_role.md",
       "sources.md"
     ],
     "problems": [
@@ -3903,6 +4713,28 @@
     "problems": []
   },
   {
+    "id": "yt__IM6qho1sYk",
+    "file": "yt__IM6qho1sYk.md",
+    "kind": "video",
+    "title": "Don’t Sleep on Holliday",
+    "author": "cosmetical",
+    "url": "https://www.youtube.com/watch?v=_IM6qho1sYk",
+    "published": "2026-11-15",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1287,
+    "heroes": [
+      "Paradox",
+      "Yamato"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "yt__s2FMTkSHfA",
     "file": "yt__s2FMTkSHfA.md",
     "kind": "video",
@@ -3928,7 +4760,9 @@
       "itemization",
       "patch review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4060,7 +4894,9 @@
       "itemization",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4082,6 +4918,25 @@
       "Silver (Transformed)",
       "Victor"
     ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_eGhHmBzDqZA",
+    "file": "yt_eGhHmBzDqZA.md",
+    "kind": "video",
+    "title": "Carrying a pro lobby on Warden.",
+    "author": "Saiah",
+    "url": "https://www.youtube.com/watch?v=eGhHmBzDqZA",
+    "published": "2026-11-19",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 988,
+    "heroes": [],
     "topics": [],
     "cited_in": [
       "sources_fetched.md"
@@ -4221,6 +5076,8 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/any_state.md",
+      "situations/mid_late_and_role.md",
       "sources.md"
     ],
     "problems": [
@@ -4292,6 +5149,27 @@
     "problems": []
   },
   {
+    "id": "yt_iNCoERLWPzg",
+    "file": "yt_iNCoERLWPzg.md",
+    "kind": "video",
+    "title": "Spamming Grenades as Rat King Is the ONLY way to play him",
+    "author": "Bigcat Deadlock",
+    "url": "https://www.youtube.com/watch?v=iNCoERLWPzg",
+    "published": "2026-11-22",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1175,
+    "heroes": [
+      "Abrams"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "yt_iWpbaSo3Ilw",
     "file": "yt_iWpbaSo3Ilw.md",
     "kind": "video",
@@ -4316,7 +5194,9 @@
       "team fights",
       "coaching/VOD review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4339,7 +5219,9 @@
       "itemization",
       "hero guide"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4369,7 +5251,9 @@
       "itemization",
       "coaching/VOD review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4436,7 +5320,9 @@
     "words": 5036,
     "heroes": [],
     "topics": [],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4503,7 +5389,31 @@
       "itemization",
       "hero guide"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_ljHGcswETEM",
+    "file": "yt_ljHGcswETEM.md",
+    "kind": "video",
+    "title": "THE NICKICH COACHING EXPERIENCE...",
+    "author": "Tenshi",
+    "url": "https://www.youtube.com/watch?v=ljHGcswETEM",
+    "published": "2026-11-13",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 9855,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4559,7 +5469,9 @@
       "counter-buying",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4607,7 +5519,9 @@
       "laning",
       "macro/objectives"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4668,7 +5582,9 @@
       "macro/objectives",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4700,6 +5616,33 @@
     "problems": []
   },
   {
+    "id": "yt_ob6P3Dszvjw",
+    "file": "yt_ob6P3Dszvjw.md",
+    "kind": "video",
+    "title": "Why Seven Ball Build Has The Highest Win Rate in Eternus",
+    "author": "Sensu",
+    "url": "https://www.youtube.com/watch?v=ob6P3Dszvjw",
+    "published": "2026-12-07",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 1560,
+    "heroes": [
+      "Billy",
+      "Drifter"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
     "id": "yt_p_vAPYoeyuA",
     "file": "yt_p_vAPYoeyuA.md",
     "kind": "video",
@@ -4720,7 +5663,9 @@
       "laning",
       "macro/objectives"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4765,6 +5710,40 @@
     "topics": [
       "laning",
       "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_qlRK8rrn55M",
+    "file": "yt_qlRK8rrn55M.md",
+    "kind": "video",
+    "title": "Why is Cloud9 SPAMMING Gun Dynamo?!",
+    "author": "Teetwo - Deadlock",
+    "url": "https://www.youtube.com/watch?v=qlRK8rrn55M",
+    "published": "2026-12-07",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 4918,
+    "heroes": [
+      "Abrams",
+      "Dynamo",
+      "Holliday",
+      "Lady Geist",
+      "Mina",
+      "Paige",
+      "Paradox",
+      "Shiv",
+      "Silver",
+      "Silver (Transformed)",
+      "Sinclair",
+      "Venator"
+    ],
+    "topics": [
       "team fights"
     ],
     "cited_in": [
@@ -4931,7 +5910,9 @@
     "topics": [
       "itemization"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -4986,7 +5967,9 @@
     "topics": [
       "itemization"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -5062,7 +6045,9 @@
     "topics": [
       "laning"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -5096,6 +6081,10 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/early_game.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -5121,7 +6110,9 @@
       "hero guide",
       "coaching/VOD review"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -5176,7 +6167,9 @@
       "macro/objectives",
       "team fights"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
@@ -5305,7 +6298,9 @@
       "itemization",
       "counter-buying"
     ],
-    "cited_in": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
     "problems": []
   },
   {
