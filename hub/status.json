@@ -1,0 +1,27 @@
+{
+  "updated": "2026-12-12 14:10",
+  "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on.",
+  "running": [
+    {"title": "Firecrawl fetch: recent videos and Reddit", "detail": "Post-patch sources that explain their reasoning, many different authors. Output data/sources/, index playbook/sources_fetched.md"},
+    {"title": "Project hub", "detail": "This page"}
+  ],
+  "next": [
+    {"title": "Full match record from deadlock-api", "detail": "Retry at about 14:26; then data_tools/match_facts.py and the screen-versus-record comparison"},
+    {"title": "Core ideas page", "detail": "Ideas several top players state independently, with who disagrees"},
+    {"title": "Live loop", "detail": "Press Tab in a match, get a short message on a second screen"}
+  ],
+  "needs_you": [
+    {"title": "Sandbox tests", "detail": "Five short tests that settle the unknown formulas (weapon damage add or multiply, resist stacking, headshot multiplier). Sheet at the end of ontology/mechanics/formulas.md"},
+    {"title": "GitHub push", "detail": "Everything is committed locally. Public or private?"}
+  ],
+  "open_questions": [
+    {"title": "Infernus Afterburn, second upgrade", "detail": "healing_and_antiheal.md and ontology/heroes/infernus.md disagree"},
+    {"title": "Celeste numbers", "detail": "A guide says Radiant Daggers amp 48% and 16 ultimate bounces; our pages say 36% and 14"},
+    {"title": "Ultimate unlock", "detail": "A guide says 3,800 souls; our pages say 3,200"},
+    {"title": "Mid Boss bounty", "detail": "Game file says 1,500 + 25 per minute; a patch note says base 3,000"},
+    {"title": "Siphon Bullets slot", "detail": "Vitality in out/items.md, Weapon in healing_and_antiheal.md"},
+    {"title": "Celeste Light Eater", "detail": "Rules for its extra damage per bullet, and whether Torment Pulse triggers it, are not in our pages (found by eval/theorycraft)"},
+    {"title": "Rem Tag Along", "detail": "Can Rem shoot or use items while riding an ally? Not in our pages"},
+    {"title": "What Dispel Magic removes", "detail": "The game files barely mark it; the list is inferred from a general rule"}
+  ]
+}
