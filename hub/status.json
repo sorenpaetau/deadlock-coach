@@ -1,26 +1,34 @@
 {
-  "updated": "2026-12-12 14:24",
-  "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on.",
+  "updated": "2026-12-12 14:50",
+  "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
   "running": [
-    {"title": "Situations page", "detail": "Reading 89 new sources (63 videos from 49 channels, 26 Reddit threads) for ideas strong players repeat independently, organised by game state. Output playbook/situations.md"}  ],
+    {"title": "Situations page", "detail": "Reading 89 recent sources (63 videos from 49 channels, 26 Reddit threads) for ideas strong players repeat independently, organised by game state. Output playbook/situations.md"},
+    {"title": "Wiki lookups", "detail": "Reading specific Deadlock Wiki pages in the browser, one at a time, to settle the open questions below. Output ontology/mechanics/wiki_lookups.md"},
+    {"title": "More sources (Firecrawl, round 2)", "detail": "Up to 70 more: coaching and VOD reviews, playing from behind or ahead, objectives, post-patch hero guides for Warden, Rem, Paige and Rat King, and Reddit threads with real argument in them"},
+    {"title": "Source index with dates", "detail": "One table of everything collected: date, author, kind, claimed rank, before or after the 2026-11-26 patch, topics, and coverage per hero. Output playbook/sources_index.md"},
+    {"title": "Structured ontology (Codex)", "detail": "A second model is building entities, relations and rules from the game files in ontology/structured/. Notes between the two agents are on GitHub issue 1"},
+    {"title": "Match record from deadlock-api", "detail": "Not available yet (Steam busy). A background check runs every 10 minutes until about 17:30"}
+  ],
   "next": [
-    {"title": "Full match record from deadlock-api", "detail": "Retry at about 14:26; then data_tools/match_facts.py and the screen-versus-record comparison"},
-    {"title": "Core ideas page", "detail": "Ideas several top players state independently, with who disagrees"},
-    {"title": "Live loop", "detail": "Press Tab in a match, get a short message on a second screen"}
+    {"title": "Apply the wiki answers", "detail": "Fix the mechanics pages and the calculator settings with what the wiki settles"},
+    {"title": "Compare the two ontologies", "detail": "Codex's structured files against our prose pages; keep the better one and point the hub's graphs at it"},
+    {"title": "Review of your match from the record", "detail": "data_tools/match_facts.py on the full record, plus a check of the screen reader against it"},
+    {"title": "Coach from one snapshot", "detail": "State read + rules + situations in, a short suggestion out; then the live loop (press Tab, read it on a second screen)"}
   ],
   "needs_you": [
-    {"title": "Run the Codex prompt", "detail": "prompts/codex_structured_ontology.md asks a second model for a structured ontology (entities, relations, rules) in ontology/structured/"},
-    {"title": "Sandbox tests", "detail": "Five short tests that settle the unknown formulas (weapon damage add or multiply, resist stacking, headshot multiplier). Sheet at the end of ontology/mechanics/formulas.md"},
-    {"title": "GitHub push", "detail": "Everything is committed locally. Public or private?"}
+    {"title": "Sandbox tests, only if the wiki leaves gaps", "detail": "The formulas the game files could not settle are being looked up on the wiki first. Anything it does not answer needs about two minutes each in the game's sandbox"},
+    {"title": "A licence for the repo", "detail": "The repo is public with no licence chosen. MIT for the code is the usual pick; say the word"}
   ],
   "open_questions": [
-    {"title": "Infernus Afterburn, second upgrade", "detail": "healing_and_antiheal.md and ontology/heroes/infernus.md disagree"},
-    {"title": "Celeste numbers", "detail": "A guide says Radiant Daggers amp 48% and 16 ultimate bounces; our pages say 36% and 14"},
-    {"title": "Ultimate unlock", "detail": "A guide says 3,800 souls; our pages say 3,200"},
-    {"title": "Mid Boss bounty", "detail": "Game file says 1,500 + 25 per minute; a patch note says base 3,000"},
-    {"title": "Siphon Bullets slot", "detail": "Vitality in out/items.md, Weapon in healing_and_antiheal.md"},
-    {"title": "Celeste Light Eater", "detail": "Rules for its extra damage per bullet, and whether Torment Pulse triggers it, are not in our pages (found by eval/theorycraft)"},
-    {"title": "Rem Tag Along", "detail": "Can Rem shoot or use items while riding an ally? Not in our pages"},
-    {"title": "What Dispel Magic removes", "detail": "The game files barely mark it; the list is inferred from a general rule"}
+    {"title": "How do resists combine?", "detail": "If you own two bullet-resist items, are the percentages added (20% + 20% = 40%) or multiplied (36%)? Same for resist reduction. It changes every 'how tanky am I' number the calculator prints"},
+    {"title": "Does weapon damage add or multiply?", "detail": "You get weapon damage from items and from souls spent on weapon items. If the two multiply, gun builds are much stronger late than if they add"},
+    {"title": "How much is a headshot worth?", "detail": "A patch note says 1.65 times, a game setting says 1.25 times. It decides how good headshot items are"},
+    {"title": "What exactly does Dispel Magic remove?", "detail": "The game files only say 'all non-ultimate negative effects'. We need the real list, since 'buy Dispel Magic against X' depends on it"},
+    {"title": "Do anti-heal items stack?", "detail": "If two enemies both apply healing reduction to you, is it the bigger one or both?"},
+    {"title": "Celeste's numbers", "detail": "A guide says her Radiant Daggers amplify damage by 48% and her ultimate bounces 16 times; our pages say 36% and 14. Also how Light Eater adds damage to each bullet"},
+    {"title": "Infernus's Afterburn, second upgrade", "detail": "Two of our own pages describe it differently"},
+    {"title": "When does the ultimate unlock?", "detail": "A guide says at 3,800 souls; our pages say 3,200"},
+    {"title": "What is Mid Boss worth?", "detail": "A game file says 1,500 souls plus 25 per minute; a patch note says 3,000"},
+    {"title": "Small ones", "detail": "Which shop tab Siphon Bullets is in; what Rem can do while riding an ally with Tag Along; whether Metal Skin stops Haze's Fixation"}
   ]
 }
