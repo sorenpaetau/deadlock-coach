@@ -38,6 +38,45 @@ These tags appear in the playbook files but match no file in `sources/`. They lo
 - `eternus-25`: appears to be our own measurements from 25 Eternus ranked matches (300 players), per the note in `itemization.md`. Not in `sources/`; the data is in `data/` and `out/`.
 - `build-adherence`: appears to be `out/build_adherence.json` from `data_tools/analyze_builds.py`. Not in `sources/`.
 
+## 1b. Read in v2 (2026-12-12)
+
+Used by `macro.md`, `heroes/*.md` and the "v2 additions" sections of `itemization.md` and `counter_buying.md`.
+Raw files are in `data/sources/` (gitignored); the header block of each file is the authoritative metadata. All
+videos are auto-captioned transcripts without timestamps, so tags may carry a section label
+(`[dew-macro: farming]`). Reddit tags may carry comment ids (`[reddit-antiheal c:<id>]`). Claimed rank is what the
+title, description or speaker says; none is verified. "Pre-patch" = published before the 2026-11-26 major patch.
+
+| tag | title (short) | author | date | claimed rank | file | used in |
+|---|---|---|---|---|---|---|
+| `reddit-start-building` | How do i actually start building? | u/Wuschelfy (thread) | 2026-07-15, pre-patch | none by OP; an Ascendant commenter | reddit_1uwr4g4.md | itemization, counter_buying |
+| `reddit-vs-celeste` | [Hero Counter Series #03] How do you actually play against Celeste? | u/tinguwOw (thread) | 2026-09-27, pre-patch | none | reddit_1wrjxdn.md | heroes/celeste, counter_buying |
+| `reddit-high-souls` | How to counter High souls players | u/sonic298 (thread) | 2026-12-03 | none (newer player) | reddit_1ybs84q.md | macro, counter_buying |
+| `reddit-macro-not-counters` | A lot of the solutions to your problems is in the Macro and not Counter-buys. | u/chuby2005 (thread) | 2026-12-06 | none by OP; commenters state Phantom/Oracle | reddit_1yemlsy.md | macro |
+| `reddit-antiheal` | what can I do vs massive heals and tankiness? | u/mad_katarina (thread) | 2026-12-08 | none | reddit_1yg2vzp.md | counter_buying |
+| `counter-guywita` | An Eternus Guide to Counter Buying (YouTube KX5pU9tOuwQ) | GuyWitaMustache | 2026-10-23, pre-patch | Eternus (title) | yt_KX5pU9tOuwQ.md | counter_buying, itemization |
+| `optional-items` | An Eternus' Guide to "Optional" Items (YouTube YinpOpNjpLg) | HERESY | 2026-09-11, pre-patch | Eternus (title) | yt_YinpOpNjpLg.md | itemization, counter_buying |
+| `one-counter-each` | 1 Counter For EVERY Deadlock Hero (YouTube C3yn9SdVHZ8) | AndrewChicken | 2026-11-03, pre-patch | none (aimed at beginners) | yt_C3yn9SdVHZ8.md | counter_buying |
+| `ashires-counters` | An e6's guide to counterbuying versus each character (YouTube Re9kWOCJXMY) | AShires | 2026-07-16, pre-patch | Eternus 6 (title) | yt_Re9kWOCJXMY.md | counter_buying |
+| `dew-macro` | The Dewamoon Macro Rant Incident (YouTube AJzcfGaYM_U) | dew | 2026-12-09 | not stated (says he was the only Eternus in that lobby) | yt_AJzcfGaYM_U.md | macro |
+| `ashires-macro` | Discussing macro and micro - Eternus commentated gameplay breakdown (YouTube ErBp-9ejeMQ) | AShires | 2026-10-20, pre-patch | Eternus (title) | yt_ErBp-9ejeMQ.md | macro |
+| `lane-guide-paz` | The *NEW* COMPLETE DEADLOCK Lane Guide (YouTube SUuRYHAINtI) | Paz | 2026-11-06, pre-patch | not stated | yt_SUuRYHAINtI.md | macro |
+| `farm-danscara` | I focused on ONLY farming for 10 games straight (YouTube TqcFz63lRVE) | Danscara | 2026-11-25, pre-patch | not stated (low MMR) | yt_TqcFz63lRVE.md | macro |
+| `fight-or-farm-avg` | Rank #1 Player Teaches You When To Fight or Farm (YouTube W22HGdxs47I) | AVG | 2026-10-08, pre-patch | Rank #1 (title) | yt_W22HGdxs47I.md | macro |
+| `think-eternus-heresy` | How to Think Like an Eternus on The New Patch (YouTube wjXSMp2RBiY) | HERESY | 2026-10-03, pre-patch ("new patch" = an older one) | Eternus (title) | yt_wjXSMp2RBiY.md | macro |
+| `apollo-macro` | Rank #1 Apollo Eternus Guide EP3: Master Apollo's Macro (YouTube 5b_dVRfGRY8) | Cac2510_ Deadlock | 2026-11-22, pre-patch | Rank #1 Apollo (title) | yt_5b_dVRfGRY8.md | macro, heroes/apollo |
+| `victor-fivek` | Deadlock Victor 70% Winrate Gameplay Breakdown (YouTube KjiN-iYmzuc) | FiveKWatts | 2026-09-22, pre-patch | not stated | yt_KjiN-iYmzuc.md | heroes/victor |
+| `calico-deathy` | Into the mind of an Eternus Calico (YouTube 3k2qqBts5X0) | Deathy | unknown | Eternus Calico (title) | yt_3k2qqBts5X0.md | heroes/calico |
+| `roaming-natan` | How (NOT) To Play Roaming Heroes, Eternus Calico Coaching (YouTube iMz1HzaSwow) | Natan | 2026-10-21, pre-patch | Eternus Calico (title) | yt_iMz1HzaSwow.md | heroes/calico |
+| `holliday-midlock` | Holiday is Secretly Strong in Deadlock (Full Commentary) (YouTube 5zE-xoimj8g) | Midlock | 2026-05-18, pre-patch | not stated | yt_5zE-xoimj8g.md | heroes/holliday |
+| `holliday-lomein` | LOMEIN DOMINATES WITH HOLLIDAY (YouTube OEOsUnyB0C0) | Deadlock The Goat (player: Lomein) | unknown | not stated | yt_OEOsUnyB0C0.md | heroes/holliday |
+| `celeste-astrui` | DEADLOCK - Rank One Celeste Guide (ft. pinnkpawz) (YouTube YYt-cIIJ8Tc) | astrui | 2026-08-18, pre-patch | Rank One Celeste (title) | yt_YYt-cIIJ8Tc.md | heroes/celeste |
+| `celeste-pinnk` | how rank one CELESTE carries on new deadlock patch (YouTube fVO6O0GKUeo) | pinnkpawz | 2026-10-03, pre-patch | rank one Celeste (title) | yt_fVO6O0GKUeo.md | heroes/celeste |
+| `ivy-ashires` | Play Ivy like an Eternus - Rank 1 Ivy Spirit and Support guide (YouTube Fjj10RrvaJM) | AShires | 2026-08-07, pre-patch | Rank 1 Ivy / Eternus 6 (title, description) | yt_Fjj10RrvaJM.md | heroes/ivy |
+| `mirage-zerggy` | ZERGGY DOMINATES AS MIRAGE ON NEW MAP (YouTube 5ibzcDgz_bI) | Cursed Apple POVs (player: Zerggy) | 2026-10-07, pre-patch | Eternus ranked match (title) | yt_5ibzcDgz_bI.md | heroes/mirage |
+
+Notes: 22 of 25 are pre-patch or undated; only `dew-macro` and three Reddit threads post-date 2026-11-26. Candidates
+1-12 in section 2 below have now all been read (items 1-7 and 8-12 correspond to tags above).
+
 ## 2. Candidates to read next
 
 Found by web search only. Nothing below has been fetched or read. "Rank" is only what the search snippet showed (title or description); verify before trusting.
