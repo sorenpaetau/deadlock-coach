@@ -182,6 +182,33 @@ class Data:
                      if isinstance(v, dict) and v.get("Cost") and v.get("Name")
                      and not v.get("IsDisabled") and not v.get("StreetBrawl")}
         self.item_by_name = {v["Name"].lower(): k for k, v in self.shop.items()}
+        # upgrades: component -> items it builds into, directly or through a chain [file: Components]
+        direct = {}
+        for k, v in self.shop.items():
+            for c in v.get("Components") or []:
+                direct.setdefault(c, set()).add(k)
+        self.builds_into = {}
+        for c in direct:
+            seen, todo = set(), list(direct[c])
+            while todo:
+                u = todo.pop()
+                if u not in seen:
+                    seen.add(u)
+                    todo.extend(direct.get(u, ()))
+            self.builds_into[c] = seen
+
+    def collapse_components(self, keys):
+        """Buying an upgrade consumes its component(s). Drop every listed item that a listed item
+        upgrades into (directly or through a chain). Returns (kept_keys, notes)."""
+        kept, notes = [], []
+        for k in keys:
+            ups = [u for u in keys if u != k and u in self.builds_into.get(k, ())]
+            if ups:
+                notes.append(f"{self.shop[k]['Name']} is a component of {self.shop[ups[0]]['Name']}; "
+                             f"counted {self.shop[ups[0]]['Name']} only")
+            else:
+                kept.append(k)
+        return kept, notes
 
     def label(self, key):
         for k in (key + "_label", key + "_postvalue_label"):
@@ -356,6 +383,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     ls = h.get("LevelScaling") or {}
     ss = h.get("SpiritScaling") or {}
     R = {"hero": h["Name"], "boons": boons}
+    item_keys = D.collapse_components(item_keys)[0]   # an upgrade consumes its component
 
     # --- item stats
     tot = {v: 0.0 for v in set(CORE_KEYS.values())}
@@ -616,7 +644,11 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
         it = D.shop[ck]
         if ck in item_keys:
             print(f"\n+ {it['Name']}: already owned"); continue
-        comps = [c for c in (it.get("Components") or []) if c in item_keys]
+        owned_up = [k for k in item_keys if k in D.builds_into.get(ck, ())]
+        if owned_up:
+            print(f"\n+ {it['Name']}: already part of {D.shop[owned_up[0]]['Name']}"); continue
+        # owned items it upgrades from, directly or through a chain: consumed, and their cost is deducted
+        comps = [c for c in item_keys if ck in D.builds_into.get(c, ())]
         new_items = [k for k in item_keys if k not in comps] + [ck]
         cost = it["Cost"] - sum(D.shop[c]["Cost"] for c in comps)      # pay the difference [inferred]
         R = compute(D, hkey, new_items, boons, tiers, **kw)
@@ -722,6 +754,16 @@ def selfcheck(D, sheets_dir):
     print(f"  fully modelled  {len(status['full']):3}: " + ", ".join(status["full"]))
     print(f"  partly modelled {len(status['partial']):3}")
     print(f"  not modelled    {len(status['none']):3}: " + ", ".join(status["none"]))
+    # upgrade rule: a component listed with its upgrade (direct or chained) adds no stats and no souls
+    ref_h = next(k for k, h in D.heroes.items() if h["Name"] == "Haze")
+    for owned, alone in ((["Headshot Booster", "Headhunter"], "Headhunter"),
+                         (["Extra Spirit", "Boundless Spirit"], "Boundless Spirit")):
+        both = compute(D, ref_h, [D.find_item(n) for n in owned], 14)
+        one = compute(D, ref_h, [D.find_item(alone)], 14)
+        same = all(both[m] == one[m] for m, _, _ in METRICS) and both["spent"] == one["spent"]
+        print(f"upgrade rule: {' + '.join(owned)} == {alone} alone: {'OK' if same else 'MISMATCH'}")
+        if not same:
+            fails.append(f"upgrade rule: {' + '.join(owned)} differs from {alone} alone")
     print(f"\nload failures: {len(fails)}")
     for x in fails:
         print("  FAIL " + x)
@@ -768,6 +810,9 @@ def main(argv=None):
         if k in keys:
             raise SystemExit(f"'{D.shop[k]['Name']}' listed twice")
         keys.append(k)
+    keys, notes = D.collapse_components(keys)
+    for n in notes:
+        print("note: " + n)
     if a.level:
         souls = D.souls_for_level(a.level)
     elif a.souls is not None:

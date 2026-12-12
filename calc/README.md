@@ -4,6 +4,10 @@ One stdlib Python script. It loads the game files (build 6913) and prints a hero
 count and item list: bullet damage, fire rate, burst / sustained DPS, Spirit Power, damage per cast of each
 ability, max health, resists and effective health. `--compare` adds each candidate item in turn and prints the
 change, also per 1,000 souls actually paid (an upgrade pays only the difference and replaces its component).
+Buying an upgrade consumes its component: if `--items` lists an item together with anything it upgrades into
+(directly or through a chain, e.g. Extra Spirit with Boundless Spirit), the component's stats and cost are dropped
+and a note says so. `--compare` uses the same chain rule, so Boundless Spirit over an owned Extra Spirit costs
+5,600 [inferred: that the shop discounts a component two steps down].
 Formulas and their sources: `ontology/mechanics/formulas.md`. Every guessed rule is a named setting at the top
 of `deadlock_calc.py`; the Sandbox test sheet at the end of `formulas.md` says how to settle each one.
 
@@ -52,6 +56,8 @@ SPIRIT  power 52.8
 + Boundless Spirit ... you pay 6,400
   spirit power                                             52.8      137.8      +85.0         13.28  +160.9%
 ```
+(Output from before the 2026-12-12 upgrade fix. If the build holds Extra Spirit, Boundless Spirit now replaces it
+and costs 5,600, so its gain is smaller.)
 
 **Tank: Abrams, 15,000 souls, six cheap items (4,800 Vitality spent)**
 
@@ -70,7 +76,8 @@ SPIRIT  power 52.8
 45 of 45 heroes and 156 of 156 shop items load. For all 45 heroes, base burst and sustained DPS match
 `hero-data.json` `Weapon.DPS` / `SustainedDPS`, the per-boon gain matches `LevelScaling.DPS` /
 `SustainedDPS`, health and per-boon health / SP match deadlock-api `heroes.json`, and DPS matches
-`out/heroes/*.md`: 0 mismatches. Items: 19 fully modelled, 120 partly, 17 not at all.
+`out/heroes/*.md`: 0 mismatches. Items: 19 fully modelled, 120 partly, 17 not at all. Upgrade rule: Headshot
+Booster + Headhunter, and Extra Spirit + Boundless Spirit, give the same numbers as the upgrade alone.
 
 ## Not modelled
 
