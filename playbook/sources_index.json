@@ -1,0 +1,5362 @@
+[
+  {
+    "id": "reddit_1uwr4g4",
+    "file": "reddit_1uwr4g4.md",
+    "kind": "reddit",
+    "title": "How do i actually start building?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1uwr4g4/how_do_i_actually_start_building/",
+    "published": "2026-07-15",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Ascendant, Eternus 3/6",
+    "patch_era": "pre",
+    "words": 2185,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1wrjxdn",
+    "file": "reddit_1wrjxdn.md",
+    "kind": "reddit",
+    "title": "[Hero Counter Series #03] How do you actually play against Celeste? (Lane tips & early/late-game counters)",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1wrjxdn/",
+    "published": "2026-09-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 824,
+    "heroes": [
+      "Celeste"
+    ],
+    "topics": [
+      "laning",
+      "counter-buying",
+      "hero guide"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "heroes/celeste.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1x8gsjh_counter_items",
+    "file": "legacy/reddit_1x8gsjh_counter_items.json",
+    "kind": "reddit",
+    "title": "Deadlock Counter Items & Hero Guide — Item, Laning and Gameplay Counters",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1x8gsjh/",
+    "published": "2026-10-17",
+    "fetched": null,
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 641,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "itemization",
+      "counter-buying",
+      "hero guide"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "sources.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y61u5z",
+    "file": "reddit_1y61u5z.md",
+    "kind": "reddit",
+    "title": "How to generate a soul lead through farming when others are fighting",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y61u5z/",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Eternus",
+    "patch_era": "post",
+    "words": 1760,
+    "heroes": [
+      "Billy"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y674tb",
+    "file": "reddit_1y674tb.md",
+    "kind": "reddit",
+    "title": "What is the one item you build on pretty much everyone, and why?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y674tb/",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 752,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y6fpdl",
+    "file": "reddit_1y6fpdl.md",
+    "kind": "reddit",
+    "title": "Not a big deal for most of the playerbase but this change has massive implications at the higher levels of play",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y6fpdl/",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Eternus",
+    "patch_era": "post",
+    "words": 1001,
+    "heroes": [
+      "Deadman Danny"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y6tja5",
+    "file": "reddit_1y6tja5.md",
+    "kind": "reddit",
+    "title": "what the fuck do you do if you geniunely cant farm a single camp",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y6tja5/",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2045,
+    "heroes": [
+      "Abrams",
+      "Calico",
+      "Drifter"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y76i38",
+    "file": "reddit_1y76i38.md",
+    "kind": "reddit",
+    "title": "What should you buy if you accidentally end up with a bunch of souls early?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y76i38/",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 855,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1y9vh6e",
+    "file": "reddit_1y9vh6e.md",
+    "kind": "reddit",
+    "title": "Counterbuying, just how much should you counterbuy?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1y9vh6e/",
+    "published": "2026-12-01",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1275,
+    "heroes": [
+      "Deadman Danny"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yao0cg",
+    "file": "reddit_1yao0cg.md",
+    "kind": "reddit",
+    "title": "Comeback feels bad now because micro has become more important than macro.",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yao0cg/",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1090,
+    "heroes": [],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yar2nr",
+    "file": "reddit_1yar2nr.md",
+    "kind": "reddit",
+    "title": "Some of the \"unwritten rules\" about how the game works that are good to keep in mind",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yar2nr/",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 876,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yazqwb",
+    "file": "reddit_1yazqwb.md",
+    "kind": "reddit",
+    "title": "What is the macro like in high elo? Influences from other MOBAS?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yazqwb/",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2212,
+    "heroes": [
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ybl839",
+    "file": "reddit_1ybl839.md",
+    "kind": "reddit",
+    "title": "How am I supposed to improve my Macro game as a new player when no one knows what they're doing?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ybl839/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Eternus",
+    "patch_era": "post",
+    "words": 2288,
+    "heroes": [
+      "Haze",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ybmkrq",
+    "file": "reddit_1ybmkrq.md",
+    "kind": "reddit",
+    "title": "Best heroes to rat/push objectives",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ybmkrq/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 321,
+    "heroes": [],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ybro39",
+    "file": "reddit_1ybro39.md",
+    "kind": "reddit",
+    "title": "People perma fight while knowing its wrong",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ybro39/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Eternus",
+    "patch_era": "post",
+    "words": 1961,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ybs84q",
+    "file": "reddit_1ybs84q.md",
+    "kind": "reddit",
+    "title": "How to counter High souls players",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ybs84q/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 559,
+    "heroes": [],
+    "topics": [
+      "macro/objectives",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ybvb01",
+    "file": "reddit_1ybvb01.md",
+    "kind": "reddit",
+    "title": "Is this game about kills or taking objectives?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ybvb01/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1575,
+    "heroes": [
+      "Haze"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yc1mxr",
+    "file": "reddit_1yc1mxr.md",
+    "kind": "reddit",
+    "title": "When should I farm?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yc1mxr/",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 981,
+    "heroes": [
+      "Vyper"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ycdcpc",
+    "file": "reddit_1ycdcpc.md",
+    "kind": "reddit",
+    "title": "How do I stop consistently losing the laning phase without having to bore myself to death farming?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ycdcpc/",
+    "published": "2026-12-04",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2133,
+    "heroes": [
+      "Apollo",
+      "Celeste",
+      "Haze"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ydnfbg",
+    "file": "reddit_1ydnfbg.md",
+    "kind": "reddit",
+    "title": "Why can I not use Infernus past laning phase?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ydnfbg/",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1477,
+    "heroes": [
+      "Infernus"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yemlsy",
+    "file": "reddit_1yemlsy.md",
+    "kind": "reddit",
+    "title": "A lot of the solutions to your problems is in the Macro and not Counter-buys.",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yemlsy/",
+    "published": "2026-12-06",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Phantom, Oracle",
+    "patch_era": "post",
+    "words": 1811,
+    "heroes": [
+      "Bebop",
+      "Haze"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yevb15",
+    "file": "reddit_1yevb15.md",
+    "kind": "reddit",
+    "title": "Does anybody else have a complete lack of macro play in their standard matches?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yevb15/",
+    "published": "2026-12-07",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Phantom, Top 1",
+    "patch_era": "post",
+    "words": 1686,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yfw18w",
+    "file": "reddit_1yfw18w.md",
+    "kind": "reddit",
+    "title": "The trinity of unfun no counterplay must buy items that need nerfs",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yfw18w/",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 755,
+    "heroes": [
+      "Infernus",
+      "Mina",
+      "Venator"
+    ],
+    "topics": [
+      "itemization",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yfyaja",
+    "file": "reddit_1yfyaja.md",
+    "kind": "reddit",
+    "title": "What are you supposed to do in lane here?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yfyaja/",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": "mentioned in thread (unverified): Ascendant, Phantom",
+    "patch_era": "post",
+    "words": 1065,
+    "heroes": [
+      "Nurse Harrow"
+    ],
+    "topics": [
+      "laning"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yg2vzp",
+    "file": "reddit_1yg2vzp.md",
+    "kind": "reddit",
+    "title": "what can I do vs massive heals and tankiness?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yg2vzp/",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 762,
+    "heroes": [
+      "Mina"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yg3nb7",
+    "file": "reddit_1yg3nb7.md",
+    "kind": "reddit",
+    "title": "What to do when you're doing lane on your own?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yg3nb7/",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1800,
+    "heroes": [
+      "Dynamo",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "farming"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1ygt0en",
+    "file": "reddit_1ygt0en.md",
+    "kind": "reddit",
+    "title": "How do I reliably *practice* laning phase?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1ygt0en/",
+    "published": "2026-12-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1121,
+    "heroes": [],
+    "topics": [
+      "laning"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yh8lkf",
+    "file": "reddit_1yh8lkf.md",
+    "kind": "reddit",
+    "title": "How do you farm?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yh8lkf/",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1088,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yhc3om",
+    "file": "reddit_1yhc3om.md",
+    "kind": "reddit",
+    "title": "So what the fuck is the point of item?",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yhc3om/",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1664,
+    "heroes": [
+      "Haze",
+      "McGinnis",
+      "Rat King"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yhv7mh",
+    "file": "reddit_1yhv7mh.md",
+    "kind": "reddit",
+    "title": "I have unlocked all characters for ranked! Here are some quick thoughts on all the characters, and the experience.",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yhv7mh/",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1848,
+    "heroes": [
+      "Holliday",
+      "Mina",
+      "Shiv",
+      "Victor"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yik0a9",
+    "file": "reddit_1yik0a9.md",
+    "kind": "reddit",
+    "title": "Guide: How not to show on the map",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yik0a9/",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1221,
+    "heroes": [],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "reddit_1yiudmg",
+    "file": "reddit_1yiudmg.md",
+    "kind": "reddit",
+    "title": "Itemization in late game",
+    "author": "r/DeadlockTheGame",
+    "url": "https://www.reddit.com/r/DeadlockTheGame/comments/1yiudmg/",
+    "published": "2026-12-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 520,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_bible_guides-laning",
+    "file": "web_bible_guides-laning.md",
+    "kind": "written",
+    "title": "Laning 101: win the first ten minutes | Deadlock Bible",
+    "author": "deadlockbible.com",
+    "url": "https://deadlockbible.com/guides/laning/",
+    "published": "2026-11-30",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 407,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_bible_guides-objectives",
+    "file": "web_bible_guides-objectives.md",
+    "kind": "written",
+    "title": "Taking objectives: Walkers, Shrines, Mid-Boss and the Patron | Deadlock Bible",
+    "author": "deadlockbible.com",
+    "url": "https://deadlockbible.com/guides/objectives/",
+    "published": "2026-11-30",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 362,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_bible_guides-souls",
+    "file": "web_bible_guides-souls.md",
+    "kind": "written",
+    "title": "Souls, the shop and item tiers | Deadlock Bible",
+    "author": "deadlockbible.com",
+    "url": "https://deadlockbible.com/guides/souls/",
+    "published": "2026-11-30",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 596,
+    "heroes": [],
+    "topics": [
+      "macro/objectives",
+      "itemization"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_bible_guides-teamfights",
+    "file": "web_bible_guides-teamfights.md",
+    "kind": "written",
+    "title": "Teamfights: roles, focus and cooldowns | Deadlock Bible",
+    "author": "deadlockbible.com",
+    "url": "https://deadlockbible.com/guides/teamfights/",
+    "published": "2026-11-30",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 248,
+    "heroes": [],
+    "topics": [
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": [
+      "short body (248 words)"
+    ]
+  },
+  {
+    "id": "web_bible_guides-wave-management",
+    "file": "web_bible_guides-wave-management.md",
+    "kind": "written",
+    "title": "Wave management: shoving, holding and timing your exit | Deadlock Bible",
+    "author": "deadlockbible.com",
+    "url": "https://deadlockbible.com/guides/wave-management/",
+    "published": "2026-11-30",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 366,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dignitas_articles-it-s-time-to-change-the-world-a-deadlock-warden-guide",
+    "file": "web_dignitas_articles-it-s-time-to-change-the-world-a-deadlock-warden-guide.md",
+    "kind": "written",
+    "title": "It’s Time to Change the World: a Deadlock Warden Guide",
+    "author": "dignitas.gg",
+    "url": "https://dignitas.gg/articles/it-s-time-to-change-the-world-a-deadlock-warden-guide",
+    "published": "2025-01-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1453,
+    "heroes": [
+      "Warden"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/warden.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-abrams-build-2026",
+    "file": "web_dodge_deadlock-news-abrams-build-2026.md",
+    "kind": "written",
+    "title": "Best Abrams Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/abrams-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1148,
+    "heroes": [
+      "Abrams"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-bebop-build-2026",
+    "file": "web_dodge_deadlock-news-bebop-build-2026.md",
+    "kind": "written",
+    "title": "Best Bebop Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/bebop-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1352,
+    "heroes": [
+      "Bebop"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/bebop.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-billy-build-2026",
+    "file": "web_dodge_deadlock-news-billy-build-2026.md",
+    "kind": "written",
+    "title": "Best Billy Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/billy-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1354,
+    "heroes": [
+      "Billy"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-calico-build-2026",
+    "file": "web_dodge_deadlock-news-calico-build-2026.md",
+    "kind": "written",
+    "title": "Best Calico Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/calico-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1427,
+    "heroes": [
+      "Calico"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-drifter-build-2026",
+    "file": "web_dodge_deadlock-news-drifter-build-2026.md",
+    "kind": "written",
+    "title": "Best Drifter Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/drifter-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1443,
+    "heroes": [
+      "Drifter"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/drifter.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-dynamo-build-2026",
+    "file": "web_dodge_deadlock-news-dynamo-build-2026.md",
+    "kind": "written",
+    "title": "Best Dynamo Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/dynamo-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1457,
+    "heroes": [
+      "Dynamo"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-graves-build-2026",
+    "file": "web_dodge_deadlock-news-graves-build-2026.md",
+    "kind": "written",
+    "title": "Best Graves Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/graves-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1522,
+    "heroes": [
+      "Graves"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-grey-talon-build-2026",
+    "file": "web_dodge_deadlock-news-grey-talon-build-2026.md",
+    "kind": "written",
+    "title": "Best Grey Talon Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/grey-talon-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1452,
+    "heroes": [
+      "Grey Talon"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-haze-build-2026",
+    "file": "web_dodge_deadlock-news-haze-build-2026.md",
+    "kind": "written",
+    "title": "Best Haze Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/haze-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1486,
+    "heroes": [
+      "Haze"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/haze.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-holliday-build-2026",
+    "file": "web_dodge_deadlock-news-holliday-build-2026.md",
+    "kind": "written",
+    "title": "Best Holliday Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/holliday-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1490,
+    "heroes": [
+      "Holliday"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-infernus-build-2026",
+    "file": "web_dodge_deadlock-news-infernus-build-2026.md",
+    "kind": "written",
+    "title": "Best Infernus Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/infernus-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1482,
+    "heroes": [
+      "Infernus"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/infernus.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-ivy-build-2026",
+    "file": "web_dodge_deadlock-news-ivy-build-2026.md",
+    "kind": "written",
+    "title": "Best Ivy Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/ivy-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1582,
+    "heroes": [
+      "Ivy"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-kelvin-build-2026",
+    "file": "web_dodge_deadlock-news-kelvin-build-2026.md",
+    "kind": "written",
+    "title": "Best Kelvin Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/kelvin-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1514,
+    "heroes": [
+      "Kelvin"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-lady-geist-build-2026",
+    "file": "web_dodge_deadlock-news-lady-geist-build-2026.md",
+    "kind": "written",
+    "title": "Best Lady Geist Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/lady-geist-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1555,
+    "heroes": [
+      "Lady Geist"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-lash-build-2026",
+    "file": "web_dodge_deadlock-news-lash-build-2026.md",
+    "kind": "written",
+    "title": "Best Lash Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/lash-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1519,
+    "heroes": [
+      "Lash"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-mcginnis-build-2026",
+    "file": "web_dodge_deadlock-news-mcginnis-build-2026.md",
+    "kind": "written",
+    "title": "Best McGinnis Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/mcginnis-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1518,
+    "heroes": [
+      "McGinnis"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-mina-build-2026",
+    "file": "web_dodge_deadlock-news-mina-build-2026.md",
+    "kind": "written",
+    "title": "Best Mina Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/mina-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1563,
+    "heroes": [
+      "Mina"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-mirage-build-2026",
+    "file": "web_dodge_deadlock-news-mirage-build-2026.md",
+    "kind": "written",
+    "title": "Best Mirage Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/mirage-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1505,
+    "heroes": [
+      "Calico",
+      "Drifter",
+      "Haze",
+      "Mirage"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-paige-build-2026",
+    "file": "web_dodge_deadlock-news-paige-build-2026.md",
+    "kind": "written",
+    "title": "Best Paige Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/paige-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1384,
+    "heroes": [
+      "Paige"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/paige.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-paradox-build-2026",
+    "file": "web_dodge_deadlock-news-paradox-build-2026.md",
+    "kind": "written",
+    "title": "Best Paradox Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/paradox-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1423,
+    "heroes": [
+      "Paradox"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-pocket-build-2026",
+    "file": "web_dodge_deadlock-news-pocket-build-2026.md",
+    "kind": "written",
+    "title": "Best Pocket Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/pocket-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1199,
+    "heroes": [
+      "Pocket"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-rem-build-2026",
+    "file": "web_dodge_deadlock-news-rem-build-2026.md",
+    "kind": "written",
+    "title": "Best Rem Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/rem-build-2026",
+    "published": "2026-03-22",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1738,
+    "heroes": [
+      "Dynamo",
+      "Ivy",
+      "Rem",
+      "Seven"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/rem.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-seven-build-2026",
+    "file": "web_dodge_deadlock-news-seven-build-2026.md",
+    "kind": "written",
+    "title": "Best Seven Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/seven-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1208,
+    "heroes": [
+      "Seven"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-shiv-build-2026",
+    "file": "web_dodge_deadlock-news-shiv-build-2026.md",
+    "kind": "written",
+    "title": "Best Shiv Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/shiv-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1467,
+    "heroes": [
+      "Shiv"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-sinclair-build-2026",
+    "file": "web_dodge_deadlock-news-sinclair-build-2026.md",
+    "kind": "written",
+    "title": "Best Sinclair Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/sinclair-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1465,
+    "heroes": [
+      "Sinclair"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-venator-build-2026",
+    "file": "web_dodge_deadlock-news-venator-build-2026.md",
+    "kind": "written",
+    "title": "Best Venator Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/venator-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1234,
+    "heroes": [
+      "Venator"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-victor-build-2026",
+    "file": "web_dodge_deadlock-news-victor-build-2026.md",
+    "kind": "written",
+    "title": "Best Victor Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/victor-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1449,
+    "heroes": [
+      "Victor"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-vindicta-build-2026",
+    "file": "web_dodge_deadlock-news-vindicta-build-2026.md",
+    "kind": "written",
+    "title": "Best Vindicta Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/vindicta-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1437,
+    "heroes": [
+      "Vindicta"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-viscous-build-2026",
+    "file": "web_dodge_deadlock-news-viscous-build-2026.md",
+    "kind": "written",
+    "title": "Best Viscous Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/viscous-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1767,
+    "heroes": [
+      "Abrams",
+      "Bebop",
+      "Haze",
+      "Infernus",
+      "Seven",
+      "Shiv",
+      "Viscous",
+      "Wraith"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-vyper-build-2026",
+    "file": "web_dodge_deadlock-news-vyper-build-2026.md",
+    "kind": "written",
+    "title": "Best Vyper Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/vyper-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1296,
+    "heroes": [
+      "Vyper"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-warden-build-2026",
+    "file": "web_dodge_deadlock-news-warden-build-2026.md",
+    "kind": "written",
+    "title": "Best Warden Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/warden-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1435,
+    "heroes": [
+      "Warden"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/warden.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-wraith-build-2026",
+    "file": "web_dodge_deadlock-news-wraith-build-2026.md",
+    "kind": "written",
+    "title": "Best Wraith Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/wraith-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1280,
+    "heroes": [
+      "Wraith"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_dodge_deadlock-news-yamato-build-2026",
+    "file": "web_dodge_deadlock-news-yamato-build-2026.md",
+    "kind": "written",
+    "title": "Best Yamato Build & Guide (2026) — Deadlock",
+    "author": "dodge.gg",
+    "url": "https://www.dodge.gg/deadlock/news/yamato-build-2026",
+    "published": "2026-03-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1457,
+    "heroes": [
+      "Yamato"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-deadlock-bebop-guide",
+    "file": "web_gamesgg_deadlock-guides-deadlock-bebop-guide.md",
+    "kind": "written",
+    "title": "Deadlock Bebop Guide: Best Items, Synergies, and Counters",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/deadlock-bebop-guide/",
+    "published": "2026-10-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1402,
+    "heroes": [
+      "Bebop",
+      "Dynamo",
+      "Haze",
+      "Kelvin",
+      "Seven",
+      "Solomon"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/bebop.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-deadlock-drifter-guide",
+    "file": "web_gamesgg_deadlock-guides-deadlock-drifter-guide.md",
+    "kind": "written",
+    "title": "Deadlock Drifter Guide: Best Builds, Abilities & Matchups",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/deadlock-drifter-guide/",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2395,
+    "heroes": [
+      "Abrams",
+      "Billy",
+      "Drifter",
+      "Graves",
+      "Holliday",
+      "Infernus",
+      "Lash",
+      "Mina",
+      "Mirage",
+      "Mo & Krill",
+      "Paige",
+      "Paradox",
+      "Rat King",
+      "Rem",
+      "Seven",
+      "Shiv",
+      "The Doorman",
+      "Vyper",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "counter-buying",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/drifter.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-deadlock-guide-mastering-rem",
+    "file": "web_gamesgg_deadlock-guides-deadlock-guide-mastering-rem.md",
+    "kind": "written",
+    "title": "Rem Guide: Best Builds, Abilities & Tips for Deadlock Support",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/deadlock-guide-mastering-rem/",
+    "published": "2026-11-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2400,
+    "heroes": [
+      "Rem"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/rem.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-deadlock-haze-guide",
+    "file": "web_gamesgg_deadlock-guides-deadlock-haze-guide.md",
+    "kind": "written",
+    "title": "Deadlock Haze Guide: Best Build, Abilities & Counters",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/deadlock-haze-guide/",
+    "published": "2026-10-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2310,
+    "heroes": [
+      "Haze",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/haze.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-deadlock-paige-hero-guide",
+    "file": "web_gamesgg_deadlock-guides-deadlock-paige-hero-guide.md",
+    "kind": "written",
+    "title": "Deadlock Paige Hero Guide: Best Builds, Abilities, and Tips",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/deadlock-paige-hero-guide/",
+    "published": "2026-10-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2019,
+    "heroes": [
+      "Paige",
+      "Rat King"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/paige.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-deadlock-rat-king-guide",
+    "file": "web_gamesgg_deadlock-guides-deadlock-rat-king-guide.md",
+    "kind": "written",
+    "title": "Deadlock Rat King Guide: Best Build, Abilities & Tips",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/deadlock-rat-king-guide/",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2342,
+    "heroes": [
+      "Rat King"
+    ],
+    "topics": [
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/rat-king.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-infernus-deadlock-guide-abilities-upgrades-best-items",
+    "file": "web_gamesgg_deadlock-guides-infernus-deadlock-guide-abilities-upgrades-best-items.md",
+    "kind": "written",
+    "title": "Infernus Deadlock Guide: Abilities, Upgrades and Best Items",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/infernus-deadlock-guide-abilities-upgrades-best-items/",
+    "published": "2026-12-01",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 986,
+    "heroes": [
+      "Infernus"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/infernus.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_gamesgg_deadlock-guides-warden-deadlock-guide-abilities-upgrades-best-items",
+    "file": "web_gamesgg_deadlock-guides-warden-deadlock-guide-abilities-upgrades-best-items.md",
+    "kind": "written",
+    "title": "Warden Deadlock Guide: Abilities, Upgrades and Best Items",
+    "author": "games.gg",
+    "url": "https://games.gg/deadlock/guides/warden-deadlock-guide-abilities-upgrades-best-items/",
+    "published": "2026-12-01",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1044,
+    "heroes": [
+      "Warden"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/warden.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "web_powerup_2026-10-08-deadlock-rat-king-guide-best-build-abilities-tips-and-more",
+    "file": "web_powerup_2026-10-08-deadlock-rat-king-guide-best-build-abilities-tips-and-more.md",
+    "kind": "written",
+    "title": "Deadlock Rat King Guide: Best Build, Abilities, Tips and More - Power Up Gaming",
+    "author": "powerupgaming.co.uk",
+    "url": "https://powerupgaming.co.uk/2026/10/08/deadlock-rat-king-guide-best-build-abilities-tips-and-more/",
+    "published": "2026-10-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2272,
+    "heroes": [
+      "Rat King"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/rat-king.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_-15uvr9T5f0",
+    "file": "yt_-15uvr9T5f0.md",
+    "kind": "video",
+    "title": "I Tried Hybrid Mo & Krill in Eternus... It's Meta",
+    "author": "Adam",
+    "url": "https://www.youtube.com/watch?v=-15uvr9T5f0",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 1221,
+    "heroes": [
+      "Paige"
+    ],
+    "topics": [
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_-KOAn9KF2ls",
+    "file": "yt_-KOAn9KF2ls.md",
+    "kind": "video",
+    "title": "Explaining The Most Over & Under Statted Items | Eternus Deadlock Guide",
+    "author": "Midknight",
+    "url": "https://www.youtube.com/watch?v=-KOAn9KF2ls",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 2096,
+    "heroes": [
+      "Viscous"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_-k9wju_Q_pA",
+    "file": "yt_-k9wju_Q_pA.md",
+    "kind": "video",
+    "title": "How I'd Reach Top 5% If I Started Deadlock Today",
+    "author": "MikeSwift",
+    "url": "https://www.youtube.com/watch?v=-k9wju_Q_pA",
+    "published": "2026-12-06",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Top 5% (from title)",
+    "patch_era": "post",
+    "words": 5175,
+    "heroes": [
+      "Abrams",
+      "Haze",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_-lEyasEsFZg",
+    "file": "yt_-lEyasEsFZg.md",
+    "kind": "video",
+    "title": "NUNCA MAIS SOFRA NO DEADLOCK! COUNTER DE TODOS OS HERÓIS ATRAVÉS DE ITENS",
+    "author": "Xhitoman",
+    "url": "https://www.youtube.com/watch?v=-lEyasEsFZg",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 8211,
+    "heroes": [
+      "Abrams",
+      "Apollo",
+      "Baba",
+      "Bebop",
+      "Billy",
+      "Calico",
+      "Celeste",
+      "Deadman Danny",
+      "Drifter",
+      "Graves",
+      "Lady Geist",
+      "Mirage",
+      "Paige",
+      "Pocket",
+      "Seven",
+      "Solomon",
+      "Victor",
+      "Vindicta",
+      "Violet",
+      "Viscous",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_10KR0H9Ef8g",
+    "file": "yt_10KR0H9Ef8g.md",
+    "kind": "video",
+    "title": "Top 1 de Rat King te Enseña a Jugarlo como un PRO",
+    "author": "Vezdav",
+    "url": "https://www.youtube.com/watch?v=10KR0H9Ef8g",
+    "published": "2026-11-15",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Top 1 (from title)",
+    "patch_era": "pre",
+    "words": 2622,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_1pnA523Or_w",
+    "file": "yt_1pnA523Or_w.md",
+    "kind": "video",
+    "title": "VENATOR FULL GAMEPLAY - Every Decision Explained | Deadlock",
+    "author": "BasimZB",
+    "url": "https://www.youtube.com/watch?v=1pnA523Or_w",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 4467,
+    "heroes": [
+      "Nurse Harrow",
+      "Paige",
+      "Shiv",
+      "Venator"
+    ],
+    "topics": [
+      "macro/objectives",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_2nnVJR_gCqM",
+    "file": "yt_2nnVJR_gCqM.md",
+    "kind": "video",
+    "title": "The *NEW* COMPLETE DEADLOCK Macro Guide - Everything you NEED to Know to DOMINATE Every Phase",
+    "author": "Paz",
+    "url": "https://www.youtube.com/watch?v=2nnVJR_gCqM",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 11553,
+    "heroes": [
+      "Viscous",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_30lXEC9NgJ8",
+    "file": "yt_30lXEC9NgJ8.md",
+    "kind": "video",
+    "title": "12 Eternus PICK their Abilities (New Patch)",
+    "author": "GlutenSnake",
+    "url": "https://www.youtube.com/watch?v=30lXEC9NgJ8",
+    "published": "2026-11-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 8625,
+    "heroes": [
+      "Abrams",
+      "Billy",
+      "Deadman Danny",
+      "Dynamo",
+      "Kelvin",
+      "Lash",
+      "Nurse Harrow",
+      "Paradox",
+      "Rat King",
+      "Solomon",
+      "Venator",
+      "Violet",
+      "Warden"
+    ],
+    "topics": [
+      "macro/objectives",
+      "team fights",
+      "patch review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_3dmdfiTiuKI",
+    "file": "yt_3dmdfiTiuKI.md",
+    "kind": "video",
+    "title": "HOW THE RANK 1 ABRAMS DROPS A 24 KILL GAME IN ETERNUS",
+    "author": "Adam",
+    "url": "https://www.youtube.com/watch?v=3dmdfiTiuKI",
+    "published": "2026-11-17",
+    "fetched": "2026-12-12",
+    "claimed_rank": "RANK 1 (from title)",
+    "patch_era": "pre",
+    "words": 1553,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_3k2qqBts5X0",
+    "file": "yt_3k2qqBts5X0.md",
+    "kind": "video",
+    "title": "Into the mind of an Eternus Calico",
+    "author": "Deathy",
+    "url": "https://www.youtube.com/watch?v=3k2qqBts5X0",
+    "published": null,
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus Calico (from title)",
+    "patch_era": "unknown",
+    "words": 8977,
+    "heroes": [
+      "Billy",
+      "Calico",
+      "Drifter",
+      "Graves",
+      "Ivy",
+      "Lash",
+      "Seven",
+      "Shiv",
+      "Venator",
+      "Vindicta",
+      "Yamato"
+    ],
+    "topics": [
+      "macro/objectives",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/calico.md",
+      "heroes/victor.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": [
+      "no publish date"
+    ]
+  },
+  {
+    "id": "yt_3vrr5wzCAbQ",
+    "file": "yt_3vrr5wzCAbQ.md",
+    "kind": "video",
+    "title": "When Items are Strongest | Eternus Deadlock Guide",
+    "author": "Midknight",
+    "url": "https://www.youtube.com/watch?v=3vrr5wzCAbQ",
+    "published": "2026-12-01",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 1739,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_5b_dVRfGRY8",
+    "file": "yt_5b_dVRfGRY8.md",
+    "kind": "video",
+    "title": "Rank #1 Apollo Eternus Guide EP3: Master Apollo's Macro",
+    "author": "Cac2510_ Deadlock",
+    "url": "https://www.youtube.com/watch?v=5b_dVRfGRY8",
+    "published": "2026-11-22",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Rank #1 Apollo (from title)",
+    "patch_era": "pre",
+    "words": 5823,
+    "heroes": [
+      "Abrams",
+      "Apollo",
+      "Billy",
+      "Ivy",
+      "Kelvin",
+      "Mina",
+      "Paige",
+      "Paradox",
+      "Venator",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/apollo.md",
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_5ibzcDgz_bI",
+    "file": "yt_5ibzcDgz_bI.md",
+    "kind": "video",
+    "title": "ZERGGY DOMINATES AS MIRAGE ON NEW MAP | DEADLOCK ETERNUS RANKED",
+    "author": "Cursed Apple POVs",
+    "url": "https://www.youtube.com/watch?v=5ibzcDgz_bI",
+    "published": "2026-10-07",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus ranked match VOD (from title)",
+    "patch_era": "pre",
+    "words": 4386,
+    "heroes": [
+      "Graves",
+      "Ivy",
+      "Mirage",
+      "Rat King",
+      "Rem",
+      "Solomon",
+      "Victor",
+      "Yamato"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/mirage.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_5zE-xoimj8g",
+    "file": "yt_5zE-xoimj8g.md",
+    "kind": "video",
+    "title": "Holiday is Secretly Strong in Deadlock..  (Full Commentary)",
+    "author": "Midlock",
+    "url": "https://www.youtube.com/watch?v=5zE-xoimj8g",
+    "published": "2026-05-18",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 4153,
+    "heroes": [
+      "Billy",
+      "Drifter",
+      "Graves",
+      "Holliday",
+      "Lash",
+      "McGinnis",
+      "Seven",
+      "Sinclair",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "heroes/holliday.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_6QUckxgfuzw",
+    "file": "yt_6QUckxgfuzw.md",
+    "kind": "video",
+    "title": "I Got Coached by the Deathy #1 Lash",
+    "author": "Masayoshi 2",
+    "url": "https://www.youtube.com/watch?v=6QUckxgfuzw",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": "#1 Lash (from title)",
+    "patch_era": "post",
+    "words": 9953,
+    "heroes": [
+      "Abrams",
+      "Dynamo",
+      "Grey Talon",
+      "Lash",
+      "Mina",
+      "Shiv",
+      "Vindicta"
+    ],
+    "topics": [
+      "itemization",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_6mWQhT7YkTY",
+    "file": "yt_6mWQhT7YkTY.md",
+    "kind": "video",
+    "title": "The Rem Build That BOOSTED My Win Rate | Deadlock",
+    "author": "Not Pine Tree",
+    "url": "https://www.youtube.com/watch?v=6mWQhT7YkTY",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1544,
+    "heroes": [
+      "Apollo",
+      "Dynamo",
+      "Rem"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_7LJTu0xNcIw",
+    "file": "yt_7LJTu0xNcIw.md",
+    "kind": "video",
+    "title": "STOP Copying! START learning! - Deadlock Build Making Guide (beginner friendly)",
+    "author": "WhichWireDL",
+    "url": "https://www.youtube.com/watch?v=7LJTu0xNcIw",
+    "published": "2026-12-06",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 6176,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_7Q5GSaFP0Wo",
+    "file": "yt_7Q5GSaFP0Wo.md",
+    "kind": "video",
+    "title": "Deadlock Economy Guide: Don't Kill Your Way to the Top",
+    "author": "B3C",
+    "url": "https://www.youtube.com/watch?v=7Q5GSaFP0Wo",
+    "published": "2026-11-19",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1295,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_7zxDcfTBLOI",
+    "file": "yt_7zxDcfTBLOI.md",
+    "kind": "video",
+    "title": "ВОТ ТАК НУЖНО АПАТЬ РАНГ на САППОРТЕ 😎 HOOT REM DEADLOCK",
+    "author": "Deadlock Aura 2bStron9er",
+    "url": "https://www.youtube.com/watch?v=7zxDcfTBLOI",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 7148,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_AJzcfGaYM_U",
+    "file": "yt_AJzcfGaYM_U.md",
+    "kind": "video",
+    "title": "The Dewamoon Macro Rant Incident",
+    "author": "dew",
+    "url": "https://www.youtube.com/watch?v=AJzcfGaYM_U",
+    "published": "2026-12-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": "not stated by author (channel dew)",
+    "patch_era": "post",
+    "words": 6964,
+    "heroes": [
+      "Apollo",
+      "Dynamo",
+      "Mina",
+      "Paradox",
+      "Venator",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "heroes/apollo.md",
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_AV-XutD2kfE",
+    "file": "yt_AV-XutD2kfE.md",
+    "kind": "video",
+    "title": "How to Lane Phase like an Eternus Celeste | Deadlock guide",
+    "author": "pot_dl",
+    "url": "https://www.youtube.com/watch?v=AV-XutD2kfE",
+    "published": "2026-11-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 5821,
+    "heroes": [
+      "Baba",
+      "Celeste"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_C3yn9SdVHZ8",
+    "file": "yt_C3yn9SdVHZ8.md",
+    "kind": "video",
+    "title": "1 Counter For EVERY Deadlock Hero",
+    "author": "AndrewChicken",
+    "url": "https://www.youtube.com/watch?v=C3yn9SdVHZ8",
+    "published": "2026-11-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "not stated (aimed at beginner/intermediate)",
+    "patch_era": "pre",
+    "words": 5949,
+    "heroes": [
+      "Abrams",
+      "Apollo",
+      "Baba",
+      "Calico",
+      "Deadman Danny",
+      "Dynamo",
+      "Infernus",
+      "Mina",
+      "Mirage",
+      "Pocket",
+      "Rat King",
+      "Warden"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_Cw9C_NjaWPE",
+    "file": "yt_Cw9C_NjaWPE.md",
+    "kind": "video",
+    "title": "Everyone is building Bebop WRONG!",
+    "author": "Rgpenguin",
+    "url": "https://www.youtube.com/watch?v=Cw9C_NjaWPE",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 8363,
+    "heroes": [
+      "Billy",
+      "Ivy",
+      "Mina",
+      "Mirage",
+      "Pocket",
+      "Shiv",
+      "Yamato"
+    ],
+    "topics": [
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_DLZ3Lg5a--s",
+    "file": "yt_DLZ3Lg5a--s.md",
+    "kind": "video",
+    "title": "Why You Keep Losing Late Game in Deadlock",
+    "author": "MOBA Joba",
+    "url": "https://www.youtube.com/watch?v=DLZ3Lg5a--s",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1090,
+    "heroes": [],
+    "topics": [
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_Dd9EG1Zn1U8",
+    "file": "yt_Dd9EG1Zn1U8.md",
+    "kind": "video",
+    "title": "This Is How The New Meta Works",
+    "author": "HERESY",
+    "url": "https://www.youtube.com/watch?v=Dd9EG1Zn1U8",
+    "published": "2026-12-01",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5130,
+    "heroes": [
+      "Calico",
+      "Haze",
+      "Rat King",
+      "Rem",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_ErBp-9ejeMQ",
+    "file": "yt_ErBp-9ejeMQ.md",
+    "kind": "video",
+    "title": "Discussing macro and micro - Eternus commentated gameplay breakdown",
+    "author": "AShires",
+    "url": "https://www.youtube.com/watch?v=ErBp-9ejeMQ",
+    "published": "2026-10-20",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 6762,
+    "heroes": [
+      "Baba",
+      "Infernus",
+      "Lash",
+      "Mirage",
+      "Rat King",
+      "Rem",
+      "Silver",
+      "Silver (Transformed)",
+      "Vindicta"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_FacOeXFs3qU",
+    "file": "yt_FacOeXFs3qU.md",
+    "kind": "video",
+    "title": "Max Glass Cannon Stacks on Warden is INSANE in Deadlock",
+    "author": "Zylbrad",
+    "url": "https://www.youtube.com/watch?v=FacOeXFs3qU",
+    "published": "2026-11-29",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 4777,
+    "heroes": [
+      "Warden"
+    ],
+    "topics": [],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_Fjj10RrvaJM",
+    "file": "yt_Fjj10RrvaJM.md",
+    "kind": "video",
+    "title": "Play Ivy like an Eternus - Rank 1 Ivy Spirit and Support guide",
+    "author": "AShires",
+    "url": "https://www.youtube.com/watch?v=Fjj10RrvaJM",
+    "published": "2026-08-07",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Rank 1 Ivy / Eternus 6 (from title/description)",
+    "patch_era": "pre",
+    "words": 5587,
+    "heroes": [
+      "Ivy"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/ivy.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_GIRquG8svd8",
+    "file": "yt_GIRquG8svd8.md",
+    "kind": "video",
+    "title": "THE MELEE PROBLEM | Deadlock",
+    "author": "Melee Infernus",
+    "url": "https://www.youtube.com/watch?v=GIRquG8svd8",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "top 0 (from description)",
+    "patch_era": "post",
+    "words": 3202,
+    "heroes": [
+      "Billy",
+      "Calico",
+      "Drifter",
+      "Viscous"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_GdJj4eTx-4I",
+    "file": "yt_GdJj4eTx-4I.md",
+    "kind": "video",
+    "title": "Stopping Deadlock's Serial Splitpusher (⁨@BrooberGaming⁩ )",
+    "author": "Joechuck",
+    "url": "https://www.youtube.com/watch?v=GdJj4eTx-4I",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2236,
+    "heroes": [
+      "Billy",
+      "Graves",
+      "Vyper",
+      "Wraith"
+    ],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_J_4lqe2WleQ",
+    "file": "yt_J_4lqe2WleQ.md",
+    "kind": "video",
+    "title": "STOP FIGHTING LIKE THIS | CELESTE COACHING (DEADLOCK)",
+    "author": "pot_dl",
+    "url": "https://www.youtube.com/watch?v=J_4lqe2WleQ",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 7295,
+    "heroes": [
+      "Celeste",
+      "Haze",
+      "Ivy",
+      "Kelvin",
+      "Paradox",
+      "Victor",
+      "Yamato"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_KX5pU9tOuwQ",
+    "file": "yt_KX5pU9tOuwQ.md",
+    "kind": "video",
+    "title": "An Eternus Guide to Counter Buying",
+    "author": "GuyWitaMustache",
+    "url": "https://www.youtube.com/watch?v=KX5pU9tOuwQ",
+    "published": "2026-10-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 3147,
+    "heroes": [],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "counter-buying",
+      "team fights"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_KjiN-iYmzuc",
+    "file": "yt_KjiN-iYmzuc.md",
+    "kind": "video",
+    "title": "Deadlock Victor 70% Winrate Gameplay Breakdown | Educational Gameplay Commentary",
+    "author": "FiveKWatts",
+    "url": "https://www.youtube.com/watch?v=KjiN-iYmzuc",
+    "published": "2026-09-22",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 8221,
+    "heroes": [
+      "Drifter",
+      "Haze",
+      "Ivy",
+      "Lash",
+      "Pocket",
+      "Sinclair",
+      "Victor",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "heroes/victor.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_L1ExvVbMWKU",
+    "file": "yt_L1ExvVbMWKU.md",
+    "kind": "video",
+    "title": "SCALING META = SEVEN META | Deadlock",
+    "author": "Parzelion",
+    "url": "https://www.youtube.com/watch?v=L1ExvVbMWKU",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from description)",
+    "patch_era": "pre",
+    "words": 2154,
+    "heroes": [
+      "Abrams",
+      "Billy",
+      "Wraith"
+    ],
+    "topics": [
+      "team fights",
+      "patch review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_MQhxKCADVjE",
+    "file": "yt_MQhxKCADVjE.md",
+    "kind": "video",
+    "title": "SAVING WRAITH'S EARLY GAME | Deadlock",
+    "author": "Parzelion",
+    "url": "https://www.youtube.com/watch?v=MQhxKCADVjE",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2057,
+    "heroes": [],
+    "topics": [
+      "farming",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_MRKAc138ry8",
+    "file": "yt_MRKAc138ry8.md",
+    "kind": "video",
+    "title": "Do Deadlock Builds Actually Matter?",
+    "author": "lukas",
+    "url": "https://www.youtube.com/watch?v=MRKAc138ry8",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2042,
+    "heroes": [
+      "Baba",
+      "Ivy",
+      "Mina",
+      "Venator"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_Mb5HddaRRxU",
+    "file": "yt_Mb5HddaRRxU.md",
+    "kind": "video",
+    "title": "This CLASSIC Graves Build got a BIG Update",
+    "author": "SpookiShow",
+    "url": "https://www.youtube.com/watch?v=Mb5HddaRRxU",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 9309,
+    "heroes": [
+      "Billy",
+      "Graves",
+      "Rem"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_NNbrCxDiS4o",
+    "file": "yt_NNbrCxDiS4o.md",
+    "kind": "video",
+    "title": "Do This Every 30 Seconds and You'll Out Farm Everyone",
+    "author": "Shotty",
+    "url": "https://www.youtube.com/watch?v=NNbrCxDiS4o",
+    "published": "2026-11-17",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 3910,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_Ne2dXJbxWD8",
+    "file": "yt_Ne2dXJbxWD8.md",
+    "kind": "video",
+    "title": "Paige Support Build With Max Active Slots Is Wild",
+    "author": "Incon",
+    "url": "https://www.youtube.com/watch?v=Ne2dXJbxWD8",
+    "published": "2026-11-19",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2285,
+    "heroes": [
+      "Billy",
+      "Deadman Danny",
+      "Drifter",
+      "Graves",
+      "Paige",
+      "Warden",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_OEOsUnyB0C0",
+    "file": "yt_OEOsUnyB0C0.md",
+    "kind": "video",
+    "title": "LOMEIN DOMINATES WITH HOLLIDAY | DEADLOCK",
+    "author": "Deadlock The Goat",
+    "url": "https://www.youtube.com/watch?v=OEOsUnyB0C0",
+    "published": null,
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "unknown",
+    "words": 2069,
+    "heroes": [
+      "Baba",
+      "Drifter"
+    ],
+    "topics": [
+      "macro/objectives",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/holliday.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": [
+      "no publish date"
+    ]
+  },
+  {
+    "id": "yt_OjS5-QKQJAY",
+    "file": "yt_OjS5-QKQJAY.md",
+    "kind": "video",
+    "title": "The Most Flawless Rem Game You’ll Ever See (DEADLOCK)",
+    "author": "Jamesey",
+    "url": "https://www.youtube.com/watch?v=OjS5-QKQJAY",
+    "published": "2026-11-20",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1387,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_QIy7P1Y4jOI",
+    "file": "yt_QIy7P1Y4jOI.md",
+    "kind": "video",
+    "title": "Enough Macro To Escape Deadlock Elo Hell If You Listen.",
+    "author": "Ecoest",
+    "url": "https://www.youtube.com/watch?v=QIy7P1Y4jOI",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 6075,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_QpUUlNRkZMM",
+    "file": "yt_QpUUlNRkZMM.md",
+    "kind": "video",
+    "title": "The Only Spirit Ivy Guide you need to CLIMB In Deadlock",
+    "author": "Dreamer - Deadlock",
+    "url": "https://www.youtube.com/watch?v=QpUUlNRkZMM",
+    "published": "2026-11-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 11573,
+    "heroes": [
+      "Drifter",
+      "Ivy",
+      "Lash",
+      "Pocket",
+      "Venator",
+      "Victor",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_QyTYqL7dbdI",
+    "file": "yt_QyTYqL7dbdI.md",
+    "kind": "video",
+    "title": "VOD Reviewing my Viewers Episode 1 ! Beginner Macro Guide",
+    "author": "Tangerine",
+    "url": "https://www.youtube.com/watch?v=QyTYqL7dbdI",
+    "published": "2026-11-19",
+    "fetched": "2026-12-12",
+    "claimed_rank": "eternus (from description)",
+    "patch_era": "pre",
+    "words": 10023,
+    "heroes": [
+      "Bebop",
+      "Billy",
+      "Mina",
+      "Paradox",
+      "Silver",
+      "Silver (Transformed)"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights",
+      "coaching/VOD review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_RBHxNcSuyew",
+    "file": "yt_RBHxNcSuyew.md",
+    "kind": "video",
+    "title": "How I Take Control Of High Elo Games With Mirage",
+    "author": "connorDMG",
+    "url": "https://www.youtube.com/watch?v=RBHxNcSuyew",
+    "published": "2026-12-06",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from description)",
+    "patch_era": "post",
+    "words": 1474,
+    "heroes": [
+      "Mirage"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_Re9kWOCJXMY",
+    "file": "yt_Re9kWOCJXMY.md",
+    "kind": "video",
+    "title": "An e6's guide to counterbuying versus each character",
+    "author": "AShires",
+    "url": "https://www.youtube.com/watch?v=Re9kWOCJXMY",
+    "published": "2026-07-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus 6 (from title)",
+    "patch_era": "pre",
+    "words": 4667,
+    "heroes": [
+      "Abrams",
+      "Celeste",
+      "Graves",
+      "Haze",
+      "Ivy",
+      "Kelvin",
+      "Lash",
+      "Silver",
+      "Silver (Transformed)",
+      "Vindicta",
+      "Vyper",
+      "Warden",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_SUuRYHAINtI",
+    "file": "yt_SUuRYHAINtI.md",
+    "kind": "video",
+    "title": "The *NEW* COMPLETE DEADLOCK Lane Guide - Everything you NEED to Know to DOMINATE The Laning Phase",
+    "author": "Paz",
+    "url": "https://www.youtube.com/watch?v=SUuRYHAINtI",
+    "published": "2026-11-06",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 6780,
+    "heroes": [
+      "Celeste",
+      "Lash",
+      "Mina"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "heroes/apollo.md",
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_SaWE1oSOQwE",
+    "file": "yt_SaWE1oSOQwE.md",
+    "kind": "video",
+    "title": "Deadlock Spirit Victor how to keep your lead | Educational Gameplay Commentary",
+    "author": "FiveKWatts",
+    "url": "https://www.youtube.com/watch?v=SaWE1oSOQwE",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 8325,
+    "heroes": [
+      "Grey Talon",
+      "Haze",
+      "Lash",
+      "Mina",
+      "Mirage",
+      "Seven",
+      "Silver",
+      "Silver (Transformed)",
+      "The Doorman",
+      "Victor",
+      "Vindicta",
+      "Vyper"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_SntfDJYhb5Y",
+    "file": "yt_SntfDJYhb5Y.md",
+    "kind": "video",
+    "title": "ANYONE Can Hit ETERNUS (And Here's How) | Deadlock",
+    "author": "ftFades",
+    "url": "https://www.youtube.com/watch?v=SntfDJYhb5Y",
+    "published": "2026-11-29",
+    "fetched": "2026-12-12",
+    "claimed_rank": "ETERNUS (from title)",
+    "patch_era": "post",
+    "words": 5354,
+    "heroes": [
+      "Billy",
+      "Ivy",
+      "Mirage",
+      "Shiv",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_TS8dnbUZlV8",
+    "file": "yt_TS8dnbUZlV8.md",
+    "kind": "video",
+    "title": "I Spent 10 Hours Learning The RAT KING on Deadlock (New BEST Tank) - The Ultimate Guide to Rat King!",
+    "author": "Prez",
+    "url": "https://www.youtube.com/watch?v=TS8dnbUZlV8",
+    "published": "2026-10-04",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 3858,
+    "heroes": [
+      "Rat King",
+      "Vyper"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_TqcFz63lRVE",
+    "file": "yt_TqcFz63lRVE.md",
+    "kind": "video",
+    "title": "I focused on ONLY farming for 10 games straight... Here's what I learnt",
+    "author": "Danscara",
+    "url": "https://www.youtube.com/watch?v=TqcFz63lRVE",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 5136,
+    "heroes": [
+      "Abrams",
+      "Celeste",
+      "Mina",
+      "Seven",
+      "Venator",
+      "Victor",
+      "Warden",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_UDgvtNz5TdU",
+    "file": "yt_UDgvtNz5TdU.md",
+    "kind": "video",
+    "title": "Deadlock's Best Gun Item Lost Its Damage and Still Wins",
+    "author": "Hitscan",
+    "url": "https://www.youtube.com/watch?v=UDgvtNz5TdU",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1946,
+    "heroes": [],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_UcfJFweSrWo",
+    "file": "yt_UcfJFweSrWo.md",
+    "kind": "video",
+    "title": "Give me 29 Minutes, You'll Outscale Everyone",
+    "author": "Rgpenguin",
+    "url": "https://www.youtube.com/watch?v=UcfJFweSrWo",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 6205,
+    "heroes": [
+      "Haze",
+      "Infernus",
+      "Lady Geist",
+      "Lash",
+      "Paradox",
+      "Seven",
+      "Victor",
+      "Wraith"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_VEw--wlarxM",
+    "file": "yt_VEw--wlarxM.md",
+    "kind": "video",
+    "title": "Pros are ABUSING This ILLEGAL Warden Build...",
+    "author": "Teetwo - Deadlock",
+    "url": "https://www.youtube.com/watch?v=VEw--wlarxM",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2937,
+    "heroes": [
+      "Abrams",
+      "Drifter",
+      "Lady Geist",
+      "Mina",
+      "Paige",
+      "Solomon",
+      "Venator",
+      "Warden"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_W22HGdxs47I",
+    "file": "yt_W22HGdxs47I.md",
+    "kind": "video",
+    "title": "Rank #1 Player Teaches You When To Fight or Farm",
+    "author": "AVG",
+    "url": "https://www.youtube.com/watch?v=W22HGdxs47I",
+    "published": "2026-10-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Rank #1 (from title)",
+    "patch_era": "pre",
+    "words": 12281,
+    "heroes": [
+      "Abrams",
+      "Bebop",
+      "Calico",
+      "Celeste",
+      "Drifter",
+      "Graves",
+      "Mina",
+      "Paradox",
+      "Venator",
+      "Vindicta",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_WX-j7kwZtEk",
+    "file": "yt_WX-j7kwZtEk.md",
+    "kind": "video",
+    "title": "I Got Coached in Deadlock 📝",
+    "author": "Gamin4Hope",
+    "url": "https://www.youtube.com/watch?v=WX-j7kwZtEk",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from description)",
+    "patch_era": "post",
+    "words": 5643,
+    "heroes": [
+      "Haze",
+      "Holliday",
+      "Solomon"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_Wc1Se8e2gzU",
+    "file": "yt_Wc1Se8e2gzU.md",
+    "kind": "video",
+    "title": "How to Play RATKING like a ETERNUS | Full Guide + Gameplay",
+    "author": "Piggy",
+    "url": "https://www.youtube.com/watch?v=Wc1Se8e2gzU",
+    "published": "2026-10-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "ETERNUS (from title)",
+    "patch_era": "pre",
+    "words": 5586,
+    "heroes": [
+      "Drifter",
+      "Rat King",
+      "Sinclair",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_X5KmzW3tbYI",
+    "file": "yt_X5KmzW3tbYI.md",
+    "kind": "video",
+    "title": "The OFFICIAL Deadlock Counter Guide (2026) - EVERY Single Character Explained",
+    "author": "Paz",
+    "url": "https://www.youtube.com/watch?v=X5KmzW3tbYI",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 18963,
+    "heroes": [
+      "Abrams",
+      "Apollo",
+      "Baba",
+      "Billy",
+      "Calico",
+      "Celeste",
+      "Deadman Danny",
+      "Drifter",
+      "Dynamo",
+      "Graves",
+      "Grey Talon",
+      "Haze",
+      "Holliday",
+      "Ivy",
+      "Kelvin",
+      "Lash",
+      "Mina",
+      "Mirage",
+      "Mo & Krill",
+      "Nurse Harrow",
+      "Paige",
+      "Paradox",
+      "Pocket",
+      "Rem",
+      "Seven",
+      "Shiv",
+      "Silver",
+      "Silver (Transformed)",
+      "Sinclair",
+      "Solomon",
+      "The Doorman",
+      "Victor",
+      "Vindicta",
+      "Violet",
+      "Viscous",
+      "Vyper",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_YUPVyxAro2Q",
+    "file": "yt_YUPVyxAro2Q.md",
+    "kind": "video",
+    "title": "Why You Keep Losing Games You Should Have Won",
+    "author": "DuckFilms",
+    "url": "https://www.youtube.com/watch?v=YUPVyxAro2Q",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 3884,
+    "heroes": [
+      "Lash",
+      "Seven",
+      "Sinclair"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_YYt-cIIJ8Tc",
+    "file": "yt_YYt-cIIJ8Tc.md",
+    "kind": "video",
+    "title": "DEADLOCK - Rank One Celeste Guide (ft. pinnkpawz)",
+    "author": "astrui",
+    "url": "https://www.youtube.com/watch?v=YYt-cIIJ8Tc",
+    "published": "2026-08-18",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Rank One Celeste (from title)",
+    "patch_era": "pre",
+    "words": 1376,
+    "heroes": [
+      "Celeste"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [
+      "heroes/celeste.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_YinpOpNjpLg",
+    "file": "yt_YinpOpNjpLg.md",
+    "kind": "video",
+    "title": "An Eternus' Guide to \"Optional\" Items",
+    "author": "HERESY",
+    "url": "https://www.youtube.com/watch?v=YinpOpNjpLg",
+    "published": "2026-09-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": "eternus (from title/description)",
+    "patch_era": "pre",
+    "words": 2732,
+    "heroes": [
+      "Dynamo",
+      "Wraith"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_YpjZEX3cLDU",
+    "file": "yt_YpjZEX3cLDU.md",
+    "kind": "video",
+    "title": "I Found Deadlock's SECRET Comeback Code",
+    "author": "GlutenSnake",
+    "url": "https://www.youtube.com/watch?v=YpjZEX3cLDU",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2063,
+    "heroes": [],
+    "topics": [
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_Zb-iXFxVPMg",
+    "file": "yt_Zb-iXFxVPMg.md",
+    "kind": "video",
+    "title": "This Is How The Rank 1 Haze Takes Over A Lobby",
+    "author": "Renon",
+    "url": "https://www.youtube.com/watch?v=Zb-iXFxVPMg",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Rank 1 (from title)",
+    "patch_era": "post",
+    "words": 2557,
+    "heroes": [
+      "Kelvin",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_Zb82rYYumbY_counter_buying",
+    "file": "legacy/yt_Zb82rYYumbY_counter_buying.txt",
+    "kind": "video",
+    "title": null,
+    "author": null,
+    "url": "https://www.youtube.com/watch?v=Zb82rYYumbY",
+    "published": null,
+    "fetched": null,
+    "claimed_rank": null,
+    "patch_era": "unknown",
+    "words": 3724,
+    "heroes": [
+      "Abrams",
+      "Bebop",
+      "Deadman Danny",
+      "Drifter",
+      "Haze",
+      "Kelvin",
+      "Mo & Krill",
+      "Paradox",
+      "Seven",
+      "Viscous"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md"
+    ],
+    "problems": [
+      "no header block (id and link from filename only)",
+      "no publish date",
+      "no title"
+    ]
+  },
+  {
+    "id": "yt_ZuDZghmBX54",
+    "file": "yt_ZuDZghmBX54.md",
+    "kind": "video",
+    "title": "INFERNUS FULL GAMEPLAY – Every Decision Explained | Deadlock",
+    "author": "BasimZB",
+    "url": "https://www.youtube.com/watch?v=ZuDZghmBX54",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5473,
+    "heroes": [
+      "Apollo",
+      "Graves"
+    ],
+    "topics": [
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt__s2FMTkSHfA",
+    "file": "yt__s2FMTkSHfA.md",
+    "kind": "video",
+    "title": "Just Buy Spellbreaker...",
+    "author": "October",
+    "url": "https://www.youtube.com/watch?v=_s2FMTkSHfA",
+    "published": "2026-11-23",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 6443,
+    "heroes": [
+      "Celeste",
+      "Dynamo",
+      "Graves",
+      "Lady Geist",
+      "Paradox",
+      "Victor",
+      "Vindicta",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization",
+      "patch review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt__vn3iy98W3Q",
+    "file": "yt__vn3iy98W3Q.md",
+    "kind": "video",
+    "title": "Bad Rotations Are Costing YOU Games | Top 1% Deadlock Coaching (VIOLET)",
+    "author": "pot_dl",
+    "url": "https://www.youtube.com/watch?v=_vn3iy98W3Q",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Top 1% (from title)",
+    "patch_era": "pre",
+    "words": 8044,
+    "heroes": [
+      "Abrams",
+      "Haze",
+      "Mina",
+      "Nurse Harrow",
+      "Rat King",
+      "Victor",
+      "Violet"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_bTmz73FkXN0",
+    "file": "yt_bTmz73FkXN0.md",
+    "kind": "video",
+    "title": "The Dummy's Guide to Eternus Deadlock Movement",
+    "author": "Daniel Kapadia",
+    "url": "https://www.youtube.com/watch?v=bTmz73FkXN0",
+    "published": "2026-12-04",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 2878,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_cfkVK0JAH_0",
+    "file": "yt_cfkVK0JAH_0.md",
+    "kind": "video",
+    "title": "Reviewing the Best Pro Doorman, C9 Zeno",
+    "author": "Chuckjoe",
+    "url": "https://www.youtube.com/watch?v=cfkVK0JAH_0",
+    "published": "2026-11-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2672,
+    "heroes": [
+      "Abrams",
+      "Ivy",
+      "Kelvin",
+      "Mina"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_cvj2B44dt10",
+    "file": "yt_cvj2B44dt10.md",
+    "kind": "video",
+    "title": "How Eternus Players Get Ahead in ANY Lane",
+    "author": "Metro Deadlock",
+    "url": "https://www.youtube.com/watch?v=cvj2B44dt10",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 5213,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_d1csS3QTzFU",
+    "file": "yt_d1csS3QTzFU.md",
+    "kind": "video",
+    "title": "How I Think About Macro in Real Time (Deadlock Guide)",
+    "author": "AndrewChicken",
+    "url": "https://www.youtube.com/watch?v=d1csS3QTzFU",
+    "published": "2026-12-01",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 10777,
+    "heroes": [
+      "Apollo",
+      "Drifter",
+      "Dynamo",
+      "Grey Talon",
+      "Ivy",
+      "Paradox",
+      "Seven",
+      "Sinclair",
+      "Warden"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_eAVaSUS2hiA",
+    "file": "yt_eAVaSUS2hiA.md",
+    "kind": "video",
+    "title": "Why I'm the #1 Vindicta in Deadlock",
+    "author": "JAW",
+    "url": "https://www.youtube.com/watch?v=eAVaSUS2hiA",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": "#1 Vindicta (from title)",
+    "patch_era": "post",
+    "words": 1764,
+    "heroes": [
+      "Apollo",
+      "Calico",
+      "Silver",
+      "Silver (Transformed)",
+      "Victor"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_f4s_56MZ2H8",
+    "file": "yt_f4s_56MZ2H8.md",
+    "kind": "video",
+    "title": "How to Properly Counter Every Character in Deadlock",
+    "author": "DuckFilms",
+    "url": "https://www.youtube.com/watch?v=f4s_56MZ2H8",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 25971,
+    "heroes": [
+      "Abrams",
+      "Apollo",
+      "Baba",
+      "Billy",
+      "Calico",
+      "Celeste",
+      "Drifter",
+      "Dynamo",
+      "Graves",
+      "Haze",
+      "Infernus",
+      "Ivy",
+      "Lady Geist",
+      "McGinnis",
+      "Mina",
+      "Mirage",
+      "Mo & Krill",
+      "Paige",
+      "Paradox",
+      "Pocket",
+      "Rat King",
+      "Rem",
+      "Seven",
+      "Shiv",
+      "The Doorman",
+      "Venator",
+      "Viscous",
+      "Vyper",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_fVO6O0GKUeo",
+    "file": "yt_fVO6O0GKUeo.md",
+    "kind": "video",
+    "title": "how rank one CELESTE carries on new deadlock patch",
+    "author": "pinnkpawz",
+    "url": "https://www.youtube.com/watch?v=fVO6O0GKUeo",
+    "published": "2026-10-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "rank one Celeste (from title)",
+    "patch_era": "pre",
+    "words": 1340,
+    "heroes": [
+      "Mina",
+      "Vyper"
+    ],
+    "topics": [
+      "hero guide",
+      "patch review"
+    ],
+    "cited_in": [
+      "heroes/celeste.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_fYAnjrHmCJk",
+    "file": "yt_fYAnjrHmCJk.md",
+    "kind": "video",
+    "title": "The Venator is a monster. (Educational Carry)",
+    "author": "Tinjus Deadlock",
+    "url": "https://www.youtube.com/watch?v=fYAnjrHmCJk",
+    "published": "2026-12-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 7122,
+    "heroes": [
+      "Drifter",
+      "Holliday",
+      "Mo & Krill",
+      "Violet",
+      "Warden"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_fg7HpLxL80A_eternus_itemize",
+    "file": "legacy/yt_fg7HpLxL80A_eternus_itemize.txt",
+    "kind": "video",
+    "title": null,
+    "author": null,
+    "url": "https://www.youtube.com/watch?v=fg7HpLxL80A",
+    "published": null,
+    "fetched": null,
+    "claimed_rank": null,
+    "patch_era": "unknown",
+    "words": 4081,
+    "heroes": [
+      "Abrams",
+      "Ivy",
+      "Lash",
+      "Mina"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "counter_buying.md",
+      "itemization.md",
+      "sources.md"
+    ],
+    "problems": [
+      "no header block (id and link from filename only)",
+      "no publish date",
+      "no title"
+    ]
+  },
+  {
+    "id": "yt_gwEul-FAWUk",
+    "file": "yt_gwEul-FAWUk.md",
+    "kind": "video",
+    "title": "Fix Your Deadlock Macro in 30 Minutes (Patch Update)",
+    "author": "DuckFilms",
+    "url": "https://www.youtube.com/watch?v=gwEul-FAWUk",
+    "published": "2026-12-08",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5976,
+    "heroes": [
+      "Lash"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_iMz1HzaSwow",
+    "file": "yt_iMz1HzaSwow.md",
+    "kind": "video",
+    "title": "How (NOT) To Play Roaming Heroes | Eternus Calico Coaching",
+    "author": "Natan",
+    "url": "https://www.youtube.com/watch?v=iMz1HzaSwow",
+    "published": "2026-10-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus Calico (from title)",
+    "patch_era": "pre",
+    "words": 5344,
+    "heroes": [
+      "Billy",
+      "Calico",
+      "Celeste",
+      "Deadman Danny",
+      "Haze",
+      "Infernus",
+      "Violet",
+      "Wraith"
+    ],
+    "topics": [
+      "laning",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "heroes/calico.md",
+      "heroes/holliday.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_iWpbaSo3Ilw",
+    "file": "yt_iWpbaSo3Ilw.md",
+    "kind": "video",
+    "title": "How To Think Like An Eternus | Deadlock VOD Review |",
+    "author": "MikeSwift",
+    "url": "https://www.youtube.com/watch?v=iWpbaSo3Ilw",
+    "published": "2026-11-13",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 3856,
+    "heroes": [
+      "Abrams",
+      "Grey Talon",
+      "Haze",
+      "Lady Geist",
+      "Paradox",
+      "Shiv"
+    ],
+    "topics": [
+      "farming",
+      "team fights",
+      "coaching/VOD review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_if_CTS0gfOA",
+    "file": "yt_if_CTS0gfOA.md",
+    "kind": "video",
+    "title": "How to Play Drifter When Behind (Spirit Punch Build)",
+    "author": "Sensu",
+    "url": "https://www.youtube.com/watch?v=if_CTS0gfOA",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2660,
+    "heroes": [
+      "Sinclair"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_jaUUre3I1DU",
+    "file": "yt_jaUUre3I1DU.md",
+    "kind": "video",
+    "title": "The Art Of Winning A Losing Game (Full Commentary)",
+    "author": "Midlock",
+    "url": "https://www.youtube.com/watch?v=jaUUre3I1DU",
+    "published": "2026-11-29",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 6265,
+    "heroes": [
+      "Bebop",
+      "Calico",
+      "Drifter",
+      "Seven",
+      "Shiv",
+      "Sinclair",
+      "Viscous",
+      "Warden"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "coaching/VOD review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_kpXw-CsLp2o",
+    "file": "yt_kpXw-CsLp2o.md",
+    "kind": "video",
+    "title": "Explaining the current Deadlock meta.",
+    "author": "POSHYPOP",
+    "url": "https://www.youtube.com/watch?v=kpXw-CsLp2o",
+    "published": "2026-12-12",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 3268,
+    "heroes": [
+      "Apollo",
+      "Billy",
+      "Holliday",
+      "Mina"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "itemization",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_kr7A_AvsYgQ",
+    "file": "yt_kr7A_AvsYgQ.md",
+    "kind": "video",
+    "title": "Deadlock RANK 1 OCE/ Apollo EXPLANATION VID OUT",
+    "author": "Cac2510_ Deadlock",
+    "url": "https://www.youtube.com/watch?v=kr7A_AvsYgQ",
+    "published": "2026-11-28",
+    "fetched": "2026-12-12",
+    "claimed_rank": "RANK 1 (from title)",
+    "patch_era": "post",
+    "words": 2730,
+    "heroes": [
+      "Apollo"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_kthi1t_pR28",
+    "file": "yt_kthi1t_pR28.md",
+    "kind": "video",
+    "title": "How I’d Learn Deadlock If I Started Over",
+    "author": "MORE POSHYPOP",
+    "url": "https://www.youtube.com/watch?v=kthi1t_pR28",
+    "published": "2026-12-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5036,
+    "heroes": [],
+    "topics": [],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_l5wKOegakd4",
+    "file": "yt_l5wKOegakd4.md",
+    "kind": "video",
+    "title": "Pro Coach Patch Review | The Snowballing Patch",
+    "author": "HERESY",
+    "url": "https://www.youtube.com/watch?v=l5wKOegakd4",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 8362,
+    "heroes": [
+      "Apollo",
+      "Baba",
+      "Deadman Danny",
+      "Kelvin",
+      "Lady Geist",
+      "Mina",
+      "Mirage",
+      "Nurse Harrow",
+      "Paradox",
+      "Shiv",
+      "Silver",
+      "Silver (Transformed)",
+      "Sinclair",
+      "Solomon",
+      "Venator",
+      "Viscous",
+      "Warden",
+      "Wraith"
+    ],
+    "topics": [
+      "macro/objectives",
+      "patch review",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_lgHen5ZtxOk",
+    "file": "yt_lgHen5ZtxOk.md",
+    "kind": "video",
+    "title": "How to ACTUALLY Dominate the Early Game on Pocket | Deadlock Guide",
+    "author": "Awiimot",
+    "url": "https://www.youtube.com/watch?v=lgHen5ZtxOk",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 4538,
+    "heroes": [
+      "Haze",
+      "Pocket"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization",
+      "hero guide"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_lkK2pqSEEhk",
+    "file": "yt_lkK2pqSEEhk.md",
+    "kind": "video",
+    "title": "How to ACTUALLY Play Carry in Deadlock",
+    "author": "IAmBerryBad",
+    "url": "https://www.youtube.com/watch?v=lkK2pqSEEhk",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from description)",
+    "patch_era": "pre",
+    "words": 5350,
+    "heroes": [
+      "Graves",
+      "Haze",
+      "Lady Geist",
+      "Mina",
+      "Silver",
+      "Silver (Transformed)",
+      "Victor"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_m2AAaMPxBAA",
+    "file": "yt_m2AAaMPxBAA.md",
+    "kind": "video",
+    "title": "Why You Suck at Deadlock | Itemization",
+    "author": "Nightlyy",
+    "url": "https://www.youtube.com/watch?v=m2AAaMPxBAA",
+    "published": "2026-12-02",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2129,
+    "heroes": [
+      "Drifter",
+      "Lash"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_mOyPbucB8NI",
+    "file": "yt_mOyPbucB8NI.md",
+    "kind": "video",
+    "title": "comprehensive always relevant violet guide",
+    "author": "Eskay",
+    "url": "https://www.youtube.com/watch?v=mOyPbucB8NI",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5396,
+    "heroes": [
+      "Violet"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "itemization",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_nMzPyGWUtIc",
+    "file": "yt_nMzPyGWUtIc.md",
+    "kind": "video",
+    "title": "40 Things About the SOUL URN in Deadlock !! - Beginner's Guide",
+    "author": "Remmy-",
+    "url": "https://www.youtube.com/watch?v=nMzPyGWUtIc",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 2036,
+    "heroes": [
+      "Viscous"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_nkpDMW4bi9Y",
+    "file": "yt_nkpDMW4bi9Y.md",
+    "kind": "video",
+    "title": "How to Stop Building Left to Right.",
+    "author": "POSHYPOP",
+    "url": "https://www.youtube.com/watch?v=nkpDMW4bi9Y",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 5708,
+    "heroes": [
+      "Abrams",
+      "Billy",
+      "Celeste",
+      "Graves",
+      "Haze",
+      "Holliday",
+      "Ivy",
+      "Mina",
+      "Rem",
+      "Silver",
+      "Silver (Transformed)",
+      "Vindicta",
+      "Vyper",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_o6LRaHE_ZUI",
+    "file": "yt_o6LRaHE_ZUI.md",
+    "kind": "video",
+    "title": "How To Abuse EVERY Lead Like An ETERNUS",
+    "author": "Daniway",
+    "url": "https://www.youtube.com/watch?v=o6LRaHE_ZUI",
+    "published": "2026-11-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": "ETERNUS (from title)",
+    "patch_era": "pre",
+    "words": 3117,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_oD-pjHIWrKI",
+    "file": "yt_oD-pjHIWrKI.md",
+    "kind": "video",
+    "title": "Paige Ends Games Fast: 22K Objective Damage | OniBy - Deadlock",
+    "author": "Coach Fel | Deadlock",
+    "url": "https://www.youtube.com/watch?v=oD-pjHIWrKI",
+    "published": "2026-11-14",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Ascendant (from description)",
+    "patch_era": "pre",
+    "words": 1510,
+    "heroes": [
+      "Holliday",
+      "Mirage",
+      "Paige",
+      "Shiv",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_p_vAPYoeyuA",
+    "file": "yt_p_vAPYoeyuA.md",
+    "kind": "video",
+    "title": "Warden Hunts the Whole Lobby: 27 Kills in 28 Min | 1Worst - Deadlock",
+    "author": "Coach Fel | Deadlock",
+    "url": "https://www.youtube.com/watch?v=p_vAPYoeyuA",
+    "published": "2026-11-13",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus 6 (from description)",
+    "patch_era": "pre",
+    "words": 1435,
+    "heroes": [
+      "Rem",
+      "Warden",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_potvERMntjI",
+    "file": "yt_potvERMntjI.md",
+    "kind": "video",
+    "title": "Deadlock speed coaching but they got absolutely rolled",
+    "author": "zt0L",
+    "url": "https://www.youtube.com/watch?v=potvERMntjI",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 3144,
+    "heroes": [
+      "Mina"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "counter-buying",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_ptd5MmdqIZE",
+    "file": "yt_ptd5MmdqIZE.md",
+    "kind": "video",
+    "title": "10 Common Macro Mistakes in Deadlock",
+    "author": "AndrewChicken",
+    "url": "https://www.youtube.com/watch?v=ptd5MmdqIZE",
+    "published": "2026-11-15",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 5405,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_rFwmwQkhpl8",
+    "file": "yt_rFwmwQkhpl8.md",
+    "kind": "video",
+    "title": "How I Climb Ranked With Venator - Deadlock Play-by-Play",
+    "author": "fineokay",
+    "url": "https://www.youtube.com/watch?v=rFwmwQkhpl8",
+    "published": "2026-11-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 4637,
+    "heroes": [
+      "Baba",
+      "Paradox"
+    ],
+    "topics": [
+      "farming"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_sY0iicBlgcs",
+    "file": "yt_sY0iicBlgcs.md",
+    "kind": "video",
+    "title": "The REAL Way to Get Ahead In Deadlock (Updated Macro Guide)",
+    "author": "Metro Deadlock",
+    "url": "https://www.youtube.com/watch?v=sY0iicBlgcs",
+    "published": "2026-11-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 6995,
+    "heroes": [
+      "Graves",
+      "Wraith",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_sbHLsjvtn-A",
+    "file": "yt_sbHLsjvtn-A.md",
+    "kind": "video",
+    "title": "The rank 1 Lash (sometimes) carries games on his way to Eternus",
+    "author": "AShires",
+    "url": "https://www.youtube.com/watch?v=sbHLsjvtn-A",
+    "published": "2026-11-16",
+    "fetched": "2026-12-12",
+    "claimed_rank": "rank 1 (from title)",
+    "patch_era": "pre",
+    "words": 2011,
+    "heroes": [
+      "Abrams",
+      "Baba",
+      "Wraith"
+    ],
+    "topics": [
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_tqdUnJ0W9s4",
+    "file": "yt_tqdUnJ0W9s4.md",
+    "kind": "video",
+    "title": "Think like the Rank 1 Eternus Lash - Stamina and pre-fight positioning gameplay breakdown",
+    "author": "AShires",
+    "url": "https://www.youtube.com/watch?v=tqdUnJ0W9s4",
+    "published": "2026-11-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Rank 1 (from title)",
+    "patch_era": "pre",
+    "words": 9758,
+    "heroes": [
+      "Abrams",
+      "Deadman Danny",
+      "Drifter",
+      "Lash",
+      "Paige",
+      "Rat King",
+      "Sinclair",
+      "Violet"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_u_Sieyq31sQ",
+    "file": "yt_u_Sieyq31sQ.md",
+    "kind": "video",
+    "title": "Ascendant Mina Coaching Session - Bullying, Playing For Tempo & More",
+    "author": "Nik Krajnc",
+    "url": "https://www.youtube.com/watch?v=u_Sieyq31sQ",
+    "published": "2026-12-11",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Ascendant (from title)",
+    "patch_era": "post",
+    "words": 6642,
+    "heroes": [
+      "Abrams",
+      "Calico",
+      "Haze",
+      "Mina",
+      "Pocket"
+    ],
+    "topics": [
+      "laning",
+      "team fights",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_umgzF_oKRWk",
+    "file": "yt_umgzF_oKRWk.md",
+    "kind": "video",
+    "title": "Why Isn't Anyone Playing Rat King Like This?",
+    "author": "Pod Of Greed",
+    "url": "https://www.youtube.com/watch?v=umgzF_oKRWk",
+    "published": "2026-11-15",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1935,
+    "heroes": [
+      "Rat King"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_uomBmXDOpNM",
+    "file": "yt_uomBmXDOpNM.md",
+    "kind": "video",
+    "title": "How Pros are Showing why Violet is OP | DLNS Analysis",
+    "author": "Shyerow",
+    "url": "https://www.youtube.com/watch?v=uomBmXDOpNM",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus 6 (from description)",
+    "patch_era": "pre",
+    "words": 3245,
+    "heroes": [
+      "Abrams",
+      "Mirage",
+      "Paradox",
+      "Solomon",
+      "Violet"
+    ],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "patch review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_v3Kk16Cq1LE",
+    "file": "yt_v3Kk16Cq1LE.md",
+    "kind": "video",
+    "title": "Deadlock: Let's Talk About Rat King",
+    "author": "Weaverstein",
+    "url": "https://www.youtube.com/watch?v=v3Kk16Cq1LE",
+    "published": "2026-11-25",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 1987,
+    "heroes": [
+      "Rat King",
+      "Warden",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_vN2POqkv0fk",
+    "file": "yt_vN2POqkv0fk.md",
+    "kind": "video",
+    "title": "Warden Compendium",
+    "author": "fatc_dl",
+    "url": "https://www.youtube.com/watch?v=vN2POqkv0fk",
+    "published": "2026-11-19",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 6435,
+    "heroes": [
+      "Mina",
+      "Warden"
+    ],
+    "topics": [
+      "laning",
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_wQCYfKbIkW4",
+    "file": "yt_wQCYfKbIkW4.md",
+    "kind": "video",
+    "title": "How To Climb In Ranked By Deadlock's #1 Player!",
+    "author": "AVG",
+    "url": "https://www.youtube.com/watch?v=wQCYfKbIkW4",
+    "published": "2026-10-24",
+    "fetched": "2026-12-12",
+    "claimed_rank": "#1 Player (from title)",
+    "patch_era": "pre",
+    "words": 17408,
+    "heroes": [
+      "Lash",
+      "Mina",
+      "Mo & Krill",
+      "Pocket",
+      "Shiv",
+      "Sinclair",
+      "Violet",
+      "Wraith"
+    ],
+    "topics": [
+      "laning"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_wXBAL_3rMNw",
+    "file": "yt_wXBAL_3rMNw.md",
+    "kind": "video",
+    "title": "Why You Suck at Deadlock | Laning",
+    "author": "Nightlyy",
+    "url": "https://www.youtube.com/watch?v=wXBAL_3rMNw",
+    "published": "2026-11-26",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 1973,
+    "heroes": [
+      "Billy"
+    ],
+    "topics": [
+      "laning"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_wjXSMp2RBiY",
+    "file": "yt_wjXSMp2RBiY.md",
+    "kind": "video",
+    "title": "How to Think Like an Eternus on The New Patch | Educational Commentary",
+    "author": "HERESY",
+    "url": "https://www.youtube.com/watch?v=wjXSMp2RBiY",
+    "published": "2026-10-03",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "pre",
+    "words": 7263,
+    "heroes": [
+      "Apollo",
+      "Billy",
+      "Ivy",
+      "Mina",
+      "Rat King",
+      "Sinclair",
+      "Vyper"
+    ],
+    "topics": [
+      "farming",
+      "macro/objectives",
+      "team fights",
+      "patch review",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "heroes/apollo.md",
+      "macro.md",
+      "sources.md",
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_ww1W4N6_tsU",
+    "file": "yt_ww1W4N6_tsU.md",
+    "kind": "video",
+    "title": "Deadlock Build Breakdown: Cow Paige",
+    "author": "purplebunz",
+    "url": "https://www.youtube.com/watch?v=ww1W4N6_tsU",
+    "published": "2026-11-21",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 2439,
+    "heroes": [
+      "Paige"
+    ],
+    "topics": [
+      "itemization",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_yEIh0cOCwYI",
+    "file": "yt_yEIh0cOCwYI.md",
+    "kind": "video",
+    "title": "How to Create a Comeback on Spirit Ivy | Deadlock Gameplay",
+    "author": "Dreamer - Deadlock",
+    "url": "https://www.youtube.com/watch?v=yEIh0cOCwYI",
+    "published": "2026-11-22",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 6185,
+    "heroes": [
+      "Billy",
+      "Drifter",
+      "Shiv",
+      "Solomon",
+      "Venator"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights",
+      "hero guide"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_ymOBiB-SpvY",
+    "file": "yt_ymOBiB-SpvY.md",
+    "kind": "video",
+    "title": "Down 9.3K Souls and Still Won - Rat King Comeback | Yappa - Deadlock",
+    "author": "Coach Fel | Deadlock",
+    "url": "https://www.youtube.com/watch?v=ymOBiB-SpvY",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus 3 (from description)",
+    "patch_era": "post",
+    "words": 1253,
+    "heroes": [
+      "Lady Geist",
+      "Rat King",
+      "Shiv"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_zERLgyPkGMg",
+    "file": "yt_zERLgyPkGMg.md",
+    "kind": "video",
+    "title": "Mistakes Even Eternus Players Make (Deadlock Macro Guide)",
+    "author": "rangerns",
+    "url": "https://www.youtube.com/watch?v=zERLgyPkGMg",
+    "published": "2026-12-09",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 2488,
+    "heroes": [],
+    "topics": [
+      "laning",
+      "farming",
+      "macro/objectives",
+      "team fights"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_zHpRmHf_3Jo",
+    "file": "yt_zHpRmHf_3Jo.md",
+    "kind": "video",
+    "title": "This is why Gun Drifter is insane now.",
+    "author": "Tinjus Deadlock",
+    "url": "https://www.youtube.com/watch?v=zHpRmHf_3Jo",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 8254,
+    "heroes": [
+      "Calico",
+      "Celeste",
+      "Deadman Danny",
+      "Drifter",
+      "Haze",
+      "Lady Geist",
+      "Mina",
+      "Paige",
+      "Paradox",
+      "Shiv",
+      "The Doorman"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_zT3dcwlxufE",
+    "file": "yt_zT3dcwlxufE.md",
+    "kind": "video",
+    "title": "Stop Using Your Rejuv on Walkers | Eternus Mina Coaching (Ritualist Player)",
+    "author": "Midknight",
+    "url": "https://www.youtube.com/watch?v=zT3dcwlxufE",
+    "published": "2026-12-05",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 4125,
+    "heroes": [
+      "Billy",
+      "Celeste",
+      "Lash",
+      "Mina",
+      "Rat King",
+      "Yamato"
+    ],
+    "topics": [
+      "laning",
+      "macro/objectives",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_zY3FIfvOQ2g",
+    "file": "yt_zY3FIfvOQ2g.md",
+    "kind": "video",
+    "title": "Every Item in Deadlock Explained & Contextualized (Pt. 3 - Vitality Items)",
+    "author": "fineokay",
+    "url": "https://www.youtube.com/watch?v=zY3FIfvOQ2g",
+    "published": "2026-11-18",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "pre",
+    "words": 10642,
+    "heroes": [
+      "Abrams",
+      "Billy",
+      "Calico",
+      "Celeste",
+      "Haze",
+      "Holliday",
+      "Infernus",
+      "Ivy",
+      "Kelvin",
+      "Lady Geist",
+      "Lash",
+      "Nurse Harrow",
+      "Pocket",
+      "Rem",
+      "Silver",
+      "Silver (Transformed)",
+      "Victor",
+      "Vindicta",
+      "Warden",
+      "Wraith"
+    ],
+    "topics": [
+      "itemization",
+      "counter-buying"
+    ],
+    "cited_in": [],
+    "problems": []
+  },
+  {
+    "id": "yt_zjnLopdtpdg",
+    "file": "yt_zjnLopdtpdg.md",
+    "kind": "video",
+    "title": "How to SNOWBALL and CARRY your games as Drifter | Full commentary guide",
+    "author": "Tangerine",
+    "url": "https://www.youtube.com/watch?v=zjnLopdtpdg",
+    "published": "2026-11-27",
+    "fetched": "2026-12-12",
+    "claimed_rank": null,
+    "patch_era": "post",
+    "words": 11248,
+    "heroes": [
+      "Drifter",
+      "Mina",
+      "Paradox",
+      "Victor"
+    ],
+    "topics": [
+      "macro/objectives",
+      "itemization",
+      "team fights",
+      "hero guide",
+      "coaching/VOD review"
+    ],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  },
+  {
+    "id": "yt_zxJyhMbDtmE",
+    "file": "yt_zxJyhMbDtmE.md",
+    "kind": "video",
+    "title": "Why Gun Drifter is Running Eternus Lobbies",
+    "author": "Sensu",
+    "url": "https://www.youtube.com/watch?v=zxJyhMbDtmE",
+    "published": "2026-12-10",
+    "fetched": "2026-12-12",
+    "claimed_rank": "Eternus (from title)",
+    "patch_era": "post",
+    "words": 2300,
+    "heroes": [
+      "Pocket"
+    ],
+    "topics": [],
+    "cited_in": [
+      "sources_fetched.md"
+    ],
+    "problems": []
+  }
+]
