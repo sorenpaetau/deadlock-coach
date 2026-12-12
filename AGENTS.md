@@ -41,6 +41,17 @@ Two pieces that stand on their own:
   `playbook/` are opened only afterwards, as a comparison ("here is what people buy and say; where and why do you
   differ?"). Build-list guides with no reasoning are not worth collecting; recent videos and Reddit threads that
   explain their reasoning are. First run of this: `eval/theorycraft/`.
+- **State during the game, events after it** (owner, 2026-12-12). A screenshot is used one at a time, for the
+  state of the game at that moment: who is ahead in souls, who is fed, what each enemy is building, what you
+  can afford (`live/state_read.py`, code only). No model pieces a match together from many screenshots; what
+  happened over time (purchase times, deaths, damage) comes from the match record on deadlock-api after the game.
+  The first coach review (`data/reviews/153174882_coach.md`) was stitched from screenshots as a stopgap; its
+  timing claims are the weak part.
+- **Situations are the unit of strategy knowledge.** The owner wants advice of the form "they are building heavy
+  gun and you are behind in souls; in that state good players do X, because Y". So the opinion layer is organised
+  by game state that a snapshot can show, each with the principle, its reason in mechanics, how many independent
+  sources state it and who disagrees. Sources: recent videos and Reddit from strong players. Do not record the
+  owner's own off-the-cuff examples as knowledge; entries come from sources.
 - **Easy wins first.** Post-match review (match id -> deadlock-api -> facts -> LLM explains) needs nothing
   installed and is the first thing the owner and friends can use; live advice comes after.
 - **Matches are an imperfect signal, not ground truth.** Top players don't always buy the best item. Score the
