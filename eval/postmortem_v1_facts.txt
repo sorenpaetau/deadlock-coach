@@ -1,0 +1,583 @@
+﻿====================================================================================================
+case_01 Bebop slot 11 Team1 buys Fortitude (T3, 3200, Vitality) at 9:47; won=True upgrade=True
+  next: ['Slowing Bullets', 'Sprint Boots']; coach picks: ['Titanic Magazine', 'Battle Vest', 'Healbane']
+  all shop buys: 0:57 Headshot Booster (sold 4:43); 4:43 Headhunter; 9:46 Extra Health (sold 9:47); 9:47 Fortitude; 10:59 Slowing Bullets (sold 15:44); 11:53 Sprint Boots (sold 12:12); 12:12 Enduring Speed; 13:34 Hunter's Aura; 15:42 Fleetfoot; 15:44 Weighted Shots; 16:16 Rapid Rounds (sold 17:45); 17:45 Burst Fire; 20:22 Siphon Bullets
+  non-shop (ability unlock/upgrade) entries within 2 min: [('7:49', 3089858203), ('11:30', 3089858203)]
+  other shop buys within +-30s: ['Extra Health']
+  hero_build_id=1022444
+  BUILD 'Goober Solved Tankbop (Fully Annotated)' v2 last updated 2026-11-28 (match 2026-12-12 05:40:31)
+    [Early Game Core (Read Annotations)] Headshot Booster, Battle Vest*, Spirit Strike, Stalker*, Headhunter, Bullet Resist Shredder*, Spirit Snatch
+    [Optional Lane Items (Read Annotations)] Extra Regen*, Restorative Shot*, Monster Rounds*, Melee Lifesteal*
+    [Mid Game Core] Veil Walker, Enduring Speed, Spirit Resilience, Warp Stone*
+    [Best Core 6ks (Read Annotations)] Siphon Bullets*, Juggernaut*, Plated Armor*, Spellbreaker*
+    [Warp Stone Alternatives (Read Annotations)] Dispel Magic*, Counterspell*, Bullet Resilience*
+    [Late Game Luxury/Optionals (Read Annotations)] Cursed Relic*, Inhibitor*, Colossus*, Silencer*, Crippling Headshot*, Phantom Strike*, Escalating Resilience*, Toxic Bullets*, Ethereal Shift*, Metal Skin*, Divine Barrier*, Witchmail*
+    [Slowing Hex] Slowing Hex
+    [aga aga aga aga] Magic Carpet
+    -> Fortitude: NOT IN BUILD
+    -> Slowing Bullets: NOT IN BUILD
+    -> Sprint Boots: [("#3 'Mid Game Core'", 'component of Enduring Speed', None)]
+    -> Titanic Magazine: NOT IN BUILD
+    -> Battle Vest: [("#1 'Early Game Core (Read Annotations)'", 'listed', '1st sell (for escalating resil make sure)')]
+    -> Healbane: NOT IN BUILD
+    player's buys in build: 6/13; off-build: ['Fortitude', 'Slowing Bullets', "Hunter's Aura", 'Fleetfoot', 'Weighted Shots', 'Rapid Rounds', 'Burst Fire']
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('6:00', 3880, '0/1/3', 2454, 2973, 104), ('9:00', 7325, '0/1/5', 3020, 3455, 104), ('12:00', 10037, '0/1/9', 3891, 4889, 104)]
+  window snap 3:00->9:00: NW +5423 (904/min), dmg taken +2213, dmg dealt +1885, K/D/A +0/1/4, mitigated +1492, heal_lost +19
+     soul sources in window: {'gold_player': 474, 'gold_lane_creep_orbs': 1252, 'gold_boss': 274, 'gold_denied': 143, 'gold_death_loss': 104, 'gold_lane_creep': 1980, 'gold_neutral_creep': 658}
+  bracket snap 9:00->12:00: NW +2712, dmg taken +871, K/D/A +0/0/4
+  NW interpolated at buy 8033; spent before (pay-difference, 50% sell refund) 4000; est unspent 4033; price paid 2400
+  at last snapshot 9:00: NW 7325 - spent 3200 = unspent 4125
+  player deaths (all, with window flag):
+     5:52 killed by Venator ttk 12.0s dead 10s <<WINDOW
+  kills by player in window: []
+  team deaths in window by killer: {'Shiv': 1, 'Venator': 2, 'Billy': 1}; enemy deaths in window by killer: {'Dynamo': 2, 'Haze': 2, 'Lash': 1, 'Seven': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 9814, 'Bullet': 5562, 'Melee': 1311, 'Misc': 1687, 'UnknownAbility': 4311}  by enemy: {'world/creeps': {'Ability': 113, 'Bullet': 2421, 'Melee': 613, 'Misc': 1277, 'UnknownAbility': 4311}, 'Paige': {'Ability': 3586, 'Bullet': 642}, 'Billy': {'Ability': 1789, 'Bullet': 353, 'Melee': 698}, 'Mo & Krill': {'Ability': 2207, 'Bullet': 329}, 'Venator': {'Ability': 156, 'Bullet': 1501, 'Misc': 410}, 'Shiv': {'Ability': 1346, 'Bullet': 292}, 'Holliday': {'Ability': 617, 'Bullet': 24}}
+  WHOLE-MATCH incoming CC: {'Mo & Krill': {'Disarm': 6578, 'Root': 1750, 'Slow': 13062, 'Stun': 1875}, 'Paige': {'Root': 8359, 'Slow': 10125, 'Stun': 2406}, 'Billy': {'Root': 234, 'Tether': 250}, 'Venator': {'Root': 859, 'Stun': 609, 'Tether': 859}, 'Shiv': {'Slow': 3125}}
+  WHOLE-MATCH top named incoming sources: [(('Paige', 'ability_bookworm_dragonfire'), 2016), (('Billy', 'ability_punkgoat_ult'), 1470), (('Paige', 'ability_bookworm_aoemagic'), 1181), (('Shiv', 'citadel_ability_shiv_dash'), 878), (('Venator', 'ability_priest_flashbang'), 703), (('Paige', 'citadel_weapon_bookworm_set2'), 642), (('Mo & Krill', 'upgrade_tech_damage_pulse'), 620), (('Holliday', 'ability_explosive_barrel'), 542)]
+  enemy T2+ buys in [t-300, t]:
+     Mo & Krill   NW@t~6458 (5min ago 2591) : ['8:25 Cold Front']
+     Paige        NW@t~6435 (5min ago 2960) : ['5:03 Guardian Ward', '6:46 Bullet Resist Shredder']
+     Billy        NW@t~8555 (5min ago 3135) : ['6:32 Stalker', '9:23 Cultist Sacrifice']
+     Venator      NW@t~9357 (5min ago 3678) : ['7:56 Cultist Sacrifice']
+     Holliday     NW@t~6717 (5min ago 2974) : ['6:05 Battle Vest', '9:41 Bullet Resist Shredder', '9:41 Rapid Recharge']
+     Shiv         NW@t~6724 (5min ago 2412) : ['7:22 Cold Front', '8:22 Battle Vest']
+  team NW 50307 vs enemy 44245 (diff +6062); 5 min earlier diff +2429
+  NW ranking at t: [('9357', 'Venator', 'ENEMY'), ('9210', 'Seven', 'ally'), ('8744', 'Haze', 'ally'), ('8555', 'Billy', 'ENEMY'), ('8121', 'Lash', 'ally'), ('8110', 'Silver', 'ally'), ('8090', 'Dynamo', 'ally'), ('8033', 'Bebop', 'ally'), ('6724', 'Shiv', 'ENEMY'), ('6717', 'Holliday', 'ENEMY'), ('6458', 'Mo & Krill', 'ENEMY'), ('6435', 'Paige', 'ENEMY')]
+  objectives destroyed before t: [('5:46', 'Team0', 'Tier1Lane3'), ('7:21', 'Team1', 'Tier1Lane4'), ('7:56', 'Team0', 'Tier1Lane1'), ('9:35', 'Team1', 'Tier1Lane3')]
+  enemy walkers killed by player's team before t: 0  (flex slots = 0 by the economy_and_slots.md rule)
+  mid boss: [('15:17', 'Team1', 'Team1')]
+  inventory before (2): ['Headhunter', 'Extra Health']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 3200, 'Vitality': 800} after {'Weapon': 3200, 'Vitality': 3200}
+  Vitality thresholds crossed by this buy: [1600, 2400, 3200]; next threshold after 4800
+  is upgrade of held: ['Extra Health']; upgrades into: []
+====================================================================================================
+case_02 Celeste slot 9 Team1 buys Greater Expansion (T3, 3200, Spirit) at 16:38; won=True upgrade=True
+  next: ['Tankbuster', 'Dispel Magic']; coach picks: ['Tankbuster', 'Mystic Vulnerability', 'Spirit Resilience']
+  all shop buys: 0:50 Extra Regen (sold 16:37); 2:57 High-Velocity Rounds (sold 10:51); 4:15 Mystic Expansion (sold 16:38); 5:39 Mystic Burst (sold 20:27); 9:38 Suppressor; 9:38 Spirit Shielding; 9:39 Weapon Shielding; 10:50 Cold Front (sold 14:52); 10:51 Opening Rounds; 14:52 Arctic Blast; 15:40 Healbane; 16:38 Greater Expansion; 20:27 Tankbuster; 21:28 Dispel Magic; 24:52 Alchemical Fire (sold 24:54); 24:59 Spirit Lifesteal; 25:01 Compress Cooldown
+  non-shop (ability unlock/upgrade) entries within 2 min: [('15:25', 3443575800)]
+  other shop buys within +-30s: []
+  hero_build_id=41
+  BUILD: none fetchable
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('12:00', 11961, '2/1/3', 5370, 8846, 0), ('15:00', 15561, '3/1/4', 6559, 10936, 0)]
+  window snap 12:00->15:00: NW +3600 (1200/min), dmg taken +1189, dmg dealt +2090, K/D/A +1/0/1, mitigated +1515, heal_lost +0
+     soul sources in window: {'gold_player': 879, 'gold_lane_creep_orbs': 288, 'gold_boss': 367, 'gold_treasure': 249, 'gold_lane_creep': 414, 'gold_neutral_creep': 1221}
+  bracket snap 15:00->20:00: NW +7473, dmg taken +2404, K/D/A +3/0/6
+  NW interpolated at buy 18002; spent before (pay-difference, 50% sell refund) 16400; est unspent 1602; price paid 2400
+  at last snapshot 15:00: NW 15561 - spent 15200 = unspent 361
+  player deaths (all, with window flag):
+     12:01 killed by Yamato ttk 20.7s dead 37s <<WINDOW
+  kills by player in window: [('13:34', 'Infernus')]
+  team deaths in window by killer: {'Yamato': 2, 'Infernus': 1, 'Shiv': 1}; enemy deaths in window by killer: {'Vindicta': 2, 'Warden': 2, 'Paige': 3, 'Celeste': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 8438, 'Bullet': 8847, 'Melee': 2666, 'Misc': 1102, 'UnknownAbility': 7656}  by enemy: {'world/creeps': {'Ability': 937, 'Bullet': 5340, 'Melee': 1014, 'Misc': 1102, 'UnknownAbility': 7656}, 'Yamato': {'Ability': 1844, 'Bullet': 950, 'Melee': 1652}, 'Apollo': {'Ability': 2727, 'Bullet': 444}, 'Viscous': {'Ability': 619, 'Bullet': 937}, 'Seven': {'Ability': 814, 'Bullet': 682}, 'Infernus': {'Ability': 659, 'Bullet': 371}, 'Shiv': {'Ability': 838, 'Bullet': 123}}
+  WHOLE-MATCH incoming CC: {'Seven': {'Slow': 3593, 'Stun': 2062}, 'Viscous': {'Slow': 9375}, 'Yamato': {'Slow': 15000}, 'Infernus': {'Slow': 16000}, 'Apollo': {'Slow': 44265}}
+  WHOLE-MATCH top named incoming sources: [(('Apollo', 'ability_fencer_lunge'), 1293), (('Yamato', 'ability_melee_yamato'), 1161), (('Apollo', 'ability_fencer_throwblade'), 1119), (('Viscous', 'citadel_weapon_viscous_set'), 653), (('Yamato', 'citadel_ability_power_slash'), 617), (('Yamato', 'citadel_ability_healing_slash'), 600), (('Viscous', 'viscous_goo_grenade'), 543), (('Seven', 'citadel_weapon_gigawatt_set'), 537)]
+  enemy T2+ buys in [t-300, t]:
+     Seven        NW@t~14880 (5min ago 9805) : ['15:15 Toxic Bullets']
+     Viscous      NW@t~14691 (5min ago 10242) : ['12:33 Spirit Snatch']
+     Yamato       NW@t~13627 (5min ago 9956) : ['12:36 Bullet Resist Shredder', '16:36 Lifestrike', '16:36 Healbane']
+     Shiv         NW@t~12366 (5min ago 8168) : ['12:03 Spirit Lifesteal', '16:12 Decay']
+     Infernus     NW@t~14840 (5min ago 9008) : ['12:22 Rapid Recharge', '13:38 Improved Spirit', '16:02 Swift Striker', '16:02 Titanic Magazine']
+     Apollo       NW@t~14362 (5min ago 10603) : ["12:41 Enchanter's Emblem", '12:43 Dispel Magic', '14:45 Healbane']
+  team NW 98014 vs enemy 84767 (diff +13247); 5 min earlier diff +979
+  NW ranking at t: [('18474', 'Warden', 'ally'), ('18002', 'Celeste', 'ally'), ('17047', 'Paradox', 'ally'), ('15571', 'Paige', 'ally'), ('14880', 'Seven', 'ENEMY'), ('14871', 'Mina', 'ally'), ('14840', 'Infernus', 'ENEMY'), ('14691', 'Viscous', 'ENEMY'), ('14362', 'Apollo', 'ENEMY'), ('14048', 'Vindicta', 'ally'), ('13627', 'Yamato', 'ENEMY'), ('12366', 'Shiv', 'ENEMY')]
+  objectives destroyed before t: [('6:14', 'Team1', 'Tier1Lane3'), ('9:19', 'Team0', 'Tier1Lane4'), ('9:53', 'Team0', 'Tier1Lane1'), ('10:24', 'Team0', 'Tier1Lane3'), ('11:12', 'Team1', 'Tier1Lane1'), ('14:20', 'Team0', 'Tier2Lane4')]
+  enemy walkers killed by player's team before t: 1  (flex slots = 1 by the economy_and_slots.md rule)
+  mid boss: [('17:36', 'Team1', 'Team0'), ('26:14', 'Team1', 'Team1')]
+  inventory before (8): ['Mystic Expansion', 'Mystic Burst', 'Suppressor', 'Spirit Shielding', 'Weapon Shielding', 'Opening Rounds', 'Arctic Blast', 'Healbane']
+  real sells within [-2min,+1min]: [('Extra Regen', '16:37')]
+  investment (owned item cost) before {'Spirit': 9600, 'Vitality': 4800, 'Weapon': 1600} after {'Spirit': 12000, 'Vitality': 4800, 'Weapon': 1600}
+  Spirit thresholds crossed by this buy: [11200]; next threshold after 16000
+  is upgrade of held: ['Mystic Expansion']; upgrades into: []
+====================================================================================================
+case_03 Drifter slot 12 Team1 buys Bullet Resist Shredder (T2, 1600, Spirit) at 8:21; won=True upgrade=False
+  next: ['Spirit Snatch', 'Slowing Hex']; coach picks: ['Titanic Magazine', "Enchanter's Emblem", 'Spirit Snatch']
+  all shop buys: 1:11 Restorative Shot; 4:23 Stalker; 5:34 Battle Vest; 8:20 Spirit Strike (sold 8:46); 8:21 Bullet Resist Shredder (sold 8:23); 8:46 Spirit Snatch; 9:14 Slowing Hex; 13:23 Debuff Reducer; 13:23 Healbane; 15:29 Melee Charge; 17:00 Hunter's Aura; 19:59 Spirit Burn
+  non-shop (ability unlock/upgrade) entries within 2 min: [('7:07', 1264175662), ('7:58', 1033019133)]
+  other shop buys within +-30s: ['Spirit Strike', 'Spirit Snatch']
+  hero_build_id=746795
+  BUILD 'adofan11' v18 last updated 2026-11-29 (match 2026-12-12 10:20:07)
+    [l-r] Melee Lifesteal, Stalker, Spirit Strike, Bullet Resist Shredder*, Spirit Snatch, Healbane, Battle Vest*, Melee Charge, Veil Walker*, Hunter's Aura, Counterspell, Tankbuster, Superior Duration, Spirit Burn*, Spirit Resilience, Bullet Resilience, Plated Armor, Juggernaut, Inhibitor, Silencer, Arctic Blast
+    [] Slowing Hex*, Cursed Relic*, Burst Fire*, Fleetfoot, Toxic Bullets*, Disarming Hex, Spiritual Overflow, Focus Lens, Escalating Exposure, Rebuttal
+    [] Warp Stone*, Ethereal Shift, Spirit Shielding, Weapon Shielding, Enchanter's Emblem, Reactive Barrier, Dispel Magic, Debuff Reducer, Indomitable, Unstoppable, Metal Skin
+    -> Bullet Resist Shredder: [("#1 'l-r'", 'listed', 'this or slowing hex')]
+    -> Spirit Snatch: [("#1 'l-r'", 'listed', None)]
+    -> Slowing Hex: [("#2 ''", 'listed', 'buy if needed')]
+    -> Titanic Magazine: NOT IN BUILD
+    -> Enchanter's Emblem: [("#3 ''", 'listed', None)]
+    -> Spirit Snatch: [("#1 'l-r'", 'listed', None)]
+    player's buys in build: 11/12; off-build: ['Restorative Shot']
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('3:00', 1854, '0/0/0', 796, 1045, 0), ('6:00', 4374, '1/0/0', 942, 2081, 0), ('9:00', 8765, '5/0/1', 2356, 5643, 0)]
+  window snap 3:00->6:00: NW +2520 (840/min), dmg taken +146, dmg dealt +1036, K/D/A +1/0/0, mitigated +132, heal_lost +0
+     soul sources in window: {'gold_player': 489, 'gold_lane_creep_orbs': 517, 'gold_neutral_creep_orbs': 56, 'gold_denied': 27, 'gold_lane_creep': 789, 'gold_neutral_creep': 273}
+  bracket snap 6:00->9:00: NW +4391, dmg taken +1414, K/D/A +4/0/1
+  NW interpolated at buy 7814; spent before (pay-difference, 50% sell refund) 4800; est unspent 3014; price paid 1600
+  at last snapshot 6:00: NW 4374 - spent 4000 = unspent 374
+  player deaths (all, with window flag):
+  kills by player in window: [('5:19', 'McGinnis'), ('8:04', 'McGinnis'), ('7:53', 'Yamato')]
+  team deaths in window by killer: {'Lash': 3, 'Lady Geist': 1, 'Yamato': 1}; enemy deaths in window by killer: {'Drifter': 3, 'Abrams': 3}
+  WHOLE-MATCH incoming damage by type: {'Ability': 8013, 'Bullet': 5107, 'Melee': 965, 'Misc': 2369, 'UnknownAbility': 3943}  by enemy: {'world/creeps': {'Ability': 1495, 'Bullet': 2384, 'Melee': 845, 'Misc': 504, 'UnknownAbility': 3943}, 'Lady Geist': {'Ability': 2107, 'Bullet': 102, 'Misc': 1865}, 'Yamato': {'Ability': 1800, 'Bullet': 224, 'Melee': 68}, 'McGinnis': {'Ability': 1184, 'Bullet': 805}, 'Sinclair': {'Ability': 316, 'Bullet': 1161}, 'Lash': {'Ability': 767, 'Bullet': 68}, 'Infernus': {'Ability': 344, 'Bullet': 363, 'Melee': 52}}
+  WHOLE-MATCH incoming CC: {'Infernus': {'Slow': 4000}, 'McGinnis': {'Slow': 12109}, 'Lash': {'Slow': 5250, 'Stun': 2750}, 'Yamato': {'Slow': 12750}, 'Lady Geist': {'Slow': 8687}}
+  WHOLE-MATCH top named incoming sources: [(('Lady Geist', 'ability_health_swap'), 1865), (('Yamato', 'citadel_ability_power_slash'), 1359), (('Sinclair', 'citadel_weapon_magician_set'), 1027), (('McGinnis', 'citadel_ability_shieldedsentry'), 861), (('Lady Geist', 'ability_blood_bomb'), 787), (('world/creeps', 'citadel_ability_tier2boss_stomp'), 763), (('McGinnis', 'citadel_weapon_engineer_set'), 611), (('Lady Geist', 'ability_life_drain'), 452)]
+  enemy T2+ buys in [t-300, t]:
+     Sinclair     NW@t~4361 (5min ago 1757) : ['4:26 Opening Rounds']
+     Infernus     NW@t~6381 (5min ago 2044) : ['4:08 Swift Striker', '6:30 Improved Spirit', '8:09 Titanic Magazine']
+     McGinnis     NW@t~4938 (5min ago 1920) : ['4:27 Intensifying Magazine', '7:04 Battle Vest']
+     Lash         NW@t~7259 (5min ago 2133) : ['5:18 Quicksilver Reload', '7:03 Bullet Resist Shredder']
+     Yamato       NW@t~5161 (5min ago 1688) : []
+     Lady Geist   NW@t~5042 (5min ago 2264) : ['7:07 Suppressor']
+  team NW 39130 vs enemy 33142 (diff +5988); 5 min earlier diff +1972
+  NW ranking at t: [('8081', 'Paradox', 'ally'), ('7814', 'Drifter', 'ally'), ('7259', 'Lash', 'ENEMY'), ('6381', 'Infernus', 'ENEMY'), ('6204', 'Abrams', 'ally'), ('5729', 'Haze', 'ally'), ('5697', 'Warden', 'ally'), ('5605', 'Kelvin', 'ally'), ('5161', 'Yamato', 'ENEMY'), ('5042', 'Lady Geist', 'ENEMY'), ('4938', 'McGinnis', 'ENEMY'), ('4361', 'Sinclair', 'ENEMY')]
+  objectives destroyed before t: [('6:53', 'Team1', 'Tier1Lane4'), ('7:59', 'Team0', 'Tier1Lane3')]
+  enemy walkers killed by player's team before t: 0  (flex slots = 0 by the economy_and_slots.md rule)
+  mid boss: [('17:18', 'Team1', 'Team1')]
+  inventory before (4): ['Restorative Shot', 'Stalker', 'Battle Vest', 'Spirit Strike']
+  real sells within [-2min,+1min]: [('Bullet Resist Shredder', '8:23')]
+  investment (owned item cost) before {'Weapon': 2400, 'Vitality': 1600, 'Spirit': 800} after {'Weapon': 2400, 'Vitality': 1600, 'Spirit': 2400}
+  Spirit thresholds crossed by this buy: [1600, 2400]; next threshold after 3200
+  is upgrade of held: []; upgrades into: []
+====================================================================================================
+case_04 Holliday slot 4 Team0 buys Superior Duration (T3, 3200, Spirit) at 26:56; won=False upgrade=True
+  next: ['Superior Cooldown']; coach picks: ['Spirit Resilience', 'Healbane', 'Superior Duration']
+  all shop buys: 1:06 Headshot Booster; 3:34 Restorative Shot; 5:32 Extra Spirit (sold 10:09); 7:12 Extra Charge (sold 9:17); 9:17 Rapid Recharge; 10:09 Improved Spirit; 12:41 Enchanter's Emblem; 12:41 Extra Stamina (sold 13:53); 13:53 Stamina Mastery; 17:40 Dispel Magic; 18:22 Recharging Rush; 19:51 Compress Cooldown (sold 27:13); 19:51 Mystic Burst (sold 24:38); 24:38 Tankbuster; 26:56 Duration Extender (sold 26:56); 26:56 Superior Duration; 27:13 Superior Cooldown
+  non-shop (ability unlock/upgrade) entries within 2 min: [('26:45', 2240607294), ('28:18', 4179229681)]
+  other shop buys within +-30s: ['Duration Extender', 'Superior Cooldown']
+  hero_build_id=None
+  BUILD: none fetchable
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('25:00', 22930, '3/6/6', 21598, 10419, 91), ('30:00', 30598, '3/7/9', 31248, 14725, 91)]
+  window snap 20:00->25:00: NW +3678 (736/min), dmg taken +8384, dmg dealt +2266, K/D/A +0/2/1, mitigated +1369, heal_lost +91
+     soul sources in window: {'gold_player': 624, 'gold_lane_creep_orbs': 547, 'gold_neutral_creep_orbs': 44, 'gold_lane_creep': 628, 'gold_neutral_creep': 260}
+  bracket snap 25:00->30:00: NW +7668, dmg taken +9650, K/D/A +0/1/3
+  NW interpolated at buy 25895; spent before (pay-difference, 50% sell refund) 20800; est unspent 5095; price paid 1600
+  at last snapshot 25:00: NW 22930 - spent 20800 = unspent 2130
+  player deaths (all, with window flag):
+     8:13 killed by Vindicta ttk 13.7s dead 14s 
+     9:51 killed by Celeste ttk 9.3s dead 18s 
+     14:27 killed by Drifter ttk 10.2s dead 27s 
+     17:54 killed by Celeste ttk 15.9s dead 34s 
+     21:12 killed by Vindicta ttk 14.6s dead 42s 
+     22:05 killed by Seven ttk 6.8s dead 45s <<WINDOW
+     25:43 killed by Celeste ttk 8.0s dead 56s <<WINDOW
+  kills by player in window: []
+  team deaths in window by killer: {'Drifter': 1, 'Celeste': 5, 'Seven': 2, 'Vindicta': 1}; enemy deaths in window by killer: {'Venator': 1, 'Graves': 1, 'Silver': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 20306, 'Bullet': 11501, 'Melee': 5186, 'Misc': 321, 'UnknownAbility': 4879}  by enemy: {'Drifter': {'Ability': 4904, 'Bullet': 4128, 'Melee': 2776}, 'world/creeps': {'Ability': 315, 'Bullet': 2650, 'Melee': 936, 'Misc': 321, 'UnknownAbility': 3907}, 'McGinnis': {'Ability': 6303, 'Bullet': 629, 'UnknownAbility': 972}, 'Vindicta': {'Ability': 3292, 'Bullet': 1118, 'Melee': 283}, 'Billy': {'Ability': 1309, 'Bullet': 1554, 'Melee': 1116}, 'Celeste': {'Ability': 2965, 'Bullet': 855, 'Melee': 75}, 'Seven': {'Ability': 1218, 'Bullet': 567}}
+  WHOLE-MATCH incoming CC: {'Seven': {'Slow': 875}, 'Celeste': {'Root': 2625, 'Silence': 1734, 'Slow': 11359}, 'Vindicta': {'Slow': 7796, 'Stun': 3796, 'Tether': 2421}, 'Billy': {'Root': 390, 'Slow': 8546, 'Tether': 453}, 'Drifter': {'Root': 875, 'Silence': 7750, 'Slow': 4000}, 'McGinnis': {'Slow': 50531}}
+  WHOLE-MATCH top named incoming sources: [(('McGinnis', 'citadel_ability_shieldedsentry'), 4384), (('Drifter', 'citadel_weapon_drifter_set'), 3583), (('Drifter', 'drifter_blood_blast'), 2975), (('Drifter', 'drifter_shadow_mark'), 2146), (('Vindicta', 'citadel_ability_hornet_snipe'), 1789), (('Billy', 'ability_punkgoat_ult'), 1079), (('Vindicta', 'citadel_weapon_hornet_set'), 960), (('Seven', 'ability_power_surge'), 838)]
+  enemy T2+ buys in [t-300, t]:
+     Seven        NW@t~40095 (5min ago 30111) : ['22:50 Boundless Spirit']
+     Celeste      NW@t~34159 (5min ago 25360) : ['22:38 Spellslinger', '25:31 Greater Expansion']
+     Vindicta     NW@t~28424 (5min ago 19315) : ['22:32 Sharpshooter', '24:32 Spellslinger', '26:21 Burst Fire', '26:34 Titanic Magazine']
+     Billy        NW@t~34362 (5min ago 26398) : ['23:24 Scourge']
+     Drifter      NW@t~31954 (5min ago 22344) : ["22:55 Hunter's Aura", '23:09 Cold Front', '23:09 Arctic Blast', '24:22 Tankbuster', '26:19 Metal Skin']
+     McGinnis     NW@t~28597 (5min ago 21100) : ['23:33 Escalating Exposure']
+  team NW 170302 vs enemy 197592 (diff -27290); 5 min earlier diff -14371
+  NW ranking at t: [('40095', 'Seven', 'ENEMY'), ('34362', 'Billy', 'ENEMY'), ('34159', 'Celeste', 'ENEMY'), ('31954', 'Drifter', 'ENEMY'), ('31306', 'Silver', 'ally'), ('30527', 'Victor', 'ally'), ('28597', 'McGinnis', 'ENEMY'), ('28424', 'Vindicta', 'ENEMY'), ('28365', 'Venator', 'ally'), ('28190', 'Graves', 'ally'), ('26019', 'Paradox', 'ally'), ('25895', 'Holliday', 'ally')]
+  objectives destroyed before t: [('6:27', 'Team0', 'Tier1Lane4'), ('8:47', 'Team1', 'Tier1Lane3'), ('9:01', 'Team0', 'Tier1Lane3'), ('10:51', 'Team0', 'Tier1Lane1'), ('11:01', 'Team1', 'Tier1Lane4'), ('12:00', 'Team1', 'Tier1Lane1'), ('16:27', 'Team1', 'Tier2Lane4'), ('18:50', 'Team1', 'Tier2Lane1'), ('19:35', 'Team0', 'Tier2Lane4'), ('21:24', 'Team0', 'Tier2Lane3'), ('21:46', 'Team0', 'BarrackBossLane3'), ('22:12', 'Team0', 'TitanShieldGenerator2'), ('25:46', 'Team1', 'BarrackBossLane1')]
+  enemy walkers killed by player's team before t: 2  (flex slots = 2 by the economy_and_slots.md rule)
+  mid boss: [('18:32', 'Team1', 'Team1'), ('26:34', 'Team1', 'Team1')]
+  inventory before (11): ['Headshot Booster', 'Restorative Shot', 'Rapid Recharge', 'Improved Spirit', "Enchanter's Emblem", 'Stamina Mastery', 'Dispel Magic', 'Recharging Rush', 'Compress Cooldown', 'Tankbuster', 'Duration Extender']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 3200, 'Spirit': 11200, 'Vitality': 8000} after {'Weapon': 3200, 'Spirit': 12800, 'Vitality': 8000}
+  Spirit thresholds crossed by this buy: []; next threshold after 16000
+  is upgrade of held: ['Duration Extender']; upgrades into: []
+====================================================================================================
+case_05 Haze slot 5 Team0 buys Recharging Rush (T2, 1600, Weapon) at 20:15; won=True upgrade=False
+  next: ['Lucky Shot', 'Silencer']; coach picks: ['Slowing Hex', 'Silence Wave', 'Spirit Resilience']
+  all shop buys: 2:59 Active Reload; 4:18 Extra Spirit (sold 16:24); 5:59 Rapid Rounds (sold 8:45); 6:00 Extra Health (sold 13:46); 8:45 Swift Striker; 8:46 Sprint Boots (sold 9:45); 9:45 Enduring Speed; 13:46 Fortitude; 13:48 Fleetfoot (sold 30:49); 16:24 Surge of Power; 20:11 Bullet Resist Shredder; 20:12 Burst Fire; 20:15 Recharging Rush; 23:52 Lucky Shot; 26:53 Silencer; 30:49 Spirit Resilience
+  other shop buys within +-30s: ['Bullet Resist Shredder', 'Burst Fire']
+  hero_build_id=414730
+  BUILD 'Top 1 Haze EU  build ( t.tv/PotatoesT_V )' v49 last updated 2026-11-25 (match 2026-12-12 05:26:28)
+    [#Citadel_HeroBuilds_EarlyGame] Active Reload, Extra Spirit, Rapid Rounds, Extra Health, Swift Striker, Sprint Boots, Enduring Speed, Fortitude, Fleetfoot
+    [Hard Lane] Extra Regen, Healing Rite, Grit
+    [#Citadel_HeroBuilds_MidGame] Surge of Power, Bullet Resist Shredder, Burst Fire, Recharging Rush, Lucky Shot, Silencer
+    [Cat�gorie�5] Metal Skin, Spirit Resilience, Counterspell, Warp Stone
+    [BRS Alternative] Slowing Hex
+    [#Citadel_HeroBuilds_LateGame] Unstoppable, Ricochet*, Rapid Recharge*, Spellbreaker, Crippling Headshot, Indomitable, Armor Piercer*, Siphon Bullets, Plated Armor, Vampiric Burst, Cheat Death, Cursed Relic
+    -> Recharging Rush: [("#3 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Lucky Shot: [("#3 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Silencer: [("#3 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Slowing Hex: [("#5 'BRS Alternative'", 'listed', None)]
+    -> Silence Wave: NOT IN BUILD
+    -> Spirit Resilience: [("#4 'Cat�gorie\xa05'", 'listed', None)]
+    player's buys in build: 16/16; off-build: []
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('15:00', 13482, '3/4/3', 10979, 5392, 116), ('20:00', 19429, '3/5/5', 16031, 8799, 116)]
+  window snap 15:00->20:00: NW +5947 (1189/min), dmg taken +5052, dmg dealt +3407, K/D/A +0/1/2, mitigated +621, heal_lost +385
+     soul sources in window: {'gold_player': 310, 'gold_lane_creep_orbs': 1795, 'gold_boss': 1007, 'gold_denied': 17, 'gold_lane_creep': 1594, 'gold_neutral_creep': 852}
+  bracket snap 20:00->25:00: NW +7888, dmg taken +4728, K/D/A +0/0/3
+  NW interpolated at buy 19823; spent before (pay-difference, 50% sell refund) 17600; est unspent 2223; price paid 1600
+  at last snapshot 20:00: NW 19429 - spent 12800 = unspent 6629
+  player deaths (all, with window flag):
+     6:45 killed by Infernus ttk 17.1s dead 12s 
+     7:27 killed by Infernus ttk 4.8s dead 13s 
+     10:42 killed by Viscous ttk 24.5s dead 19s 
+     13:42 killed by Viscous ttk 13.7s dead 25s 
+     16:18 killed by Seven ttk 5.5s dead 31s <<WINDOW
+  kills by player in window: []
+  team deaths in window by killer: {'Viscous': 1, 'Mina': 1, 'Seven': 1}; enemy deaths in window by killer: {'Venator': 4, 'Lash': 2, 'McGinnis': 2, 'Dynamo': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 21222, 'Bullet': 10063, 'Melee': 1193, 'UnknownAbility': 5525, 'Misc': 1690}  by enemy: {'world/creeps': {'Ability': 625, 'Bullet': 3465, 'Melee': 243, 'Misc': 1690, 'UnknownAbility': 5398}, 'Viscous': {'Ability': 5242, 'Bullet': 2007, 'Melee': 496}, 'Seven': {'Ability': 5562, 'Bullet': 667}, 'Shiv': {'Ability': 4526, 'Bullet': 1324}, 'Infernus': {'Ability': 2199, 'Bullet': 1629, 'Melee': 229}, 'Mina': {'Ability': 2496, 'Bullet': 328, 'UnknownAbility': 127}, 'Bebop': {'Ability': 572, 'Bullet': 643, 'Melee': 225}}
+  WHOLE-MATCH incoming CC: {'Viscous': {'Slow': 44234, 'Stun': 3765}, 'Mina': {'Root': 875, 'Silence': 10796, 'Slow': 4000}, 'Bebop': {'Slow': 500}, 'Seven': {'Slow': 8781}, 'Infernus': {'Slow': 11812, 'Stun': 1250}, 'Shiv': {'Slow': 11062}}
+  WHOLE-MATCH top named incoming sources: [(('Seven', 'citadel_ability_storm_cloud'), 2643), (('Viscous', 'viscous_goo_grenade'), 2059), (('Seven', 'citadel_ability_lightning_ball'), 1918), (('Shiv', 'citadel_ability_shiv_dagger_dot'), 1645), (('Shiv', 'upgrade_rupture'), 1607), (('Viscous', 'viscous_goo_bowling_ball'), 1566), (('Viscous', 'upgrade_express_shot'), 1434), (('Infernus', 'citadel_weapon_inferno_set'), 1220)]
+  enemy T2+ buys in [t-300, t]:
+     Viscous      NW@t~20826 (5min ago 17067) : ['15:16 Compress Cooldown', '16:43 Superior Cooldown']
+     Mina         NW@t~16293 (5min ago 12549) : ['16:26 Spirit Shredder']
+     Bebop        NW@t~14309 (5min ago 11857) : ['16:32 Fortitude']
+     Seven        NW@t~29524 (5min ago 22102) : ['18:52 Unstoppable', '20:13 Rapid Recharge']
+     Infernus     NW@t~16396 (5min ago 12960) : []
+     Shiv         NW@t~17119 (5min ago 13406) : ['15:19 Rapid Recharge', '15:24 Spirit Lifesteal', '19:47 Express Shot']
+  team NW 120128 vs enemy 114467 (diff +5661); 5 min earlier diff -4388
+  NW ranking at t: [('29524', 'Seven', 'ENEMY'), ('22189', 'McGinnis', 'ally'), ('21106', 'Lash', 'ally'), ('20826', 'Viscous', 'ENEMY'), ('20339', 'Venator', 'ally'), ('19823', 'Haze', 'ally'), ('19137', 'Dynamo', 'ally'), ('17534', 'Yamato', 'ally'), ('17119', 'Shiv', 'ENEMY'), ('16396', 'Infernus', 'ENEMY'), ('16293', 'Mina', 'ENEMY'), ('14309', 'Bebop', 'ENEMY')]
+  objectives destroyed before t: [('5:03', 'Team0', 'Tier1Lane1'), ('7:20', 'Team0', 'Tier1Lane3'), ('7:32', 'Team1', 'Tier1Lane4'), ('9:39', 'Team0', 'Tier1Lane4'), ('10:45', 'Team1', 'Tier1Lane3'), ('11:37', 'Team1', 'Tier1Lane1'), ('12:29', 'Team0', 'Tier2Lane4'), ('17:33', 'Team0', 'Tier2Lane1'), ('18:52', 'Team1', 'Tier2Lane3'), ('19:18', 'Team1', 'BarrackBossLane3')]
+  enemy walkers killed by player's team before t: 1  (flex slots = 1 by the economy_and_slots.md rule)
+  mid boss: [('17:23', 'Team0', 'Team0'), ('24:41', 'Team0', 'Team0'), ('31:00', 'Team0', 'Team0')]
+  inventory before (8): ['Active Reload', 'Swift Striker', 'Enduring Speed', 'Fortitude', 'Fleetfoot', 'Surge of Power', 'Bullet Resist Shredder', 'Burst Fire']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 8000, 'Vitality': 4800, 'Spirit': 4800} after {'Weapon': 9600, 'Vitality': 4800, 'Spirit': 4800}
+  Weapon thresholds crossed by this buy: []; next threshold after 11200
+  is upgrade of held: []; upgrades into: []
+====================================================================================================
+case_06 Abrams slot 4 Team0 buys Stalker (T2, 1600, Weapon) at 9:05; won=False upgrade=False
+  next: ['Bullet Resist Shredder', 'Battle Vest']; coach picks: ['Battle Vest', 'Point Blank', 'Healbane']
+  all shop buys: 0:45 Restorative Shot; 4:09 Close Quarters; 4:10 Melee Lifesteal (sold 25:00); 7:01 Melee Charge; 7:05 Rebuttal; 9:05 Stalker; 11:32 Bullet Resist Shredder; 14:11 Battle Vest; 18:02 Warp Stone; 21:52 Hunter's Aura; 25:00 Lifestrike
+  non-shop (ability unlock/upgrade) entries within 2 min: [('10:10', 2824119765), ('10:56', 509856396)]
+  other shop buys within +-30s: []
+  hero_build_id=748747
+  BUILD 'lystic' v5 last updated 2026-11-24 (match 2026-12-12 05:00:08)
+    [#Citadel_HeroBuilds_EarlyGame] Restorative Shot, Close Quarters, Melee Lifesteal, Battle Vest, Melee Charge, Stalker*, Hunter's Aura*, Warp Stone
+    [for jugg maybe] Sprint Boots, Enduring Speed*
+    [CORE] Bullet Resist Shredder, Counterspell*, Rebuttal, Superior Duration
+    [core defensives (choose)] Spirit Resilience*, Bullet Resilience, Juggernaut*, Debuff Reducer, Spellbreaker, Dispel Magic
+    [Luxury] Phantom Strike*, Crushing Fists*, Plated Armor*, Unstoppable, Colossus, Berserker
+    [] Restorative Locket, Grit, Weighted Shots*, Return Fire, Weapon Shielding, Spirit Shielding
+    -> Stalker: [("#1 '#Citadel_HeroBuilds_EarlyGame'", 'listed', "skip stalker if u can rush hunter's aura instead")]
+    -> Bullet Resist Shredder: [("#3 'CORE'", 'listed', None)]
+    -> Battle Vest: [("#1 '#Citadel_HeroBuilds_EarlyGame'", 'listed', None)]
+    -> Battle Vest: [("#1 '#Citadel_HeroBuilds_EarlyGame'", 'listed', None)]
+    -> Point Blank: NOT IN BUILD
+    -> Healbane: NOT IN BUILD
+    player's buys in build: 10/11; off-build: ['Lifestrike']
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('3:00', 1764, '0/0/0', 1224, 298, 0), ('6:00', 3930, '1/0/1', 2505, 1344, 0), ('9:00', 6610, '2/0/2', 5084, 3167, 0), ('12:00', 8467, '2/2/2', 8622, 4017, 479)]
+  window snap 3:00->9:00: NW +4846 (808/min), dmg taken +3860, dmg dealt +2869, K/D/A +2/0/2, mitigated +671, heal_lost +1
+     soul sources in window: {'gold_player': 1267, 'gold_lane_creep_orbs': 763, 'gold_boss': 875, 'gold_lane_creep': 934, 'gold_neutral_creep': 254}
+  bracket snap 9:00->12:00: NW +1857, dmg taken +3538, K/D/A +0/2/0
+  NW interpolated at buy 6662; spent before (pay-difference, 50% sell refund) 4800; est unspent 1862; price paid 1600
+  at last snapshot 9:00: NW 6610 - spent 4800 = unspent 1810
+  player deaths (all, with window flag):
+     9:03 killed by Lash ttk 9.9s dead 16s <<WINDOW
+  kills by player in window: [('4:39', 'Warden'), ('8:44', 'Bebop')]
+  team deaths in window by killer: {'Bebop': 2, 'Warden': 1, 'Pocket': 1, 'Paige': 1, 'Lash': 3}; enemy deaths in window by killer: {'Seven': 1, 'Abrams': 2, 'Paradox': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 20702, 'Bullet': 16362, 'Misc': 1243, 'Melee': 1571, 'UnknownAbility': 2290}  by enemy: {'Shiv': {'Ability': 4442, 'Bullet': 3206, 'Melee': 328, 'Misc': 694}, 'Lash': {'Ability': 3172, 'Bullet': 3215, 'Misc': 441}, 'Warden': {'Ability': 2261, 'Bullet': 4139, 'Melee': 121}, 'world/creeps': {'Ability': 1676, 'Bullet': 1642, 'Melee': 540, 'Misc': 108, 'UnknownAbility': 2290}, 'Paige': {'Ability': 2992, 'Bullet': 2027}, 'Pocket': {'Ability': 3574, 'Bullet': 977}, 'Bebop': {'Ability': 2585, 'Bullet': 1156, 'Melee': 582}}
+  WHOLE-MATCH incoming CC: {'Lash': {'Slow': 16468}, 'Shiv': {'Slow': 13468, 'Stun': 1296}, 'Paige': {'Root': 3453, 'Slow': 5031, 'Stun': 5656}, 'Pocket': {'Slow': 15921}, 'Warden': {'Slow': 38828}, 'Bebop': {'Slow': 10359}}
+  WHOLE-MATCH top named incoming sources: [(('Warden', 'citadel_weapon_warden_set'), 3550), (('Shiv', 'citadel_ability_shiv_dash'), 2082), (('Lash', 'ability_lash_flog'), 1889), (('Lash', 'citadel_weapon_lash_set'), 1852), (('Paige', 'ability_bookworm_dragonfire'), 1735), (('Bebop', 'citadel_ability_sticky_bomb'), 1710), (('Warden', 'ability_warden_crowd_control'), 1629), (('Shiv', 'citadel_weapon_shiv_alt'), 1618)]
+  enemy T2+ buys in [t-300, t]:
+     Lash         NW@t~9188 (5min ago 2832) : ['4:09 Battle Vest', '5:37 Bullet Resist Shredder', '8:34 Headhunter']
+     Shiv         NW@t~6372 (5min ago 2314) : ['5:53 Cold Front', '8:35 Battle Vest']
+     Paige        NW@t~9169 (5min ago 3229) : ['4:07 Opening Rounds', '6:38 Express Shot', '8:42 Healbane', '8:43 Weapon Shielding']
+     Pocket       NW@t~11362 (5min ago 3412) : ['5:29 Battle Vest', '7:42 Cultist Sacrifice']
+     Warden       NW@t~6912 (5min ago 2651) : ['5:03 Opening Rounds']
+     Bebop        NW@t~7365 (5min ago 2674) : ['6:03 Slowing Hex', '7:12 Stalker']
+  team NW 41808 vs enemy 50367 (diff -8559); 5 min earlier diff -2482
+  NW ranking at t: [('11362', 'Pocket', 'ENEMY'), ('9188', 'Lash', 'ENEMY'), ('9169', 'Paige', 'ENEMY'), ('8026', 'Seven', 'ally'), ('8000', 'Vyper', 'ally'), ('7365', 'Bebop', 'ENEMY'), ('6912', 'Warden', 'ENEMY'), ('6662', 'Abrams', 'ally'), ('6609', 'Lady Geist', 'ally'), ('6412', 'Paradox', 'ally'), ('6372', 'Shiv', 'ENEMY'), ('6100', 'Holliday', 'ally')]
+  objectives destroyed before t: [('4:59', 'Team0', 'Tier1Lane4'), ('6:42', 'Team1', 'Tier1Lane3'), ('6:43', 'Team0', 'Tier1Lane1'), ('7:20', 'Team0', 'Tier1Lane3'), ('8:30', 'Team0', 'Tier2Lane4'), ('8:56', 'Team1', 'Tier1Lane1')]
+  enemy walkers killed by player's team before t: 0  (flex slots = 0 by the economy_and_slots.md rule)
+  mid boss: [('15:44', 'Team1', 'Team1'), ('24:12', 'Team1', 'Team1')]
+  inventory before (5): ['Restorative Shot', 'Close Quarters', 'Melee Lifesteal', 'Melee Charge', 'Rebuttal']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 3200, 'Vitality': 1600} after {'Weapon': 4800, 'Vitality': 1600}
+  Weapon thresholds crossed by this buy: [4800]; next threshold after 6400
+  is upgrade of held: []; upgrades into: []
+====================================================================================================
+case_07 Silver slot 4 Team0 buys Greater Expansion (T3, 3200, Spirit) at 19:19; won=True upgrade=False
+  next: ['Mystic Burst', 'Tankbuster']; coach picks: ['Point Blank', 'Weighted Shots', 'Unstoppable']
+  all shop buys: 1:03 Restorative Shot; 2:36 Melee Lifesteal (sold 17:00); 5:15 Stalker; 6:50 Battle Vest; 6:50 Close Quarters; 9:44 Slowing Bullets (sold 23:13); 10:24 Extra Health; 11:35 Debuff Reducer (sold 25:46); 14:17 Hunter's Aura; 17:00 Warp Stone; 19:19 Greater Expansion; 20:53 Mystic Burst (sold 20:55); 20:55 Tankbuster; 23:13 Weighted Shots; 24:03 Spirit Resilience; 25:46 Unstoppable
+  non-shop (ability unlock/upgrade) entries within 2 min: [('17:58', 2717130900), ('19:38', 3983754897), ('20:31', 3983754897)]
+  other shop buys within +-30s: []
+  hero_build_id=789921
+  BUILD 'hoot silver' v9 last updated 2026-12-06 (match 2026-12-12 06:36:28)
+    [laning core] Restorative Shot, Melee Lifesteal, Stalker, Battle Vest
+    [post-lane (order can change)] Close Quarters, Slowing Bullets, Extra Health, Hunter's Aura
+    [optionals] Rebuttal*, Bullet Resist Shredder*, Grit, Slowing Hex
+    [#Citadel_HeroBuilds_MidGame] Warp Stone, Mystic Expansion, Greater Expansion, Berserker, Tankbuster, Weighted Shots
+    [optional greens, they depend alot on enemy comp, buy 1-2] Lifestrike*, Dispel Magic, Counterspell, Spirit Resilience, Debuff Reducer, Healbane
+    [Lategame gun optionals] Silencer, Frenzy, Toxic Bullets, Blood Tribute, Crushing Fists
+    [Lategame green optionals] Metal Skin, Return Fire*, Enduring Speed, Inhibitor*, Phantom Strike*, Plated Armor*, Divine Barrier, Juggernaut, Diviner's Kevlar, Unstoppable, Colossus, Witchmail, Cheat Death, Spellbreaker
+    [Lategame spirit optionals] Superior Duration*, Superior Cooldown, Arctic Blast, Ethereal Shift, Scourge, Transcendent Cooldown, Vortex Web, Cursed Relic
+    -> Greater Expansion: [("#4 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Mystic Burst: [("#4 '#Citadel_HeroBuilds_MidGame'", 'component of Tankbuster', None)]
+    -> Tankbuster: [("#4 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Point Blank: NOT IN BUILD
+    -> Weighted Shots: [("#4 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Unstoppable: [("#7 'Lategame green optionals'", 'listed', None)]
+    player's buys in build: 16/16; off-build: []
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('15:00', 14423, '3/2/5', 9597, 9986, 134), ('20:00', 21010, '5/3/10', 15687, 15536, 495)]
+  window snap 12:00->15:00: NW +4230 (1410/min), dmg taken +1563, dmg dealt +1367, K/D/A +0/0/1, mitigated +749, heal_lost +0
+     soul sources in window: {'gold_player': 167, 'gold_lane_creep_orbs': 1164, 'gold_boss': 137, 'gold_treasure': 247, 'gold_lane_creep': 1613, 'gold_neutral_creep': 688}
+  bracket snap 15:00->20:00: NW +6587, dmg taken +6090, K/D/A +2/1/5
+  NW interpolated at buy 20110; spent before (pay-difference, 50% sell refund) 15600; est unspent 4510; price paid 3200
+  at last snapshot 15:00: NW 14423 - spent 12800 = unspent 1623
+  player deaths (all, with window flag):
+     3:21 killed by Venator ttk 5.9s dead 8s 
+     7:43 killed by Lady Geist ttk 13.0s dead 13s 
+     15:16 killed by Lady Geist ttk 5.9s dead 41s <<WINDOW
+  kills by player in window: [('17:56', 'Seven'), ('18:25', 'Holliday')]
+  team deaths in window by killer: {'Lady Geist': 2, 'Holliday': 1, 'Violet': 1}; enemy deaths in window by killer: {'Sinclair': 1, 'Kelvin': 2, 'Infernus': 2, 'Vyper': 1, 'Silver': 2, 'Paradox': 2}
+  WHOLE-MATCH incoming damage by type: {'Ability': 20642, 'Bullet': 10384, 'Melee': 3391, 'Misc': 3395, 'UnknownAbility': 5331}  by enemy: {'Lady Geist': {'Ability': 9894, 'Bullet': 598, 'Melee': 423, 'Misc': 1153}, 'world/creeps': {'Ability': 735, 'Bullet': 3753, 'Melee': 782, 'Misc': 796, 'UnknownAbility': 5331}, 'Venator': {'Ability': 479, 'Bullet': 3640, 'Melee': 1654, 'Misc': 1446}, 'Holliday': {'Ability': 3821, 'Bullet': 1407, 'Melee': 385}, 'Violet': {'Ability': 3260, 'Bullet': 747}, 'Seven': {'Ability': 1537, 'Bullet': 67}, 'Baba': {'Ability': 916, 'Bullet': 172, 'Melee': 147}}
+  WHOLE-MATCH incoming CC: {'Venator': {'Root': 3296, 'Stun': 9031, 'Tether': 3281}, 'Seven': {'Slow': 5250, 'Stun': 1265}, 'Holliday': {'Root': 812, 'Slow': 19609, 'Stun': 5484}, 'Baba': {'Silence': 2750}, 'Lady Geist': {'Silence': 1765, 'Slow': 64281, 'Stun': 2750}, 'Violet': {'Silence': 7968, 'Slow': 14390, 'Stun': 687}}
+  WHOLE-MATCH top named incoming sources: [(('Lady Geist', 'ability_blood_bomb'), 2995), (('Holliday', 'ability_explosive_barrel'), 2327), (('Lady Geist', 'upgrade_magic_shock'), 1902), (('Lady Geist', 'upgrade_mystic_reverb'), 1862), (('Venator', 'ability_priest_knockback'), 1686), (('Venator', 'ability_melee_priest'), 1468), (('Lady Geist', 'ability_blood_bomb_bloodspill'), 1385), (('Venator', 'citadel_weapon_priest_crossbow_crit'), 1166)]
+  enemy T2+ buys in [t-300, t]:
+     Venator      NW@t~14402 (5min ago 11421) : ['16:19 Dispel Magic']
+     Seven        NW@t~20722 (5min ago 15435) : ['15:48 Mystic Vulnerability']
+     Holliday     NW@t~15951 (5min ago 10676) : ['18:04 Arctic Blast']
+     Baba         NW@t~14567 (5min ago 10149) : ['16:38 Enduring Speed', '17:47 Compress Cooldown']
+     Lady Geist   NW@t~21036 (5min ago 14652) : ['14:51 Tankbuster', '14:51 Mystic Vulnerability', '14:52 Healbane', '14:53 Spirit Lifesteal', '17:38 Mystic Reverb']
+     Violet       NW@t~15543 (5min ago 11219) : ['14:54 Spirit Shielding', '19:08 Heroic Aura']
+  team NW 117976 vs enemy 102222 (diff +15754); 5 min earlier diff +3112
+  NW ranking at t: [('23825', 'Vyper', 'ally'), ('21047', 'Sinclair', 'ally'), ('21036', 'Lady Geist', 'ENEMY'), ('20722', 'Seven', 'ENEMY'), ('20110', 'Silver', 'ally'), ('18078', 'Paradox', 'ally'), ('17847', 'Kelvin', 'ally'), ('17069', 'Infernus', 'ally'), ('15951', 'Holliday', 'ENEMY'), ('15543', 'Violet', 'ENEMY'), ('14567', 'Baba', 'ENEMY'), ('14402', 'Venator', 'ENEMY')]
+  objectives destroyed before t: [('7:25', 'Team0', 'Tier1Lane1'), ('8:03', 'Team0', 'Tier1Lane3'), ('8:10', 'Team0', 'Tier1Lane4'), ('8:35', 'Team1', 'Tier1Lane1'), ('8:36', 'Team1', 'Tier1Lane3'), ('12:35', 'Team0', 'Tier2Lane4'), ('13:35', 'Team1', 'Tier1Lane4'), ('18:37', 'Team1', 'Tier2Lane3')]
+  enemy walkers killed by player's team before t: 1  (flex slots = 1 by the economy_and_slots.md rule)
+  mid boss: [('18:53', 'Team0', 'Team0'), ('26:26', 'Team0', 'Team0')]
+  inventory before (9): ['Restorative Shot', 'Stalker', 'Battle Vest', 'Close Quarters', 'Slowing Bullets', 'Extra Health', 'Debuff Reducer', "Hunter's Aura", 'Warp Stone']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 8000, 'Vitality': 7200} after {'Weapon': 8000, 'Vitality': 7200, 'Spirit': 3200}
+  Spirit thresholds crossed by this buy: [800, 1600, 2400, 3200]; next threshold after 4800
+  is upgrade of held: []; upgrades into: []
+====================================================================================================
+case_08 Billy slot 2 Team0 buys Rapid Recharge (T3, 3200, Spirit) at 22:44; won=True upgrade=True
+  next: []; coach picks: ['Point Blank', 'Rapid Recharge', 'Cultist Sacrifice']
+  all shop buys: 1:31 Close Quarters; 2:41 Monster Rounds; 5:07 Battle Vest; 6:36 Stalker; 8:18 Fleetfoot; 11:34 Spirit Strike (sold 13:27); 11:35 Bullet Resist Shredder; 13:27 Spirit Snatch; 16:30 Sprint Boots (sold 16:31); 16:31 Enduring Speed (sold 17:08); 17:08 Juggernaut; 19:35 Spirit Resilience; 21:38 Extra Charge (sold 22:44); 22:44 Rapid Recharge
+  non-shop (ability unlock/upgrade) entries within 2 min: [('23:14', 1792773251)]
+  other shop buys within +-30s: []
+  hero_build_id=613001
+  BUILD 'ttvcrayon_fps punchy compy donkey' v87 last updated 2026-11-15 (match 2026-12-12 05:31:17)
+    [bad early] Extra Regen
+    [#Citadel_HeroBuilds_EarlyGame] Monster Rounds, Melee Lifesteal, Close Quarters, Stalker*, Cultist Sacrifice*, Battle Vest, Lifestrike, Bullet Resist Shredder, Spirit Snatch
+    [if need] Slowing Hex
+    [#Citadel_HeroBuilds_MidGame] Healbane, Rapid Recharge, Spirit Resilience, Crushing Fists, Greater Expansion
+    [buy 2 or 3 to not die every game] Bullet Resilience, Warp Stone, Counterspell, Dispel Magic, Metal Skin
+    [#Citadel_HeroBuilds_LateGame] Unstoppable, Colossus, Plated Armor, Spellbreaker, Weakening Headshot, Crippling Headshot, Juggernaut, Phantom Strike, Witchmail, Diviner's Kevlar
+    [good items sometimes] Scourge, Ethereal Shift, Refresher, Weighted Shots, Berserker, Inhibitor, Frenzy, Siphon Bullets, Silencer, Divine Barrier, Escalating Resilience
+    -> Rapid Recharge: [("#4 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Point Blank: NOT IN BUILD
+    -> Rapid Recharge: [("#4 '#Citadel_HeroBuilds_MidGame'", 'listed', None)]
+    -> Cultist Sacrifice: [("#2 '#Citadel_HeroBuilds_EarlyGame'", 'listed', 'corrupt this or lifestrike')]
+    player's buys in build: 12/14; off-build: ['Fleetfoot', 'Sprint Boots']
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('20:00', 21165, '4/5/10', 16582, 9431, 1490), ('24:25', 25742, '4/6/16', 25933, 13893, 1652)]
+  window snap 15:00->20:00: NW +7298 (1460/min), dmg taken +8709, dmg dealt +2235, K/D/A +0/2/3, mitigated +2833, heal_lost +172
+     soul sources in window: {'gold_player': 640, 'gold_lane_creep_orbs': 1159, 'gold_boss': 1869, 'gold_treasure': 432, 'gold_death_loss': 727, 'gold_lane_creep': 1297, 'gold_neutral_creep': 1311}
+  bracket snap 20:00->24:25: NW +4577, dmg taken +9351, K/D/A +0/1/6
+  NW interpolated at buy 23998; spent before (pay-difference, 50% sell refund) 21600; est unspent 2398; price paid 2400
+  at last snapshot 20:00: NW 21165 - spent 20800 = unspent 365
+  player deaths (all, with window flag):
+     6:28 killed by Abrams ttk 20.6s dead 11s 
+     9:55 killed by Pocket ttk 11.3s dead 18s 
+     13:25 killed by Abrams ttk 33.8s dead 35s 
+     17:54 killed by Shiv ttk 17.6s dead 52s <<WINDOW
+     23:50 killed by Shiv ttk 10.3s dead 72s 
+  kills by player in window: []
+  team deaths in window by killer: {'Shiv': 1, 'Paige': 1}; enemy deaths in window by killer: {'Venator': 4, 'Holliday': 5, 'Bebop': 4, 'Warden': 3}
+  WHOLE-MATCH incoming damage by type: {'Ability': 17689, 'Bullet': 10178, 'Melee': 3132, 'Misc': 1705, 'UnknownAbility': 3601}  by enemy: {'world/creeps': {'Ability': 3276, 'Bullet': 1331, 'Melee': 572, 'Misc': 1592, 'UnknownAbility': 3601}, 'Shiv': {'Ability': 5313, 'Bullet': 514, 'Melee': 273, 'Misc': 113}, 'Paige': {'Ability': 2682, 'Bullet': 1541, 'Melee': 610}, 'Pocket': {'Ability': 2564, 'Bullet': 1884}, 'Abrams': {'Ability': 1316, 'Bullet': 1240, 'Melee': 1677}, 'Haze': {'Ability': 1167, 'Bullet': 2665}, 'Vyper': {'Ability': 1371, 'Bullet': 1003}}
+  WHOLE-MATCH incoming CC: {'Paige': {'Root': 5703, 'Slow': 6609, 'Stun': 1828}, 'Shiv': {'Slow': 34828, 'Stun': 2750}, 'Haze': {'Silence': 8218, 'Sleep': 2703, 'Slow': 11421}, 'Abrams': {'Root': 1671, 'Slow': 23265, 'Stun': 7812}, 'Pocket': {'Slow': 6765}, 'Vyper': {'Slow': 3593, 'Stun': 2203}}
+  WHOLE-MATCH top named incoming sources: [(('Paige', 'ability_bookworm_dragonfire'), 1992), (('Shiv', 'citadel_ability_shiv_dagger_dot'), 1903), (('Shiv', 'citadel_ability_shiv_dash'), 1821), (('world/creeps', 'citadel_ability_tier3boss_laser_beam'), 1740), (('Haze', 'ability_stacking_damage'), 1451), (('Abrams', 'citadel_ability_melee_bull'), 1379), (('Paige', 'citadel_weapon_bookworm_set2'), 1284), (('Pocket', 'citadel_weapon_synth_set'), 1283)]
+  enemy T2+ buys in [t-300, t]:
+     Paige        NW@t~19859 (5min ago 15836) : ['20:11 Counterspell']
+     Shiv         NW@t~17718 (5min ago 14492) : ['21:54 Dispel Magic']
+     Haze         NW@t~20236 (5min ago 16406) : ['21:50 Burst Fire']
+     Abrams       NW@t~19018 (5min ago 15198) : ['20:13 Warp Stone']
+     Pocket       NW@t~20971 (5min ago 18310) : ['19:53 Tankbuster']
+     Vyper        NW@t~17448 (5min ago 14814) : ['19:53 Intensifying Magazine', '19:58 Stamina Mastery', '22:22 Split Shot']
+  team NW 166389 vs enemy 115250 (diff +51139); 5 min earlier diff +23438
+  NW ranking at t: [('35996', 'Holliday', 'ally'), ('29890', 'Venator', 'ally'), ('26028', 'Lady Geist', 'ally'), ('25710', 'Warden', 'ally'), ('24767', 'Bebop', 'ally'), ('23998', 'Billy', 'ally'), ('20971', 'Pocket', 'ENEMY'), ('20236', 'Haze', 'ENEMY'), ('19859', 'Paige', 'ENEMY'), ('19018', 'Abrams', 'ENEMY'), ('17718', 'Shiv', 'ENEMY'), ('17448', 'Vyper', 'ENEMY')]
+  objectives destroyed before t: [('5:29', 'Team1', 'Tier1Lane1'), ('7:43', 'Team1', 'Tier1Lane3'), ('8:01', 'Team0', 'Tier1Lane3'), ('8:52', 'Team0', 'Tier1Lane4'), ('9:47', 'Team1', 'Tier1Lane4'), ('10:20', 'Team0', 'Tier1Lane1'), ('13:09', 'Team0', 'Tier2Lane1'), ('13:18', 'Team1', 'Tier2Lane4'), ('15:46', 'Team1', 'Tier2Lane3'), ('16:05', 'Team1', 'Tier2Lane1'), ('18:35', 'Team1', 'BarrackBossLane3'), ('18:51', 'Team1', 'BarrackBossLane1'), ('20:51', 'Team1', 'TitanShieldGenerator2'), ('21:28', 'Team1', 'BarrackBossLane4'), ('22:01', 'Team1', 'TitanShieldGenerator1'), ('22:24', 'Team1', 'Titan')]
+  enemy walkers killed by player's team before t: 3  (flex slots = 3 by the economy_and_slots.md rule)
+  mid boss: [('16:47', 'Team0', 'Team0')]
+  inventory before (10): ['Close Quarters', 'Monster Rounds', 'Battle Vest', 'Stalker', 'Fleetfoot', 'Bullet Resist Shredder', 'Spirit Snatch', 'Juggernaut', 'Spirit Resilience', 'Extra Charge']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 4800, 'Vitality': 11200, 'Spirit': 5600} after {'Weapon': 4800, 'Vitality': 11200, 'Spirit': 8000}
+  Spirit thresholds crossed by this buy: [6400, 8000]; next threshold after 11200
+  is upgrade of held: ['Extra Charge']; upgrades into: []
+====================================================================================================
+case_09 Mo & Krill slot 6 Team0 buys Cold Front (T2, 1600, Spirit) at 16:22; won=False upgrade=False
+  next: ['Warp Stone', 'Phantom Strike']; coach picks: ['Spirit Resilience', 'Tankbuster', 'Spirit Sap']
+  all shop buys: 1:10 Mystic Burst; 3:08 Monster Rounds (sold 22:27); 5:59 Quicksilver Reload; 7:49 Sprint Boots (sold 11:12); 11:11 Torment Pulse; 11:12 Enduring Speed; 12:52 Healbane; 13:30 Slowing Hex (sold 30:43); 15:21 Enchanter's Emblem; 16:22 Cold Front; 20:06 Warp Stone; 22:27 Phantom Strike; 30:43 Debuff Reducer (sold 30:44); 30:44 Spellbreaker
+  non-shop (ability unlock/upgrade) entries within 2 min: [('16:03', 1454278799), ('17:28', 1917840730)]
+  other shop buys within +-30s: []
+  hero_build_id=237551
+  BUILD 'Prenut Build 1 (NUMBER 1 MOLEMAN(MUST USE))' v202 last updated 2026-11-29 (match 2026-12-12 06:46:30)
+    [Early Stuff] Mystic Burst*, Monster Rounds, Quicksilver Reload*, Sprint Boots*, Torment Pulse, Enduring Speed*, Healbane, Enchanter's Emblem, Cold Front*, Warp Stone*
+    [Early Optional] Rebuttal*, Return Fire*
+    [Early Optional] Spirit Resilience, Compress Cooldown*, Duration Extender, Superior Duration*, Arctic Blast*, Superior Cooldown*, Scourge, Transcendent Cooldown
+    [Late Game Common Options] Cheat Death*, Unstoppable*, Debuff Reducer, Dispel Magic*, Witchmail*, Cursed Relic, Spellbreaker, Escalating Exposure*, Echo Shard*
+    [Vit Items] Bullet Resilience*, Metal Skin, Diviner's Kevlar*, Phantom Strike*, Juggernaut*, Indomitable, Veil Walker*, Colossus, Reactive Barrier*, Radiant Regeneration, Plated Armor
+    [Situational] Rusted Barrel, Slowing Hex, Tankbuster, Fortitude*, Knockdown*, Decay*, Vortex Web, Spiritual Overflow, Cultist Sacrifice, Heroic Aura, Silence Wave*, Suppressor, Infuser, Stamina Mastery, Spirit Shielding, Weighted Shots, Stalker, Opening Rounds, Headhunter, Alchemical Fire, Ballistic Enchantment, Berserker, Tesla Bullets, Mercurial Magnum, Focus Lens, Greater Expansion, Surge of Power, Counterspell
+    -> Cold Front: [("#1 'Early Stuff'", 'listed', 'Use while burrowed to set up for your unburrow, or just use it while spinning. Use on tier 1 camps with Scorn to clear them instantly'), ("#3 'Early Optional'", 'component of Arctic Blast', 'Buy this as soon as some loser on the enemy team thinks Indom is your hard counter')]
+    -> Warp Stone: [("#1 'Early Stuff'", 'listed', "This is Mo's best movement item in my opinion. You can use warp stone while burrowed to get on top of 1-story buildings and ridges. This expands Mo's getaway angles exponentially.")]
+    -> Phantom Strike: [("#5 'Vit Items'", 'listed', 'A good item to buy the enemies are playing outside of Warp Stone+Dash Range constantly')]
+    -> Spirit Resilience: [("#3 'Early Optional'", 'listed', None)]
+    -> Tankbuster: [("#6 'Situational'", 'listed', None)]
+    -> Spirit Sap: [("#6 'Situational'", 'component of Focus Lens', None)]
+    player's buys in build: 14/14; off-build: []
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('12:00', 10079, '2/3/5', 8773, 6555, 44), ('15:00', 12642, '4/3/6', 10617, 8488, 44)]
+  window snap 9:00->15:00: NW +7015 (1169/min), dmg taken +3930, dmg dealt +3784, K/D/A +3/0/4, mitigated +613, heal_lost +0
+     soul sources in window: {'gold_player': 1638, 'gold_lane_creep_orbs': 723, 'gold_boss': 366, 'gold_treasure': 1133, 'gold_lane_creep': 778, 'gold_neutral_creep': 985}
+  bracket snap 15:00->20:00: NW +6400, dmg taken +13125, K/D/A +4/2/3
+  NW interpolated at buy 14391; spent before (pay-difference, 50% sell refund) 12800; est unspent 1591; price paid 1600
+  at last snapshot 15:00: NW 12642 - spent 11200 = unspent 1442
+  player deaths (all, with window flag):
+     2:02 killed by Mina ttk 25.6s dead 8s 
+     6:24 killed by Mina ttk 21.1s dead 11s 
+     7:36 killed by Celeste ttk 14.6s dead 13s 
+  kills by player in window: [('14:24', 'Celeste'), ('13:07', 'Shiv'), ('16:01', 'Shiv')]
+  team deaths in window by killer: {'Shiv': 3, 'Lady Geist': 1, 'Mina': 1, 'McGinnis': 1}; enemy deaths in window by killer: {'Venator': 1, 'Mo & Krill': 3, 'Yamato': 2, 'Vindicta': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 30308, 'Bullet': 26083, 'Melee': 7354, 'UnknownAbility': 2980, 'Misc': 632}  by enemy: {'Lady Geist': {'Ability': 7607, 'Bullet': 9793, 'Melee': 670}, 'Silver': {'Ability': 2932, 'Bullet': 5245, 'Melee': 3472}, 'Shiv': {'Ability': 6562, 'Bullet': 1723, 'Melee': 1698, 'Misc': 632, 'UnknownAbility': 514}, 'Celeste': {'Ability': 6641, 'Bullet': 3215, 'Melee': 572}, 'Mina': {'Ability': 4925, 'Bullet': 1394, 'Melee': 135}, 'world/creeps': {'Ability': 392, 'Bullet': 2054, 'Melee': 412, 'UnknownAbility': 2466}, 'McGinnis': {'Ability': 1249, 'Bullet': 2659, 'Melee': 395}}
+  WHOLE-MATCH incoming CC: {'McGinnis': {'Slow': 1187}, 'Celeste': {'Root': 4015, 'Silence': 1734, 'Slow': 26046}, 'Mina': {'Silence': 5734, 'Slow': 4578}, 'Lady Geist': {'Silence': 3000, 'Slow': 38562, 'Stun': 2750}, 'Silver': {'Disarm': 8593, 'Root': 671, 'Slow': 31421}, 'Shiv': {'Slow': 32984}}
+  WHOLE-MATCH top named incoming sources: [(('Lady Geist', 'citadel_weapon_ghost_set'), 8405), (('Silver', 'citadel_weapon_werewolf_claws'), 2393), (('McGinnis', 'citadel_weapon_engineer_set'), 2339), (('Shiv', 'citadel_ability_shiv_dagger_dot'), 2327), (('Celeste', 'citadel_weapon_unicorn_set'), 2259), (('Celeste', 'ability_unicorn_radiantblast'), 2198), (('Shiv', 'citadel_ability_shiv_dash'), 2178), (('Lady Geist', 'upgrade_magic_shock'), 1994)]
+  enemy T2+ buys in [t-300, t]:
+     McGinnis     NW@t~15584 (5min ago 10198) : ['13:11 Quicksilver Reload', '13:11 Fleetfoot']
+     Celeste      NW@t~14436 (5min ago 8980) : ['11:52 Arctic Blast', '13:39 Reactive Barrier', '13:43 Spirit Shielding', '16:04 Healbane', '16:05 Opening Rounds']
+     Mina         NW@t~16500 (5min ago 9764) : ['12:31 Stamina Mastery', '13:12 Reactive Barrier', '15:26 Dispel Magic']
+     Lady Geist   NW@t~17289 (5min ago 10230) : ['12:21 Spirit Resilience', '13:51 Tankbuster']
+     Silver       NW@t~14330 (5min ago 8261) : ["12:24 Hunter's Aura", '14:23 Warp Stone']
+     Shiv         NW@t~12304 (5min ago 7362) : ['12:37 Battle Vest', '13:15 Debuff Reducer', '13:58 Enduring Speed']
+  team NW 93075 vs enemy 90444 (diff +2632); 5 min earlier diff +4892
+  NW ranking at t: [('19712', 'Venator', 'ally'), ('17289', 'Lady Geist', 'ENEMY'), ('16562', 'Warden', 'ally'), ('16500', 'Mina', 'ENEMY'), ('15584', 'McGinnis', 'ENEMY'), ('15308', 'Yamato', 'ally'), ('14436', 'Celeste', 'ENEMY'), ('14391', 'Mo & Krill', 'ally'), ('14330', 'Silver', 'ENEMY'), ('14143', 'Holliday', 'ally'), ('12959', 'Vindicta', 'ally'), ('12304', 'Shiv', 'ENEMY')]
+  objectives destroyed before t: [('7:06', 'Team1', 'Tier1Lane4'), ('8:15', 'Team0', 'Tier1Lane1'), ('10:18', 'Team1', 'Tier1Lane3'), ('10:41', 'Team0', 'Tier1Lane3'), ('11:10', 'Team1', 'Tier1Lane1'), ('12:31', 'Team0', 'Tier1Lane4')]
+  enemy walkers killed by player's team before t: 0  (flex slots = 0 by the economy_and_slots.md rule)
+  mid boss: [('17:41', 'Team1', 'Team0'), ('26:18', 'Team1', 'Team0'), ('33:44', 'Team1', 'Team1')]
+  inventory before (8): ['Mystic Burst', 'Monster Rounds', 'Quicksilver Reload', 'Torment Pulse', 'Enduring Speed', 'Healbane', 'Slowing Hex', "Enchanter's Emblem"]
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Spirit': 7200, 'Weapon': 800, 'Vitality': 4800} after {'Spirit': 8800, 'Weapon': 800, 'Vitality': 4800}
+  Spirit thresholds crossed by this buy: [8000]; next threshold after 11200
+  is upgrade of held: []; upgrades into: ['Arctic Blast']
+====================================================================================================
+case_10 Venator slot 8 Team1 buys Dispel Magic (T3, 3200, Vitality) at 22:26; won=False upgrade=False
+  next: ['Debuff Reducer']; coach picks: ['Point Blank', 'Crippling Headshot', 'Juggernaut']
+  all shop buys: 1:10 Restorative Shot; 2:37 Close Quarters; 4:01 Monster Rounds (sold 6:52); 6:52 Cultist Sacrifice; 7:42 Extra Health (sold 9:04); 9:04 Fortitude; 10:41 Sprint Boots (sold 11:44); 11:44 Enduring Speed; 13:42 Warp Stone; 13:45 Weakening Headshot; 16:13 Fleetfoot; 19:44 Hollow Point; 19:45 Weighted Shots; 22:26 Dispel Magic; 24:24 Debuff Reducer
+  other shop buys within +-30s: []
+  hero_build_id=864093
+  BUILD 'cosmetical' v3 last updated 2026-11-03 (match 2026-12-12 08:51:59)
+    [#Citadel_HeroBuilds_EarlyGame] Restorative Shot, Close Quarters, Monster Rounds, Cultist Sacrifice, Extra Health, Fortitude, Sprint Boots, Enduring Speed, Slowing Bullets, Weighted Shots
+    [PICK FROM THESE T4S] Silencer, Crippling Headshot, Lucky Shot, Armor Piercer, Frenzy, Ethereal Shift, Inhibitor, Juggernaut, Plated Armor, Divine Barrier, Colossus, Siphon Bullets, Spellbreaker, Unstoppable, Vampiric Burst
+    [OPTIONAL ITEMS] Bullet Lifesteal, Battle Vest, Debuff Reducer, Enchanter's Emblem, Reactive Barrier, Return Fire, Rebuttal, Melee Lifesteal, Extra Regen, Extra Charge, Rapid Recharge, Recharging Rush, Ballistic Enchantment, Weakening Headshot, Fleetfoot, Swift Striker, Titanic Magazine, Melee Charge, Escalating Resilience, Berserker, Hollow Point, Blood Tribute, Bullet Resilience, Spirit Resilience, Warp Stone, Counterspell, Dispel Magic, Metal Skin
+    -> Dispel Magic: [("#3 'OPTIONAL ITEMS'", 'listed', None)]
+    -> Debuff Reducer: [("#2 'PICK FROM THESE T4S'", 'component of Spellbreaker', None), ("#2 'PICK FROM THESE T4S'", 'component of Unstoppable', None), ("#3 'OPTIONAL ITEMS'", 'listed', None)]
+    -> Point Blank: NOT IN BUILD
+    -> Crippling Headshot: [("#2 'PICK FROM THESE T4S'", 'listed', None)]
+    -> Juggernaut: [("#2 'PICK FROM THESE T4S'", 'listed', None)]
+    player's buys in build: 15/15; off-build: []
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('20:00', 22769, '3/4/0', 15679, 15446, 648), ('25:00', 27607, '6/6/3', 28000, 28599, 924)]
+  window snap 15:00->20:00: NW +6103 (1221/min), dmg taken +6821, dmg dealt +7860, K/D/A +1/1/0, mitigated +2847, heal_lost +0
+     soul sources in window: {'gold_lane_creep_orbs': 1262, 'gold_boss': 734, 'gold_death_loss': 608, 'gold_lane_creep': 2402, 'gold_neutral_creep': 1002}
+  bracket snap 20:00->25:00: NW +4838, dmg taken +12321, K/D/A +3/2/3
+  NW interpolated at buy 25123; spent before (pay-difference, 50% sell refund) 22400; est unspent 2723; price paid 3200
+  at last snapshot 20:00: NW 22769 - spent 22400 = unspent 369
+  player deaths (all, with window flag):
+     2:29 killed by Rem ttk 19.1s dead 8s 
+     10:11 killed by Silver ttk 15.3s dead 32s 
+     11:32 killed by Warden ttk 15.6s dead 32s 
+     15:12 killed by Warden ttk 8.7s dead 45s 
+     23:15 killed by The Doorman ttk 17.4s dead 67s 
+  kills by player in window: [('20:56', 'Silver')]
+  team deaths in window by killer: {'Drifter': 2, 'Rem': 1, 'Warden': 1, 'The Doorman': 1}; enemy deaths in window by killer: {'Violet': 2, 'Abrams': 1, 'Venator': 1, 'Ivy': 1, 'Paradox': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 14703, 'Bullet': 23340, 'Melee': 3444, 'Misc': 1601, 'UnknownAbility': 4756}  by enemy: {'Warden': {'Ability': 5442, 'Bullet': 7678, 'Melee': 747}, 'world/creeps': {'Ability': 108, 'Bullet': 2643, 'Melee': 789, 'Misc': 1216, 'UnknownAbility': 4756}, 'The Doorman': {'Ability': 3518, 'Bullet': 5960}, 'Silver': {'Ability': 740, 'Bullet': 2523, 'Melee': 1637}, 'Rem': {'Ability': 3471, 'Bullet': 811}, 'Lash': {'Ability': 957, 'Bullet': 2474, 'Melee': 168, 'Misc': 385}, 'Drifter': {'Ability': 467, 'Bullet': 1251, 'Melee': 103}}
+  WHOLE-MATCH incoming CC: {'Lash': {'Slow': 3125, 'Stun': 1968}, 'Drifter': {'Silence': 2000, 'Slow': 3500}, 'Silver': {'Root': 296, 'Slow': 30062}, 'Warden': {'Slow': 39125, 'Stun': 5500}, 'The Doorman': {'Root': 2078, 'Slow': 23828, 'Stun': 2375}, 'Rem': {'Sleep': 765, 'Slow': 23453}}
+  WHOLE-MATCH top named incoming sources: [(('Warden', 'citadel_weapon_warden_set'), 5423), (('The Doorman', 'citadel_weapon_doorman_set'), 4213), (('Warden', 'citadel_weapon_warden_set_crit'), 2255), (('Rem', 'ability_familiar_ability02'), 2230), (('Warden', 'ability_warden_crowd_control'), 1851), (('The Doorman', 'citadel_weapon_doorman_set_crit'), 1747), (('Silver', 'citadel_weapon_werewolf_rifle'), 1667), (('The Doorman', 'ability_doorman_bomb'), 1653)]
+  enemy T2+ buys in [t-300, t]:
+     Lash         NW@t~24383 (5min ago 17436) : ['18:52 Siphon Bullets', '19:57 Long Range', '22:10 Sharpshooter']
+     Drifter      NW@t~21996 (5min ago 15606) : ['18:09 Arctic Blast', '19:19 Spirit Snatch']
+     Silver       NW@t~22002 (5min ago 15231) : ["18:02 Hunter's Aura", '18:02 Warp Stone', '20:25 Greater Expansion']
+     Warden       NW@t~25944 (5min ago 19779) : ['18:32 Toxic Bullets', '20:23 Spirit Lifesteal']
+     The Doorman  NW@t~24772 (5min ago 18793) : ['18:07 Slowing Hex', '18:07 Greater Expansion', '19:17 Warp Stone', '20:01 Compress Cooldown']
+     Rem          NW@t~22579 (5min ago 16390) : ['18:39 Divine Barrier']
+  team NW 126291 vs enemy 141676 (diff -15385); 5 min earlier diff -12141
+  NW ranking at t: [('25944', 'Warden', 'ENEMY'), ('25123', 'Venator', 'ally'), ('24772', 'The Doorman', 'ENEMY'), ('24383', 'Lash', 'ENEMY'), ('22579', 'Rem', 'ENEMY'), ('22002', 'Silver', 'ENEMY'), ('21996', 'Drifter', 'ENEMY'), ('21441', 'Lady Geist', 'ally'), ('20905', 'Ivy', 'ally'), ('20160', 'Paradox', 'ally'), ('19714', 'Violet', 'ally'), ('18948', 'Abrams', 'ally')]
+  objectives destroyed before t: [('8:00', 'Team0', 'Tier1Lane3'), ('8:09', 'Team0', 'Tier1Lane1'), ('8:26', 'Team1', 'Tier1Lane4'), ('9:15', 'Team1', 'Tier1Lane3'), ('9:29', 'Team0', 'Tier1Lane4'), ('10:27', 'Team1', 'Tier1Lane1'), ('15:29', 'Team0', 'Tier2Lane4'), ('15:45', 'Team0', 'Tier2Lane3'), ('16:28', 'Team1', 'Tier2Lane1'), ('17:08', 'Team1', 'Tier2Lane4'), ('17:48', 'Team1', 'Tier2Lane3'), ('21:38', 'Team0', 'Tier2Lane1'), ('21:54', 'Team0', 'BarrackBossLane4')]
+  enemy walkers killed by player's team before t: 3  (flex slots = 3 by the economy_and_slots.md rule)
+  mid boss: [('15:33', 'Team0', 'Team0'), ('24:05', 'Team0', 'Team0')]
+  inventory before (10): ['Restorative Shot', 'Close Quarters', 'Cultist Sacrifice', 'Fortitude', 'Enduring Speed', 'Warp Stone', 'Weakening Headshot', 'Fleetfoot', 'Hollow Point', 'Weighted Shots']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Weapon': 14400, 'Vitality': 8000} after {'Weapon': 14400, 'Vitality': 11200}
+  Vitality thresholds crossed by this buy: [11200]; next threshold after 16000
+  is upgrade of held: []; upgrades into: []
+====================================================================================================
+case_11 McGinnis slot 6 Team0 buys Enchanter's Emblem (T2, 1600, Vitality) at 26:37; won=False upgrade=False
+  next: ['Escalating Exposure', 'Duration Extender']; coach picks: ['Weapon Shielding', 'Metal Skin', 'Escalating Exposure']
+  all shop buys: 0:56 Monster Rounds (sold 8:44); 3:16 Extra Stamina (sold 4:03); 4:03 Arcane Surge; 5:37 Extra Charge (sold 18:55); 8:44 Cultist Sacrifice (sold 33:30); 9:35 Mystic Vulnerability (sold 28:40); 11:01 Sprint Boots (sold 12:28); 12:28 Trophy Collector; 15:25 Heroic Aura; 18:55 Rapid Recharge; 20:34 Mystic Slow (sold 25:34); 21:13 Suppressor (sold 33:57); 25:34 Lightning Scroll; 26:37 Healbane; 26:37 Enchanter's Emblem; 28:40 Escalating Exposure; 28:42 Duration Extender; 31:32 Healing Tempo; 33:32 Spirit Lifesteal (sold 33:57); 33:57 Spiritual Overflow; 35:28 Extra Spirit
+  non-shop (ability unlock/upgrade) entries within 2 min: [('25:58', 1725685134)]
+  other shop buys within +-30s: ['Healbane']
+  hero_build_id=None
+  BUILD: none fetchable
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('20:00', 16582, '1/7/3', 15216, 11852, 133), ('25:00', 22208, '1/8/8', 18772, 16744, 133)]
+  window snap 20:00->25:00: NW +5626 (1125/min), dmg taken +3556, dmg dealt +4892, K/D/A +0/1/5, mitigated +934, heal_lost +130
+     soul sources in window: {'gold_player': 1418, 'gold_lane_creep_orbs': 1026, 'gold_lane_creep': 850, 'gold_neutral_creep': 256}
+  bracket snap 25:00->30:00: NW +11476, dmg taken +3489, K/D/A +0/0/2
+  NW interpolated at buy 25919; spent before (pay-difference, 50% sell refund) 22400; est unspent 3519; price paid 1600
+  at last snapshot 25:00: NW 22208 - spent 17600 = unspent 4608
+  player deaths (all, with window flag):
+     6:21 killed by Shiv ttk 6.3s dead 11s 
+     10:25 killed by Shiv ttk 12.5s dead 19s 
+     12:05 killed by Warden ttk 6.6s dead 22s 
+     15:05 killed by Bebop ttk 14.5s dead 28s 
+     16:08 killed by Warden ttk 7.1s dead 30s 
+     18:38 killed by Warden ttk 13.9s dead 35s 
+     24:42 killed by Yamato ttk 11.0s dead 53s <<WINDOW
+  kills by player in window: []
+  team deaths in window by killer: {'Warden': 2, 'Yamato': 2}; enemy deaths in window by killer: {'Lady Geist': 3, 'Haze': 2, 'Celeste': 2}
+  WHOLE-MATCH incoming damage by type: {'Ability': 23432, 'Bullet': 11198, 'Melee': 2398, 'Misc': 824, 'UnknownAbility': 2852}  by enemy: {'Shiv': {'Ability': 8886, 'Bullet': 1417, 'Melee': 178, 'Misc': 305}, 'world/creeps': {'Ability': 986, 'Bullet': 1669, 'Melee': 491, 'Misc': 420, 'UnknownAbility': 2852}, 'Yamato': {'Ability': 3896, 'Bullet': 1192, 'Melee': 1008}, 'Warden': {'Ability': 2390, 'Bullet': 3504}, 'Sinclair': {'Ability': 3970, 'Bullet': 714, 'Melee': 173}, 'Bebop': {'Ability': 1400, 'Bullet': 1496, 'Melee': 548, 'Misc': 99}, 'Wraith': {'Ability': 1904, 'Bullet': 1206}}
+  WHOLE-MATCH incoming CC: {'Bebop': {'Disarm': 3125, 'Silence': 3234, 'Slow': 8156, 'Stun': 250}, 'Sinclair': {'Silence': 3000, 'Slow': 14500}, 'Warden': {'Root': 3250, 'Silence': 1484, 'Slow': 15125}, 'Wraith': {'Slow': 1843}, 'Shiv': {'Slow': 60750}, 'Yamato': {'Root': 1750, 'Slow': 18468}}
+  WHOLE-MATCH top named incoming sources: [(('Shiv', 'citadel_ability_shiv_dagger_dot'), 2874), (('Warden', 'citadel_weapon_warden_set'), 2319), (('Shiv', 'citadel_ability_shiv_dash'), 2198), (('Sinclair', 'ability_magician_magicbolt'), 1882), (('Warden', 'citadel_weapon_warden_set_crit'), 1185), (('Shiv', 'upgrade_mystic_reverb'), 1024), (('Shiv', 'citadel_weapon_shiv_alt'), 985), (('Yamato', 'citadel_ability_healing_slash'), 966)]
+  enemy T2+ buys in [t-300, t]:
+     Bebop        NW@t~29643 (5min ago 22145) : ['22:53 Cursed Relic']
+     Sinclair     NW@t~25992 (5min ago 20360) : ['25:23 Greater Expansion', '25:25 Compress Cooldown']
+     Warden       NW@t~40017 (5min ago 30763) : ['22:17 Boundless Spirit', '26:33 Spirit Resilience']
+     Wraith       NW@t~35272 (5min ago 25954) : ['21:39 Ricochet', '22:48 Spirit Lifesteal', '23:23 Spirit Resilience']
+     Shiv         NW@t~30465 (5min ago 23258) : ['22:20 Compress Cooldown', '25:06 Tankbuster']
+     Yamato       NW@t~33101 (5min ago 25856) : ['23:01 Dispel Magic']
+  team NW 167104 vs enemy 194490 (diff -27387); 5 min earlier diff -20756
+  NW ranking at t: [('40017', 'Warden', 'ENEMY'), ('35272', 'Wraith', 'ENEMY'), ('33101', 'Yamato', 'ENEMY'), ('32735', 'Haze', 'ally'), ('30465', 'Shiv', 'ENEMY'), ('29849', 'Celeste', 'ally'), ('29643', 'Bebop', 'ENEMY'), ('28008', 'Lady Geist', 'ally'), ('25992', 'Sinclair', 'ENEMY'), ('25966', 'Grey Talon', 'ally'), ('25919', 'McGinnis', 'ally'), ('24627', 'Abrams', 'ally')]
+  objectives destroyed before t: [('5:54', 'Team1', 'Tier1Lane3'), ('5:56', 'Team0', 'Tier1Lane4'), ('7:25', 'Team0', 'Tier1Lane1'), ('10:56', 'Team1', 'Tier1Lane4'), ('11:42', 'Team0', 'Tier1Lane3'), ('11:55', 'Team1', 'Tier1Lane1'), ('13:42', 'Team1', 'Tier2Lane3'), ('16:13', 'Team0', 'Tier2Lane1'), ('17:51', 'Team0', 'Tier2Lane4'), ('18:56', 'Team0', 'Tier2Lane3'), ('19:19', 'Team1', 'Tier2Lane1'), ('21:51', 'Team0', 'BarrackBossLane3'), ('23:52', 'Team0', 'BarrackBossLane4'), ('24:15', 'Team0', 'BarrackBossLane1'), ('25:20', 'Team1', 'BarrackBossLane3')]
+  enemy walkers killed by player's team before t: 2  (flex slots = 2 by the economy_and_slots.md rule)
+  mid boss: [('17:40', 'Team0', 'Team0'), ('25:30', 'Team0', 'Team0'), ('33:32', 'Team1', 'Team0')]
+  inventory before (9): ['Arcane Surge', 'Cultist Sacrifice', 'Mystic Vulnerability', 'Trophy Collector', 'Heroic Aura', 'Rapid Recharge', 'Suppressor', 'Lightning Scroll', 'Healbane']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Spirit': 14400, 'Weapon': 6400, 'Vitality': 3200} after {'Spirit': 14400, 'Weapon': 6400, 'Vitality': 4800}
+  Vitality thresholds crossed by this buy: [4800]; next threshold after 6400
+  is upgrade of held: []; upgrades into: []
+====================================================================================================
+case_12 Grey Talon slot 8 Team1 buys Dispel Magic (T3, 3200, Vitality) at 17:19; won=False upgrade=False
+  next: ['Boundless Spirit', 'Tankbuster']; coach picks: ['Spirit Resilience', 'Tankbuster', 'Superior Cooldown']
+  all shop buys: 1:01 Mystic Burst (sold 23:13); 2:58 Extra Charge (sold 14:02); 5:36 Enchanter's Emblem; 7:02 Improved Spirit (sold 21:28); 9:25 Compress Cooldown (sold 27:04); 11:38 Mystic Shot; 14:02 Rapid Recharge; 15:41 Extra Stamina; 17:19 Dispel Magic; 21:28 Boundless Spirit; 23:13 Tankbuster; 25:22 Recharging Rush; 25:32 Spirit Shredder; 27:04 Superior Cooldown; 32:21 Plated Armor; 33:53 Grit (sold 33:54); 33:54 Reactive Barrier
+  non-shop (ability unlock/upgrade) entries within 2 min: [('15:59', 548943648), ('16:51', 512733154), ('18:50', 3452399392)]
+  other shop buys within +-30s: []
+  hero_build_id=72
+  BUILD: none fetchable
+  snapshots (t, NW, K/D/A, dmg_taken, player_dmg, death_loss): [('12:00', 9236, '1/1/3', 3862, 6116, 63), ('15:00', 11715, '1/2/7', 6088, 6418, 63), ('20:00', 18253, '1/3/7', 8544, 6897, 140)]
+  window snap 12:00->15:00: NW +2479 (826/min), dmg taken +2226, dmg dealt +302, K/D/A +0/1/4, mitigated +438, heal_lost +4
+     soul sources in window: {'gold_player': 322, 'gold_lane_creep_orbs': 300, 'gold_boss': 274, 'gold_treasure': 249, 'gold_lane_creep': 524, 'gold_neutral_creep': 95}
+  bracket snap 15:00->20:00: NW +6538, dmg taken +2456, K/D/A +0/1/0
+  NW interpolated at buy 14744; spent before (pay-difference, 50% sell refund) 11200; est unspent 3544; price paid 3200
+  at last snapshot 15:00: NW 11715 - spent 10400 = unspent 1315
+  player deaths (all, with window flag):
+     11:27 killed by Mina ttk 18.0s dead 21s 
+     13:36 killed by Mina ttk 11.1s dead 25s <<WINDOW
+     18:00 killed by Infernus ttk 12.1s dead 34s 
+  kills by player in window: []
+  team deaths in window by killer: {'Infernus': 2, 'Shiv': 1, 'Mina': 2}; enemy deaths in window by killer: {'Abrams': 3, 'McGinnis': 1}
+  WHOLE-MATCH incoming damage by type: {'Ability': 13433, 'Bullet': 12632, 'Melee': 1369, 'Misc': 934, 'UnknownAbility': 3092}  by enemy: {'Mina': {'Ability': 6084, 'Bullet': 970}, 'Viscous': {'Ability': 1348, 'Bullet': 4842, 'Melee': 282}, 'world/creeps': {'Bullet': 1766, 'Melee': 474, 'Misc': 852, 'UnknownAbility': 3092}, 'Infernus': {'Ability': 1435, 'Bullet': 2014, 'Melee': 244}, 'The Doorman': {'Ability': 2759, 'Bullet': 409}, 'Shiv': {'Ability': 1719, 'Bullet': 1248}, 'Bebop': {'Ability': 88, 'Bullet': 1383, 'Melee': 369, 'Misc': 82}}
+  WHOLE-MATCH incoming CC: {'Viscous': {'Slow': 23015}, 'Mina': {'Silence': 5343, 'Slow': 7796}, 'The Doorman': {'Slow': 26640}, 'Bebop': {'Slow': 3640, 'Stun': 2750}, 'Shiv': {'Slow': 7000}, 'Infernus': {'Slow': 6578, 'Stun': 3437}}
+  WHOLE-MATCH top named incoming sources: [(('Viscous', 'citadel_weapon_viscous_set'), 2198), (('Mina', 'ability_vampirebat_lovebites'), 2042), (('Viscous', 'citadel_weapon_viscous_set_crit'), 1816), (('Mina', 'ability_vampirebat_steallife'), 1718), (('The Doorman', 'ability_doorman_bomb'), 1457), (('Infernus', 'citadel_weapon_inferno_set'), 1159), (('Viscous', 'viscous_goo_grenade'), 1067), (('Shiv', 'citadel_ability_shiv_dagger_dot'), 1004)]
+  enemy T2+ buys in [t-300, t]:
+     Viscous      NW@t~14449 (5min ago 8596) : ['13:01 Quicksilver Reload', '17:08 Surge of Power']
+     Mina         NW@t~21510 (5min ago 13591) : ['12:28 Dispel Magic', '14:35 Tankbuster', '16:32 Boundless Spirit']
+     The Doorman  NW@t~16300 (5min ago 12053) : ['16:47 Rapid Recharge']
+     Bebop        NW@t~13763 (5min ago 8539) : ['12:39 Slowing Bullets', '15:06 Fortitude', '15:57 Enduring Speed']
+     Shiv         NW@t~14511 (5min ago 8168) : ["12:56 Enchanter's Emblem", '15:50 Decay', "17:17 Hunter's Aura"]
+     Infernus     NW@t~19883 (5min ago 11260) : ['14:14 Toxic Bullets', '14:15 Superior Duration', '14:15 Spirit Lifesteal', '17:00 Escalating Exposure']
+  team NW 97776 vs enemy 100416 (diff -2640); 5 min earlier diff +509
+  NW ranking at t: [('21510', 'Mina', 'ENEMY'), ('19883', 'Infernus', 'ENEMY'), ('18930', 'Abrams', 'ally'), ('17442', 'McGinnis', 'ally'), ('16852', 'Seven', 'ally'), ('16300', 'The Doorman', 'ENEMY'), ('15037', 'Haze', 'ally'), ('14771', 'Holliday', 'ally'), ('14744', 'Grey Talon', 'ally'), ('14511', 'Shiv', 'ENEMY'), ('14449', 'Viscous', 'ENEMY'), ('13763', 'Bebop', 'ENEMY')]
+  objectives destroyed before t: [('6:57', 'Team1', 'Tier1Lane3'), ('7:00', 'Team1', 'Tier1Lane4'), ('11:11', 'Team0', 'Tier1Lane1'), ('11:32', 'Team0', 'Tier2Lane1'), ('13:21', 'Team1', 'Tier1Lane1'), ('13:28', 'Team0', 'Tier1Lane4'), ('15:24', 'Team0', 'Tier1Lane3'), ('15:35', 'Team1', 'Tier2Lane1')]
+  enemy walkers killed by player's team before t: 1  (flex slots = 1 by the economy_and_slots.md rule)
+  mid boss: [('23:35', 'Team0', 'Team0'), ('31:55', 'Team0', 'Team0')]
+  inventory before (7): ['Mystic Burst', "Enchanter's Emblem", 'Improved Spirit', 'Compress Cooldown', 'Mystic Shot', 'Rapid Recharge', 'Extra Stamina']
+  real sells within [-2min,+1min]: []
+  investment (owned item cost) before {'Spirit': 7200, 'Vitality': 2400, 'Weapon': 1600} after {'Spirit': 7200, 'Vitality': 5600, 'Weapon': 1600}
+  Vitality thresholds crossed by this buy: [3200, 4800]; next threshold after 6400
+  is upgrade of held: []; upgrades into: []

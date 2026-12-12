@@ -22,6 +22,12 @@ Two pieces that stand on their own:
   `out/items.md` and `out/heroes/*.md` for raw stats), with relations written as consistent tables so they can be
   loaded into a graph or database later without re-reading the sources. "Seven has these abilities; this one is
   removed by X, except when Y." A patch means editing what changed; a new item is an addition. The structure stays.
+- **Don't let consensus drown the reasoning.** The goal is a context layer good enough that the model can work
+  out a strong buy from how the game functions, the way good build-makers do the maths. If the prompt is full of
+  "everyone buys X", the model will just repeat X. So: mechanics and numbers come first and are the core; opinion
+  (playbook) and behaviour (builds, pick rates, pro matches) are kept in separate, clearly labelled layers and are
+  evidence to weigh, not instructions. When the reasoned pick and the common pick differ, that is the interesting
+  output, not an error. We are not optimising a match-the-pro score.
 - **Matches are an imperfect signal, not ground truth.** Top players don't always buy the best item. Score the
   coach on "was the real buy among its top few", and treat disagreements as cases to look at, not errors.
 - **The agent session is the extraction harness.** Claude and its subagents read the wiki / game files / videos and
@@ -153,7 +159,13 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
     `items` (id, class_name, name, enhanced), `shop_open`, `shop_tab`, `item_draft`, match clock. Overwolf game
     id 24482; status page showed "partial availability". Whether `items` includes enemies is not documented.
     **Gate:** running your own app (unpacked, or ow-electron dev mode) needs an Overwolf developer account with
-    an approved app idea. No stated timeline or cost. Official sample: github.com/overwolf/events-sample-app.
+    an approved app idea. Official sample: github.com/overwolf/events-sample-app.
+    **Terms read 2026-12-12 (notes in `logs/2026-12-12_overwolf_terms.md`, a close reading, not legal advice):**
+    a $20 non-refundable review fee; the guidelines reject personal-use and non-monetized apps; Overwolf Ads or
+    subscriptions must be kept active; published apps are exclusive to Overwolf and it takes an "exclusive"
+    licence (awkward for a public repo); the game-compliance pages bar overlays during active gameplay; the app
+    needs its own EULA and privacy policy. As written this does not fit a hobby, open-source, never-published
+    app. Decision pending with the owner; default is to not apply and use screen reading.
   - *Screen reading* works today with no approval; run the game in borderless windowed. One community tool
     (Patron's Eye) already reads rosters by OCR.
   - *Nothing else live:* no evidence of Valve Game State Integration for Deadlock; `-condebug` console log has
