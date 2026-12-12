@@ -1,0 +1,690 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock, as an ontology</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --ink3: #8a8a8a;
+  --hair: #e7e7e7; --axis: #c2c2c2; --border: rgba(11,11,11,0.10); --wash: rgba(11,11,11,0.045);
+  --accent: #257de0; --accent-wash: rgba(37,125,224,0.10);
+  --weapon: #f47230; --vital: #008a17; --spirit: #6a4ce2;
+  --critical: #dc3c3d;
+  --edge: rgba(25,25,25,0.28); --edge-hot: #191919;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --ink3: #7a7a7a;
+    --hair: #303030; --axis: #474747; --border: rgba(255,255,255,0.10); --wash: rgba(255,255,255,0.06);
+    --accent: #338ced; --accent-wash: rgba(51,140,237,0.16);
+    --weapon: #e76624; --vital: #0aac23; --spirit: #9887ef;
+    --edge: rgba(239,239,239,0.26); --edge-hot: #efefef;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+code { font: 12px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.wrap { max-width: 1640px; margin: 0 auto; padding: 20px 24px 48px; }
+
+/* header */
+header h1 { font-size: 22px; line-height: 1.2; margin: 0 0 4px; font-weight: 650; letter-spacing: -0.01em; }
+header .lede { margin: 0; color: var(--ink2); max-width: 900px; }
+header .meta { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; margin-top: 10px; color: var(--ink2); font-size: 13px; }
+header .meta b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.legend { display: inline-flex; gap: 14px; align-items: center; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+svg.ln { width: 26px; height: 8px; flex: none; }
+svg.ln line { stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.t-file { stroke-dasharray: none; }
+.t-text { stroke-dasharray: 6 4; }
+.t-inferred { stroke-dasharray: 0.5 4; }
+
+/* toolbar */
+.toolbar { position: sticky; top: 0; z-index: 20; background: var(--page); display: flex; flex-wrap: wrap;
+  gap: 10px 18px; align-items: center; padding: 12px 0; margin-top: 12px; border-bottom: 1px solid var(--hair); }
+.search { position: relative; width: 260px; }
+.search input { width: 100%; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink); font: inherit; }
+.results { position: absolute; top: 36px; left: 0; right: 0; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.14); padding: 4px; display: none; max-height: 360px; overflow: auto; }
+.results.open { display: block; }
+.results button { display: flex; width: 100%; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 6px; }
+.results button.on, .results button:hover { background: var(--wash); }
+.results .ty { color: var(--ink2); font-size: 12px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { padding: 5px 12px; font-size: 13px; }
+.seg button.on { background: var(--ink); color: var(--surface); }
+.chips { display: inline-flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.chips .lab { font-size: 12px; color: var(--ink2); margin-right: 2px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 999px; font-size: 12.5px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink2); }
+.chip.on { color: var(--ink); border-color: var(--axis); background: var(--wash); }
+.chip:not(.on) { text-decoration: line-through; opacity: .65; }
+.chip svg.ln { width: 18px; }
+.dot { width: 8px; height: 8px; border-radius: 2px; flex: none; display: inline-block; }
+.s-Weapon { background: var(--weapon); } .s-Vitality { background: var(--vital); } .s-Spirit { background: var(--spirit); }
+
+.crumb { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 10px 0 2px; color: var(--ink2); }
+.crumb strong { color: var(--ink); font-size: 16px; font-weight: 600; }
+.crumb .x { font-size: 12px; padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; }
+.crumb .x:hover { background: var(--wash); }
+
+/* layout */
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+@media (max-width: 1180px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+
+/* lanes */
+.lanes { position: relative; display: grid; grid-template-columns: minmax(0,1fr) 210px minmax(0,1fr); column-gap: 56px; padding: 14px 16px 18px; }
+.lanes > svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.edges path { fill: none; stroke: var(--edge); stroke-width: 1.25; stroke-linecap: round; transition: stroke .12s, opacity .12s; }
+.edges path.t-inferred { stroke-dasharray: 0.5 4; stroke-width: 1.6; }
+.edges path.t-text { stroke-dasharray: 5 4; }
+.edges path.no { stroke: var(--critical); opacity: .45; }
+.edges.dim path { opacity: .12; }
+.edges.dim path.hot { opacity: 1; stroke: var(--edge-hot); stroke-width: 2; }
+.edges.dim path.hot.no { stroke: var(--critical); }
+.lane { position: relative; z-index: 1; min-width: 0; }
+.lane-h { font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2);
+  padding-bottom: 8px; margin-bottom: 6px; border-bottom: 1px solid var(--hair); }
+.lane-h small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.sec { font-size: 12px; color: var(--ink2); margin: 12px 0 4px; }
+.sec:first-of-type { margin-top: 4px; }
+.grp { margin-top: 6px; }
+.grp-name { font-size: 12.5px; font-weight: 600; padding: 1px 4px; border-radius: 4px; }
+.grp-name:hover { background: var(--wash); }
+.grp-sub { color: var(--ink3); font-size: 12px; margin-left: 4px; }
+.row { display: block; width: 100%; padding: 4px 6px; border-radius: 6px; }
+.row:hover, .row.hot { background: var(--wash); }
+.row.own { background: var(--accent-wash); }
+.row-name { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.row-name .sub { color: var(--ink3); font-size: 11.5px; }
+.pills { display: flex; flex-wrap: wrap; gap: 3px 4px; margin-top: 2px; }
+.pill { font-size: 11.5px; line-height: 16px; padding: 0 6px; border-radius: 4px; color: var(--ink2);
+  border: 1.5px solid var(--axis); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pill.t-text { border-style: dashed; } .pill.t-inferred { border-style: dotted; }
+.pill.no { color: var(--critical); border-color: color-mix(in srgb, var(--critical) 55%, transparent); }
+.pill.no::before { content: "\2715  "; }
+.mid .eg { font-size: 11px; color: var(--ink3); margin: 12px 0 4px; }
+.mid .eg:first-of-type { margin-top: 4px; }
+.eff { display: block; width: 100%; padding: 5px 9px; margin: 3px 0; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); }
+.eff .n { font-size: 13px; font-weight: 550; display: block; }
+.eff .c { font-size: 11.5px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.eff:hover { border-color: var(--axis); }
+.eff.focus { border-color: var(--ink); box-shadow: inset 3px 0 0 var(--ink); }
+.eff.sel { background: var(--ink); color: var(--surface); }
+.eff.sel .c { color: var(--surface); opacity: .75; }
+.eff.mute { opacity: .38; }
+.cloud { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 6px; font-size: 12.5px;
+  border: 1px solid var(--border); background: var(--surface); }
+.tag:hover { border-color: var(--axis); background: var(--wash); }
+.tag.zero { color: var(--ink3); }
+.tag .k { color: var(--ink3); font-size: 11px; font-variant-numeric: tabular-nums; }
+.empty { color: var(--ink3); font-size: 13px; padding: 8px 6px; }
+.hint { color: var(--ink2); font-size: 12.5px; margin: 0 0 8px; }
+
+/* team */
+.team { padding: 14px 16px; margin-bottom: 16px; }
+.team h2, .detail h2 { font-size: 15px; margin: 0 0 2px; font-weight: 650; }
+.team .pick { display: flex; flex-wrap: wrap; gap: 4px; margin: 8px 0 4px; }
+.team .pick .tag.on { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.team .pick .tag[disabled] { opacity: .4; cursor: default; }
+.tgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; margin-top: 14px; }
+@media (max-width: 900px) { .tgrid { grid-template-columns: 1fr; } }
+.tgrid h3 { font-size: 12px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink2); margin: 0 0 8px; }
+.bar { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 8px; padding: 2px 0; width: 100%; }
+.bar:hover .bl { color: var(--ink); }
+.bl { font-size: 12.5px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bt { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.bf { height: 12px; border-radius: 0 4px 4px 0; background: var(--accent); flex: none; }
+.bv { font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bv span { color: var(--ink3); }
+.rank { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 6px; padding: 6px 4px; border-top: 1px solid var(--hair); width: 100%; }
+.rank:hover { background: var(--wash); }
+.rank .no { color: var(--ink3); font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 1px; }
+.rank .top { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 550; }
+.rank .score { margin-left: auto; font-size: 12px; font-weight: 400; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.foot { color: var(--ink3); font-size: 12px; margin-top: 8px; }
+
+/* detail */
+.detail { position: sticky; top: 64px; max-height: calc(100vh - 80px); overflow: auto; padding: 16px; }
+.detail .ty { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink2); }
+.detail .stat { color: var(--ink2); font-size: 12.5px; margin: 4px 0 10px; }
+.detail p.tx { margin: 0 0 6px; font-size: 13px; }
+.detail h4 { font-size: 12px; font-weight: 650; color: var(--ink2); margin: 16px 0 6px; letter-spacing: .03em; }
+.detail .lnk { color: var(--accent); }
+.detail .lnk:hover { text-decoration: underline; }
+.rel { border-top: 1px solid var(--hair); padding: 7px 0; font-size: 13px; }
+.rel .h { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rel .v { color: var(--ink2); }
+.rel .v.no { color: var(--critical); }
+.rel .m { color: var(--ink); font-size: 12.5px; margin-top: 2px; }
+.rel .note { color: var(--ink2); font-size: 12.5px; margin-top: 2px; }
+.rel .src { color: var(--ink3); font-size: 11.5px; margin-top: 3px; }
+.rel details summary { cursor: pointer; color: var(--ink3); font-size: 11.5px; }
+.rel details code { display: block; white-space: pre-wrap; word-break: break-word; background: var(--wash); padding: 6px; border-radius: 6px; margin-top: 4px; font-size: 11.5px; }
+.badge { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; color: var(--ink2); border: 1px solid var(--border); border-radius: 999px; padding: 0 7px 0 4px; }
+.badge svg.ln { width: 18px; }
+.abl { display: block; width: 100%; padding: 5px 6px; border-radius: 6px; font-size: 13px; }
+.abl:hover { background: var(--wash); }
+.abl .sub { color: var(--ink3); font-size: 12px; }
+#tip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+  border-radius: 8px; padding: 6px 9px; font-size: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.16); max-width: 320px; display: none; }
+@media (forced-colors: active) { .edges path { stroke: CanvasText; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Deadlock, as an ontology</h1>
+  <p class="lede">A map of the game's rules: which hero abilities and shop items apply each effect (stun, slow, anti-heal&hellip;), and which items and abilities remove, block or reduce it. Every link keeps the file and table row it came from.</p>
+  <div class="meta" id="meta"></div>
+</header>
+
+<div class="toolbar">
+  <div class="search"><input id="q" type="search" placeholder="Search heroes, abilities, items, effects" autocomplete="off" aria-label="Search"><div class="results" id="results" role="listbox"></div></div>
+  <div class="seg" role="tablist"><button id="m-explore" class="on">Explore</button><button id="m-team">Enemy team</button></div>
+  <div class="chips" id="f-slot"><span class="lab">Item slot</span></div>
+  <div class="chips" id="f-tier"><span class="lab">Tier</span></div>
+  <div class="chips" id="f-tag"><span class="lab">Source</span></div>
+</div>
+
+<div class="crumb" id="crumb"></div>
+
+<div class="layout">
+  <div>
+    <section class="card team" id="team" hidden></section>
+    <section class="card lanes" id="lanes">
+      <svg class="edges" id="edges" aria-hidden="true"></svg>
+      <div class="lane" id="lane-l"></div>
+      <div class="lane mid" id="lane-m"></div>
+      <div class="lane" id="lane-r"></div>
+    </section>
+  </div>
+  <aside class="card detail" id="detail" aria-live="polite"></aside>
+</div>
+</div>
+<div id="tip"></div>
+
+<script>
+const DATA = /*__DATA__*/null;
+(function () {
+"use strict";
+const D = DATA;
+const N = new Map(D.nodes.map(n => [n.id, n]));
+const EFFECTS = D.nodes.filter(n => n.type === "effect");
+const HEROES = D.nodes.filter(n => n.type === "hero");
+const ITEMS = D.nodes.filter(n => n.type === "item");
+const ANS = ["removes", "blocks", "reduces", "no_stop"];
+const VERB = { applies: "applies", removes: "removes", blocks: "blocks", reduces: "reduces", no_stop: "does not stop",
+  has_ability: "has ability", upgrades_into: "upgrades into" };
+const PASSIVE = { applies: "applied by", removes: "removed by", blocks: "blocked by", reduces: "reduced by", no_stop: "not stopped by" };
+const SEC = { removes: "Removes it", blocks: "Blocks it", reduces: "Reduces it", no_stop: "Does not stop it (stated)" };
+const TAGS = ["file", "text", "inferred"];
+const TAG_HELP = { file: "file: a structured field in the game data", text: "text: in-game tooltip text or a dated patch note",
+  inferred: "inferred: the writer's reading, or a rule like 'removes all debuffs' expanded to each effect" };
+const SLOTS = ["Weapon", "Vitality", "Spirit"];
+const EFFR = D.rels.filter(r => r.o.startsWith("eff:"));
+const bySrc = groupBy(EFFR, r => r.s), byEff = groupBy(EFFR, r => r.o);
+const upInto = groupBy(D.rels.filter(r => r.kind === "upgrades_into"), r => r.s);
+const upFrom = groupBy(D.rels.filter(r => r.kind === "upgrades_into"), r => r.o);
+
+const st = { mode: "explore", sel: null, detail: null, team: [],
+  tags: new Set(TAGS), slots: new Set(SLOTS), tiers: new Set([1, 2, 3, 4]) };
+
+function groupBy(arr, f) { const m = new Map(); for (const x of arr) { const k = f(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); } return m; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function md(s) { return esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>"); }
+const $ = id => document.getElementById(id);
+const ln = tag => `<svg class="ln" viewBox="0 0 26 8"><line x1="2" y1="4" x2="24" y2="4" class="t-${tag}"/></svg>`;
+const kindOf = r => r.kind === "applies" ? "applies" : "answer";
+function heroOf(id) { const n = N.get(id); return n && n.type === "ability" ? n.hero : null; }
+function label(id) { const n = N.get(id); if (!n) return id; return n.type === "ability" ? `${n.name} (${N.get(n.hero).name})` : n.name; }
+function nodeOK(id) { const n = N.get(id); return !n || n.type !== "item" || (st.slots.has(n.slot) && st.tiers.has(n.tier)); }
+function relOK(r) { return st.tags.has(r.tag) && nodeOK(r.s); }
+function abilitiesOf(heroId) { return (N.get(heroId).abilities || []); }
+const itemSort = (a, b) => SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot) || a.tier - b.tier || a.name.localeCompare(b.name);
+const dotFor = n => n && n.type === "item" ? `<span class="dot s-${esc(n.slot)}" title="${esc(n.slot)}"></span>` : "";
+
+/* ---------------- header ---------------- */
+(function meta() {
+  const c = t => D.nodes.filter(n => n.type === t).length;
+  const rc = k => D.rels.filter(r => r.kind === k).length;
+  $("meta").innerHTML = `<span>Game build <b>${esc(D.build)}</b></span>
+    <span><b>${D.nodes.length}</b> nodes: ${c("hero")} heroes, ${c("ability")} abilities, ${c("item")} items, ${c("effect")} effects</span>
+    <span><b>${D.rels.length}</b> relations: ${rc("applies")} applies, ${rc("removes") + rc("blocks") + rc("reduces")} answers, ${rc("no_stop")} does-not-stop, ${rc("has_ability") + rc("upgrades_into")} structural</span>
+    <span class="legend">${TAGS.map(t => `<span title="${esc(TAG_HELP[t])}">${ln(t)}${t}</span>`).join("")}</span>`;
+})();
+
+/* ---------------- filters ---------------- */
+function chip(container, key, value, html, set) {
+  const b = document.createElement("button");
+  b.className = "chip on"; b.innerHTML = html; b.setAttribute("aria-pressed", "true");
+  b.onclick = () => { set.has(value) ? set.delete(value) : set.add(value); const on = set.has(value);
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); render(); };
+  $(container).appendChild(b);
+}
+SLOTS.forEach(s => chip("f-slot", "slot", s, `<span class="dot s-${s}"></span>${s}`, st.slots));
+[1, 2, 3, 4].forEach(t => chip("f-tier", "tier", t, "T" + t, st.tiers));
+TAGS.forEach(t => { chip("f-tag", "tag", t, ln(t) + t, st.tags); $("f-tag").lastChild.title = TAG_HELP[t]; });
+
+$("m-explore").onclick = () => setMode("explore");
+$("m-team").onclick = () => setMode("team");
+function setMode(m) { st.mode = m; $("m-explore").classList.toggle("on", m === "explore"); $("m-team").classList.toggle("on", m === "team");
+  if (m === "team" && !st.detail && st.team.length) st.detail = "hero:" + st.team[0]; syncHash(); render(); }
+
+/* ---------------- selection ---------------- */
+function select(id) {
+  if (st.mode === "team") { st.detail = id; renderDetail(); highlightRows(); return; }
+  st.sel = id; st.detail = id; syncHash(); render();
+  const top = $("lanes").getBoundingClientRect().top;
+  if (top < 0) window.scrollTo({ top: window.scrollY + top - 70, behavior: "smooth" });
+}
+function clearSel() { st.sel = null; st.detail = null; syncHash(); render(); }
+function toggleTeam(name) {
+  const i = st.team.indexOf(name);
+  if (i >= 0) st.team.splice(i, 1); else if (st.team.length < 6) st.team.push(name);
+  st.detail = st.team.length ? "hero:" + (i >= 0 ? st.team[st.team.length - 1] : name) : null;
+  syncHash(); render();
+}
+function syncHash() {
+  const h = st.mode === "team" ? "team:" + st.team.join(",") : (st.sel || "");
+  try { history.replaceState(null, "", h ? "#" + encodeURIComponent(h) : location.pathname + location.search); }
+  catch (e) { /* some embedded viewers refuse URL changes; the page works without it */ }
+}
+function readHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith("team:")) { st.mode = "team"; st.team = h.slice(5).split(",").filter(n => N.has("hero:" + n)).slice(0, 6);
+    st.detail = st.team.length ? "hero:" + st.team[0] : null; $("m-explore").classList.remove("on"); $("m-team").classList.add("on"); }
+  else if (N.has(h)) { st.sel = h; st.detail = h; }
+}
+
+/* neighbourhood: own relations of the selection, plus the other side of every effect they touch */
+function hood() {
+  let srcIds = [], effIds = [];
+  if (st.mode === "team") srcIds = st.team.flatMap(n => abilitiesOf("hero:" + n));
+  else if (st.sel) {
+    const n = N.get(st.sel);
+    if (n.type === "effect") effIds = [n.id];
+    else if (n.type === "hero") srcIds = abilitiesOf(n.id);
+    else srcIds = [n.id];
+  }
+  const srcSet = new Set(srcIds);
+  const own = srcIds.flatMap(id => bySrc.get(id) || []).filter(r => st.tags.has(r.tag));
+  const ownA = own.filter(r => r.kind === "applies");
+  const ownR = st.mode === "team" ? [] : own.filter(r => r.kind !== "applies");
+  const fApplied = new Set([...ownA.map(r => r.o), ...effIds]);
+  const fAnswered = new Set([...ownR.filter(r => r.kind !== "no_stop").map(r => r.o), ...effIds]);
+  const otherA = EFFR.filter(r => r.kind === "applies" && fAnswered.has(r.o) && !srcSet.has(r.s) && relOK(r));
+  const otherR = EFFR.filter(r => r.kind !== "applies" && fApplied.has(r.o) && !srcSet.has(r.s) && relOK(r));
+  return { ownA, ownR, otherA, otherR, focus: new Set([...fApplied, ...fAnswered]), effIds };
+}
+
+/* ---------------- lanes ---------------- */
+let edgeSpecs = [];  // {el, eff, tag, side, no, key}
+
+function pillText(r, multi) {
+  const bits = [];
+  if (multi) bits.push(N.get(r.o).name);
+  const val = [r.magnitude, r.duration].filter(Boolean).join(", ");
+  if (val) bits.push(val); else if (r.detail && !multi) bits.push(r.detail);
+  return bits.join(" · ") || VERB[r.kind];
+}
+function pills(rels, multi) {
+  return `<div class="pills">${rels.map(r => `<span class="pill t-${r.tag}${r.kind === "no_stop" ? " no" : ""}" title="${esc(
+    [VERB[r.kind] + " " + N.get(r.o).name + (r.tier ? " (" + r.tier + ")" : ""), r.detail, r.magnitude, r.duration, r.note, r.tag].filter(Boolean).join(" · "))}">${esc(
+    (r.tier ? r.tier + " " : "") + pillText(r, multi))}</span>`).join("")}</div>`;
+}
+/* rows of relations grouped by source node; abilities under their hero */
+function sourceRows(rels, side, opts) {
+  const multi = opts.multi, own = opts.own, compact = opts.compact;
+  const bySource = groupBy(rels, r => compact && heroOf(r.s) ? heroOf(r.s) : r.s);
+  const keys = [...bySource.keys()];
+  const heroKeys = keys.filter(k => k.startsWith("hero:") || k.startsWith("ab:"));
+  const itemKeys = keys.filter(k => k.startsWith("item:")).sort((a, b) => itemSort(N.get(a), N.get(b)));
+  let html = "";
+  const rowHTML = (key, rs, name, sub) => {
+    const idx = edgeSpecs.length;
+    rs.forEach(r => edgeSpecs.push({ key, eff: r.o, tag: r.tag, side, no: r.kind === "no_stop" }));
+    return `<button class="row${own ? " own" : ""}" data-key="${esc(key)}" data-e="${idx}" data-n="${rs.length}">
+      <span class="row-name">${dotFor(N.get(key))}${name}${sub ? ` <span class="sub">${sub}</span>` : ""}</span>${pills(dedupe(rs), multi)}</button>`;
+  };
+  const items = () => {
+    if (!itemKeys.length) return;
+    if (heroKeys.length && !compact) html += `<div class="grp"><span class="grp-name">Items</span></div>`;
+    itemKeys.forEach(k => { const n = N.get(k); html += rowHTML(k, bySource.get(k), esc(n.name), `${n.slot} T${n.tier}`); });
+  };
+  if (side === "R") items();
+  if (compact) {
+    heroKeys.sort((a, b) => N.get(a).name.localeCompare(N.get(b).name)).forEach(k => {
+      const rs = bySource.get(k);
+      const abil = [...new Set(rs.map(r => N.get(r.s).name))];
+      html += rowHTML(k, rs, esc(N.get(k).name), esc(abil.join(", ")));
+    });
+  } else {
+    const byHero = groupBy(heroKeys, k => heroOf(k));
+    [...byHero.keys()].sort((a, b) => N.get(a).name.localeCompare(N.get(b).name)).forEach(h => {
+      const ks = byHero.get(h);
+      html += `<div class="grp"><button class="grp-name" data-key="${esc(h)}">${esc(N.get(h).name)}</button></div>`;
+      ks.forEach(k => html += rowHTML(k, bySource.get(k), esc(N.get(k).name), N.get(k).slot === "ult" ? "ult" : ""));
+    });
+  }
+  if (side !== "R") items();
+  return html;
+}
+function dedupe(rs) {  // one pill per (effect, kind, tier, text)
+  const seen = new Set(); return rs.filter(r => { const k = [r.o, r.kind, r.tier, pillText(r, true)].join("|"); if (seen.has(k)) return false; seen.add(k); return true; });
+}
+
+function renderLanes() {
+  edgeSpecs = [];
+  const L = $("lane-l"), M = $("lane-m"), R = $("lane-r");
+  const landing = (st.mode === "explore" && !st.sel) || (st.mode === "team" && !st.team.length);
+  const h = landing ? null : hood();
+  const multiFocus = h ? h.focus.size > 1 : true;
+
+  // middle: effects
+  let mid = `<div class="lane-h">The effect</div>`, grp = "";
+  EFFECTS.forEach(e => {
+    if (e.group !== grp) { grp = e.group; mid += `<div class="eg">${esc(grp)}</div>`; }
+    const all = (byEff.get(e.id) || []).filter(relOK);
+    const a = new Set(all.filter(r => r.kind === "applies").map(r => r.s));
+    const ans = new Set(all.filter(r => ["removes", "blocks", "reduces"].includes(r.kind)).map(r => r.s));
+    const nAb = [...a].filter(s => s.startsWith("ab:")).length, nIt = a.size - nAb;
+    const cls = !h ? "" : st.sel === e.id ? " sel" : h.focus.has(e.id) ? " focus" : " mute";
+    mid += `<button class="eff${cls}" data-key="${e.id}" title="${esc(e.name)}: ${nAb} abilities and ${nIt} items apply it; ${ans.size} sources answer it"><span class="n">${esc(e.name)}</span><span class="c">${nAb} abil · ${nIt} items → ${ans.size} answers</span></button>`;
+  });
+  M.innerHTML = mid;
+
+  if (landing) {
+    const effCount = id => new Set(abilitiesOf(id).flatMap(a => (bySrc.get(a) || []).filter(r => r.kind === "applies" && st.tags.has(r.tag)).map(r => r.o))).size;
+    if (st.mode === "team") {
+      L.innerHTML = `<div class="lane-h">Who applies it</div><p class="empty">Pick up to six enemy heroes above. Their abilities appear here, the effects they bring light up in the middle, and the answers on the right.</p>`;
+      R.innerHTML = `<div class="lane-h">What answers it</div>`;
+    } else {
+      L.innerHTML = `<div class="lane-h">Who applies it <small>· ${HEROES.length} heroes</small></div><p class="hint">Pick a hero to see what their kit applies and what answers it. Or pick an effect, or an item.</p><div class="cloud">${
+        HEROES.map(n => `<button class="tag" data-key="${esc(n.id)}">${esc(n.name)} <span class="k">${effCount(n.id)}</span></button>`).join("")}</div>`;
+      const shown = ITEMS.filter(n => nodeOK(n.id)).sort(itemSort);
+      let r = `<div class="lane-h">What answers it <small>· the shop, ${shown.length} of ${ITEMS.length} items</small></div><p class="hint">Number = effects the item applies or answers. Faded items have no effect relation yet.</p>`;
+      SLOTS.filter(s => st.slots.has(s)).forEach(s => {
+        r += `<div class="sec">${s}</div><div class="cloud">` + shown.filter(n => n.slot === s).map(n => {
+          const k = new Set((bySrc.get(n.id) || []).filter(x => st.tags.has(x.tag) && x.kind !== "no_stop").map(x => x.o)).size;
+          return `<button class="tag${k ? "" : " zero"}" data-key="${esc(n.id)}" title="${esc(n.name)} · ${s} T${n.tier} · ${n.cost} souls"><span class="dot s-${s}"></span>${esc(n.name)}${k ? ` <span class="k">${k}</span>` : ""}</button>`;
+        }).join("") + `</div>`;
+      });
+      R.innerHTML = r;
+    }
+    drawEdges();
+    return;
+  }
+
+  // left lane
+  let l = `<div class="lane-h">Who applies it</div>`;
+  const selName = st.mode === "team" ? "the team" : label(st.sel);
+  if (h.ownA.length) {
+    if (h.otherA.length) l += `<div class="sec">${esc(selName)}</div>`;
+    l += sourceRows(h.ownA, "L", { multi: multiFocus, own: st.mode !== "team" && !h.effIds.length });
+  }
+  if (h.otherA.length) {
+    const compact = h.otherA.length > 60 || h.ownR.length > 0;
+    if (h.ownA.length || h.ownR.length) l += `<div class="sec">Applies what ${esc(selName)} answers${compact ? " · grouped by hero" : ""}</div>`;
+    l += sourceRows(h.otherA, "L", { multi: multiFocus, compact });
+  }
+  if (!h.ownA.length && !h.otherA.length) l += `<p class="empty">Nothing recorded with the current filters.</p>`;
+  L.innerHTML = l;
+
+  // right lane
+  let r = `<div class="lane-h">What answers it</div>`;
+  if (h.ownR.length) {
+    r += `<div class="sec">${esc(selName)}</div>` + sourceRows(h.ownR, "R", { multi: true, own: true });
+  }
+  if (h.otherR.length) {
+    if (h.ownR.length || h.ownA.length) r += `<div class="sec" style="margin-top:14px">Answers to what ${esc(selName)} applies</div>`;
+    const byKind = groupBy(h.otherR, x => x.kind);
+    ANS.filter(k => byKind.has(k)).forEach(k => {
+      r += `<div class="grp"><span class="grp-name">${SEC[k]}</span><span class="grp-sub">${new Set(byKind.get(k).map(x => x.s)).size}</span></div>`;
+      r += sourceRows(byKind.get(k), "R", { multi: multiFocus, compact: false });
+    });
+  }
+  if (!h.ownR.length && !h.otherR.length) r += `<p class="empty">No answer recorded in the mechanics pages${st.tags.size < 3 ? " with the current filters" : ""}.</p>`;
+  R.innerHTML = r;
+  drawEdges();
+}
+
+function drawEdges() {
+  const svg = $("edges"), box = $("lanes").getBoundingClientRect();
+  svg.classList.remove("dim");
+  const effEl = new Map([...document.querySelectorAll("#lane-m .eff")].map(e => [e.dataset.key, e.getBoundingClientRect()]));
+  const rows = [...document.querySelectorAll(".lanes .row[data-e]")];
+  let out = "";
+  rows.forEach(el => {
+    const rb = el.getBoundingClientRect(), start = +el.dataset.e;
+    const key = el.dataset.key;
+    const seen = new Set();
+    for (let i = start; i < start + (+el.dataset.n); i++) {
+      const s = edgeSpecs[i], eb = effEl.get(s.eff);
+      if (!eb || seen.has(s.eff + s.no)) continue; seen.add(s.eff + s.no);
+      let x1, y1, x2, y2;
+      if (s.side === "L") { x1 = rb.right - box.left; y1 = rb.top + rb.height / 2 - box.top; x2 = eb.left - box.left; y2 = eb.top + eb.height / 2 - box.top; }
+      else { x1 = eb.right - box.left; y1 = eb.top + eb.height / 2 - box.top; x2 = rb.left - box.left; y2 = rb.top + rb.height / 2 - box.top; }
+      const dx = Math.max(24, (x2 - x1) * 0.5);
+      out += `<path data-key="${esc(key)}" data-eff="${esc(s.eff)}" class="t-${s.tag}${s.no ? " no" : ""}" d="M${x1.toFixed(1)},${y1.toFixed(1)} C${(x1 + dx).toFixed(1)},${y1.toFixed(1)} ${(x2 - dx).toFixed(1)},${y2.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}"/>`;
+    }
+  });
+  svg.innerHTML = out;
+  highlightRows();
+}
+function hotEdges(key, isEff) {
+  const svg = $("edges");
+  const paths = svg.querySelectorAll("path");
+  if (!key) { svg.classList.remove("dim"); paths.forEach(p => p.classList.remove("hot")); return; }
+  svg.classList.add("dim");
+  paths.forEach(p => p.classList.toggle("hot", isEff ? p.dataset.eff === key : p.dataset.key === key));
+}
+function highlightRows() {
+  document.querySelectorAll(".lanes .row").forEach(el => el.classList.toggle("hot", el.dataset.key === st.detail && st.detail !== st.sel));
+}
+
+/* ---------------- team panel ---------------- */
+// weights: remove/block 1, reduce 1/2 (anti-heal vs healing counts as a full answer: nothing removes healing),
+// rule expansions ("removes all debuffs" spread over every effect) count 1/4
+const W = r => (r.o === "eff:healing" ? 1 : r.kind === "reduces" ? 0.5 : 1) * (r.rule ? 0.25 : 1);
+function renderTeam() {
+  const T = $("team");
+  T.hidden = st.mode !== "team";
+  if (st.mode !== "team") return;
+  let html = `<h2>Enemy team</h2><p class="hint" style="margin:0">Pick up to six heroes. The page adds up which effects they bring and ranks the shop items that answer the most of them.</p>
+    <div class="pick">${HEROES.map(n => { const on = st.team.includes(n.name);
+      return `<button class="tag${on ? " on" : ""}" data-team="${esc(n.name)}" aria-pressed="${on}" ${!on && st.team.length >= 6 ? "disabled" : ""}>${esc(n.name)}</button>`; }).join("")}</div>
+    <div class="foot">${st.team.length} / 6 picked${st.team.length ? ` · <button class="lnk" data-team-clear style="color:var(--accent)">clear</button>` : ""}</div>`;
+  if (st.team.length) {
+    const abil = new Set(st.team.flatMap(n => abilitiesOf("hero:" + n)));
+    const apps = EFFR.filter(r => r.kind === "applies" && abil.has(r.s) && st.tags.has(r.tag));
+    const brought = new Map();
+    apps.forEach(r => { if (!brought.has(r.o)) brought.set(r.o, new Set()); brought.get(r.o).add(r.s); });
+    const effs = [...brought.entries()].sort((a, b) => b[1].size - a[1].size || N.get(a[0]).name.localeCompare(N.get(b[0]).name));
+    const max = Math.max(1, ...effs.map(e => e[1].size));
+    const sourcesTotal = new Set(apps.map(r => r.s)).size;
+    let bars = effs.map(([e, set]) => {
+      const heroes = [...new Set([...set].map(a => N.get(N.get(a).hero).name))];
+      const tip = [...set].map(a => esc(label(a))).join("<br>");
+      return `<button class="bar" data-key="${e}" data-tip="${esc(tip)}"><span class="bl">${esc(N.get(e).name)}</span><span class="bt"><span class="bf" style="width:${(set.size / max * 100 * 0.62).toFixed(1)}%"></span><span class="bv">${set.size} <span>${esc(heroes.join(", "))}</span></span></span></button>`;
+    }).join("");
+    // score items
+    const cand = new Map();
+    EFFR.forEach(r => {
+      if (r.kind === "applies" || !r.s.startsWith("item:") || !brought.has(r.o) || !relOK(r)) return;
+      if (!cand.has(r.s)) cand.set(r.s, new Map());
+      const m = cand.get(r.s), prev = m.get(r.o);
+      if (r.kind === "no_stop") { if (!prev) m.set(r.o, r); return; }
+      if (!prev || prev.kind === "no_stop" || W(r) > W(prev)) m.set(r.o, r);
+    });
+    const ranked = [...cand.entries()].map(([id, m]) => {
+      let score = 0; const cov = new Set();
+      m.forEach((r, e) => { if (r.kind !== "no_stop") { score += W(r) * brought.get(e).size; brought.get(e).forEach(a => cov.add(a)); } });
+      return { id, m, score, cov };
+    }).filter(x => x.score > 0).sort((a, b) => b.score - a.score || itemSort(N.get(a.id), N.get(b.id))).slice(0, 10);
+    const rk = ranked.map((x, i) => {
+      const n = N.get(x.id);
+      const rs = [...x.m.values()].sort((a, b) => (a.kind === "no_stop") - (b.kind === "no_stop") || brought.get(b.o).size - brought.get(a.o).size);
+      return `<button class="rank" data-key="${esc(x.id)}"><span class="no">${i + 1}</span><span><span class="top">${dotFor(n)}${esc(n.name)} <span class="sub" style="color:var(--ink3);font-weight:400;font-size:12px">${n.slot} T${n.tier}</span><span class="score">covers ${x.cov.size} of ${sourcesTotal} · score ${+x.score.toFixed(2)}</span></span>
+        <span class="pills">${rs.map(r => `<span class="pill t-${r.tag}${r.kind === "no_stop" ? " no" : ""}" title="${esc(VERB[r.kind] + " " + N.get(r.o).name + (r.note ? " · " + r.note : ""))}">${r.kind === "no_stop" ? "" : esc(VERB[r.kind]) + " "}${esc(N.get(r.o).name)}</span>`).join("")}</span></span></button>`;
+    }).join("");
+    html += `<div class="tgrid"><div><h3>What this team brings</h3>${bars || '<p class="empty">No effects recorded.</p>'}
+      <div class="foot">Bar = number of the team's abilities that apply the effect. Hover for the list.</div></div>
+      <div><h3>Items that answer the most</h3>${rk || '<p class="empty">No item answers these effects with the current filters.</p>'}
+      <div class="foot">Score = for each effect the item answers, the number of enemy abilities applying it, × 1 for remove or block, × ½ for reduce (anti-heal against healing counts × 1), and × ¼ when the link is a rule expansion such as "removes all debuffs" (dotted). "Covers" = enemy abilities with at least one effect answered. A naive count, not advice: it ignores timing, cost and how strong each effect is.</div></div></div>`;
+  }
+  T.innerHTML = html;
+}
+
+/* ---------------- detail panel ---------------- */
+function relHTML(r, from) {
+  const other = from === "s" ? r.o : r.s;
+  const n = N.get(other);
+  const verb = from === "s" ? VERB[r.kind] : PASSIVE[r.kind];
+  const m = [r.tier, r.detail, r.magnitude, r.duration].filter(Boolean).map(esc).join(" · ");
+  return `<div class="rel"><div class="h"><span class="v${r.kind === "no_stop" ? " no" : ""}">${r.kind === "no_stop" && from === "s" ? "✕ " : ""}${esc(verb)}</span>
+    <button class="lnk" data-key="${esc(other)}">${dotFor(n)} ${esc(n ? (n.type === "ability" && from !== "s" ? label(other) : n.name) : other)}</button>
+    <span class="badge" title="${esc(TAG_HELP[r.tag])}">${ln(r.tag)}${r.tag}${r.rule ? " · rule" : ""}</span></div>
+    ${m ? `<div class="m">${m}</div>` : ""}${r.note ? `<div class="note">${md(r.note)}</div>` : ""}
+    ${r.srcs ? `<div class="src">${r.srcs.map(esc).join(", ")}</div>` : ""}
+    ${r.rows ? `<details><summary>original row${r.rows.length > 1 ? "s (" + r.rows.length + ")" : ""}</summary>${r.rows.map(x => `<code>${esc(x)}</code>`).join("")}</details>` : ""}</div>`;
+}
+function relList(rels, from, title) {
+  if (!rels.length) return "";
+  return `<h4>${esc(title)} (${rels.length})</h4>` + rels.map(r => relHTML(r, from)).join("");
+}
+const order = (a, b) => (ANS.indexOf(a.kind) - ANS.indexOf(b.kind)) || N.get(a.o).name.localeCompare(N.get(b.o).name);
+function renderDetail() {
+  const P = $("detail"), id = st.detail;
+  if (!id || !N.has(id)) {
+    P.innerHTML = `<div class="ty">How to read this</div><h2>Three lanes, left to right</h2>
+      <p class="tx"><b>Who applies it</b> (hero abilities and items) → <b>the effect</b> → <b>what answers it</b> (items and abilities that remove, block or reduce it).</p>
+      <p class="tx">Click anything to re-centre the page on it. Its details, numbers and the exact markdown row each link came from show up here.</p>
+      <h4>Where each fact came from</h4>${TAGS.map(t => `<p class="tx" style="display:flex;gap:8px;align-items:center">${ln(t)}<span>${esc(TAG_HELP[t])}</span></p>`).join("")}
+      <h4>Sources</h4><p class="tx" style="color:var(--ink2)">${D.sources.map(s => `<code>${esc(s)}</code>`).join("<br>")}</p>
+      <p class="tx" style="color:var(--ink2)">Game data: deadlock-wiki/deadlock-data (MIT), build ${esc(D.build)}. Unofficial fan project; not affiliated with Valve.</p>`;
+    return;
+  }
+  const n = N.get(id);
+  let h = "";
+  const own = (bySrc.get(id) || []).filter(r => st.tags.has(r.tag));
+  if (n.type === "effect") {
+    const rs = (byEff.get(id) || []).filter(relOK);
+    const cnt = t => rs.filter(r => r.tag === t).length;
+    h += `<div class="ty">Effect · ${esc(n.group)}</div><h2>${esc(n.name)}</h2>
+      <div class="stat">${rs.filter(r => r.kind === "applies").length} applies · ${rs.filter(r => r.kind !== "applies").length} answers · ${TAGS.map(t => cnt(t) + " " + t).join(", ")}</div>
+      ${n.text.map(t => `<p class="tx">${md(t.replace(/^- /, "• "))}</p>`).join("")}<div class="src" style="color:var(--ink3);font-size:11.5px">${esc(n.page)}</div>
+      ${relList(rs.filter(r => r.kind !== "applies").sort((a, b) => ANS.indexOf(a.kind) - ANS.indexOf(b.kind) || label(a.s).localeCompare(label(b.s))), "o", "Answered by")}
+      ${relList(rs.filter(r => r.kind === "applies").sort((a, b) => label(a.s).localeCompare(label(b.s))), "o", "Applied by")}`;
+  } else if (n.type === "hero") {
+    h += `<div class="ty">Hero</div><h2>${esc(n.name)}</h2>${(n.stats || []).map(s => `<div class="stat" style="margin:2px 0">${esc(s)}</div>`).join("")}
+      <div class="src" style="color:var(--ink3);font-size:11.5px;margin-top:4px">${esc(n.file || "")} · has_ability from out/graph.json</div><h4>Abilities</h4>`;
+    n.abilities.forEach(a => { const ab = N.get(a); const k = (bySrc.get(a) || []).filter(r => st.tags.has(r.tag)).length;
+      h += `<button class="abl" data-key="${esc(a)}">${esc(ab.name)} <span class="sub">${ab.slot === "ult" ? "ultimate" : "slot " + ab.slot}${k ? " · " + k + " relations" : ""}</span></button>`; });
+    n.abilities.forEach(a => { const rs = (bySrc.get(a) || []).filter(r => st.tags.has(r.tag)).sort(order); h += relList(rs, "s", N.get(a).name); });
+  } else if (n.type === "ability") {
+    h += `<div class="ty">${n.slot === "ult" ? "Ultimate" : "Ability " + esc(n.slot)} · <button class="lnk" data-key="${esc(n.hero)}">${esc(N.get(n.hero).name)}</button></div><h2>${esc(n.name)}</h2>
+      ${(n.text || []).map((t, i) => `<p class="tx"${i === 0 ? ' style="color:var(--ink2);font-size:12.5px"' : ""}>${md(t)}</p>`).join("")}
+      ${n.channel ? `<p class="tx" style="color:var(--ink2);font-size:12.5px">Channel: ${esc(n.channel)} <span style="color:var(--ink3)">(${esc(n.channel_src)})</span></p>` : ""}
+      ${relList(own.sort(order), "s", "Relations")}`;
+    if (!own.length) h += `<p class="empty">No effect relations recorded for this ability.</p>`;
+  } else {
+    h += `<div class="ty"><span class="dot s-${esc(n.slot)}"></span> ${esc(n.slot)} · Tier ${n.tier} · ${Number(n.cost).toLocaleString("en")} souls · ${esc(n.activation || "")}</div><h2>${esc(n.name)}</h2>
+      ${(n.text || []).map(t => `<p class="tx">${md(t)}</p>`).join("")}`;
+    const fr = upFrom.get(id) || [], to = upInto.get(id) || [];
+    if (fr.length || to.length) h += `<h4>Upgrade path</h4>` + fr.map(r => `<div class="rel"><span class="v">upgrades from</span> <button class="lnk" data-key="${esc(r.s)}">${esc(N.get(r.s).name)}</button></div>`).join("") +
+      to.map(r => `<div class="rel"><span class="v">upgrades into</span> <button class="lnk" data-key="${esc(r.o)}">${esc(N.get(r.o).name)}</button></div>`).join("");
+    h += relList(own.filter(r => r.kind === "applies").sort(order), "s", "Applies") + relList(own.filter(r => r.kind !== "applies").sort(order), "s", "Answers");
+    if (!own.length) h += `<p class="empty">No effect relations recorded for this item yet. Stats only (out/items.md).</p>`;
+  }
+  P.innerHTML = h;
+  P.scrollTop = 0;
+}
+
+/* ---------------- crumb + render ---------------- */
+function renderCrumb() {
+  const C = $("crumb");
+  if (st.mode === "team") { C.innerHTML = st.team.length ? `<span>Enemy team:</span><strong>${esc(st.team.join(", "))}</strong>` : `<span>Enemy team mode</span>`; return; }
+  if (!st.sel) { C.innerHTML = `<span>Everything. Pick a hero, an effect or an item.</span>`; return; }
+  const n = N.get(st.sel);
+  C.innerHTML = `<span>${esc(n.type === "ability" ? "ability" : n.type)}</span><strong>${esc(label(st.sel))}</strong><button class="x" id="clear">✕ clear</button>`;
+  $("clear").onclick = clearSel;
+}
+function render() { renderCrumb(); renderTeam(); renderLanes(); renderDetail(); }
+
+/* ---------------- events ---------------- */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-team],[data-team-clear],[data-key]");
+  if (!t) return;
+  if (t.hasAttribute("data-team")) return toggleTeam(t.dataset.team);
+  if (t.hasAttribute("data-team-clear")) { st.team = []; st.detail = null; syncHash(); return render(); }
+  const key = t.dataset.key;
+  if (!N.has(key)) return;
+  if (st.mode === "team" && t.closest("#lanes") && N.get(key).type === "hero" && !t.closest(".row")) { st.detail = key; renderDetail(); return; }
+  if (t.closest("#detail") && st.mode === "explore") return select(key);
+  select(key);
+});
+const lanesEl = $("lanes");
+lanesEl.addEventListener("mouseover", e => {
+  const row = e.target.closest(".row[data-key], .eff");
+  if (!row) return hotEdges(null);
+  hotEdges(row.dataset.key, row.classList.contains("eff"));
+});
+lanesEl.addEventListener("mouseleave", () => hotEdges(null));
+const tip = $("tip");
+document.addEventListener("mousemove", e => {
+  const b = e.target.closest("[data-tip]");
+  if (!b) { tip.style.display = "none"; return; }
+  tip.innerHTML = b.dataset.tip; tip.style.display = "block";
+  const x = Math.min(e.clientX + 14, window.innerWidth - tip.offsetWidth - 8);
+  tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px";
+});
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(drawEdges, 80); });
+
+/* search */
+const IDX = D.nodes.map(n => ({ id: n.id, name: n.name, low: n.name.toLowerCase(), ty: n.type === "ability" ? "ability · " + N.get(n.hero).name : n.type === "item" ? `item · ${n.slot} T${n.tier}` : n.type }));
+const q = $("q"), res = $("results");
+let hits = [], cur = 0;
+function showResults() {
+  const s = q.value.trim().toLowerCase();
+  if (!s) { res.classList.remove("open"); hits = []; return; }
+  hits = IDX.filter(x => x.low.includes(s)).sort((a, b) => (b.low.startsWith(s) - a.low.startsWith(s)) || a.name.localeCompare(b.name)).slice(0, 14);
+  cur = 0;
+  res.innerHTML = hits.length ? hits.map((x, i) => `<button role="option" data-i="${i}" class="${i === cur ? "on" : ""}"><span>${esc(x.name)}</span><span class="ty">${esc(x.ty)}</span></button>`).join("") : `<div class="empty">No match</div>`;
+  res.classList.add("open");
+}
+function pick(i) {
+  const x = hits[i]; if (!x) return;
+  res.classList.remove("open"); q.value = ""; q.blur();
+  if (st.mode === "team" && x.id.startsWith("hero:")) return toggleTeam(x.name);
+  if (st.mode === "team") setMode("explore");
+  select(x.id);
+}
+q.addEventListener("input", showResults);
+q.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (!hits.length) return; cur = (cur + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+    [...res.querySelectorAll("button")].forEach((b, i) => b.classList.toggle("on", i === cur)); }
+  else if (e.key === "Enter") { e.preventDefault(); pick(cur); }
+  else if (e.key === "Escape") { res.classList.remove("open"); q.blur(); }
+});
+res.addEventListener("mousedown", e => { const b = e.target.closest("button[data-i]"); if (b) { e.preventDefault(); pick(+b.dataset.i); } });
+q.addEventListener("blur", () => setTimeout(() => res.classList.remove("open"), 120));
+document.addEventListener("keydown", e => { if (e.key === "/" && document.activeElement !== q) { e.preventDefault(); q.focus(); } });
+
+readHash();
+render();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawEdges);
+})();
+</script>
+</body>
+</html>
