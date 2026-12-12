@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deadlock Coach · Project Hub</title>
+<link rel="stylesheet" href="/hub/style.css">
+</head>
+<body>
+<header class="masthead">
+  <svg class="sunburst" viewBox="0 0 120 60" aria-hidden="true">
+    <g stroke="currentColor" stroke-width="1" fill="none">
+      <path d="M10 58 L60 8 L110 58"/>
+      <path d="M22 58 L60 20 L98 58"/>
+      <path d="M34 58 L60 32 L86 58"/>
+      <line x1="60" y1="8" x2="60" y2="58"/>
+      <line x1="60" y1="20" x2="30" y2="0"/><line x1="60" y1="20" x2="90" y2="0"/>
+      <line x1="2" y1="58" x2="118" y2="58"/>
+    </g>
+    <rect x="57" y="5" width="6" height="6" transform="rotate(45 60 8)" fill="currentColor"/>
+  </svg>
+  <div class="brand">
+    <div class="brand-kicker">Bureau of Occult Itemization · Case Files</div>
+    <h1>Deadlock Coach <span class="brand-sub">Project Hub</span></h1>
+  </div>
+  <nav class="tabs">
+    <a href="#/tracker" data-view="tracker">Tracker</a>
+    <a href="#/reader" data-view="reader">Reader</a>
+    <a href="#/graphs" data-view="graphs">Graph previews</a>
+  </nav>
+</header>
+<div class="deco-rule" aria-hidden="true"><span></span></div>
+<main id="app"><p class="muted pad">Loading…</p></main>
+<footer class="foot">Read-only, local. Every number on this page is computed from the repo's files when you load it.</footer>
+<script src="/hub/app.js"></script>
+</body>
+</html>

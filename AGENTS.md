@@ -52,6 +52,17 @@ Two pieces that stand on their own:
   by game state that a snapshot can show, each with the principle, its reason in mechanics, how many independent
   sources state it and who disagrees. Sources: recent videos and Reddit from strong players. Do not record the
   owner's own off-the-cuff examples as knowledge; entries come from sources.
+- **Numbers are one input, not the answer** (owner, 2026-12-12). A model reaches for whatever it can quantify:
+  the first coach review built two of its four recommendations on spending-step arithmetic, and the rules-only
+  build test could not see value given to teammates. The game is situational. So the coach must say what its
+  numbers cannot see (teammates, tempo, positioning, who is diving whom), weigh the situations layer alongside
+  the arithmetic, and say what would change its mind. We are not aiming for a perfect answer; we are aiming for
+  a knowledge layer good enough that the reasoning is sound and teaches the player how to think.
+- **Where this is going** (owner, 2026-12-12): two tools on one knowledge layer, something to share in a public
+  GitHub repo and post on the game's subreddit ("use this if you want to improve; this is how it works").
+  *During a game:* one snapshot in, a short state-based suggestion out. *After a game:* a review from the match
+  record. Keep the repo shareable as it grows: no raw transcripts, no player names, no game art committed;
+  playbook entries paraphrase and cite their sources.
 - **Easy wins first.** Post-match review (match id -> deadlock-api -> facts -> LLM explains) needs nothing
   installed and is the first thing the owner and friends can use; live advice comes after.
 - **Matches are an imperfect signal, not ground truth.** Top players don't always buy the best item. Score the

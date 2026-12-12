@@ -1,11 +1,9 @@
 {
-  "updated": "2026-12-12 14:10",
+  "updated": "2026-12-12 14:24",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on.",
   "running": [
     {"title": "State read from one scoreboard snapshot", "detail": "Code, no model: who is ahead in souls, who is fed, what each enemy is building by slot, your resists and next spending step. Output live/state_read.py"},
-    {"title": "Situations page", "detail": "Reading 89 new sources (63 videos from 49 channels, 26 Reddit threads) for ideas strong players repeat independently, organised by game state. Output playbook/situations.md"},
-    {"title": "Project hub", "detail": "This page"}
-  ],
+    {"title": "Situations page", "detail": "Reading 89 new sources (63 videos from 49 channels, 26 Reddit threads) for ideas strong players repeat independently, organised by game state. Output playbook/situations.md"}  ],
   "next": [
     {"title": "Full match record from deadlock-api", "detail": "Retry at about 14:26; then data_tools/match_facts.py and the screen-versus-record comparison"},
     {"title": "Core ideas page", "detail": "Ideas several top players state independently, with who disagrees"},
