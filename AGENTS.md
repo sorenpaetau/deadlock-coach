@@ -168,6 +168,14 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
     app. Decision pending with the owner; default is to not apply and use screen reading.
   - *Screen reading* works today with no approval; run the game in borderless windowed. One community tool
     (Patron's Eye) already reads rosters by OCR.
+    **First result (2026-12-12, Street Brawl 4v4 frames at 3440x1440, see `live/NOTES.md`):**
+    `live/capture_tab.ps1` saves a frame while Tab is held in the Deadlock window; `live/read_scoreboard.py`
+    crops item cells by fixed geometry and matches them to the full-colour shop icons from deadlock-api
+    (`data/icons/`, fetched by `live/fetch_icons.py`). On clean frames it agreed with a by-eye reading on
+    120 of 120 item cells, about 0.4 s per frame. Weak spots: tooltips and banners covering cells (roughly
+    half the frames have some), hero portraits (Venator misread; read the name text instead), no text reading
+    yet (souls, K/D/A, the Incoming Damage panel, which is legible and lists damage by enemy ability), and
+    the normal 6v6 layout is unmeasured. Street Brawl shows no souls on the scoreboard.
   - *Nothing else live:* no evidence of Valve Game State Integration for Deadlock; `-condebug` console log has
     nothing known to be useful. Post-match: replays download from match history, deadlock-api has the match.
   - No official Valve statement on overlays was found; one unverified report ties a ban to a stats overlay.
