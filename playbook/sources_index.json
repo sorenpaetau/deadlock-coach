@@ -18,6 +18,7 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations.md",
       "situations/any_state.md",
       "situations/mid_late_and_role.md",
       "sources.md",
@@ -48,6 +49,8 @@
     "cited_in": [
       "counter_buying.md",
       "heroes/celeste.md",
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -74,6 +77,8 @@
     ],
     "cited_in": [
       "counter_buying.md",
+      "situations.md",
+      "situations/enemy_comp.md",
       "sources.md"
     ],
     "problems": []
@@ -322,6 +327,13 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -365,6 +377,12 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -409,6 +427,7 @@
     ],
     "topics": [],
     "cited_in": [
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -437,6 +456,12 @@
       "team fights"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -458,6 +483,11 @@
       "itemization"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -522,6 +552,10 @@
       "counter-buying"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -543,6 +577,10 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -566,6 +604,10 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -617,6 +659,12 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -685,6 +733,10 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -706,6 +758,9 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -730,6 +785,11 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -779,6 +839,10 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -804,6 +868,11 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -852,6 +921,10 @@
       "itemization"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -901,6 +974,10 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -980,6 +1057,8 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1006,6 +1085,8 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1029,6 +1110,10 @@
       "laning"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1104,6 +1189,8 @@
       "farming"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1149,6 +1236,9 @@
       "laning"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1192,6 +1282,9 @@
       "farming"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1217,6 +1310,10 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1241,6 +1338,8 @@
     ],
     "topics": [],
     "cited_in": [
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1283,6 +1382,10 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1304,6 +1407,8 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -1350,6 +1455,7 @@
     "cited_in": [
       "macro.md",
       "situations/early_game.md",
+      "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -1374,6 +1480,7 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations.md",
       "situations/map_ahead_behind.md",
       "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
@@ -1402,6 +1509,8 @@
     "cited_in": [
       "macro.md",
       "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
@@ -1427,7 +1536,10 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations.md",
+      "situations/economy.md",
       "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -1455,6 +1567,7 @@
     "cited_in": [
       "macro.md",
       "situations/economy.md",
+      "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
@@ -2614,6 +2727,9 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2637,6 +2753,11 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2663,6 +2784,13 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2707,6 +2835,10 @@
       "counter-buying"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/enemy_comp.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2784,6 +2916,13 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2812,6 +2951,12 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2868,6 +3013,8 @@
     "heroes": [],
     "topics": [],
     "cited_in": [
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2929,6 +3076,11 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -2968,6 +3120,7 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/economy.md",
       "situations/map_ahead_behind.md",
       "situations/map_objectives.md",
       "sources.md",
@@ -3095,6 +3248,14 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3177,6 +3338,11 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3242,6 +3408,13 @@
     "heroes": [],
     "topics": [],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3312,7 +3485,9 @@
       "heroes/apollo.md",
       "macro.md",
       "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
@@ -3378,6 +3553,7 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations/enemy_comp.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -3433,6 +3609,14 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3455,6 +3639,11 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3487,6 +3676,11 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3522,6 +3716,11 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/map_ahead_behind.md",
       "situations/map_objectives.md",
       "sources.md",
@@ -3602,6 +3801,9 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3628,6 +3830,10 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3661,6 +3867,13 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3687,8 +3900,11 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations.md",
       "situations/any_state.md",
       "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
@@ -3776,6 +3992,8 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3829,6 +4047,13 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3956,6 +4181,13 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -3989,6 +4221,15 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4041,6 +4282,11 @@
     ],
     "topics": [],
     "cited_in": [
+      "situations.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4080,7 +4326,9 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations.md",
       "situations/any_state.md",
+      "situations/enemy_comp.md",
       "sources.md",
       "sources_fetched.md"
     ],
@@ -4136,8 +4384,10 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/any_state.md",
       "situations/early_game.md",
       "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/map_ahead_behind.md",
       "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
@@ -4207,6 +4457,13 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4232,6 +4489,13 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4266,6 +4530,9 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations.md",
+      "situations/any_state.md",
+      "situations/economy.md",
       "situations/map_objectives.md",
       "sources.md",
       "sources_fetched.md"
@@ -4289,6 +4556,10 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4391,8 +4662,11 @@
     ],
     "cited_in": [
       "macro.md",
+      "situations/any_state.md",
       "situations/early_game.md",
+      "situations/economy.md",
       "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
@@ -4423,6 +4697,12 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4451,6 +4731,12 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4513,6 +4799,13 @@
       "counter-buying"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4541,6 +4834,9 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4596,6 +4892,9 @@
       "counter_buying.md",
       "itemization.md",
       "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
       "sources.md",
       "sources_fetched.md"
@@ -4619,6 +4918,9 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4642,6 +4944,10 @@
     ],
     "topics": [],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4677,7 +4983,11 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations.md",
       "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/mid_late_and_role.md",
       "sources.md"
     ],
@@ -4708,6 +5018,12 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4793,6 +5109,15 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4812,6 +5137,8 @@
     "heroes": [],
     "topics": [],
     "cited_in": [
+      "situations/enemy_comp.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4839,6 +5166,13 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4861,6 +5195,11 @@
       "farming"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4920,6 +5259,7 @@
     ],
     "topics": [],
     "cited_in": [
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -4991,6 +5331,11 @@
       "counter-buying"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5047,6 +5392,13 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5076,7 +5428,11 @@
     "cited_in": [
       "counter_buying.md",
       "itemization.md",
+      "situations.md",
       "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/mid_late_and_role.md",
       "sources.md"
     ],
@@ -5109,6 +5465,12 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5281,6 +5643,13 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5302,6 +5671,9 @@
     ],
     "topics": [],
     "cited_in": [
+      "situations/enemy_comp.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5363,6 +5735,14 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5444,6 +5824,12 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5496,6 +5882,14 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5559,6 +5953,14 @@
       "counter-buying"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5611,6 +6013,12 @@
       "macro/objectives"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5690,6 +6098,11 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5713,6 +6126,11 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5771,6 +6189,13 @@
       "farming"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5799,6 +6224,14 @@
       "team fights"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5824,6 +6257,12 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5859,6 +6298,13 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5888,6 +6334,14 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5943,6 +6397,11 @@
       "patch review"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -5993,6 +6452,12 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/enemy_comp.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6023,6 +6488,15 @@
       "laning"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6081,7 +6555,10 @@
     "cited_in": [
       "heroes/apollo.md",
       "macro.md",
+      "situations/any_state.md",
       "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
       "situations/map_ahead_behind.md",
       "situations/map_objectives.md",
       "situations/mid_late_and_role.md",
@@ -6141,6 +6618,12 @@
       "hero guide"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6192,6 +6675,10 @@
       "team fights"
     ],
     "cited_in": [
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6226,6 +6713,12 @@
       "itemization"
     ],
     "cited_in": [
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6256,6 +6749,12 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6329,6 +6828,15 @@
       "coaching/VOD review"
     ],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/early_game.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/map_objectives.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []
@@ -6350,6 +6858,13 @@
     ],
     "topics": [],
     "cited_in": [
+      "situations.md",
+      "situations/any_state.md",
+      "situations/economy.md",
+      "situations/enemy_comp.md",
+      "situations/map_ahead_behind.md",
+      "situations/mid_late_and_role.md",
+      "sources.md",
       "sources_fetched.md"
     ],
     "problems": []

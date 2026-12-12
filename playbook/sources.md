@@ -145,3 +145,104 @@ Found by web search only. Nothing below has been fetched or read. "Rank" is only
     Short thread on counter-buying against a fed player.
 12. "[Hero Counter Series #03] How do you actually play against Celeste?", 2026-09-27. https://www.reddit.com/r/DeadlockTheGame/comments/1wrjxdn
     Item and laning counters in the comments, including Dispel Magic vs Celeste; same series also covers Bebop and Wraith.
+
+## 1d. Read in the situations job (2026-12-12): Run 4 videos and Reddit
+
+Used by `situations.md` and `situations/*.md`. Raw files are `data/sources/` (gitignored), fetched in Run 4
+(see `sources_fetched.md`); the header block of each file is the authoritative metadata. Tags: `yt-<video id>`,
+`rd-<post id>` (Reddit, optionally ` c:<comment id>`). Claimed rank is unverified. Authors that count as one: see
+`data/extracts/authors.md` (e.g. Midknight = `itemize-video` speaker; HERESY, AShires, Paz, AVG, Cac2510_,
+AndrewChicken also have older tags above; Chuckjoe and Joechuck counted once). Reddit: OP and each commenter are
+separate authors; the author column gives the OP only.
+
+| tag | title (short) | author (canonical) | date | claimed rank | file | note |
+|---|---|---|---|---|---|---|
+| `yt--KOAn9KF2ls` | Explaining The Most Over & Under Statted Items / Eternus Deadlock G... | Midknight | 2026-12-08, post-patch | Eternus (from title) | yt_-KOAn9KF2ls.md |  |
+| `yt-zT3dcwlxufE` | Stop Using Your Rejuv on Walkers / Eternus Mina Coaching (Ritualist... | Midknight | 2026-12-05, post-patch | Eternus (from title) | yt_zT3dcwlxufE.md |  |
+| `yt-Dd9EG1Zn1U8` | This Is How The New Meta Works | HERESY | 2026-12-01, post-patch | not stated | yt_Dd9EG1Zn1U8.md |  |
+| `yt-l5wKOegakd4` | Pro Coach Patch Review / The Snowballing Patch | HERESY | 2026-11-26, post-patch | not stated | yt_l5wKOegakd4.md |  |
+| `yt-3vrr5wzCAbQ` | When Items are Strongest / Eternus Deadlock Guide | Midknight | 2026-12-01, post-patch | Eternus (from title) | yt_3vrr5wzCAbQ.md |  |
+| `yt-2nnVJR_gCqM` | The *NEW* COMPLETE DEADLOCK Macro Guide - Everything you NEED to Kn... | Paz | 2026-11-26, post-patch | not stated | yt_2nnVJR_gCqM.md |  |
+| `yt-X5KmzW3tbYI` | The OFFICIAL Deadlock Counter Guide (2026) - EVERY Single Character... | Paz | 2026-12-11, post-patch | not stated | yt_X5KmzW3tbYI.md |  |
+| `yt-gwEul-FAWUk` | Fix Your Deadlock Macro in 30 Minutes (Patch Update) | DuckFilms | 2026-12-08, post-patch | not stated | yt_gwEul-FAWUk.md |  |
+| `yt-YUPVyxAro2Q` | Why You Keep Losing Games You Should Have Won | DuckFilms | 2026-12-10, post-patch | not stated | yt_YUPVyxAro2Q.md |  |
+| `yt-kpXw-CsLp2o` | Explaining the current Deadlock meta. | POSHYPOP | 2026-12-12, post-patch | not stated | yt_kpXw-CsLp2o.md |  |
+| `yt-nkpDMW4bi9Y` | How to Stop Building Left to Right. | POSHYPOP | 2026-11-27, post-patch | not stated | yt_nkpDMW4bi9Y.md |  |
+| `yt-zERLgyPkGMg` | Mistakes Even Eternus Players Make (Deadlock Macro Guide) | rangerns | 2026-12-09, post-patch | Eternus (from title) | yt_zERLgyPkGMg.md |  |
+| `yt-7LJTu0xNcIw` | STOP Copying! START learning! - Deadlock Build Making Guide (beginn... | WhichWireDL | 2026-12-06, post-patch | not stated | yt_7LJTu0xNcIw.md |  |
+| `yt-WX-j7kwZtEk` | I Got Coached in Deadlock 📝 | Gamin4Hope | 2026-12-10, post-patch | Eternus (from description) | yt_WX-j7kwZtEk.md | coach is Arcus (named in video) |
+| `yt-u_Sieyq31sQ` | Ascendant Mina Coaching Session - Bullying, Playing For Tempo & More | Nik Krajnc | 2026-12-11, post-patch | Ascendant (from title) | yt_u_Sieyq31sQ.md | coach unnamed, assumed channel owner; Ascendant is the student |
+| `yt-tqdUnJ0W9s4` | Think like the Rank 1 Eternus Lash - Stamina and pre-fight position... | AShires | 2026-11-24, pre-patch | Rank 1 (from title) | yt_tqdUnJ0W9s4.md |  |
+| `yt-sbHLsjvtn-A` | The rank 1 Lash (sometimes) carries games on his way to Eternus | AShires | 2026-11-16, pre-patch | rank 1 (from title) | yt_sbHLsjvtn-A.md |  |
+| `yt-1pnA523Or_w` | VENATOR FULL GAMEPLAY - Every Decision Explained / Deadlock | BasimZB | 2026-12-08, post-patch | not stated | yt_1pnA523Or_w.md |  |
+| `yt-ZuDZghmBX54` | INFERNUS FULL GAMEPLAY – Every Decision Explained / Deadlock | BasimZB | 2026-12-05, post-patch | not stated | yt_ZuDZghmBX54.md |  |
+| `yt-eAVaSUS2hiA` | Why I'm the #1 Vindicta in Deadlock | JAW | 2026-12-05, post-patch | #1 Vindicta (from title) | yt_eAVaSUS2hiA.md | no rows (banter) |
+| `yt-zxJyhMbDtmE` | Why Gun Drifter is Running Eternus Lobbies | Sensu | 2026-12-10, post-patch | Eternus (from title) | yt_zxJyhMbDtmE.md |  |
+| `yt-fYAnjrHmCJk` | The Venator is a monster. (Educational Carry) | Tinjus | 2026-12-09, post-patch | not stated | yt_fYAnjrHmCJk.md |  |
+| `rd-1y674tb` | What is the one item you build on pretty much everyone, and why? | u/ApocalFailed | 2026-11-26, post-patch | not stated | reddit_1y674tb.md |  |
+| `rd-1y61u5z` | How to generate a soul lead through farming when others are fighting | u/AriaKitsune14 | 2026-11-26, post-patch | mentioned in thread (unverified): eternus | reddit_1y61u5z.md |  |
+| `rd-1yar2nr` | Some of the "unwritten rules" about how the game works that are goo... | u/mattoi_ | 2026-12-02, post-patch | not stated | reddit_1yar2nr.md |  |
+| `rd-1yazqwb` | What is the macro like in high elo? Influences from other MOBAS? | u/Busy-Satisfaction320 | 2026-12-02, post-patch | not stated | reddit_1yazqwb.md |  |
+| `rd-1ybro39` | People perma fight while knowing its wrong | u/Paradoxziz | 2026-12-03, post-patch | mentioned in thread (unverified): eternus | reddit_1ybro39.md |  |
+| `rd-1ybvb01` | Is this game about kills or taking objectives? | u/Bearded_Pangolin | 2026-12-03, post-patch | not stated | reddit_1ybvb01.md |  |
+| `rd-1y9vh6e` | Counterbuying, just how much should you counterbuy? | u/ConnectCat6130 | 2026-12-01, post-patch | not stated | reddit_1y9vh6e.md |  |
+| `rd-1yao0cg` | Comeback feels bad now because micro has become more important than... | u/AlocasterTV | 2026-12-02, post-patch | not stated | reddit_1yao0cg.md |  |
+| `rd-1yik0a9` | Guide: How not to show on the map | u/NoTour5424 | 2026-12-11, post-patch | not stated | reddit_1yik0a9.md |  |
+| `rd-1yhc3om` | So what the fuck is the point of item? | u/Voidlord4450 | 2026-12-10, post-patch | not stated | reddit_1yhc3om.md |  |
+| `rd-1yfw18w` | The trinity of unfun no counterplay must buy items that need nerfs | u/swaggadanz | 2026-12-08, post-patch | not stated | reddit_1yfw18w.md |  |
+| `rd-1yiudmg` | Itemization in late game | u/OriginalTyphus | 2026-12-12, post-patch | not stated | reddit_1yiudmg.md |  |
+| `rd-1yc1mxr` | When should I farm? | u/WomboShlongo | 2026-12-03, post-patch | not stated | reddit_1yc1mxr.md |  |
+| `rd-1y76i38` | What should you buy if you accidentally end up with a bunch of soul... | u/Tokiw4 | 2026-11-27, post-patch | not stated | reddit_1y76i38.md |  |
+| `rd-1y6tja5` | what the fuck do you do if you geniunely cant farm a single camp | u/Devi1505 | 2026-11-27, post-patch | not stated | reddit_1y6tja5.md |  |
+| `rd-1ybmkrq` | Best heroes to rat/push objectives | u/nyssaR | 2026-12-03, post-patch | not stated | reddit_1ybmkrq.md |  |
+| `rd-1yg3nb7` | What to do when you're doing lane on your own? | u/Clean-Elderberry8835 | 2026-12-08, post-patch | not stated | reddit_1yg3nb7.md |  |
+| `rd-1ycdcpc` | How do I stop consistently losing the laning phase without having t... | u/Fluffy-Scientist-502 | 2026-12-04, post-patch | not stated | reddit_1ycdcpc.md |  |
+| `rd-1ygt0en` | How do I reliably *practice* laning phase? | u/SpahsgonnaSpah | 2026-12-09, post-patch | not stated | reddit_1ygt0en.md |  |
+| `rd-1yh8lkf` | How do you farm? | u/Actual-Bank6187 | 2026-12-10, post-patch | not stated | reddit_1yh8lkf.md |  |
+| `rd-1ydnfbg` | Why can I not use Infernus past laning phase? | u/JamSa | 2026-12-05, post-patch | not stated | reddit_1ydnfbg.md |  |
+| `rd-1yevb15` | Does anybody else have a complete lack of macro play in their stand... | u/iseecolorsofthesky | 2026-12-07, post-patch | mentioned in thread (unverified): phantom, top 1 | reddit_1yevb15.md |  |
+| `rd-1ybl839` | How am I supposed to improve my Macro game as a new player when no... | u/KarasuTabito | 2026-12-03, post-patch | mentioned in thread (unverified): eternus | reddit_1ybl839.md |  |
+| `rd-1yhv7mh` | I have unlocked all characters for ranked! Here are some quick thou... | u/Pazzberry101 | 2026-12-10, post-patch | not stated | reddit_1yhv7mh.md |  |
+| `rd-1yfyaja` | What are you supposed to do in lane here? | u/IClubSealCubs | 2026-12-08, post-patch | mentioned in thread (unverified): ascendant, phantom | reddit_1yfyaja.md |  |
+| `rd-1y6fpdl` | Not a big deal for most of the playerbase but this change has massi... | u/steelballsafury | 2026-11-27, post-patch | mentioned in thread (unverified): eternus | reddit_1y6fpdl.md | no rows (movement tech only) |
+| `yt-zHpRmHf_3Jo` | This is why Gun Drifter is insane now. | Tinjus | 2026-12-05, post-patch | not stated | yt_zHpRmHf_3Jo.md |  |
+| `yt--15uvr9T5f0` | I Tried Hybrid Mo & Krill in Eternus... It's Meta | Adam | 2026-12-05, post-patch | Eternus (from title) | yt_-15uvr9T5f0.md |  |
+| `yt-cfkVK0JAH_0` | Reviewing the Best Pro Doorman, C9 Zeno | Chuckjoe/Joechuck | 2026-11-21, pre-patch | not stated | yt_cfkVK0JAH_0.md | counted with Joechuck as one author |
+| `yt-6QUckxgfuzw` | I Got Coached by the Deathy #1 Lash | Masayoshi 2 | 2026-11-28, post-patch | #1 Lash (from title) | yt_6QUckxgfuzw.md | coach is Deathy (named in video) |
+| `yt-3dmdfiTiuKI` | HOW THE RANK 1 ABRAMS DROPS A 24 KILL GAME IN ETERNUS | Adam | 2026-11-17, pre-patch | RANK 1 (from title) | yt_3dmdfiTiuKI.md |  |
+| `yt-mOyPbucB8NI` | comprehensive always relevant violet guide | Eskay | 2026-12-11, post-patch | not stated | yt_mOyPbucB8NI.md |  |
+| `yt-SntfDJYhb5Y` | ANYONE Can Hit ETERNUS (And Here's How) / Deadlock | ftFades | 2026-11-29, post-patch | ETERNUS (from title) | yt_SntfDJYhb5Y.md |  |
+| `yt--k9wju_Q_pA` | How I'd Reach Top 5% If I Started Deadlock Today | MikeSwift | 2026-12-06, post-patch | Top 5% (from title) | yt_-k9wju_Q_pA.md |  |
+| `yt-QIy7P1Y4jOI` | Enough Macro To Escape Deadlock Elo Hell If You Listen. | Ecoest | 2026-11-28, post-patch | not stated | yt_QIy7P1Y4jOI.md |  |
+| `yt-cvj2B44dt10` | How Eternus Players Get Ahead in ANY Lane | Metro Deadlock | 2026-11-24, pre-patch | Eternus (from title) | yt_cvj2B44dt10.md |  |
+| `yt-_vn3iy98W3Q` | Bad Rotations Are Costing YOU Games / Top 1% Deadlock Coaching (VIO... | pot_dl | 2026-11-24, pre-patch | Top 1% (from title) | yt__vn3iy98W3Q.md |  |
+| `yt-J_4lqe2WleQ` | STOP FIGHTING LIKE THIS / CELESTE COACHING (DEADLOCK) | pot_dl | 2026-11-28, post-patch | not stated | yt_J_4lqe2WleQ.md |  |
+| `yt-RBHxNcSuyew` | How I Take Control Of High Elo Games With Mirage | connorDMG | 2026-12-06, post-patch | Eternus (from description) | yt_RBHxNcSuyew.md |  |
+| `yt-GIRquG8svd8` | THE MELEE PROBLEM / Deadlock | Melee Infernus | 2026-12-03, post-patch | top 0 (from description) | yt_GIRquG8svd8.md |  |
+| `yt-lkK2pqSEEhk` | How to ACTUALLY Play Carry in Deadlock | IAmBerryBad | 2026-11-24, pre-patch | Eternus (from description) | yt_lkK2pqSEEhk.md |  |
+| `yt-uomBmXDOpNM` | How Pros are Showing why Violet is OP / DLNS Analysis | Shyerow | 2026-11-25, pre-patch | Eternus 6 (from description) | yt_uomBmXDOpNM.md |  |
+| `yt-MQhxKCADVjE` | SAVING WRAITH'S EARLY GAME / Deadlock | Parzelion | 2026-12-11, post-patch | not stated | yt_MQhxKCADVjE.md |  |
+| `yt-zjnLopdtpdg` | How to SNOWBALL and CARRY your games as Drifter / Full commentary g... | Tangerine | 2026-11-27, post-patch | not stated | yt_zjnLopdtpdg.md |  |
+| `yt-yEIh0cOCwYI` | How to Create a Comeback on Spirit Ivy / Deadlock Gameplay | Dreamer | 2026-11-22, pre-patch | not stated | yt_yEIh0cOCwYI.md |  |
+| `yt-YpjZEX3cLDU` | I Found Deadlock's SECRET Comeback Code | GlutenSnake | 2026-11-23, pre-patch | not stated | yt_YpjZEX3cLDU.md |  |
+| `yt-kr7A_AvsYgQ` | Deadlock RANK 1 OCE/ Apollo EXPLANATION VID OUT | Cac2510_ | 2026-11-28, post-patch | RANK 1 (from title) | yt_kr7A_AvsYgQ.md |  |
+| `yt-Mb5HddaRRxU` | This CLASSIC Graves Build got a BIG Update | SpookiShow | 2026-12-05, post-patch | not stated | yt_Mb5HddaRRxU.md |  |
+| `yt-rFwmwQkhpl8` | How I Climb Ranked With Venator - Deadlock Play-by-Play | fineokay | 2026-11-09, pre-patch | not stated | yt_rFwmwQkhpl8.md |  |
+| `yt-wQCYfKbIkW4` | How To Climb In Ranked By Deadlock's #1 Player! | AVG | 2026-10-24, pre-patch | #1 Player (from title) | yt_wQCYfKbIkW4.md |  |
+| `yt-Wc1Se8e2gzU` | How to Play RATKING like a ETERNUS / Full Guide + Gameplay | Piggy | 2026-10-03, pre-patch | ETERNUS (from title) | yt_Wc1Se8e2gzU.md |  |
+| `yt-TS8dnbUZlV8` | I Spent 10 Hours Learning The RAT KING on Deadlock (New BEST Tank)... | Prez | 2026-10-04, pre-patch | not stated | yt_TS8dnbUZlV8.md |  |
+| `yt-QpUUlNRkZMM` | The Only Spirit Ivy Guide you need to CLIMB In Deadlock | Dreamer | 2026-11-11, pre-patch | not stated | yt_QpUUlNRkZMM.md |  |
+| `yt-bTmz73FkXN0` | The Dummy's Guide to Eternus Deadlock Movement | Daniel Kapadia | 2026-12-04, post-patch | Eternus (from title) | yt_bTmz73FkXN0.md |  |
+| `yt--lEyasEsFZg` | NUNCA MAIS SOFRA NO DEADLOCK! COUNTER DE TODOS OS HERÓIS ATRAVÉS DE... | Xhitoman | 2026-11-27, post-patch | not stated | yt_-lEyasEsFZg.md | Portuguese (machine-translated captions) |
+| `yt-ptd5MmdqIZE` | 10 Common Macro Mistakes in Deadlock | AndrewChicken | 2026-11-15, pre-patch | not stated | yt_ptd5MmdqIZE.md |  |
+| `yt-UDgvtNz5TdU` | Deadlock's Best Gun Item Lost Its Damage and Still Wins | Hitscan | 2026-12-11, post-patch | not stated | yt_UDgvtNz5TdU.md |  |
+| `yt-potvERMntjI` | Deadlock speed coaching but they got absolutely rolled | zt0L | 2026-12-05, post-patch | not stated | yt_potvERMntjI.md |  |
+| `yt-GdJj4eTx-4I` | Stopping Deadlock's Serial Splitpusher (⁨@BrooberGaming⁩ ) | Chuckjoe/Joechuck | 2026-11-25, pre-patch | not stated | yt_GdJj4eTx-4I.md | counted with Chuckjoe as one author |
+| `yt-DLZ3Lg5a--s` | Why You Keep Losing Late Game in Deadlock | MOBA Joba | 2026-12-08, post-patch | not stated | yt_DLZ3Lg5a--s.md |  |
+| `yt-f4s_56MZ2H8` | How to Properly Counter Every Character in Deadlock | DuckFilms | 2026-11-24, pre-patch | not stated | yt_f4s_56MZ2H8.md |  |
+| `yt-sY0iicBlgcs` | The REAL Way to Get Ahead In Deadlock (Updated Macro Guide) | Metro Deadlock | 2026-11-16, pre-patch | not stated | yt_sY0iicBlgcs.md |  |
+| `yt-vN2POqkv0fk` | Warden Compendium | fatc_dl | 2026-11-19, pre-patch | not stated | yt_vN2POqkv0fk.md |  |
+| `yt-7zxDcfTBLOI` | ВОТ ТАК НУЖНО АПАТЬ РАНГ на САППОРТЕ 😎 HOOT REM DEADLOCK | Deadlock Aura 2bStron9er | 2026-11-23, pre-patch | not stated | yt_7zxDcfTBLOI.md | Russian |
+| `yt-Cw9C_NjaWPE` | Everyone is building Bebop WRONG! | Rgpenguin | 2026-11-28, post-patch | not stated | yt_Cw9C_NjaWPE.md |  |
+| `yt-Zb-iXFxVPMg` | This Is How The Rank 1 Haze Takes Over A Lobby | Renon | 2026-11-27, post-patch | Rank 1 (from title) | yt_Zb-iXFxVPMg.md |  |
+| `yt-oD-pjHIWrKI` | Paige Ends Games Fast: 22K Objective Damage / OniBy - Deadlock | Coach Fel | 2026-11-14, pre-patch | Ascendant (from description) | yt_oD-pjHIWrKI.md |  |
