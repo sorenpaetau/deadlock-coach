@@ -1,0 +1,4 @@
+items.md: 61512 chars ≈ 17087 tokens (156 items)
+heroes: 45 files, median 2385 chars ≈ 662 tok, max ≈ 1008 tok, all ≈ 31373 tok
+patches_recent.md: 37779 chars ≈ 10494 tokens
+per-match bundle (items + 12 heroes + patches) ≈ 35531 tokens

@@ -1,0 +1,36 @@
+{
+  "_note": "Mock snapshot shaped like Overwolf GEP Deadlock info updates (match_info.roster_N, match_info.items_N, match_clock). Values are invented for a test; item names are real from build 6913.",
+  "match_clock": "16:05",
+  "game_mode": {"match_mode": "Ranked", "game_mode": "Normal"},
+  "local_unspent_souls": 3400,
+  "incoming_damage_last_3_deaths": {"spirit_pct": 62, "bullet_pct": 30, "melee_pct": 8,
+    "top_sources": ["Seven: Storm Cloud", "Seven: Static Charge", "Infernus: Afterburn", "Haze: weapon"]},
+  "roster": [
+    {"hero_name": "Rat King", "is_local": true, "team_id": 2, "level": 21, "kills": 3, "deaths": 6, "assist": 5, "souls": 14600, "ultimate_ready": true},
+    {"hero_name": "Dynamo", "team_id": 2, "kills": 2, "deaths": 3, "assist": 9, "souls": 11800},
+    {"hero_name": "Paige", "team_id": 2, "kills": 0, "deaths": 4, "assist": 11, "souls": 10400},
+    {"hero_name": "Vindicta", "team_id": 2, "kills": 6, "deaths": 4, "assist": 3, "souls": 15200},
+    {"hero_name": "Victor", "team_id": 2, "kills": 4, "deaths": 5, "assist": 4, "souls": 12900},
+    {"hero_name": "Holliday", "team_id": 2, "kills": 2, "deaths": 3, "assist": 6, "souls": 11100},
+    {"hero_name": "Seven", "team_id": 3, "kills": 7, "deaths": 2, "assist": 6, "souls": 16100, "ultimate_ready": true},
+    {"hero_name": "Lady Geist", "team_id": 3, "kills": 3, "deaths": 4, "assist": 8, "souls": 12300, "ultimate_ready": false},
+    {"hero_name": "Warden", "team_id": 3, "kills": 4, "deaths": 3, "assist": 7, "souls": 13400, "ultimate_ready": true},
+    {"hero_name": "Haze", "team_id": 3, "kills": 6, "deaths": 3, "assist": 4, "souls": 14900, "ultimate_ready": false},
+    {"hero_name": "Abrams", "team_id": 3, "kills": 2, "deaths": 5, "assist": 9, "souls": 11000, "ultimate_ready": true},
+    {"hero_name": "Infernus", "team_id": 3, "kills": 5, "deaths": 4, "assist": 6, "souls": 12200, "ultimate_ready": true}
+  ],
+  "items": {
+    "Rat King":   ["Close Quarters", "Swift Striker", "Escalating Resilience", "Active Reload", "Extra Stamina", "Bullet Lifesteal", "Extra Health", "Extra Charge"],
+    "Dynamo":     ["Extra Spirit", "Mystic Expansion", "Improved Cooldown?", "Healing Rite", "Extra Health", "Rescue Beam"],
+    "Paige":      ["Mystic Expansion", "Extra Charge", "Improved Spirit", "Healing Booster", "Extra Health"],
+    "Vindicta":   ["High-Velocity Rounds", "Long Range", "Headshot Booster", "Sharpshooter", "Extra Stamina"],
+    "Victor":     ["Extra Health", "Close Quarters", "Spirit Strike", "Enduring Speed", "Bullet Lifesteal"],
+    "Holliday":   ["Headshot Booster", "High-Velocity Rounds", "Extra Stamina", "Kinetic Dash", "Extra Health"],
+    "Seven":      ["Improved Spirit", "Compress Cooldown", "Mystic Vulnerability", "Superior Duration", "Spirit Lifesteal", "Enchanter's Emblem", "Extra Health", "Extra Stamina"],
+    "Lady Geist": ["Improved Spirit", "Mystic Burst", "Radiant Regeneration", "Spirit Lifesteal", "Extra Health", "Enduring Speed"],
+    "Warden":     ["Headshot Booster", "Rapid Rounds", "Hollow Point", "Battle Vest", "Extra Health", "Debuff Reducer", "Extra Spirit"],
+    "Haze":       ["Swift Striker", "Headshot Booster", "Toxic Bullets", "Kinetic Dash", "Bullet Lifesteal", "Enduring Speed", "Extra Health"],
+    "Abrams":     ["Close Quarters", "Melee Charge", "Extra Health", "Extra Regen", "Healing Booster", "Enduring Speed", "Extra Spirit"],
+    "Infernus":   ["Swift Striker", "Improved Spirit", "Extra Charge", "Duration Extender", "Spirit Lifesteal", "Extra Health"]
+  }
+}

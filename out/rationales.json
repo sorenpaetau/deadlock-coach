@@ -1,0 +1,563 @@
+[
+ {
+  "example": {
+   "match_id": 152916599,
+   "patch_badge": 111,
+   "won": false,
+   "hero": "Infernus",
+   "t": 928,
+   "souls_at_buy": 13157,
+   "own": [
+    "Swift Striker",
+    "Improved Spirit",
+    "Titanic Magazine",
+    "Spirit Lifesteal",
+    "Duration Extender",
+    "Toxic Bullets"
+   ],
+   "enemies": {
+    "Paradox": [
+     "Restorative Shot",
+     "Battle Vest",
+     "Opening Rounds",
+     "Fortitude",
+     "Sharpshooter",
+     "Hollow Point"
+    ],
+    "Abrams": [
+     "Restorative Shot",
+     "Close Quarters",
+     "Battle Vest",
+     "Spirit Strike",
+     "Hunter's Aura",
+     "Warp Stone",
+     "Melee Charge",
+     "Extra Health"
+    ],
+    "Kelvin": [
+     "Improved Spirit",
+     "Rapid Recharge",
+     "Trophy Collector",
+     "Mystic Burst",
+     "Enchanter's Emblem",
+     "Healbane",
+     "Healing Booster"
+    ],
+    "Drifter": [
+     "Restorative Shot",
+     "Stalker",
+     "Battle Vest",
+     "Spirit Snatch",
+     "Slowing Hex",
+     "Debuff Reducer",
+     "Healbane"
+    ],
+    "Warden": [
+     "Restorative Shot",
+     "Battle Vest",
+     "Quicksilver Reload",
+     "Kinetic Dash",
+     "Fleetfoot",
+     "Warp Stone",
+     "Healbane",
+     "Opening Rounds"
+    ],
+    "Haze": [
+     "Swift Striker",
+     "Active Reload",
+     "Weakening Headshot",
+     "Titanic Magazine",
+     "Burst Fire",
+     "Fortitude",
+     "Surge of Power",
+     "Battle Vest"
+    ]
+   },
+   "label": "Healbane"
+  },
+  "label": "Healbane",
+  "facts": [
+   {
+    "id": "f1",
+    "s": "Abrams",
+    "p": "has_ability",
+    "o": "Siphon Life"
+   },
+   {
+    "id": "f2",
+    "s": "Siphon Life",
+    "p": "applies",
+    "o": "Lifesteal"
+   },
+   {
+    "id": "f3",
+    "s": "Warden",
+    "p": "has_ability",
+    "o": "Last Stand"
+   },
+   {
+    "id": "f4",
+    "s": "Last Stand",
+    "p": "applies",
+    "o": "Lifesteal"
+   },
+   {
+    "id": "f5",
+    "s": "Kelvin",
+    "p": "has_ability",
+    "o": "Frost Grenade"
+   },
+   {
+    "id": "f6",
+    "s": "Frost Grenade",
+    "p": "applies",
+    "o": "Healing"
+   },
+   {
+    "id": "f7",
+    "s": "Kelvin",
+    "p": "owns",
+    "o": "Healing Booster"
+   },
+   {
+    "id": "f8",
+    "s": "Infernus",
+    "p": "owns",
+    "o": "Toxic Bullets"
+   },
+   {
+    "id": "f9",
+    "s": "Toxic Bullets",
+    "p": "applies",
+    "o": "HealReduction"
+   },
+   {
+    "id": "f10",
+    "s": "Healbane",
+    "p": "applies",
+    "o": "HealReduction"
+   },
+   {
+    "id": "f11",
+    "s": "Infernus",
+    "p": "has_ability",
+    "o": "Afterburn"
+   },
+   {
+    "id": "f12",
+    "s": "Afterburn",
+    "p": "has_stat",
+    "o": "Damage Per Second",
+    "value": 14
+   },
+   {
+    "id": "f13",
+    "s": "Healbane",
+    "p": "has_stat",
+    "o": "Incoming Healing",
+    "value": -35
+   },
+   {
+    "id": "f14",
+    "s": "Toxic Bullets",
+    "p": "has_stat",
+    "o": "Incoming Healing",
+    "value": -40
+   },
+   {
+    "id": "f15",
+    "s": "Healbane",
+    "p": "cost",
+    "o": 1600
+   },
+   {
+    "id": "f16",
+    "s": "Healbane",
+    "p": "slot",
+    "o": "Vitality"
+   }
+  ],
+  "inferences": [
+   {
+    "id": "i1",
+    "text": "The enemy's sustain is built into their kits (Siphon Life, Last Stand lifesteal, Kelvin's heals), so it can't be itemized away; it has to be cut.",
+    "uses": [
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "f7"
+    ]
+   },
+   {
+    "id": "i2",
+    "text": "Toxic Bullets only cuts healing on bullet hits; Afterburn deals spirit damage over time, so Healbane extends the heal cut to Infernus's spirit damage (the two cuts likely stack with diminishing returns).",
+    "uses": [
+     "f8",
+     "f9",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14"
+    ]
+   },
+   {
+    "id": "i3",
+    "text": "At 1,600 souls in the Vitality slot it doesn't compete with his weapon/spirit core.",
+    "uses": [
+     "f15",
+     "f16"
+    ]
+   }
+  ],
+  "answer": {
+   "item": "Healbane",
+   "uses": [
+    "i1",
+    "i2",
+    "i3"
+   ]
+  }
+ },
+ {
+  "example": {
+   "match_id": 152916599,
+   "patch_badge": 111,
+   "won": false,
+   "hero": "Sinclair",
+   "t": 898,
+   "souls_at_buy": 7905,
+   "own": [
+    "Restorative Shot",
+    "Opening Rounds",
+    "Cultist Sacrifice",
+    "Battle Vest"
+   ],
+   "enemies": {
+    "Paradox": [
+     "Restorative Shot",
+     "Battle Vest",
+     "Opening Rounds",
+     "Fortitude",
+     "Sharpshooter",
+     "Hollow Point"
+    ],
+    "Abrams": [
+     "Restorative Shot",
+     "Close Quarters",
+     "Battle Vest",
+     "Spirit Strike",
+     "Hunter's Aura",
+     "Warp Stone"
+    ],
+    "Kelvin": [
+     "Improved Spirit",
+     "Rapid Recharge",
+     "Trophy Collector",
+     "Mystic Burst",
+     "Enchanter's Emblem",
+     "Healbane"
+    ],
+    "Drifter": [
+     "Restorative Shot",
+     "Stalker",
+     "Battle Vest",
+     "Spirit Snatch",
+     "Slowing Hex",
+     "Debuff Reducer",
+     "Healbane"
+    ],
+    "Warden": [
+     "Restorative Shot",
+     "Battle Vest",
+     "High-Velocity Rounds",
+     "Quicksilver Reload",
+     "Kinetic Dash",
+     "Fleetfoot",
+     "Warp Stone"
+    ],
+    "Haze": [
+     "Swift Striker",
+     "Active Reload",
+     "Weakening Headshot",
+     "Titanic Magazine",
+     "Burst Fire",
+     "Fortitude",
+     "Surge of Power",
+     "Battle Vest"
+    ]
+   },
+   "label": "Dispel Magic"
+  },
+  "label": "Dispel Magic",
+  "facts": [
+   {
+    "id": "g1",
+    "s": "Drifter",
+    "p": "owns",
+    "o": "Stalker"
+   },
+   {
+    "id": "g2",
+    "s": "Dispel Magic",
+    "p": "removes",
+    "o": "Stalker"
+   },
+   {
+    "id": "g3",
+    "s": "Paradox",
+    "p": "owns",
+    "o": "Hollow Point"
+   },
+   {
+    "id": "g4",
+    "s": "Dispel Magic",
+    "p": "removes",
+    "o": "Hollow Point"
+   },
+   {
+    "id": "g5",
+    "s": "Hollow Point",
+    "p": "applies",
+    "o": "BulletResistReduction"
+   },
+   {
+    "id": "g6",
+    "s": "Haze",
+    "p": "owns",
+    "o": "Weakening Headshot"
+   },
+   {
+    "id": "g7",
+    "s": "Dispel Magic",
+    "p": "removes",
+    "o": "Weakening Headshot"
+   },
+   {
+    "id": "g8",
+    "s": "Drifter",
+    "p": "owns",
+    "o": "Slowing Hex"
+   },
+   {
+    "id": "g9",
+    "s": "Dispel Magic",
+    "p": "removes",
+    "o": "Slowing Hex"
+   },
+   {
+    "id": "g10",
+    "s": "Drifter",
+    "p": "has_ability",
+    "o": "Stalker's Mark"
+   },
+   {
+    "id": "g11",
+    "s": "Dispel Magic",
+    "p": "removes",
+    "o": "Stalker's Mark"
+   },
+   {
+    "id": "g12",
+    "s": "Dispel Magic",
+    "p": "has_stat",
+    "o": "Heal Amount",
+    "value": 250
+   },
+   {
+    "id": "g13",
+    "s": "Dispel Magic",
+    "p": "cost",
+    "o": 3200
+   },
+   {
+    "id": "g14",
+    "s": "Dispel Magic",
+    "p": "slot",
+    "o": "Vitality"
+   }
+  ],
+  "inferences": [
+   {
+    "id": "j1",
+    "text": "Three enemies carry on-hit debuffs that shred Sinclair's resists or wound him (Stalker, Hollow Point, Weakening Headshot); one button clears all of them.",
+    "uses": [
+     "g1",
+     "g2",
+     "g3",
+     "g4",
+     "g5",
+     "g6",
+     "g7"
+    ]
+   },
+   {
+    "id": "j2",
+    "text": "Drifter's kill pattern is mark-bleed-then-teleport plus Slowing Hex locking movement items; cleansing breaks that setup.",
+    "uses": [
+     "g8",
+     "g9",
+     "g10",
+     "g11"
+    ]
+   },
+   {
+    "id": "j3",
+    "text": "Sinclair is the poorest player in the game (7,905 souls); a 3,200 Vitality item that also heals 250 on cleanse is survival-first spending.",
+    "uses": [
+     "g12",
+     "g13",
+     "g14"
+    ]
+   }
+  ],
+  "answer": {
+   "item": "Dispel Magic",
+   "uses": [
+    "j1",
+    "j2",
+    "j3"
+   ]
+  }
+ },
+ {
+  "example": {
+   "match_id": 152916599,
+   "patch_badge": 111,
+   "won": false,
+   "hero": "Infernus",
+   "t": 928,
+   "souls_at_buy": 13157,
+   "own": [
+    "Swift Striker",
+    "Improved Spirit",
+    "Titanic Magazine",
+    "Spirit Lifesteal",
+    "Duration Extender",
+    "Toxic Bullets"
+   ],
+   "enemies": {
+    "Paradox": [
+     "Restorative Shot",
+     "Battle Vest",
+     "Opening Rounds",
+     "Fortitude",
+     "Sharpshooter",
+     "Hollow Point"
+    ],
+    "Abrams": [
+     "Restorative Shot",
+     "Close Quarters",
+     "Battle Vest",
+     "Spirit Strike",
+     "Hunter's Aura",
+     "Warp Stone",
+     "Melee Charge",
+     "Extra Health"
+    ],
+    "Kelvin": [
+     "Improved Spirit",
+     "Rapid Recharge",
+     "Trophy Collector",
+     "Mystic Burst",
+     "Enchanter's Emblem",
+     "Healbane",
+     "Healing Booster"
+    ],
+    "Drifter": [
+     "Restorative Shot",
+     "Stalker",
+     "Battle Vest",
+     "Spirit Snatch",
+     "Slowing Hex",
+     "Debuff Reducer",
+     "Healbane"
+    ],
+    "Warden": [
+     "Restorative Shot",
+     "Battle Vest",
+     "Quicksilver Reload",
+     "Kinetic Dash",
+     "Fleetfoot",
+     "Warp Stone",
+     "Healbane",
+     "Opening Rounds"
+    ],
+    "Haze": [
+     "Swift Striker",
+     "Active Reload",
+     "Weakening Headshot",
+     "Titanic Magazine",
+     "Burst Fire",
+     "Fortitude",
+     "Surge of Power",
+     "Battle Vest"
+    ]
+   },
+   "label": "Healbane"
+  },
+  "label": "Healbane",
+  "facts": [
+   {
+    "id": "x1",
+    "s": "Healbane",
+    "p": "cost",
+    "o": 3200
+   },
+   {
+    "id": "x2",
+    "s": "Unstoppable",
+    "p": "grants_immunity",
+    "o": "Slow"
+   },
+   {
+    "id": "x3",
+    "s": "Kelvin",
+    "p": "owns",
+    "o": "Unstoppable"
+   },
+   {
+    "id": "x4",
+    "s": "Dispel Magic",
+    "p": "removes",
+    "o": "Concussive Combustion"
+   },
+   {
+    "id": "x5",
+    "s": "Abrams",
+    "p": "has_ability",
+    "o": "Static Charge"
+   },
+   {
+    "id": "x6",
+    "s": "Toxic Bullets",
+    "p": "has_stat",
+    "o": "Incoming Healing",
+    "value": -70
+   }
+  ],
+  "inferences": [
+   {
+    "id": "k1",
+    "text": "(planted false claims \u2014 sanity test for the checker)",
+    "uses": [
+     "x1",
+     "x2",
+     "x3",
+     "x4",
+     "x5",
+     "x6"
+    ]
+   }
+  ],
+  "answer": {
+   "item": "Healbane",
+   "uses": [
+    "k1"
+   ]
+  }
+ }
+]
