@@ -242,7 +242,7 @@ this table.
 | Spawns | 12:00 ± 60 s, then every 420 s, in a random lane | [file] `_spawn_initial_delay` 720, `_respawn_interval` 420, `_spawn_window` 60 |
 | Warnings | in-world effect 60 s before; global announcement 20 s before | [file] `_early_warning_time` 60, `_warning_time` 20; [text] 2026-07-09 |
 | Capture | stand in a 20 m circle; 12 s (6 s favoured, 18 s unfavoured); both teams progress, completes when only one team is inside; gives up after 60 s and throws 13 orbs | [file] `KothRadius`, `TotalTimeToCapture*`, `TimeToGiveUp`, `GiveUpOrbs`; [text] 2026-06-04 |
-| Reward | 1,260 + 222/min souls (recipients [unknown]) | [file] `citadel_koth_reward_base`, `_time_multiplier` |
+| Reward | 1,260 + 222 per minute after 12:00 souls: 1,482 at 13:00, about 4,150 at 25:00 (recipients [unknown]). The base and the multiplier are [file]; that the multiplier counts minutes after 12:00 is [inferred], because it is the only reading that fits a source's 1,482 figure (see `playbook/situations.md`, "Disagrees with the game files") | [file] `citadel_koth_reward_base`, `_time_multiplier` |
 | Rift troopers | 5 (up to 14 when trailing) sent from the rift. HP and damage 100/120/140/160% extra per event; spirit resist 30–45%; melee resist 25%; drop no souls | [file] `citadel_koth_cashin.TrooperModifier`; [text] 2026-06-30, 07-09 |
 | Trailing scale | full bonus at a 20% net-worth deficit | [file] `TrailingBonusFullDeficitPercent` 20 |
 | Trailing resist | removed | [text] 2026-11-30 |
@@ -420,7 +420,7 @@ Add any unsecured souls dropped. Subtract nothing for comeback (that depends on 
 | objective | value |
 |---|---|
 | Urn | 250 + 70t: 950 (10:00), 1,300 (15:00), 1,650 (20:00), 2,350 (30:00), plus a 35% runner bonus (localization only; not on the wiki) |
-| Rift | 1,260 + 222t: ≈ 3,924 at 12:00, 5,478 at 19:00, 7,032 at 26:00 |
+| Rift | 1,260 + 222 per minute after 12:00 [inferred]: ≈ 1,260 at 12:00, 2,814 at 19:00, 4,368 at 26:00 |
 | Walker | 3,675 total; one teammate's even share is 367.5 |
 
 ## Not in the game files

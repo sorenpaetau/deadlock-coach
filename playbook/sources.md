@@ -246,3 +246,84 @@ separate authors; the author column gives the OP only.
 | `yt-Cw9C_NjaWPE` | Everyone is building Bebop WRONG! | Rgpenguin | 2026-11-28, post-patch | not stated | yt_Cw9C_NjaWPE.md |  |
 | `yt-Zb-iXFxVPMg` | This Is How The Rank 1 Haze Takes Over A Lobby | Renon | 2026-11-27, post-patch | Rank 1 (from title) | yt_Zb-iXFxVPMg.md |  |
 | `yt-oD-pjHIWrKI` | Paige Ends Games Fast: 22K Objective Damage / OniBy - Deadlock | Coach Fel | 2026-11-14, pre-patch | Ascendant (from description) | yt_oD-pjHIWrKI.md |  |
+
+## 1e. Read in the situations Run 5 job (2026-12-12): Run 5 videos and Reddit
+
+Used by `situations.md` and `situations/*.md`. Raw files are `data/sources/` (gitignored), fetched in Run 5 (see
+`sources_fetched.md`). Same tag scheme as 1d. Canonical authors and identity merges: `data/extracts/authors_run5.md`
+(e.g. Midlock = `holliday-midlock`, FiveKWatts = `victor-fivek`, Deathy = `calico-deathy`). Reddit rows name no
+user: OP and each commenter count as separate authors, cited in pages as "Reddit user [rd-<post> c:<comment>]".
+Claimed rank is unverified.
+
+| tag | title (short) | author (canonical) | date | claimed rank | file | note |
+|---|---|---|---|---|---|---|
+| `yt-jaUUre3I1DU` | The Art Of Winning A Losing Game (Full Commentary) | Midlock | 2026-11-29, post-patch | not stated | yt_jaUUre3I1DU.md |  |
+| `yt-iWpbaSo3Ilw` | How To Think Like An Eternus / Deadlock VOD Review / | MikeSwift | 2026-11-13, pre-patch | Eternus (from title) | yt_iWpbaSo3Ilw.md | Eternus claim describes the reviewed player |
+| `yt-o6LRaHE_ZUI` | How To Abuse EVERY Lead Like An ETERNUS | Daniway | 2026-11-16, pre-patch | ETERNUS (from title) | yt_o6LRaHE_ZUI.md |  |
+| `yt-if_CTS0gfOA` | How to Play Drifter When Behind (Spirit Punch Build) | Sensu | 2026-11-28, post-patch | not stated | yt_if_CTS0gfOA.md | mostly voice comms; thin |
+| `yt-QyTYqL7dbdI` | VOD Reviewing my Viewers Episode 1 ! Beginner Macro Guide | Tangerine | 2026-11-19, pre-patch | eternus (from description) | yt_QyTYqL7dbdI.md |  |
+| `yt-m2AAaMPxBAA` | Why You Suck at Deadlock / Itemization | Nightlyy | 2026-12-02, post-patch | not stated | yt_m2AAaMPxBAA.md |  |
+| `yt-wXBAL_3rMNw` | Why You Suck at Deadlock / Laning | Nightlyy | 2026-11-26, post-patch | not stated | yt_wXBAL_3rMNw.md |  |
+| `yt-L1ExvVbMWKU` | SCALING META = SEVEN META / Deadlock | Parzelion | 2026-11-24, pre-patch | Eternus (from description) | yt_L1ExvVbMWKU.md | mostly garbled voice chat; low confidence |
+| `yt-ymOBiB-SpvY` | Down 9.3K Souls and Still Won - Rat King Comeback / Yappa - Deadlock | Coach Fel | 2026-11-27, post-patch | Eternus 3 (from description) | yt_ymOBiB-SpvY.md | rank is the player shown |
+| `yt-p_vAPYoeyuA` | Warden Hunts the Whole Lobby: 27 Kills in 28 Min / 1Worst - Deadlock | Coach Fel | 2026-11-13, pre-patch | Eternus 6 (from description) | yt_p_vAPYoeyuA.md | rank is the player shown |
+| `yt-nMzPyGWUtIc` | 40 Things About the SOUL URN in Deadlock !! - Beginner's Guide | Remmy- | 2026-12-11, post-patch | not stated | yt_nMzPyGWUtIc.md |  |
+| `yt-_s2FMTkSHfA` | Just Buy Spellbreaker... | October | 2026-11-23, pre-patch | not stated (says about Emissary in video) | yt__s2FMTkSHfA.md |  |
+| `yt-MRKAc138ry8` | Do Deadlock Builds Actually Matter? | lukas | 2026-11-25, pre-patch | not stated | yt_MRKAc138ry8.md |  |
+| `yt-AV-XutD2kfE` | How to Lane Phase like an Eternus Celeste / Deadlock guide | pot_dl | 2026-11-16, pre-patch | Eternus (from title) | yt_AV-XutD2kfE.md |  |
+| `yt-lgHen5ZtxOk` | How to ACTUALLY Dominate the Early Game on Pocket / Deadlock Guide | Awiimot | 2026-11-26, post-patch | not stated | yt_lgHen5ZtxOk.md |  |
+| `yt-zY3FIfvOQ2g` | Every Item in Deadlock Explained & Contextualized (Pt. 3 - Vitality... | fineokay | 2026-11-18, pre-patch | not stated | yt_zY3FIfvOQ2g.md |  |
+| `yt-UcfJFweSrWo` | Give me 29 Minutes, You'll Outscale Everyone | Rgpenguin | 2026-12-10, post-patch | not stated | yt_UcfJFweSrWo.md |  |
+| `yt-SaWE1oSOQwE` | Deadlock Spirit Victor how to keep your lead / Educational Gameplay... | FiveKWatts | 2026-11-23, pre-patch | not stated | yt_SaWE1oSOQwE.md |  |
+| `yt-FacOeXFs3qU` | Max Glass Cannon Stacks on Warden is INSANE in Deadlock | Zylbrad | 2026-11-29, post-patch | not stated | yt_FacOeXFs3qU.md | mostly banter |
+| `yt-VEw--wlarxM` | Pros are ABUSING This ILLEGAL Warden Build... | Teetwo | 2026-12-10, post-patch | not stated | yt_VEw--wlarxM.md |  |
+| `yt-6mWQhT7YkTY` | The Rem Build That BOOSTED My Win Rate / Deadlock | Not Pine Tree | 2026-11-28, post-patch | not stated | yt_6mWQhT7YkTY.md |  |
+| `yt-OjS5-QKQJAY` | The Most Flawless Rem Game You'll Ever See (DEADLOCK) | Jamesey | 2026-11-20, pre-patch | not stated | yt_OjS5-QKQJAY.md | mostly banter |
+| `yt-ww1W4N6_tsU` | Deadlock Build Breakdown: Cow Paige | purplebunz | 2026-11-21, pre-patch | not stated | yt_ww1W4N6_tsU.md | joke build; rows from its "why this is bad" reasoning |
+| `yt-Ne2dXJbxWD8` | Paige Support Build With Max Active Slots Is Wild | Incon | 2026-11-19, pre-patch | not stated | yt_Ne2dXJbxWD8.md |  |
+| `yt-10KR0H9Ef8g` | Top 1 de Rat King te Enseña a Jugarlo como un PRO | Vezdav | 2026-11-15, pre-patch | Top 1 (from title) | yt_10KR0H9Ef8g.md | transcript is an English translated track |
+| `yt-umgzF_oKRWk` | Why Isn't Anyone Playing Rat King Like This? | Pod Of Greed | 2026-11-15, pre-patch | not stated | yt_umgzF_oKRWk.md |  |
+| `yt-v3Kk16Cq1LE` | Deadlock: Let's Talk About Rat King | Weaverstein | 2026-11-25, pre-patch | not stated | yt_v3Kk16Cq1LE.md |  |
+| `yt-d1csS3QTzFU` | How I Think About Macro in Real Time (Deadlock Guide) | AndrewChicken | 2026-12-01, post-patch | not stated | yt_d1csS3QTzFU.md |  |
+| `yt-30lXEC9NgJ8` | 12 Eternus PICK their Abilities (New Patch) | GlutenSnake | 2026-11-12, pre-patch | Eternus (from title) | yt_30lXEC9NgJ8.md | ability-draft casting; few general rows |
+| `yt-kthi1t_pR28` | How I'd Learn Deadlock If I Started Over | POSHYPOP | 2026-12-03, post-patch | not stated | yt_kthi1t_pR28.md | channel MORE POSHYPOP, counted as POSHYPOP |
+| `yt-7Q5GSaFP0Wo` | Deadlock Economy Guide: Don't Kill Your Way to the Top | B3C | 2026-11-19, pre-patch | not stated | yt_7Q5GSaFP0Wo.md |  |
+| `yt-NNbrCxDiS4o` | Do This Every 30 Seconds and You'll Out Farm Everyone | Shotty | 2026-11-17, pre-patch | not stated | yt_NNbrCxDiS4o.md |  |
+| `rd-1y2732i` | What do I buy at this point in the game? | Reddit user (thread) | 2026-11-21, pre-patch | not stated | reddit_1y2732i.md |  |
+| `rd-1ygjfcv` | Anyone else despise the new meta? | Reddit user (thread) | 2026-12-09, post-patch | not stated | reddit_1ygjfcv.md |  |
+| `rd-1y9j0iq` | New Patch 11/30 How are feeling about Valve removing rift resist. | Reddit user (thread) | 2026-11-30, post-patch | not stated | reddit_1y9j0iq.md |  |
+| `rd-1ydlxmt` | Community Feedback Topic #51 - Comeback Mechanics | Reddit user (thread) | 2026-12-05, post-patch | not stated | reddit_1ydlxmt.md |  |
+| `rd-1y5hfg0` | Why do people care about builds so much? | Reddit user (thread) | 2026-11-25, pre-patch | mentioned in thread (unverified): eternus, phantom | reddit_1y5hfg0.md |  |
+| `rd-1y7u934` | Deadlock isn't as strategically deep as people think it is | Reddit user (thread) | 2026-11-28, post-patch | not stated | reddit_1y7u934.md | no rows (debate, no playable advice) |
+| `rd-1y6ckdc` | The more you learn about characters and items, the more fun it gets... | Reddit user (thread) | 2026-11-26, post-patch | not stated | reddit_1y6ckdc.md |  |
+| `rd-1y4yo29` | Teamfighting versus farming... when do you do what? | Reddit user (thread) | 2026-11-25, pre-patch | not stated | reddit_1y4yo29.md |  |
+| `rd-1yfzvob` | If you are new player and you want to learn the game/improve quickl... | Reddit user (thread) | 2026-12-08, post-patch | mentioned in thread (unverified): eternus, eternus 6, oracle, phantom, top 1 | reddit_1yfzvob.md |  |
+| `rd-1y5eiou` | Please stop trying to stagger into a walker take with three rejuvs ... | Reddit user (thread) | 2026-11-25, pre-patch | mentioned in thread (unverified): oracle, phantom | reddit_1y5eiou.md |  |
+| `rd-1yifj8s` | Rejuv Being Too Strong/Too Snowbally? | Reddit user (thread) | 2026-12-11, post-patch | not stated | reddit_1yifj8s.md |  |
+| `rd-1y383vo` | The Rejuvenator is not an instant Win Button | Reddit user (thread) | 2026-11-23, pre-patch | not stated | reddit_1y383vo.md |  |
+| `rd-1yb09pb` | Yall have GOT to be more aware of long respawn times, especially la... | Reddit user (thread) | 2026-12-02, post-patch | not stated | reddit_1yb09pb.md |  |
+| `rd-1yarj6g` | How should you manage waves as a team-fight hero? | Reddit user (thread) | 2026-12-02, post-patch | not stated | reddit_1yarj6g.md |  |
+| `rd-1yh3qiz` | tips on when to teamfight vs clear wave? | Reddit user (thread) | 2026-12-09, post-patch | not stated | reddit_1yh3qiz.md |  |
+| `rd-1yc8mwg` | Why do you think people dont listen when you recommend to stop with... | Reddit user (thread) | 2026-12-03, post-patch | not stated | reddit_1yc8mwg.md |  |
+| `rd-1y63zts` | Items are meta, not characters | Reddit user (thread) | 2026-11-26, post-patch | not stated | reddit_1y63zts.md | header rank "radiant" is the item Radiant Regen, not a rank |
+| `rd-1yjaus6` | Do souls have too much of an impact in this game? | Reddit user (thread) | 2026-12-12, post-patch | not stated | reddit_1yjaus6.md |  |
+| `rd-1y3mm5p` | State of the Item system and the Item update | Reddit user (thread) | 2026-11-23, pre-patch | not stated | reddit_1y3mm5p.md |  |
+| `rd-1xz1s7e` | Can Someone Sell Me On Midboss? | Reddit user (thread) | 2026-11-18, pre-patch | not stated | reddit_1xz1s7e.md |  |
+| `rd-1y3h3v7` | Thoughts on URNS(2026?) | Reddit user (thread) | 2026-11-23, pre-patch | not stated | reddit_1y3h3v7.md | not about urns (meme thread); no rows |
+| `rd-1ybdsqi` | How do you play against enemies with rejuv late game? | Reddit user (thread) | 2026-12-02, post-patch | not stated | reddit_1ybdsqi.md |  |
+| `rd-1xvh603` | Why most builds don't include resistance items | Reddit user (thread) | 2026-11-13, pre-patch | not stated | reddit_1xvh603.md |  |
+| `rd-1y4rrtn` | Deadlocks design makes no sense, here is how i'd fix it. | Reddit user (thread) | 2026-11-24, pre-patch | not stated | reddit_1y4rrtn.md | parody post; no rows |
+| `rd-1ydtqyo` | How to stay relevant in terms of souls while playing characters wit... | Reddit user (thread) | 2026-12-05, post-patch | not stated | reddit_1ydtqyo.md |  |
+| `yt-6d-6FmQcKvI` | I Got Coached by Deathy in Deadlock.. | Deathy (coach) | 2026-11-27, post-patch | not stated (transcript: formerly played competitively) | yt_6d-6FmQcKvI.md | coach is Deathy (named by the student); counted under Deathy |
+| `yt-ljHGcswETEM` | THE NICKICH COACHING EXPERIENCE... | Nickich (coach) | 2026-11-13, pre-patch | not stated | yt_ljHGcswETEM.md | League of Legends coaching, not Deadlock; no rows. Remove from the Deadlock corpus **Excluded 2026-12-12: a League of Legends video, not Deadlock.** |
+| `yt-_IM6qho1sYk` | Don't Sleep on Holliday | cosmetical | 2026-11-15, pre-patch | not stated | yt__IM6qho1sYk.md | mostly duo banter |
+| `yt-CgQgnmJy9F0` | is Gun Holliday the New Meta? | Eskay | 2026-11-19, pre-patch | not stated | yt_CgQgnmJy9F0.md | channel Extra Eskay, counted as Eskay; mostly banter |
+| `yt-ob6P3Dszvjw` | Why Seven Ball Build Has The Highest Win Rate in Eternus | Sensu | 2026-12-07, post-patch | Eternus (from title) | yt_ob6P3Dszvjw.md | no win-rate data shown; thin |
+| `yt-qlRK8rrn55M` | Why is Cloud9 SPAMMING Gun Dynamo?! | Teetwo | 2026-12-07, post-patch | not stated | yt_qlRK8rrn55M.md |  |
+| `yt-7O_6-WAqi88` | An Advertiser's Guide to Seven / Deadlock | Humble Pendant | 2026-11-23, pre-patch | not stated | yt_7O_6-WAqi88.md | satirical; sincere tips only |
+| `yt-9SdKexOqOo8` | Deadlock Seven Phantom Macro Breakdown / Educational Gameplay Comme... | FiveKWatts | 2026-12-07, post-patch | Phantom 3 (said in video) | yt_9SdKexOqOo8.md |  |
+| `yt-5jVFL1h4-KQ` | THIS is HOW YOU can have a FLAWLESS Warden Game!!! | vpizz | 2026-12-05, post-patch | not stated | yt_5jVFL1h4-KQ.md | mostly voice chat |
+| `yt-eGhHmBzDqZA` | Carrying a pro lobby on Warden. | Saiah | 2026-11-19, pre-patch | not stated | yt_eGhHmBzDqZA.md | mostly banter |
+| `yt-RwLNL_n9u6g` | I Spent 10 Hours Mastering Rem in Deadlock | Not Pine Tree | 2026-11-16, pre-patch | not stated | yt_RwLNL_n9u6g.md |  |
+| `yt-1b4gSpJqEzI` | This Paige Build Hands Out MASSIVE Shields in Deadlock | JBWestside | 2026-11-28, post-patch | not stated | yt_1b4gSpJqEzI.md |  |
+| `yt-iNCoERLWPzg` | Spamming Grenades as Rat King Is the ONLY way to play him | Bigcat Deadlock | 2026-11-22, pre-patch | not stated | yt_iNCoERLWPzg.md |  |
