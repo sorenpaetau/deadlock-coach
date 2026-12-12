@@ -45,3 +45,38 @@ Parallel web_fetch on 9 YouTube watch URLs (AJzcfGaYM_U, W22HGdxs47I, wQCYfKbIkW
 - Written guides: not fetched. The fetch tools available return extracted or summarised text, not the raw page, so they do not fit the "unedited body" format.
 - Date fixes applied to playbook/sources.md: Reddit 1yemlsy 2026-12-06, 1ybs84q 2026-12-03, video KX5pU9tOuwQ 2026-10-23.
 - Header caveats: title/channel come from oEmbed (so YYt-cIIJ8Tc shows channel astrui, title "ft. pinnkpawz"); transcripts are auto-captions where YouTube marks them generated; dates for 3k2qqBts5X0 and OEOsUnyB0C0 are unknown.
+
+
+## Run 3 (written guides)
+
+Tool: data_tools/fetch_pages.py (stdlib; UA deadlock-ontology-hobby/0.1; robots.txt checked per URL; >=3 s per host, 10 s for powerupgaming.co.uk which sets Crawl-delay 10; stops a host on 403/429/challenge).
+
+### robots.txt
+- deadlockbible.com: 200. User-agent * Allow /; Disallow /matchedge/?d=, /*?theme=, /search/, /data/. Sitemap https://deadlockbible.com/sitemap.xml. No AI signals. Guides and hero pages allowed.
+- deadlockhandbook.com (and www): https failed with SSL WRONG_VERSION_NUMBER; plain http returned a network-security block page ("This site could be risky", from the local network filter), not the site. robots.txt not obtained. Site dropped, not worked around.
+- games.gg: 200. Content-Signal ai-train=yes, search=yes, ai-input=yes; Disallow /api/, /profile etc. Guides allowed.
+- mobalytics.gg: robots 200, Allow /. First page fetch (/deadlock/paige-guide) HTTP 403; site dropped per rules.
+- dodge.gg (www): 200. Allow /; Disallow /api/, /auth/.
+- powerupgaming.co.uk: 200. User-agent * disallows /wp-admin/ only, Crawl-delay 10 (honoured); many named bots blocked, not ours.
+- dignitas.gg: 200, User-agent * with no Disallow.
+- esports.gg: 200, checked, nothing fetched. 1v9.gg: robots request timed out; not used.
+- deadlock.wiki, youtube.com, reddit.com, Firecrawl tools: not touched.
+
+### Searches (WebSearch tool, used for URLs only)
+1. Deadlock Paige guide written Eternus Ascendant build tips
+2. Deadlock Infernus guide steam community guide high rank
+3. Deadlock Rat King guide how to play
+4. Deadlock Haze guide how to play tips blog
+5. Deadlock Warden guide build abilities tips
+6. Deadlock Rem guide build abilities tips
+Results were mostly guide/stat sites; no Steam community guides or personal high-rank blogs surfaced.
+
+### Fetches
+- deadlockbible.com sitemap.xml -> sitemaps/en.xml (2,364 URLs: guides, heroes, items, matchups, patches). Fetched guides: laning, souls, objectives, teamfights, wave-management: all OK (248-596 words). Fetched /heroes/paige/ and /heroes/paige/laning/: OK but stat tables plus 3-4 templated tips; deleted, skipped as stat pages (so no other deadlockbible hero pages fetched).
+- mobalytics.gg/deadlock/paige-guide: 403, host dropped (7 other URLs skipped).
+- games.gg: deadlock-<hero>-guide guessed URLs: 404 for paige, infernus, warden, rem; OK for rat-king, haze, drifter, bebop. Then URLs from search: paige-hero-guide OK, infernus-deadlock-guide-abilities-upgrades-best-items OK, warden-deadlock-guide-abilities-upgrades-best-items OK, deadlock-guide-mastering-rem OK.
+- dodge.gg: /news/deadlock/<hero>-build-2026: all 404 (wrong path). /deadlock/news/<hero>-build-2026: OK for paige, infernus, warden, rem, bebop, haze, drifter and 26 other heroes (seven vindicta lady-geist abrams wraith mcginnis paradox dynamo kelvin holliday calico grey-talon shiv ivy yamato lash viscous pocket mirage vyper sinclair mina venator victor billy graves); 404 for rat-king, mo-and-krill, the-doorman.
+- powerupgaming.co.uk Rat King guide (2026-10-08): OK, 10 s gap.
+- dignitas.gg Warden guide (dated 2025-01-05): OK.
+- Total saved: 48 pages (5 bible, 8 games.gg + ... see playbook/sources_fetched.md Run 3 table). Priority heroes all have 1-2 sources; Rat King has games.gg + Power Up Gaming only.
+- Header fields for patch/topic filled by a regex pass; rank is "not stated" everywhere.
