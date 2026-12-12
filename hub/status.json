@@ -2,7 +2,6 @@
   "updated": "2026-12-12 14:24",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on.",
   "running": [
-    {"title": "State read from one scoreboard snapshot", "detail": "Code, no model: who is ahead in souls, who is fed, what each enemy is building by slot, your resists and next spending step. Output live/state_read.py"},
     {"title": "Situations page", "detail": "Reading 89 new sources (63 videos from 49 channels, 26 Reddit threads) for ideas strong players repeat independently, organised by game state. Output playbook/situations.md"}  ],
   "next": [
     {"title": "Full match record from deadlock-api", "detail": "Retry at about 14:26; then data_tools/match_facts.py and the screen-versus-record comparison"},
@@ -10,6 +9,7 @@
     {"title": "Live loop", "detail": "Press Tab in a match, get a short message on a second screen"}
   ],
   "needs_you": [
+    {"title": "Run the Codex prompt", "detail": "prompts/codex_structured_ontology.md asks a second model for a structured ontology (entities, relations, rules) in ontology/structured/"},
     {"title": "Sandbox tests", "detail": "Five short tests that settle the unknown formulas (weapon damage add or multiply, resist stacking, headshot multiplier). Sheet at the end of ontology/mechanics/formulas.md"},
     {"title": "GitHub push", "detail": "Everything is committed locally. Public or private?"}
   ],

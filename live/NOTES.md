@@ -285,3 +285,39 @@ tooltips hide tiles. Affordability (red tint) is noted by eye only.
 3. The HUD is not "you" while you are dead (spectating), and nothing on the board says which column is you; the
    local hero is given by hand (`--local-hero Celeste`).
 4. Geometry is fixed for 3440x1440 (other resolutions untested); the HUD item grid takes one of three y positions.
+
+## State read from one reading (`live/state_read.py`, 2026-12-12)
+
+`python live/state_read.py READING.json --hero Celeste [--prev EARLIER.json] [--json]` turns ONE Tab reading
+into a ~35-line text block for a model prompt: facts and arithmetic, no advice. Sections: clock, kills, team
+souls and the gap (ahead/behind at >= 5% of enemy souls); all 12 players by souls with K/D/A (fed/poor = 25%
+above/below the lobby median); per enemy the visible item spend by slot, a lean label (a slot >= 50% of spend),
+the investment step reached per slot and the items by slot; enemy team spend by slot; enemy item effects
+looked up by name in the `ontology/mechanics/` tables (anti-heal, heal/lifesteal, resist shred, CC, slow,
+immunity/cleanse); the local player's spend, souls to the next investment step per slot, max HP / resists / EHP
+from `calc/deadlock_calc.py`, and which items the mechanics pages list as answers to those effects that the
+player owns; then every reader flag. Thresholds are in `--help` and in the output lines that use them.
+
+Rules it follows: a missing value prints "not read". A team-souls header more than 20% from its players' sum
+is dropped; if one side's header is dropped, both sides use player sums (only when all 6 were read). Hero names
+come from the name text; if that was not read, from the same column in `--prev`, else the portrait guess with
+"?". With `--prev`: change in the gap, clock vs capture time (> 45 s apart = a clock is misread, use capture
+time), K/D/A or souls going down, item lists 2+ shorter (covered cells). No souls/min rate under 60 s, because
+team totals are shown to the nearest 1k.
+
+Run over the 25 in-game Tab readings of the 6v6 match (chained `--prev`): `data/screens/readings/state_reads.md`.
+Hand-checked three (19:18, 24:37, 32:57) against the JSON and against item costs from
+`data/api_assets/items.json` (a different source from the game-file dump the script uses): every enemy's spend
+by slot, the team totals, Celeste's spend, the median and the gap matched. The read says the left team was within 5%
+from 6:14 to 17:22 (one 15:47 frame at -6.9%, from player sums because a header was misread), then behind:
+-10k at 19:18, -18k at 24:37, -11k around 26:50, -55k at 32:57.
+
+What to trust: item spend and lean (item reads were 268/268 on checked frames; every item name had a cost),
+investment steps (pure arithmetic), the gap when it comes from the header or full player sums. Shakier: K/D/A
+(1-7 players per frame unread, some decrease between frames); single-player souls (a 0.46-score "15k" style
+read is rejected about once per frame, which then blocks the player-sum fallback); the clock (one 27:45 read
+as 23:45, caught); team-souls headers (4 wild values, caught); hero names when the text is covered. The
+calculator's max HP matched the scoreboard exactly at 19:18 and 24:37 but was off by +20 to +70 in other
+frames (boons are estimated from souls rounded to 1k, and at 0:13 the 600 starting souls had given no boon
+yet). Not measured: enemy items the game hides ("?" cells, none in this match), sold items (spend counts only
+what is visible), and whether an effect on the pages actually applies in a given fight.
