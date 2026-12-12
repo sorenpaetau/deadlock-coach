@@ -148,6 +148,18 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
   The wiki's numbers are uploaded from game files by the open-source `deadlock-wiki/deadbot`, so most of the wiki
   can be rebuilt from `deadlock-data`; only hand-written interaction lists and notes are wiki-only. Hero-ability lists on pages like Dispel Magic are template-driven
   (`{{AbilityTable|dispelmagic}}`), not in the wikitext.
+- **Live match data, routes checked 2026-12-12** (details and URLs in `logs/2026-12-12_live_data_research.md`):
+  - *Overwolf GEP* is the rich one: per-player roster (hero, level, K/D/A, souls, health, ult ready), per-player
+    `items` (id, class_name, name, enhanced), `shop_open`, `shop_tab`, `item_draft`, match clock. Overwolf game
+    id 24482; status page showed "partial availability". Whether `items` includes enemies is not documented.
+    **Gate:** running your own app (unpacked, or ow-electron dev mode) needs an Overwolf developer account with
+    an approved app idea. No stated timeline or cost. Official sample: github.com/overwolf/events-sample-app.
+  - *Screen reading* works today with no approval; run the game in borderless windowed. One community tool
+    (Patron's Eye) already reads rosters by OCR.
+  - *Nothing else live:* no evidence of Valve Game State Integration for Deadlock; `-condebug` console log has
+    nothing known to be useful. Post-match: replays download from match history, deadlock-api has the match.
+  - No official Valve statement on overlays was found; one unverified report ties a ban to a stats overlay.
+    Stay with capture-style screen reading and official events only.
 - **Game data locally:** `data/deadlock-data/` is a shallow clone of deadlock-data (gitignored). Use
   `$D = "data\deadlock-data\data"` in the commands above on the Windows PC.
 - **YouTube transcripts and Reddit:** pulled in the Claude chat via Firecrawl (YouTube transcript provider,

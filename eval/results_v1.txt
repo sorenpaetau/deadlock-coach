@@ -1,0 +1,15 @@
+﻿top keys: ['seed', 'cases']
+label fields: ['item', 'tier', 'cost', 'next_two_items', 'match_id', 'player_slot', 'hero', 'minute', 'team_won', 'upgrade_of_held_item']
+case_01 | real: Fortitude (T3) | then: Slowing Bullets, Sprint Boots | picks: Titanic Magazine / Battle Vest / Healbane | rank miss | won=True
+case_02 | real: Greater Expansion (T3) | then: Tankbuster, Dispel Magic | picks: Tankbuster / Mystic Vulnerability / Spirit Resilience | rank miss | later-hit Tankbuster | won=True
+case_03 | real: Bullet Resist Shredder (T2) | then: Spirit Snatch, Slowing Hex | picks: Titanic Magazine / Enchanter's Emblem / Spirit Snatch | rank miss | later-hit Spirit Snatch | won=True
+case_04 | real: Superior Duration (T3) | then: Superior Cooldown | picks: Spirit Resilience / Healbane / Superior Duration | rank 3 | won=False
+case_05 | real: Recharging Rush (T2) | then: Lucky Shot, Silencer | picks: Slowing Hex / Silence Wave / Spirit Resilience | rank miss | won=True
+case_06 | real: Stalker (T2) | then: Bullet Resist Shredder, Battle Vest | picks: Battle Vest / Point Blank / Healbane | rank miss | later-hit Battle Vest | won=False
+case_07 | real: Greater Expansion (T3) | then: Mystic Burst, Tankbuster | picks: Point Blank / Weighted Shots / Unstoppable | rank miss | won=True
+case_08 | real: Rapid Recharge (T3) | then: - | picks: Point Blank / Rapid Recharge / Cultist Sacrifice | rank 2 | won=True
+case_09 | real: Cold Front (T2) | then: Warp Stone, Phantom Strike | picks: Spirit Resilience / Tankbuster / Spirit Sap | rank miss | won=False
+case_10 | real: Dispel Magic (T3) | then: Debuff Reducer | picks: Point Blank / Crippling Headshot / Juggernaut | rank miss | won=False
+case_11 | real: Enchanter's Emblem (T2) | then: Escalating Exposure, Duration Extender | picks: Weapon Shielding / Metal Skin / Escalating Exposure | rank miss | later-hit Escalating Exposure | won=False
+case_12 | real: Dispel Magic (T3) | then: Boundless Spirit, Tankbuster | picks: Spirit Resilience / Tankbuster / Superior Cooldown | rank miss | later-hit Tankbuster | won=False
+top-1 0/12   top-3 2/12   top-3 matches real buy or one of next two 7/12

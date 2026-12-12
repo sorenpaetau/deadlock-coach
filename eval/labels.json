@@ -1,0 +1,180 @@
+{
+ "seed": 20261212,
+ "cases": {
+  "case_01": {
+   "item": "Fortitude",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [
+    "Slowing Bullets",
+    "Sprint Boots"
+   ],
+   "match_id": 152820153,
+   "player_slot": 11,
+   "hero": "Bebop",
+   "minute": 9.8,
+   "team_won": true,
+   "upgrade_of_held_item": true
+  },
+  "case_02": {
+   "item": "Greater Expansion",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [
+    "Tankbuster",
+    "Dispel Magic"
+   ],
+   "match_id": 152888569,
+   "player_slot": 9,
+   "hero": "Celeste",
+   "minute": 16.6,
+   "team_won": true,
+   "upgrade_of_held_item": true
+  },
+  "case_03": {
+   "item": "Bullet Resist Shredder",
+   "tier": 2,
+   "cost": 1600,
+   "next_two_items": [
+    "Spirit Snatch",
+    "Slowing Hex"
+   ],
+   "match_id": 152916599,
+   "player_slot": 12,
+   "hero": "Drifter",
+   "minute": 8.3,
+   "team_won": true,
+   "upgrade_of_held_item": false
+  },
+  "case_04": {
+   "item": "Superior Duration",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [
+    "Superior Cooldown"
+   ],
+   "match_id": 152867399,
+   "player_slot": 4,
+   "hero": "Holliday",
+   "minute": 26.9,
+   "team_won": false,
+   "upgrade_of_held_item": true
+  },
+  "case_05": {
+   "item": "Recharging Rush",
+   "tier": 2,
+   "cost": 1600,
+   "next_two_items": [
+    "Lucky Shot",
+    "Silencer"
+   ],
+   "match_id": 152813712,
+   "player_slot": 5,
+   "hero": "Haze",
+   "minute": 20.2,
+   "team_won": true,
+   "upgrade_of_held_item": false
+  },
+  "case_06": {
+   "item": "Stalker",
+   "tier": 2,
+   "cost": 1600,
+   "next_two_items": [
+    "Bullet Resist Shredder",
+    "Battle Vest"
+   ],
+   "match_id": 152801168,
+   "player_slot": 4,
+   "hero": "Abrams",
+   "minute": 9.1,
+   "team_won": false,
+   "upgrade_of_held_item": false
+  },
+  "case_07": {
+   "item": "Greater Expansion",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [
+    "Mystic Burst",
+    "Tankbuster"
+   ],
+   "match_id": 152844362,
+   "player_slot": 4,
+   "hero": "Silver",
+   "minute": 19.3,
+   "team_won": true,
+   "upgrade_of_held_item": false
+  },
+  "case_08": {
+   "item": "Rapid Recharge",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [],
+   "match_id": 152815961,
+   "player_slot": 2,
+   "hero": "Billy",
+   "minute": 22.7,
+   "team_won": true,
+   "upgrade_of_held_item": true
+  },
+  "case_09": {
+   "item": "Cold Front",
+   "tier": 2,
+   "cost": 1600,
+   "next_two_items": [
+    "Warp Stone",
+    "Phantom Strike"
+   ],
+   "match_id": 152848445,
+   "player_slot": 6,
+   "hero": "Mo & Krill",
+   "minute": 16.4,
+   "team_won": false,
+   "upgrade_of_held_item": false
+  },
+  "case_10": {
+   "item": "Dispel Magic",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [
+    "Debuff Reducer"
+   ],
+   "match_id": 152891559,
+   "player_slot": 8,
+   "hero": "Venator",
+   "minute": 22.4,
+   "team_won": false,
+   "upgrade_of_held_item": false
+  },
+  "case_11": {
+   "item": "Enchanter's Emblem",
+   "tier": 2,
+   "cost": 1600,
+   "next_two_items": [
+    "Escalating Exposure",
+    "Duration Extender"
+   ],
+   "match_id": 152830383,
+   "player_slot": 6,
+   "hero": "McGinnis",
+   "minute": 26.6,
+   "team_won": false,
+   "upgrade_of_held_item": false
+  },
+  "case_12": {
+   "item": "Dispel Magic",
+   "tier": 3,
+   "cost": 3200,
+   "next_two_items": [
+    "Boundless Spirit",
+    "Tankbuster"
+   ],
+   "match_id": 152906089,
+   "player_slot": 8,
+   "hero": "Grey Talon",
+   "minute": 17.3,
+   "team_won": false,
+   "upgrade_of_held_item": false
+  }
+ }
+}
