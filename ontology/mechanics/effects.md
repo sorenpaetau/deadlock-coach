@@ -397,8 +397,9 @@ Fire-rate slows diminish when stacked (patch 2024-09-26) `[text]`.
 
 ## Resist shred (bullet and spirit)
 
-Applied to the *target*. Total damage reduction debuffs diminish (2026-05-22) `[text]`. How bullet resist
-shreds from different sources combine is not stated anywhere (see "Not in the game files").
+Applied to the *target*. Total damage reduction debuffs diminish (2026-05-22) `[text]`. How shreds combine is
+not in the game files; the wiki says shreds multiply with each other and the total is subtracted from the
+target's stacked resist, which can go below 0 `[wiki: Damage Resistance]` (see damage_and_stacking.md).
 
 | source | type | owner | resist | magnitude | duration | tag |
 |---|---|---|---|---|---|---|

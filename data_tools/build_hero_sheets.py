@@ -24,7 +24,7 @@ MECH = os.path.join(PROJECT, "ontology", "mechanics")
 
 # ----------------------------------------------------------------------------------------- settings
 # Three points in a match. Souls -> boons via soul-unlock-data.json [file]. Ability tiers are what the
-# ability points earned by then can buy, assuming tier costs 1/2/5 points [inferred: not in the files].
+# ability points earned by then can buy, assuming tier costs 1/2/5 points [not in the files; wiki: Boon].
 MATCH_POINTS = [("start", 3200, (1, 1, 1, 1)), ("mid", 10100, (2, 2, 2, 2)), ("late", 32100, (3, 3, 3, 2))]
 TIER_COST = (1, 2, 5)
 GUN_WINDOW = 10.0          # seconds of sustained gun fire compared with one ability rotation
@@ -349,6 +349,32 @@ def parse_tables(path):
             yield sec, header, dict(zip(header, cells))
 
 
+# Hero facts that are not in the game files but are on the Deadlock Wiki (read 2026-12-12; paraphrased, see
+# ontology/mechanics/wiki_lookups.md). Printed in section 6 of the hero's page. Keep each line short and cited.
+WIKI_NOTES = {
+    "Celeste": [
+        "Light Eater (from the wiki, not the files): the on-hit Damage (15 + 0.34 x SP) is dealt each time "
+        "Celeste's bullet hits a flared enemy, and on her light and heavy melee, for the 8 s debuff; how many "
+        "hits land depends on the fight. Plated Armor's on-hit prevention blocks it [wiki: Celeste]. Whether item "
+        "damage (Torment Pulse and the like) triggers it is not known (formulas.md sandbox test S14).",
+        "Radiant Daggers (from the wiki): Spirit Amp per Stack is a buff on Celeste, +6% spirit damage per stack "
+        "gained by hitting enemy heroes, 6 stacks = 36%; T3 adds +5% per stack (66% at 6) and +9% fire rate per "
+        "stack; lasts 30 s; since 2026-11-26 it also amplifies flat spirit damage from items such as Stalker "
+        "[wiki: Celeste]. The calculator does not apply it.",
+        "Shining Wonder (from the wiki): 8 bounces, 14 with T3, as in the files [wiki: Celeste]. T2 damage: the "
+        "files say +90; the wiki's update history says it was cut from 90 to 80 on 2026-11-04 while its own "
+        "card still shows +90. Not settled.",
+    ],
+    "Infernus": [
+        "Afterburn (from the wiki): ticks every 0.5 s; build-up per bullet is reduced by distance falloff; light "
+        "melee adds 20% build-up (+1.5 s), heavy 35% (+3 s); debuff resist shortens the burn but not the "
+        "build-up. T2 makes the burning enemy deal -35% spirit damage (not lifesteal), and Unstoppable "
+        "suppresses that reduction while active [wiki: Infernus].",
+        "Infernus's lifesteal comes from Napalm T2 (+20%, only against napalmed targets) and Concussive "
+        "Combustion T2 (explosion lifesteal) [wiki: Infernus].",
+    ],
+}
+
 EFFECT_KEYWORDS = [  # effects.md section prefix -> words looked for in the defensive-tool table
     ("Stun", ["Stun"]), ("Silence", ["Silence"]), ("Movement silence", ["Silence"]),
     ("Disarm", ["Disarm"]), ("Immobilize", ["Root", "Immobilize"]), ("Sleep", ["Sleep"]), ("Fear", ["Fear"]),
@@ -385,20 +411,62 @@ def load_mechanics():
     return eff, tools, chans
 
 
-def answers_for(kind, kw, is_ult, row_text, tools):
+def load_dispel_list():
+    """hero name -> [(ability name, qualifier or '')] from the wiki's curated Dispel Magic list, as tabulated in
+    removal_and_immunity.md ("| hero | removed by Dispel Magic |"). [wiki: Dispel Magic]"""
+    out = {}
+    for sec, hdr, row in parse_tables(os.path.join(MECH, "removal_and_immunity.md")):
+        if hdr[:2] != ["hero", "removed by dispel magic"]:
+            continue
+        items = []
+        # split on commas that are not inside parentheses
+        for part in re.split(r",\s*(?![^()]*\))", row["removed by dispel magic"]):
+            m = re.match(r"\s*([^(]+?)\s*(?:\((.*)\))?\s*$", part)
+            if m:
+                items.append((m.group(1), m.group(2) or ""))
+        out[row["hero"]] = items
+    return out
+
+
+def dispel_listed(source, hero_list):
+    """The wiki list entry matching an effects.md source cell ('Napalm', 'Afterburn T2'), or None."""
+    src = re.sub(r"\(.*?\)", "", source)
+    for s in src.split("/"):            # "Wrecked / Grapple Arm": try each name
+        s = re.sub(r"\bT[123]\b", "", s).strip().lower()
+        if not s:
+            continue
+        for ab, q in hero_list:
+            a = ab.lower()
+            if s == a or s.startswith(a) or a.startswith(s) or s in a:   # "Uppercut" in "Exploding Uppercut"
+                return ab, q
+    return None
+
+
+def answers_for(kind, kw, is_ult, row_text, tools, wiki_entry=None, hero_has_list=False):
     out = []
-    # Dispel Magic: its rule is "all non-ultimate negative effects" [text]
+    # Dispel Magic: its rule is "all non-ultimate negative effects" [text]; the wiki keeps a curated list of
+    # what it removes [wiki: Dispel Magic], used when the ability is on it.
     if "ModNoCleanse" in row_text:
         out.append("Dispel Magic: does not remove it (`ModNoCleanse` on this ultimate) [file]")
     elif is_ult:
-        out.append("Dispel Magic: does not purge ultimate debuffs [text]")
+        out.append("Dispel Magic: does not purge ultimate debuffs [text]; no ultimate is on the wiki's removed list "
+                   "[wiki: Dispel Magic]")
     else:
         extra = ""
         if kind in ("Stun", "Sleep"):
             extra = "; it can't be cast while Stunned or Slept, so it can't end this effect once it lands"
-        out.append(f"Dispel Magic: removes non-ultimate negative effects already on you{extra} [text]")
+        if wiki_entry:
+            q = f" ({wiki_entry[1]})" if wiki_entry[1] else ""
+            out.append(f"Dispel Magic: {wiki_entry[0]}{q} is on the wiki's removed list{extra} "
+                       "[wiki: Dispel Magic]")
+        elif hero_has_list:
+            out.append(f"Dispel Magic: removes non-ultimate negative effects already on you{extra} [text]; this "
+                       "ability is not on the wiki's removed list (unconfirmed, not proven immune)")
+        else:
+            out.append(f"Dispel Magic: removes non-ultimate negative effects already on you{extra} [text]")
     if kind not in ("Stun",):
-        out.append("Divine Barrier / Cheat Death: remove non-stun debuffs once [text]")
+        out.append("Divine Barrier / Cheat Death: remove non-stun debuffs once [text]" +
+                   ("; Divine Barrier also removes ultimate debuffs [wiki: Status Effects]" if is_ult else ""))
     for t in tools:
         name = t.get("defensive tool", "")
         if name.startswith("Dispel Magic") or name.startswith("Divine Barrier"):
@@ -602,6 +670,7 @@ def main(argv=None):
     build = re.search(r"ClientVersion=(\d+)", vtxt).group(1)
     vdate = re.search(r"VersionDate=(.*)", vtxt).group(1).strip()
     eff, tools, chans = load_mechanics()
+    dispel = load_dispel_list()
 
     heroes = sorted(D.heroes, key=lambda k: D.heroes[k]["Name"])
     base = {hk: dc.compute(D, hk, [], 0) for hk in heroes}
@@ -638,7 +707,8 @@ def main(argv=None):
              f"Game build {build} ({vdate}). Generated by `data_tools/build_hero_sheets.py` from the game files "
              f"(`hero-data.json`, `ability-cards.json`, `localizations/english.json`), `calc/deadlock_calc.py` and "
              f"`ontology/mechanics/*.md`. Facts and arithmetic only. Tags: [file] game data, [text] in-game tooltip "
-             f"text, [inferred] arithmetic or reading, [unknown]. Raw stat dump: `out/heroes/{slug(name)}.md`.", ""]
+             f"text, [inferred] arithmetic or reading, [wiki: Page] Deadlock Wiki page, paraphrased (via "
+             f"`ontology/mechanics/`), [unknown]. Raw stat dump: `out/heroes/{slug(name)}.md`.", ""]
 
         # ---- 1. numbers at a glance
         o += ["## 1. Numbers at a glance [file]", "",
@@ -680,7 +750,11 @@ def main(argv=None):
         o.append("")
         qu = []
         if h.get("CritDamageReceivedPercent"):
-            qu.append(f"headshot damage taken {g(h['CritDamageReceivedPercent'])}%")
+            red = h["CritDamageReceivedPercent"]
+            qu.append(f"headshot crit reduction {g(red)}% (`CritDamageReceivedPercent`): headshots against this "
+                      f"hero deal x{1 + (dc.HEADSHOT_MULTIPLIER - 1) * (1 - red / 100):.3f} from a hero with no "
+                      f"crit bonus, by the wiki formula 1 + 0.65 x (1 + crit bonus) x (1 - crit reduction) "
+                      f"[wiki: Weapon Damage]")
         for k in ("HeroBulletLifestealEffectiveness", "HeroSpiritLifestealEffectiveness"):
             if h.get(k) not in (None, 1, 1.0):
                 qu.append(f"{k} {g(h[k])}")
@@ -703,8 +777,9 @@ def main(argv=None):
         # ---- 4. effects
         o += ["## 4. Effects this hero applies", "",
               "Rows from `ontology/mechanics/effects.md` (tags carried over). Answers from "
-              "`removal_and_immunity.md`: Dispel Magic by its text rule, the other tools by keyword match against "
-              "its \"What gets through each defensive tool\" table (the matched word is shown).", ""]
+              "`removal_and_immunity.md`: Dispel Magic by the wiki's curated removed list where the ability is on "
+              "it, else by its text rule; the other tools by keyword match against its \"What gets through each "
+              "defensive tool\" table (the matched word is shown).", ""]
         mine = [e for e in eff if name in e["owners"]]
         chan_rows = [c for c in chans if c.get("hero") == name]
         chan_by_slot = {}
@@ -730,7 +805,9 @@ def main(argv=None):
             o.append(f"- **{kind}**: {r.get('source')}" + (" (ultimate)" if is_ult else "") +
                      (f": {', '.join(detail)}" if detail else "") + f" {tag}" + (f". Note: {note}" if note else "")
                      + ch)
-            for ans in answers_for(kind, kw, is_ult, " ".join(r.values()), tools):
+            hero_list = dispel.get(name, [])
+            for ans in answers_for(kind, kw, is_ult, " ".join(r.values()), tools,
+                                   dispel_listed(r.get("source", ""), hero_list), bool(hero_list)):
                 o.append(f"  - {ans}")
             if not r.get("magnitude") and "magnitude" in r and kind in ("Movement slow", "Fire-rate slow",
                                                                          "Resist shred", "Damage-taken amp"):
@@ -763,13 +840,18 @@ def main(argv=None):
         for c in chan_rows:
             if c.get("channel time") in ("—", "-", ""):
                 nk.append(f"{c.get('ability')}: channel time missing in the files")
+        nk += WIKI_NOTES.get(name, [])
+        hero_list = dispel.get(name, [])
+        dl = ", ".join(a + (f" ({q})" if q else "") for a, q in hero_list) or "none of this hero's abilities"
         nk += ["Ability damage against more than one target, bounces, and how many ticks of a damage-per-second "
                "effect really land.",
                "Cooldown reduction, ability range and duration items are not applied anywhere on this page.",
-               "Headshot multiplier: the calculator assumes x1.65 (patch-note text); a convar says 1.25. Unsettled.",
-               "Ability upgrade tier costs (1/2/5 points) are assumed, not in the files.",
-               "Which of this hero's debuffs Dispel Magic really removes: only the text rule is known (see "
-               "removal_and_immunity.md 'Not in the game files')."]
+               "Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, "
+               "is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero "
+               "multiplier) [wiki: Weapon Damage].",
+               "Ability upgrade tier costs (1/2/5 points) are not in the files; the wiki states them [wiki: Boon].",
+               f"Dispel Magic: the files only give its text rule. The wiki's removed list for this hero: {dl} "
+               "[wiki: Dispel Magic]. An ability missing from the list is unconfirmed, not proven immune."]
         o += [f"- {x}" for x in nk] + [""]
 
         with open(os.path.join(a.out, slug(name) + ".md"), "w", encoding="utf-8", newline="\n") as f:
@@ -886,9 +968,11 @@ def write_readme(out_dir, build, vdate, index, D):
          "opinions, pick rates and play advice live elsewhere.", "",
          "Each page: 1 numbers at a glance with ranks, 2 abilities, 3 damage profile, 4 effects applied and "
          "their answers, 5 what the kit leans on, 6 not known from the files.", "",
-         "Tags: [file] game data, [text] in-game tooltip text, [inferred] arithmetic or reading, [unknown].", "",
+         "Tags: [file] game data, [text] in-game tooltip text, [inferred] arithmetic or reading, [wiki: Page] "
+         "Deadlock Wiki page, paraphrased (via ontology/mechanics/), [unknown].", "",
          "## Rules used in section 3 (damage profile)", "",
-         f"- Match points: {pts}. Tier costs 1/2/5 ability points are assumed [inferred]. No items at any point, "
+         f"- Match points: {pts}. Tier costs 1/2/5 ability points are not in the files; the wiki states them "
+         "[wiki: Boon]. No items at any point, "
          "so the souls only buy boons.",
          f"- Gun = calculator sustained DPS x {g(GUN_WINDOW)} s.",
          "- Rotation = one cast of each ability that has a cooldown (ultimate included), one target, no resists. "
@@ -931,8 +1015,11 @@ def write_readme(out_dir, build, vdate, index, D):
          "| lifesteal | hero lifesteal effectiveness is not 1.0 |",
          "",
          "## Section 4 answers", "",
-         "Dispel Magic is applied by its text rule (non-ultimate negative effects; not while Stunned or Slept; "
-         "ModNoCleanse ultimates survive). Divine Barrier / Cheat Death 'remove non-stun debuffs'. The other "
+         "Dispel Magic: when the ability is on the wiki's curated removed list (tabulated in "
+         "removal_and_immunity.md) the page says so [wiki: Dispel Magic]; otherwise its text rule is applied "
+         "(non-ultimate negative effects; not while Stunned or Slept; ModNoCleanse ultimates survive). Divine "
+         "Barrier / Cheat Death 'remove non-stun debuffs'; Divine Barrier also removes ultimate debuffs "
+         "[wiki: Status Effects]. The other "
          "defensive tools come from a keyword match of the effect type against the 'blocks' and 'gets through' "
          "columns of removal_and_immunity.md; the matched word is printed so a wrong match is easy to see.", "",
          "## Index", "",

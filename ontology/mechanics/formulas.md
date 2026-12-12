@@ -10,6 +10,8 @@ implements every formula here. Tags:
 - `[unknown]` no source; the calculator uses a named guess (top of `deadlock_calc.py`).
 - `[file-matched]` an inferred formula that reproduces a number the game files compute themselves (for example
   the hero `DPS` field), so it is as good as `[file]` for the cases checked.
+- `[wiki: Page]` stated on that Deadlock Wiki page (CC BY-NC-SA 4.0, paraphrased; read 2026-12-12, see
+  [wiki_lookups.md](wiki_lookups.md)). Not tested in game; a sandbox test can still confirm it.
 
 Notation: `boons` = number of level-ups (see section 6); `SP` = Spirit Power; percentages are written as
 fractions inside formulas (30% = 0.30).
@@ -40,7 +42,8 @@ weapon_mult = 1 + (Σ item Weapon Damage % + Weapon investment %) / 100        (
 |---|---|---|
 | item Weapon Damage % | item-cards.json, Innate block, key `BaseAttackDamagePercent` (label "Weapon Damage", postfix "%") | [file] |
 | Weapon investment % | item-investment-data.json `Weapon[].Bonus`; unit "%" from patch notes 2025-10-02, 2026-04-30 ("Weapon Investments bonus rescaled ... to 9/12/15/18/46/55/70/85/100/115%") | [file] value, [text] unit |
-| items and investment **add** | no source. Alternative: multiply. Setting `WEAPON_DAMAGE_STACKING`. Sandbox test S1 | [unknown] |
+| items and investment **add** | still open. The wiki's formula `Final = [(base bullet × DMG multiplier) + flat bonus] × falloff × resists × crit` feeds one "Bonus Weapon Damage" multiplier from items and Weapon investment, which implies adding, but it does not say "additive" `[wiki: Weapon Damage]`. Alternative: multiply. Setting `WEAPON_DAMAGE_STACKING`. Sandbox test S1 | [unknown] |
+| flat weapon damage (Headshot Booster, Headhunter, Lucky Shot) | added after the % multiplier; still reduced by falloff and resist, multiplied by crit. Not modelled | [wiki: Weapon Damage] |
 | hero `BaseWeaponDamageIncrease` and `WeaponPowerScale` | 0 and 1 for every hero; not used | [file] |
 
 ### 1.3 Pellets
@@ -65,11 +68,14 @@ rps_base         = Weapon.RoundsPerSecondAtMaxSpin if present, else Weapon.Round
   `BulletsPerBurst` 5): the file's DPS uses it directly `[file-matched]`.
 - Spin-up guns (McGinnis, Victor) have `RoundsPerSecondAtMaxSpin` [file]; the file's DPS uses the max-spin rate
   `[file-matched]`. Spin-up time (`SpinAcceleration`) is not modelled.
-- Item Fire Rate %: Innate key `BonusFireRate` [file]. Two items **add** `[unknown]`, setting
+- Item Fire Rate %: Innate key `BonusFireRate` [file]. Two items **add** `[wiki: Fire Rate]`, setting
   `FIRE_RATE_STACKING`, test S7.
 - Warden's `SpiritScaling.FireRate` 0.21 (% per SP) [file] multiplies the base rate; this reproduces the file's
   `SpiritScaling.DPS` 0.13872 per SP `[file-matched]`.
-- The patch notes say fire-rate *slows* on a target stack diminishingly (2024-09-26) [text]; not modelled.
+- The patch notes say fire-rate *slows* on a target stack diminishingly (2024-09-26) [text]. The rule
+  `[wiki: Fire Rate]`: `net = Σ bonuses − (1 − Π(1 − slowᵢ))`, floored at −50%; a negative net lengthens
+  the time between shots, so −50% leaves 66.7% of shots per second (read as `rps / (1 − net)` `[inferred]`).
+  Not modelled.
 
 ### 1.5 Clip and reload
 
@@ -105,19 +111,21 @@ Vindicta, Grey Talon, Warden, Haze, Yamato; the last two only match with clip ro
 
 ```
 headshot bullet = bullet × headshot_mult
-headshot_mult   = 1 + (M − 1) × (1 + CritDamageBonusPercent/100)        (M = 1.65 assumed)
+headshot_mult   = 1 + (M − 1) × (1 + CritDamageBonusPercent/100) × (1 − target CritDamageReceivedPercent/100)
+                  (M = 1.65)
 headshot_mult   = 1 if Weapon.CanCrit is false
 ```
 
 | part | source | tag |
 |---|---|---|
-| M = 1.65 | patch 2025-11-21 "Headshot multiplier reduced from 1.8x to 1.65x" | [text] |
-| M = 1.25 | convars.json `citadel_player_crit_multiplier` = 1.25 "How much to scale damage when landing crits against Players" | [file] |
-| which one the game uses | conflict. Default 1.65 because it is the newest statement. Setting `HEADSHOT_MULTIPLIER`. Test S4 | [unknown] |
-| vs troopers | convars.json `citadel_trooper_crit_multiplier` 1.5 | [file] |
-| per-hero bonus | hero-data.json `CritDamageBonusPercent` (Drifter −45, Nurse Harrow −40, Doorman −30, Vyper −30, Rem/Billy/Solomon −20) | [file] |
-| how the per-hero bonus applies | scales the bonus part (−20% turns 1.65 into 1.52). Alternatives "add" (1.45) or "multiply" (1.32). Setting `HERO_CRIT_BONUS_RULE`. Test S4 | [unknown] |
-| target's headshot reduction | hero-data.json `CritDamageReceivedPercent` (all 0 at this build); api `crit_damage_received_scale` | [file], not applied |
+| M = 1.65 | patch 2025-11-21 "Headshot multiplier reduced from 1.8x to 1.65x"; the wiki gives 1.65 for heroes, troopers, neutrals and guardians | [text]; [wiki: Weapon Damage] |
+| M = 1.25 | convars.json `citadel_player_crit_multiplier` = 1.25 "How much to scale damage when landing crits against Players"; not the hero multiplier per the wiki | [file] |
+| which one the game uses | 1.65. Setting `HEADSHOT_MULTIPLIER`. Test S4 can confirm | [wiki: Weapon Damage] |
+| vs troopers | convars.json `citadel_trooper_crit_multiplier` 1.5 vs the wiki's 1.65; not settled, not used by the calculator | [file] vs [wiki] |
+| per-hero bonus | hero-data.json `CritDamageBonusPercent` (Drifter −45, Nurse Harrow −40, Doorman −30, Vyper −30, Celeste/Kelvin −25, Rem/Billy/Solomon/Baba/Violet −20); the wiki's "Crit Bonus Scale" list is identical | [file]; [wiki: Weapon Damage] |
+| how the per-hero bonus applies | scales the bonus part (−20% turns 1.65 into 1.52). Alternatives "add" (1.45) or "multiply" (1.32) kept as options. Setting `HERO_CRIT_BONUS_RULE` = "scale_bonus" | [wiki: Weapon Damage] |
+| target's headshot reduction | hero-data.json `CritDamageReceivedPercent`: Seven 55, Mo & Krill 20, Silver (Transformed) 20, Rem 10, Viscous 10 (an earlier version of this page wrongly said all 0); the wiki's "Crit Reduction" list is identical. Scales the bonus part. Calculator option `--target-crit-reduction` (Seven: 1 + 0.65 × 0.45 = 1.29) | [file]; [wiki: Weapon Damage, Damage Resistance] |
+| cannot crit | wiki: Deadman Danny, Graves, Paige (Paige still procs headshot items); Viscous and Yamato alt-fires. Files: `Weapon.CanCrit` false for Deadman Danny and Paige only; Graves has `CanCrit` true. Conflict kept; the calculator follows the file | [wiki: Weapon Damage] vs [file] |
 | item headshot bonus damage (Headshot Booster 45, Headhunter 75 +4/boon) | flat bonus on one headshot every 8-9 s | [text], not modelled |
 
 ### 1.8 Falloff
@@ -130,8 +138,8 @@ scale   = FalloffStartScale + (FalloffEndScale − FalloffStartScale) × t'
 
 - Ranges, scales and bias are per hero in hero-data.json `Weapon` [file] (Haze 20 → 46 m, Holliday 20 → 58 m;
   scale 1.0 → 0.1 and bias 0.5 for every hero). Example: Haze at 30 m, t = 0.385, scale = 0.65.
-- `t'` is Source-engine `Bias()`; with bias 0.5 it is a straight line `[inferred]`. Setting `FALLOFF_CURVE`.
-  Test S9.
+- Linear from 100% to 10% across the falloff range `[wiki: Weapon Damage]`. `t'` is Source-engine `Bias()`;
+  with bias 0.5 it is the same straight line `[inferred]`. Setting `FALLOFF_CURVE` = "linear". Test S9.
 - Long Range / Sharpshooter (`BonusAttackRangePercent`) are listed, not applied to the falloff ranges.
 
 ## 2. Spirit damage
@@ -181,45 +189,58 @@ damage = (Value + Σ upgrade Value deltas) + (k + Σ upgrade Scale deltas) × SP
 base_hp   = MaxHealth + boons × LevelScaling.MaxHealth
 max_hp    = (base_hp + Σ Bonus Health + hp_base × (Vitality investment % + Σ Base Health %)/100)
             × (1 + Σ Max Health % / 100)
-hp_base   = base_hp (assumed; alternative: MaxHealth only)
+hp_base   = base_hp (starting + boon health [wiki: Health]; alternative: MaxHealth only)
 ```
+
+The wiki states it as `Max HP = (base + boons × HP/boon) × (1 + vitality %) + bonus HP` `[wiki: Health]`,
+which is the same thing.
 
 | part | source | tag |
 |---|---|---|
 | `MaxHealth`, `LevelScaling.MaxHealth` | hero-data.json (Abrams 760, +51/boon); identical to api `starting_stats.max_health` and `MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL` for all 45 heroes | [file] |
 | Bonus Health | Innate key `BonusHealth` (Extra Health 210, Fortitude 375) | [file] |
 | Vitality investment | item-investment-data.json `Vitality[].Bonus` (9, 12, 15, 20, **38** at 4,800 ... 66); "% of base HP" per patch 2026-03-21 ("reverted back to % base hp increase") and 2026-04-30 ("9/12/15/20/38/42/46/50/56/62%") | [file] value, [text] unit |
-| what "base HP" means (with or without boons) | setting `VITALITY_BASE`. Test S5 | [unknown] |
+| what "base HP" means (with or without boons) | with boons; flat item HP added after, unscaled. Setting `VITALITY_BASE` = "with_boons". Test S5 can confirm | [wiki: Health] |
 | Base Health % | Colossus `BonusBaseHealth` 25, label "Base Health %" | [file], same base as above [inferred] |
 | Max Health % | Glass Cannon `MaxHealthLossPercent` −13, applied to the final total | [file], [inferred] |
 
 ### 3.2 Resists
 
 ```
-resist_total = 1 − Π (1 − r_i)        over every source i              (assumed: multiplicative)
+resist_total = 1 − Π (1 − r_i)        over every source i              (multiplicative [wiki])
 sources: hero base (hero-data `BulletResist` / `TechResist`: Baba −4/+8, Pocket −15 spirit),
-         boons × LevelScaling.BulletResist / TechResist (Dynamo 0.625, Bebop 0.3 bullet; Kelvin 0.625,
-         McGinnis 0.35 spirit), SP × SpiritScaling.BulletResist / TechResist (Venator 0.122 each),
+         innate growth = boons × LevelScaling.BulletResist / TechResist (Dynamo 0.625, Bebop 0.3 bullet;
+         Kelvin 0.625, McGinnis 0.35 spirit) + SP × SpiritScaling.BulletResist / TechResist (Venator 0.122
+         each), the two added into one source,
          item Innate `BulletResist` / `TechResist` (Bullet Resilience 35, Spirit Resilience 30)
 ```
 
-All source values are `[file]`. The stacking rule is `[unknown]` (setting `RESIST_STACKING`, test S2). The
-patch note 2026-05-22 "Total Damage Reduction debuffs now stack diminishingly rather than additively" [text]
-is about damage-reduction debuffs (Inhibitor), not resists. No resist cap is in the data (`RESIST_CAP` None).
+All source values are `[file]`. Resists multiply `[wiki: Damage Resistance]` (40% and 20% → 52%; setting
+`RESIST_STACKING`, test S2 can confirm). Boon and spirit-scaled innate resists add to each other
+`[wiki: Damage Resistance]`; that the hero base value is a separate factor is `[inferred]`. The patch note
+2026-05-22 "Total Damage Reduction debuffs now stack diminishingly rather than additively" [text] is about
+damage-reduction debuffs (Inhibitor), not resists. No resist cap is in the data or on the wiki (`RESIST_CAP`
+None).
 
 ### 3.3 Shred (resist reduction on the target)
 
 ```
-target_resist = 1 − (1 − R) × (1 − s)    with s negative (−10% shred → × 1.10)        (assumed)
-alternative:    target_resist = R + s     (subtract after stacking)
+R             = 1 − Π (1 − r_i)          target resists, stacked
+S             = 1 − Π (1 − s_j)          shreds (as positive sizes), stacked separately the same way
+target_resist = R − S                    can go below 0: −30% resist = 130% damage taken   [wiki]
 damage_taken  = damage × (1 − target_resist)
 ```
+
+Worked example from the wiki: 40% and 20% resist → 52%; 25% and 20% shred → 40%; 52% − 40% = 12%
+`[wiki: Damage Resistance]`. Setting `SHRED_MODEL` = "subtract_stacked". The older options stay:
+"negative_source" (`1 − (1 − R)(1 + s)`) and "subtract" (shreds summed, then subtracted). The Mid Boss takes
+shred at 50% effect `[wiki: Midboss]`; not modelled.
 
 - Shred values: Bullet Resist Shredder `BulletArmorReduction` −10, Mystic Vulnerability and Escalating
   Exposure `TechArmorDamageReduction` −8 [file]. They are flagged `ConditionallyApplied` [file]: they need a
   spirit-damage hit first [text].
-- How shred meets resist: `[unknown]`, setting `SHRED_MODEL`, test S3. Whether resist can go below 0 (shred as
-  a damage amp on an unarmoured target): `[unknown]`, same test.
+- How shred meets resist, and that resist can go below 0 (shred as a damage amp on an unarmoured target):
+  `[wiki: Damage Resistance]`, as above. Test S3 can confirm.
 - The calculator assumes your own shred is on the target for its "vs target" numbers
   (`ASSUME_OWN_SHRED_ON_TARGET`), and takes the target's resist from `--target-bullet-resist` /
   `--target-spirit-resist`.
@@ -254,8 +275,10 @@ vs non-heroes:      × lifesteal_bullet_non_hero_multiplier 0.6 / lifesteal_abil
 - Multiple sources stack "diminishingly" (patches 2024-10-10, 2025-04-04) [text]; the curve is `[unknown]`.
   The calculator sums them (`LIFESTEAL_STACKING`), which overstates two or more sources. Test S11.
 - Regen: hero `BaseHealthRegen` + item `BonusHealthRegen` [file]; out-of-combat regen listed separately.
-- Anti-heal: magnitudes are in `healing_and_antiheal.md` [text/file]; how two sources combine is `[unknown]`
-  (test S6b). Not modelled in the calculator.
+- Anti-heal: magnitudes are in `healing_and_antiheal.md` [text/file]. Different sources multiply
+  (`1 − Π(1 − Rᵢ)`), the same source does not stack, Healbane from several players diminishes; net incoming =
+  amps − reductions; heal × (1 + net incoming) × (1 + outgoing amps, summed) `[wiki: Healing]`. Not modelled
+  in the calculator.
 
 ## 5. Investment bonuses (souls spent per category)
 
@@ -278,11 +301,12 @@ bonus[slot] = Bonus of the highest GoldThreshold ≤ spent   (step function)
 | 22,400 | 100 | 60 | 75 |
 | 28,800 | 115 | 66 | 100 |
 
-- Values: item-investment-data.json `ItemInvestments` [file]; same in api `cost_bonuses` [file]. Units [text]
-  (section 1.2, 2.1, 3.1). Slots: `Weapon`, `Armor` = Vitality, `Tech` = Spirit [file].
+- Values: item-investment-data.json `ItemInvestments` [file]; same in api `cost_bonuses` [file]; the wiki's
+  table is identical. Units [text] (section 1.2, 2.1, 3.1), confirmed `[wiki: Items]`. Slots: `Weapon`,
+  `Armor` = Vitality, `Tech` = Spirit [file].
 - Step function, no interpolation `[inferred]` (setting `INVESTMENT_INTERPOLATE`, test S5).
 - An upgrade counts its full cost: you pay the difference, so the total paid equals the upgrade's cost either
-  way `[inferred]`. Sold items stop counting `[unknown]`.
+  way `[inferred]`. Sold items stop counting `[wiki: Items]`.
 - `PercentOnGraph` is a UI value `[inferred]`.
 - Practical consequence `[inferred from the table]`: the step from 3,200 to 4,800 is the biggest single gain in
   every category (Weapon +28 points). An item that crosses 4,800 in its category gets that gain on top of its
@@ -328,9 +352,13 @@ those raised (Hero Testing menu, or the console if it allows). Shoot dummies fro
 start is about 20 m for most heroes) unless the test says otherwise. Write the result into the matching setting at the top of
 `calc/deadlock_calc.py` and into this page (change the tag to `[tested <date>]`).
 
-Ordered by how much the answer changes buy decisions.
+Ordered by how much the answer changes buy decisions. Each test has a **Status** line (2026-12-12): "settled
+by the wiki" means the wiki states the answer and the calculator uses it (the test would only confirm it);
+"still worth doing" means nothing settles it yet.
 
 **S1. Weapon Damage % from items vs investment: add or multiply?** (`WEAPON_DAMAGE_STACKING`)
+Status: still worth doing. The wiki formula implies "additive" (one Bonus Weapon Damage multiplier) but does
+not say so.
 Hero: Holliday (single bullet, 19.7 base, no spirit scaling). With no items, shoot a dummy's body and note the
 damage number D0. Buy only Glass Cannon (Weapon T4, 6,400: +85% Weapon Damage, and 6,400 spent → +54%
 investment). Shoot again: D1. Do not level between the two shots.
@@ -339,6 +367,7 @@ investment). Shoot again: D1. Do not level between the two shots.
 - Anything else: the investment is not % weapon damage, or Glass Cannon's % is applied differently; note it.
 
 **S2. Two resist items: add or multiply?** (`RESIST_STACKING`)
+Status: settled by the wiki (multiply; *Damage Resistance*).
 Hero: any with 0 base resist and no resist growth (not Dynamo, Bebop, Kelvin, McGinnis, Venator, Pocket).
 Buy Bullet Resilience (35%). Read Bullet Resist in the stat panel (expect 35%). Add Bullet Resist Shredder
 (+9%). Read again.
@@ -347,6 +376,8 @@ Buy Bullet Resilience (35%). Read Bullet Resist in the stat panel (expect 35%). 
 - If the panel number disagrees with damage taken, trust damage taken (needs a second player; optional).
 
 **S3. Shred against resist, and below zero** (`SHRED_MODEL`)
+Status: settled by the wiki (shreds stacked separately, then subtracted; can go below 0; *Damage
+Resistance*). With one shred source, "subtract_stacked" gives the same ratio as "subtract" (≈1.14 in (b)).
 Hero: Holliday. Buy Mystic Shot (its proc deals spirit damage every 8 s) and Bullet Resist Shredder (−10%
 bullet resist on spirit damage, 8 s). (a) Dummy at 0 bullet resist: shoot once right before the Mystic Shot
 proc lands and once right after; ratio after/before (bullet hits only) ≈ 1.10 → resist goes negative and
@@ -356,12 +387,16 @@ amplifies; ≈ 1.00 → floored at 0. (b) Set the dummy to 30% bullet resist and
 - ratio ≈ 1.04 (0.73/0.70) → shred multiplies the resist (30% × 0.9); add a new option.
 
 **S4. Headshot multiplier and the per-hero crit bonus** (`HEADSHOT_MULTIPLIER`, `HERO_CRIT_BONUS_RULE`)
+Status: settled by the wiki (1.65, "scale_bonus", target crit reduction scales the same part; *Weapon
+Damage*).
 Hero A: Holliday (`CritDamageBonusPercent` 0). Shoot a dummy's body, then its head, at close range. Ratio
 head/body: 1.65 → patch note is right; 1.25 → the convar is right; other → note it.
 Hero B: Billy or Rem (`CritDamageBonusPercent` −20). Same test. With M = 1.65:
 1.52 → "scale_bonus"; 1.45 → "add"; 1.32 → "multiply".
 
 **S5. Investment: units, base, step** (`VITALITY_BASE`, `INVESTMENT_INTERPOLATE`)
+Status: (a) and (b) settled by the wiki (% of base HP with boons; flat SP; *Health*, *Items*). (c), step vs
+interpolation, still worth doing: the wiki table does not say.
 (a) Hero: Holliday at a known level (note boons = level − 1). Note Max Health H0. Buy Extra Health (+210,
 800 Vitality → +9% base HP). New H1. With 10 boons (base 740 + 45/boon):
 H1 − H0 ≈ 317 → 9% of base with boons; ≈ 277 → 9% of level-1 base; ≈ 219 → flat +9.
@@ -370,40 +405,62 @@ H1 − H0 ≈ 317 → 9% of base with boons; ≈ 277 → 9% of level-1 base; ≈
 investment bar / stats show +18% (step) or about +32% (interpolated).
 
 **S6. Spirit Power % (Boundless Spirit)** (`SPIRIT_PERCENT_APPLIES_TO`)
+Status: still worth doing (not in wiki_lookups.md).
 Hero: any. Note SP0 (boons only). Buy Boundless Spirit (+30 SP, +15%, and 6,400 Spirit → +45 SP). Read SP1.
 SP1 = (SP0 + 75) × 1.15 → "total"; SP1 = SP0 + 75 × 1.15 → "items_only".
 
 **S6b. Anti-heal stacking** (not in the calculator yet; needs a second player or a bot that heals)
+Status: settled by the wiki (different sources multiply, so 39% below; same source does not stack; *Healing*).
 Apply Healbane (−35%) and Toxic Bullets (−40%) to a target healing a known amount (Healing Rite, Extra Regen).
 Healing left: 39% (0.65 × 0.60) → multiplicative; 25% → additive; 60% → strongest only. This decides
 whether a second anti-heal item is worth buying.
 
 **S7. Two Fire Rate items** (`FIRE_RATE_STACKING`)
+Status: settled by the wiki (bonuses add; *Fire Rate*).
 Hero: Vyper (14.29 shots/s). Buy Rapid Rounds (+9%) and Frenzy (+15%). Read shots per second in the stat
 panel: 17.71 → additive; 17.91 → multiplicative.
 
 **S8. Ability upgrade that adds spirit scaling** (`UPGRADE_SCALE_DELTA`)
+Status: still worth doing.
 Hero: Infernus with Concussive Combustion T1 and T2. Buy Extra Spirit + Improved Spirit for some SP (read it).
 Hit a dummy with the ultimate: expect 225 + 0.975 × SP. Take T3 ("+0.4" scaling) and repeat:
 225 + 1.375 × SP → "add"; 225 + 0.4 × SP → "replace".
 
 **S9. Falloff curve** (`FALLOFF_CURVE`)
+Status: settled by the wiki (linear 100% to 10%; *Weapon Damage*).
 Turn on `citadel_hero_falloff_guides` (Hero Testing menu) [file]. Hero: Holliday. Shoot a dummy at the
 start range and exactly half-way between start and end. Ratio ≈ 0.55 → straight line (bias 0.5);
 other → note the ratio and distance.
 
 **S10. Clip rounding** (`CLIP_ROUNDING`)
+Status: still worth doing.
 Hero: Apollo (clip 15). Buy Extended Magazine (+30% → 19.5). Ammo counter 20 → "round"; 19 → "floor".
 
 **S11. Two lifesteal sources** (`LIFESTEAL_STACKING`)
+Status: still worth doing (the curve is on no page read).
 Buy Bullet Lifesteal (15%) and Frenzy (10%). Read Bullet Lifesteal in the stat panel. 25% → additive (the
 calculator's default); less than 25% → diminishing; record the number (it gives one point on the curve).
 
 **S12. Barriers and resist** (`BARRIER_REDUCED_BY_RESIST`, needs a second player)
+Status: still worth doing.
 With Bullet Resilience (35%) and Weapon Shielding's barrier up, have a friend shoot you a known number of
 times. If the barrier loses 35% less than the raw damage, resists apply to barriers.
 
 **S13. Pellets with HitOnceAcrossAllBullets** (quick check of a [file-matched] reading)
+Status: still worth doing (the wiki says spread weapons apply rules per pellet except Drifter, Rain of
+Arrows and Split Shot, which fits but does not answer it for Baba).
 Hero: Drifter (3 pellets × 20.9, flag true). Shoot a dummy point-blank: one number of about 21 per shot →
 one pellet counts (matches the file's DPS); about 63 → all pellets count, and Drifter / Baba DPS in the files
 is understated.
+
+**S14. Does item damage trigger Celeste's Light Eater?** (not in the calculator; added 2026-12-12)
+Status: still worth doing. The wiki says the bonus fires on each of Celeste's bullet hits and on light and
+heavy melee during the 8 s debuff; it says nothing about item damage.
+Hero: Celeste with Torment Pulse (and, separately, Mystic Shot or Tesla Bullets). Flare a dummy with Light
+Eater, then stand next to it without shooting while Torment Pulse ticks. A second damage number of about
+15 (+0.34 × SP) on each pulse → item damage triggers it; only the pulse number → it does not. Repeat with
+the item proc riding on a bullet (Mystic Shot) to see whether the proc adds a second trigger.
+
+**S15. Headshot multiplier against troopers** (not in the calculator)
+Status: still worth doing. Convar `citadel_trooper_crit_multiplier` 1.5 [file] vs the wiki's 1.65.
+Hero: Holliday. Shoot a trooper's body, then its head, at close range in Sandbox. Ratio 1.5 or 1.65.

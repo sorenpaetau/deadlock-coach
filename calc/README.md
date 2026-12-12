@@ -78,6 +78,9 @@ and costs 5,600, so its gain is smaller.)
 `SustainedDPS`, health and per-boon health / SP match deadlock-api `heroes.json`, and DPS matches
 `out/heroes/*.md`: 0 mismatches. Items: 19 fully modelled, 120 partly, 17 not at all. Upgrade rule: Headshot
 Booster + Headhunter, and Extra Spirit + Boundless Spirit, give the same numbers as the upgrade alone.
+Re-run after the wiki settings (2026-12-12): output identical, 0 mismatches. What moved: "vs target" numbers
+with shred against a resisted target (Haze with Bullet Resist Shredder vs 30% bullet resist: 23.0% →
+20.0% resist after shred, sustained DPS at 30 m 26.6 → 27.7).
 
 ## Not modelled
 
@@ -87,7 +90,14 @@ Booster + Headhunter, and Extra Spirit + Boundless Spirit, give the same numbers
 - Healing in a fight, anti-heal, barriers from items (`--barrier` adds a flat one).
 - The diminishing curves for lifesteal (summed here, which overstates), CDR, move speed, damage amps.
 - Resist cap, Armor Piercer / Tankbuster ignoring resist, spin-up time, burst timing within a clip.
-- Guessed rules (settings at the top of the script): headshot ×1.65 and how a hero's crit bonus applies;
-  weapon damage items + investment add; resists multiply; shred is a negative resist source; Vitality
-  investment is % of base HP including boons; Boundless Spirit % multiplies all SP; investment is a step
-  function; ability scale upgrades add; clip rounds; falloff is linear.
+- Rules taken from the Deadlock Wiki (read 2026-12-12, `ontology/mechanics/wiki_lookups.md`; tagged `[wiki]`
+  in the settings, not yet tested in game): headshot = 1 + 0.65 × (1 + attacker crit bonus) × (1 − target
+  crit reduction); resists multiply; shreds multiply with each other and the total is subtracted from the
+  resist total, which can go below 0 (`SHRED_MODEL = "subtract_stacked"`); a hero's per-boon and per-SP
+  resists add to each other and count as one source; item fire-rate bonuses add; Vitality investment is % of
+  starting + boon health, flat item HP added after; falloff is linear.
+- Still guessed (settings at the top of the script): weapon damage items + investment add (the wiki formula
+  implies it but does not say it); Boundless Spirit % multiplies all SP; investment is a step function;
+  ability scale upgrades add; clip rounds.
+- `--target-crit-reduction PCT` applies the target's headshot reduction (hero-data `CritDamageReceivedPercent`:
+  Seven 55, Mo & Krill 20, Silver (Transformed) 20, Rem 10, Viscous 10).

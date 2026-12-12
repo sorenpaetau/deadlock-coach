@@ -1,7 +1,9 @@
 # Healing and anti-heal
 
 Game build 6913. Tags: `[file]` = stat card or ability-data field; `[text]` = tooltip or dated patch note;
-`[inferred]` = my reading. Numbers are base values from `out/items.md` / `out/heroes/*.md` stat cards.
+`[inferred]` = my reading; `[wiki: Page]` = stated on that Deadlock Wiki page (CC BY-NC-SA 4.0, paraphrased;
+read 2026-12-12, see [wiki_lookups.md](wiki_lookups.md)). Numbers are base values from `out/items.md` /
+`out/heroes/*.md` stat cards.
 
 ## Global rules
 
@@ -29,7 +31,7 @@ Game build 6913. Tags: `[file]` = stat card or ability-data field; `[text]` = to
 | Inhibitor | item (Vitality T4) | | -40% (+ -30% damage penalty) | 5s | bullet build-up | [text] |
 | Decay | item (Spirit T3) | | -55% | 12s | targeted cast | [text] |
 | Spirit Burn | item (Spirit T4) | | -70% | 7s | 500 spirit damage within 5s | [text] |
-| Cheat Death | item (Vitality T4) | self | -60% on yourself | 4.5s | self-drawback | [text] |
+| Cheat Death | item (Vitality T4) | self | -60% on yourself | 4.5s | self-drawback | [text]; [wiki: Healing] |
 | Napalm T3 | hero ability | Infernus | -33% | | | [text] |
 | Stalker's Mark T3 | hero ability | Drifter | -40% | | | [text] |
 | Consecrating Grenade | hero ability | Venator | -30% (T3: further -20%) | | | [text] |
@@ -39,8 +41,20 @@ Game build 6913. Tags: `[file]` = stat card or ability-data field; `[text]` = to
 | Itani Lo Sahn | hero ability (ult) | Apollo | healing disabled | | | [file] `HealingDisabled`, ModNoCleanse |
 | Leech Therapy | hero ability | Nurse Harrow | drains enemy buffs (not anti-heal itself) | | | [text] |
 
-**Stacking:** nothing in the data says whether two anti-heal sources stack, multiply, or take the strongest
-`[inferred: unknown]`. Patch notes list many stat-specific diminishing rules but none for healing reduction.
+**Stacking** (not in the game files; from the wiki) `[wiki: Healing]`:
+- Different anti-heal sources **multiply**: total = 1 − Π(1 − Rᵢ). Two 40% sources = 64%, not 80%.
+- The **same** source twice (two enemies with Toxic Bullets) does not stack: only the first applies.
+  Exception: Healbane from several players stacks, with diminishing effect.
+- Incoming-heal amps (enhanced Cheat Death +30%, Nurse Harrow Wretched Vapors T2 +20%) combine the same way;
+  net incoming healing = total amp − total reduction. Final heal = heal × (1 + net incoming) × (1 + outgoing).
+- Outgoing healing amps (Healing Booster, Healing Tempo) add together, no cap.
+- Almost all healing is reduced, **except** base regen at home, Siphon Bullets and Lady Geist's Soul Exchange.
+- Pocket's Affliction T3 is 100% and ignores incoming-heal amps.
+- Dispel Magic removes every anti-heal item debuff: Toxic Bullets, Crippling Headshot, Healbane, Inhibitor,
+  Decay, Spirit Burn; also Napalm, Stalker's Mark, Consecrating Grenade, Crow Familiar, Lethal Venom
+  `[wiki: Dispel Magic]`. Unstoppable does not block anti-heal (2025-01-12) `[text]`.
+- Heal numbers on the same page: medic pack 13% of missing HP + 150 + 2/min, split by the number of nearby
+  heroes; healing snack 14% max HP over 4 s; base (spawn) regen 6% max HP/s + 60/s `[wiki: Healing]`.
 
 ## Who heals
 
@@ -84,7 +98,7 @@ Game build 6913. Tags: `[file]` = stat card or ability-data field; `[text]` = to
 | Bloodscent T2 | hero ability | Drifter | heal | [text] |
 | Stone Form | hero ability | Ivy | 6% max HP | [text] |
 | Uppercut T3, Hyper Beam T3 | hero ability | Bebop | heal; 65% lifesteal | [text] |
-| Afterburn T2 / Napalm T2 | hero ability | Infernus | lifesteal | [text] |
+| Napalm T2 / Concussive Combustion T2 | hero ability | Infernus | lifesteal: Napalm T2 +20% vs napalmed targets; ult T2 explosion lifesteal (Afterburn T2 is -35% enemy spirit damage, not lifesteal) | [text]; [wiki: Infernus] |
 | Flawless Advance T1 | hero ability | Apollo | heal | [text] |
 | Chimera T2 | hero ability | Deadman Danny | heal | [text] |
 | Jar of Dead T1 | hero ability | Graves | heal | [text] |
@@ -99,7 +113,7 @@ Game build 6913. Tags: `[file]` = stat card or ability-data field; `[text]` = to
 | Infuser | item (Vitality T4) | | 75% spirit lifesteal for 7s | [text] |
 | Fury Trance | item (Vitality T3) | | lifesteal burst; silences yourself | [text] |
 | Spirit Shredder / Spirit Rend | item (Weapon T2/T3) | | 10% spirit lifesteal vs the debuffed target, for you and allies | [text] |
-| Siphon Bullets | item (Weapon T4) | | steal 2.5% max HP per hit, returned after 17s | [text] |
+| Siphon Bullets | item (Vitality T4) | | steal 2.5% max HP per hit, returned after 17s; ignores healing reduction | [text]; slot [file] out/items.md; [wiki: Items, Healing] |
 | Healbane | item (Vitality T2) | | heal 170 on a kill under the debuff | [text] |
 | Rebuttal | item (Vitality T1) | | heal = damage parried | [text] |
 | Restorative Locket | item (Vitality T2) | | 16/stack, 25 stacks, from enemy ability casts nearby | [text] |
@@ -111,14 +125,18 @@ Game build 6913. Tags: `[file]` = stat card or ability-data field; `[text]` = to
 
 ## Not in the game files
 
-1. **How healing reductions stack** (strongest-only, multiplicative, additive with cap). This matters for
-   "do I need a second anti-heal".
-2. **How much Leech reduces enemy anti-heal.**
-3. Whether anti-heal reduces **lifesteal**, **regen**, **barriers** and **Rescue Beam / Healing Nova**
-   equally. The data only says "Incoming Healing". Healing Tempo's text implies regen and lifesteal are
-   categorized separately.
-4. The lifesteal diminishing formula (patch notes say diminishing, no curve).
-5. Whether Dispel Magic / Unstoppable can remove anti-heal debuffs (Toxic Bullets, Decay, Spirit Burn,
-   Healbane). Unstoppable can't (patch 2025-01-12); Dispel Magic is unknown.
-6. Exact heal numbers for hero abilities. These are in `out/heroes/*.md` stat cards; this page lists the
+1. **How much Leech reduces enemy anti-heal.**
+2. Whether anti-heal reduces **lifesteal**, **regen**, **barriers** and **Rescue Beam / Healing Nova**
+   equally. The data only says "Incoming Healing". Partly answered: the wiki says almost all healing is
+   affected, except base regen at home, Siphon Bullets and Soul Exchange `[wiki: Healing]`; barriers are not
+   mentioned.
+3. The lifesteal diminishing formula (patch notes say diminishing, no curve).
+4. Exact heal numbers for hero abilities. These are in `out/heroes/*.md` stat cards; this page lists the
    sources, not all values.
+
+### Settled from the wiki 2026-12-12
+
+- How healing reductions stack: different sources multiply, the same source does not stack, Healbane
+  diminishes (section "Healing reduction").
+- Dispel Magic removes the anti-heal debuffs (all six items and the five hero abilities listed there);
+  Unstoppable does not (patch 2025-01-12).

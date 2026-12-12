@@ -17,44 +17,58 @@ Usage (from the project folder):
 import argparse, json, math, os, re, sys
 
 # =====================================================================================================
-# ASSUMPTIONS. Every rule here is [inferred] or [unknown] (see formulas.md and its Sandbox test sheet).
-# When a sandbox test settles one, change the value on that line. Nothing below is from the game files.
+# ASSUMPTIONS. Every rule here is [inferred], [unknown] or [wiki] (see formulas.md and its Sandbox test
+# sheet). [wiki] = stated on the Deadlock Wiki, read 2026-12-12 (ontology/mechanics/wiki_lookups.md), not
+# yet tested in game. When a sandbox test settles one, change the value on that line. Nothing below is from
+# the game files.
 # =====================================================================================================
 
-# Headshot multiplier vs heroes. Patch note 2025-11-21 says 1.65x [text]; the convar
-# citadel_player_crit_multiplier says 1.25 [file]. Which one the game uses is unknown. Test S4.
+# Headshot multiplier vs heroes: 1.65 [wiki: Weapon Damage, "Crit Multiplier"; also patch note 2025-11-21].
+# The convar citadel_player_crit_multiplier 1.25 [file] is not the hero multiplier. Test S4 can confirm.
 HEADSHOT_MULTIPLIER = 1.65
-# How a hero's CritDamageBonusPercent (e.g. -20) changes the headshot multiplier. Test S4.
-#   "scale_bonus": mult = 1 + (HEADSHOT_MULTIPLIER - 1) * (1 + pct/100)   -> 1.52 at -20%
+# How a hero's CritDamageBonusPercent (e.g. -20) changes the headshot multiplier.
+#   "scale_bonus": mult = 1 + (HEADSHOT_MULTIPLIER - 1) * (1 + pct/100)   -> 1.52 at -20%   [wiki]
 #   "add":         mult = HEADSHOT_MULTIPLIER + pct/100                    -> 1.45 at -20%
 #   "multiply":    mult = HEADSHOT_MULTIPLIER * (1 + pct/100)              -> 1.32 at -20%
+# With "scale_bonus" the target's CritDamageReceivedPercent [file] also applies:
+#   mult = 1 + 0.65 * (1 + attacker bonus) * (1 - target crit reduction)  [wiki: Weapon Damage]
+# (option --target-crit-reduction; Seven 55, Mo & Krill 20, Silver (Transformed) 20, Rem 10, Viscous 10).
 HERO_CRIT_BONUS_RULE = "scale_bonus"
 
-# Weapon Damage % from items and from the Weapon investment bonus. Test S1.
+# Weapon Damage % from items and from the Weapon investment bonus. Test S1. Still open: the wiki formula
+# (Weapon Damage page) uses one "Bonus Weapon Damage" multiplier fed by items and investment, which implies
+# "additive", but it does not say so in words. [unknown, wiki implies additive]
 #   "additive": bullet = base * (1 + sum(all %)/100)
 #   "multiplicative": bullet = base * (1 + items%/100) * (1 + investment%/100)
 WEAPON_DAMAGE_STACKING = "additive"
 
-# Fire Rate % from several items: summed ("additive") or multiplied ("multiplicative"). Test S7.
+# Fire Rate % from several items: bonuses add [wiki: Fire Rate]. (Slows on a target multiply, floor -50%;
+# the calculator does not model slows.) "multiplicative" kept as an option for Test S7.
 FIRE_RATE_STACKING = "additive"
 
-# Resist stacking (Bullet or Spirit, from several sources). Test S2.
+# Resist stacking (Bullet or Spirit, from several sources): multiply [wiki: Damage Resistance].
 #   "multiplicative": total = 1 - prod(1 - r_i)      (each source reduces what is left)
 #   "additive":       total = sum(r_i)
+# The hero's per-boon and per-Spirit-Power resists add to each other first and count as one source
+# [wiki: Damage Resistance, "boon and spirit-scaled innate resists stack additively"].
 RESIST_STACKING = "multiplicative"
-RESIST_CAP = None          # e.g. 0.9 if a cap is found. No cap is in the data. [unknown]
+RESIST_CAP = None          # e.g. 0.9 if a cap is found. No cap is in the data or on the wiki. [unknown]
 
 # Shred (resist reduction such as Bullet Resist Shredder -10%) against a target's resist. Test S3.
 #   "negative_source": shred is one more resist source with a negative value, stacked by RESIST_STACKING
 #                      (multiplicative: 1 - (1-0.30)*(1+0.10) = 23%)
-#   "subtract":        resist is stacked first, then shred is subtracted (30% - 10% = 20%)
-SHRED_MODEL = "negative_source"
+#   "subtract":        resist is stacked first, then the shreds are summed and subtracted (30% - 10% = 20%)
+#   "subtract_stacked": resist is stacked; shreds are stacked separately, the same multiplicative way
+#                      (25% and 20% shred -> 40%); then the shred total is subtracted from the resist total.
+#                      The result can go below 0, which amplifies damage. [wiki: Damage Resistance]
+SHRED_MODEL = "subtract_stacked"
 # Own shred items (Bullet Resist Shredder, Mystic Vulnerability, Escalating Exposure base) are conditional
 # debuffs. True = assume they are on the target when computing the "vs target" numbers.
 ASSUME_OWN_SHRED_ON_TARGET = True
 
-# Vitality investment is "% base HP" [text, patch 2026-03-21]. Which base? Test S5.
-#   "with_boons": base = hero MaxHealth + boons * per-boon health
+# Vitality investment is "% base HP" [text, patch 2026-03-21]. The base is starting health plus level-up
+# (boon) health; flat bonus HP from items is added after and not scaled [wiki: Health, Items].
+#   "with_boons": base = hero MaxHealth + boons * per-boon health   [wiki]
 #   "level1":     base = hero MaxHealth only
 VITALITY_BASE = "with_boons"
 # Colossus "+25% Base Health" (BonusBaseHealth) uses the same base as above. [inferred]
@@ -75,9 +89,10 @@ UPGRADE_SCALE_DELTA = "add"
 # Max Ammo % rounding: "floor", "round" or "none". [unknown] Test S10.
 CLIP_ROUNDING = "round"
 
-# Falloff curve between FalloffStartRange and FalloffEndRange. [inferred] Source-engine Bias(t, b) =
-# t ** (ln b / ln 0.5); every hero has FalloffBias 0.5, which makes it a straight line. Test S9.
-FALLOFF_CURVE = "source_bias"
+# Falloff curve between FalloffStartRange and FalloffEndRange: linear from 100% to 10% [wiki: Weapon
+# Damage, "Damage Falloff"]. "source_bias" (Source-engine Bias(t, b) = t ** (ln b / ln 0.5), [inferred]) gives
+# the same straight line for FalloffBias 0.5, which every hero has; kept as an option. Test S9.
+FALLOFF_CURVE = "linear"
 
 # Lifesteal from several sources: patch notes say it stacks "diminishingly" [text] with no curve.
 # "additive" here OVERSTATES the total when you have two or more sources. Test S11.
@@ -348,6 +363,11 @@ def stack_resists(sources):
 def resist_vs_shred(target_sources, shred_sources):
     if SHRED_MODEL == "subtract":
         return stack_resists(target_sources) + sum(shred_sources)   # shred values are negative
+    if SHRED_MODEL == "subtract_stacked":
+        prod = 1.0
+        for s in shred_sources:                                     # shred values are negative
+            prod *= (1 + s)
+        return stack_resists(target_sources) - (1 - prod)           # can go below 0 (damage amp) [wiki]
     return stack_resists(list(target_sources) + list(shred_sources))
 
 
@@ -365,7 +385,8 @@ def falloff_scale(w, dist):
     return a + (b - a) * t
 
 
-def headshot_mult(h):
+def headshot_mult(h, target_crit_reduction=0.0):
+    """target_crit_reduction: the target hero's CritDamageReceivedPercent [file] as a fraction (Seven 0.55)."""
     w = h.get("Weapon") or {}
     if not w.get("CanCrit", True):
         return 1.0
@@ -374,10 +395,11 @@ def headshot_mult(h):
         return HEADSHOT_MULTIPLIER + pct / 100
     if HERO_CRIT_BONUS_RULE == "multiply":
         return HEADSHOT_MULTIPLIER * (1 + pct / 100)
-    return 1 + (HEADSHOT_MULTIPLIER - 1) * (1 + pct / 100)
+    return 1 + (HEADSHOT_MULTIPLIER - 1) * (1 + pct / 100) * (1 - target_crit_reduction)   # [wiki]
 
 
-def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=0.0, target_sr=0.0, barrier=0.0):
+def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=0.0, target_sr=0.0, barrier=0.0,
+            target_crit=0.0):
     h = D.heroes[hkey]
     w = h.get("Weapon") or {}
     ls = h.get("LevelScaling") or {}
@@ -452,7 +474,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         sustained = per_shot * shots / (shots / rps + reload)
     else:
         sustained = burst
-    hs = headshot_mult(h)
+    hs = headshot_mult(h, target_crit / 100)
     R.update(bullet=bullet, pellets=pellets, pellets_hit=pellets_hit, weapon_pct=item_wpct + inv["Weapon"],
              weapon_mult=wmult, headshot_mult=hs, headshot_bullet=bullet * hs, rps=rps, clip=clip, reload=reload,
              burst_dps=burst, sustained_dps=sustained, headshot_dps=burst * hs)
@@ -477,11 +499,12 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     vit_base = base_hp + boon_hp if VITALITY_BASE == "with_boons" else base_hp
     hp = base_hp + boon_hp + tot["health"] + vit_base * (inv["Vitality"] + tot["base_health_pct"]) / 100
     hp *= (1 + tot["max_health_pct"] / 100)
-    # resists: each source is one factor. hero base [file] + per-boon [file] + per-SP [file] + items [file]
-    br_src = [(h.get("BulletResist", 0) or 0) / 100, boons * ls.get("BulletResist", 0) / 100,
-              sp * ss.get("BulletResist", 0) / 100]
-    sr_src = [(h.get("TechResist", 0) or 0) / 100, boons * ls.get("TechResist", 0) / 100,
-              sp * ss.get("TechResist", 0) / 100]
+    # resists: each source is one factor. hero base [file] + (per-boon + per-SP, summed into one source:
+    # "boon and spirit-scaled innate resists stack additively" [wiki: Damage Resistance]) + items [file]
+    br_src = [(h.get("BulletResist", 0) or 0) / 100,
+              (boons * ls.get("BulletResist", 0) + sp * ss.get("BulletResist", 0)) / 100]
+    sr_src = [(h.get("TechResist", 0) or 0) / 100,
+              (boons * ls.get("TechResist", 0) + sp * ss.get("TechResist", 0)) / 100]
     for k in item_keys:
         for key, v, scl in classify_item(D, k)[0]:
             if CORE_KEYS[key] == "bullet_resist":
@@ -783,6 +806,8 @@ def main(argv=None):
     ap.add_argument("--range", type=float, dest="dist", help="distance in metres for gun falloff")
     ap.add_argument("--target-bullet-resist", type=float, default=0.0, help="enemy bullet resist %% (for 'vs target')")
     ap.add_argument("--target-spirit-resist", type=float, default=0.0, help="enemy spirit resist %% (for 'vs target')")
+    ap.add_argument("--target-crit-reduction", type=float, default=0.0, dest="target_crit",
+                    help="enemy headshot damage reduction %% (CritDamageReceivedPercent: Seven 55, Rem 10...)")
     ap.add_argument("--barrier", type=float, default=0.0, help="barrier HP to include in effective HP")
     ap.add_argument("--data", default=DEFAULT_DATA, help="deadlock-data/data folder")
     ap.add_argument("--api", default=DEFAULT_API, help="deadlock-api assets folder (heroes.json), used by --selfcheck")
@@ -821,7 +846,8 @@ def main(argv=None):
         souls = sum(D.shop[k]["Cost"] for k in keys)
     boons = D.boons_from_souls(souls)
     tiers = tuple(int(x) for x in a.tiers.split(","))
-    kw = dict(dist=a.dist, target_br=a.target_bullet_resist, target_sr=a.target_spirit_resist, barrier=a.barrier)
+    kw = dict(dist=a.dist, target_br=a.target_bullet_resist, target_sr=a.target_spirit_resist, barrier=a.barrier,
+              target_crit=a.target_crit)
     R = compute(D, hk, keys, boons, tiers, **kw)
     print_report(D, R, keys, souls, tiers)
     if a.compare:

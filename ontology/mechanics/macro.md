@@ -2,7 +2,9 @@
 
 Game build 6913 (2026-12-11). Tags: `[file]` = json field in `data/deadlock-data/data/json`; `[text]` =
 `localizations/english.json` string or a dated patch note in `changelogs/raw/`; `[inferred]` = my reading or
-arithmetic; `[unknown]` = not found. Facts only, no advice. Log: `logs/2026-12-12_macro.md`.
+arithmetic; `[unknown]` = not found; `[wiki: Page]` = stated on that Deadlock Wiki page (CC BY-NC-SA 4.0,
+paraphrased; read 2026-12-12, see [wiki_lookups.md](wiki_lookups.md)). Facts only, no advice. Log:
+`logs/2026-12-12_macro.md`.
 
 Conventions:
 - "Gold" in the files = souls. Internal names: `npc_boss_tier1` = Guardian, `npc_boss_tier2` = Walker,
@@ -111,7 +113,7 @@ says this does not apply to the Patron `[text]`.
 | HP after 35:00 | ×1.5 | [file] `citadel_trooper_health_mult` 1.5 at `_gametime` 35 |
 | Out-of-combat regen | 7 HP/s | [file] `OOCRegen` |
 | Trooper damage to players | ×0.5 scale | [file] `citadel_player_damage_from_trooper_scale` |
-| Crit multiplier vs troopers | 1.5 | [file] |
+| Crit multiplier vs troopers | 1.5 (convar) vs 1.65 for troopers, neutrals and guardians on the wiki; conflict not settled | [file] vs [wiki: Weapon Damage] |
 | Souls per trooper | 100 + 2 per minute | [file] `citadel_trooper_gold_reward` 100, `_bonus_per_minute` 2; [text] 2026-06-30 |
 | Super trooper souls | ×0.85 | [file] |
 
@@ -135,7 +137,8 @@ says this does not apply to the Patron `[text]`.
 ### Medic trooper `[file]` (`trooper_medic.AOEHealthPickup`)
 
 - Drops a health pickup on death. Own team only.
-- Heals 13% of missing HP plus 150 (+2/min), over 4 s (8 s and ×1.3 for troopers). Radius 35 m.
+- Heals 13% of missing HP plus 150 (+2/min), over 4 s (8 s and ×1.3 for troopers). Radius 35 m. The heal is
+  divided by the number of nearby heroes `[wiki: Healing]`.
 - The pickup lasts 18 s, +2 s/min after 10:00, max 40 s.
 - DPS grows 3%/min. DPS vs troopers 45.
 - Multiple pickups add duration instead of stacking `[text]` 2026-05-22.
@@ -169,8 +172,9 @@ says this does not apply to the Patron `[text]`.
 | rule | value | tag |
 |---|---|---|
 | Conversion | secure over time anywhere (no need to visit a dealer) | [file] `citadel_secure_souls_only_at_soul_dealer` False |
-| Rate | `citadel_secure_gold_percent` 0.00401 of remaining + `_fixed` 1.28 (+0.08/min growth), `_rate` 1 | [file]; patch 2025-12-16 describes "0.5% of remaining + 1.6", then +7% on 2026-11-29 [text]. Unit (per second?) [unknown] |
-| Trailing bonus | up to +75% rate at a 20% net-worth deficit vs the enemy average | [file] `citadel_secure_gold_behind_max_bonus` 0.75, `_max_delta` 0.2 |
+| Rate | `citadel_secure_gold_percent` 0.00401 of remaining + `_fixed` 1.28 (+0.08/min growth), `_rate` 1. **Per second**: each second 0.401% of the current unsecured souls plus the flat part (1.28/s, growing) are secured; 1,000 unsecured souls secure at about 6.34/s at 10:00 and 9.34/s at 20:00 | [file]; unit and current values [wiki: Souls]; patch 2025-12-16 describes "0.5% of remaining + 1.6", then +7% on 2026-11-29 [text] |
+| Trailing bonus | up to +75% rate at a 20% net-worth deficit vs the enemy average (0.401% becomes up to 0.70175%) | [file] `citadel_secure_gold_behind_max_bonus` 0.75, `_max_delta` 0.2; [wiki: Souls] agrees |
+| Spending | unsecured souls can be spent; they are spent after secured souls | [wiki: Souls] |
 | On death | unsecured souls drop as a soul bag if ≥ 50 + 5/min; it needs a heavy melee to pick up; it lasts 180 s | [file] `citadel_player_neutral_gold_drop_min`, `citadel_pickup_soulbag` |
 
 ## Breakables, crates, golden statues, powerups
@@ -223,7 +227,7 @@ this table.
 | Spawns | 10:00, then every 5:00 (10/15/20/25…) | [file] `citadel_crate_spawn_initial_delay` 600, `_respawn_interval` 300; [text] 2026-06-30 |
 | Warning | 30 s | [file] `citadel_crate_client_notification_time` |
 | Reward | 250 + 70/min to the runner, released as orbs on deposit (an ally who secures them shares) | [file] `citadel_crate_reward_base`, `_time_multiplier`; [text] 2026-06-30 |
-| Runner bonus | +35% extra souls | [text] `golden_idol_bonus_01` |
+| Runner bonus | +35% extra souls. Not on the wiki, which instead says an ally who secures an orb splits it 50/50 with the runner | [text] `golden_idol_bonus_01`; [wiki: Soul Urn] |
 | Permanent buffs to runner | 4 | [file] `citadel_idol_cashin_buff_count`; [text] 2026-06-30 |
 | Decay | bounty starts draining 45 s after pickup and is gone 45 s later | [file] `citadel_idol_duration_until_decay` 45, `_decay_duration` 45 |
 | Favoured / unfavoured side | the trailing team is favoured when the net-worth ratio is past 0.85 (first urn) / 0.9 (later) | [file] `citadel_golden_idol_balance_threshold*`; [text] "+15% first urn, +10% later" |
@@ -255,7 +259,7 @@ this table.
 | Damage-resist shield | absorbs 35 + 5/min per second | [file] `ShieldLogic` |
 | Gun | 130 DPS | [file] |
 | Charge | 156 damage, 0.5 s stun, every 10 s | [file] |
-| Bounty | `citadel_super_neutral_gold_reward` 1,500 + 25/min **vs** patch "base bounty 2000 → 3000" (2026-03-06), "evenly split among the team that kills the boss" (2025-07-04). Conflict unresolved | [file] vs [text] |
+| Bounty | 1,500 + 25/min, split evenly among the killing team: the convar `citadel_super_neutral_gold_reward` is current. The wiki dates a cut from 3,000 (+50/min) to 1,500 (+25/min) to 2026-10-30, so the patch note "base bounty 2000 → 3000" (2026-03-06) is older. Split rule (2025-07-04) | [file]; [wiki: Midboss]; [text] |
 | Permanent buffs | +2 to each player of the killing team | [text] 2025-11-21 |
 | Roar threshold | 30% HP; shifts with net-worth lead (10% when behind 15%, 60% when ahead 15%) | [text] 2026-11-26, 11-29 |
 
@@ -266,9 +270,11 @@ this table.
   2025-10-02.
 - Team buff duration 180 s `[file]` `RejuvinatorBuffDuration`.
 - A credit is an instant revive in place on death ("Instant Revive", `modifier_citadel_respawn_credit`)
-  `[text]`. One credit per ally.
+  `[text]`. One credit per ally. The revive is at 100% HP after 3 s; either team can claim crystals
+  `[wiki: Midboss]`.
 - Punching the crystal pays 500 + 9/min, split evenly across the team `[file]` `RejuvinatorBreakGold*`;
-  `[text]` 2026-11-26.
+  `[text]` 2026-11-26; the wiki's *Souls* page agrees (its *Midboss* page says 1,500 + 9/min, likely a typo)
+  `[wiki: Souls, Midboss]`.
 - The punch heals only the puncher and dispels their non-ult debuffs `[text]` 2025-09-04, 2026-11-26.
 - Legacy fields still in the file, superseded per patch 2025-07-29 `[inferred]`:
   `TrooperHealthMult` [1.7, 2.0, 2.3] and `PlayerRespawnMult` [0.5, 0.4, 0.3].
@@ -413,7 +419,7 @@ Add any unsecured souls dropped. Subtract nothing for comeback (that depends on 
 
 | objective | value |
 |---|---|
-| Urn | 250 + 70t: 950 (10:00), 1,300 (15:00), 1,650 (20:00), 2,350 (30:00), plus a 35% runner bonus |
+| Urn | 250 + 70t: 950 (10:00), 1,300 (15:00), 1,650 (20:00), 2,350 (30:00), plus a 35% runner bonus (localization only; not on the wiki) |
 | Rift | 1,260 + 222t: ≈ 3,924 at 12:00, 5,478 at 19:00, 7,032 at 26:00 |
 | Walker | 3,675 total; one teammate's even share is 367.5 |
 
@@ -424,24 +430,34 @@ Add any unsecured souls dropped. Subtract nothing for comeback (that depends on 
    comes from patch notes and may have drifted.
 2. **Guardian / Walker resist decay** (+50 → −50% by 12:00; +65 → −65% by 18:00). A deep walk of the npc-data
    objective entries for `resist|decay|growth|scal` found nothing; patch text only.
-3. **Mid Boss bounty.** The convar (1,500 + 25/min) disagrees with patch notes (3,000 base, 2026-03-06).
+3. (settled, see below)
 4. **Number, size and location of neutral camps.** Searched npc-data, misc-data, midtown-metadata and the
    patch notes ("2 Normal, 3 Weak" is the only composition).
 5. **Trooper wave composition by type** (how many medics / melee per wave). Searched the convar
    `citadel_trooper_*` and the patch notes; only "one melee trooper per wave" from 2024-05-23.
 6. **Neutral soul split fractions** among nearby players. Only a radius and a 5 s scorer window exist.
-7. **Unsecured-soul conversion unit** (per second?) and the exact current rate. The file and the patch
-   notes differ.
+7. (settled, see below)
 8. **Rift reward recipients** (team split vs capturers). `DropOffPlayerBonusPercent` 35 exists; meaning
    [unknown].
 9. **Kill-streak bounty effect**, the comeback bounty formula, and `citadel_player_gold_per_level_postmax`
    2000.
-10. **Shop locations and the full-refund window.** No shop-position or refund convar was found;
-    `citadel_shop_reset_time` 10 may be related.
+10. **Shop locations.** No shop-position convar was found. (The full-refund window is settled, see below;
+    `citadel_shop_reset_time` 10 may be related.)
 11. **Teleporter count and locations** in this build. Only `TeleporterParams` (effects) and
     `citadel_teleporter_enabled_time` 1 exist.
 12. **Patron phase-2 growth start** (`GrowthStartTimeInMinutes` 1 vs the 2024-12-06 note "starting 20 min"),
     the Patron `ShrineAttack*` fields, and the Shrine `MaxHealthFinal` 8,775.
 13. **`capture_point_escort` / `shield_escort`** (5,000 HP escort, enable at 840/960 s): present in files,
     no patch note, no localization beyond "Capturing". Status in normal matches [unknown].
-14. **Ground soul orb lifetime growth**: the file says +4 s/min, patch 2025-11-21 says +2 s/min.
+14. **Ground soul orb lifetime growth**: the file says +4 s/min, patch 2025-11-21 says +2 s/min. The wiki
+    gives only "18 s, scaling to 40 s after 10:00", so it does not settle this.
+15. Wiki numbers that differ from ours and are not settled `[wiki: Souls]`: Sinner's Sacrifice 310 + 4.65/min
+    (ours 155 base; the wiki figure may be the full jackpot); Unstable Rift 1,482 + 222/min from minute 13
+    (ours 1,260 + 222/min); Mid Boss shield "35 + 5/min" unit unclear on both sides.
+
+### Settled from the wiki 2026-12-12
+
+- Old #3, Mid Boss bounty: 1,500 + 25/min (the 3,000 figure is from before 2026-10-30) `[wiki: Midboss]`.
+- Old #7, unsecured-soul conversion: per second, at the file's current values (0.401% + 1.28/s, up to
+  0.70175% when trailing) `[wiki: Souls]`.
+- Part of old #10, the full-refund window: full refund if sold before leaving the shop area `[wiki: Items]`.

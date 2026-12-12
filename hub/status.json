@@ -1,34 +1,28 @@
 {
-  "updated": "2026-12-12 14:50",
+  "updated": "2026-12-12 15:25",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
   "running": [
-    {"title": "Situations page", "detail": "Reading 89 recent sources (63 videos from 49 channels, 26 Reddit threads) for ideas strong players repeat independently, organised by game state. Output playbook/situations.md"},
-    {"title": "Wiki lookups", "detail": "Reading specific Deadlock Wiki pages in the browser, one at a time, to settle the open questions below. Output ontology/mechanics/wiki_lookups.md"},
-    {"title": "More sources (Firecrawl, round 2)", "detail": "Up to 70 more: coaching and VOD reviews, playing from behind or ahead, objectives, post-patch hero guides for Warden, Rem, Paige and Rat King, and Reddit threads with real argument in them"},
-    {"title": "Source index with dates", "detail": "One table of everything collected: date, author, kind, claimed rank, before or after the 2026-11-26 patch, topics, and coverage per hero. Output playbook/sources_index.md"},
+    {"title": "Situations page", "detail": "Reading the first 89 recent sources for ideas strong players repeat independently, organised by game state. Output playbook/situations.md and playbook/situations/"},
     {"title": "Structured ontology (Codex)", "detail": "A second model is building entities, relations and rules from the game files in ontology/structured/. Notes between the two agents are on GitHub issue 1"},
     {"title": "Match record from deadlock-api", "detail": "Not available yet (Steam busy). A background check runs every 10 minutes until about 17:30"}
   ],
   "next": [
-    {"title": "Apply the wiki answers", "detail": "Fix the mechanics pages and the calculator settings with what the wiki settles"},
+    {"title": "Fold in the 70 newest sources", "detail": "Coaching sessions, VOD reviews, playing from behind and ahead: into the situations page once its first pass is done"},
     {"title": "Compare the two ontologies", "detail": "Codex's structured files against our prose pages; keep the better one and point the hub's graphs at it"},
     {"title": "Review of your match from the record", "detail": "data_tools/match_facts.py on the full record, plus a check of the screen reader against it"},
     {"title": "Coach from one snapshot", "detail": "State read + rules + situations in, a short suggestion out; then the live loop (press Tab, read it on a second screen)"}
   ],
   "needs_you": [
-    {"title": "Sandbox tests, only if the wiki leaves gaps", "detail": "The formulas the game files could not settle are being looked up on the wiki first. Anything it does not answer needs about two minutes each in the game's sandbox"},
+    {"title": "One sandbox test, two minutes", "detail": "Does weapon damage from items and from souls invested add or multiply? Holliday with Glass Cannon: a damage ratio of 2.39 means add, 2.85 means multiply. Steps in ontology/mechanics/formulas.md"},
     {"title": "A licence for the repo", "detail": "The repo is public with no licence chosen. MIT for the code is the usual pick; say the word"}
   ],
   "open_questions": [
-    {"title": "How do resists combine?", "detail": "If you own two bullet-resist items, are the percentages added (20% + 20% = 40%) or multiplied (36%)? Same for resist reduction. It changes every 'how tanky am I' number the calculator prints"},
-    {"title": "Does weapon damage add or multiply?", "detail": "You get weapon damage from items and from souls spent on weapon items. If the two multiply, gun builds are much stronger late than if they add"},
-    {"title": "How much is a headshot worth?", "detail": "A patch note says 1.65 times, a game setting says 1.25 times. It decides how good headshot items are"},
-    {"title": "What exactly does Dispel Magic remove?", "detail": "The game files only say 'all non-ultimate negative effects'. We need the real list, since 'buy Dispel Magic against X' depends on it"},
-    {"title": "Do anti-heal items stack?", "detail": "If two enemies both apply healing reduction to you, is it the bigger one or both?"},
-    {"title": "Celeste's numbers", "detail": "A guide says her Radiant Daggers amplify damage by 48% and her ultimate bounces 16 times; our pages say 36% and 14. Also how Light Eater adds damage to each bullet"},
-    {"title": "Infernus's Afterburn, second upgrade", "detail": "Two of our own pages describe it differently"},
-    {"title": "When does the ultimate unlock?", "detail": "A guide says at 3,800 souls; our pages say 3,200"},
-    {"title": "What is Mid Boss worth?", "detail": "A game file says 1,500 souls plus 25 per minute; a patch note says 3,000"},
-    {"title": "Small ones", "detail": "Which shop tab Siphon Bullets is in; what Rem can do while riding an ally with Tag Along; whether Metal Skin stops Haze's Fixation"}
+    {"title": "Does weapon damage add or multiply?", "detail": "The wiki's formula puts item and investment bonuses in one multiplier but never says so outright. The calculator assumes they add"},
+    {"title": "Does item damage trigger Celeste's Light Eater?", "detail": "Light Eater adds spirit damage on every bullet and melee hit. Whether item damage such as Torment Pulse also triggers it is not on the wiki page"},
+    {"title": "Three wiki values that look doubtful", "detail": "Graves 'cannot crit' (the game file says it can), Spirit Rend's -33%, and Shining Wonder's second upgrade (+90 or +80). Kept as both values in ontology/mechanics/wiki_lookups.md"},
+    {"title": "Trooper headshots", "detail": "1.5 times or 1.65 times against lane troopers"}
+  ],
+  "settled_today": [
+    {"title": "From the wiki, 2026-12-12", "detail": "Resists multiply; shred subtracts and can go negative; headshots are 1.65 times with per-hero adjustments; anti-heal items multiply; what Dispel Magic removes (44-row list); Celeste 36% and 14 bounces; Afterburn's second upgrade; ultimate unlock; Mid Boss bounty; Siphon Bullets is Vitality. See ontology/mechanics/wiki_lookups.md"}
   ]
 }

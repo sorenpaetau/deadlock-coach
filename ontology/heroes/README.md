@@ -4,11 +4,11 @@ One page per playable hero (45, counting Silver (Transformed) separately, as the
 
 Each page: 1 numbers at a glance with ranks, 2 abilities, 3 damage profile, 4 effects applied and their answers, 5 what the kit leans on, 6 not known from the files.
 
-Tags: [file] game data, [text] in-game tooltip text, [inferred] arithmetic or reading, [unknown].
+Tags: [file] game data, [text] in-game tooltip text, [inferred] arithmetic or reading, [wiki: Page] Deadlock Wiki page, paraphrased (via ontology/mechanics/), [unknown].
 
 ## Rules used in section 3 (damage profile)
 
-- Match points: start = 3,200 souls (7 boons, 4 ability points, tiers 1,1,1,1), mid = 10,100 souls (16 boons, 13 ability points, tiers 2,2,2,2), late = 32,100 souls (30 boons, 27 ability points, tiers 3,3,3,2). Tier costs 1/2/5 ability points are assumed [inferred]. No items at any point, so the souls only buy boons.
+- Match points: start = 3,200 souls (7 boons, 4 ability points, tiers 1,1,1,1), mid = 10,100 souls (16 boons, 13 ability points, tiers 2,2,2,2), late = 32,100 souls (30 boons, 27 ability points, tiers 3,3,3,2). Tier costs 1/2/5 ability points are not in the files; the wiki states them [wiki: Boon]. No items at any point, so the souls only buy boons.
 - Gun = calculator sustained DPS x 10 s.
 - Rotation = one cast of each ability that has a cooldown (ultimate included), one target, no resists. Per ability: the largest single-hit damage row, plus the largest damage-per-second row times its duration (Duration header, else channel time, else the first card stat named *Duration or *Lifetime), capped at 10 s so both sides use the same window. Not counted: passive abilities (no cooldown), rows that depend on a count (per bullet, per stack, per metre, per bounce, 'On Bullet Hit'), weapon-scaled damage, and damage-per-second rows with no duration. Each page lists what it left out, so the rotation is a floor.
 - +10 SP and +10% weapon damage: a zero-cost probe item is added to the calculator, so its own stacking rules apply and the investment bonus stays the same.
@@ -41,7 +41,7 @@ Rank-based rules use the 45 heroes; 'top third' = rank 1-15.
 
 ## Section 4 answers
 
-Dispel Magic is applied by its text rule (non-ultimate negative effects; not while Stunned or Slept; ModNoCleanse ultimates survive). Divine Barrier / Cheat Death 'remove non-stun debuffs'. The other defensive tools come from a keyword match of the effect type against the 'blocks' and 'gets through' columns of removal_and_immunity.md; the matched word is printed so a wrong match is easy to see.
+Dispel Magic: when the ability is on the wiki's curated removed list (tabulated in removal_and_immunity.md) the page says so [wiki: Dispel Magic]; otherwise its text rule is applied (non-ultimate negative effects; not while Stunned or Slept; ModNoCleanse ultimates survive). Divine Barrier / Cheat Death 'remove non-stun debuffs'; Divine Barrier also removes ultimate debuffs [wiki: Status Effects]. The other defensive tools come from a keyword match of the effect type against the 'blocks' and 'gets through' columns of removal_and_immunity.md; the matched word is printed so a wrong match is easy to see.
 
 ## Index
 

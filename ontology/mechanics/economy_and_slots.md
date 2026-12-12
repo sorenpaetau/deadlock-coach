@@ -1,7 +1,8 @@
 # Economy, investment bonuses, slots and upgrade paths
 
 Game build 6913. Tags: `[file]` = json field; `[text]` = localization string or dated patch note;
-`[inferred]` = my reading.
+`[inferred]` = my reading; `[wiki: Page]` = stated on that Deadlock Wiki page (CC BY-NC-SA 4.0, paraphrased;
+read 2026-12-12, see [wiki_lookups.md](wiki_lookups.md)).
 
 ## Tiers and costs `[file]`
 
@@ -18,8 +19,8 @@ From `item-data.json` `Tier` / `Cost`, and the shop-item counts in `out/items.md
 Notes:
 - Internal slot names: `Armor` = Vitality, `Tech` = Spirit.
 - Activation types across all upgrade entries: Passive 124, InstantCast 30, Press 19, InstantCastToggle 1.
-- Sell price ratio: `citadel_item_sell_price_ratio 0.5` `[file]`. `[inferred]` You get back half of the cost.
-  No convar for a full-refund window was found.
+- Sell price ratio: `citadel_item_sell_price_ratio 0.5` `[file]`. You get back half of the cost; the full
+  price if you sell before leaving the shop area `[wiki: Items]`. No convar for that window was found.
 - Corrupted items (the Broker's offer) carry stat variance of ±15% `[file]` (convar).
 - An upgrade consumes its component, and you pay the difference `[inferred]` (consistent with the shop UI;
   not stated in the data).
@@ -44,25 +45,32 @@ From `json/item-investment-data.json`. "Spent" means souls spent on items of tha
 
 - The 4,800 step is the big spike in all three categories `[file]`. This is the "4.8K investment spike" from
   the playbook.
-- Units are not in the file:
-  - Weapon is % weapon damage `[inferred]`, from the localization "Weapon Damage" bonus.
-  - Vitality is % of base HP, per patch 2026-03-21 ("reverted to % of base HP") `[text]`.
-  - Spirit is flat Spirit Power `[inferred]`. It was rescaled on 2026-03-21 and 2026-05-22 `[text]`.
+- Units are not in the file. The wiki's table has the same numbers and gives the units `[wiki: Items]`:
+  - Weapon is % weapon damage (was `[inferred]`, from the localization "Weapon Damage" bonus).
+  - Vitality is % of base HP, per patch 2026-03-21 ("reverted to % of base HP") `[text]`. Base HP means
+    starting health plus level-up (boon) health only; flat bonus HP from items is added after and is not
+    scaled: max HP = (starting + boons × HP per boon) × (1 + vitality %) + bonus HP `[wiki: Health]`.
+  - Spirit is flat Spirit Power (was `[inferred]`). It was rescaled on 2026-03-21 and 2026-05-22 `[text]`.
+- Selling an item loses its investment `[wiki: Items]`.
 - `PercentOnGraph` (7-11) is a UI layout value `[inferred]`.
 
 ## Level-ups (souls earned, not spent) `[file]`
 
 From `json/soul-unlock-data.json`: 36 rows.
 - At 0, 500, 1,400 and 3,200 souls you get an ability unlock.
+  - These count souls earned after the 600 starting souls. The wiki counts the total including the start,
+    so it gives 600, 1,100, 2,000 and **3,800** for the ultimate: the same points, read against the HUD
+    total `[wiki: Boon]`. The first three unlocks can only go to non-ultimate abilities `[wiki: Boon]`.
 - Every other row gives 1 ability point.
 - Every row after 0 has `PowerIncrease: true` (a boon).
+- A player who loses unsecured souls keeps their level but loses progress toward the next `[wiki: Boon]`.
 
 Thresholds: 0, 200, 500, 900, 1400, 2000, 2600, 3200, 3900, 4600, 5300, 6000, 6800, 7600, 8400, 9200,
 10100, 11000, 11900, 12800, 13800, 14900, 16100, 17400, 18900, 20600, 22500, 24600, 26900, 29400, 32100,
 35000, 38100, 41400, 44900, 48600.
 
-`[inferred]` That makes 35 boons and 32 ability points in total. Item stats scaling "/boon" grow with this
-count.
+That makes 35 boons and 32 ability points in total (was `[inferred]`; the wiki says the same, and that
+upgrade tiers cost 1, 2 and 5 points `[wiki: Boon]`). Item stats scaling "/boon" grow with this count.
 
 ## Item slots: 9 base + 3 flex = 12 total
 
@@ -77,7 +85,8 @@ flex slots are unlocked.
 | Flex slot 2 unlock | kill a second enemy Walker | [text] `Citadel_FlexSlotUnlockedSlot03` |
 | Flex slot 3 unlock | kill all enemy Walkers | [text] `Citadel_FlexSlotUnlockedSlot04` |
 | `Citadel_FlexSlotUnlockedSlot01` | empty string (legacy slot removed) | [file] |
-| Total | 12 | [inferred] 9 + 3 |
+| Total | 12 (9 of any type, plus 3 extra slots from destroying enemy Walkers) | [inferred] 9 + 3; [wiki: Items] |
+| Active items | at most 4 | [wiki: Items] |
 | Street Brawl | no slot limit (2026-03-06) | [text] |
 
 - The older "12 base + 4 flex" claim (SteamDB guide) predates 2025-11-21. The 2024-09-12 patch notes
@@ -138,14 +147,22 @@ Unstoppable and Spellbreaker.
 
 ## Not in the game files
 
-1. **What exactly each investment bonus number means** (% weapon damage? % base HP? flat Spirit Power?).
-   Units are absent; only the patch-note wording hints.
-2. Whether the investment counts the full price of an upgrade or only the difference paid, and whether sold
-   items stop counting.
-3. **The sell-back rules** beyond the 0.5 ratio: the full-refund window after buying, and whether upgraded
-   items sell for their total value.
+2. Whether the investment counts the full price of an upgrade or only the difference paid. (Sold items stop
+   counting: settled, below.)
+3. Whether upgraded items sell for their total value. (The full-refund window: settled, below.)
 4. Whether **flex slots** unlock per player or team-wide. The string says "You've unlocked an extra slot for
    killing one of the Enemy Walkers", which reads as team progress but isn't explicit. Also, how many Walkers
    "all" is on the current map.
-5. **Active-item limits** (the 2024 "four active slots"). Is there still a cap on actives?
 6. The Corrupted-item downside table (random per match). Only the ±15% stat variance convar is in the data.
+
+(Numbers kept from the earlier list so older references still point at the right item.)
+
+### Settled from the wiki 2026-12-12
+
+- Old #1, investment units: % weapon damage, % base HP (starting + boon health, item HP added after), flat
+  Spirit Power `[wiki: Items, Health]`.
+- Part of old #2: selling an item loses its investment `[wiki: Items]`.
+- Part of old #3: full refund if sold before leaving the shop area `[wiki: Items]`.
+- Old #5, active items: at most 4 `[wiki: Items]`.
+- Slots: 9 + 3 = 12 confirmed (the 9-vs-12 conflict in AGENTS.md) `[wiki: Items]`.
+- Ultimate unlock: 3,200 souls earned = 3,800 on the HUD total (section "Level-ups") `[wiki: Boon]`.
