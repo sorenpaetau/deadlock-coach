@@ -28,10 +28,37 @@ CELL = 36                     # item icon size
 CELL_DX = 46                  # second column of the item grid
 CELL_DY = 46                  # row pitch of the item grid
 ROW0_Y = 445                  # top of the first item row (the whole board can shift down ~11 px, searched)
-GRID_ROWS = 5                 # Street Brawl grid grows 2 per row as rounds go (3 rows in round 2, 5 seen in round 3)
 PLAYER_DX = 117               # pitch between player columns
-TEAM_X0 = {'left': 1135 - REF_CX, 'right': 1875 - REF_CX}   # x of the first item cell of each team
+# Two layouts. Street Brawl (4v4) measured on data/screens/streetbrawl_1215; normal (6v6) on the 2026-12-12
+# 12:27-13:00 match. Same cell size, row pitch and player pitch; normal mode just has two more columns per
+# team (the left team starts two pitches further left, the right team grows rightwards) and sits at dy ~ +11.
+LAYOUTS = {
+    'streetbrawl': {'players': 4, 'x0': {'left': 1135 - REF_CX, 'right': 1875 - REF_CX}, 'rows': 5},
+    # normal: 12 item slots max seen as 6 rows of 2 (flex slots included); 8 rows allowed for safety
+    'normal': {'players': 6, 'x0': {'left': 899 - REF_CX, 'right': 1875 - REF_CX}, 'rows': 8},
+}
+GRID_ROWS = 5                 # overwritten per frame from the layout
+TEAM_X0 = dict(LAYOUTS['streetbrawl']['x0'])
 PLAYERS_PER_TEAM = 4
+
+
+def detect_layout(img, s, ox):
+    """Normal mode has solid team-souls boxes in the header: blue left of centre, orange right of centre
+    (x 1600-1640 / 1800-1840, y 85-105 at 3440x1440). Street Brawl has a brown round header there."""
+    def med(x0, x1):
+        a = img[int(85 * s):int(105 * s), int(ox + (x0 - REF_CX) * s):int(ox + (x1 - REF_CX) * s)]
+        return np.median(a.reshape(-1, 3), axis=0)
+    b, o = med(1600, 1640), med(1800, 1840)
+    blue = b[2] > 170 and b[0] < 150
+    orange = o[0] > 150 and o[2] < 60
+    return 'normal' if (blue and orange) else 'streetbrawl'
+
+
+def set_layout(name):
+    global GRID_ROWS, PLAYERS_PER_TEAM
+    L = LAYOUTS[name]
+    GRID_ROWS, PLAYERS_PER_TEAM = L['rows'], L['players']
+    TEAM_X0.clear(); TEAM_X0.update(L['x0'])
 # hero portrait: card art scaled to ~95 px wide, top-left near (cell_x - 8, 0)
 CARD_W = 95
 CARD_OX, CARD_OY = -8, 0
@@ -173,6 +200,7 @@ def classify_cell(cell):
 
 
 REF_MATS = {}
+FORCE_LAYOUT = None
 
 
 def match_item(big, items, slot):
@@ -260,6 +288,8 @@ def read(path, items, heroes, hero_cache, debug=None):
     s = H / REF_H
     ox = W / 2.0
     img = np.asarray(im).astype(np.float32)
+    layout = FORCE_LAYOUT or detect_layout(img, s, ox)
+    set_layout(layout)
     dy = find_dy(img, s, ox)
     players = []
     for team in ('left', 'right'):
@@ -299,7 +329,9 @@ def read(path, items, heroes, hero_cache, debug=None):
                                     'runner_up': second[1]['name'], 'runner_up_score': round(second[0], 3),
                                     'margin': round(top[0] - second[0], 3)})
                         rec['low_confidence'] = bool(top[0] < 0.6 or top[0] - second[0] < 0.05 or slot is None)
-                        if top[0] < 0.55:   # real items scored >= 0.62 on the test frames, background <= 0.45
+                        # real items scored >= 0.62 on the Street Brawl frames, background <= 0.45; in normal mode
+                        # Guardian Ward (ACTIVE pill, pale art) scored 0.54-0.56, so the cut is 0.50
+                        if top[0] < 0.50:
                             # nothing in the 156 normal-mode refs fits: a Street Brawl-only item, or the cell is
                             # covered (tooltip, animation). The guess is kept but should not be used.
                             rec['state'] = 'no_reference_or_occluded'
@@ -315,7 +347,7 @@ def read(path, items, heroes, hero_cache, debug=None):
                   'items': cells}
             pl['hero_low_confidence'] = bool(pl['hero_margin'] is not None and pl['hero_margin'] < 0.1)
             players.append(pl)
-    return {'file': os.path.basename(path), 'size': [W, H], 'board_dy': dy,
+    return {'file': os.path.basename(path), 'size': [W, H], 'layout': layout, 'board_dy': dy,
             'seconds': round(time.perf_counter() - t0, 2), 'players': players}
 
 
@@ -326,7 +358,10 @@ def main():
     ap.add_argument('--out')
     ap.add_argument('--debug')
     ap.add_argument('--no-heroes', action='store_true')
+    ap.add_argument('--layout', choices=sorted(LAYOUTS), help='skip layout detection')
     a = ap.parse_args()
+    global FORCE_LAYOUT
+    FORCE_LAYOUT = a.layout
     t0 = time.perf_counter()
     items, heroes = load_refs(a.icons_dir)
     prep_ref_features(items)

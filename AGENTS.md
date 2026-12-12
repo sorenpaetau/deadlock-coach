@@ -28,6 +28,15 @@ Two pieces that stand on their own:
   (playbook) and behaviour (builds, pick rates, pro matches) are kept in separate, clearly labelled layers and are
   evidence to weigh, not instructions. When the reasoned pick and the common pick differ, that is the interesting
   output, not an error. We are not optimising a match-the-pro score.
+- **Teach concepts and reasons, not verdicts; keep the layers in separate folders** (owner, 2026-12-12: "there's a
+  happy medium"). Facts and arithmetic: `ontology/` (mechanics, `ontology/heroes/`, macro). Behaviour from
+  deadlock-api (pick rates, timings, baselines): `stats/`. Opinion from guides: `playbook/`, each heuristic with
+  its reason stated in mechanics so the model can check whether the reason holds in this match. A bare "buy X on
+  Y" with no reason is only a statistic. Because the layers are separate files, the coach can be run with and
+  without each one, which is how we find out whether telling it the consensus helps or hurts. Raw guide
+  transcripts live in `data/sources/` (gitignored), indexed in `playbook/sources_fetched.md`.
+- **Easy wins first.** Post-match review (match id -> deadlock-api -> facts -> LLM explains) needs nothing
+  installed and is the first thing the owner and friends can use; live advice comes after.
 - **Matches are an imperfect signal, not ground truth.** Top players don't always buy the best item. Score the
   coach on "was the real buy among its top few", and treat disagreements as cases to look at, not errors.
 - **The agent session is the extraction harness.** Claude and its subagents read the wiki / game files / videos and
@@ -176,6 +185,16 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
     half the frames have some), hero portraits (Venator misread; read the name text instead), no text reading
     yet (souls, K/D/A, the Incoming Damage panel, which is legible and lists damage by enemy ability), and
     the normal 6v6 layout is unmeasured. Street Brawl shows no souls on the scoreboard.
+    **Normal 6v6 result (2026-12-12, one match, 68 frames, see `live/NOTES.md`):** `live/read_frame.py
+    <icons_dir> <out_dir> <frames...>` writes one JSON per frame; `live/build_timeline.py` joins them. Items:
+    268 of 268 cells on three clean frames, deterministic. Small numbers (souls, K/D/A, max health): matched
+    against digit images cut from the game font (`live/glyphs/`), because Windows OCR fails on them. Windows
+    built-in OCR (`live/ocr_win.py`) reads hero names, clock, own souls in hand, the shop's loaded build (item
+    names under the tiles) and the Incoming Damage panel (attacker, source, amount, resist modifier; hit counts
+    are poor). The match id is printed on screen ("MATCH: n") and is read. About 1.6 s per scoreboard frame.
+    Capture now also grabs the shop 0.7 s after B. Weak spots: covered cells are caught only by plausibility
+    flags, short OCR numbers are flaky, and nothing on screen marks which column is the local player (while
+    dead the HUD shows the spectated teammate), so the local hero is given by hand.
   - *Nothing else live:* no evidence of Valve Game State Integration for Deadlock; `-condebug` console log has
     nothing known to be useful. Post-match: replays download from match history, deadlock-api has the match.
   - No official Valve statement on overlays was found; one unverified report ties a ban to a stats overlay.

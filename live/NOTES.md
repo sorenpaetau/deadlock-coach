@@ -1,6 +1,9 @@
 # Reading the Tab scoreboard from a screenshot (experiment, 2026-12-12)
 
-**Measured on Street Brawl frames only.** All 24 full-size captures (`data/screens/tab_1*.png`, 3440x1440) are
+Two sections: Street Brawl (first experiment, frames now in `data/screens/streetbrawl_1215/`) and, at the end,
+**Normal mode (6v6)** measured on a full match captured 12:26-13:00 (match id 153174882).
+
+**Street Brawl section: measured on Street Brawl frames only.** All 24 full-size captures (`data/screens/tab_1*.png`, 3440x1440) are
 from one Street Brawl match (4v4, rounds, item draft). Geometry, grid size and accuracy below are for that mode.
 A normal 6v6 frame (the 534x300 thumbnails `tab_01/02.png` show one) has 12 columns, a different column pitch, a
 per-player souls number under the portrait, team souls in the header, and an incoming-damage panel with a
@@ -140,3 +143,145 @@ Confidence in A: high for distinct icons; A made 1 error in 48 on a teal-tinted 
 5. Grid is tier-sorted, so diffing must be by item set.
 6. The board shifts by ~11 px in some states; the dy search handles it but a wrong dy (off by 1) costs ~0.25 score;
    the 1 px shift search absorbs that.
+
+---
+
+# Normal mode (6v6), measured 2026-12-12 on one full match (12:26-13:00, match id 153174882)
+
+Frames: 33 `tab_*` + 35 `shop_*` at 3440x1440 in `data/screens/`. Owner played **Celeste** (left/blue team).
+Classification (program, checked on a contact sheet): 8 lobby frames (`tab_122654..122717`, "GAME STARTING",
+no items, column order differs), 25 in-game Tab frames, 22 shop frames (shop really open), 13 `shop_*` frames that
+are ordinary play (B closed the shop). No post-match screen was captured: the last frame (`tab_130015_062`,
+clock 32:57) is still in game, with the owner's whole team dead (respawn timers 13-71 s).
+
+## Scripts
+
+| script | what |
+|---|---|
+| `live/read_scoreboard.py` | items + portrait hero; now picks the layout per frame (`--layout` to force) |
+| `live/read_digits.py` | souls / K/D/A / max HP per player by glyph templates (`live/glyphs/`, labels in `live/glyph_labels/`) |
+| `live/ocr_win.py` | Windows' built-in OCR (`Windows.Media.Ocr`) from Python via the `winrt-*` pip packages |
+| `live/read_frame.py` | everything for one frame -> `data/screens/readings/<frame>.json` (~0.6 s/frame avg, ~1.1 s for a Tab frame with damage panel) |
+| `live/build_timeline.py` | readings -> `data/screens/readings/timeline.md` with per-field marks [P] [P?] [E] [-] |
+
+Run: `python live/read_frame.py data/icons data/screens/readings data/screens/*_1*.png` then
+`python live/build_timeline.py data/screens/readings`. pip extras: `winrt-runtime winrt-Windows.Media.Ocr
+winrt-Windows.Graphics.Imaging winrt-Windows.Storage.Streams winrt-Windows.Foundation
+winrt-Windows.Foundation.Collections winrt-Windows.Globalization` (small; no system install; uses the en-US OCR
+language that ships with Windows).
+
+## Layout at 3440x1440 (normal)
+
+Same cell size (36), item pitch (46), row pitch (46) and player pitch (117) as Street Brawl. Six columns per team:
+first item cell x = 899 (left team), 1875 (right team). Item rows start at y = 445 + dy, and dy is 0-1 while
+alive and 11-12 while the local player is dead/spectating (same shift as in Street Brawl; the whole board and
+header move). Layout detection: the header has a solid blue box (x 1600-1640, y 85-105) and an orange box
+(x 1800-1840): both present = normal. Street Brawl's header there is brown. Worked on all 33 + 24 frames.
+
+Text fields, relative to a player's first item cell x, at dy = 0 (add dy):
+
+| field | box (x0, y0, x1, y1) | method that works |
+|---|---|---|
+| souls box ("20k", "3.8k") | +17, 128, +62, 152 | glyph templates. Box colour: blue (yours), orange (enemy), teal (1-2 players per frame; meaning unclear, not simply the top earner), dimmed when dead |
+| player name | -24, 164, +102, 189 | Windows OCR, 274/300 read; one long name never read |
+| hero name (caps) | -24, 189, +102, 212 | Windows OCR + fuzzy match to the 44 hero names |
+| K / D / A | -14, 232, +94, 259 | glyph templates, grouped by fixed x (K < +23, D < +52) |
+| max HP | +12, 322, +92, 349 | glyph templates (heart icon dropped by the gap rule) |
+| bullet / spirit resist % | ~ -5, 351, +95, 375 | not read (small coloured digits; by eye fine) |
+| header: clock | 1640, 10+dy, 1800, 75+dy | Windows OCR |
+| header: team souls | 1580-1715 / 1725-1862, y 60-125 | Windows OCR, several preprocessing variants |
+| header: kills | 1590, 180+dy, 1850, 240+dy | Windows OCR; often covered by an objective progress bar |
+| incoming damage panel | 2940, 300, 3440, 900 | Windows OCR (text), hero `__sm` icons for attacker portraits at x ~3012 |
+| HUD souls in hand / level / items | bottom left, grid top at y 1208/1233/1261 | Windows OCR / icon matcher on 72 px slots |
+| match id ("MATCH: 153174882") | 3200, 1395, 3440, 1420 | Windows OCR, 57/68 frames |
+
+## Item grid in normal mode
+
+- **Agreement with eye: 268/268 cells** on three clean frames (tab_123332_010: 32, tab_125333_047: 108,
+  tab_130015_062: 128), checked with side-by-side sheets (crop | matched reference). Scores 0.54-0.98.
+  One change was needed: Guardian Ward (pale art + ACTIVE pill) scores 0.54-0.56, under the old 0.55 cut, and
+  the "contiguous list" rule then threw away the rest of Paige's column. Cut lowered to 0.50 (background cells
+  scored <= 0.45 in both modes).
+- The grid is 2 wide; up to **6 rows = 12 items** seen (Drifter, Rem, Rat King, Haze at 32 min). The panel grows
+  with the item count. **No flex-slot marker on the scoreboard**: it is just a longer list. Flex slots are visible
+  only in the local HUD: 12 slots (2x6), locked ones show a padlock (3 padlocked slots in both frames checked, 4:06 and 27:45).
+- No "?" tiles: in this match every enemy item was visible on the scoreboard from the start (Street Brawl hid
+  unseen enemy items). Not sure whether that is a mode difference or because they had been seen.
+- Order is tier-sorted, as before (items move when a cheaper item is bought). Sold/upgraded items disappear
+  (Mystic Expansion -> Greater Expansion for Celeste).
+- Failure seen: a hover tooltip over the right team (tab_124439_028) cut every enemy list to 2 items. The
+  timeline builder flags "list shrank by 2+" as [P?] and keeps the previous list.
+- Hero portraits alone: right on 238/300 player-frames; OCR of the hero-name text fixes this (297/300 agree with
+  the per-column majority; the 3 misses are frames where the name text is covered).
+
+## Numbers by glyph templates (read_digits.py)
+
+Windows OCR is good on words and big numbers but returns nothing for most small isolated numbers on the board
+(K/D/A: 2 of 12 read in a test). So the numeric fields use templates cut from frames read by eye: 222 glyph
+images from 3 labelled frames (047, 062, 010). Segmentation: threshold the min RGB channel (white text) or
+inverted luminance (dark text on the orange/teal souls boxes), 4-connected components, merge overlaps, split
+too-wide blobs at the thinnest column, small blob on the baseline = '.'. Reads with a worst-glyph score < 0.5
+are rejected (reported as unreadable).
+
+Accuracy against eye, per field (souls, K/D/A, max HP; 36 per frame):
+- held-out frames (never harvested): tab_124842_040 **36/36**, tab_124057_022 **35/36** (the miss was rejected,
+  not wrong).
+- training frames: 010 35/36, 047 34/36, 062 32/35 (misses on K/D/A over a bright green effect; one 28k read as
+  29k on a dimmed dead player's box).
+- whole match: souls read on 291/300 player-frames, K/D/A 256/300, max HP 300/300. The timeline flags K/D/A that
+  decrease or exceed 40 (one "6/61/12").
+
+## Other text by Windows OCR, against eye
+
+- Clock: 25/25 read, 24 right; 1 misread (27:45 -> 23:45), caught by comparing with capture time (match 0:00 was
+  12:27:18 local).
+- Team souls: 44/50 read; 3 of those are wrong (an icon read as an extra digit: 159k -> "1.0k", 151k -> "1511k",
+  232k -> "2321k"), caught by comparing with the sum of the players' souls.
+- Kills: 18/25; unreadable when the objective bar covers them.
+- HUD souls in hand: 56/60 frames. Fails on bright backgrounds (snow). **When the local player is dead the HUD
+  shows the spectated teammate** (souls, level, items, stats): the timeline identifies whose by matching the HUD
+  items to a scoreboard column (Holliday in 044-047, Victor in 062).
+- Incoming damage panel: present on 15 Tab frames. Attacker portraits 12/12 right on the two panels checked
+  (047, 061). Amounts and total 100%. Source names mostly right ("Sti ky Bomb", "Scrap Grena e"; the red
+  "Killing Blow" stamp garbles its row's name). Modifier % 5/6 on 061. Hit counts poor: 35/78 rows got one, and
+  on 061 two of four were wrong (x12 -> x1, x4 -> x14). The 6 rows never add up to the total: "Show More" hides
+  the rest. Title is "(LAST DEATH)" with the dead player's portrait (Celeste on 047/061).
+
+## Shop frames
+
+Shop detected by a flat beige patch (88,77,63) in the empty part of the panel: 22 of 35 `shop_*` frames.
+What the shop shows (all frames were on the owner's loaded build page): build title ("Paystar Daggers Protest Build
+DAGGERS AMP REVERB!!"), section headers with the author's notes ("The lane", "Break in case of good lane",
+"Lane counterbuys OPTIONAL", "Midgame counterbuys OPTIONAL", "Surprise!!...", "For when it's working...",
+"It's just so funny"), ~36 item tiles with names under them, an **OWNED** banner on bought tiles, an
+**UPGRADE** banner on a tile whose component you own, red-tinted tiles = can't afford now (by eye: tier I tiles stay
+normal at 944 souls, the rest are red), tier badges. **No prices on build tiles** (only in hover tooltips, e.g.
+"Tankbuster"). Souls in hand stay visible in the HUD. Left edge: category tabs (builds star, thumbs, grid,
+weapon, spirit, vitality); "Quick Buy 0 ITEMS" top left; "Build Browser (R)".
+
+Reading the build: **OCR of the names under the tiles works** (25-37 items per frame, fuzzy-matched to the 156
+item names, cut 0.8). The icon matcher was not needed. OWNED: OCR finds the word on only some tiles, so a colour
+test (share of mint pixels in the banner strip, 0.20-0.30) was added; on shop_123424_013 it gives exactly the 5
+owned tiles (eye), on shop_124649_033 8 of 9 (Extra Regen hidden by a "Spotted" popup). Popups and hover
+tooltips hide tiles. Affordability (red tint) is noted by eye only.
+
+## Other things on screen worth using
+
+- **Match id** bottom right on every frame: lets a post-match pull from deadlock-api start without guessing.
+- Per player: level (number in the circle under the portrait), respawn timer (big red number over a greyed
+  portrait), max HP, bullet/spirit resist, investment bars, ability upgrade pips, kill-streak banners.
+- Header: an objective progress bar ("0% ... 36%") that covers the kills, and a small timer under an icon
+  ("3:50" on 062; probably the next objective spawn, unverified).
+- HUD: "N TO NEXT" (souls to next level) and "N HAUNTED SOULS" lines under the souls figure; stat panel
+  (weapon %, spirit, HP); flex-slot padlocks.
+- Minimap bottom right with objectives (not read).
+
+## Biggest problems (normal mode)
+
+1. Occlusion is not detected directly: tooltips, popups, kill-streak banners, the objective bar. Handled only by
+   plausibility rules in the timeline (shrinking item lists, decreasing K/D/A, team souls vs sum, clock vs time).
+2. Short numbers by OCR are flaky (team souls, kills, damage hit counts); the glyph-template approach works but
+   needs templates per font/size (only done for the three per-player fields).
+3. The HUD is not "you" while you are dead (spectating), and nothing on the board says which column is you; the
+   local hero is given by hand (`--local-hero Celeste`).
+4. Geometry is fixed for 3440x1440 (other resolutions untested); the HUD item grid takes one of three y positions.
