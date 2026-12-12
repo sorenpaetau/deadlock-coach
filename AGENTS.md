@@ -143,8 +143,10 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
   a bot challenge (HTTP 403, `cf-mitigated: challenge`). Do not work around it (no browser User-Agent spoofing,
   no challenge solving). Its robots.txt content signals say `search=yes, ai-train=no, use=reference`, and the
   content licence is CC BY-NC-SA 4.0, so wiki text must never go into training data. Treat the wiki as something
-  a person looks up by hand for a specific question; a bulk copy needs the wiki admins' OK (they are the same
-  group that publishes deadlock-data). Hero-ability lists on pages like Dispel Magic are template-driven
+  a person looks up by hand for a specific question. Owner decisions (2026-12-12): we are not asking the wiki
+  admins for anything, and nothing from the wiki is ever trained on (training data is Eternus matches only).
+  The wiki's numbers are uploaded from game files by the open-source `deadlock-wiki/deadbot`, so most of the wiki
+  can be rebuilt from `deadlock-data`; only hand-written interaction lists and notes are wiki-only. Hero-ability lists on pages like Dispel Magic are template-driven
   (`{{AbilityTable|dispelmagic}}`), not in the wikitext.
 - **Game data locally:** `data/deadlock-data/` is a shallow clone of deadlock-data (gitignored). Use
   `$D = "data\deadlock-data\data"` in the commands above on the Windows PC.
@@ -191,4 +193,8 @@ Direct, opinionated answers without hedging. Explain with analogies and step-by-
 is cheap: run it and show real output. Ask before anything hard to reverse.
 The lead agent is the architect/manager: it keeps its own context small and hands reading, scraping and coding to
 subagents (Opus for coding and careful reading, Sonnet for bulk fetching). Say plainly when blocked on the owner.
+**Every agent doing extraction keeps a log** in `logs/` (one markdown file per job, e.g.
+`logs/2026-12-12_mechanics.md`): what it read, the commands / queries / scripts it used to find things, what
+worked, what failed and why, and how long the slow parts took. Written as it goes, not reconstructed at the end.
+These logs are the spec for any pipeline we build later, so the steps must be concrete enough to repeat.
 The owner's main Claude Code setup is on a MacBook; this repo is also worked on from a Windows PC.
