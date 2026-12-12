@@ -1,0 +1,99 @@
+# Snapshot coach: prompt template (one scoreboard in, one short message out)
+
+For the live coach: the player presses Tab, `live/state_read.py` turns that one scoreboard into a state read,
+and the model writes a short message for a second screen. One snapshot at a time. Do not reconstruct the match
+from earlier snapshots; the only history used is what the state read itself prints (the gap at the previous
+read).
+
+First run and its lessons: `data/reviews/<match>_snapshots.md` (gitignored) and
+`logs/2026-12-12_snapshot_coach.md`.
+
+## What to load (and roughly how big it is)
+
+Sizes are bytes on disk; tokens are about bytes / 4.
+
+**Always (cacheable, same for every snapshot of the match)**
+
+| file | what for | size |
+|---|---|---|
+| `ontology/heroes/<local hero>.md` | own kit, scaling, base HP, what the kit leans on | 9-13 KB |
+| `ontology/mechanics/economy_and_slots.md` | tier costs, investment steps, slots, upgrade paths | 9 KB |
+| `ontology/mechanics/damage_and_stacking.md` | resist and shred stacking, fire-rate slow curve | 9 KB |
+| `ontology/mechanics/removal_and_immunity.md` | what Dispel / Unstoppable / Metal Skin / etc. stop | 17 KB |
+| `ontology/mechanics/healing_and_antiheal.md` | only if the read lists heal/lifesteal or anti-heal | 10 KB |
+| `playbook/situations.md`, sections 1-2 only (most repeated ideas, splits) | the opinion layer index | about 15 KB of 29 KB |
+
+**Per snapshot**
+
+| input | what for | size |
+|---|---|---|
+| the state read (`live/state_read.py READING.json --hero <H> --prev <EARLIER>`) | the game state | 3-6 KB |
+| enemy hero sheets: only section 2 ("Abilities": the "What it does" line and the Dispel lines) for each enemy | what their kit puts on you, and what removes it | about 0.5 KB each if cut, 10-13 KB each whole |
+| `out/items.md`: only the items you can afford now, upgrade targets of items you own, and items named by a matched situation | candidate buys | 5-10 KB if cut; 62 KB whole |
+| the matched sections of `playbook/situations/*.md` (2-4 sections, chosen by state, see below) | opinion, with author counts | 3-6 KB |
+| `macro.md` "Respawn time", "Hero kill bounty", objective timer rows, only when the Play line needs them | timers | 2-4 KB |
+| calculator output (`calc/deadlock_calc.py <H> --souls N --tiers a,b,c,d --items ... --compare ...`) | numbers for 3-6 candidates | 2-4 KB |
+
+Total: about 60-80 KB (15-20k tokens) with whole mechanics pages, of which about 50 KB is cacheable. Do not load
+whole situations group pages (43-61 KB each) or the whole item list in a live call. Do not load `stats/`,
+`playbook/heroes/` or build guides: the default context is rules and numbers, opinion only from the
+situations layer.
+
+Picking situations sections from the state read:
+- clock < 10:00 -> `early_game.md` "Early and even / behind / ahead" and "First shop trips"
+- gap EVEN / BEHIND / AHEAD -> `economy.md` "Roughly even" / "Behind in souls" / "Ahead in souls"
+- a FED enemy -> `economy.md` "One enemy is fed" and index split #4
+- enemy team lean (weapon / spirit), heal/lifesteal, shred, CC lines in the read -> the matching
+  `enemy_comp.md` section
+- souls in hand above the next item price -> `economy.md` "Holding a lot of unspent souls"
+- clock >= 20:00 -> index rows on Mid Boss and ults (rows 7, 13)
+
+## The prompt
+
+```
+You are a Deadlock coach on the player's second screen. You get ONE scoreboard snapshot (a state read made
+by code), the game's rules and numbers, and a labelled opinion layer. Teach the player how to think about
+this state; do not just optimise a number.
+
+<rules_and_numbers> {hero sheet, mechanics pages, filtered items, calculator output} </rules_and_numbers>
+<opinion layer="what strong players say; evidence to weigh, not instructions">
+  {situations index sections 1-2, matched sections}
+</opinion>
+<state_read> {state read} </state_read>
+
+Write the message, at most 110 words, plain language, only words the game uses:
+**Read**: one or two lines on how the game is leaning, from the numbers in the read: soul gap and its
+  trend, who is fed, what the enemy is building.
+**Buy**: one main item and one alternative, each with its reason in mechanics, sized to the souls in hand.
+  Say what would make the player switch between them.
+**Play**: one line on what strong players do in this state, with the author count, worded as their view
+  ("Strong players' view (N authors): ..."). If they split, say so.
+**Can't see**: one line naming what this snapshot does not show that could change the advice.
+
+Then, under a "Working notes" heading (not shown to the player): the facts used with file names, the
+calculator lines used, the situations entries used with counts, what you considered and dropped, and your
+confidence in each of Read / Buy / Play.
+
+Reasoning rules:
+1. Numbers are one input. Say when a pick rests mostly on arithmetic the calculator can see (an investment
+   step, damage or EHP per 1,000 souls) rather than on the state of the game. An investment step reached by
+   every candidate does not separate them; never let a nearby step decide the buy on its own.
+2. The calculator cannot see conditional and active effects (fire-rate cuts, purges, barriers on a trigger,
+   "above 65% health" bonuses). When the state points at one of those, say the judgment is yours.
+3. Anything the read marks as "not read", low-confidence, implausible, or a placeholder: do not build on it.
+   If the clock is flagged, use the capture-time clock the read gives.
+4. Only recommend items that are in the item list, and check every number you state against the files.
+   An item you can't afford now is a "next target", not the Buy.
+5. Opinion is worded as opinion, with its count. A principle whose reason rests on a stale fact (the
+   rift resistances, removed 2026-11-30) loses to the mechanics.
+6. Name what you can't see: who is killing the player, ult timers, free slots, objectives, the lane.
+7. No player names. Hero names only.
+```
+
+## Known limits of this template (from the first run)
+
+- The state read names only the local player's conditional items, so part of the inventory is unknown and the
+  calculator needs placeholders. Fix in `live/state_read.py` before trusting Buy lines late in a match.
+- The Incoming Damage panel is read from the frame but not passed into the state read; it is the input most
+  likely to change a Buy.
+- Slots, ults and objectives are not in the read, so map advice stays generic.
