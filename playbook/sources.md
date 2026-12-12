@@ -45,7 +45,7 @@ Found by web search only. Nothing below has been fetched or read. "Rank" is only
 ### YouTube
 1. "An Eternus' Guide to \"Optional\" Items" (HERESY), 2026-09-11. https://www.youtube.com/watch?v=YinpOpNjpLg
    Per-item breakdown of the optional items in every top build (Dispel Magic, Counterspell, Metal Skin, Unstoppable, Knockdown...) with chapters. Rank: Eternus per title.
-2. "An Eternus Guide to Counter Buying" (GuyWitaMustache), date not shown in the result (listed as new, around early Dec 2026). https://www.youtube.com/watch?v=KX5pU9tOuwQ
+2. "An Eternus Guide to Counter Buying" (GuyWitaMustache), 2026-10-23. https://www.youtube.com/watch?v=KX5pU9tOuwQ
    A second top-rank take on counter-buying to compare against `counter-video`. Rank: Eternus per title.
 3. "An e6's guide to counterbuying versus each character" (AShires), 2026-07-16. https://www.youtube.com/watch?v=Re9kWOCJXMY
    Hero-by-hero counter-buy list from an Eternus 6 player; good source for hero-specific counters. 511K views.
@@ -63,9 +63,9 @@ Found by web search only. Nothing below has been fetched or read. "Rank" is only
    Comments mention Eternus and Ascendant players saying counter-buying matters more than building from scratch.
 9. "what can I do vs massive heals and tankiness?", 2026-12-08. https://www.reddit.com/r/DeadlockTheGame/comments/1yg2vzp
    Current anti-heal item list (Healbane, Toxic Bullets, Decay, Inhibitor) and numbers, to check against our anti-heal section.
-10. "A lot of the solutions to your problems is in the Macro and not Counter-buys.", 2026-11-06. https://www.reddit.com/r/DeadlockTheGame/comments/1yemlsy
+10. "A lot of the solutions to your problems is in the Macro and not Counter-buys.", 2026-12-06. https://www.reddit.com/r/DeadlockTheGame/comments/1yemlsy
     A counterpoint on over-counter-buying (slot 1-2 counters, keep damage spikes).
-11. "How to counter High souls players", 2026-11-03. https://www.reddit.com/r/DeadlockTheGame/comments/1ybs84q
+11. "How to counter High souls players", 2026-12-03. https://www.reddit.com/r/DeadlockTheGame/comments/1ybs84q
     Short thread on counter-buying against a fed player.
 12. "[Hero Counter Series #03] How do you actually play against Celeste?", 2026-09-27. https://www.reddit.com/r/DeadlockTheGame/comments/1wrjxdn
     Item and laning counters in the comments, including Dispel Magic vs Celeste; same series also covers Bebop and Wraith.
