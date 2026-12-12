@@ -2,7 +2,7 @@
   "updated": "2026-12-12 15:25",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
   "running": [
-    {"title": "Coach test: one snapshot in, a short suggestion out", "detail": "Four moments of your match (about 7, 13, 20 and 29 minutes), each answered from the state read, the rules and the situations pages only. Output data/reviews/153174882_snapshots.md and coach/snapshot_prompt.md"},
+    {"title": "Live loop", "detail": "Press Tab in a match, read a short suggestion on a second screen: a watcher script plus a Live tab in this hub. Built and tested without a model call; the real call needs your Anthropic API key. Output live/coach_live.py"},
     {"title": "Folding the 70 newest sources into the situations pages", "detail": "Coaching sessions, VOD reviews, playing from behind and ahead. Also marks advice that the 2026-11-30 rift change made stale"},
     {"title": "Structured ontology (Codex)", "detail": "A second model is building entities, relations and rules from the game files in ontology/structured/. Notes between the two agents are on GitHub issue 1"},
     {"title": "Match record from deadlock-api", "detail": "Not available yet (Steam busy). A background check runs every 10 minutes until about 17:30"}
