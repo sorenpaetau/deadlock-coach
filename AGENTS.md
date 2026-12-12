@@ -110,7 +110,8 @@ data_tools/    fetch_matches.py  pull ranked matches from deadlock-api (stdlib o
 coach/         render_state.py   Overwolf-shaped snapshot -> compact text block for the LLM
                scenario.json     mock 16-minute game state (Rat King vs spirit/stun comp)
                rationale_prompt.md prompt template for Claude-as-labeler (structured claims)
-sources/       2 YouTube transcripts (Eternus itemization guide, counter-buying guide) + 1 Reddit thread
+sources/       (moved out of git 2026-12-12) raw transcripts, threads and guides now live in data/sources/ (gitignored),
+               indexed in playbook/sources_fetched.md and playbook/sources_index.md
 out/           generated snapshot: items.md, heroes/*.md, graph.json, sample_examples.jsonl,
                rationales.json, build_adherence.json, state_bundle.txt, sizes.txt
 data/          raw API pulls (gitignored): sample_matches.json = 25 Eternus ranked matches from 2026-12-12
@@ -186,7 +187,12 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
   a bot challenge (HTTP 403, `cf-mitigated: challenge`). Do not work around it (no browser User-Agent spoofing,
   no challenge solving). Its robots.txt content signals say `search=yes, ai-train=no, use=reference`, and the
   content licence is CC BY-NC-SA 4.0, so wiki text must never go into training data. Treat the wiki as something
-  a person looks up by hand for a specific question. Owner decisions (2026-12-12): we are not asking the wiki
+  a person looks up by hand for a specific question.
+  **Update 2026-12-12 (owner: "I think we should be using the wiki"):** the wiki loads normally, with no bot
+  check, in the desktop app's browser pane. So an agent may read specific pages there, one at a time, for
+  specific open questions, and write the findings paraphrased and cited (`[wiki]`) in
+  `ontology/mechanics/wiki_lookups.md`. Still no scripted requests, no bulk copy, no interacting with a bot
+  check if one appears, and nothing from the wiki in training data. Owner decisions (2026-12-12): we are not asking the wiki
   admins for anything, and nothing from the wiki is ever trained on (training data is Eternus matches only).
   The wiki's numbers are uploaded from game files by the open-source `deadlock-wiki/deadbot`, so most of the wiki
   can be rebuilt from `deadlock-data`; only hand-written interaction lists and notes are wiki-only. Hero-ability lists on pages like Dispel Magic are template-driven
