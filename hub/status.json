@@ -5,7 +5,7 @@
     {"title": "Live loop", "detail": "Press Tab in a match, read a short suggestion on a second screen: a watcher script plus a Live tab in this hub. Built and tested without a model call; the real call needs your Anthropic API key. Output live/coach_live.py"},
     {"title": "Folding the 70 newest sources into the situations pages", "detail": "Coaching sessions, VOD reviews, playing from behind and ahead. Also marks advice that the 2026-11-30 rift change made stale"},
     {"title": "Structured ontology (Codex)", "detail": "A second model is building entities, relations and rules from the game files in ontology/structured/. Notes between the two agents are on GitHub issue 1"},
-    {"title": "Match record from deadlock-api", "detail": "Not available yet (Steam busy). A background check runs every 10 minutes until about 17:30"}
+    {"title": "Review of your match from the record", "detail": "The full record arrived from deadlock-api at 15:17. Computing the facts, checking the screen reader against the record, and writing the post-match review. Output data/reviews/153174882_review.md"}
   ],
   "next": [
     {"title": "Fold in the 70 newest sources", "detail": "Coaching sessions, VOD reviews, playing from behind and ahead: into the situations page once its first pass is done"},

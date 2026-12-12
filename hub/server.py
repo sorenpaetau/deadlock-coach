@@ -5,12 +5,14 @@ current with no build step. Standard library only.
 
     python hub/server.py                 # http://127.0.0.1:8765/
     python hub/server.py --port 8799
+    python hub/server.py --lan           # also reachable from other devices on the local network
 
 Safety rules (enforced in allowed()):
   * only paths inside the repo; .git is never served;
   * from the gitignored data/ folder only data/reviews/*.md, data/screens/readings/timeline.md and
     images under data/icons/ (other files there contain other players' names);
-  * GET and HEAD only, bound to 127.0.0.1.
+  * GET and HEAD only, bound to 127.0.0.1 (``--lan`` binds all interfaces; opt-in, off by default);
+  * /api/live reads exactly one file, data/live/latest.json (written by live/coach_live.py).
 """
 import argparse
 import json
@@ -310,6 +312,25 @@ def graph_data():
         return body
 
 
+# ------------------------------------------------------------------ live coach (live/coach_live.py)
+LIVE_FILE = os.path.join(ROOT, "data", "live", "latest.json")
+
+
+def live_latest():
+    """data/live/latest.json as written by live/coach_live.py (hero names only, no player names), or idle.
+
+    Only this one fixed file is read; the rest of data/live/ stays unserved."""
+    try:
+        with open(LIVE_FILE, encoding="utf-8") as f:
+            obj = json.load(f)
+    except FileNotFoundError:
+        return {"status": "idle", "note": "no live message yet (start live/coach_live.py)"}
+    except (OSError, ValueError) as e:  # caught mid-write: the page keeps its last copy
+        return {"status": "unavailable", "note": f"latest.json not readable right now: {type(e).__name__}"}
+    obj["server_time"] = time.time()
+    return obj
+
+
 # ------------------------------------------------------------------ HTTP
 class Handler(BaseHTTPRequestHandler):
     server_version = "deadlock-hub/1"
@@ -371,6 +392,8 @@ class Handler(BaseHTTPRequestHandler):
                                    "text": read_text(rel_of(full))}, head)
         if path == "/api/graph":
             return self.send_json(graph_data(), head)
+        if path == "/api/live":
+            return self.send_json(live_latest(), head)
         if path.startswith("/api/"):
             return self.send(404, "unknown endpoint", head=head)
         full = allowed(path)
@@ -394,11 +417,17 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--lan", action="store_true",
+                    help="bind to all interfaces so another device on the local network can open the hub")
     args = ap.parse_args()
     mimetypes.add_type("application/javascript", ".js")
     mimetypes.add_type("text/css", ".css")
-    srv = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    host = "0.0.0.0" if args.lan else "127.0.0.1"
+    srv = ThreadingHTTPServer((host, args.port), Handler)
     print(f"deadlock-coach hub: http://127.0.0.1:{args.port}/  (repo {ROOT}; Ctrl+C to stop)", flush=True)
+    if args.lan:
+        print(f"--lan: listening on all interfaces (port {args.port}); the read-only hub is now visible to the "
+              "local network.", flush=True)
     try:
         srv.serve_forever()
     except KeyboardInterrupt:

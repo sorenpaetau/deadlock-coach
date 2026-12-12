@@ -20,7 +20,8 @@ function route() {
   const h = location.hash.replace(/^#\/?/, "");
   const [view, ...rest] = h.split("/");
   document.querySelectorAll(".tabs a").forEach(a => a.classList.toggle("on", a.dataset.view === (view || "tracker")));
-  const go = { reader: viewReader, graphs: viewGraphs }[view] || viewTracker;
+  stopLive();
+  const go = { reader: viewReader, graphs: viewGraphs, live: viewLive }[view] || viewTracker;
   go(rest.join("/")).catch(err => {
     $app.innerHTML = `<div class="frame"><h3>Something went wrong</h3><pre>${esc(err.stack || err)}</pre></div>`;
   });
@@ -777,4 +778,92 @@ function showNode(id) {
     (rels.length > LIM ? `<div class="note">… ${rels.length - LIM} more; see the full explorer.</div>` : "");
   side.scrollTop = 0;
   if (window.innerWidth <= 1200) side.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+/* ====================================================================== live (live/coach_live.py -> /api/live) */
+let liveTimer = null, liveTick = null, liveLast = null, liveFetchedAt = 0;
+function stopLive() {
+  if (liveTimer) clearInterval(liveTimer);
+  if (liveTick) clearInterval(liveTick);
+  liveTimer = liveTick = null; liveLast = null;
+}
+const liveInline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>");
+function liveAgo(d) {
+  if (!d || !d.published_ts || !d.server_time) return "";
+  const s = Math.max(0, Math.round(d.server_time - d.published_ts + (Date.now() - liveFetchedAt) / 1000));
+  return s < 90 ? `${s} s ago` : s < 5400 ? `${Math.round(s / 60)} min ago` : `${Math.round(s / 3600)} h ago`;
+}
+function liveRender(d) {
+  const box = document.getElementById("live");
+  if (!box) return stopLive();
+  const st = d.status || "idle";
+  if (st === "idle" || st === "unavailable") {
+    box.innerHTML = `<div class="frame live-idle"><div class="live-idle-big">Waiting for a Tab press</div>
+      <div class="muted">${esc(d.note || "")}</div>
+      <div class="muted">Start the capture and <code>live/coach_live.py</code>; see <a href="${readerHref("live/README.md")}">live/README.md</a>.</div></div>`;
+    return;
+  }
+  const parts = d.parts || {};
+  const P = [["read", "Read"], ["buy", "Buy"], ["play", "Play"], ["cant_see", "Can't see"]];
+  const have = P.some(([k]) => parts[k]);
+  let body;
+  if (st === "dry_run") {
+    const z = d.prompt_size || {};
+    body = `<div class="live-note">No model call (dry run). The state read below is what the model would get, with
+      ~${(z.system_tokens_est || 0).toLocaleString()} tokens of rules and items (cached),
+      ~${(z.hero_sheets_tokens_est || 0).toLocaleString()} tokens of hero sheets (cached for the match) and
+      ~${(z.state_tokens_est || 0).toLocaleString()} tokens of state read.</div>`;
+  } else if (st === "error" || st === "refused") {
+    body = `<div class="live-note live-err">${esc(d.error || st)}</div>`;
+  } else if (have) {
+    body = `<div class="live-parts">${P.map(([k, label]) => parts[k] ? `<div class="live-part live-${k}">
+      <div class="live-label">${label}</div><div class="live-text">${liveInline(parts[k])}</div></div>` : "").join("")}</div>`;
+  } else {
+    body = `<div class="live-parts"><div class="live-part"><div class="live-text">${liveInline(d.message || "(empty message)")}</div></div></div>`;
+  }
+  const T = d.timings || {}, u = d.usage || {};
+  const meta = [
+    d.model ? esc(d.served_by && d.served_by !== d.model ? `${d.model} -> ${d.served_by}` : d.model) : "",
+    T.model_s ? `model ${T.model_s} s` : "",
+    T.total_s != null ? `total ${T.total_s} s` : "",
+    T.frame_to_publish_s != null ? `frame to screen ${T.frame_to_publish_s} s` : "",
+    u.output_tokens != null ? `${(u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0)} in / ${u.output_tokens} out` : "",
+    d.cost_usd_est != null ? `~$${d.cost_usd_est}` : "",
+    d.skipped_frames ? `${d.skipped_frames} older frame(s) skipped` : "",
+  ].filter(Boolean).join(" · ");
+  const warn = (d.warnings || []).length;
+  const keepOpen = document.querySelector("#live details.live-state")?.open ? " open" : "";
+  box.innerHTML = `<div class="frame live-card live-${esc(st)}">
+      <div class="live-head">
+        <span class="live-clock">${esc(d.clock || "--:--")}</span>
+        <span class="live-ago" id="live-ago">${esc(liveAgo(d))}</span>
+        ${d.dry_run ? `<span class="live-badge">dry run</span>` : ""}
+        ${st === "error" ? `<span class="live-badge bad">error</span>` : st === "refused" ? `<span class="live-badge bad">declined</span>` : ""}
+        <span class="live-hero">${esc(d.hero || "")}</span>
+      </div>
+      ${body}
+      <div class="live-meta">${meta}</div>
+    </div>
+    ${d.state_read ? `<details class="frame live-state"${keepOpen}><summary>State read${warn ? ` · ${warn} reading flag${warn > 1 ? "s" : ""}` : ""} · ${esc(d.frame || "")}</summary><pre>${esc(d.state_read)}</pre></details>` : ""}`;
+}
+async function livePoll() {
+  let d;
+  try { d = await api("/api/live"); } catch (e) {
+    const a = document.getElementById("live-ago");
+    if (a) a.textContent = "hub not reachable";
+    return;
+  }
+  if (d.status === "unavailable" && liveLast) return;        // caught mid-write: keep the last copy
+  liveFetchedAt = Date.now();
+  const key = d.published_ts + "|" + d.status;
+  if (!liveLast || liveLast.key !== key) liveRender(d);
+  liveLast = { key, d };
+  const a = document.getElementById("live-ago");
+  if (a) a.textContent = liveAgo(d);
+}
+async function viewLive() {
+  $app.innerHTML = `${sectionTitle("Live coach", "one Tab press in, one short message out · refreshes every 2 s")}<div id="live"></div>`;
+  await livePoll();
+  liveTimer = setInterval(livePoll, 2000);
+  liveTick = setInterval(() => { const a = document.getElementById("live-ago"); if (a && liveLast) a.textContent = liveAgo(liveLast.d); }, 1000);
 }
