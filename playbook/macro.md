@@ -718,3 +718,349 @@ other writers.
 - "Blue Walker is the most important" ([think-eternus-heresy]) has a reason (backdoor threat) but no map fact we hold
   that sets blue apart.
 - Paz's later "macro guide from 8 minutes on" was not out at fetch time.
+
+---
+
+# v2b additions: Deadlock Bible written guides (2026-11-30)
+
+Appended 2026-12-12. Five short written guides from deadlockbible.com: [bible-laning], [bible-souls],
+[bible-objectives], [bible-teamfights], [bible-waves]. All are by an unnamed "editorial team", dated 2026-11-30 (after
+the 2026-11-26 patch), rank not stated, and aimed at beginners to intermediates. They are short and general, so most
+entries restate ideas already above; each entry says which existing entry it agrees or disagrees with. The entries
+above this section are unchanged.
+
+## Concepts (additions)
+
+- **Guardian**: the first tower in each lane; **Walker** the second; then a pair of **Base Guardians**, then two
+  **Shrines**, then the **Patron** (the base core).
+- **Holding a wave**: only last-hitting, never damaging the wave otherwise, so the meeting point drifts toward your
+  Guardian. Different from a **freeze** above (letting the enemy wave kill yours while the enemy is away).
+- **Crash**: let your wave walk into the enemy Guardian (same meaning as above).
+- **Haunted / unsecured souls**: souls from camps, crates and Sinner's Sacrifice that you lose on death until they
+  secure; shown as a separate number on the HUD (per [bible-souls]).
+- **Investment bonus**: extra stats for souls spent in one item category (see `economy_and_slots.md`).
+- **Component**: a cheaper item that a higher-tier item upgrades from.
+- **Rejuvenator**: the reward crystal from the Mid-Boss.
+
+## Laning (Bible)
+
+### Secure your orbs and deny theirs; a deny can beat a poke
+- **Claim**: Shoot the orb above each trooper you last-hit; shoot the orb of your own trooper killed by the enemy hero
+  to deny it. Track which orbs the enemy is aiming at and contest them.
+- **Reason**: Every deny is souls the enemy does not get; a clean deny is often worth more than chip damage.
+- **Applies when / does not apply when**: Always in lane. Agrees with "Waves: 4 troopers, secure every orb" above.
+- **Checkable facts**:
+  - half the bounty flies up as an orb that can be secured or denied: matches (`macro.md`, instant gold ratio 0.5).
+  - the denier gets the full orb: matches (`citadel_deny_denier_percentage` 1, meaning [inferred]).
+  - "your teammate gets a share either way": matches in part (nearby teammates share the bounty, 1.00 / 0.54 / ... by
+    count; the ground half goes to the own team) [inferred].
+- **Source**: [bible-laning] Deadlock Bible editorial team, 2026-11-30, rank not stated.
+
+### Respect the Guardian; dive only when your wave is ahead
+- **Claim**: Early on, trade inside your own Guardian's range and back off outside theirs; never chase a low enemy under
+  their Guardian in the first minutes. A tower dive works only when your wave is ahead and walking with you.
+- **Reason**: The Guardian out-damages any hero early; troopers next to you take its shots instead of you.
+- **Applies when / does not apply when**: First minutes of lane. Agrees with "Use a lane lead to end the lane" above
+  (dive only when you can kill fast).
+- **Checkable facts**:
+  - Guardian damage vs players: in our pages (`PlayerDPS` 116; Guardian resist +50% at 0:00 falling to −50% by 12:00,
+    patch text), which supports "strongest early"; a direct comparison with every hero's DPS is not in our pages.
+  - Guardians prefer troopers over heroes as targets: not in our pages.
+- **Source**: [bible-laning].
+
+### Trade when they step up, and after their escape is spent
+- **Claim**: Use your cheapest ability when the enemy steps forward to last-hit, then back off before they answer.
+  Commit only after their dash or escape is used. Heavy melee punishes anyone too close; a parry stuns a melee attacker.
+  Early regen items (Extra Regen, Healing Rite) make every trade cheaper.
+- **Reason**: A trade is good when you deal more than you take; a target busy last-hitting or without an escape cannot
+  answer.
+- **Applies when / does not apply when**: In lane. Agrees with "Trading: use cover, and trade into cooldown windows"
+  and "Force out escape cooldowns, then punish" above.
+- **Checkable facts**:
+  - parry stuns the attacker: matches [inferred] (`effects.md`, `CitadelParriedStun`).
+  - Extra Regen: Vitality T1, 800, Health Regen 2.5 (+1.5 out of combat): matches as an early regen item (`out/items.md`).
+  - Healing Rite: Vitality T1, 800, 300 HP regen over 20 s, dispelled by enemy damage, 70 s cooldown: matches; note it
+    breaks when you take hero damage, so it heals between trades, not during them.
+- **Source**: [bible-laning].
+
+### Farm camps and breakables after the shove, never instead of it
+- **Claim**: Crates, statues and the camps between lanes are free souls when your wave is safe. Take them after you
+  shove the wave.
+- **Reason**: Leaving a live wave costs its souls (see the "Crash before you leave" entry below).
+- **Applies when / does not apply when**: Agrees with "Shove the wave, then do something" above.
+- **Checkable facts**: crates drop 18 + 2/min with a 60% chance, first spawn 3:00; tier-1 camps 43 souls from 2:00:
+  in our pages (`macro.md`), not quoted by the source.
+- **Source**: [bible-laning].
+
+### When to leave lane
+- **Claim**: Leave when your wave has crashed into their Guardian, when a teammate is about to die and you can arrive
+  in time, or when an objective is about to spawn. Stay if you would arrive after the fight, or if leaving hands a full
+  wave to your undefended Guardian.
+- **Reason**: A rotation pays only if it changes the fight; a lost wave and Guardian HP are the price of leaving.
+- **Applies when / does not apply when**: Lane phase. Agrees with "Leave a lone side lane when a fight starts elsewhere"
+  and "Losing the lane: buy time, never die for a lost Guardian" above.
+- **Checkable facts**: Urn warning 30 s; rift world effect 60 s and announcement 20 s before spawn: in our pages
+  (`macro.md`), the timing cues for "about to spawn".
+- **Source**: [bible-laning].
+
+## Souls and the shop (Bible)
+
+### Spending in one category pays an investment bonus
+- **Claim**: Souls spent on Weapon items add weapon damage, on Vitality items health, on Spirit items spirit power.
+- **Reason**: The game rewards committing to a category, on top of the items' own stats.
+- **Applies when / does not apply when**: Always. Gives no numbers; the big step is at 4,800 (see the 4.8K entries in
+  `itemization.md` and the hero pages).
+- **Checkable facts**: investment bonus per category: matches (`economy_and_slots.md`: e.g. 4,800 spent gives
+  Weapon 46 / Vitality 38 / Spirit 38; units [inferred]: % weapon damage, % base HP, flat spirit power).
+- **Source**: [bible-souls] Deadlock Bible editorial team, 2026-11-30, rank not stated.
+
+### Tier I wins lanes, Tier III is the mid-game spike, Tier IV comes late
+- **Claim**: Tier I items are the best value per soul and decide most lanes; Tier III is the mid-game power spike;
+  Tier IV usually comes after about 20 minutes.
+- **Reason**: (value per soul) stated, not shown.
+- **Applies when / does not apply when**: General. Agrees with "Reset when HP and gold line up" above (3,200 as the
+  threshold worth resetting for).
+- **Checkable facts**:
+  - costs 800 / 1,600 / 3,200 / 6,400: matches (`economy_and_slots.md`).
+  - "best value per soul": not in our pages (no per-soul value is computed).
+  - "Tier IV after ~20 min": not in our pages.
+- **Source**: [bible-souls].
+
+### Buy the component first
+- **Claim**: When an expensive item upgrades a cheaper one, buy the cheaper component first.
+- **Reason**: You get part of the stats now instead of saving for one big purchase.
+- **Applies when / does not apply when**: General.
+- **Checkable facts**: upgrades consume the component and you pay the difference: matches [inferred]
+  (`economy_and_slots.md`); upgrade paths listed there (e.g. Debuff Reducer → Unstoppable, Grit → Spirit Shielding).
+- **Source**: [bible-souls].
+
+### Read pick rate and win rate together (behaviour layer, weigh lightly)
+- **Claim**: On a build page, high pick + high win marks a core item; high win + low pick marks a situational counter
+  worth learning.
+- **Reason**: A rarely bought item with a high win rate may be winning in the specific games where it is right.
+- **Applies when / does not apply when**: The site's own stats, all ranks. Does not apply as a rule: a low-pick,
+  high-win item can just be selection bias (the Haze page notes Spellslinger at 70% win on 1.3% pick,
+  [heroes/haze.md](heroes/haze.md)). AGENTS.md treats such stats as evidence, not the brain.
+- **Checkable facts**: none.
+- **Source**: [bible-souls].
+
+### Counter-build by damage type and by threat
+- **Claim**: Against heavy healing buy anti-heal: Healbane if you deal spirit damage, Toxic Bullets if you deal gun
+  damage. Against repeated crowd control: Debuff Reducer, later Unstoppable. Against burst casters: Spirit Shielding and
+  Spirit Resilience. Against gunners: Weapon Shielding and Bullet Resilience.
+- **Reason**: Each item answers one kind of threat, and the anti-heal items are triggered by your own damage type.
+- **Applies when / does not apply when**: When one threat dominates. Agrees in spirit with `counter_buying.md`; the
+  "Counter-buying vs macro" disagreement above still applies (do not let counters delay your own spikes).
+- **Checkable facts**:
+  - Healbane applies −35% healing through your spirit damage (Vitality T2, 1,600): matches (`out/items.md`).
+  - Toxic Bullets applies a bleed and −40% incoming healing through bullets (Weapon T3, 3,200): matches.
+  - Debuff Reducer shortens negative effects and upgrades into Unstoppable: matches (Vitality T2; Unstoppable Vitality
+    T4, immune to stun, silence, sleep, root, disarm).
+  - Spirit Shielding / Weapon Shielding: barrier after heavy spirit / weapon damage (Vitality T2, from Grit): matches.
+  - Spirit Resilience 30% spirit resist (+15% below half HP), Bullet Resilience 35% bullet resist (+15% below half
+    HP), both Vitality T3: matches.
+- **Source**: [bible-souls].
+
+### Haunted souls: secure them or spend them before a risky fight
+- **Claim**: Souls from camps, crates and Sinner's are unsecured: they count toward your total and boons at once but are
+  lost if you die before they secure. They secure on their own over time (the guide gives 0.5% of the remainder per
+  second plus a flat amount starting at 1.6/s). Die holding at least 50 + 5 per minute and they drop as a Soul Bag that
+  anyone can take with a heavy melee within three minutes; below that they vanish. The shop spends secured souls first,
+  then unsecured; items cannot be lost, so shop after a big farm before a risky fight.
+- **Reason**: Turning bag souls into items removes the risk of feeding the enemy.
+- **Applies when / does not apply when**: After jungling. Agrees with "Spend souls before you fight, and never take a
+  bag into a fight" above, and adds the mechanism.
+- **Checkable facts**:
+  - securing over time anywhere: matches (`macro.md`, `citadel_secure_souls_only_at_soul_dealer` False).
+  - rate "0.5% + 1.6/s": differs in part (file: 0.401% of remaining + 1.28 flat, +0.08/min; patch 2025-12-16 text says
+    0.5% + 1.6, then +7% on 2026-11-29; per-second unit [unknown]). The guide repeats the patch-note wording.
+  - bag threshold 50 + 5/min (100 at 10:00, 150 at 20:00), heavy melee to claim, 180 s: matches.
+  - "either team can claim the bag": not in our pages.
+  - shop spends secured souls first: not in our pages.
+  - counts toward boons at once: not in our pages.
+- **Source**: [bible-souls].
+
+### Take the enemy's bag, and catch junglers on the way back
+- **Claim**: After a won fight, heavy-melee the enemy Soul Bag before they walk back for it; take it yourself if you
+  need the souls more than your teammate. Catch junglers on their way back from a camp.
+- **Reason**: That is when they carry the most unsecured souls.
+- **Applies when / does not apply when**: The bag only exists above the threshold (see above).
+- **Checkable facts**: bag claimed by heavy melee, lasts 180 s: matches.
+- **Source**: [bible-souls].
+
+## Objectives (Bible)
+
+### Start one wave early: shove the neighbouring lanes, arrive together
+- **Claim**: Shove the lanes next to an objective, arrive as a group, and start while your troopers are absorbing its
+  damage. The team that sets up first usually takes it for free.
+- **Reason**: Your wave tanks the structure and the shoved lanes keep enemies busy.
+- **Applies when / does not apply when**: Every objective. Agrees with "Before a rift, take blue wave priority" and
+  "Base sieges need a wave" above.
+- **Checkable facts**: Base Guardians, Shrines and Patron take 65% less player damage and regenerate while no attacking
+  troopers are within 40 m (backdoor protection): matches, a second reason to bring the wave (`macro.md`).
+- **Source**: [bible-objectives] Deadlock Bible editorial team, 2026-11-30, rank not stated.
+
+### Guardians are easy, Walkers fight back: wave first, then spread out
+- **Claim**: A Guardian falls to a pushed wave plus one or two heroes. Walkers are much tougher and fight back: never
+  hit one without your wave, kill the enemy wave first, and spread out so its attacks cannot hit everyone.
+- **Reason**: The Walker's attacks hit areas; your wave soaks hits and blocks backdoor rules.
+- **Applies when / does not apply when**: Mid game.
+- **Checkable facts**:
+  - Guardian 5,500 HP, 10% bullet resist; Walker 6,000 / 9,000 / 12,000 HP, 35% bullet resist, bullet resist up to
+    100% vs attackers 30.5-50.8 m away: matches "much tougher" (`macro.md`).
+  - Walker area attacks (stomp 350 + 15% max HP with a 2 s stun; rockets 6 × 200 in 5 m): matches the reason to spread.
+  - Walker gains extra resist with more nearby enemies (+0/0/0/20/30/40/50%, i.e. +20% at about 3 up to +50% at 6
+    [inferred indexing]): in our pages; this argues against crowding it with
+    heroes, which fits the "spread out" advice [inferred].
+- **Source**: [bible-objectives].
+
+### Two Walkers down is the mid-game spike; group after the first
+- **Claim**: Taking two Walkers is the classic mid-game spike; group up after the first.
+- **Reason**: not given beyond "spike".
+- **Applies when / does not apply when**: Mid game.
+- **Checkable facts**: each Walker pays 3,675 souls (40% to nearby heroes, 60% shared) and unlocks a flex slot:
+  matches (`macro.md`, `economy_and_slots.md`); supports the spike, not quoted by the source.
+- **Source**: [bible-objectives].
+
+### Take one Shrine, reset, come back for the second
+- **Claim**: Both Shrines must fall before the Patron can be damaged. Teams often win by taking one Shrine, resetting,
+  and returning at full health for the second rather than forcing both at once.
+- **Reason**: A full-health return beats a drawn-out siege on low health.
+- **Applies when / does not apply when**: Late game sieges.
+- **Checkable facts**:
+  - two Shrines, then the Patron; Shrines invulnerable until a pair of Base Guardians falls: matches (`macro.md`).
+  - Shrine 5,000 HP first, 10,000 second; a Shrine kill turns that lane's troopers into super troopers: in our pages;
+    supports resetting (the second is twice as hard, and the first already strengthens your waves).
+- **Source**: [bible-objectives].
+
+### Mid-Boss after a won fight or when enemies are seen far away
+- **Claim**: Take the Mid-Boss after a won fight or when enemies show far away; starting it with the enemy alive and
+  near invites a fight on their terms. The guide says the Rejuvenator gives faster respawns and stronger troopers.
+- **Reason**: The boss takes time and the enemy can contest it.
+- **Applies when / does not apply when**: Agrees with "Mid boss: start early to waste time; count bodies first" above
+  (AVG also starts early when teammates respawn soon, which this guide does not cover).
+- **Checkable facts**:
+  - mid boss HP 12,500 + 250/min with a damage shield: in our pages (supports "takes time").
+  - Rejuvenator "faster respawns and stronger troopers": differs (guide: respawn and trooper buff; our page: the crystal
+    gives up to 3 Rejuvenation credits, each an instant revive in place, team buff 180 s; respawn and trooper
+    multipliers are legacy fields superseded on 2025-07-29 [inferred], `macro.md`).
+- **Source**: [bible-objectives].
+
+### Escort the Urn runner
+- **Claim**: The Soul Urn pays its runner plus any teammate who grabs the orbs at the drop-off, so the carrier is the
+  target; escort them.
+- **Reason**: Killing or stunning the runner drops the urn.
+- **Applies when / does not apply when**: Every urn. Agrees with "Soul Urn: play for it every time" above.
+- **Checkable facts**: reward 250 + 70/min released as orbs an ally can share; runner +35%; dropped by melee, stun or
+  death: matches (`macro.md`).
+- **Source**: [bible-objectives].
+
+### The Unstable Rift matters more the longer the game goes
+- **Claim**: The Rift is the newer comeback objective; its resistance bonus now scales with game time.
+- **Reason**: (implied) a bigger bonus later makes it worth more late.
+- **Applies when / does not apply when**: Not stated.
+- **Checkable facts**: resistance bonus scaling with game time: not in our pages, and likely differs: our page says
+  the rift's trailing resist was removed on 2026-11-30, the same date as this guide (`macro.md`). Rift troopers get
+  +100/120/140/160% HP and damage per event: in our pages (that part does grow over the game).
+- **Source**: [bible-objectives].
+
+## Teamfights (Bible)
+
+### Three questions before a fight
+- **Claim**: Before fighting ask: are their key ultimates up (fight after they are used)? Do we have more souls in the
+  fight? Is there an objective on the other side?
+- **Reason**: The guide calls soul lead "the best predictor" of a win; a fight with nothing to take is wasted.
+- **Applies when / does not apply when**: Every fight. Agrees with "Rift fights: count ultimates" and "Mid boss: count
+  bodies first" on ultimates. **Disagrees** with "Strength is power spikes, not soul count" (AVG): AVG says a poorer
+  team with ultimates up can beat a richer one; this guide puts souls first.
+- **Checkable facts**: none (win-prediction claims are not in our pages).
+- **Source**: [bible-teamfights] Deadlock Bible editorial team, 2026-11-30, rank not stated.
+
+### Focus fire the closest high-damage hero
+- **Claim**: Six players shooting one target wins; spreading damage loses. Focus the closest high-damage enemy you can
+  reach, and switch to anyone your initiator stuns.
+- **Reason**: Removing one damage source quickly shortens the fight in your favour.
+- **Applies when / does not apply when**: Teamfights. Compare "Kill the backline, not the hero who already used their
+  ultimate" above (Heresy): both say to hit threats, but Heresy points past the frontline to the backline, while this
+  guide stresses the closest reachable target.
+- **Checkable facts**: none.
+- **Source**: [bible-teamfights].
+
+### After a won fight: spend, then push an objective
+- **Claim**: Spend souls immediately, then push; a won fight that does not end in a Walker, Shrine or Mid-Boss is
+  wasted.
+- **Reason**: The fight's value is the objective it opens while enemies are dead.
+- **Applies when / does not apply when**: After a won fight. Agrees with "Spend souls before you fight" above. Partly
+  disagrees with "After taking the mid boss, farm the map before pushing" (Apollo, Heresy), which delays the base push
+  to farm the map first.
+- **Checkable facts**: respawn ~38 s at 20:00, ~70 s at 30:00 (`macro.md`): in our pages, the window a won fight buys.
+- **Source**: [bible-teamfights].
+
+## Wave management (Bible)
+
+### Where the waves meet decides who is safe; shove before you leave
+- **Claim**: The closer the wave fight is to your Guardian, the safer you are and the further the enemy walks. Shove
+  (kill their wave fast) before every shop trip, rotation or objective; ability wave-clear is fastest, so spend it only
+  when you plan to leave.
+- **Reason**: A shoved wave makes the enemy stay and defend, buying you time for a camp, crates or a rotation.
+- **Applies when / does not apply when**: Always. Agrees with "Shove the wave, then do something" above.
+- **Checkable facts**: waves every 30 s (25 s from 20:00, 20 s from 35:00): in our pages, not quoted.
+- **Source**: [bible-waves] Deadlock Bible editorial team, 2026-11-30, rank not stated.
+
+### Hold the wave when behind, low or waiting for a gank
+- **Claim**: Last-hit only and do not damage the wave otherwise, so it drifts toward your Guardian. Hold when you are
+  behind, low, or waiting for a gank, and keep last-hitting or the wave pushes in and you lose its souls.
+- **Reason**: A wave near your Guardian protects you from dives and pulls the enemy into gank range.
+- **Applies when / does not apply when**: Behind or waiting for help. A different tool from "Freeze the wave when the
+  enemy is off boxing" above (that one denies an absent enemy).
+- **Checkable facts**: Guardian `PlayerDPS` 116 (dive protection): in our pages. Whether a held wave drifts as described:
+  not in our pages.
+- **Source**: [bible-waves].
+
+### Crash the wave before you leave
+- **Claim**: Never leave a big wave pushing toward your Guardian; crash it into theirs first.
+- **Reason**: Leaving late costs a few souls; an unanswered push costs more souls plus Guardian health.
+- **Applies when / does not apply when**: Every rotation. Agrees with "Shove the wave, then do something" above.
+- **Checkable facts**:
+  - troopers that die to an objective pay 0 souls: matches (`macro.md`), so an unanswered wave is lost income.
+  - trooper damage to a Guardian 14.4 → 54 DPS over 0-10 min: matches "costs Guardian health" (`macro.md`).
+- **Source**: [bible-waves].
+
+### Late game: catch the safe side waves
+- **Claim**: After teams group, someone should still catch side waves: it keeps soul income up and forces enemies to
+  answer. Catch waves near your side; skip ones that pull you deep with no sight of the enemy.
+- **Reason**: Income plus pressure, without walking into a pick.
+- **Applies when / does not apply when**: Late game. Agrees with "Late game, the waves come first" and "Do not push past
+  where your Walker would be" above.
+- **Checkable facts**: troopers pay 100 + 2/min each (160 at 30:00) and waves come every 20-25 s late: in our pages.
+- **Source**: [bible-waves].
+
+## Where sources disagree (v2b)
+
+- **Souls or spikes decide fights.** [bible-teamfights]: soul lead is the best predictor. [fight-or-farm-avg]: judge by
+  spikes (ultimates, items), not net worth.
+- **After a won fight: push now or farm first.** [bible-teamfights]: push an objective immediately. [apollo-macro],
+  [think-eternus-heresy]: after the mid boss, farm the map before pushing the base (the Rejuvenator buff lasts 180 s).
+- **Focus target.** [bible-teamfights]: the closest high-damage hero. [think-eternus-heresy]: past the tank to the
+  backline.
+
+## Disagrees with the game files (v2b)
+
+- **Rejuvenator effect.** [bible-objectives]: faster respawns and stronger troopers. Our page: up to 3 instant-revive
+  credits and a 180 s team buff; respawn and trooper multipliers are legacy fields (`macro.md`).
+- **Rift resistance scaling with time.** [bible-objectives] (2026-11-30). Our page: the rift's trailing resist was
+  removed on 2026-11-30 (`macro.md`). Same date; the guide may describe the state just before that change.
+- **Soul securing rate.** [bible-souls]: 0.5% + 1.6/s. Our file: 0.401% + 1.28 (+0.08/min); the guide matches the
+  2025-12-16 patch wording, not the current file values.
+
+## Bare recommendations (v2b)
+
+- Budget at least one active item for most heroes. [bible-souls]
+- Fight roles: initiators/brawlers start and soak, carries/marksmen deal damage from safety, mystics/assassins look for
+  picks or a fight-winning ultimate, supports keep the frontline alive and peel divers. [bible-teamfights]
+
+## Gaps (v2b)
+
+- The Bible guides give almost no numbers; their value here is agreement with the video sources, not new facts.
+- "Shop spends secured souls first", "either team can take a Soul Bag", and "Guardians prefer troopers" are claimed but
+  not in our pages.

@@ -106,7 +106,7 @@ The state is `Silenced` (class `CitadelSilenced`) `[file]`. Two notes from the p
 | Nox Nostra | hero ability (ult) | Mina | silence | | 1.25s | [file] | |
 | Time Wall T2 | hero ability | Paradox | silence | | 2.3s | [file] | |
 | Abstract Landscape | hero ability (ult) | Violet | silence aura | | 2s | [file] | `ArtistSilenceAura` |
-| Binding Word T3 | hero ability (ult) | Warden | root + silence | | | [file] | |
+| Binding Word T3 | hero ability | Warden | root + silence | | | [file] | |
 | Spirit Snare | hero ability | Grey Talon | Glitch (silence + disarm + mute) | | 2.25s | [file] | `GlitchDebuff` mask |
 | Telekinesis | hero ability (ult) | Wraith | lift (silenced) | | 1.25s | [file] | |
 | Itani Lo Sahn | hero ability (ult) | Apollo | Cursed (silence + disarm + no heal + no dash) | | | [file] | `ModNoCleanse` |
@@ -167,7 +167,7 @@ and removal_and_immunity.md.
 | Captivating Read | hero ability | Paige | 1.0s | [file] | `BookwormImmobilize/Root` |
 | Rook Battery | hero ability | Solomon | 1s | [file] | `CitadelRoot/Hex` |
 | Hex-Lined Snap Trap | hero ability | Venator | 1.25s | [file] | `PriestImmobilize` + tether |
-| Binding Word | hero ability (ult) | Warden | 1.75s | [file] | + silence at T3 |
+| Binding Word | hero ability | Warden | 1.75s | [file] | + silence at T3 |
 | Boot Kick | hero ability | Silver | | [file] | `CitadelRoot/Enemysuccess` |
 | Entangling Bola | hero ability | Silver | | [file] | `CitadelRoot/Root` |
 | Luggage Cart | hero ability | The Doorman | while carried | [text] | immobilize, not stun (patch 2026-04-10) |

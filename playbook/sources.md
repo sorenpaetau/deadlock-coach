@@ -77,6 +77,43 @@ title, description or speaker says; none is verified. "Pre-patch" = published be
 Notes: 22 of 25 are pre-patch or undated; only `dew-macro` and three Reddit threads post-date 2026-11-26. Candidates
 1-12 in section 2 below have now all been read (items 1-7 and 8-12 correspond to tags above).
 
+## 1c. Read in v2b (2026-12-12): written guides
+
+Used by `heroes/{paige,infernus,drifter,warden,rem,bebop,rat-king,haze}.md` and the "v2b additions" section of
+`macro.md`. Raw files are `data/sources/web_*.md` (gitignored), fetched in Run 3 (see `sources_fetched.md`); the header
+block of each file is the authoritative metadata. No author states a rank. Written guides have no timestamps, so tags
+carry no section label. "Pre-patch" = published before the 2026-11-26 major patch; a guide dated after it may still
+carry older numbers (each hero page says where).
+
+| tag | title (short) | author (site) | date | claimed rank | file | used in |
+|---|---|---|---|---|---|---|
+| `bible-laning` | Laning 101: win the first ten minutes | Deadlock Bible editorial team (deadlockbible.com) | 2026-11-30 | not stated | web_bible_guides-laning.md | macro |
+| `bible-souls` | Souls, the shop and item tiers | Deadlock Bible editorial team | 2026-11-30 | not stated | web_bible_guides-souls.md | macro |
+| `bible-objectives` | Taking objectives: Walkers, Shrines, Mid-Boss and the Patron | Deadlock Bible editorial team | 2026-11-30 | not stated | web_bible_guides-objectives.md | macro |
+| `bible-teamfights` | Teamfights: roles, focus and cooldowns | Deadlock Bible editorial team | 2026-11-30 | not stated | web_bible_guides-teamfights.md | macro |
+| `bible-waves` | Wave management: shoving, holding and timing your exit | Deadlock Bible editorial team | 2026-11-30 | not stated | web_bible_guides-wave-management.md | macro |
+| `paige-dodge` | Best Paige Build & Guide (2026) | Dodge.gg Team (dodge.gg) | 2026-03-21, pre-patch | not stated | web_dodge_deadlock-news-paige-build-2026.md | heroes/paige (ability section describes a different kit; mostly unusable) |
+| `paige-gamesgg` | Deadlock Paige Hero Guide: Best Builds, Abilities, and Tips | Abdalla (games.gg) | 2026-10-12, pre-patch | not stated | web_gamesgg_deadlock-guides-deadlock-paige-hero-guide.md | heroes/paige |
+| `infernus-dodge` | Best Infernus Build & Guide (2026) | Dodge.gg Team | 2026-03-21, pre-patch | not stated | web_dodge_deadlock-news-infernus-build-2026.md | heroes/infernus |
+| `infernus-gamesgg` | Infernus Deadlock Guide: Abilities, Upgrades and Best Items | Mostafa Salem (games.gg) | 2026-12-01 | not stated | web_gamesgg_deadlock-guides-infernus-deadlock-guide-abilities-upgrades-best-items.md | heroes/infernus |
+| `drifter-dodge` | Best Drifter Build & Guide (2026) | Dodge.gg Team | 2026-03-21, pre-patch | not stated | web_dodge_deadlock-news-drifter-build-2026.md | heroes/drifter |
+| `drifter-gamesgg` | Deadlock Drifter Guide: Best Builds, Abilities & Matchups | Abdalla (games.gg) | 2026-11-26 (patch day) | not stated | web_gamesgg_deadlock-guides-deadlock-drifter-guide.md | heroes/drifter |
+| `warden-dodge` | Best Warden Build & Guide (2026) | Dodge.gg Team | 2026-03-21, pre-patch | not stated | web_dodge_deadlock-news-warden-build-2026.md | heroes/warden (ability section describes a different kit) |
+| `warden-gamesgg` | Warden Deadlock Guide: Abilities, Upgrades and Best Items | Abdalla (games.gg) | 2026-12-01 | not stated | web_gamesgg_deadlock-guides-warden-deadlock-guide-abilities-upgrades-best-items.md | heroes/warden |
+| `warden-dignitas` | It's Time to Change the World: a Deadlock Warden Guide | unknown (dignitas.gg) | 2025-01-05, pre-patch (very old) | not stated | web_dignitas_articles-it-s-time-to-change-the-world-a-deadlock-warden-guide.md | heroes/warden |
+| `rem-dodge` | Best Rem Build & Guide (2026) | Dodge.gg Team | 2026-03-22, pre-patch | not stated | web_dodge_deadlock-news-rem-build-2026.md | heroes/rem |
+| `rem-gamesgg` | Rem Guide: Best Builds, Abilities & Tips for Deadlock Support | Nuwel (games.gg) | 2026-11-16, pre-patch | not stated | web_gamesgg_deadlock-guides-deadlock-guide-mastering-rem.md | heroes/rem |
+| `bebop-dodge` | Best Bebop Build & Guide (2026) | Dodge.gg Team | 2026-03-21, pre-patch | not stated | web_dodge_deadlock-news-bebop-build-2026.md | heroes/bebop |
+| `bebop-gamesgg` | Deadlock Bebop Guide: Best Items, Synergies, and Counters | Abdalla (games.gg) | 2026-10-12, pre-patch | not stated | web_gamesgg_deadlock-guides-deadlock-bebop-guide.md | heroes/bebop |
+| `ratking-gamesgg` | Deadlock Rat King Guide: Best Build, Abilities & Tips | Abdalla (games.gg) | 2026-11-26 (patch day) | not stated | web_gamesgg_deadlock-guides-deadlock-rat-king-guide.md | heroes/rat-king |
+| `ratking-powerup` | Deadlock Rat King Guide: Best Build, Abilities, Tips and More | Emily-Maisy Milburn (powerupgaming.co.uk) | 2026-10-08, pre-patch | not stated | web_powerup_2026-10-08-deadlock-rat-king-guide-best-build-abilities-tips-and-more.md | heroes/rat-king |
+| `haze-dodge` | Best Haze Build & Guide (2026) | Dodge.gg Team | 2026-03-21, pre-patch | not stated | web_dodge_deadlock-news-haze-build-2026.md | heroes/haze |
+| `haze-gamesgg` | Deadlock Haze Guide: Best Build, Abilities & Counters | Abdalla (games.gg) | 2026-10-12, pre-patch | not stated | web_gamesgg_deadlock-guides-deadlock-haze-guide.md | heroes/haze |
+
+Notes: dodge.gg pages are data-driven build lists, often generic, and at least two (Paige, Warden) describe ability
+kits that do not match the game files; trust their item lists as build lists only. games.gg win/pick-rate tables are
+all-rank stats, kept only as bare recommendations.
+
 ## 2. Candidates to read next
 
 Found by web search only. Nothing below has been fetched or read. "Rank" is only what the search snippet showed (title or description); verify before trusting.

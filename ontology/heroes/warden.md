@@ -110,13 +110,13 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 
 Rows from `ontology/mechanics/effects.md` (tags carried over). Answers from `removal_and_immunity.md`: Dispel Magic by its text rule, the other tools by keyword match against its "What gets through each defensive tool" table (the matched word is shown).
 
-- **Silence**: Binding Word T3 (ultimate): root + silence [file]
-  - Dispel Magic: does not purge ultimate debuffs [text]
+- **Silence**: Binding Word T3: root + silence [file]
+  - Dispel Magic: removes non-ultimate negative effects already on you [text]
   - Divine Barrier / Cheat Death: remove non-stun debuffs once [text]
   - Unstoppable: listed as blocking "Silence" (Stun, Silence, Sleep, Root, Disarm; Slows, Curse/Glitch, Disarm via mask) [file]/[text]
   - Indomitable: listed as blocking "Silence" (the next Stun/Chain/Immobilize/Sleep/Silence/Fear) [text]
-- **Immobilize**: Binding Word (ultimate): 1.75s [file]. Note: + silence at T3
-  - Dispel Magic: does not purge ultimate debuffs [text]
+- **Immobilize**: Binding Word: 1.75s [file]. Note: + silence at T3
+  - Dispel Magic: removes non-ultimate negative effects already on you [text]
   - Divine Barrier / Cheat Death: remove non-stun debuffs once [text]
   - Unstoppable: listed as blocking "Root" (Stun, Silence, Sleep, Root, Disarm; Slows, Curse/Glitch, Disarm via mask) [file]/[text]
   - Indomitable: listed as blocking "Immobilize" (the next Stun/Chain/Immobilize/Sleep/Silence/Fear) [text]

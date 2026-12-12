@@ -35,6 +35,12 @@ Two pieces that stand on their own:
   Y" with no reason is only a statistic. Because the layers are separate files, the coach can be run with and
   without each one, which is how we find out whether telling it the consensus helps or hurts. Raw guide
   transcripts live in `data/sources/` (gitignored), indexed in `playbook/sources_fetched.md`.
+- **The coach's default context is rules and numbers only** (owner, 2026-12-12: "I'm scared to implicitly
+  instill any opinions"; "build Rem tank... that could be viable"). By default the coach gets `ontology/`
+  (mechanics, hero fact sheets, macro), `out/items.md` and the calculator, and reasons from those. `stats/` and
+  `playbook/` are opened only afterwards, as a comparison ("here is what people buy and say; where and why do you
+  differ?"). Build-list guides with no reasoning are not worth collecting; recent videos and Reddit threads that
+  explain their reasoning are. First run of this: `eval/theorycraft/`.
 - **Easy wins first.** Post-match review (match id -> deadlock-api -> facts -> LLM explains) needs nothing
   installed and is the first thing the owner and friends can use; live advice comes after.
 - **Matches are an imperfect signal, not ground truth.** Top players don't always buy the best item. Score the
