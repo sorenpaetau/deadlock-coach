@@ -81,6 +81,12 @@ Two pieces that stand on their own:
 ## Design decisions already made (don't relitigate without asking)
 - **Judgment in the model, facts in the graph.** The LLM reasons; the ontology holds facts. Facts are never
   trained into weights because they change every patch.
+- **The ontology is split by kind of fact** (owner, 2026-12-12, after `ontology/COMPARISON.md`). Per-entity
+  effect facts (who applies, removes, blocks or reduces what, with target, magnitude, duration and upgrade tier)
+  live in `ontology/structured/` (entities, relations, rules; rebuilt by `build.py` from the game files). The
+  effects table, the effects section of each hero sheet, the hub's graphs and the coach's per-hero cards are
+  generated from those files; do not hand-edit generated output. General rules, formulas, wiki answers and open
+  questions stay in the prose pages (`ontology/mechanics/*.md`), which remain the source for those.
 - **No embeddings / RAG for the fact layer.** The whole game is ~50k tokens. Put it in context (prompt-cached).
 - **The prompt is a rendered view of the graph.** Every line traces back to a source.
 - **The LLM outputs structured claims, and a deterministic checker verifies them** (SUPPORTED / CONTRADICTED /
