@@ -111,15 +111,15 @@ Caution, not counted in full: Light Eater, Shining Wonder (reasons listed above)
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **spirit damage** · Light Eater (slot 1): 15 damage, 8s, base, each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +3]
   - confirmed · Spellbreaker reduces (passive)
-  - confirmed (wiki) · Plated Armor blocks
+  - confirmed (wiki) · Plated Armor blocks — its on-hit prevention stops the bonus spirit damage
 - **spirit damage** · Light Eater (slot 1): base, triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts [wiki Celeste#Abilities]
   - confirmed · Spellbreaker reduces (passive)
-  - confirmed (wiki) · Plated Armor blocks
+  - confirmed (wiki) · Plated Armor blocks — its on-hit prevention stops the bonus spirit damage
 - **silence** · Dazzling Trick (slot 2): 1.75s, base, barrier destroyed, nearby enemies [text english.json#ability_unicorn_prismaticguard_desc +1]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
@@ -138,6 +138,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -151,7 +152,9 @@ On self and allies:
 - **move speed** · Dazzling Trick (slot 2): self, 3.5 m/s, T1 [file ability-cards.json#hero_unicorn.2.Upgrades.0 +1]
 - **fire rate** · Radiant Daggers (slot 3): self, 9%, 30s, T3, per stack on hero hit [file ability-cards.json#hero_unicorn.3.Upgrades.2 +2]
 - **spirit damage amp** · Radiant Daggers (slot 3): self, 6%, 30s, base, Spirit damage per enemy hero hit [text english.json#ability_unicorn_luminousstrike_desc +3]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **spirit damage amp** · Radiant Daggers (slot 3): self, base, the amp also covers flat spirit damage from items such as Stalker [wiki Celeste#Abilities]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Shining Wonder (slot ult): channel ∞ s; Channelled, CannotCancel, CooldownOnChannelEnd

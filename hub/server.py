@@ -301,8 +301,9 @@ def overview():
 # ------------------------------------------------------------------ graph data (ontology/structured/query.py)
 # The graph previews are drawn from query.graph_for (the structured files are the source of truth for per-entity
 # effect facts). The module is imported once and reloaded with query.load() when one of its JSON files changes.
-# graph_for's nodes carry only id/type/label, so the side-panel details (props, upgrades, a rule's wiki lists) are
-# read from the same loaded data (query.entities, query.slots, query.rules); nothing is computed differently.
+# graph_for's nodes carry id/type/label plus kind, slot (items), target_side and effect_kind (effects); those are
+# passed through as they are. The longer side-panel details (props, upgrades, a rule's wiki lists) are read from
+# the same loaded data (query.entities, query.slots, query.rules); nothing is computed differently.
 STRUCT = os.path.join(ROOT, "ontology", "structured")
 STRUCT_FILES = ("entities", "relations", "rules")
 sys.dont_write_bytecode = True  # the hub writes nothing, not even __pycache__ next to query.py
@@ -371,8 +372,20 @@ def _list_entry(entry):
     return d
 
 
-def node_info(eid, icons):
-    """Everything the side panel shows for one node."""
+GRAPH_NODE_KEYS = ("kind", "slot", "target_side", "effect_kind")
+
+
+def node_info(eid, icons, gnode=None):
+    """Everything the side panel shows for one node. `gnode` = the graph_for node: its kind, slot, target_side
+    and effect_kind are copied as they are."""
+    d = _node_info(eid, icons)
+    for k in GRAPH_NODE_KEYS:
+        if gnode and k in gnode:
+            d[k] = gnode[k]
+    return d
+
+
+def _node_info(eid, icons):
     if eid.startswith("rule:"):
         r = next(x for x in SQ.rules if x["id"] == eid)
         q = r["q"]
@@ -452,11 +465,10 @@ class Band:
         edges = []
         for d in self.edges.values():
             tiers = {f["at_tier"] for f in d["facts"] if "at_tier" in f}
-            if d["p"] == "has_rule":  # graph_for's has_rule edge has no tier; the rule's own q.at_tier does
-                r = next((x for x in SQ.rules if x["id"] == d["o"]), None)
-                if r and "at_tier" in r["q"]:
-                    tiers.add(r["q"]["at_tier"])
-                    d["rule_tier"] = r["q"]["at_tier"]
+            if d["p"] == "has_rule":  # graph_for's has_rule edge carries the rule's tier (at_tier) when tier-gated
+                rt = [f["at_tier"] for f in d["facts"] if "at_tier" in f]
+                if rt:
+                    d["rule_tier"] = rt[0]
             tiers = sorted(tiers)
             d["tiers"] = tiers
             d["tags"] = sorted({f["tag"] for f in d["facts"]})
@@ -471,11 +483,11 @@ def _slot_key(aid):
 
 
 def kit_band(selfg, hid, title, heads, with_hero=True, extra=None):
-    """Hero (optional) -> abilities -> effects/rules -> answers, from graph_for("matchup", H, H).
+    """Hero (optional) -> abilities -> effects/rules -> answers, from graph_for("hero", H).
 
-    graph_for("hero") has the kit; the self-matchup adds the shop items that answer the hero's enemy-facing
-    effects (the same answers a real matchup shows). `extra` = (graph, kit ids of the other hero) adds the other
-    side's own abilities that hold a removal/block rule or a direct defense against these effects."""
+    graph_for("hero") has the kit and the shop items that answer the effects working against enemies (the same
+    answers a matchup shows). `extra` = (graph, kit ids of the other hero) adds the other side's own abilities
+    that hold a removal/block rule or a direct defense against these effects."""
     b = Band(title, heads)
     c0 = 0 if with_hero else -1
     abil_col, eff_col, ans_col = c0 + 1, c0 + 2, c0 + 3
@@ -570,8 +582,8 @@ def item_band(g, iid):
     return b, drawn
 
 
-def _self_graph(hid):
-    g = SQ.graph_for("matchup", hid, hid)
+def _hero_graph(hid):
+    g = SQ.graph_for("hero", hid)
     return {"nodes": g["nodes"], "edges": _uniq(g["edges"])}
 
 
@@ -582,22 +594,21 @@ def graph_view(kind, name, opponent=None):
         sq_ready()
         if kind == "hero":
             hid = SQ._find(name, "hero")
-            base = SQ.graph_for("hero", hid)
-            selfg = _self_graph(hid)
+            graph = _hero_graph(hid)
             hname = SQ.entities[hid]["name"]
-            band, drawn = kit_band(selfg, hid, "", ["Hero", "Abilities", "Effects and rules", "Items that answer"])
-            bands, graph = [band], selfg
+            band, drawn = kit_band(graph, hid, "", ["Hero", "Abilities", "Effects and rules", "Items that answer"])
+            bands, gnodes = [band], [graph]
             title = f"{hname}: abilities, effects, answers"
             why = (f"What each of {hname}'s abilities applies (to enemies, or to {hname} and allies), the rules "
-                   f"it carries, and the shop items that block, remove or reduce its enemy-facing effects "
-                   f"(graph_for hero, plus the item answers graph_for gives in a matchup).")
-            extra = {"graph_for_hero": {"nodes": len(base["nodes"]), "edges": len(base["edges"])}}
+                   f"it carries, and the shop items that block, remove or reduce the effects that work against "
+                   f"enemies (graph_for hero).")
+            extra = {}
         elif kind == "item":
             iid = SQ._find(name, "item")
             graph = SQ.graph_for("item", iid)
             graph = {"nodes": graph["nodes"], "edges": _uniq(graph["edges"])}
             band, drawn = item_band(graph, iid)
-            bands = [band]
+            bands, gnodes = [band], [graph]
             iname = SQ.entities[iid]["name"]
             title = f"{iname}: what it touches"
             why = (f"What {iname} applies, blocks, removes or reduces, the general rules it carries (one node "
@@ -611,7 +622,7 @@ def graph_view(kind, name, opponent=None):
             main = SQ.graph_for("matchup", a, b)
             graph = {"nodes": main["nodes"], "edges": _uniq(main["edges"])}
             an, bn = SQ.entities[a]["name"], SQ.entities[b]["name"]
-            sa, sb = _self_graph(a), _self_graph(b)
+            sa, sb = _hero_graph(a), _hero_graph(b)
             kit_a = {e["o"] for e in sa["edges"] if e["p"] == "has_ability" and e["s"] == a}
             kit_b = {e["o"] for e in sb["edges"] if e["p"] == "has_ability" and e["s"] == b}
             b1, d1 = kit_band(sa, a, f"{an} brings → {bn} answers with",
@@ -620,7 +631,7 @@ def graph_view(kind, name, opponent=None):
             b2, d2 = kit_band(sb, b, f"{bn} brings → {an} answers with",
                               [bn, f"{bn}'s abilities", "Effects and rules", f"{an}'s answers (own abilities, items)"],
                               extra=(main, kit_a))
-            bands, drawn = [b1, b2], d1 | d2
+            bands, drawn, gnodes = [b1, b2], d1 | d2, [main, sa, sb]
             title = f"Matchup: {an} against {bn}"
             why = ("Each side's abilities, the effects they apply (enemy-facing and on their own side), and what "
                    "the other side answers them with: its own abilities that remove or block, then shop items.")
@@ -628,10 +639,14 @@ def graph_view(kind, name, opponent=None):
         else:
             raise ValueError("kind must be hero, item or matchup")
         ids = {n for bd in bands for n in bd.where}
+        by_id = {}
+        for g in gnodes:
+            for n in g["nodes"]:
+                by_id.setdefault(n["id"], n)
         nodes = {}
         for bd in bands:
             for nid, base_id in bd.base.items():
-                info = dict(node_info(base_id, icons))
+                info = dict(node_info(base_id, icons, by_id.get(base_id)))
                 info["id"], info["base"], info["group"] = nid, base_id, bd.group.get(nid, "")
                 nodes[nid] = info
         drawn_keys = {json.dumps(e, sort_keys=True) for bd in bands for d in bd.edges.values() for e in d["facts"]}

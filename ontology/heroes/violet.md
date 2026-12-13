@@ -108,13 +108,14 @@ Caution, not counted in full: Living Ink, Flow State (reasons listed above). The
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **slow** · Flow State (slot 2): 60%, 2s, base, fading on brush contact [text english.json#ability_artist_rollingprojectile_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -151,6 +152,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -160,6 +162,7 @@ On enemies:
 On self and allies:
 - **fire rate** · Living Ink (slot 1): self, 10%, 10s, T2, per Empower stack, up to five [text english.json#ability_artist_homingbrush_t2_desc +2]
 - **outgoing damage amp** · Flow State (slot 2): self, 20%, 6s, T3, maximum on slide [text english.json#ability_artist_rollingprojectile_t3_desc +2]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **healing** · Still Life (slot 3): self, 15 HP/s, 4s, T1, while drawing [text english.json#ability_artist_tether_t1_desc +2]
 - **move speed** · Still Life (slot 3): self, 20%, T3 [text english.json#ability_artist_tether_t3_desc +1]
 - **spirit lifesteal** · Abstract Landscape (ultimate): ally, 25%, T2, buffed [text english.json#ability_artist_bamboogrove_t2_desc +1]

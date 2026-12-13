@@ -108,13 +108,14 @@ Caution, not counted in full: Jar of Dead (reasons listed above). The rotation a
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **slow** · Jar of Dead (slot 1): 24%, 1s, T2, on hit [text english.json#ability_necro_hauntingskull_t2_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -136,17 +137,18 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **weapon damage reduction** · Essence Theft (slot 3): base, weapon damage stolen over time [text english.json#ability_necro_fear_desc]
+- **weapon damage reduction** · Essence Theft (slot 3): 25 weapon damage, base, maximum weapon damage stolen per target, over time [text english.json#ability_necro_fear_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Borrowed Decree (ultimate): base, innate ghoul explosion [text english.json#ability_necro_gravestone_desc_1]
+- **slow** · Borrowed Decree (ultimate): 64%, 1.25s, base, innate ghoul explosion [text english.json#ability_necro_gravestone_desc_1 +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -173,7 +175,6 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Jar of Dead: Damage 20.4: passive (no cooldown), not part of a rotation
-- slow from Borrowed Decree: magnitude not in the structured files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

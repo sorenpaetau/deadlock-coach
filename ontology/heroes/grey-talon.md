@@ -109,7 +109,7 @@ Caution, not counted in full: Rain of Arrows, Guided Owl (reasons listed above).
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **spirit damage** · Charged Shot (slot 1): 80 damage, base, piercing shot [file ability-cards.json#hero_orion.1.Info1 +2]
@@ -118,6 +118,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -146,7 +147,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **interrupt** · Spirit Snare (slot 3): base, trap triggers [text english.json#ability_immobilize_trap_desc]
-  - no recorded item answer
+  - no shop answer
 - **silence** · Spirit Snare (slot 3): 2.25s, base, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +1]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
@@ -159,6 +160,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)

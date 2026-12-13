@@ -252,7 +252,7 @@ def extract(add, rule, items, cards):
     mark("Spirit Snatch", "spirit_power_reduction", "TechPowerReduction", time, unit="power", condition=steal)
     own("Spirit Snatch", "spirit_resist", "TechArmorGain", time, condition=steal)
     own("Spirit Snatch", "spirit_power", "TechPowerGain", time, unit="power", condition=steal)
-    for name, info, dur in (("Spirit Shredder", 1, debuff), ("Spirit Rend", 2, None)):
+    for name, info, dur in (("Spirit Shredder", 1, debuff), ("Spirit Rend", 2, debuff)):
         mark(name, "spirit_resist_shred", "TechArmorDamageReduction", dur, info=info, condition="bullet hit")
         for target in ("self", "ally"):
             mark(name, "spirit_lifesteal", "AbilityLifestealPercentHero", dur, info=info,

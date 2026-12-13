@@ -186,15 +186,16 @@ def extract(add, rule, data, cards):
     # Drifter
     effect("Rend", "silence", duration="DebuffDuration", when="close range", tier=3)
     effect("Stalker's Mark", "bleed", "DotHealthPercent", "AbilityDuration", "first target", unit="% current HP/s")
-    effect("Stalker's Mark", "bullet_resist_shred", "BulletResistReduction", tier=1)
-    effect("Stalker's Mark", "healing_reduction", "HealAmpReceivePenaltyPercent", tier=3)
+    effect("Stalker's Mark", "bullet_resist_shred", "BulletResistReduction", "AbilityDuration", tier=1)
+    effect("Stalker's Mark", "healing_reduction", "HealAmpReceivePenaltyPercent", "AbilityDuration", tier=3)
     buff("Bloodscent", "outgoing_damage_amp", "AmpDamagePercent", when="isolated target per passive card",
          src="@text_passive_desc")
     buff("Bloodscent", "healing", "HealOnKillPct", when="missing health on isolated hero death", tier=2)
     buff("Bloodscent", "move_speed", "BonusMoveSpeed", when="around an isolated enemy hero", tier=1, unit="m/s")
     buff("Bloodscent", "weapon_damage", "WeaponDmgPerIsolationKill", when="permanent, per isolated hero death nearby",
          unit="weapon damage", src="@text_passive_desc + @card.Info2")
-    effect("Eternal Night", "vision_reduction", duration="AbilityDuration", when="nearby enemy heroes")
+    effect("Eternal Night", "vision_reduction", "SmallVisionDistance", "AbilityDuration",
+           "nearby enemy heroes; vision limited to this distance", unit="m")
     effect("Eternal Night", "reveal", duration="RevealDuration", when="to Drifter")
 
     # Dynamo
@@ -220,8 +221,9 @@ def extract(add, rule, data, cards):
     effect("Jar of Dead", "slow", "SlowPercent", "SlowDuration", "on hit", tier=2)
     effect("Grasping Hands", "root", duration="ImmobilizeDuration", when="passes through rift")
     effect("Essence Theft", "spirit_resist_shred", "MaxStolenSpiritResist", when="maximum stolen per target")
-    effect("Essence Theft", "weapon_damage_reduction", when="weapon damage stolen over time")
-    effect("Borrowed Decree", "slow", when="innate ghoul explosion", src="@text_desc_1")
+    effect("Essence Theft", "weapon_damage_reduction", "MaxStolenAttackDamage",
+           when="maximum weapon damage stolen per target, over time", unit="weapon damage")
+    effect("Borrowed Decree", "slow", "SlowPercent", "SlowDuration", "innate ghoul explosion", src="@text_desc_1")
 
     # Grey Talon
     effect("Charged Shot", "spirit_damage", "Damage", when="piercing shot", unit="damage",
@@ -286,7 +288,8 @@ def extract(add, rule, data, cards):
     effect("Flame Dash", "periodic_damage", "DPS", when="in flame trail", unit="spirit DPS")
     effect("Afterburn", "damage_over_time", "DPS", "BurnDurationBase",
            "weapon buildup, abilities refresh and weapon hits extend", unit="spirit DPS")
-    effect("Afterburn", "spirit_damage_reduction", "OutgoingTechDamagePercent", when="burning", tier=2)
+    effect("Afterburn", "spirit_damage_reduction", "OutgoingTechDamagePercent", "BurnDurationBase", "burning",
+           tier=2)
     buff("Concussive Combustion", "interrupt", when="once cast, for this ability only", p="blocks")
     effect("Concussive Combustion", "stun", duration="StunDuration", when="delayed explosion, cannot interrupt once cast")
     buff("Concussive Combustion", "lifesteal", "LifeStealPercentOnHit", when="explosion", tier=2)
@@ -310,7 +313,7 @@ def extract(add, rule, data, cards):
     # Kelvin
     ally("Frost Grenade", "healing", "HealAmount", unit="HP")
     effect("Frost Grenade", "slow", "SlowPercent", "SlowDuration")
-    effect("Frost Grenade", "stamina_regen_lock", when="grenade debuff", tier=2)
+    effect("Frost Grenade", "stamina_regen_lock", duration="SlowDuration", when="grenade debuff", tier=2)
     ally("Ice Path", "move_speed", "MoveSpeedBonus", when="on path", unit="m/s", also_self=True)
     buff("Ice Path", "spirit_power", "BonusSpirit", when="Kelvin on Ice Path", tier=3, unit="Spirit")
     buff("Ice Path", "spirit_power", "BonusSpiritPct", when="Kelvin on Ice Path", tier=3)
@@ -398,8 +401,8 @@ def extract(add, rule, data, cards):
     effect("Burrow", "knockup", duration="TossDuration", when="emerging")
     effect("Burrow", "slow", "SpinSlowPercent", "SpinSlowDuration", "emerging")
     effect("Sand Blast", "disarm", duration="AbilityDuration")
-    effect("Sand Blast", "slow", "SlowPercent", tier=2)
-    effect("Sand Blast", "dash_reduction", "GroundDashReductionPercent", tier=2)
+    effect("Sand Blast", "slow", "SlowPercent", "AbilityDuration", tier=2)
+    effect("Sand Blast", "dash_reduction", "GroundDashReductionPercent", "AbilityDuration", tier=2)
     effect("Combo", "stun", duration="AbilityChannelTime", when="during channel")
     effect("Combo", "periodic_damage", "DPS", "AbilityChannelTime", "during channel", unit="DPS")
     buff("Combo", "lifesteal", "LifeStealPercentOnHit", tier=1)
@@ -470,9 +473,10 @@ def extract(add, rule, data, cards):
 
     # Rat King
     effect("Scrap Grenade", "slow", "SlowPercent", "SlowDuration", "regular detonation")
-    effect("Scrap Grenade", "slow", "BigExplosionSlowPercent", when="final detonation", src="@text_big_explosion_desc")
+    effect("Scrap Grenade", "slow", "BigExplosionSlowPercent", "SlowDuration", "final detonation",
+           src="@text_big_explosion_desc")
     effect("Rat Swarm", "bullet_resist_shred", "ArmorReductionPerBite", "DebuffDuration", "per bite")
-    effect("Rat Swarm", "damage_over_time", "DamagePerBite", when="per bite of each attached rat, dash shakes one off",
+    effect("Rat Swarm", "damage_over_time", "DamagePerBite", "DebuffDuration", when="per bite of each attached rat, dash shakes one off",
            unit="spirit damage per bite")
     buff("Royal Pestments", "barrier", "MaxHealthPct", "AbilityDuration", "does not benefit from resists", unit="% max HP")
     buff("Royal Pestments", "bullet_deflect", "ReturnFireChance", "AbilityDuration",
@@ -500,7 +504,7 @@ def extract(add, rule, data, cards):
     buff("Tag Along", "spirit_power", "TechPowerPercent", "HopOffEffecDuration", "while napping and after", tier=3)
     effect("Pillow Toss", "knockback", duration="TossDuration")
     effect("Pillow Toss", "slow", "FadingSlowPercent", "EffectDuration", "fading", src="@card.Info1", tag="file")
-    effect("Pillow Toss", "fire_rate_slow", "FireRateSlow", tier=2)
+    effect("Pillow Toss", "fire_rate_slow", "FireRateSlow", "EffectDuration", tier=2)
     ally("Tag Along", "healing", "MissingHealthBurstPct", when="burst once per ally", unit="% missing HP", also_self=True)
     ally("Tag Along", "healing", "HealingPerSecond", "HealthRegenDuration", "after burst", unit="HP/s", also_self=True)
     ally("Lil Helpers", "spirit_resist", "TechArmorGain", "PlayerInfestDuration",
@@ -661,8 +665,10 @@ def extract(add, rule, data, cards):
 
     # Vyper
     effect("Screwjab Dagger", "slow", "SlowPercent", "SlowDuration", "increases on repeated hits")
-    effect("Screwjab Dagger", "bullet_resist_shred", "BulletResistReduction", when="initial hit", tier=2)
-    effect("Screwjab Dagger", "bullet_resist_shred", "BulletResistReductionPerStack", when="per stack", tier=2)
+    effect("Screwjab Dagger", "bullet_resist_shred", "BulletResistReduction", "StackDuration", "initial hit",
+           tier=2)
+    effect("Screwjab Dagger", "bullet_resist_shred", "BulletResistReductionPerStack", "StackDuration",
+           "per stack", tier=2)
     effect("Lethal Venom", "healing_reduction", "HealAmpReceivePenaltyPercent", tier=2)
     buff("Slither", "barrier", "CombatBarrier", "BuffDuration", "on slide", tier=3, unit="HP")
     effect("Petrifying Bola", "slow", "SlowPercent", "SlowDuration", "explosion without direct hit, before T3")

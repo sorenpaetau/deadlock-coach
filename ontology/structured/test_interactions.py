@@ -217,7 +217,8 @@ class InteractionTests(unittest.TestCase):
     def test_interface(self):
         for name in ("Haze", "Warden", "Bebop", "Drifter", "Rem", "Rat King", "Celeste", "Seven"):
             compact = query.hero_card(name, compact=True)
-            self.assertLessEqual(len(compact), 1200, name)
+            # 1200 before the ability summaries; each of the four adds at most build.SUMMARY_CAP + 3.
+            self.assertLessEqual(len(compact), 1200 + 4 * (build.SUMMARY_CAP + 3), name)
             self.assertNotRegex(compact, r"\[(?:file|text|inferred|wiki) ")
             self.assertNotIn("ability:", compact)
         self.assertNotIn("[file", query.item_card("Dispel Magic", compact=True))
@@ -248,6 +249,131 @@ class InteractionTests(unittest.TestCase):
             self.assertLessEqual(sum(e["p"] == "has_rule" for e in rule_edges), 1)
         item = query.graph_for("item", "Dispel Magic")
         self.assertEqual(sum(e["p"] == "has_rule" for e in item["edges"]), 1)
+
+    # Gap 1: a wiki row naming an ability is scoped to the effect it is about.
+    def test_wiki_effect_scope(self):
+        rows = json.loads(build.WIKI.read_text(encoding="utf-8"))["rows"]
+        scoped = [r for r in rows if "effect" in r and not r.get("exception")]
+        self.assertGreaterEqual(len(scoped), 10)
+        applied = {(r["s"], r["o"]) for r in query.applications}
+        for r in scoped:
+            if not r["o"].startswith("effect:"):
+                self.assertIn((r["o"], r["effect"]), applied, r)
+        slow = query.answers_for_effect_rows("slow", "Fixation")
+        self.assertFalse([r for r in slow if r["answer"] == "Metal Skin"])
+        spirit = query.answers_for_effect_rows("spirit damage", "Fixation")
+        self.assertEqual([r["how"] for r in spirit if r["answer"] == "Metal Skin"], ["gets through (wiki)"])
+        haze = [r for r in query.answers_for_hero_rows("Haze") if r["ability"] == "Fixation"]
+        metal = [r for r in haze if r["answer"] == "Metal Skin"]
+        self.assertEqual(len(metal), 1)
+        self.assertEqual((metal[0]["predicate"], metal[0]["how"]), ("blocks", "confirmed (wiki)"))
+        self.assertIn("bullet damage", metal[0]["note"])
+        self.assertIn("gets through (wiki): stacks still build", metal[0]["note"])
+        text = query.answers_for_hero("Haze")
+        self.assertEqual(len(_lines(text, "Metal Skin", "gets through")), 1)
+        self.assertFalse(_lines(text, "Metal Skin does_not_block"))
+        # Rule confirmations scoped to one effect: Unstoppable is confirmed on Afterburn's T2 reduction only.
+        burn = query.answers_for_effect_rows("damage over time", "Afterburn")
+        self.assertTrue([r for r in burn if r["answer"] == "Unstoppable" and r["how"] == "by rule"])
+        reduction = query.answers_for_effect_rows("spirit damage reduction", "Afterburn")
+        self.assertTrue([r for r in reduction if r["answer"] == "Unstoppable" and r["how"] == "confirmed (wiki)"])
+
+    # Gap 2: reducers joined, caster-side amps covered, every item defense answers its effect.
+    def test_answers_complete(self):
+        for r in query.defenses:
+            if r["s"].startswith("item:"):
+                rows = query.answers_for_effect_rows(r["o"])
+                self.assertTrue([x for x in rows if x["answer_id"] == r["s"] and x["predicate"] == r["p"]], r)
+        slows = 0
+        for hid in [e for e, x in query.entities.items() if x["type"] == "hero"]:
+            groups = {}
+            for row in query.answers_for_hero_rows(hid):
+                groups.setdefault(row["fact_n"], []).append(row)
+            for group in groups.values():
+                names = {r["answer"] for r in group}
+                self.assertTrue(names - {None} or group[0]["how"] == query.NO_SHOP)
+                if group[0]["fact_effect_id"] == "effect:slow":
+                    slows += 1
+                    self.assertIn("Juggernaut", names, group[0]["fact"])
+                    self.assertNotIn("Indomitable", names)  # its text lists no slow
+                if group[0]["fact_effect_id"] == "effect:healing_reduction":
+                    self.assertIn("Leech", names, group[0]["fact"])
+        self.assertGreater(slows, 50)
+        drifter = [r for r in query.answers_for_hero_rows("Drifter") if r["ability"] == "Bloodscent"]
+        self.assertTrue(drifter)
+        killing = [r for r in query.answers_for_hero_rows("Shiv") if r["ability"] == "Killing Blow"
+                   and r["fact_effect"] == "outgoing damage amp"]
+        self.assertEqual([r["how"] for r in killing], [query.NO_SHOP])
+        self.assertIn("no shop answer", query.answers_for_hero("Shiv"))
+
+    # Gap 3: magnitudes and durations named by a game field.
+    def test_effect_fields(self):
+        slow = next(r for r in query.applications if r["s"] == "ability:graves_borrowed_decree"
+                    and r["o"] == "effect:slow")
+        self.assertEqual((slow["q"]["magnitude"], slow["q"]["duration_s"]), (64, 1.25))
+        self.assertIn("SlowPercent", slow["src"])
+        self.assertIn("SlowDuration", slow["src"])
+        fills = {("ability:drifter_stalker_s_mark", "effect:healing_reduction"),
+                 ("ability:rat_king_rat_swarm", "effect:damage_over_time"),
+                 ("ability:kelvin_frost_grenade", "effect:stamina_regen_lock"),
+                 ("item:spirit_rend", "effect:spirit_resist_shred")}
+        for s, o in fills:
+            rows = [r for r in query.applications if r["s"] == s and r["o"] == o]
+            self.assertTrue(rows and all("duration_s" in r["q"] for r in rows), (s, o))
+
+    # Gap 4: a plain-language line per ability and per item with an active.
+    def test_summaries(self):
+        for eid, e in query.entities.items():
+            if e["type"] == "ability" or e["type"] == "item" and e["props"]["activation"] != "Passive":
+                s = e.get("summary")
+                self.assertTrue(s and s["text"], eid)
+                self.assertEqual(s["tag"], "text")
+                self.assertTrue(s["src"].startswith("localizations/english.json#"), eid)
+                self.assertLessEqual(len(s["text"]), build.SUMMARY_CAP, eid)
+                self.assertNotRegex(s["text"], r"[<>{}]", eid)
+            elif e["type"] == "item":
+                self.assertNotIn("summary", e, eid)
+        self.assertIn("invisible", query.entities["ability:haze_smoke_bomb"]["summary"]["text"])
+        self.assertIn("escape time", query.entities["ability:warden_binding_word"]["summary"]["text"])
+        card = query.hero_card("Haze", compact=True)
+        self.assertTrue(_lines(card, "Smoke Bomb", "invisible"))
+        self.assertIn("immune to bullets", query.item_card("Metal Skin", compact=True))
+
+    # Gap 5: the public rows API returns data; the text functions render it.
+    def test_rows_api(self):
+        rows = query.answers_for_effect_rows("stun", "Static Charge")
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertEqual(set(query.ROW_KEYS) <= set(row), True)
+            self.assertIn(row["answer_kind"], ("item", "ability"))
+            self.assertIn(row["how"], query.MODES)
+        json.dumps(rows)
+        text = query.answers_for_effect("stun", "Static Charge").splitlines()
+        self.assertEqual(text[-len(rows):], [r["text"] for r in rows])
+        hero = query.answers_for_hero_rows("Seven")
+        json.dumps(hero)
+        self.assertTrue(all({"fact", "fact_n", "ability_id", "group"} <= set(r) for r in hero))
+        heads = [ln for ln in query.answers_for_hero("Seven").splitlines()[1:] if not ln.startswith(" ")]
+        self.assertEqual(len(heads), len({r["fact_n"] for r in hero}))
+
+    # Gap 6: hero graphs hold their answers; node kinds, item slots, effect sides, rule tiers.
+    def test_graph_fields(self):
+        g = query.graph_for("hero", "Haze")
+        ids = {n["id"]: n for n in g["nodes"]}
+        self.assertIn("item:metal_skin", ids)
+        self.assertIn("item:juggernaut", ids)
+        for n in g["nodes"]:
+            self.assertIn(n["kind"], ("hero", "ability", "item", "effect", "rule"))
+            self.assertIn("label", n)
+            if n["kind"] == "item":
+                self.assertIn(n["slot"], ("weapon", "vitality", "spirit"))
+            if n["kind"] == "effect":
+                self.assertTrue(set(n["target_side"]) <= {"enemy", "own", "defended"})
+        self.assertEqual(ids["effect:slow"]["target_side"], ["defended", "enemy"])
+        smoke = [e for e in g["edges"] if e["p"] == "has_rule" and e["o"] == "rule:smoke_bomb_removes_debuffs"]
+        self.assertEqual([e["at_tier"] for e in smoke], [3])
+        m = query.graph_for("matchup", "Haze", "Warden")
+        self.assertTrue({n["id"] for n in g["nodes"]} <= {n["id"] for n in m["nodes"]})
 
     # Fix 8: an alternative output folder, and determinism.
     def test_build_out_is_deterministic(self):

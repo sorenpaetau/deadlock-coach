@@ -49,25 +49,25 @@ commands and per-frame numbers in `logs/2026-12-12_coach_structured_cards.md`):
 | part of the prompt | size | cached? |
 |---|---|---|
 | instructions + 4 rules pages + `out/items.md` + the opinion layer (`playbook/situations.md` section "For a live prompt") | ~28,000 tokens | yes, for the session |
-| heroes on the board: your whole sheet; one line per teammate with what it gives allies (heals, barriers, buffs); per enemy a card from `ontology/structured/query.py` (abilities with cooldown, every effect with target, tier, magnitude, duration; damage numbers with scaling; upgrade lines; each enemy-facing effect with its shop answers and how each answer is known) plus the sheet's damage profile | ~7,100 tokens (was ~6,400 with the prose digest, ~35,600 with 12 whole sheets) | yes, for the match (second cache point) |
-| enemy items in play (actives and effects on enemies, one line each, at most 25) + the state read | ~1,550-2,300 tokens (items 0.1-0.5k of it) | no, new every press |
+| heroes on the board: your whole sheet; one line per teammate with what it gives allies (heals, barriers, buffs); per enemy a card from `ontology/structured/query.py` (abilities with cooldown and a one-line plain-language summary from the in-game description, every effect with target, tier, magnitude, duration; damage numbers with scaling; upgrade lines; each effect that works against you with its shop answers from `answers_for_hero_rows()` and how each answer is known) plus the sheet's damage profile | ~8,600 tokens on frame `tab_125503_053` (34,468 chars; ~7,700 before the summaries, ~6,400 with the prose digest, ~35,600 with 12 whole sheets) | yes, for the match (second cache point) |
+| enemy items in play (actives with their one-line summary and effects on enemies, one line each, at most 25) + the state read | ~1,550-2,500 tokens (items 0.1-0.6k of it; 2,462 on `tab_125503_053`) | no, new every press |
 | the answer (no thinking, max 600 tokens) | ~200-300 tokens (250 assumed) | |
 
 Both cache points use the **1-hour cache lifetime** by default (`--cache-ttl 1h`; `--cache-ttl 5m` for the
 default 5-minute one). A press refreshes the timer, so with 1h the cache survives any gap under an hour.
 At `claude-sonnet-5-5` prices from the `claude-api` skill (input $2 / M tokens, output $10 / M, cache read
-$0.10 / M, cache write 2x input = $4 / M for 1h, 1.25x = $2.50 / M for 5m), rough, ~35.1k cached tokens:
+$0.10 / M, cache write 2x input = $4 / M for 1h, 1.25x = $2.50 / M for 5m), rough, ~36.7k cached tokens:
 
 | press | `--cache-ttl 1h` (default) | `--cache-ttl 5m` |
 |---|---|---|
-| first press of the session | ~$0.15 | ~$0.094 |
-| within the cache lifetime of the previous press | ~$0.009-0.011 | ~$0.009-0.011 |
-| after the cache lifetime (1h: gap over an hour; 5m: gap over 5 minutes) | ~$0.15 | ~$0.094 |
+| first press of the session | ~$0.154 | ~$0.099 |
+| within the cache lifetime of the previous press | ~$0.010-0.011 | ~$0.010-0.011 |
+| after the cache lifetime (1h: gap over an hour; 5m: gap over 5 minutes) | ~$0.154 | ~$0.099 |
 
-In a real match most presses are more than 5 minutes apart, so with 5m nearly every press is a ~$0.094 press;
-with 1h only the first one is. A 35-minute match with 8 presses: about 0.15 + 7 x 0.010 = **~$0.22** with 1h
-against up to ~$0.75 with 5m. A new match changes the hero block, so its first press rewrites that part
-(~7.1k tokens, ~$0.03 with 1h) while the session part stays cached if the gap is under an hour.
+In a real match most presses are more than 5 minutes apart, so with 5m nearly every press is a ~$0.099 press;
+with 1h only the first one is. A 35-minute match with 8 presses: about 0.154 + 7 x 0.011 = **~$0.23** with 1h
+against up to ~$0.79 with 5m. A new match changes the hero block, so its first press rewrites that part
+(~8.6k tokens, ~$0.035 with 1h) while the session part stays cached if the gap is under an hour.
 `claude-haiku-5-5` is about 20x cheaper; `claude-opus-5-5` about 2x dearer and it always thinks (effort is set
 to low). The dry run prints these three figures for the chosen model and TTL. These are estimates from list
 prices; the real numbers are printed after each call (input, cache write, cache read, output tokens and dollars)

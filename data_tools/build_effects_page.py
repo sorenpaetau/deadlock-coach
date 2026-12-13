@@ -4,9 +4,8 @@
 Usage:  python data_tools/build_effects_page.py [--structured DIR] [--data DIR] [--out FILE]
 
 Reads the structured ontology only through ontology/structured/query.py: effects_table() for who applies what,
-the loaded rules (query.rules) for the general rules, and query._answers() for the answer modes. _answers is
-the function behind the public answers_for_effect(); it is used here because the public one returns text and
-the page needs the parts (holder, verb, mode) as table cells. Nothing here creates or corrects facts.
+the loaded rules (query.rules) for the general rules, and the public query.answers_for_effect_rows() for the
+answers (holder, verb, mode as data). Nothing here creates or corrects facts.
 Output is deterministic: a rebuild with no data change gives a byte-identical file. Standard library only.
 """
 import argparse
@@ -199,37 +198,50 @@ def detail(q):
 
 
 # ----------------------------------------------------------------------------------------------- answers
+def row_detail(row):
+    """The qualifier cells of an answers_for_effect_rows row (tier, part, amount, duration, chance, condition,
+    note)."""
+    q = {k: row[k] for k in ("part", "magnitude", "unit", "duration_s", "chance_pct", "condition", "note")
+         if row[k] not in (None, "")}
+    if row["tier"]:
+        q["at_tier"] = row["tier"]
+    return detail(q)
+
+
 def answer_rows(eid, enemy_sources, link_for):
-    """Rows (role, how, answer, applies_to, detail, src) for one effect, plus a per-role rule summary."""
+    """Rows (role, how, answer, applies_to, detail, src) for one effect, plus a per-role rule summary.
+    Read through the public query.answers_for_effect_rows."""
     rows, rule_holders, inferred = [], defaultdict(list), defaultdict(int)
     seen = set()
-    for mode, r, note in query._answers(eid):
-        if "o_class" in r:
-            name = rule_name(r)
-            if name not in rule_holders[r["p"]]:
-                rule_holders[r["p"]].append(name)
+    rule_by_id = {r["id"]: r for r in query.rules}
+    for row in query.answers_for_effect_rows(eid):
+        if row["rule"]:
+            name = rule_name(rule_by_id[row["rule"]])
+            if name not in rule_holders[row["predicate"]]:
+                rule_holders[row["predicate"]].append(name)
             continue
-        if mode == "inferred" and r["p"] == "applies":
-            inferred[r["o"]] += 1
+        if row["how"] == "inferred" and row["predicate"] == "applies":
+            inferred[row["via"]] += 1
             continue
-        seen.add(id(r))
-        rows.append((ROLE.get(r["p"], r["p"]), mode, label(r["s"]), "any source",
-                     "; ".join(x for x in (detail(r["q"]), note) if x), cite(r["src"])))
+        seen.add((row["answer_id"], row["predicate"], row["src"]))
+        rows.append((ROLE.get(row["predicate"], row["predicate"]), row["how"], label(row["answer_id"]),
+                     "any source", row_detail(row), cite(row["src"])))
     # Source-specific wiki statements: a wiki row naming the source, or a rule's wiki entry naming it.
     for sid in enemy_sources:
-        for mode, r, note in query._answers(eid, sid):
-            if mode not in WIKI_MODES or id(r) in seen:
+        for row in query.answers_for_effect_rows(eid, sid):
+            mode = row["how"]
+            if mode not in WIKI_MODES or (row["answer_id"], row["predicate"], row["src"]) in seen:
                 continue
-            if "o_class" in r:
+            note = row["note"]
+            if row["rule"]:
+                r = rule_by_id[row["rule"]]
                 entries = [e for e in r.get("confirmed", []) + r.get("exceptions", []) if e.get("o") == sid]
                 if not entries:
                     continue  # scope-wide wiki note: shown once in the rules table
                 src, who = entries[0]["src"], rule_name(r)
-                note = note or entries[0].get("note", "")
             else:
-                src, who = r["src"], label(r["s"])
-                note = note or r["q"].get("note", "")
-            verb = "does_not_block" if mode == "gets through (wiki)" else r["p"]
+                src, who = row["src"], label(row["answer_id"])
+            verb = "does_not_block" if mode == "gets through (wiki)" else row["predicate"]
             role = ROLE.get(verb, "blocker" if verb == "does_not_block" else verb)
             rows.append((role, mode, who, label(sid), note, cite(src)))
     # One row per (role, how, answer, src): the sources it names are joined into one cell.
@@ -289,10 +301,9 @@ def build(data_dir):
         side = "enemy" if r["target"] == "enemy" else "friend"
         by_effect[r["effect"]][side].append(r)
     # applies relations, for source ids (effects_table has names only)
-    enemy_sources = defaultdict(set)
+    enemy_sources, own_sources = defaultdict(set), defaultdict(set)
     for r in query.applications:
-        if r["q"]["target"] == "enemy":
-            enemy_sources[r["o"]].add(r["s"])
+        (enemy_sources if r["q"]["target"] == "enemy" else own_sources)[r["o"]].add(r["s"])
 
     def kind(name):
         return effects[name]["props"]["kind"]
@@ -326,8 +337,30 @@ def build(data_dir):
          "then rerun this script. Hand-written definitions, caveats and open questions about effects are in "
          "[effects_notes.md](effects_notes.md); removal and immunity rules in prose are in "
          "[removal_and_immunity.md](removal_and_immunity.md); stacking in "
-         "[damage_and_stacking.md](damage_and_stacking.md).", "",
-         "## How to read this", "",
+         "[damage_and_stacking.md](damage_and_stacking.md).", ""]
+
+    # Answers per section, computed once: the index counts them and the sections print them.
+    answered = {name: answer_rows(effects[name]["id"], sorted(enemy_sources[effects[name]["id"]]), link_for)
+                for name in enemy}
+    for name in friend:
+        if not (kind(name) in ("debuff", "crowd_control") and by_effect[name]["enemy"]):
+            # Own-side sources too, so a wiki row about one buff (Metal Skin vs Fixation's bonus) is shown.
+            answered.setdefault(name + " (self and allies)", answer_rows(
+                effects[name]["id"], sorted(own_sources[effects[name]["id"]]), link_for))
+
+    o += ["## Index", "", "Appliers link to the section; *answers* counts the rows of its Answered by table "
+          "(`no` = none recorded).", "",
+          "| effect | kind | applied to enemies | applied to self or allies | answers |", "|---|---|---|---|---|"]
+    for name in sorted(by_effect, key=lambda n: (ENEMY_ORDER.index(kind(n)), n)):
+        e, f = by_effect[name]["enemy"], by_effect[name]["friend"]
+        el = f"[{len(e)}](#{anchor(heading(name, 'enemy'))})" if e else ""
+        fl = f"[{len(f)}](#{anchor(heading(name, 'friend'))})" if f else ""
+        rs = answered.get(name) if e else answered.get(name + " (self and allies)")
+        n_ans = "" if rs is None else str(len(rs)) if rs else "no"
+        o.append(f"| {effects[name]['name']} | {KIND_LABEL[kind(name)]} | {el} | {fl} | {n_ans} |")
+    o.append("")
+
+    o += ["## How to read this", "",
          "- **Applied by**: one row per `applies` relation. *target* is relative to the caster: `enemy`, `self`, "
          "`ally`, `ally/self` (cast on either), `ally+self` (both get it). *magnitude* and *duration* are base "
          "values from the cards (before spirit power scaling, upgrades folded in later, ability duration items "
@@ -347,15 +380,6 @@ def build(data_dir):
          "`wiki` = deadlock.wiki (CC BY-NC-SA 4.0, paraphrased, never training data). **src** = the first "
          "source file and key; `+n` = n more in the JSON.",
          "- One-line meanings under each heading are short glosses written in the generator, not game text.", ""]
-
-    # summary
-    o += ["## Index", "", "| effect | kind | applied to enemies | applied to self or allies |", "|---|---|---|---|"]
-    for name in sorted(by_effect, key=lambda n: (ENEMY_ORDER.index(kind(n)), n)):
-        e, f = by_effect[name]["enemy"], by_effect[name]["friend"]
-        el = f"[{len(e)}](#{anchor(heading(name, 'enemy'))})" if e else ""
-        fl = f"[{len(f)}](#{anchor(heading(name, 'friend'))})" if f else ""
-        o.append(f"| {effects[name]['name']} | {KIND_LABEL[kind(name)]} | {el} | {fl} |")
-    o.append("")
 
     # rules
     o += ["## General rules", "",
@@ -405,8 +429,8 @@ def build(data_dir):
             out.append("| " + " | ".join(cell(x) for x in cells) + " |")
         return out
 
-    def answers(name, sources):
-        rs = answer_rows(effects[name]["id"], sorted(sources), link_for)
+    def answers(key):
+        rs = answered[key]
         counts["answers"] += len(rs)
         if not rs:
             return ["No recorded answer."]
@@ -428,7 +452,7 @@ def build(data_dir):
         counts["applier_enemy"] += len(rs)
         o += [f"### {heading(name, 'enemy')}", "", meaning(name).strip(), "",
               f"Applied by ({len(rs)}, all on enemies):", ""] + appliers(rs, False) + ["", "Answered by:", ""]
-        o += answers(name, enemy_sources[effects[name]["id"]]) + [""]
+        o += answers(name) + [""]
 
     o += ["## Effects on self and allies", "",
           "Buffs, heals and the holder's own costs. Grouped by kind (buffs, events, then debuffs and crowd "
@@ -442,7 +466,7 @@ def build(data_dir):
         if kind(name) in ("debuff", "crowd_control") and by_effect[name]["enemy"]:
             o += [f"Answered by: see {link_for(effects[name]['id'])}.", ""]
         else:
-            o += ["Answered by (what an opponent can do about it):", ""] + answers(name, []) + [""]
+            o += ["Answered by (what an opponent can do about it):", ""] + answers(name + " (self and allies)") + [""]
     text = "\n".join(o).rstrip("\n") + "\n"
     stats = dict(effects=len(by_effect), enemy_sections=len(enemy), friend_sections=len(friend),
                  rules=len(query.rules), **counts)

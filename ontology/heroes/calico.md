@@ -108,7 +108,7 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **melee resist shred** · Gloom Bombs (slot 1): 6%, 6s, T2, per bomb touch [text english.json#ability_nano_clustergrenade_t2_desc +2]
@@ -124,6 +124,7 @@ On self and allies:
 - **healing** · Ava (slot 3): self, 15 HP/s, T2, while possessing Ava [text english.json#ability_nano_catform_t2_desc +1]
 - **move speed** · Ava (slot 3): self, 65%, 15s, base, maximum, reset by enemy hero damage [text english.json#ability_nano_catform_desc +2]
 - **outgoing damage amp** · Ava (slot 3): self, 18%, 8s, T3, maximum, duration is linger time [text english.json#ability_nano_catform_t3_desc +2]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **healing** · Return to Shadows (ultimate): self, 450 HP, T3, on completion [text english.json#ability_nano_shadow_pulse_t3_desc +1]
 - **move speed** · Return to Shadows (ultimate): self, 20%, base, in shadows [text english.json#ability_nano_shadow_pulse_desc +1]
 - **untargetable** · Return to Shadows (ultimate): self, base, in shadows [text english.json#ability_nano_shadow_pulse_desc]

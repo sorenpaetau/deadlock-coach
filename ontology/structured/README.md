@@ -51,13 +51,15 @@ folder. Names accept display names or full ids. All are on the command line too
 
 | Function | Returns |
 |---|---|
-| `hero_card(name, compact=False)` | Text. Full: kit, effects with citations, one `Tn upgrade:` line per tier, wiki confirmations. Compact: one line per effect (`[Tn] effect → target magnitude duration`), no ids or citations, about 400–800 characters per hero. |
-| `item_card(name, compact=False)` | Text, same two forms for an item. |
+| `hero_card(name, compact=False)` | Text. Full: kit, effects with citations, one `Tn upgrade:` line per tier, wiki confirmations. Compact: each ability line ends with ` — ` and its plain-language summary, then one line per effect (`[Tn] effect → target magnitude duration`), no ids or citations, about 1,000–1,500 characters per hero. |
+| `item_card(name, compact=False)` | Text, same two forms for an item (items with an active carry the summary on the head line). |
 | `team_cards(names, compact=True)` | Text: the hero cards for a list (or comma string) of heroes, blank line between. |
-| `answers_for_effect(effect, source=None)` | Text: same as `what_answers`; each line starts with its mode. |
-| `answers_for_hero(name)` | Text: per effect the hero applies to enemies, the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / not removed (wiki), with holder costs. Debuff-resist rules share one line. |
+| `answers_for_effect_rows(effect, source=None)` | List of dicts, one per answer (items and abilities), keys `query.ROW_KEYS`: `effect`, `answer` / `answer_label` / `answer_id` / `answer_kind` (item or ability), `predicate` (blocks, removes, reduces, does_not_block), `how` (the mode), `note` (scope note), `tier`, `part`, `rule` and `scope` for a general rule, `magnitude`, `unit`, `holder_cost` (list), `tag`, `src`, `wiki_src`, `text` (the line `what_answers` prints). |
+| `answers_for_hero_rows(name)` | List of dicts: per effect of the kit that works against enemies (applied to an enemy, or a damage bonus on the caster's side against them, e.g. Fixation, Bloodscent), the shop items that answer it. The `ROW_KEYS` plus `hero`, `ability`, `ability_id`, `ability_label`, `fact` (the compact card line), `fact_effect`, `fact_effect_id`, `fact_target`, `fact_tier`, `fact_src`, `fact_n` and `group` (`debuff_resist` for duration-only resist rules). A fact with no item answer has one row with `how` = `no shop answer`. |
+| `answers_for_effect(effect, source=None)` | Text over `answers_for_effect_rows`: same as `what_answers`; each line starts with its mode. |
+| `answers_for_hero(name)` | Text over `answers_for_hero_rows`: a head line per effect, then each item answer marked confirmed / confirmed (wiki) / by rule / inferred / not removed (wiki), with its scope note and holder costs. Debuff-resist rules share one line; `no shop answer` when there is none. |
 | `effects_table()` | List of dicts, keys `effect, source, ability, target, magnitude, unit, duration, tier, condition, tag, src`, sorted on effect, source, ability, tier, target. Every `applies` row (enemy, self and ally). `source` is the hero or item name; `ability` is empty for items. |
-| `graph_for(kind, name, opponent=None)` | Dict `{"nodes": [...], "edges": [...]}` for kind `hero`, `item` or `matchup` (`graph_for("matchup", "Seven", "Haze")` or `"Seven vs Haze"`). Nodes: `id, type, label`. Edges: `s, p, o, tag, src` plus qualifiers. A general rule is one node (`rule:...`) with one `has_rule` edge from its holder; wiki confirmations add `confirmed_on` / `exception_for` edges from the rule node only to nodes already in the graph. |
+| `graph_for(kind, name, opponent=None)` | Dict `{"nodes": [...], "edges": [...]}` for kind `hero`, `item` or `matchup` (`graph_for("matchup", "Seven", "Haze")` or `"Seven vs Haze"`). Nodes: `id, type, label, kind` (hero, ability, item, effect, rule), `slot` on items, `target_side` (sorted subset of enemy / own / defended, from the graph's edges) and `effect_kind` on effects. Edges: `s, p, o, tag, src` plus qualifiers (`effect` on a scoped wiki row). A general rule is one node (`rule:...`) with one `has_rule` edge from its holder, carrying `at_tier` when the rule sits on an ability (0 = base); wiki confirmations add `confirmed_on` / `exception_for` edges from the rule node only to nodes already in the graph. A hero graph (and each side of a matchup) includes the shop items that answer the kit: the rows of `answers_for_hero_rows` without inferred links and debuff-resist rules. |
 
 `build.py --out <dir>` writes the three JSON files and REPORT.md into `<dir>` (default: this folder), so a rebuild
 can be diffed before replacing the committed files. The build is deterministic: two runs give byte-identical JSON.
@@ -71,6 +73,11 @@ CC BY-NC-SA 4.0: short paraphrases only, never training data). `build.py` merges
   class such as "ultimate debuffs");
 - any other row becomes a relation (`applies`, `blocks`, `does_not_block`, `ignores`, `triggered_by`,
   `not_triggered_by`, `stacks_with`) with `q.note`;
+- `effect` scopes a row that names an ability or item to the one effect the wiki fact is about (`q.effect` on a
+  relation, `effect` on a rule entry). "Metal Skin blocks Fixation" is about the bullet bonus
+  (`effect:outgoing_damage_amp`), so it is not offered against Fixation's slow; the build checks that the named
+  ability or item applies that effect. A defense row and a `does_not_block` row on the same pair print as one
+  answer that says both halves;
 - `rules` adds a rule that only the wiki states (Shocking Reanimation's purge).
 Each row's `src` names the wiki page and section as wiki_lookups.md records it. Edit the JSON by hand; ids are
 checked at build time.
@@ -95,6 +102,9 @@ instantaneous and never answered by a removal rule.
 10. `tag` describes the evidence for each fact. `file` denotes structured data, `text` a tooltip, `inferred` an interpretation, `wiki` a row from wiki_facts.json. `src` lists relative file paths and keys separated by ` + ` (list positions are numbers, e.g. `Upgrades.2`); wiki sources start with `deadlock.wiki/`.
 
 Ability entities also carry `upgrades`: one entry per tier with the changed card fields (`field`, `label`, `delta`, optional `scale` and `unit`), the tooltip text, and `src`.
+Abilities and items with an active carry `summary`: `{text, tag: "text", src}`, the first sentence or two of the
+in-game description the card shows (`english.json`, markup stripped, `{s:Field}` filled from the entry's values),
+at most 160 characters.
 
 ## Rebuild and verify
 

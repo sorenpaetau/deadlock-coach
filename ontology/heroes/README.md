@@ -41,7 +41,7 @@ Rank-based rules use the 45 heroes; 'top third' = rank 1-15.
 
 ## Section 4 answers
 
-Effects and answers come from `ontology/structured/` through `query.py` (`effects_table()`, `answers_for_hero()`); the same facts are tabulated per effect in `ontology/mechanics/effects.md`. Each answer is marked: confirmed (the game text or files name the effect), confirmed (wiki) (a wiki row names it, e.g. the Dispel Magic list), by rule (only a general rule such as "removes non-ultimate debuffs" covers it), inferred (through a stat), gets through / not removed (wiki) (the wiki names an exception). Debuff-resist items share one 'shorter duration' line.
+Effects and answers come from `ontology/structured/` through `query.py` (`effects_table()`, `answers_for_hero_rows()`); the same facts are tabulated per effect in `ontology/mechanics/effects.md`. Each answer is marked: confirmed (the game text or files name the effect), confirmed (wiki) (a wiki row names it, e.g. the Dispel Magic list), by rule (only a general rule such as "removes non-ultimate debuffs" covers it), inferred (through a stat), gets through / not removed (wiki) (the wiki names an exception). Debuff-resist items share one 'shorter duration' line.
 
 ## Index
 

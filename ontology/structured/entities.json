@@ -24,6 +24,11 @@
     },
     "src": "json/ability-cards.json#hero_artist.1",
     "tag": "file",
+    "summary": {
+      "text": "Empower ([ABILITY1]): Your next 3 bullets come to life, allowing you to steer them as they travel.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_artist_homingbrush_desc_active"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -106,6 +111,11 @@
     },
     "src": "json/ability-cards.json#hero_artist.2",
     "tag": "file",
+    "summary": {
+      "text": "Drag a brush that continues to travel forward, leaving a trail that grants bonus slide distance for allies and a fading slow and spirit damage to enemies it…",
+      "tag": "text",
+      "src": "localizations/english.json#ability_artist_rollingprojectile_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -181,6 +191,11 @@
     },
     "src": "json/ability-cards.json#hero_artist.3",
     "tag": "file",
+    "summary": {
+      "text": "Choose a hero to be your subject, dealing spirit damage over time as long as you are looking at them.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_artist_tether_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -254,6 +269,11 @@
     },
     "src": "json/ability-cards.json#hero_artist.4",
     "tag": "file",
+    "summary": {
+      "text": "Create a circular display of ink that blocks vision and grants allies Spirit.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_artist_bamboogrove_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -330,6 +350,11 @@
     },
     "src": "json/ability-cards.json#hero_astro.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a barrel that explodes after a delay, dealing spirit damage, setting enemies on fire and applying knockup.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_explosive_barrel_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -400,6 +425,11 @@
     },
     "src": "json/ability-cards.json#hero_astro.2",
     "tag": "file",
+    "summary": {
+      "text": "Drop a bounce pad in the world that launches any hero. You explode on landing, dealing Damage to any nearby enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_bounce_pad_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -455,6 +485,11 @@
     },
     "src": "json/ability-cards.json#hero_astro.3",
     "tag": "file",
+    "summary": {
+      "text": "Headshots deal bonus Damage and applies a Fading Move Speed penalty. This effect can only occur when off cooldown.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_crackshot_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -524,6 +559,11 @@
     },
     "src": "json/ability-cards.json#hero_astro.4",
     "tag": "file",
+    "summary": {
+      "text": "Throw out your lasso, dealing spirit damage, pulling, and applying stun. Using a Bounce Pad extends the duration of Spirit Lasso.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_gravity_lasso_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -585,6 +625,11 @@
     },
     "src": "json/ability-cards.json#hero_atlas.1",
     "tag": "file",
+    "summary": {
+      "text": "Drain health from nearby enemies, dealing spirit damage over time and healing for a portion of the damage dealt.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_bull_heal_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -644,6 +689,11 @@
     },
     "src": "json/ability-cards.json#hero_atlas.2",
     "tag": "file",
+    "summary": {
+      "text": "Charge forward, pulling enemies you hit. Pushing a hero into a wall applies stun.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_bull_charge_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -710,6 +760,11 @@
     "props": {},
     "src": "json/ability-cards.json#hero_atlas.3",
     "tag": "file",
+    "summary": {
+      "text": "Gain bonus defensive attributes. Taking damage grants temporary regeneration for a portion of the damage taken.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_passive_beefy_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -764,6 +819,11 @@
     },
     "src": "json/ability-cards.json#hero_atlas.4",
     "tag": "file",
+    "summary": {
+      "text": "Leap high into the air before crashing into the ground, dealing spirit damage and applying stun.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_bull_leap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -834,6 +894,11 @@
     },
     "src": "json/ability-cards.json#hero_baba.1",
     "tag": "file",
+    "summary": {
+      "text": "Weave a scraggly thread that follows your crosshair before bursting along its path, dealing spirit damage and stealing enemy Spirit, increased in…",
+      "tag": "text",
+      "src": "localizations/english.json#ability_baba_bubbling_brew_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -895,6 +960,11 @@
     },
     "src": "json/ability-cards.json#hero_baba.2",
     "tag": "file",
+    "summary": {
+      "text": "Your bench's legs extend, granting bonus move speed, higher jumps, Debuff Resistance and Melee Resistance.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_baba_bench_run_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -959,6 +1029,11 @@
     },
     "src": "json/ability-cards.json#hero_baba.3",
     "tag": "file",
+    "summary": {
+      "text": "Brew a pot of tea that applies a magical effect in an area when thrown, cycling over time in a random order between a soothing barrier, Silence, or scalding…",
+      "tag": "text",
+      "src": "localizations/english.json#ability_baba_hexing_brew_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1038,6 +1113,11 @@
     },
     "src": "json/ability-cards.json#hero_baba.4",
     "tag": "file",
+    "summary": {
+      "text": "Cover targets in front of you with bread, adding a stacking slow .",
+      "tag": "text",
+      "src": "localizations/english.json#ability_baba_ultimate_2_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1114,6 +1194,11 @@
     },
     "src": "json/ability-cards.json#hero_bebop.1",
     "tag": "file",
+    "summary": {
+      "text": "Deal melee damage to nearby enemies and apply knockback. When they land, they deal spirit damage and apply reduced fire rate to other nearby enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_uppercut_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1176,6 +1261,11 @@
     },
     "src": "json/ability-cards.json#hero_bebop.2",
     "tag": "file",
+    "summary": {
+      "text": "Attach a bomb that explodes after a delay, dealing spirit damage to nearby enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_sticky_bomb_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1236,6 +1326,11 @@
     },
     "src": "json/ability-cards.json#hero_bebop.3",
     "tag": "file",
+    "summary": {
+      "text": "Launch out a mechanical hand that pulls the first character it hits, reeling them in. Grapple Arm can be used on allies.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_hook_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1290,6 +1385,11 @@
     },
     "src": "json/ability-cards.json#hero_bebop.4",
     "tag": "file",
+    "summary": {
+      "text": "Channel a powerful torrent of energy that deals spirit damage and applies slow.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_bebop_laser_beam_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1358,6 +1458,11 @@
     },
     "src": "json/ability-cards.json#hero_bookworm.1",
     "tag": "file",
+    "summary": {
+      "text": "Conjure a dragon that appears at the target location before flying forward, dealing spirit damage and leaving a burning path in its trail.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_bookworm_dragonfire_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1432,6 +1537,11 @@
     },
     "src": "json/ability-cards.json#hero_bookworm.2",
     "tag": "file",
+    "summary": {
+      "text": "Grant an ally a barrier. While the barrier holds, they gain bonus weapon damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_bookworm_knightbarrier_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1507,6 +1617,11 @@
     },
     "src": "json/ability-cards.json#hero_bookworm.3",
     "tag": "file",
+    "summary": {
+      "text": "Target an area with latent magic, applying slow. The magic detonates after a delay, dealing spirit damage and applying immobilize.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_bookworm_aoemagic_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1571,6 +1686,11 @@
     },
     "src": "json/ability-cards.json#hero_bookworm.4",
     "tag": "file",
+    "summary": {
+      "text": "Release a wave of spectral knights and steeds that charge across the entire city, healing allies and dealing spirit damage to enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_bookworm_knightcharge_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1654,6 +1774,11 @@
     },
     "src": "json/ability-cards.json#hero_chessmaster.1",
     "tag": "file",
+    "summary": {
+      "text": "Create a bishop that remains in place indefinitely.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_chessmaster_throwbishop_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1733,6 +1858,11 @@
     },
     "src": "json/ability-cards.json#hero_chessmaster.2",
     "tag": "file",
+    "summary": {
+      "text": "Promote an ally to be a knight, granting bonus stamina and barrier for a duration.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_chessmaster_knightbuff_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1796,6 +1926,11 @@
     },
     "src": "json/ability-cards.json#hero_chessmaster.3",
     "tag": "file",
+    "summary": {
+      "text": "Release a pair of rooks that travel forward, dealing spirit damage and applying immobilize.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_chessmaster_forkpiece_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1865,6 +2000,11 @@
     },
     "src": "json/ability-cards.json#hero_chessmaster.4",
     "tag": "file",
+    "summary": {
+      "text": "Summon a queen that crashes down, dealing spirit damage in an area.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_chessmaster_queen_desc_active"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1938,6 +2078,11 @@
     },
     "src": "json/ability-cards.json#hero_chrono.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a grenade that begins pulsing when it lands.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_chrono_pulse_grenade_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -1999,6 +2144,11 @@
     },
     "src": "json/ability-cards.json#hero_chrono.2",
     "tag": "file",
+    "summary": {
+      "text": "Create a time warping wall that stops time for all enemy projectiles and bullets that touch it and increases the speed and damage of friendly bullets.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_chrono_time_wall_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2067,6 +2217,11 @@
     },
     "src": "json/ability-cards.json#hero_chrono.3",
     "tag": "file",
+    "summary": {
+      "text": "Charge up a powerful shot of time energy, dealing spirit damage and applying a Time-Stop to enemies hit.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_chrono_kinetic_carbine_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2137,6 +2292,11 @@
     },
     "src": "json/ability-cards.json#hero_chrono.4",
     "tag": "file",
+    "summary": {
+      "text": "Fire a projectile that swaps your position with the target enemy hero.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_chrono_swap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2222,6 +2382,11 @@
     },
     "src": "json/ability-cards.json#hero_deadpack.1",
     "tag": "file",
+    "summary": {
+      "text": "Launch a salvo of spirit missiles that lodge into the ground along a line.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_deadpack_chargeblast_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2301,6 +2466,11 @@
     },
     "src": "json/ability-cards.json#hero_deadpack.2",
     "tag": "file",
+    "summary": {
+      "text": "Hold [Mantle] to fly, building up heat. When max heat is reached, your jetpack will begin to overheat.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_deadpack_rocketeer_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2365,6 +2535,11 @@
     },
     "src": "json/ability-cards.json#hero_deadpack.3",
     "tag": "file",
+    "summary": {
+      "text": "Spray fuel dealing weapon damage over time and shredding bullet resist, building up to a huge backblast that deals spirit damage and knocks you backwards.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_deadpack_flamethrower_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2432,6 +2607,11 @@
     },
     "src": "json/ability-cards.json#hero_deadpack.4",
     "tag": "file",
+    "summary": {
+      "text": "Grab an enemy and give them a hands-on demonstration, flying high into the air before crashing back to the ground.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_deadpack_ultimate_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2502,6 +2682,11 @@
     },
     "src": "json/ability-cards.json#hero_doorman.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw out a call bell that deals spirit damage on impact.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_doorman_bomb_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2581,6 +2766,11 @@
     },
     "src": "json/ability-cards.json#hero_doorman.2",
     "tag": "file",
+    "summary": {
+      "text": "Place two connected doors in the world. Players and most projectiles entering one door will exit out through the other.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_doorman_doorway_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2651,6 +2841,11 @@
     },
     "src": "json/ability-cards.json#hero_doorman.3",
     "tag": "file",
+    "summary": {
+      "text": "Send out a Luggage Cart that deals spirit damage and pulls enemy heroes along its path. Can be alt cast with [AltCast] to target friendly heroes instead.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_doorman_luggage_cart_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2718,6 +2913,11 @@
     },
     "src": "json/ability-cards.json#hero_doorman.4",
     "tag": "file",
+    "summary": {
+      "text": "Send the target's physical body to be a guest at the Baroness Hotel.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_doorman_hotel_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2800,6 +3000,11 @@
     },
     "src": "json/ability-cards.json#hero_drifter.1",
     "tag": "file",
+    "summary": {
+      "text": "Swipe at enemies in a cone ahead of you, dealing spirit damage. If the enemy is in close range, deal bonus melee damage.",
+      "tag": "text",
+      "src": "localizations/english.json#drifter_blood_blast_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2869,6 +3074,11 @@
     },
     "src": "json/ability-cards.json#hero_drifter.2",
     "tag": "file",
+    "summary": {
+      "text": "Send out a mark that bleeds the first target it hits, dealing spirit damage over time based on their current health.",
+      "tag": "text",
+      "src": "localizations/english.json#drifter_shadow_mark_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2938,6 +3148,11 @@
     },
     "src": "json/ability-cards.json#hero_drifter.3",
     "tag": "file",
+    "summary": {
+      "text": "Isolated heroes leave a trail as they move, and emit their heartbeat from afar.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_drifter_hunger_passive_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2995,6 +3210,11 @@
     },
     "src": "json/ability-cards.json#hero_drifter.4",
     "tag": "file",
+    "summary": {
+      "text": "Surround nearby enemy heroes in darkness, severely limiting their vision of other units.",
+      "tag": "text",
+      "src": "localizations/english.json#drifter_darkness_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3063,6 +3283,11 @@
     },
     "src": "json/ability-cards.json#hero_dynamo.1",
     "tag": "file",
+    "summary": {
+      "text": "Release an energy pulse that travels along the ground, dealing spirit damage and applying knockup.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_stomp_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3132,6 +3357,11 @@
     },
     "src": "json/ability-cards.json#hero_dynamo.2",
     "tag": "file",
+    "summary": {
+      "text": "Briefly become untargetable while teleporting to the target location. Restores stamina upon use.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_void_sphere_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3186,6 +3416,11 @@
     },
     "src": "json/ability-cards.json#hero_dynamo.3",
     "tag": "file",
+    "summary": {
+      "text": "While channeling, restore health over time to you and any allies nearby. You can dash and melee without breaking the channel.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_nikuman_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3254,6 +3489,11 @@
     },
     "src": "json/ability-cards.json#hero_dynamo.4",
     "tag": "file",
+    "summary": {
+      "text": "Create a singularity in your hands, dealing spirit damage over time, applying stun, and pulling in nearby enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_self_vacuum_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3317,6 +3557,11 @@
     },
     "src": "json/ability-cards.json#hero_familiar.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw your trusty pillow inflicting spirit damage and heavy knockback. Landing hits reduces the cooldown of your other abilities.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_familiar_ability02_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3379,6 +3624,11 @@
     },
     "src": "json/ability-cards.json#hero_familiar.2",
     "tag": "file",
+    "summary": {
+      "text": "Jump to an ally and nap alongside them. Both you and the ally receive a burst heal based on missing health followed by lingering regeneration.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_familiar_attach_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3471,6 +3721,11 @@
     },
     "src": "json/ability-cards.json#hero_familiar.3",
     "tag": "file",
+    "summary": {
+      "text": "Signal a Helper to lend a hand. They can collect boxes, do Sinner's Sacrifices, or be sent to support allies and troopers.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_familiar_helpinghands_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3540,6 +3795,11 @@
     },
     "src": "json/ability-cards.json#hero_familiar.4",
     "tag": "file",
+    "summary": {
+      "text": "Cast your gaze forward, piercing walls and floors. Enemies in the gaze are slowed, have reduced dash distance, and cannot use movement abilities.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_familiar_ability01_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3624,6 +3884,11 @@
     },
     "src": "json/ability-cards.json#hero_fencer.1",
     "tag": "file",
+    "summary": {
+      "text": "Draw a sigil sphere in front of you and then leap backwards as it explodes, damaging and slowing enemies caught in it.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_fencer_throwblade_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3692,6 +3957,11 @@
     },
     "src": "json/ability-cards.json#hero_fencer.2",
     "tag": "file",
+    "summary": {
+      "text": "Prepare to deflect all incoming ability and melee damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_fencer_riposte_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3754,6 +4024,11 @@
     },
     "src": "json/ability-cards.json#hero_fencer.3",
     "tag": "file",
+    "summary": {
+      "text": "Perform a series of lunges in any direction, delivering piercing stabs ahead of you.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_fencer_lunge_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3852,6 +4127,11 @@
     },
     "src": "json/ability-cards.json#hero_fencer.4",
     "tag": "file",
+    "summary": {
+      "text": "Charge up and perform a long range slash. Struck enemies cannot take action or heal and are stuck in slow motion.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_fencer_ultimate_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3916,6 +4196,11 @@
     },
     "src": "json/ability-cards.json#hero_forge.1",
     "tag": "file",
+    "summary": {
+      "text": "Deploy a turret that shoots enemies, dealing spirit damage over time. The turret expires after a limited lifetime.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_shieldedsentry_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3977,6 +4262,11 @@
     },
     "src": "json/ability-cards.json#hero_forge.2",
     "tag": "file",
+    "summary": {
+      "text": "Deploy a spirit that provides healing to nearby allies.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_mobile_resupply_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4047,6 +4337,11 @@
     },
     "src": "json/ability-cards.json#hero_forge.3",
     "tag": "file",
+    "summary": {
+      "text": "Cast a wall that applies slow on enemies it passes through. Erupt the wall to divide the terrain in half and damage nearby enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_fissure_wall_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4122,6 +4417,11 @@
     },
     "src": "json/ability-cards.json#hero_forge.4",
     "tag": "file",
+    "summary": {
+      "text": "Unleashes a volley of rockets that home in on a targeted location. McGinnis is slowed and is still able to use stamina.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_rocket_barrage_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4210,6 +4510,11 @@
     },
     "src": "json/ability-cards.json#hero_frank.1",
     "tag": "file",
+    "summary": {
+      "text": "Taking any damage passively charges up your Pain Battery.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_frank_shocktarget2_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4278,6 +4583,11 @@
     },
     "src": "json/ability-cards.json#hero_frank.2",
     "tag": "file",
+    "summary": {
+      "text": "Deal spirit damage to yourself. Then, gain bonus regeneration and bonus move speed, decaying over time.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_frank_selfzap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4349,6 +4659,11 @@
     },
     "src": "json/ability-cards.json#hero_frank.3",
     "tag": "file",
+    "summary": {
+      "text": "Unleash pain, dealing spirit damage over time to both enemies and yourself.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_frank_painaura_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4423,6 +4738,11 @@
     },
     "src": "json/ability-cards.json#hero_frank.4",
     "tag": "file",
+    "summary": {
+      "text": "Release a wave after taking lethal damage, applying a diminishing slow.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_frank_revive_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4506,6 +4826,11 @@
     },
     "src": "json/ability-cards.json#hero_ghost.1",
     "tag": "file",
+    "summary": {
+      "text": "Sacrifice some of your health to launch a bomb that deals damage after a brief arm time. Self damage type is Spirit and can be mitigated.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_blood_bomb_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4569,6 +4894,11 @@
     },
     "src": "json/ability-cards.json#hero_ghost.2",
     "tag": "file",
+    "summary": {
+      "text": "Create a tether that drains enemy health over time and heals you. Target must be in line of sight and within max range to drain.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_life_drain_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4625,6 +4955,11 @@
     },
     "src": "json/ability-cards.json#hero_ghost.3",
     "tag": "file",
+    "summary": {
+      "text": "Sacrifice some of your health to launch blood shards that apply a stack of Malice. Each stack slows the victim and increases the damage they take from you.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_blood_shards_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4686,6 +5021,11 @@
     },
     "src": "json/ability-cards.json#hero_ghost.4",
     "tag": "file",
+    "summary": {
+      "text": "Swaps health levels with an enemy target.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_health_swap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4772,6 +5112,11 @@
     },
     "src": "json/ability-cards.json#hero_gigawatt.1",
     "tag": "file",
+    "summary": {
+      "text": "Shoot a ball of lightning that travels in a straight line. Does damage to all targets in its radius.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_lightning_ball_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4833,6 +5178,11 @@
     },
     "src": "json/ability-cards.json#hero_gigawatt.2",
     "tag": "file",
+    "summary": {
+      "text": "Apply a charge to a target enemy hero. After a short duration, the static charge stuns and damages enemies within the radius.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_static_charge_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4895,6 +5245,11 @@
     },
     "src": "json/ability-cards.json#hero_gigawatt.3",
     "tag": "file",
+    "summary": {
+      "text": "Power up your weapon with a shock effect, making your bullets proc shock damage on your target.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_power_surge_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4970,6 +5325,11 @@
     },
     "src": "json/ability-cards.json#hero_gigawatt.4",
     "tag": "file",
+    "summary": {
+      "text": "Channel an expanding storm cloud around you that damages all enemies within its radius. Enemies do not take damage when they are out of line-of-sight.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_storm_cloud_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5050,6 +5410,11 @@
     },
     "src": "json/ability-cards.json#hero_haze.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a dagger that damages and sleeps the target. Sleeping targets wake up shortly after being damaged.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_sleep_dagger_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5131,6 +5496,11 @@
     },
     "src": "json/ability-cards.json#hero_haze.2",
     "tag": "file",
+    "summary": {
+      "text": "Fade out of sight, becoming invisible and gaining sprint speed. Attacking removes invisibility, but using items does not.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_smoke_bomb_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5189,6 +5559,11 @@
     },
     "src": "json/ability-cards.json#hero_haze.3",
     "tag": "file",
+    "summary": {
+      "text": "Shooting a target increases your bullet damage on that target. Gain one stack per bullet hit, three if the hit is a headshot.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_stacking_damage_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5271,6 +5646,11 @@
     },
     "src": "json/ability-cards.json#hero_haze.4",
     "tag": "file",
+    "summary": {
+      "text": "Enter a flurry, firing your weapon at nearby enemies with perfect accuracy and added Bullet Damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_bullet_flurry_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5343,6 +5723,11 @@
     },
     "src": "json/ability-cards.json#hero_hornet.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a stake that tethers enemies to the location where the stake lands. Enemy movement is restricted to the length of the tether.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_hornet_chain_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5399,6 +5784,11 @@
     },
     "src": "json/ability-cards.json#hero_hornet.2",
     "tag": "file",
+    "summary": {
+      "text": "Leap into the air and fly. While in flight your weapon deals bonus spirit damage and your items have increased range.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_hornet_leap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5457,6 +5847,11 @@
     },
     "src": "json/ability-cards.json#hero_hornet.3",
     "tag": "file",
+    "summary": {
+      "text": "Your crow familiar deals impact damage, reduces their bullet resist and applies a bleed that deals damage based on the target's current health.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_hornet_sting_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5534,6 +5929,11 @@
     },
     "src": "json/ability-cards.json#hero_hornet.4",
     "tag": "file",
+    "summary": {
+      "text": "Use your scoped rifle to fire a powerful shot over long distances. Deal only partial damage until fully charged after 1s of being scoped.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_hornet_snipe_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5596,6 +5996,11 @@
     },
     "src": "json/ability-cards.json#hero_inferno.1",
     "tag": "file",
+    "summary": {
+      "text": "Spew an incendiary mixture, dealing spirit damage, applying slow, and coating targets in napalm.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_incendiary_projectile_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5659,6 +6064,11 @@
     },
     "src": "json/ability-cards.json#hero_inferno.2",
     "tag": "file",
+    "summary": {
+      "text": "Dash forward, gaining slow resistance while leaving a flaming trail that deals spirit damage over time.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_flame_dash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5711,6 +6121,11 @@
     "props": {},
     "src": "json/ability-cards.json#hero_inferno.3",
     "tag": "file",
+    "summary": {
+      "text": "Weapon hits build up a burning effect, dealing spirit damage over time. Abilities refresh to the base burn duration and weapon hits extend it.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_afterburn_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5761,6 +6176,11 @@
     },
     "src": "json/ability-cards.json#hero_inferno.4",
     "tag": "file",
+    "summary": {
+      "text": "Become a living bomb, dealing spirit damage and applying stun to all nearby enemies after a delay.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_fire_bomb_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5845,6 +6265,11 @@
     },
     "src": "json/ability-cards.json#hero_kelvin.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a grenade that explodes in a cloud of freezing ice that heals allies and applies spirit damage and move speed reduction to enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ice_grenade_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5924,6 +6349,11 @@
     },
     "src": "json/ability-cards.json#hero_kelvin.2",
     "tag": "file",
+    "summary": {
+      "text": "Kelvin creates a floating trail of ice and snow that gives movement bonuses to him and his allies.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_icepath_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -5985,6 +6415,11 @@
     },
     "src": "json/ability-cards.json#hero_kelvin.3",
     "tag": "file",
+    "summary": {
+      "text": "Shoot freezing cold energy out in front of you, damaging targets and progressively increasing your damage and reducing their movement and fire rate the longer…",
+      "tag": "text",
+      "src": "localizations/english.json#ability_icebeam_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6063,6 +6498,11 @@
     },
     "src": "json/ability-cards.json#hero_kelvin.4",
     "tag": "file",
+    "summary": {
+      "text": "Target yourself or a Hero to freeze the air and create an impenetrable dome around them.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ice_dome_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6140,6 +6580,11 @@
     },
     "src": "json/ability-cards.json#hero_krill.1",
     "tag": "file",
+    "summary": {
+      "text": "Deal damage to nearby enemies and heal yourself based on the damage done. Heal is stronger against enemy heroes.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_intimidate_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6202,6 +6647,11 @@
     },
     "src": "json/ability-cards.json#hero_krill.2",
     "tag": "file",
+    "summary": {
+      "text": "Burrow underground, moving faster, and gaining spirit and bullet armor. Damage from enemy heroes will reduce the speed bonus.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_burrow_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6266,6 +6716,11 @@
     },
     "src": "json/ability-cards.json#hero_krill.3",
     "tag": "file",
+    "summary": {
+      "text": "Spray sand that disarms enemies in front of you and deals damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_throw_sand_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6336,6 +6791,11 @@
     },
     "src": "json/ability-cards.json#hero_krill.4",
     "tag": "file",
+    "summary": {
+      "text": "Hold the target in place, stunning them and dealing damage during the channel.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ult_combo_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6414,6 +6874,11 @@
     },
     "src": "json/ability-cards.json#hero_lash.1",
     "tag": "file",
+    "summary": {
+      "text": "Stomp the ground beneath you, damaging enemies in front of you. If you perform Ground Strike while airborne, you quickly dive towards the ground.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_lash_down_strike_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6496,6 +6961,11 @@
     },
     "src": "json/ability-cards.json#hero_lash.2",
     "tag": "file",
+    "summary": {
+      "text": "Pull yourself through the air toward a target. Using Grapple also resets your limit of air jumps and dashes.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_lash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6574,6 +7044,11 @@
     },
     "src": "json/ability-cards.json#hero_lash.3",
     "tag": "file",
+    "summary": {
+      "text": "Strike enemies in front of you with your whip, healing for a portion of the damage dealt.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_lash_flog_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6656,6 +7131,11 @@
     },
     "src": "json/ability-cards.json#hero_lash.4",
     "tag": "file",
+    "summary": {
+      "text": "Focus on enemies to connect whips to them. After channeling, connected enemies are lifted and stunned then slammed into the ground.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_lash_ultimate_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6726,6 +7206,11 @@
     },
     "src": "json/ability-cards.json#hero_magician.1",
     "tag": "file",
+    "summary": {
+      "text": "Fire a bolt of magic that deals Damage, increasing as it travels. If you have an Assistant, they also cast Vexing Bolt at reduced damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_magician_magicbolt_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6789,6 +7274,11 @@
     },
     "src": "json/ability-cards.json#hero_magician.2",
     "tag": "file",
+    "summary": {
+      "text": "Summon an Assistant at the targeted location. The Assistant attacks whenever you fire your weapon, dealing Damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_magician_cloneturret_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6858,6 +7348,11 @@
     },
     "src": "json/ability-cards.json#hero_magician.3",
     "tag": "file",
+    "summary": {
+      "text": "Hex a target area and transform all enemies into a Rabbit for a limited duration.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_magician_animalhexarea_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6914,6 +7409,11 @@
     },
     "src": "json/ability-cards.json#hero_magician.4",
     "tag": "file",
+    "summary": {
+      "text": "Copy the Ultimate of an enemy hero for a limited time. Reactivating the ability will use the Copied Ultimate instead.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_magician_copyult_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6958,6 +7458,11 @@
     },
     "src": "json/ability-cards.json#hero_mirage.1",
     "tag": "file",
+    "summary": {
+      "text": "Infest an enemy with fire scarabs, stealing life from them and causing them to deal reduced damage.",
+      "tag": "text",
+      "src": "localizations/english.json#mirage_fire_beetles_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7023,6 +7528,11 @@
     },
     "src": "json/ability-cards.json#hero_mirage.2",
     "tag": "file",
+    "summary": {
+      "text": "Transform yourself into a whirlwind that travels forward, damaging enemies, slowing their move speed and lifting them up in the air.",
+      "tag": "text",
+      "src": "localizations/english.json#mirage_tornado_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7088,6 +7598,11 @@
     },
     "src": "json/ability-cards.json#hero_mirage.3",
     "tag": "file",
+    "summary": {
+      "text": "Passive: Your shots apply a Djinn Mark on the target.",
+      "tag": "text",
+      "src": "localizations/english.json#mirage_sand_phantom_passive_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7167,6 +7682,11 @@
     },
     "src": "json/ability-cards.json#hero_mirage.4",
     "tag": "file",
+    "summary": {
+      "text": "Target a location on the minimap. After a brief wait, teleport to that location.",
+      "tag": "text",
+      "src": "localizations/english.json#mirage_teleport_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7244,6 +7764,11 @@
     },
     "src": "json/ability-cards.json#hero_nano.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a cluster of bombs that detonate after a delay, dealing spirit damage. Enemies hit by multiple bombs take 65% damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nano_clustergrenade_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7299,6 +7824,11 @@
     },
     "src": "json/ability-cards.json#hero_nano.2",
     "tag": "file",
+    "summary": {
+      "text": "Dash forward before slashing all enemies in a circle, dealing melee damage. If the ability hits at least one hero, heal a small amount of health.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nano_dash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7358,6 +7888,11 @@
     },
     "src": "json/ability-cards.json#hero_nano.3",
     "tag": "file",
+    "summary": {
+      "text": "Turn to shadows and possess Ava. You gain bonus move speed that increases over time, and become hidden on the minimap.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nano_catform_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7425,6 +7960,11 @@
     },
     "src": "json/ability-cards.json#hero_nano.4",
     "tag": "file",
+    "summary": {
+      "text": "Instantly turn to shadows, becoming untargetable, gaining bonus move speed, and dealing spirit damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nano_shadow_pulse_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7497,6 +8037,11 @@
     },
     "src": "json/ability-cards.json#hero_necro.1",
     "tag": "file",
+    "summary": {
+      "text": "Passive: Collect death when anything dies nearby and store it in your Jar of Dead.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_necro_hauntingskull_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7564,6 +8109,11 @@
     },
     "src": "json/ability-cards.json#hero_necro.2",
     "tag": "file",
+    "summary": {
+      "text": "Unearth a line of grasping hands, summoning a Ghoul and leaving behind a rift. Enemies who pass through take spirit damage and receive immobilize.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_necro_zombiewall_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7630,6 +8180,11 @@
     },
     "src": "json/ability-cards.json#hero_necro.3",
     "tag": "file",
+    "summary": {
+      "text": "Your weapon steals weapon damage and spirit resist over time, up to a maximum amount per target.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_necro_fear_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7696,6 +8251,11 @@
     },
     "src": "json/ability-cards.json#hero_necro.4",
     "tag": "file",
+    "summary": {
+      "text": "Innate: Abilities can summon Ghouls that shamble toward the enemy base, dealing melee damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_necro_gravestone_desc_1"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7772,6 +8332,11 @@
     },
     "src": "json/ability-cards.json#hero_nurse.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a jar of leeches that attach to enemies, dealing spirit damage over time and eating away at the duration of enemy buffs.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nurse_leech_therapy_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7844,6 +8409,11 @@
     },
     "src": "json/ability-cards.json#hero_nurse.2",
     "tag": "file",
+    "summary": {
+      "text": "Crack open a vial to release an ethereal vapor onto yourself or an ally that causes a rush, then a crash.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nurse_adrenaline_rush_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7918,6 +8488,11 @@
     },
     "src": "json/ability-cards.json#hero_nurse.3",
     "tag": "file",
+    "summary": {
+      "text": "Load your weapon with a full clip of syringes that heal allies. Dealing damage recovers charges, and each leech you have collected slowly restores them.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nurse_healing_needles_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7982,6 +8557,11 @@
     },
     "src": "json/ability-cards.json#hero_nurse.4",
     "tag": "file",
+    "summary": {
+      "text": "Open your bag and reveal the horrors you carry inside, dealing spirit damage over time to enemies in front of you.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_nurse_fear_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8072,6 +8652,11 @@
     },
     "src": "json/ability-cards.json#hero_orion.1",
     "tag": "file",
+    "summary": {
+      "text": "Charge up a powerful shot that pierces through enemies. Hold [Ability1] or [Attack] to hold the shot.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_charged_shot_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8135,6 +8720,11 @@
     },
     "src": "json/ability-cards.json#hero_orion.2",
     "tag": "file",
+    "summary": {
+      "text": "Launches you high in the air, allowing you to glide slowly. While airborne, you gain Weapon Damage and multishot on your weapon.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_power_jump_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8209,6 +8799,11 @@
     },
     "src": "json/ability-cards.json#hero_orion.3",
     "tag": "file",
+    "summary": {
+      "text": "Throw out a trap that begins to arm itself.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_immobilize_trap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8272,6 +8867,11 @@
     },
     "src": "json/ability-cards.json#hero_orion.4",
     "tag": "file",
+    "summary": {
+      "text": "After 1.5s cast time, launch a spirit owl that you control and which explodes on impact, damaging and stunning enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_guided_arrow_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8334,6 +8934,11 @@
     },
     "src": "json/ability-cards.json#hero_priest.1",
     "tag": "file",
+    "summary": {
+      "text": "Fire a grenade that bounces before exploding, dealing weapon damage and setting enemies on fire.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_priest_flashbang_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8408,6 +9013,11 @@
     },
     "src": "json/ability-cards.json#hero_priest.2",
     "tag": "file",
+    "summary": {
+      "text": "Fire a blast with your shotgun, dealing weapon damage and pushing enemies back. Enemies near a wall receive stun and take bonus weapon damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_priest_knockback_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8466,6 +9076,11 @@
     },
     "src": "json/ability-cards.json#hero_priest.3",
     "tag": "file",
+    "summary": {
+      "text": "Kick a trap that arms after a brief delay.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_priest_beartrap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8521,6 +9136,11 @@
     },
     "src": "json/ability-cards.json#hero_priest.4",
     "tag": "file",
+    "summary": {
+      "text": "Load your crossbow with 3 stakes, dealing massively increased weapon damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_priest_weaponswap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8592,6 +9212,11 @@
     },
     "src": "json/ability-cards.json#hero_punkgoat.1",
     "tag": "file",
+    "summary": {
+      "text": "Slam your bat into the ground, pulling enemies down and dealing melee damage. The slam creates a shockwave that deals spirit damage and applies knockup.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_punkgoat_ult_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8673,6 +9298,11 @@
     },
     "src": "json/ability-cards.json#hero_punkgoat.2",
     "tag": "file",
+    "summary": {
+      "text": "Charge head-first into an enemy and send them into the air along with Billy. Cooldown reduced by 50% on impact.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_punkgoat_goatflip_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8742,6 +9372,11 @@
     },
     "src": "json/ability-cards.json#hero_punkgoat.3",
     "tag": "file",
+    "summary": {
+      "text": "Passive: Melee hits restore ammo and inflict wrecked on the victim for 7s. Active: Bullets are amplified against wrecked enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_punkgoat_blasted_desc + localizations/english.json#ability_punkgoat_blastedactive_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8803,6 +9438,11 @@
     },
     "src": "json/ability-cards.json#hero_punkgoat.4",
     "tag": "file",
+    "summary": {
+      "text": "Chain nearby enemies to you. Chained enemies cannot use movement abilities and receive a heavy slow when they pull on the chain.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_punkgoat_tether_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8877,6 +9517,11 @@
     },
     "src": "json/ability-cards.json#hero_ratking.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a grenade of scrap that detonates multiple times, dealing bullet damage and applying slow.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ratking_scrap_grenade_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -8958,6 +9603,11 @@
     },
     "src": "json/ability-cards.json#hero_ratking.2",
     "tag": "file",
+    "summary": {
+      "text": "Call forth a swarm of rats that leap onto enemies, dealing spirit damage over time and reducing their bullet resist with every bite.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ratking_ratnibble_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9028,6 +9678,11 @@
     },
     "src": "json/ability-cards.json#hero_ratking.3",
     "tag": "file",
+    "summary": {
+      "text": "Adorn scrappy armor, gaining barrier based on your max health. As long as the armor holds, bullets have a chance to be deflected back towards the attacker.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ratking_ratarmor_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9092,6 +9747,11 @@
     },
     "src": "json/ability-cards.json#hero_ratking.4",
     "tag": "file",
+    "summary": {
+      "text": "Charge up and summon the banner of Ratannia, granting all nearby allies increased move speed, immunity from slows, and reduced incoming damage while near the…",
+      "tag": "text",
+      "src": "localizations/english.json#ability_ratking_standard_bearer_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9175,6 +9835,11 @@
     },
     "src": "json/ability-cards.json#hero_shiv.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a knife that bleeds an enemy. Each additional hit adds a stack and refreshes the bleed duration, causing the bleed to increase per stack.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_shiv_dagger_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9237,6 +9902,11 @@
     },
     "src": "json/ability-cards.json#hero_shiv.2",
     "tag": "file",
+    "summary": {
+      "text": "Perform a dash forward, damaging enemies along the path. Hit Enemies have their spirit resist reduced.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_shiv_dash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9309,6 +9979,11 @@
     },
     "src": "json/ability-cards.json#hero_shiv.3",
     "tag": "file",
+    "summary": {
+      "text": "Take only a portion of incoming damage immediately and defer the rest to be taken over time.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_shiv_defer_damage_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9358,6 +10033,11 @@
     },
     "src": "json/ability-cards.json#hero_shiv.4",
     "tag": "file",
+    "summary": {
+      "text": "Active: Leap forward, dealing spirit damage to the first enemy hero. If they are below the kill threshold, execute them instead.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_shiv_killing_blow_active_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9435,6 +10115,11 @@
     },
     "src": "json/ability-cards.json#hero_synth.1",
     "tag": "file",
+    "summary": {
+      "text": "Channel to start launching projectiles that deal spirit damage and apply slow around their impact point.",
+      "tag": "text",
+      "src": "localizations/english.json#synth_barrage_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9490,6 +10175,11 @@
     },
     "src": "json/ability-cards.json#hero_synth.2",
     "tag": "file",
+    "summary": {
+      "text": "Launch a sentient cloak that travels forward and damages enemies. You can press [Ability2] to teleport to its location.",
+      "tag": "text",
+      "src": "localizations/english.json#synth_plasma_flux_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9552,6 +10242,11 @@
     },
     "src": "json/ability-cards.json#hero_synth.3",
     "tag": "file",
+    "summary": {
+      "text": "Escape into your suitcase. When the duration ends, deal spirit damage to nearby enemies.",
+      "tag": "text",
+      "src": "localizations/english.json#synth_pulse_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9624,6 +10319,11 @@
     },
     "src": "json/ability-cards.json#hero_synth.4",
     "tag": "file",
+    "summary": {
+      "text": "Applies damage over time to enemies nearby. Affliction's damage is non-lethal and does not apply item procs.",
+      "tag": "text",
+      "src": "localizations/english.json#synth_affliction_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9704,6 +10404,11 @@
     },
     "src": "json/ability-cards.json#hero_tengu.1",
     "tag": "file",
+    "summary": {
+      "text": "Summon a patch of choking thorns that damages and slows enemies in its radius.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_tengu_urn_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9768,6 +10473,11 @@
     },
     "src": "json/ability-cards.json#hero_tengu.2",
     "tag": "file",
+    "summary": {
+      "text": "Connect with a nearby ally to gain bonuses, replicated healing, and ignore the move speed penalty while shooting.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_tangotether_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9832,6 +10542,11 @@
     },
     "src": "json/ability-cards.json#hero_tengu.3",
     "tag": "file",
+    "summary": {
+      "text": "Turn yourself into impervious stone and smash into the ground, stunning and damaging enemies nearby.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_tengu_stone_form_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9892,6 +10607,11 @@
     },
     "src": "json/ability-cards.json#hero_tengu.4",
     "tag": "file",
+    "summary": {
+      "text": "Grab an ally and take flight with them. Drop your ally to cause an explosion, dealing spirit damage.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_tengu_airlift_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9984,6 +10704,11 @@
     },
     "src": "json/ability-cards.json#hero_unicorn.1",
     "tag": "file",
+    "summary": {
+      "text": "Blast enemies in a cone in front of you with a flare of light. Blasted enemies take spirit damage when attacked by Celeste and provides her spirit lifesteal.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_unicorn_radiantblast_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10043,6 +10768,11 @@
     },
     "src": "json/ability-cards.json#hero_unicorn.2",
     "tag": "file",
+    "summary": {
+      "text": "Surround yourself in a protective prism. If the barrier is destroyed, it silences nearby enemies and deals a portion of the barrier as damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_unicorn_prismaticguard_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10105,6 +10835,11 @@
     },
     "src": "json/ability-cards.json#hero_unicorn.3",
     "tag": "file",
+    "summary": {
+      "text": "Call down a beam of light from the sky.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_unicorn_luminousstrike_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10170,6 +10905,11 @@
     },
     "src": "json/ability-cards.json#hero_unicorn.4",
     "tag": "file",
+    "summary": {
+      "text": "Launch a deadly orb of light that deals spirit damage and applies slow and reduces Dash Distance on impact.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_unicorn_dazzlingorb_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10248,6 +10988,11 @@
     },
     "src": "json/ability-cards.json#hero_vampirebat.1",
     "tag": "file",
+    "summary": {
+      "text": "Active: Slash with your umbrella, dealing spirit damage, increasing with their missing health.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_vampirebat_steallife_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10313,6 +11058,11 @@
     },
     "src": "json/ability-cards.json#hero_vampirebat.2",
     "tag": "file",
+    "summary": {
+      "text": "Briefly disperse, becoming untargetable and flying to a target location. Can be recast within a brief window.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_vampirebat_batblink_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10377,6 +11127,11 @@
     "props": {},
     "src": "json/ability-cards.json#hero_vampirebat.3",
     "tag": "file",
+    "summary": {
+      "text": "Your bullets apply additional spirit damage. Dealing damage with your abilities builds up to a vicious bite, dealing a burst of bonus spirit damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_vampirebat_lovebites_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10455,6 +11210,11 @@
     },
     "src": "json/ability-cards.json#hero_vampirebat.4",
     "tag": "file",
+    "summary": {
+      "text": "Active: Unleash a cloud of bats that seek out targets, each dealing spirit damage and applying Silence.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_vampirebat_batswarm_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10517,6 +11277,11 @@
     },
     "src": "json/ability-cards.json#hero_viper.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a dagger, dealing spirit damage and applying slow. Every subsequent dagger against the same target stacks in spirit damage and slow.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_viper_debuffdagger_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10584,6 +11349,11 @@
     },
     "src": "json/ability-cards.json#hero_viper.2",
     "tag": "file",
+    "summary": {
+      "text": "Inject a target with lethal venom. After a delay the venom triggers, dealing Spirit Damage.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_viper_venom_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10642,6 +11412,11 @@
     "props": {},
     "src": "json/ability-cards.json#hero_viper.3",
     "tag": "file",
+    "summary": {
+      "text": "You have increased Slide Distance, can Slide up hills, and can turn faster while Sliding.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_viper_snakedash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10706,6 +11481,11 @@
     },
     "src": "json/ability-cards.json#hero_viper.4",
     "tag": "file",
+    "summary": {
+      "text": "Throw an explosive bola. On exploding, the bola Slows and Damages all enemies in the area.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_viper_petrifybola_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10767,6 +11547,11 @@
     },
     "src": "json/ability-cards.json#hero_viscous.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a ball of goo that deals damage and leaves puddles of goo behind that apply movement slow to enemies in the radius.",
+      "tag": "text",
+      "src": "localizations/english.json#viscous_goo_grenade_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10832,6 +11617,11 @@
     },
     "src": "json/ability-cards.json#hero_viscous.2",
     "tag": "file",
+    "summary": {
+      "text": "Encase the target in a cube of restorative goo that protects from damage, and increases health regen.",
+      "tag": "text",
+      "src": "localizations/english.json#viscous_restorative_goo_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10908,6 +11698,11 @@
     },
     "src": "json/ability-cards.json#hero_viscous.3",
     "tag": "file",
+    "summary": {
+      "text": "Materialize a fist in the world that punches everyone in the area, applying knockup. Punching an enemy deals melee damage and applies slow.",
+      "tag": "text",
+      "src": "localizations/english.json#viscous_telepunch_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10988,6 +11783,11 @@
     },
     "src": "json/ability-cards.json#hero_viscous.4",
     "tag": "file",
+    "summary": {
+      "text": "Morph into a large goo ball that deals damage and stuns enemies on impact.",
+      "tag": "text",
+      "src": "localizations/english.json#viscous_goo_bowling_ball_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11077,6 +11877,11 @@
     },
     "src": "json/ability-cards.json#hero_warden.1",
     "tag": "file",
+    "summary": {
+      "text": "Throw a flask that damages and reduces the weapon damage and move speed of enemies it hits.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_warden_crowd_control_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11145,6 +11950,11 @@
     },
     "src": "json/ability-cards.json#hero_warden.2",
     "tag": "file",
+    "summary": {
+      "text": "Gain a Barrier and bonus move speed.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_warden_high_alert_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11217,6 +12027,11 @@
     },
     "src": "json/ability-cards.json#hero_warden.3",
     "tag": "file",
+    "summary": {
+      "text": "Curse an enemy hero. If they don't move away from their initial position within the escape time, they will be damaged and immobilized.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_warden_lock_down_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11281,6 +12096,11 @@
     },
     "src": "json/ability-cards.json#hero_warden.4",
     "tag": "file",
+    "summary": {
+      "text": "After charging for 2s, release pulses that damage enemies and heal you based on the damage done.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_warden_riot_protocol_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11372,6 +12192,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf.1",
     "tag": "file",
+    "summary": {
+      "text": "Instantly reload your gun.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_unloadgun_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11434,6 +12259,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf.2",
     "tag": "file",
+    "summary": {
+      "text": "Dash forward and kick the first enemy hit, dealing melee damage while pushing yourself off and marking them.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_kickflip_desc_1"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11494,6 +12324,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf.3",
     "tag": "file",
+    "summary": {
+      "text": "Throw a bola, dealing spirit damage, applying slow and preventing movement abilities or stamina.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_netshot_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11554,6 +12389,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf.4",
     "tag": "file",
+    "summary": {
+      "text": "Passive: Dealing damage generates bloodlust, increased at low health. At max bloodlust, you automatically cast Lycan Curse.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_transformation_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11634,6 +12474,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf_transformed.1",
     "tag": "file",
+    "summary": {
+      "text": "Deal melee damage to all enemies in front of you, receiving a heal for a portion of the damage dealt.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_frenzy_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11682,6 +12527,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf_transformed.2",
     "tag": "file",
+    "summary": {
+      "text": "Leap forward, mauling the first enemy hit for melee damage. They suffer from reduced bullet resist and take spirit damage over time.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_maulingleap_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11729,6 +12579,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf_transformed.3",
     "tag": "file",
+    "summary": {
+      "text": "Smash enemies around you, dealing spirit damage. They suffer from disarm and a brief slow.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_cripplingslash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11784,6 +12639,11 @@
     },
     "src": "json/ability-cards.json#hero_werewolf_transformed.4",
     "tag": "file",
+    "summary": {
+      "text": "Passive: Dealing damage generates bloodlust, increased at low health. At max bloodlust, you automatically cast Lycan Curse.",
+      "tag": "text",
+      "src": "localizations/english.json#ability_werewolf_transformation_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11865,6 +12725,11 @@
     },
     "src": "json/ability-cards.json#hero_wraith.1",
     "tag": "file",
+    "summary": {
+      "text": "Deal weapon damage to summon cards of a random suit. Each card can be thrown, dealing damage and applying a different effect depending on its suit.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_card_toss_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -11950,6 +12815,11 @@
     },
     "src": "json/ability-cards.json#hero_wraith.2",
     "tag": "file",
+    "summary": {
+      "text": "Teleport to the targeted location.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_projectmind_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12009,6 +12879,11 @@
     },
     "src": "json/ability-cards.json#hero_wraith.3",
     "tag": "file",
+    "summary": {
+      "text": "Temporarily boost your fire rate and deal bonus spirit damage",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_wraith_rapidfire_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12076,6 +12951,11 @@
     },
     "src": "json/ability-cards.json#hero_wraith.4",
     "tag": "file",
+    "summary": {
+      "text": "Lift an enemy hero into the air and then slam them towards the target location.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_psychic_lift_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12148,6 +13028,11 @@
     },
     "src": "json/ability-cards.json#hero_yamato.1",
     "tag": "file",
+    "summary": {
+      "text": "Channel to increase damage over 1.4 seconds, then release a fully-charged sword strike.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_power_slash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12216,6 +13101,11 @@
     },
     "src": "json/ability-cards.json#hero_yamato.2",
     "tag": "file",
+    "summary": {
+      "text": "Throw a grappling hook to reel yourself towards an enemy, dealingmelee damage and slowing the target when you arrive.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_flying_strike_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12282,6 +13172,11 @@
     },
     "src": "json/ability-cards.json#hero_yamato.3",
     "tag": "file",
+    "summary": {
+      "text": "Slash enemies in front of you, damaging them and slowing their fire rate. If any enemy heroes are hit, you heal.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_healing_slash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12358,6 +13253,11 @@
     },
     "src": "json/ability-cards.json#hero_yamato.4",
     "tag": "file",
+    "summary": {
+      "text": "Become infused with Yamato's shadow soul. After an initial invincible transformation your abilities are refreshed and are 60% faster.",
+      "tag": "text",
+      "src": "localizations/english.json#citadel_ability_infinity_slash_desc"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12431,7 +13331,12 @@
       "bullet_resist_pct": 5
     },
     "src": "json/item-data.json#upgrade_ability_power_shard + json/item-cards.json#upgrade_ability_power_shard",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Reset the cooldown of the imbued non-ultimate ability. This item's cooldown is increased by the cooldown of the imbued ability.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_ability_power_shard_active"
+    }
   },
   {
     "id": "item:refresher",
@@ -12445,7 +13350,12 @@
       "cooldown_s": 300
     },
     "src": "json/item-data.json#upgrade_ability_refresher + json/item-cards.json#upgrade_ability_refresher",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Reset the cooldown of all your abilities and restore all your charges.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_ability_refresher_desc"
+    }
   },
   {
     "id": "item:witchmail",
@@ -12507,7 +13417,12 @@
       "sprint_speed_mps": 0.75
     },
     "src": "json/item-data.json#upgrade_aoe_root + json/item-cards.json#upgrade_aoe_root",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Throw a vacuum grenade, pulling all enemies into a small area and applying Slowing Hex. Alt Cast to Target Unit Directly.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_aoe_root_active"
+    }
   },
   {
     "id": "item:armor_piercer",
@@ -12569,7 +13484,12 @@
       "spirit_resist_pct": 10
     },
     "src": "json/item-data.json#upgrade_arctic_blast + json/item-cards.json#upgrade_arctic_blast",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Release an expanding ice blast that deals spirit damage, Freezing and then Slowing targets it hits.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_arctic_blast_desc"
+    }
   },
   {
     "id": "item:indomitable",
@@ -12649,7 +13569,12 @@
       "out_of_combat_regen_per_s": 4
     },
     "src": "json/item-data.json#upgrade_blood_tribute + json/item-cards.json#upgrade_blood_tribute",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Toggle: Continually sacrifice Health to improve fire rate, Debuff Resistance and Move Speed.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_blood_tribute_desc"
+    }
   },
   {
     "id": "item:boundless_spirit",
@@ -12762,7 +13687,12 @@
       "passive_cooldown_s": 0.2
     },
     "src": "json/item-data.json#upgrade_capacitor + json/item-cards.json#upgrade_capacitor",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Launch a projectile that deals damage, applies a strong slow that recovers over time, prevents Stamina usage and Silences their movement-based items and…",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_capacitor_desc"
+    }
   },
   {
     "id": "item:enduring_speed",
@@ -12855,7 +13785,12 @@
       "sprint_speed_mps": 2.0
     },
     "src": "json/item-data.json#upgrade_cloaking_device_active + json/item-cards.json#upgrade_cloaking_device_active",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Become Stealthed. Whenever you take damage while Stealthed you get briefly revealed.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_cloaking_device_active_desc"
+    }
   },
   {
     "id": "item:point_blank",
@@ -12901,7 +13836,12 @@
       "spirit_resist_pct": 6
     },
     "src": "json/item-data.json#upgrade_cold_front + json/item-cards.json#upgrade_cold_front",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Release an expanding ice blast that deals spirit damage and Slows targets it hits.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_cold_front_desc"
+    }
   },
   {
     "id": "item:colossus",
@@ -12917,7 +13857,12 @@
       "weapon_damage_pct": 15
     },
     "src": "json/item-data.json#upgrade_colossus + json/item-cards.json#upgrade_colossus",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Grow larger in size, gaining bullet resist, spirit resist, and melee damage. Nearby enemies suffer from slow and have reduced dash speed.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_colossus_desc"
+    }
   },
   {
     "id": "item:slowing_hex",
@@ -12933,7 +13878,12 @@
       "sprint_speed_mps": 0.5
     },
     "src": "json/item-data.json#upgrade_containment + json/item-cards.json#upgrade_containment",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Slows movement of enemy target. Also Silences their movement-based items and abilities.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_containment_desc"
+    }
   },
   {
     "id": "item:superior_cooldown",
@@ -13076,7 +14026,12 @@
       "bonus_health": 100
     },
     "src": "json/item-data.json#upgrade_discord + json/item-cards.json#upgrade_discord",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Apply Spirit Resist, Debuff Resist and an aura on a friendly target that deals damage to enemies proportional to their max health.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_discord_desc"
+    }
   },
   {
     "id": "item:divine_barrier",
@@ -13093,7 +14048,12 @@
       "out_of_combat_regen_per_s": 1.5
     },
     "src": "json/item-data.json#upgrade_divine_barrier + json/item-cards.json#upgrade_divine_barrier",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Remove all non-stun debuffs from the target and provide them with a Barrier and Move Speed.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_divine_barrier_desc"
+    }
   },
   {
     "id": "item:diviner_s_kevlar",
@@ -13124,7 +14084,12 @@
       "sprint_speed_mps": 1.5
     },
     "src": "json/item-data.json#upgrade_dps_aura + json/item-cards.json#upgrade_dps_aura",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Provides move speed and fire rate to you and nearby allies. Minions get double value.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_dps_aura_active_desc"
+    }
   },
   {
     "id": "item:spellslinger",
@@ -13253,7 +14218,12 @@
       "bullet_resist_pct": 6
     },
     "src": "json/item-data.json#upgrade_fleetfoot_boots + json/item-cards.json#upgrade_fleetfoot_boots",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Gain bonus Move Speed and Slow Resistance.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_fleetfoot_boots_active_desc"
+    }
   },
   {
     "id": "item:focus_lens",
@@ -13269,7 +14239,12 @@
       "fire_rate_pct": 10
     },
     "src": "json/item-data.json#upgrade_focus_lens + json/item-cards.json#upgrade_focus_lens",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Target an enemy to Silence them. A portion of all damage dealt during the silence gets applied to the target when the silence wears off.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_focus_lens_desc"
+    }
   },
   {
     "id": "item:fury_trance",
@@ -13286,7 +14261,12 @@
       "weapon_damage_pct": 10
     },
     "src": "json/item-data.json#upgrade_fury_trance + json/item-cards.json#upgrade_fury_trance",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Grants Fire Rate, Spirit Resistance and Move Speed, and removes the Move Speed penalty while shooting, but Silences you and disables stamina usage and…",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_fury_trance_active"
+    }
   },
   {
     "id": "item:glass_cannon",
@@ -13317,7 +14297,12 @@
       "range_m": 20.0
     },
     "src": "json/item-data.json#upgrade_glitch + json/item-cards.json#upgrade_glitch",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Curses an enemy - interrupting, Silencing, Disarming, and preventing item usage. Removes all non-ultimate buffs.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_glitch_desc"
+    }
   },
   {
     "id": "item:golden_goose_egg",
@@ -13334,7 +14319,12 @@
       "out_of_combat_regen_per_s": 1
     },
     "src": "json/item-data.json#upgrade_goose_egg + json/item-cards.json#upgrade_goose_egg",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Hatch the egg, gaining souls and permanent buffs. The value of the egg grows the longer you hold onto it.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_goose_egg_active_desc"
+    }
   },
   {
     "id": "item:disarming_hex",
@@ -13351,7 +14341,12 @@
       "sprint_speed_mps": 0.75
     },
     "src": "json/item-data.json#upgrade_greater_withering_whip + json/item-cards.json#upgrade_greater_withering_whip",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Disarms enemy target and reduces their Bullet Resist.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_greater_withering_whip_desc"
+    }
   },
   {
     "id": "item:grit",
@@ -13366,7 +14361,12 @@
       "out_of_combat_regen_per_s": 1.0
     },
     "src": "json/item-data.json#upgrade_grit + json/item-cards.json#upgrade_grit",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Gain a Barrier for a short duration.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_grit_desc"
+    }
   },
   {
     "id": "item:guardian_ward",
@@ -13383,7 +14383,12 @@
       "out_of_combat_regen_per_s": 1.5
     },
     "src": "json/item-data.json#upgrade_guardian_ward + json/item-cards.json#upgrade_guardian_ward",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Provide the target with a Barrier and temporary Move Speed. Can be self-cast.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_guardian_ward_desc"
+    }
   },
   {
     "id": "item:headhunter",
@@ -13508,7 +14513,12 @@
       "spirit_power": 8
     },
     "src": "json/item-data.json#upgrade_health_nova + json/item-cards.json#upgrade_health_nova",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Heal yourself and nearby allies.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_health_nova_desc"
+    }
   },
   {
     "id": "item:spirit_lifesteal",
@@ -13540,7 +14550,12 @@
       "range_m": 30.0
     },
     "src": "json/item-data.json#upgrade_health_stimpak + json/item-cards.json#upgrade_health_stimpak",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Grant Regen and Sprint Speed to the target. Gets dispelled if you take damage from enemy players or objectives.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_health_stimpak_desc"
+    }
   },
   {
     "id": "item:high_velocity_rounds",
@@ -13652,7 +14667,12 @@
       "spirit_power": 8
     },
     "src": "json/item-data.json#upgrade_infuser + json/item-cards.json#upgrade_infuser",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Gain Spirit Lifesteal and Spirit Power.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_infuser_desc"
+    }
   },
   {
     "id": "item:inhibitor",
@@ -13781,7 +14801,12 @@
       "air_control_pct": 25
     },
     "src": "json/item-data.json#upgrade_magic_carpet + json/item-cards.json#upgrade_magic_carpet",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Summon a Magic Carpet that will fly you away. While flying you are immune to slows and doing any action will dismiss the carpet.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_magic_carpet_desc"
+    }
   },
   {
     "id": "item:mystic_expansion",
@@ -13952,7 +14977,12 @@
       "bullet_resist_pct": 12
     },
     "src": "json/item-data.json#upgrade_metal_skin + json/item-cards.json#upgrade_metal_skin",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Become immune to bullets.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_metal_skin_desc"
+    }
   },
   {
     "id": "item:mystic_regeneration",
@@ -14014,7 +15044,12 @@
       "out_of_combat_regen_per_s": 2
     },
     "src": "json/item-data.json#upgrade_non_player_bonus_sacrifice + json/item-cards.json#upgrade_non_player_bonus_sacrifice",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Target an enemy NPC and consume it for 170% Bonus Souls and grants a powerful long lasting buff.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_non_player_bonus_sacrifice_desc"
+    }
   },
   {
     "id": "item:phantom_strike",
@@ -14031,7 +15066,12 @@
       "spirit_power": 8
     },
     "src": "json/item-data.json#upgrade_phantom_strike + json/item-cards.json#upgrade_phantom_strike",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Teleport to an enemy target and pull them to the ground. Dealing damage, Move speed reduction and Disarm.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_phantom_strike_desc"
+    }
   },
   {
     "id": "item:opening_rounds",
@@ -14142,7 +15182,12 @@
       "spirit_resist_pct": 10
     },
     "src": "json/item-data.json#upgrade_reduce_debuff_duration + json/item-cards.json#upgrade_reduce_debuff_duration",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Purge all non-ultimate negative effects currently applied to you. If any effects were removed, heal yourself and gain a move speed bonus.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc"
+    }
   },
   {
     "id": "item:battle_vest",
@@ -14192,7 +15237,12 @@
       "ability_range_pct": 6
     },
     "src": "json/item-data.json#upgrade_rescue_beam + json/item-cards.json#upgrade_rescue_beam",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Heals a target allied hero and yourself for a percentage of Max Health. Once while healing, you can Pull the target towards you.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_rescue_beam_desc"
+    }
   },
   {
     "id": "item:radiant_regeneration",
@@ -14223,7 +15273,12 @@
       "spirit_resist_pct": 8
     },
     "src": "json/item-data.json#upgrade_restorative_locket + json/item-cards.json#upgrade_restorative_locket",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "When an enemy uses an ability within 32mm range from you, store one Restoration Stack.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_restorative_locket_active_desc"
+    }
   },
   {
     "id": "item:return_fire",
@@ -14238,7 +15293,12 @@
       "bullet_resist_pct": 10
     },
     "src": "json/item-data.json#upgrade_return_fire + json/item-cards.json#upgrade_return_fire",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Automatically fire a bullet towards any attacker who damages you with their abilities or weapon.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_return_fire_desc"
+    }
   },
   {
     "id": "item:ricochet",
@@ -14267,7 +15327,12 @@
       "cooldown_s": 45
     },
     "src": "json/item-data.json#upgrade_rocket_booster + json/item-cards.json#upgrade_rocket_booster",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Launch yourself high into the air and grant yourself a Barrier. While in the air, you can use the active again to drop down faster.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_rocket_booster_desc"
+    }
   },
   {
     "id": "item:decay",
@@ -14284,7 +15349,12 @@
       "bonus_health": 65
     },
     "src": "json/item-data.json#upgrade_rupture + json/item-cards.json#upgrade_rupture",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Inflict damage over time to a target, dealing damage based on their current health. Decay's damage is non-lethal and does not apply item procs.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_rupture_desc"
+    }
   },
   {
     "id": "item:ethereal_shift",
@@ -14298,7 +15368,12 @@
       "cooldown_s": 37.0
     },
     "src": "json/item-data.json#upgrade_self_bubble + json/item-cards.json#upgrade_self_bubble",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Instantly enter a void state and become Invulnerable for a short duration. Afterwards, gain a variety of temporary buffs:",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_self_bubble_desc + localizations/english.json#upgrade_self_bubble_desc2"
+    }
   },
   {
     "id": "item:sharpshooter",
@@ -14442,7 +15517,12 @@
       "bonus_health": 50
     },
     "src": "json/item-data.json#upgrade_spirit_sap + json/item-cards.json#upgrade_spirit_sap",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Target an enemy to reduce their Spirit Resist and Spirit Power.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_spirit_sap_desc"
+    }
   },
   {
     "id": "item:spirit_snatch",
@@ -14472,7 +15552,12 @@
       "cooldown_s": 27
     },
     "src": "json/item-data.json#upgrade_split_shot + json/item-cards.json#upgrade_split_shot",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Make your weapon fire multishot. Hitting more than one Hero per attack will grant a stacking weapon damage bonus.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_split_shot_desc"
+    }
   },
   {
     "id": "item:sprint_boots",
@@ -14539,7 +15624,12 @@
       "weapon_damage_pct": 10
     },
     "src": "json/item-data.json#upgrade_surging_power + json/item-cards.json#upgrade_surging_power",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Grants Lifesteal, Fire Rate, and Ammo. This added Ammo is not limited by your max magazine size.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_surging_power_active"
+    }
   },
   {
     "id": "item:knockdown",
@@ -14556,7 +15646,12 @@
       "ability_range_pct": 5
     },
     "src": "json/item-data.json#upgrade_target_stun + json/item-cards.json#upgrade_target_stun",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Apply a Stun after 2s. Stun duration is increased against airborne targets.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_target_stun_desc"
+    }
   },
   {
     "id": "item:silence_wave",
@@ -14572,7 +15667,12 @@
       "bonus_health": 90
     },
     "src": "json/item-data.json#upgrade_targeted_silence + json/item-cards.json#upgrade_targeted_silence",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Launch an expanding projectile which Silences enemies for a short duration and deals impact damage.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_targeted_silence_desc"
+    }
   },
   {
     "id": "item:torment_pulse",
@@ -14666,7 +15766,12 @@
       "spirit_power": 10
     },
     "src": "json/item-data.json#upgrade_thermal_detonator + json/item-cards.json#upgrade_thermal_detonator",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Throw a flask that explodes on contact, creating an area that does increasing spirit damage per second and reduces enemy Bullet Resist.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_thermal_detonator_desc"
+    }
   },
   {
     "id": "item:titanic_magazine",
@@ -14759,7 +15864,12 @@
       "bonus_health": 125
     },
     "src": "json/item-data.json#upgrade_unstoppable + json/item-cards.json#upgrade_unstoppable",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Temporarily suppress negative status effects and become immune to Stun, Silence, Sleep, Root, and Disarm.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_unstoppable_desc"
+    }
   },
   {
     "id": "item:bullet_lifesteal",
@@ -14822,7 +15932,12 @@
       "range_m": 11.0
     },
     "src": "json/item-data.json#upgrade_warp_stone + json/item-cards.json#upgrade_warp_stone",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Teleport straight ahead, gaining Bullet Resist.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_warp_stone_desc"
+    }
   },
   {
     "id": "item:stalker",
@@ -14888,7 +16003,12 @@
       "sprint_speed_mps": 0.5
     },
     "src": "json/item-data.json#upgrade_withering_whip + json/item-cards.json#upgrade_withering_whip",
-    "tag": "file"
+    "tag": "file",
+    "summary": {
+      "text": "Target an enemy to reduce their Fire Rate and Bullet Resistance.",
+      "tag": "text",
+      "src": "localizations/english.json#upgrade_withering_whip_desc"
+    }
   },
   {
     "id": "effect:spirit_lifesteal",
@@ -15380,7 +16500,7 @@
       "kind": "debuff",
       "stat": "incoming_healing"
     },
-    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades.2.HealAmpReceivePenaltyPercent",
+    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades.2.HealAmpReceivePenaltyPercent + json/ability-data.json#drifter_shadow_mark.AbilityDuration",
     "tag": "inferred"
   },
   {
@@ -15391,7 +16511,7 @@
       "kind": "debuff",
       "stat": "vision"
     },
-    "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.AbilityDuration",
+    "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.SmallVisionDistance + json/ability-data.json#drifter_darkness.AbilityDuration",
     "tag": "inferred"
   },
   {
@@ -15422,7 +16542,7 @@
       "kind": "debuff",
       "stat": "weapon_damage"
     },
-    "src": "localizations/english.json#ability_necro_fear_desc",
+    "src": "localizations/english.json#ability_necro_fear_desc + json/ability-data.json#ability_necro_fear.MaxStolenAttackDamage",
     "tag": "inferred"
   },
   {
@@ -15504,7 +16624,7 @@
       "kind": "debuff",
       "stat": "spirit_damage"
     },
-    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades.1.OutgoingTechDamagePercent",
+    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades.1.OutgoingTechDamagePercent + json/ability-data.json#ability_afterburn.BurnDurationBase",
     "tag": "inferred"
   },
   {
@@ -15525,7 +16645,7 @@
     "props": {
       "kind": "crowd_control"
     },
-    "src": "localizations/english.json#ability_ice_grenade_t2_desc",
+    "src": "localizations/english.json#ability_ice_grenade_t2_desc + json/ability-data.json#ability_ice_grenade.SlowDuration",
     "tag": "inferred"
   },
   {

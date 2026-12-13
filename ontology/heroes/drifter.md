@@ -109,7 +109,7 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **silence** · Rend (slot 1): 2s, T3, close range [text english.json#drifter_blood_blast_t3_desc +1]
@@ -127,14 +127,15 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bullet resist shred** · Stalker's Mark (slot 2): 8%, T1 [text english.json#drifter_shadow_mark_t1_desc +1]
+- **bullet resist shred** · Stalker's Mark (slot 2): 8%, 5s, T1 [text english.json#drifter_shadow_mark_t1_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **healing reduction** · Stalker's Mark (slot 2): 40%, T3 [text english.json#drifter_shadow_mark_t3_desc +1]
+- **healing reduction** · Stalker's Mark (slot 2): 40%, 5s, T3 [text english.json#drifter_shadow_mark_t3_desc +2]
+  - confirmed · Leech reduces (innate)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -147,7 +148,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **vision reduction** · Eternal Night (ultimate): 6.5s, base, nearby enemy heroes [text english.json#drifter_darkness_desc +1]
+- **vision reduction** · Eternal Night (ultimate): 15 m, 6.5s, base, nearby enemy heroes; vision limited to this distance [text english.json#drifter_darkness_desc +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -158,6 +159,7 @@ On self and allies:
 - **healing** · Bloodscent (slot 3): self, 24%, T2, missing health on isolated hero death [text english.json#ability_drifter_hunger_t2_desc +1]
 - **move speed** · Bloodscent (slot 3): self, 3 m/s, T1, around an isolated enemy hero [text english.json#ability_drifter_hunger_t1_desc +1]
 - **outgoing damage amp** · Bloodscent (slot 3): self, 15%, base, isolated target per passive card [text english.json#ability_drifter_hunger_passive_desc +1]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **weapon damage** · Bloodscent (slot 3): self, 3 weapon damage, base, permanent, per isolated hero death nearby [text english.json#ability_drifter_hunger_passive_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

@@ -110,13 +110,14 @@ Caution, not counted in full: Barrage (reasons listed above). The rotation and g
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **slow** · Barrage (slot 1): 24%, 1.5s, base, near impact, Flying Cloak does not cancel the channel [text english.json#synth_barrage_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -134,6 +135,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -149,7 +151,9 @@ On enemies:
 
 On self and allies:
 - **outgoing damage amp** · Barrage (slot 1): self, 6%, 15s, base, per projectile hitting a hero [text english.json#synth_barrage_desc +2]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **outgoing damage amp** · Flying Cloak (slot 2): self, 5 weapon damage, 6s, T2 [text english.json#synth_plasma_flux_t2_desc +2]
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Barrage (slot 1): channel 2 s; Channelled

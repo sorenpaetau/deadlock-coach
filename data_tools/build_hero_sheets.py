@@ -388,28 +388,24 @@ def load_mechanics():
 
 # ----------------------------------------------------------------------------------------- section 4 (structured)
 # Effects a hero applies, and the shop answers to the ones on enemies, come from ontology/structured/ through
-# its query.py interface: effects_table() and answers_for_hero(). The ontology is split by kind of fact
+# its query.py interface: effects_table() and answers_for_hero_rows(). The ontology is split by kind of fact
 # (AGENTS.md): per-entity effect facts live there; this script only renders them.
 MAGNITUDE_EFFECTS = {"slow", "fire rate slow", "bullet resist shred", "spirit resist shred", "damage amp"}
-ANSWER_HEAD = re.compile(r"^(?P<hero>.+?) (?P<slot>\d|ult) / (?P<ability>.+?) · (?:T(?P<tier>\d) )?"
-                         r"(?P<effect>.+?) → enemy")
 
 
 def structured_effects(Q, name):
-    """(rows from effects_table() for this hero, {(ability, tier, effect): [answer lines]})."""
+    """(rows from effects_table() for this hero, {(ability, tier, effect, on enemy): [answer lines]}) from
+    answers_for_hero_rows; the lines are query.hero_answer_lines, as answers_for_hero prints them."""
     rows = [r for r in Q.effects_table() if r["source"] == name and r["ability"]]
-    blocks, key = {}, None
-    for line in Q.answers_for_hero(name).splitlines()[1:]:
-        if line.startswith("  "):
-            if key is not None:
-                blocks[key].append(line.strip())
-            continue
-        m = ANSWER_HEAD.match(line)
-        key = (m.group("ability"), int(m.group("tier") or 0), m.group("effect")) if m else None
-        if key is not None and key in blocks:
-            key = None          # same ability, tier and effect again: answers are the same, keep the first
-        elif key is not None:
-            blocks[key] = []
+    groups = {}
+    for row in Q.answers_for_hero_rows(name):
+        groups.setdefault(row["fact_n"], []).append(row)
+    blocks = {}
+    for n in sorted(groups):
+        g = groups[n][0]
+        key = (g["ability"], g["fact_tier"], g["fact_effect"], g["fact_target"] == "enemy")
+        if key not in blocks:   # same ability, tier and effect again: answers are the same, keep the first
+            blocks[key] = Q.hero_answer_lines(groups[n])
     return rows, blocks
 
 
@@ -738,7 +734,7 @@ def main(argv=None):
         o += ["## 4. Effects this hero applies", "",
               "Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero "
               "(effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, "
-              "[tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that "
+              "[tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that "
               "block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / "
               "gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.", ""]
         srows, ablocks = structured_effects(Q, name)
@@ -753,7 +749,7 @@ def main(argv=None):
             o.append("- none recorded")
         for r in on_enemy:
             o.append(effect_line(r, slot_of.get(r["ability"], "?")))
-            o += [f"  - {x}" for x in ablocks.get((r["ability"], r["tier"], r["effect"]), [])]
+            o += [f"  - {x}" for x in ablocks.get((r["ability"], r["tier"], r["effect"], r["target"] == "enemy"), [])]
             if r["magnitude"] is None and r["effect"] in MAGNITUDE_EFFECTS:
                 unknown_effects.append(f"{r['effect']} from {r['ability']}: magnitude not in the structured files")
         o += ["", "On self and allies:"]
@@ -761,6 +757,8 @@ def main(argv=None):
             o.append("- none recorded")
         for r in on_friend:
             o.append(effect_line(r, slot_of.get(r["ability"], "?")))
+            # damage bonuses on the caster's side against enemies (Fixation, Bloodscent) carry answers too
+            o += [f"  - {x}" for x in ablocks.get((r["ability"], r["tier"], r["effect"], r["target"] == "enemy"), [])]
         o.append("")
         o.append("Channels and interrupt flags (`channels_and_interrupts.md`, [file]):")
         if chan_rows:
@@ -965,7 +963,7 @@ def write_readme(out_dir, build, vdate, index, D):
          "",
          "## Section 4 answers", "",
          "Effects and answers come from `ontology/structured/` through `query.py` (`effects_table()`, "
-         "`answers_for_hero()`); the same facts are tabulated per effect in `ontology/mechanics/effects.md`. "
+         "`answers_for_hero_rows()`); the same facts are tabulated per effect in `ontology/mechanics/effects.md`. "
          "Each answer is marked: confirmed (the game text or files name the effect), confirmed (wiki) (a wiki "
          "row names it, e.g. the Dispel Magic list), by rule (only a general rule such as \"removes non-ultimate "
          "debuffs\" covers it), inferred (through a stat), gets through / not removed (wiki) (the wiki names an "

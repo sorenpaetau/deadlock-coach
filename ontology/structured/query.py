@@ -1,7 +1,8 @@
 """Look up interaction facts. Each text query returns the same text as the CLI.
 
 Stable interface for generators (see README.md "Interface"): hero_card, item_card,
-answers_for_effect, answers_for_hero, team_cards, effects_table, graph_for, load.
+answers_for_effect, answers_for_hero, answers_for_effect_rows, answers_for_hero_rows,
+team_cards, effects_table, graph_for, load.
 """
 import argparse
 import json
@@ -20,6 +21,11 @@ ALIASES = {"immobilize": "root", "immobilize / root": "root", "movement slow": "
 # statements that a defense does NOT work on this source.
 MODES = ("confirmed", "confirmed (wiki)", "by rule", "inferred", "gets through (wiki)", "not removed (wiki)")
 DEFENSES = ("blocks", "removes", "reduces")
+NO_SHOP = "no shop answer"
+# A bonus the caster's side deals against enemies (Fixation's per-stack bullet bonus, Bloodscent's amp against
+# isolated heroes). The relation's target is the caster, but the opponent is the one it hurts, so the per-hero
+# answer lists include it next to the effects that land on enemies.
+AGAINST_ENEMY = ("effect:outgoing_damage_amp", "effect:spirit_damage_amp")
 
 
 def _read(folder, name):
@@ -263,16 +269,18 @@ def _compact_card(eid):
         return
     p = e["props"]
     head = [k for k in ("cooldown_s", "channel_s") if p.get(k) is not None]
+    # The plain-language line from the in-game description (abilities, items with an active).
+    said = f" — {e['summary']['text']}" if e.get("summary") else ""
     if e["type"] == "item":
         bits = [f"{p['slot']} T{p['tier']} {p['cost']:,}", p["activation"].lower()]
         if p.get("cooldown_s"):
             bits.append(f"cd {p['cooldown_s']:g}s")
-        yield f"{e['name']} · " + ", ".join(bits)
+        yield f"{e['name']} · " + ", ".join(bits) + said
     else:
         slot = slots[eid]["q"]
         tag = "ult" if slot["is_ultimate"] else str(slot["slot"])
         stats = ", ".join(("cd " if k == "cooldown_s" else "channel ") + f"{p[k]:g}s" for k in head)
-        yield f"{tag} {e['name']}" + (f" ({stats})" if stats else "")
+        yield f"{tag} {e['name']}" + (f" ({stats})" if stats else "") + said
     for r in relations + rules:
         if r["s"] == eid and (r["o"].startswith("effect:") if "o" in r else True) and r["tag"] != "wiki":
             yield "  " + _compact(r)
@@ -369,8 +377,22 @@ def _rule_status(rule, source, eid, facts, ultimate):
     return None, None
 
 
-def _answers(eid, source=None):
-    """Yield (mode, evidence, note). Broad rules stay one record each; see MODES."""
+def _in_scope(r, eid):
+    """A wiki row naming an ability or item covers every effect it applies unless it names one (`q.effect`)."""
+    return r["q"].get("effect") in (None, eid)
+
+
+def _through(r):
+    """The wiki's "does not block" rows from the same holder on the same source as defense row r."""
+    return [x for x in wiki_links if x["o"] == r["o"] and x["s"] == r["s"] and x["p"] == "does_not_block"]
+
+
+def _answers_ex(eid, source=None):
+    """Yield (mode, evidence, note, wiki entry or None). Broad rules stay one record each; see MODES.
+
+    `note` is what the evidence's own description does not already say: a rule's wiki entry note, or for a
+    wiki defense row the matching "gets through" rows, so one line carries both halves of a nuanced fact
+    (Metal Skin blocks Fixation's bullet bonus; the stacks and the T1 spirit damage still land)."""
     kind = entities[eid]["props"]["kind"]
     key = eid.split(":")[1]
     ultimate = source in slots and slots[source]["q"]["is_ultimate"]
@@ -385,13 +407,16 @@ def _answers(eid, source=None):
         if bypass and r["p"] == "reduces":
             continue
         mode = {"wiki": "confirmed (wiki)", "inferred": "inferred"}.get(r["tag"], "confirmed")
-        yield mode, r, ""
+        yield mode, r, "", None
     if source:
         for r in wiki_links:
-            if r["o"] == source and r["p"] in DEFENSES:
-                yield "confirmed (wiki)", r, ""
-            elif r["o"] == source and r["p"] == "does_not_block":
-                yield "gets through (wiki)", r, ""
+            if r["o"] != source or not _in_scope(r, eid):
+                continue
+            if r["p"] in DEFENSES:
+                through = "; ".join(x["q"].get("note", "") for x in _through(r))
+                yield "confirmed (wiki)", r, f"gets through (wiki): {through}" if through else "", None
+            elif r["p"] == "does_not_block":
+                yield "gets through (wiki)", r, "", None
     # Linking a separate stat change to a threat is reasoning, not an additional file fact.
     counter = {"healing": "healing_reduction", "bullet_damage": "bullet_resist",
                "spirit_damage": "spirit_resist"}.get(key)
@@ -399,7 +424,7 @@ def _answers(eid, source=None):
         for r in applications:
             if r["o"] == "effect:" + counter and (
                     (r["q"]["target"] == "enemy") == (key == "healing")):
-                yield "inferred", r, ""
+                yield "inferred", r, "", None
     for r in rules:
         q = r["q"]
         if not _covers(r, kind) or (r["p"] == "removes" and key in INSTANT):
@@ -411,19 +436,25 @@ def _answers(eid, source=None):
             # A wiki exception naming this source is shown even where the rule's own text already
             # excludes it (Knockdown's stun vs Dispel); a scope-wide one only repeats the rule's text.
             if "scope" not in entry:
-                yield "not removed (wiki)", r, entry.get("note", "")
+                yield "not removed (wiki)", r, entry.get("note", ""), entry
             continue
         if ultimate and "from ultimates" in r["except"] and status != "confirmed":
             continue
         if r["p"] == "removes" and (locked or key in q.get("cannot_activate_while", [])):
             continue
         if status == "confirmed":
-            yield "confirmed (wiki)", r, entry.get("note", "") or entry.get("scope", "")
+            yield "confirmed (wiki)", r, entry.get("note", "") or entry.get("scope", ""), entry
         else:
-            yield "by rule", r, ""
+            yield "by rule", r, "", None
 
 
-def _costs(sid):
+def _answers(eid, source=None):
+    """Yield (mode, evidence, note): _answers_ex without the wiki entry."""
+    for mode, r, note, _ in _answers_ex(eid, source):
+        yield mode, r, note
+
+
+def _cost_list(sid):
     """Debuffs and crowd control a defense puts on its own holder (e.g. Cheat Death's -60% healing)."""
     out = []
     for r in applications:
@@ -433,6 +464,11 @@ def _costs(sid):
             if "duration_s" in r["q"]:
                 bits.append(f"{r['q']['duration_s']:g}s")
             out.append(" ".join(b for b in bits if b))
+    return out
+
+
+def _costs(sid):
+    out = _cost_list(sid)
     return f" (holder cost: {'; '.join(out)})" if out else ""
 
 
@@ -443,18 +479,53 @@ def _answer_line(mode, r, note=""):
     return f"{prefix}{_label(r['s'])} {_describe(r)}{tail}{cost} {_cite(r)}"
 
 
+ROW_KEYS = ("effect", "effect_id", "source", "source_id", "answer", "answer_label", "answer_id", "answer_kind",
+            "predicate", "how", "note", "tier", "part", "rule", "scope", "magnitude", "unit", "duration_s",
+            "chance_pct", "condition", "via", "holder_cost", "tag", "src", "wiki_src", "text")
+
+
+def _row(mode, r, note, entry, eid, source):
+    """One answer as data. `how` is the mode (MODES); `note` the scope note (the wiki row's own note, a rule's
+    wiki entry note, the paired "gets through" half); `tier` the upgrade tier the answer needs (abilities);
+    `via` the counter effect an inferred `applies` link goes through (anti-heal against healing);
+    `text` the same line what_answers prints."""
+    q = r["q"]
+    rule = "o_class" in r
+    s = r["s"]
+    notes = [q.get("note", "") if r["tag"] == "wiki" and not rule else "", note]
+    return {"effect": _name(eid).lower(), "effect_id": eid,
+            "source": _label(source) if source else None, "source_id": source,
+            "answer": _name(s), "answer_label": _label(s), "answer_id": s, "answer_kind": entities[s]["type"],
+            "predicate": r["p"], "how": mode, "note": "; ".join(n for n in notes if n),
+            "tier": q.get("at_tier"), "part": q.get("part"), "rule": r["id"] if rule else None,
+            "scope": q.get("scope") if rule else None, "magnitude": q.get("magnitude"), "unit": q.get("unit"),
+            "duration_s": q.get("duration_s"), "chance_pct": q.get("chance_pct"), "condition": q.get("condition"),
+            "via": r["o"] if not rule and r["p"] == "applies" else None,
+            "holder_cost": _cost_list(s) if r["p"] in DEFENSES or rule else [],
+            "tag": r["tag"], "src": r["src"], "wiki_src": entry["src"] if entry else None,
+            "text": _answer_line(mode, r, note)}
+
+
+def answers_for_effect_rows(effect, source=None):
+    """Every answer to an effect (optionally as applied by one ability or item) as a list of dicts, keys
+    ROW_KEYS: effect, answer (name, label, id, kind: item or ability), predicate (blocks, removes, reduces,
+    does_not_block), how (see MODES), note, tier, part, rule id and scope for a general rule, magnitude, unit,
+    holder_cost (list), tag, src, wiki_src, text. Abilities and items both; filter on answer_kind."""
+    eid = _find(effect, "effect")
+    sid = _find(source, "ability", "item") if source else None
+    if sid and not any(r["s"] == sid and r["o"] == eid for r in applications):
+        raise ValueError(f"No recorded application of {_name(eid)} by {_label(sid)}. Interaction unknown.")
+    return [_row(*a, eid, sid) for a in _answers_ex(eid, sid)]
+
+
 def what_answers(effect, source=None):
     """Optionally scope answers to an ability/item that applies the named effect."""
     eid = _find(effect, "effect")
     sid = _find(source, "ability", "item") if source else None
-    lines = []
-    if sid:
-        facts = [r for r in applications if r["s"] == sid and r["o"] == eid]
-        if not facts:
-            raise ValueError(f"No recorded application of {_name(eid)} by {_label(sid)}. Interaction unknown.")
-        lines.extend(f"{_label(sid)} {_describe(r)} {_cite(r)}" for r in facts)
-    answers = [_answer_line(*a) for a in _answers(eid, sid)]
-    return "\n".join(lines + (answers or [_unknown(eid, sid)]))
+    rows = answers_for_effect_rows(eid, sid)
+    lines = [f"{_label(sid)} {_describe(r)} {_cite(r)}" for r in applications
+             if r["s"] == sid and r["o"] == eid] if sid else []
+    return "\n".join(lines + ([row["text"] for row in rows] or [_unknown(eid, sid)]))
 
 
 def answers_for_effect(effect, source=None):
@@ -463,42 +534,108 @@ def answers_for_effect(effect, source=None):
     return what_answers(effect, source)
 
 
-def answers_for_hero(name):
-    """Per effect the hero applies to enemies: the shop items and item rules that block, remove or
-    reduce it, each labelled (see MODES). Duration-only debuff resist rules share one line."""
-    hid = _find(name, "hero")
-    out = [f"{_name(hid)}: answers per enemy-facing effect (items only)"]
+def _hero_facts(hid):
+    """(ability, applies relation) for each effect of the kit that works against enemies: applied to an enemy,
+    or a damage bonus on the caster's side against them (AGAINST_ENEMY)."""
     for aid in _kit(hid):
         for fact in applications:
-            if fact["s"] != aid or fact["q"]["target"] != "enemy" or not _threat(fact):
-                continue
-            head = f"{_label(aid)} · {_compact(fact)}"
-            lines, resist = [], []
-            seen = set()
-            for mode, r, note in _answers(fact["o"], aid):
-                if not r["s"].startswith("item:"):
-                    continue
-                if r["p"] == "reduces" and ("o_class" in r or r["q"].get("part") == "innate"):
-                    if "o_class" in r:
-                        resist.append(f"{_name(r['s'])} {_amount(r['q'])}".strip())
-                    continue
-                # Counter-stat links (resist against damage) are listed only for healing; an inferred
-                # defense against this very effect (Unstoppable vs slow) stays.
-                if mode == "inferred" and fact["o"] != "effect:healing" and r.get("o") != fact["o"]:
-                    continue
-                part = r["q"].get("part")
-                key = r["s"], r["p"], part
-                if key in seen:  # the strongest mode for an item part comes first; skip the weaker repeat
-                    continue
-                seen.add(key)
-                line = f"  {mode} · {_name(r['s'])} {r['p']}" + (f" ({part})" if part else "") + (
-                    f" — {note}" if note else "")
-                lines.append(line + _costs(r["s"]))
-            if resist:
-                lines.append("  by rule · shorter duration (debuff resist): " + ", ".join(dict.fromkeys(resist)))
-            out.append(head)
-            out.extend(lines or ["  no recorded item answer"])
+            if fact["s"] == aid and _threat(fact) and (
+                    fact["q"]["target"] == "enemy" or fact["o"] in AGAINST_ENEMY):
+                yield aid, fact
+
+
+def _hero_answers(aid, fact, listed, merge_pairs=True):
+    """Item answers to one hero fact as answers_for_hero shows them: ([(mode, r, note, entry)] shown,
+    [debuff-resist rule records]). `listed` = the effect ids listed for this ability."""
+    shown, resist, seen = [], [], set()
+    for mode, r, note, entry in _answers_ex(fact["o"], aid):
+        if not r["s"].startswith("item:"):
+            continue
+        if r["p"] == "reduces" and "o_class" in r:
+            resist.append((mode, r, note, entry))
+            continue
+        # An innate resist stat against a damage hit is generic (every bullet-resist item), not an answer to
+        # this ability; an innate reducer of a status (Juggernaut's slow resist, Leech's) is.
+        if r["p"] == "reduces" and r["q"].get("part") == "innate" and fact["o"].endswith("_damage"):
+            continue
+        # Counter-stat links (resist against damage) are listed only for healing; an inferred
+        # defense against this very effect (Unstoppable vs slow) stays.
+        if mode == "inferred" and fact["o"] != "effect:healing" and r.get("o") != fact["o"]:
+            continue
+        # The "gets through" half already rides on its paired defense line for this ability.
+        if merge_pairs and mode == "gets through (wiki)" and any(
+                x["s"] == r["s"] and x["o"] == r["o"] and x["p"] in DEFENSES
+                and x["q"].get("effect", fact["o"]) in listed for x in wiki_links):
+            continue
+        key = r["s"], r["p"], r["q"].get("part")
+        if key in seen:  # the strongest mode for an item part comes first; skip the weaker repeat
+            continue
+        seen.add(key)
+        shown.append((mode, r, note, entry))
+    return shown, resist
+
+
+def answers_for_hero_rows(name):
+    """Per effect of the hero's kit that works against enemies (see _hero_facts), the shop items that block,
+    remove or reduce it, as dicts: the ROW_KEYS of answers_for_effect_rows plus the fact they answer (hero,
+    ability, ability_id, ability_label, fact (the compact card line), fact_effect, fact_effect_id, fact_target,
+    fact_tier, fact_src, fact_n = position of the fact) and group ("debuff_resist" for duration-only debuff
+    resist rules, else None). A fact with no item answer gets one row with how = "no shop answer" and the
+    answer keys None."""
+    hid = _find(name, "hero")
+    out = []
+    facts = list(_hero_facts(hid))
+    listed = {}
+    for aid, fact in facts:
+        listed.setdefault(aid, set()).add(fact["o"])
+    for n, (aid, fact) in enumerate(facts):
+        ctx = {"hero": _name(hid), "ability": _name(aid), "ability_id": aid, "ability_label": _label(aid),
+               "fact": _compact(fact), "fact_effect": _name(fact["o"]).lower(), "fact_effect_id": fact["o"],
+               "fact_target": fact["q"]["target"], "fact_tier": fact["q"].get("at_tier", 0),
+               "fact_src": fact["src"], "fact_n": n}
+        shown, resist = _hero_answers(aid, fact, listed[aid])
+        out += [{**ctx, **_row(*rec, fact["o"], aid), "group": None} for rec in shown]
+        out += [{**ctx, **_row(*rec, fact["o"], aid), "group": "debuff_resist"} for rec in resist]
+        if not shown and not resist:
+            empty = dict.fromkeys(ROW_KEYS)
+            empty.update(effect=ctx["fact_effect"], effect_id=fact["o"], source=_label(aid), source_id=aid,
+                         how=NO_SHOP, holder_cost=[], text=NO_SHOP)
+            out.append({**ctx, **empty, "group": None})
+    return out
+
+
+def answers_for_hero(name):
+    """Text over answers_for_hero_rows: a head line per effect (`Hero n / Ability · compact effect`), then
+    one line per item answer with its mode, the debuff-resist items on one line, or "no shop answer"."""
+    rows = answers_for_hero_rows(name)
+    out = [f"{_name(_find(name, 'hero'))}: answers per effect that works against enemies (items only)"]
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["fact_n"], []).append(row)
+    for n in sorted(groups):
+        group = groups[n]
+        out.append(f"{group[0]['ability_label']} · {group[0]['fact']}")
+        out += ["  " + line for line in hero_answer_lines(group)]
     return "\n".join(out)
+
+
+def hero_answer_lines(group):
+    """The answer lines answers_for_hero prints for the rows of one fact (same fact_n), without indent:
+    `mode · Item predicate (part) — note (holder cost: ...)`, one debuff-resist line, or "no shop answer"."""
+    out = []
+    for row in group:
+        if row["how"] == NO_SHOP:
+            out.append(NO_SHOP)
+        elif row["group"] is None:
+            cost = f" (holder cost: {'; '.join(row['holder_cost'])})" if row["holder_cost"] else ""
+            out.append(f"{row['how']} · {row['answer']} {row['predicate']}"
+                       + (f" ({row['part']})" if row["part"] else "")
+                       + (f" — {row['note']}" if row["note"] else "") + cost)
+    resist = [f"{r['answer']} {_amount({k: r[k] for k in ('magnitude', 'unit') if r[k] is not None})}".strip()
+              for r in group if r["group"] == "debuff_resist"]
+    if resist:
+        out.append("by rule · shorter duration (debuff resist): " + ", ".join(dict.fromkeys(resist)))
+    return out
 
 
 def _modifiers(tool, aid):
@@ -624,11 +761,28 @@ def effects_table():
 def _edge(r, **extra):
     q = r.get("q", {})
     edge = {"s": r["s"], "p": r["p"], "o": r.get("o") or r["id"], "tag": r["tag"], "src": r["src"]}
-    for key in ("target", "at_tier", "magnitude", "unit", "duration_s", "condition", "note"):
+    for key in ("target", "at_tier", "magnitude", "unit", "duration_s", "condition", "note", "effect"):
         if key in q:
             edge[key] = q[key]
     edge.update(extra)
     return edge
+
+
+def _rule_edge(r, holder=None):
+    """has_rule edge; `at_tier` (0 = base) when the rule is on an ability, so tier-gated rules carry their tier."""
+    edge = {"s": holder or r["s"], "p": "has_rule", "o": r["id"], "tag": r["tag"], "src": r["src"]}
+    if "at_tier" in r["q"]:
+        edge["at_tier"] = r["q"]["at_tier"]
+    return edge
+
+
+def _side(edge):
+    """Which side an effect node sits on for this edge: applied to enemies, to own side, or defended against."""
+    if edge["p"] in DEFENSES:
+        return "defended"
+    if edge["p"] == "applies":
+        return "enemy" if edge.get("target", "enemy") == "enemy" else "own"
+    return None
 
 
 def graph_for(kind, name, opponent=None):
@@ -637,6 +791,11 @@ def graph_for(kind, name, opponent=None):
     A general rule is ONE node (id rule:...) with ONE edge "has_rule" from its holder; it is never
     expanded into effect edges. Wiki confirmations appear as edges from the rule node to an ability
     or item only when that ability or item is already in the graph. Every edge has tag and src.
+    A hero graph (and each side of a matchup) also holds the shop items that answer the kit's effects
+    against enemies: the rows of answers_for_hero_rows minus inferred links and debuff-resist rules.
+    Nodes: id, type, label, kind (hero, ability, item, effect, rule), slot (items), target_side (effects:
+    sorted subset of enemy / own / defended, from this graph's edges), effect_kind (effects: buff, debuff,
+    crowd_control, event). has_rule edges carry at_tier when the rule sits on an ability (0 = base).
     """
     nodes, edges = {}, []
 
@@ -645,10 +804,19 @@ def graph_for(kind, name, opponent=None):
             if eid.startswith("rule:"):
                 r = next(x for x in rules if x["id"] == eid)
                 nodes[eid] = {"id": eid, "type": "rule", "label": f"{r['p']} {_object(r)}",
-                              "except": r["except"], "tag": r["tag"]}
+                              "except": r["except"], "tag": r["tag"], "kind": "rule"}
             else:
-                nodes[eid] = {"id": eid, "type": entities[eid]["type"], "label": _label(eid)}
+                e = entities[eid]
+                nodes[eid] = {"id": eid, "type": e["type"], "label": _label(eid), "kind": e["type"]}
+                if e["type"] == "item":
+                    nodes[eid]["slot"] = e["props"]["slot"]
+                elif e["type"] == "effect":
+                    nodes[eid]["effect_kind"] = e["props"]["kind"]
         return eid
+
+    def add(edge):
+        if edge not in edges:
+            edges.append(edge)
 
     def subject(eid):
         node(eid)
@@ -660,7 +828,7 @@ def graph_for(kind, name, opponent=None):
         for r in rules:
             if r["s"] == eid:
                 node(r["id"])
-                edges.append({"s": eid, "p": "has_rule", "o": r["id"], "tag": r["tag"], "src": r["src"]})
+                edges.append(_rule_edge(r))
 
     def hero_nodes(hid):
         node(hid)
@@ -668,8 +836,29 @@ def graph_for(kind, name, opponent=None):
             edges.append(_edge(slots[aid]))
             subject(aid)
 
+    def answers(hid):
+        """Shop answers to the hero's effects against enemies: direct relations and rule holders."""
+        facts = list(_hero_facts(hid))
+        listed = {}
+        for aid, fact in facts:
+            listed.setdefault(aid, set()).add(fact["o"])
+        for aid, fact in facts:
+            shown, _ = _hero_answers(aid, fact, listed[aid], merge_pairs=False)
+            for mode, r, note, entry in shown:
+                if mode == "inferred":
+                    continue
+                node(r["s"])
+                if "o_class" in r:
+                    node(r["id"])
+                    add(_rule_edge(r))
+                else:
+                    node(r["o"])
+                    add(_edge(r))
+
     if kind == "hero":
-        hero_nodes(_find(name, "hero"))
+        hid = _find(name, "hero")
+        hero_nodes(hid)
+        answers(hid)
     elif kind == "item":
         iid = _find(name, "item")
         subject(iid)
@@ -683,26 +872,8 @@ def graph_for(kind, name, opponent=None):
         a, b = _find(name, "hero"), _find(opponent, "hero")
         hero_nodes(a)
         hero_nodes(b)
-        # Shop answers to each side's enemy-facing effects: direct relations and rule holders.
-        for hid in (a, b):
-            for aid in _kit(hid):
-                for fact in applications:
-                    if fact["s"] != aid or fact["q"]["target"] != "enemy" or not _threat(fact):
-                        continue
-                    for mode, r, note in _answers(fact["o"], aid):
-                        if not r["s"].startswith("item:") or mode == "inferred":
-                            continue
-                        if r["p"] == "reduces" and ("o_class" in r or r["q"].get("part") == "innate"):
-                            continue
-                        node(r["s"])
-                        if "o_class" in r:
-                            node(r["id"])
-                            edge = {"s": r["s"], "p": "has_rule", "o": r["id"], "tag": r["tag"], "src": r["src"]}
-                        else:
-                            node(r["o"])
-                            edge = _edge(r)
-                        if edge not in edges:
-                            edges.append(edge)
+        answers(a)
+        answers(b)
     else:
         raise ValueError("kind must be hero, item or matchup")
     # Wiki confirmations between a rule node and an ability or item already present.
@@ -715,8 +886,16 @@ def graph_for(kind, name, opponent=None):
                 edge = {"s": r["id"], "p": p, "o": entry["o"], "tag": "wiki", "src": entry["src"]}
                 if entry.get("note"):
                     edge["note"] = entry["note"]
-                if edge not in edges:
-                    edges.append(edge)
+                if entry.get("effect"):
+                    edge["effect"] = entry["effect"]
+                add(edge)
+    sides = {}
+    for e in edges:
+        if e["o"].startswith("effect:") and _side(e):
+            sides.setdefault(e["o"], set()).add(_side(e))
+    for eid, n in nodes.items():
+        if n["kind"] == "effect":
+            n["target_side"] = sorted(sides.get(eid, ()))
     key = lambda e: (e["s"], e["p"], e["o"], json.dumps(e, sort_keys=True))
     return {"nodes": sorted(nodes.values(), key=lambda n: n["id"]), "edges": sorted(edges, key=key)}
 
@@ -735,6 +914,12 @@ def main():
     commands = parser.add_subparsers(required=True)
     simple = (hero, ability, item, effect, what_applies, what_answers, matchup, interaction,
               hero_card, item_card, answers_for_effect, answers_for_hero)
+    for fn in (answers_for_effect_rows, answers_for_hero_rows):
+        command = commands.add_parser(fn.__name__, help="JSON rows")
+        command.set_defaults(fn=lambda name, _fn=fn, **kw: json.dumps(_fn(name, **kw), ensure_ascii=False, indent=1))
+        command.add_argument("name")
+        if fn is answers_for_effect_rows:
+            command.add_argument("--source", help="ability or item applying the effect")
     for fn in simple:
         command = commands.add_parser(fn.__name__)
         command.set_defaults(fn=fn)

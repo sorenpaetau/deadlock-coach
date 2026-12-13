@@ -113,7 +113,7 @@ Caution, not counted in full: Fixation, Bullet Dance (reasons listed above). The
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **bullet resist shred** · Sleep Dagger (slot 1): 10%, 6s, T1, wake-up [text english.json#ability_sleep_dagger_t1_desc +2]
@@ -148,6 +148,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -158,9 +159,8 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
-  - confirmed (wiki) · Metal Skin blocks (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
-  - gets through (wiki) · Metal Skin does_not_block (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -168,8 +168,6 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **spirit damage** · Fixation (slot 3): 40 damage, T1, every 20 stacks [text english.json#ability_stacking_damage_t1_desc +1]
   - confirmed · Spellbreaker reduces (passive)
-  - confirmed (wiki) · Metal Skin blocks (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
-  - gets through (wiki) · Metal Skin does_not_block (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
 - **bullet damage** · Bullet Dance (ultimate): 7 bonus damage, 3.5s, base, added to weapon fire against nearby enemies [text english.json#ability_bullet_flurry_desc +2]
   - confirmed · Metal Skin blocks (active) (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
   - confirmed · Plated Armor blocks (passive)
@@ -178,6 +176,8 @@ On self and allies:
 - **bullet lifesteal** · Smoke Bomb (slot 2): self, 50%, 5s, T3 [text english.json#ability_smoke_bomb_t3_desc +2]
 - **invisibility** · Smoke Bomb (slot 2): self, 8s, base, attack breaks it, item use does not, visible up close [text english.json#ability_smoke_bomb_desc +1]
 - **outgoing damage amp** · Fixation (slot 3): self, 0.2 bullet damage, 6s, base, per stack against target, one per bullet or three per headshot [text english.json#ability_stacking_damage_desc +3]
+  - confirmed (wiki) · Metal Skin blocks — blocks the bullet damage, including Fixation's bonus; gets through (wiki): stacks still build and the T1 spirit damage still lands (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
+  - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **bullet evasion** · Bullet Dance (ultimate): self, 30%, 3.5s, base [file ability-cards.json#hero_haze.4.Info1 +2]
 - **fire rate** · Bullet Dance (ultimate): self, 25%, 3.5s, base [file ability-cards.json#hero_haze.4.Info1 +2]
 

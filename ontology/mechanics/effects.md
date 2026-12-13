@@ -4,6 +4,110 @@
 
 **Generated. Do not edit by hand.** Written by `data_tools/build_effects_page.py` from `ontology/structured/` (`entities.json`, `relations.json`, `rules.json`, with `wiki_facts.json` merged in by `build.py`), read through `query.py`. Game build 6913. To change a fact, change the structured source (`ability_effects.py`, `item_effects.py` or `wiki_facts.json`), run `python ontology/structured/build.py`, then rerun this script. Hand-written definitions, caveats and open questions about effects are in [effects_notes.md](effects_notes.md); removal and immunity rules in prose are in [removal_and_immunity.md](removal_and_immunity.md); stacking in [damage_and_stacking.md](damage_and_stacking.md).
 
+## Index
+
+Appliers link to the section; *answers* counts the rows of its Answered by table (`no` = none recorded).
+
+| effect | kind | applied to enemies | applied to self or allies | answers |
+|---|---|---|---|---|
+| Banish | crowd control | [1](#banish) |  | 3 |
+| Curse | crowd control | [3](#curse) |  | 4 |
+| Disarm | crowd control | [8](#disarm) |  | 6 |
+| Fear | crowd control | [1](#fear) |  | 5 |
+| Freeze | crowd control | [1](#freeze) |  | 4 |
+| Hex | crowd control | [2](#hex) |  | 3 |
+| Item lock | crowd control | [1](#item-lock) |  | 3 |
+| Knockback | crowd control | [6](#knockback) | [1](#knockback-self-and-allies) | 2 |
+| Knockup | crowd control | [11](#knockup) | [2](#knockup-self-and-allies) | 2 |
+| Lift | crowd control | [4](#lift) |  | 4 |
+| Movement silence | crowd control | [10](#movement-silence) |  | 5 |
+| Petrify | crowd control | [2](#petrify) |  | 3 |
+| Pull | crowd control | [10](#pull) | [3](#pull-self-and-allies) | 2 |
+| Root | crowd control | [7](#root) |  | 7 |
+| Silence | crowd control | [16](#silence) | [1](#silence-self-and-allies) | 7 |
+| Sleep | crowd control | [2](#sleep) |  | 5 |
+| Stamina lock | crowd control | [5](#stamina-lock) | [1](#stamina-lock-self-and-allies) | 5 |
+| Stamina regen lock | crowd control | [4](#stamina-regen-lock) | [1](#stamina-regen-lock-self-and-allies) | 5 |
+| Stun | crowd control | [26](#stun) | [1](#stun-self-and-allies) | 7 |
+| Swap | crowd control | [1](#swap) | [1](#swap-self-and-allies) | 2 |
+| Tether | crowd control | [1](#tether) |  | 4 |
+| Time stop | crowd control | [2](#time-stop) |  | 5 |
+| Accuracy reduction | debuff | [1](#accuracy-reduction) |  | 4 |
+| Action slow | debuff |  | [1](#action-slow-self-and-allies) | 3 |
+| Bleed | debuff | [4](#bleed) |  | 5 |
+| Bullet resist shred | debuff | [22](#bullet-resist-shred) |  | 5 |
+| Damage amp | debuff | [10](#damage-amp) |  | 5 |
+| Damage over time | debuff | [11](#damage-over-time) |  | 6 |
+| Damage reduction | debuff | [5](#damage-reduction) | [5](#damage-reduction-self-and-allies) | 6 |
+| Dash reduction | debuff | [13](#dash-reduction) | [1](#dash-reduction-self-and-allies) | 6 |
+| Fire rate slow | debuff | [15](#fire-rate-slow) |  | 5 |
+| Fixation stacks | debuff | [1](#fixation-stacks) |  | 4 |
+| Healing reduction | debuff | [11](#healing-reduction) | [2](#healing-reduction-self-and-allies) | 6 |
+| Max health steal | debuff | [1](#max-health-steal) |  | 4 |
+| Melee resist shred | debuff | [1](#melee-resist-shred) |  | 4 |
+| Reveal | debuff | [5](#reveal) |  | 6 |
+| Slow | debuff | [82](#slow) | [2](#slow-self-and-allies) | 14 |
+| Spirit damage reduction | debuff | [1](#spirit-damage-reduction) |  | 5 |
+| Spirit power reduction | debuff | [4](#spirit-power-reduction) |  | 5 |
+| Spirit resist shred | debuff | [18](#spirit-resist-shred) |  | 5 |
+| Static charge | debuff | [1](#static-charge) |  | 4 |
+| Vision reduction | debuff | [1](#vision-reduction) |  | 3 |
+| Weapon damage reduction | debuff | [2](#weapon-damage-reduction) |  | 4 |
+| Ability trigger | damage or event | [1](#ability-trigger) |  | no |
+| Bullet damage | damage or event | [3](#bullet-damage) |  | 19 |
+| Bullet on hit | damage or event |  | [2](#bullet-on-hit-self-and-allies) | 1 |
+| Chain lightning | damage or event | [2](#chain-lightning) |  | no |
+| Charge restore | damage or event |  | [2](#charge-restore-self-and-allies) | no |
+| Cooldown reset | damage or event |  | [3](#cooldown-reset-self-and-allies) | no |
+| Early detonation | damage or event |  | [1](#early-detonation-self-and-allies) | no |
+| Extra bounce | damage or event |  | [1](#extra-bounce-self-and-allies) | no |
+| Extra projectiles | damage or event |  | [1](#extra-projectiles-self-and-allies) | no |
+| Healing | damage or event |  | [60](#healing-self-and-allies) | 3 |
+| Health swap | damage or event | [1](#health-swap) |  | no |
+| Interrupt | damage or event | [2](#interrupt) |  | 2 |
+| Periodic damage | damage or event | [17](#periodic-damage) | [1](#periodic-damage-self-and-allies) | no |
+| Spirit damage | damage or event | [12](#spirit-damage) |  | 22 |
+| Stamina loss | damage or event | [2](#stamina-loss) |  | no |
+| Teleport | damage or event |  | [1](#teleport-self-and-allies) | no |
+| Ultimate copy | damage or event |  | [1](#ultimate-copy-self-and-allies) | no |
+| Ability duration | buff |  | [2](#ability-duration-self-and-allies) | 2 |
+| Ability radius | buff |  | [1](#ability-radius-self-and-allies) | 2 |
+| Ability range | buff |  | [2](#ability-range-self-and-allies) | 2 |
+| Action speed | buff |  | [1](#action-speed-self-and-allies) | 2 |
+| Barrier | buff |  | [22](#barrier-self-and-allies) | 2 |
+| Barrier amp | buff |  | [1](#barrier-amp-self-and-allies) | 2 |
+| Bullet deflect | buff |  | [1](#bullet-deflect-self-and-allies) | 2 |
+| Bullet evasion | buff |  | [3](#bullet-evasion-self-and-allies) | 2 |
+| Bullet lifesteal | buff |  | [10](#bullet-lifesteal-self-and-allies) | 2 |
+| Bullet resist | buff |  | [18](#bullet-resist-self-and-allies) | 2 |
+| Cooldown reduction | buff |  | [2](#cooldown-reduction-self-and-allies) | 2 |
+| Damage cap | buff |  | [1](#damage-cap-self-and-allies) | 2 |
+| Damage deferral | buff |  | [2](#damage-deferral-self-and-allies) | 2 |
+| Damage resist | buff | [1](#damage-resist) | [4](#damage-resist-self-and-allies) | 2 |
+| Death immunity | buff |  | [1](#death-immunity-self-and-allies) | 2 |
+| Fire rate | buff |  | [35](#fire-rate-self-and-allies) | 2 |
+| Healing amp | buff |  | [2](#healing-amp-self-and-allies) | 2 |
+| Incoming healing amp | buff |  | [2](#incoming-healing-amp-self-and-allies) | 2 |
+| Invisibility | buff |  | [3](#invisibility-self-and-allies) | 2 |
+| Invulnerability | buff |  | [9](#invulnerability-self-and-allies) | 2 |
+| Item duration | buff |  | [1](#item-duration-self-and-allies) | 2 |
+| Item range | buff |  | [1](#item-range-self-and-allies) | 2 |
+| Lifesteal | buff |  | [6](#lifesteal-self-and-allies) | 2 |
+| Max health | buff |  | [5](#max-health-self-and-allies) | 2 |
+| Melee damage bonus | buff |  | [2](#melee-damage-bonus-self-and-allies) | 2 |
+| Melee lifesteal | buff |  | [2](#melee-lifesteal-self-and-allies) | 2 |
+| Melee resist | buff |  | [1](#melee-resist-self-and-allies) | 2 |
+| Move speed | buff | [1](#move-speed) | [36](#move-speed-self-and-allies) | 2 |
+| Outgoing damage amp | buff |  | [12](#outgoing-damage-amp-self-and-allies) | 3 |
+| Self cast redirect | buff |  | [1](#self-cast-redirect-self-and-allies) | 2 |
+| Spirit damage amp | buff |  | [2](#spirit-damage-amp-self-and-allies) | 2 |
+| Spirit lifesteal | buff |  | [14](#spirit-lifesteal-self-and-allies) | 2 |
+| Spirit power | buff |  | [18](#spirit-power-self-and-allies) | 2 |
+| Spirit resist | buff |  | [17](#spirit-resist-self-and-allies) | 2 |
+| Unstoppable | buff |  | [5](#unstoppable-self-and-allies) | 2 |
+| Untargetable | buff |  | [4](#untargetable-self-and-allies) | 2 |
+| Weapon damage | buff |  | [17](#weapon-damage-self-and-allies) | 2 |
+
 ## How to read this
 
 - **Applied by**: one row per `applies` relation. *target* is relative to the caster: `enemy`, `self`, `ally`, `ally/self` (cast on either), `ally+self` (both get it). *magnitude* and *duration* are base values from the cards (before spirit power scaling, upgrades folded in later, ability duration items or the target's debuff resist); blank means the files give no number. *tier* is the first upgrade tier where the row applies (`base` = no upgrade). *condition* is the trigger or limit.
@@ -11,108 +115,6 @@
 - **General rules** (cleanses, debuff resist, buff strips) are listed once in [General rules](#general-rules) and only referred to by name in the effect sections. A purge never undoes an instant displacement (knockback, knockup, pull, swap), so removal rules are not offered against those.
 - **tag**: `file` = structured game data, `text` = tooltip text, `inferred` = a reading of them, `wiki` = deadlock.wiki (CC BY-NC-SA 4.0, paraphrased, never training data). **src** = the first source file and key; `+n` = n more in the JSON.
 - One-line meanings under each heading are short glosses written in the generator, not game text.
-
-## Index
-
-| effect | kind | applied to enemies | applied to self or allies |
-|---|---|---|---|
-| Banish | crowd control | [1](#banish) |  |
-| Curse | crowd control | [3](#curse) |  |
-| Disarm | crowd control | [8](#disarm) |  |
-| Fear | crowd control | [1](#fear) |  |
-| Freeze | crowd control | [1](#freeze) |  |
-| Hex | crowd control | [2](#hex) |  |
-| Item lock | crowd control | [1](#item-lock) |  |
-| Knockback | crowd control | [6](#knockback) | [1](#knockback-self-and-allies) |
-| Knockup | crowd control | [11](#knockup) | [2](#knockup-self-and-allies) |
-| Lift | crowd control | [4](#lift) |  |
-| Movement silence | crowd control | [10](#movement-silence) |  |
-| Petrify | crowd control | [2](#petrify) |  |
-| Pull | crowd control | [10](#pull) | [3](#pull-self-and-allies) |
-| Root | crowd control | [7](#root) |  |
-| Silence | crowd control | [16](#silence) | [1](#silence-self-and-allies) |
-| Sleep | crowd control | [2](#sleep) |  |
-| Stamina lock | crowd control | [5](#stamina-lock) | [1](#stamina-lock-self-and-allies) |
-| Stamina regen lock | crowd control | [4](#stamina-regen-lock) | [1](#stamina-regen-lock-self-and-allies) |
-| Stun | crowd control | [26](#stun) | [1](#stun-self-and-allies) |
-| Swap | crowd control | [1](#swap) | [1](#swap-self-and-allies) |
-| Tether | crowd control | [1](#tether) |  |
-| Time stop | crowd control | [2](#time-stop) |  |
-| Accuracy reduction | debuff | [1](#accuracy-reduction) |  |
-| Action slow | debuff |  | [1](#action-slow-self-and-allies) |
-| Bleed | debuff | [4](#bleed) |  |
-| Bullet resist shred | debuff | [22](#bullet-resist-shred) |  |
-| Damage amp | debuff | [10](#damage-amp) |  |
-| Damage over time | debuff | [11](#damage-over-time) |  |
-| Damage reduction | debuff | [5](#damage-reduction) | [5](#damage-reduction-self-and-allies) |
-| Dash reduction | debuff | [13](#dash-reduction) | [1](#dash-reduction-self-and-allies) |
-| Fire rate slow | debuff | [15](#fire-rate-slow) |  |
-| Fixation stacks | debuff | [1](#fixation-stacks) |  |
-| Healing reduction | debuff | [11](#healing-reduction) | [2](#healing-reduction-self-and-allies) |
-| Max health steal | debuff | [1](#max-health-steal) |  |
-| Melee resist shred | debuff | [1](#melee-resist-shred) |  |
-| Reveal | debuff | [5](#reveal) |  |
-| Slow | debuff | [82](#slow) | [2](#slow-self-and-allies) |
-| Spirit damage reduction | debuff | [1](#spirit-damage-reduction) |  |
-| Spirit power reduction | debuff | [4](#spirit-power-reduction) |  |
-| Spirit resist shred | debuff | [18](#spirit-resist-shred) |  |
-| Static charge | debuff | [1](#static-charge) |  |
-| Vision reduction | debuff | [1](#vision-reduction) |  |
-| Weapon damage reduction | debuff | [2](#weapon-damage-reduction) |  |
-| Ability trigger | damage or event | [1](#ability-trigger) |  |
-| Bullet damage | damage or event | [3](#bullet-damage) |  |
-| Bullet on hit | damage or event |  | [2](#bullet-on-hit-self-and-allies) |
-| Chain lightning | damage or event | [2](#chain-lightning) |  |
-| Charge restore | damage or event |  | [2](#charge-restore-self-and-allies) |
-| Cooldown reset | damage or event |  | [3](#cooldown-reset-self-and-allies) |
-| Early detonation | damage or event |  | [1](#early-detonation-self-and-allies) |
-| Extra bounce | damage or event |  | [1](#extra-bounce-self-and-allies) |
-| Extra projectiles | damage or event |  | [1](#extra-projectiles-self-and-allies) |
-| Healing | damage or event |  | [60](#healing-self-and-allies) |
-| Health swap | damage or event | [1](#health-swap) |  |
-| Interrupt | damage or event | [2](#interrupt) |  |
-| Periodic damage | damage or event | [17](#periodic-damage) | [1](#periodic-damage-self-and-allies) |
-| Spirit damage | damage or event | [12](#spirit-damage) |  |
-| Stamina loss | damage or event | [2](#stamina-loss) |  |
-| Teleport | damage or event |  | [1](#teleport-self-and-allies) |
-| Ultimate copy | damage or event |  | [1](#ultimate-copy-self-and-allies) |
-| Ability duration | buff |  | [2](#ability-duration-self-and-allies) |
-| Ability radius | buff |  | [1](#ability-radius-self-and-allies) |
-| Ability range | buff |  | [2](#ability-range-self-and-allies) |
-| Action speed | buff |  | [1](#action-speed-self-and-allies) |
-| Barrier | buff |  | [22](#barrier-self-and-allies) |
-| Barrier amp | buff |  | [1](#barrier-amp-self-and-allies) |
-| Bullet deflect | buff |  | [1](#bullet-deflect-self-and-allies) |
-| Bullet evasion | buff |  | [3](#bullet-evasion-self-and-allies) |
-| Bullet lifesteal | buff |  | [10](#bullet-lifesteal-self-and-allies) |
-| Bullet resist | buff |  | [18](#bullet-resist-self-and-allies) |
-| Cooldown reduction | buff |  | [2](#cooldown-reduction-self-and-allies) |
-| Damage cap | buff |  | [1](#damage-cap-self-and-allies) |
-| Damage deferral | buff |  | [2](#damage-deferral-self-and-allies) |
-| Damage resist | buff | [1](#damage-resist) | [4](#damage-resist-self-and-allies) |
-| Death immunity | buff |  | [1](#death-immunity-self-and-allies) |
-| Fire rate | buff |  | [35](#fire-rate-self-and-allies) |
-| Healing amp | buff |  | [2](#healing-amp-self-and-allies) |
-| Incoming healing amp | buff |  | [2](#incoming-healing-amp-self-and-allies) |
-| Invisibility | buff |  | [3](#invisibility-self-and-allies) |
-| Invulnerability | buff |  | [9](#invulnerability-self-and-allies) |
-| Item duration | buff |  | [1](#item-duration-self-and-allies) |
-| Item range | buff |  | [1](#item-range-self-and-allies) |
-| Lifesteal | buff |  | [6](#lifesteal-self-and-allies) |
-| Max health | buff |  | [5](#max-health-self-and-allies) |
-| Melee damage bonus | buff |  | [2](#melee-damage-bonus-self-and-allies) |
-| Melee lifesteal | buff |  | [2](#melee-lifesteal-self-and-allies) |
-| Melee resist | buff |  | [1](#melee-resist-self-and-allies) |
-| Move speed | buff | [1](#move-speed) | [36](#move-speed-self-and-allies) |
-| Outgoing damage amp | buff |  | [12](#outgoing-damage-amp-self-and-allies) |
-| Self cast redirect | buff |  | [1](#self-cast-redirect-self-and-allies) |
-| Spirit damage amp | buff |  | [2](#spirit-damage-amp-self-and-allies) |
-| Spirit lifesteal | buff |  | [14](#spirit-lifesteal-self-and-allies) |
-| Spirit power | buff |  | [18](#spirit-power-self-and-allies) |
-| Spirit resist | buff |  | [17](#spirit-resist-self-and-allies) |
-| Unstoppable | buff |  | [5](#unstoppable-self-and-allies) |
-| Untargetable | buff |  | [4](#untargetable-self-and-allies) |
-| Weapon damage | buff |  | [17](#weapon-damage-self-and-allies) |
 
 ## General rules
 
@@ -501,7 +503,6 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | confirmed | Unstoppable | all · active; 5.5s; cannot activate while stunned or asleep | english.json#upgrade_unstoppable_desc +1 |
-| blocker | confirmed (wiki) | Unstoppable | Silencer (suppresses its spirit damage reduction while active) | Infernus#Abilities, Afterburn |
 | remover | confirmed | Indomitable | all · passive; next qualifying effect, automatically | english.json#upgrade_upgrade_auto_cleanse_desc +1 |
 | remover | confirmed (wiki) | Dispel Magic | Baba · Baba's Brew; Celeste · Dazzling Trick; Drifter · Rend; Grey Talon · Spirit Snare; Paradox · Time Wall; Warden · Binding Word | Dispel_Magic#Hero abilities removed by Dispel Magic |
 | remover | confirmed (wiki) | Dispel Magic | Focus Lens; Silence Wave; Silencer | Dispel_Magic#Items that are removed by Dispel Magic |
@@ -563,7 +564,7 @@ Applied by (4, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Arctic Blast (item) |  |  | base | while slowed after freeze | text | english.json#upgrade_arctic_blast_desc +1 |
-| Kelvin · Frost Grenade |  |  | T2 | grenade debuff | text | english.json#ability_ice_grenade_t2_desc |
+| Kelvin · Frost Grenade |  | 4s | T2 | grenade debuff | text | english.json#ability_ice_grenade_t2_desc +1 |
 | Rem · Naptime |  |  | T1 | asleep | text | english.json#ability_familiar_ability01_t1_desc |
 | Silver · Entangling Bola |  | 1.5s | base |  | file | ability-data.json#ability_werewolf_netshot.DebuffModifier +1 |
 
@@ -737,7 +738,7 @@ Applied by (22, all on enemies):
 | Crushing Fists (item) | 5% | 8s | base | per melee stack up to 6, heavy melee applies two | text | english.json#upgrade_crushing_fists_desc +2 |
 | Deadman Danny · Jettison Fuel | 15% | 7s | base |  | text | english.json#ability_deadpack_flamethrower_desc +2 |
 | Disarming Hex (item) | 13% | 4.25s | base |  | text | english.json#upgrade_greater_withering_whip_desc +2 |
-| Drifter · Stalker's Mark | 8% |  | T1 |  | text | english.json#drifter_shadow_mark_t1_desc +1 |
+| Drifter · Stalker's Mark | 8% | 5s | T1 |  | text | english.json#drifter_shadow_mark_t1_desc +2 |
 | Dynamo · Kinetic Pulse | 15% | 4s | T2 | on hit | text | english.json#citadel_ability_stomp_t2_desc +2 |
 | Grey Talon · Spirit Snare | 15% | 10s | T2 |  | text | english.json#ability_immobilize_trap_t2_desc +2 |
 | Haze · Sleep Dagger | 10% | 6s | T1 | wake-up | text | english.json#ability_sleep_dagger_t1_desc +2 |
@@ -749,8 +750,8 @@ Applied by (22, all on enemies):
 | Silver (Transformed) · Mauling Leap | 8% | 6s | base |  | text | english.json#ability_werewolf_maulingleap_desc +2 |
 | Stalker (item) | 6% | 5s | base | weapon damage within 8m | text | english.json#upgrade_weapon_backstabber_desc +2 |
 | Vindicta · Crow Familiar | 6% | 5s | base |  | text | english.json#citadel_ability_hornet_sting_desc +2 |
-| Vyper · Screwjab Dagger | 8% |  | T2 | initial hit | text | english.json#ability_viper_debuffdagger_t2_desc +1 |
-| Vyper · Screwjab Dagger | 6% |  | T2 | per stack | text | english.json#ability_viper_debuffdagger_t2_desc +1 |
+| Vyper · Screwjab Dagger | 8% | 10s | T2 | initial hit | text | english.json#ability_viper_debuffdagger_t2_desc +2 |
+| Vyper · Screwjab Dagger | 6% | 10s | T2 | per stack | text | english.json#ability_viper_debuffdagger_t2_desc +2 |
 | Weakening Headshot (item) | 12% | 12s | base | headshot | text | english.json#upgrade_headshot_booster2_desc +2 |
 | Wraith · Card Trick | 7% | 5s | base | diamond or joker | file | ability-cards.json#hero_wraith.1.Info2 +3 |
 
@@ -808,7 +809,7 @@ Applied by (11, all on enemies):
 | Mirage · Fire Scarabs | 8 DPS | 5s | base |  | file | ability-data.json#mirage_fire_beetles.DPS +1 |
 | Nurse Harrow · Leech Therapy | 23 spirit DPS | 5s | base | leeches attached | text | english.json#ability_nurse_leech_therapy_desc +2 |
 | Pocket · Affliction | 32 spirit DPS | 10s | base | non-lethal, no item procs | text | english.json#synth_affliction_desc +2 |
-| Rat King · Rat Swarm | 8 spirit damage per bite |  | base | per bite of each attached rat, dash shakes one off | text | english.json#ability_ratking_ratnibble_desc +1 |
+| Rat King · Rat Swarm | 8 spirit damage per bite | 4s | base | per bite of each attached rat, dash shakes one off | text | english.json#ability_ratking_ratnibble_desc +2 |
 | Silver (Transformed) · Mauling Leap | 15 spirit DPS | 6s | base |  | text | english.json#ability_werewolf_maulingleap_desc +2 |
 | Spirit Burn (item) | 24 damage/s | 7s | base | 500 spirit damage in 5s, per enemy | text | english.json#upgrade_spirit_burn_desc +2 |
 | Stalker (item) | 17 spirit damage/s | 5s | base | weapon damage within 8m | text | english.json#upgrade_weapon_backstabber_desc +2 |
@@ -862,7 +863,7 @@ Applied by (13, all on enemies):
 | Haze · Sleep Dagger |  | 3s | T3 | wake-up, text and field differ on magnitude | text | english.json#ability_sleep_dagger_t3_desc +1 |
 | Kelvin · Arctic Beam | 18% | 0.6s | base | maximum after sustained beam | file | ability-cards.json#hero_kelvin.3.Info1 +2 |
 | McGinnis · Heavy Barrage | 16% | 1s | T1 |  | text | english.json#citadel_ability_rocket_barrage_t1_desc +2 |
-| Mo & Krill · Sand Blast | 28% |  | T2 |  | text | english.json#ability_throw_sand_t2_desc +1 |
+| Mo & Krill · Sand Blast | 28% | 2.5s | T2 |  | text | english.json#ability_throw_sand_t2_desc +2 |
 | Mystic Slow (item) | 12% | 2s | base | spirit damage | file | item-data.json#upgrade_magic_slow.GroundDashReductionPercent +3 |
 | Rem · Naptime | 20% |  | base | in gaze | text | english.json#ability_familiar_ability01_desc +1 |
 | Slowing Bullets (item) | 20% | 3.5s | base | bullet buildup | file | item-data.json#upgrade_slowing_bullets.GroundDashReductionPercent +3 |
@@ -898,7 +899,7 @@ Applied by (15, all on enemies):
 | Lash · Flog | 30% |  | T2 |  | text | english.json#ability_lash_flog_t2_desc +1 |
 | Nurse Harrow · Lurking Terrors | 30% |  | base |  | file | ability-cards.json#hero_nurse.4.Info1 +1 |
 | Pocket · Enchanter's Satchel | 40% | 4s | T3 |  | text | english.json#synth_pulse_t3_desc +2 |
-| Rem · Pillow Toss | 35% |  | T2 |  | text | english.json#ability_familiar_ability02_t2_desc +1 |
+| Rem · Pillow Toss | 35% | 3s | T2 |  | text | english.json#ability_familiar_ability02_t2_desc +2 |
 | Rusted Barrel (item) | 32% | 5s | base |  | text | english.json#upgrade_withering_whip_desc +2 |
 | Sinclair · Vexing Bolt | 25% | 5s | T1 |  | text | english.json#ability_magician_magicbolt_t1_desc +2 |
 | Solomon · Rook Battery | 25% | 5s | T1 | on hit | text | english.json#ability_chessmaster_forkpiece_t1_desc +2 |
@@ -945,7 +946,7 @@ Applied by (11, all on enemies):
 |---|---|---|---|---|---|---|
 | Crippling Headshot (item) | 40% | 12s | base | headshot | text | english.json#upgrade_banshee_slugs_headshots_desc +2 |
 | Decay (item) | 55% | 12s | base | on target | file | item-data.json#upgrade_rupture.HealAmpReceivePenaltyPercent +2 |
-| Drifter · Stalker's Mark | 40% |  | T3 |  | text | english.json#drifter_shadow_mark_t3_desc +1 |
+| Drifter · Stalker's Mark | 40% | 5s | T3 |  | text | english.json#drifter_shadow_mark_t3_desc +2 |
 | Healbane (item) | 35% | 8s | base | spirit damage | text | english.json#upgrade_healbane_desc +2 |
 | Infernus · Napalm | 33% | 8s | T3 | coated targets | text | english.json#ability_incendiary_projectile_t3_desc +2 |
 | Inhibitor (item) | 40% | 5s | base | bullet buildup | text | english.json#upgrade_inhibitor_desc +2 |
@@ -1052,7 +1053,7 @@ Applied by (82, all on enemies):
 | Colossus (item) | 24% | 7s | base | within 14m of caster | text | english.json#upgrade_colossus_desc +2 |
 | Deadman Danny · Strix Salvo | 40% | 1.5s | base | fades after charged shot consumes mark | text | english.json#ability_deadpack_chargeblast_desc +2 |
 | Dynamo · Kinetic Pulse | 24% | 4s | T2 | on hit | text | english.json#citadel_ability_stomp_t2_desc +2 |
-| Graves · Borrowed Decree |  |  | base | innate ghoul explosion | text | english.json#ability_necro_gravestone_desc_1 |
+| Graves · Borrowed Decree | 64% | 1.25s | base | innate ghoul explosion | text | english.json#ability_necro_gravestone_desc_1 +2 |
 | Graves · Jar of Dead | 24% | 1s | T2 | on hit | text | english.json#ability_necro_hauntingskull_t2_desc +2 |
 | Grey Talon · Rain of Arrows | 24% | 1.5s | T1 | airborne weapon damage | text | english.json#ability_power_jump_t1_desc +2 |
 | Grey Talon · Spirit Snare | 24% |  | base | trap triggers | text | english.json#ability_immobilize_trap_desc +1 |
@@ -1077,7 +1078,7 @@ Applied by (82, all on enemies):
 | Mirage · Djinn's Mark | 48% | 0.8s | T1 | fading on proc | text | english.json#mirage_sand_phantom_t1_desc +2 |
 | Mirage · Dust Devil | 24% | 3s | base |  | text | english.json#mirage_tornado_desc +2 |
 | Mo & Krill · Burrow | 8% | 0.3s | base | emerging | text | english.json#ability_burrow_desc +2 |
-| Mo & Krill · Sand Blast | 28% |  | T2 |  | text | english.json#ability_throw_sand_t2_desc +1 |
+| Mo & Krill · Sand Blast | 28% | 2.5s | T2 |  | text | english.json#ability_throw_sand_t2_desc +2 |
 | Mystic Reverb (item) | 32% |  | base | imbued ability hit | text | english.json#upgrade_tech_bleed_desc +1 |
 | Mystic Slow (item) | 24% | 2s | base | spirit damage | text | english.json#upgrade_magic_slow_desc +2 |
 | Nurse Harrow · Lurking Terrors | 30% |  | base |  | file | ability-cards.json#hero_nurse.4.Info1 +1 |
@@ -1089,7 +1090,7 @@ Applied by (82, all on enemies):
 | Pocket · Enchanter's Satchel | 32% | 4s | T3 |  | text | english.json#synth_pulse_t3_desc +2 |
 | Point Blank (item) | 20% | 2.5s | base | bullet hits within 15m | text | english.json#upgrade_close_quarter_combat_desc +2 |
 | Rat King · Rule, Ratannia! | 40% |  | base | banner slam | text | english.json#ability_ratking_standard_bearer_slam_desc +1 |
-| Rat King · Scrap Grenade | 40% |  | base | final detonation | text | english.json#ability_ratking_scrap_grenade_big_explosion_desc +1 |
+| Rat King · Scrap Grenade | 40% | 4s | base | final detonation | text | english.json#ability_ratking_scrap_grenade_big_explosion_desc +2 |
 | Rat King · Scrap Grenade | 20% | 4s | base | regular detonation | text | english.json#ability_ratking_scrap_grenade_desc +2 |
 | Rem · Naptime | 20% |  | base | in gaze | text | english.json#ability_familiar_ability01_desc +1 |
 | Rem · Pillow Toss | 36% | 3s | base | fading | file | ability-cards.json#hero_familiar.1.Info1 +2 |
@@ -1126,9 +1127,8 @@ Answered by:
 |---|---|---|---|---|
 | blocker | confirmed | Magic Carpet | all · active; 12s; while flying, ends on any action | english.json#upgrade_magic_carpet_desc +1 |
 | blocker | confirmed | Rat King · Rule, Ratannia! | all · near banner | english.json#ability_ratking_standard_bearer_desc |
-| blocker | confirmed (wiki) | Metal Skin | Haze · Fixation (blocks the bullet damage, including Fixation's bonus) | Metal_Skin#Notes |
 | blocker | inferred | Unstoppable | all · active; 5.5s; Unstoppable state mask includes SlowImmune | english.json#upgrade_unstoppable_desc +2 |
-| blocker | gets through (wiki) | Metal Skin | Haze · Fixation (stacks still build and the T1 spirit damage still lands); Mirage · Djinn's Mark (on-hit marks still apply); Slowing Bullets (bullet build-ups and on-hit effects still apply) | Metal_Skin#Notes |
+| blocker | gets through (wiki) | Metal Skin | Mirage · Djinn's Mark (on-hit marks still apply); Slowing Bullets (bullet build-ups and on-hit effects still apply) | Metal_Skin#Notes |
 | reducer | confirmed | Enduring Speed | all · passive; 25%; enemy movement penalties | english.json#upgrade_cardio_calibrator_desc +1 |
 | reducer | confirmed | Fleetfoot | all · active; 40%; 5s | english.json#upgrade_fleetfoot_boots_active_desc +2 |
 | reducer | confirmed | Infernus · Flame Dash | all · 50%; 3s; during dash | english.json#ability_flame_dash_desc +2 |
@@ -1148,14 +1148,13 @@ Applied by (1, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Infernus · Afterburn | 35% |  | T2 | burning | text | english.json#ability_afterburn_t2_desc +1 |
+| Infernus · Afterburn | 35% | 3s | T2 | burning | text | english.json#ability_afterburn_t2_desc +2 |
 
 Answered by:
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | confirmed (wiki) | Unstoppable | Infernus · Afterburn (suppresses the burn's spirit damage reduction while active) | Infernus#Abilities, Afterburn |
-| reducer | confirmed (wiki) | Debuff Reducer | Infernus · Afterburn (debuff resist shortens the burn, not the build-up) | Infernus#Abilities, Afterburn |
 | remover | confirmed (wiki) | Dispel Magic | Infernus · Afterburn | Dispel_Magic#Hero abilities removed by Dispel Magic |
 | remover | by rule | all [debuff cleanses](#general-rules) | covered sources |  |
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
@@ -1202,7 +1201,7 @@ Applied by (18, all on enemies):
 | Seven · Power Surge | 15% |  | T3 |  | text | english.json#ability_power_surge_t3_desc +1 |
 | Shiv · Slice and Dice | 6% | 14s | base | stacking on hit | text | english.json#citadel_ability_shiv_dash_desc +2 |
 | Solomon · Setup Bishop | 5% | 10s | T3 | per impact, stacks five times | text | english.json#ability_chessmaster_throwbishop_t3_desc +2 |
-| Spirit Rend (item) | 8% |  | base | bullet hit | text | english.json#upgrade_spellslinger_headshots_part1_desc +1 |
+| Spirit Rend (item) | 8% | 8s | base | bullet hit | text | english.json#upgrade_spellslinger_headshots_part1_desc +2 |
 | Spirit Rend (item) | 7% | 8s | base | per additional headshot stack, up to 4 | text | english.json#upgrade_spellslinger_headshots_part2_desc +2 |
 | Spirit Sap (item) | 9% | 12s | base |  | text | english.json#upgrade_spirit_sap_desc +2 |
 | Spirit Shredder (item) | 8% | 8s | base | bullet hit | text | english.json#upgrade_tech_defense_shredders_desc +2 |
@@ -1248,7 +1247,7 @@ Applied by (1, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Drifter · Eternal Night |  | 6.5s | base | nearby enemy heroes | text | english.json#drifter_darkness_desc +1 |
+| Drifter · Eternal Night | 15 m | 6.5s | base | nearby enemy heroes; vision limited to this distance | text | english.json#drifter_darkness_desc +2 |
 
 Answered by:
 
@@ -1266,7 +1265,7 @@ Applied by (2, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Graves · Essence Theft |  |  | base | weapon damage stolen over time | text | english.json#ability_necro_fear_desc |
+| Graves · Essence Theft | 25 weapon damage |  | base | maximum weapon damage stolen per target, over time | text | english.json#ability_necro_fear_desc +1 |
 | Warden · Alchemical Flask | 30% | 7s | base |  | text | english.json#ability_warden_crowd_control_desc +2 |
 
 Answered by:
@@ -1431,7 +1430,6 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | confirmed | Apollo · Riposte | all · 0.3s; ability damage while deflecting; bullets are reflected | english.json#ability_fencer_riposte_desc +1 |
-| blocker | confirmed (wiki) | Metal Skin | Haze · Fixation (blocks the bullet damage, including Fixation's bonus) | Metal_Skin#Notes |
 | blocker | confirmed (wiki) | Plated Armor | Celeste · Light Eater (its on-hit prevention stops the bonus spirit damage) | Celeste#Abilities |
 | blocker | gets through (wiki) | Metal Skin | Haze · Fixation (stacks still build and the T1 spirit damage still lands) | Metal_Skin#Notes |
 | reducer | confirmed | Arctic Blast | all · innate; 10% | item-cards.json#upgrade_arctic_blast.Info1 |
@@ -2128,6 +2126,7 @@ Answered by (what an opponent can do about it):
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
+| blocker | gets through (wiki) | Metal Skin | Paradox · Kinetic Carbine (spirit damage, not bullets) | Metal_Skin#Notes |
 | remover | by rule | all [buff strips](#general-rules) | covered sources |  |
 | reducer | by rule | all [buff-duration reducers](#general-rules) | covered sources |  |
 
@@ -2156,6 +2155,7 @@ Answered by (what an opponent can do about it):
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
+| blocker | confirmed (wiki) | Metal Skin | Haze · Fixation (blocks the bullet damage, including Fixation's bonus; gets through (wiki): stacks still build and the T1 spirit damage still lands) | Metal_Skin#Notes |
 | remover | by rule | all [buff strips](#general-rules) | covered sources |  |
 | reducer | by rule | all [buff-duration reducers](#general-rules) | covered sources |  |
 
@@ -2209,8 +2209,8 @@ Applied by (14):
 | Leech (item) | self | 30% |  | base |  | file | item-cards.json#upgrade_damage_recycler.Info1 |
 | Mystic Reverb (item) | self | 8% |  | base |  | file | item-cards.json#upgrade_mystic_reverb.Info1 |
 | Spirit Lifesteal (item) | self | 15% |  | base |  | file | item-cards.json#upgrade_health_stealing_magic.Info1 |
-| Spirit Rend (item) | ally | 10% |  | base | against the enemy the holder shot | text | english.json#upgrade_spellslinger_headshots_part1_desc +1 |
-| Spirit Rend (item) | self | 10% |  | base | against the enemy the holder shot | text | english.json#upgrade_spellslinger_headshots_part1_desc +1 |
+| Spirit Rend (item) | ally | 10% | 8s | base | against the enemy the holder shot | text | english.json#upgrade_spellslinger_headshots_part1_desc +2 |
+| Spirit Rend (item) | self | 10% | 8s | base | against the enemy the holder shot | text | english.json#upgrade_spellslinger_headshots_part1_desc +2 |
 | Spirit Shredder (item) | ally | 10% | 8s | base | against the enemy the holder shot | text | english.json#upgrade_tech_defense_shredders_desc +2 |
 | Spirit Shredder (item) | self | 10% | 8s | base | against the enemy the holder shot | text | english.json#upgrade_tech_defense_shredders_desc +2 |
 | Spiritual Overflow (item) | self | 15% |  | base |  | file | item-cards.json#upgrade_tech_overflow.Info1 |

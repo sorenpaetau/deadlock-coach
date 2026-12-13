@@ -396,6 +396,7 @@
     "confirmed": [
       {
         "o": "ability:abrams_siphon_life",
+        "effect": "effect:periodic_damage",
         "note": "one damage tick",
         "tag": "wiki",
         "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
@@ -551,6 +552,7 @@
       },
       {
         "o": "ability:infernus_flame_dash",
+        "effect": "effect:periodic_damage",
         "note": "including the short lingering burn",
         "tag": "wiki",
         "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
@@ -937,6 +939,7 @@
       },
       {
         "o": "item:siphon_bullets",
+        "effect": "effect:max_health_steal",
         "note": "the attacker keeps the health it gained",
         "tag": "wiki",
         "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
@@ -1206,6 +1209,7 @@
     "confirmed": [
       {
         "o": "ability:infernus_afterburn",
+        "effect": "effect:spirit_damage_reduction",
         "at_tier": 2,
         "note": "suppresses the burn's spirit damage reduction while active",
         "tag": "wiki",
@@ -1213,6 +1217,7 @@
       },
       {
         "o": "item:silencer",
+        "effect": "effect:damage_reduction",
         "note": "suppresses its spirit damage reduction while active",
         "tag": "wiki",
         "src": "deadlock.wiki/Infernus#Abilities, Afterburn"
@@ -1246,6 +1251,7 @@
     "confirmed": [
       {
         "o": "ability:infernus_afterburn",
+        "effect": "effect:damage_over_time",
         "note": "debuff resist shortens the burn, not the build-up",
         "tag": "wiki",
         "src": "deadlock.wiki/Infernus#Abilities, Afterburn"

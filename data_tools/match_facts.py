@@ -361,54 +361,42 @@ for e in ENEMIES:
 
 # ---------------------------------------------------------------- counter-item check
 # Effects and their answers come from ontology/structured/ through its query.py interface (effects_table,
-# answers_for_hero, answers_for_effect, hero_card). Only debuffs and crowd control on enemies are checked.
+# answers_for_hero_rows, answers_for_effect_rows, slots). Only debuffs and crowd control on enemies are checked.
 sys.path.insert(0, ROOT)
 from ontology.structured import query as Q  # noqa: E402
 Q.load(A.structured)
-Q_ITEMS = sorted((e["name"] for e in Q.entities.values() if e["type"] == "item"), key=len, reverse=True)
 Q_KIND = {e["name"].lower(): e["props"]["kind"] for e in Q.entities.values() if e["type"] == "effect"}
-MODE_RE = re.compile(r"^\s*(" + "|".join(re.escape(m) for m in sorted(Q.MODES, key=len, reverse=True)) + r") · (.*)$")
 MODE_RANK = {m: i for i, m in enumerate(Q.MODES)}
-VERB = {"does": "does not block", "does_not_block": "does not block"}
 
-def parse_answer(line):
-    """A query.py answer line -> [(mode, verb, item)]; non-item answers give []."""
-    m = MODE_RE.match(line)
-    if not m:
+def answer(row):
+    """A query.py answer row -> [(mode, verb, item)]; non-item answers and counter-stat links give []."""
+    if row["answer_kind"] != "item" or row["predicate"] == "applies":
         return []
-    mode, rest = m.groups()
-    if rest.startswith("shorter duration (debuff resist): "):
-        return [(mode, "shortens", re.sub(r" [\d.]+%$", "", x)) for x in rest.split(": ", 1)[1].split(", ")]
-    for n in Q_ITEMS:
-        if rest.startswith(n + " "):
-            verb = re.match(r"(?:T\d )?(?:(?:active|passive|innate) )?(\w+)", rest[len(n) + 1:]).group(1)
-            verb = VERB.get(verb, verb)
-            if mode == "by rule" and verb == "reduces":
-                verb = "shortens"        # debuff-resist rule: shorter duration
-            return [] if verb == "applies" else [(mode, verb, n)]
-    return []
+    verb = "does not block" if row["predicate"] == "does_not_block" else row["predicate"]
+    if row["rule"] and verb == "reduces":
+        verb = "shortens"        # debuff-resist rule: shorter duration
+    return [(row["how"], verb, row["answer"])]
 
 def hero_answers(hero):
-    """{(ability, tier, effect): [(mode, verb, item)]} from answers_for_hero, and the ultimate's name."""
-    out, key = {}, None
-    head = re.compile(r"^(.+?) (\d|ult) / (.+?) · (?:T(\d) )?(.+?) → enemy")
-    for line in Q.answers_for_hero(hero).splitlines()[1:]:
-        m = head.match(line)
-        if m:
-            key = (m.group(3), int(m.group(4) or 0), m.group(5))
-            out.setdefault(key, [])
-        elif key is not None:
-            out[key] += parse_answer(line)
-    ult = next((l.split(" ", 1)[1].split(" (")[0] for l in Q.hero_card(hero, compact=True).splitlines()
-                if l.startswith("ult ")), None)
+    """{(ability, tier, effect): [(mode, verb, item)]} from answers_for_hero_rows, and the ultimate's name."""
+    out = {}
+    for row in Q.answers_for_hero_rows(hero):
+        if row["fact_target"] != "enemy":
+            continue
+        out.setdefault((row["ability"], row["fact_tier"], row["fact_effect"]), [])
+        if row["how"] != Q.NO_SHOP:
+            out[row["ability"], row["fact_tier"], row["fact_effect"]] += answer(row)
+    hid = next(e for e, x in Q.entities.items() if x["type"] == "hero" and x["name"] == hero)
+    ult = next((Q.entities[s["o"]]["name"] for s in Q.slots.values()
+                if s["s"] == hid and s["q"]["is_ultimate"]), None)
     return out, ult
 
 w("## Counter-item check (facts only)\n")
 w("Effect sources: debuffs and crowd control on enemies in `ontology/structured/` (`query.effects_table()`, "
   "the same rows as `ontology/mechanics/effects.md`) applied by one of the six enemy heroes (hero abilities, "
   "any tier, whether or not the upgrade was taken) or by an item an enemy bought (with the first purchase "
-  "time). Answers: shop items that block, remove, reduce or shorten it, from `query.answers_for_hero()` / "
-  "`answers_for_effect()`, with the strongest evidence mode over the sources (confirmed, confirmed (wiki), "
+  "time). Answers: shop items that block, remove, reduce or shorten it, from `query.answers_for_hero_rows()` / "
+  "`answers_for_effect_rows()`, with the strongest evidence mode over the sources (confirmed, confirmed (wiki), "
   "by rule, inferred) and '(not all sources)' when an item answers only some of them; rules that exclude "
   "ultimates are already left out for ultimate sources. 'does not block (wiki)' / 'not removed (wiki)' are "
   f"wiki exceptions. Last column: which listed items {HN[FS]} bought, first purchase time.\n")
@@ -433,7 +421,7 @@ for r in Q.effects_table():
     elif not r["ability"]:
         for (nm, h), t in sorted(enemy_item_first.items(), key=lambda x: x[1]):
             if nm == r["source"]:
-                ans = [a for line in Q.answers_for_effect(eff, nm).splitlines() for a in parse_answer(line)]
+                ans = [a for row in Q.answers_for_effect_rows(eff, nm) for a in answer(row)]
                 found[eff].append((f"{h}: {nm} item (bought {mmss(t)})", ans))
 focus_first = {}
 for b in shop_buys(F):
@@ -448,11 +436,8 @@ for eff, srcs in found.items():
             seen.append(s)
     best, hits = {}, defaultdict(set)   # (verb, item) -> best mode; (verb, item) -> sources answered
     for desc, ans in seen:
-        # A wiki row naming an ability (Metal Skin blocks Fixation's bullet damage) is returned for every
-        # effect of that ability; when the wiki also says the same item does not block this source, drop the
-        # positive line for this source.
-        through = {item for mode, verb, item in ans if verb == "does not block"}
-        ans = [a for a in ans if not (a[1] == "blocks" and a[2] in through)]
+        # Wiki rows naming an ability are scoped to one effect in query.py (Metal Skin blocks Fixation's bullet
+        # bonus, not its slow), so no filtering is needed here.
         for mode, verb, item in ans:
             if mode == "not removed (wiki)":
                 verb = "removes (not removed, wiki)"

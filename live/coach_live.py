@@ -259,41 +259,32 @@ def ability_extras(full, hero):
 # own answer list is checked, and a member it lacks is named ("debuff set minus X").
 DEBUFF_SET = (("Dispel Magic", "removes"), ("Divine Barrier", "removes"), ("Cheat Death", "removes"),
               ("Counterspell", "blocks"), ("Unstoppable", "blocks"))
-VERBS = ("does_not_block", "does_not_remove", "blocks", "removes", "reduces")
 MODE_TAG = {"confirmed": "", "confirmed (wiki)": "wiki", "by rule": "rule", "inferred": "inferred",
             "gets through (wiki)": "wiki: gets through", "not removed (wiki)": "wiki: not removed"}
 
 
-def parse_answers(text, hero):
-    """answers_for_hero text -> ({(ability, effect line): [answer dict]}, legend facts)."""
-    out, cur, legend = {}, None, {}
-    for ln in text.splitlines():
-        h = re.match(re.escape(hero) + r" (?:\d|ult) / (.+?) · (.+)$", ln)
-        if h:
-            cur = out.setdefault((h.group(1).strip(), h.group(2).strip()), [])
+def parse_answers(rows):
+    """answers_for_hero_rows -> ({(ability, compact effect line): [answer dict]}, legend facts). The rows are
+    data (query.py's public rows API); nothing here parses answer text."""
+    out, legend, resist = {}, {}, []
+    for r in rows:
+        cur = out.setdefault((r["ability"], r["fact"]), [])
+        if r["how"] == "no shop answer":
             continue
-        a = re.match(r"\s+(.+?) · (.+)$", ln)
-        if not (a and cur is not None):
+        if r["group"] == "debuff_resist":
+            if not any(a["kind"] == "debuff_resist" for a in cur):
+                cur.append({"kind": "debuff_resist"})
+            amt = "" if r["magnitude"] is None else f" {r['magnitude']:g}{r['unit'] or ''}"
+            resist.append(f"{r['answer']}{amt}")
             continue
-        mode, rest = a.group(1), a.group(2)
-        if rest.startswith("shorter duration (debuff resist)"):
-            cur.append({"kind": "debuff_resist"})
-            legend["debuff_resist"] = rest.split(":", 1)[1].strip()
-            continue
-        cost = re.search(r"\(holder cost: ([^)]*)\)", rest)
-        rest = re.sub(r"\s*\(holder cost: [^)]*\)", "", rest)
-        note = ""
-        if " — " in rest:
-            rest, note = rest.split(" — ", 1)
-        act = re.search(r"\((active|passive)\)", rest)
-        rest = re.sub(r"\s*\((active|passive)\)", "", rest).strip()
-        m = re.match(r"(.+?) (" + "|".join(VERBS) + r")\b", rest)
-        item, verb = (m.group(1), m.group(2)) if m else (rest, "")
-        ans = {"kind": "item", "item": item, "verb": verb, "mode": mode, "act": act.group(1) if act else "",
-               "cost": bool(cost), "note": note.strip()}
-        if cost and item not in legend:
-            legend.setdefault("costs", {})[item] = cost.group(1)
+        part = r["part"] if r["part"] in ("active", "passive") else ""
+        ans = {"kind": "item", "item": r["answer"], "verb": r["predicate"], "mode": r["how"], "act": part,
+               "cost": bool(r["holder_cost"]), "note": r["note"] or ""}
+        if r["holder_cost"]:
+            legend.setdefault("costs", {}).setdefault(r["answer"], "; ".join(r["holder_cost"]))
         cur.append(ans)
+    if resist:
+        legend["debuff_resist"] = ", ".join(dict.fromkeys(resist))
     return out, legend
 
 
@@ -306,8 +297,6 @@ def render_answers(ans):
     in_set = [p for p in DEBUFF_SET if p in have]
     use_set = len(in_set) >= 3
     bits, seen = [], set()
-    contested = {a["item"] for a in items if a["verb"].startswith("does_not")} & \
-                {a["item"] for a in items if not a["verb"].startswith("does_not")}
     for a in items:
         key = (a["item"], a["verb"])
         if key in seen:
@@ -315,13 +304,9 @@ def render_answers(ans):
         seen.add(key)
         if use_set and key in std and a["mode"] == "by rule" and not a["note"]:
             continue
-        if a["item"] in contested and not a["verb"].startswith("does_not"):
-            continue
+        # A wiki row with two halves (Metal Skin blocks Fixation's bullet bonus; the stacks still land) is one
+        # answer whose note carries the second half (query.py scopes wiki rows to one effect).
         verb = a["verb"].replace("does_not_", "does not ").replace("_", " ")
-        if a["item"] in contested:
-            bits.append(f"{a['item']}: wiki rows disagree (one says it {a['verb'].replace('does_not_', '')}s this, "
-                        f"one says it gets through)")
-            continue
         tags = [t for t in (a["act"] if not (use_set and key in std) else "", MODE_TAG.get(a["mode"], a["mode"]),
                             a["note"], "holder cost" if a["cost"] and a["item"] != "Cheat Death" else "") if t]
         bits.append(f"{a['item']} {verb}" + (f" ({', '.join(tags)})" if tags else ""))
@@ -337,7 +322,7 @@ def enemy_card(q, hero, sheet_text, legend):
     """Compact structured card + damage numbers + upgrade lines, each enemy-facing effect with its answers."""
     compact = q.hero_card(hero, compact=True).splitlines()
     extras = ability_extras(q.hero_card(hero), hero)
-    answers, leg = parse_answers(q.answers_for_hero(hero), hero)
+    answers, leg = parse_answers(q.answers_for_hero_rows(hero))
     for k, v in leg.items():
         if k == "costs":
             legend.setdefault("costs", {}).update(v)
@@ -354,7 +339,8 @@ def enemy_card(q, hero, sheet_text, legend):
             lines.append("  upgrades: " + "; ".join(ex["up"]))
 
     for ln in compact[1:]:
-        h = re.match(r"(?:\d|ult) (.+?)(?: \((.*)\))?$", ln)
+        # ability line: "n Name (cd ..) — plain-language summary"; the summary is kept on the card
+        h = re.match(r"(?:\d|ult) (.+?)(?: \((.*)\))?$", ln.split(" — ", 1)[0])
         if h and not ln.startswith(" "):
             close(ab)
             ab = h.group(1).strip()
@@ -394,7 +380,7 @@ def legend_text(legend):
 def teammate_line(q, hero, sheet_text, table):
     names = []
     for ln in q.hero_card(hero, compact=True).splitlines()[1:]:
-        h = re.match(r"(\d|ult) (.+?)(?: \(.*\))?$", ln)
+        h = re.match(r"(\d|ult) (.+?)(?: \(.*\))?$", ln.split(" — ", 1)[0])
         if h and not ln.startswith(" "):
             names.append(("ult " if h.group(1) == "ult" else "") + h.group(2))
     lab = re.search(r"\*\*Label: (\w+)\*\*", sheet_section(sheet_text, "damage profile"))
@@ -468,14 +454,14 @@ def enemy_items(q, R):
         except (ValueError, KeyError):
             unknown.append(n)
             continue
-        head = card[0]
-        active = not re.search(r", passive\b", head)
+        head = card[0]                     # "Name (...) — summary of the active", summary only on actives
+        active = not re.search(r", passive\b", head.split(" — ", 1)[0])
         effs = [ln.strip() for ln in card[1:]]
         hits = [x for x in effs if "→ enemy" in x]
         if not (active or hits):
             continue
         shown = effs if active else hits
-        price = re.search(r"T(\d)", head)
+        price = re.search(r"T(\d)", head.split(" — ", 1)[0])
         rank = (0 if active and hits else 1 if hits else 2, -int(price.group(1)) if price else 0, n)
         who = "+".join(sorted(set(owners[n])))
         rows.append((rank, f"- {head} [{who}]: " + ("; ".join(shown) if shown else "no effect lines in the files")))

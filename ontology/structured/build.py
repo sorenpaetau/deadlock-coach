@@ -176,6 +176,49 @@ def upgrade_rows(card, loc, src):
     return rows
 
 
+SUMMARY_CAP = 160
+
+
+def summary(keys, loc, values):
+    """A short plain-language line from in-game description text: markup stripped, `{s:Field}` filled from
+    the entry's own values where they exist, the first sentence (two when the first is short), at most
+    SUMMARY_CAP characters. Returns {"text", "tag": "text", "src"} or None when no key has text."""
+    keys = [k for k in dict.fromkeys(k.lstrip("#") for k in keys if k) if loc.get(k)]
+    if not keys:
+        return None
+
+    def fill(m):
+        value = values.get(m[1])
+        if isinstance(value, dict):
+            value = value.get("Value")
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            return f"{abs(value):g}" if m.string[max(0, m.start() - 1)] in "+-" else f"{value:g}"
+        return value if isinstance(value, str) else m[1]
+
+    parts = []
+    for key in keys:
+        text = re.sub(r"\{s:([^}]+)\}", fill, loc[key])
+        text = re.sub(r"<br\s*/?>", " \n ", text)
+        text = re.sub(r"\{g:citadel_inline_attribute:'([^']+)'\}",
+                      lambda m: loc.get("InlineAttribute_" + m[1], m[1]), text)
+        text = re.sub(r"\{g:citadel_binding:'([^']+)'\}", r"[\1]", text)
+        text = re.sub(r"<[^>]+>", "", text)
+        # A line break ends a sentence; a label line ("Active:") joins the next one.
+        text = re.sub(r"(?<![.!?:])\s*\n", ".", text)
+        parts.append(" ".join(text.replace("\n", " ").split()))
+    text = " ".join(p for p in parts if p)
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text) if s.strip(" .")]
+    if not sentences:
+        return None
+    out = sentences[0]
+    if len(out) < 90 and len(sentences) > 1 and len(out) + 1 + len(sentences[1]) <= SUMMARY_CAP:
+        out += " " + sentences[1]
+    if len(out) > SUMMARY_CAP:
+        out = out[:SUMMARY_CAP - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    used = keys[:1] if len(out.rstrip("…")) <= len(parts[0]) else keys
+    return {"text": out, "tag": "text", "src": " + ".join("localizations/english.json#" + k for k in used)}
+
+
 def tooltip_mentions(card, loc):
     key = card["Key"]
     keys = {k for k in loc if k.startswith(key + "_desc") and not k.endswith("_old")}
@@ -227,6 +270,8 @@ def merge_wiki(path, entities, relations, rules):
             check(row["o"])
         if "effect" in row:
             check(row["effect"])
+            if not row["effect"].startswith("effect:"):
+                raise ValueError(f"{path.name}: effect scope must be an effect id, got {row['effect']}")
         if "rule" in row:
             target = by_id[row["rule"]]
             if target["s"] != row["s"]:
@@ -240,10 +285,17 @@ def merge_wiki(path, entities, relations, rules):
         q = {"target": row.get("target", "self")}
         if row["s"].startswith("ability:"):
             q["at_tier"] = row.get("at_tier", 0)
-        for key in ("magnitude", "unit", "duration_s", "condition", "note"):
+        # `effect`: the one effect of the named ability or item this row is about (absent = all of them).
+        for key in ("effect", "magnitude", "unit", "duration_s", "condition", "note"):
             if key in row:
                 q[key] = row[key]
         relations.append(dict(s=row["s"], p=row["p"], o=row["o"], q=q, tag="wiki", src=row["src"]))
+    # A scope must be an effect the named ability or item is recorded as applying.
+    applied = {(r["s"], r["o"]) for r in relations if r["p"] == "applies" and r["tag"] != "wiki"}
+    for row in data["rows"]:
+        if "effect" in row and not row.get("exception") and "o" in row and not row["o"].startswith("effect:"):
+            if (row["o"], row["effect"]) not in applied:
+                raise ValueError(f"{path.name}: {row['o']} has no recorded application of {row['effect']}")
 
 
 def build(data):
@@ -283,6 +335,11 @@ def build(data):
             props = {HEADERS[k]: v["Value"] for k, v in card["Headers"].items()
                      if k in HEADERS and not v.get("Hidden") and v["Value"] != -1}
             entity(aid, name, props, src)
+            # The tooltip the card shows (its sections' DescKeys), else the ability's `_desc` string.
+            desc = [sec.get("DescKey") for _, sec in sections(card)] or []
+            text = summary([k for k in desc if k] or [key + "_desc"], loc, abilities.get(key, {}))
+            if text:
+                entities[aid]["summary"] = text
             entities[aid]["upgrades"] = upgrade_rows(card, loc, src)
             link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
             mentions[aid] = tooltip_mentions(card, loc)
@@ -337,6 +394,12 @@ def build(data):
                     link(iid, p, "effect:" + effect, csrc + "." + part, target="self",
                          magnitude=number, unit="%", part="innate")
         entity(iid, item["Name"], props, src + " + " + csrc)
+        if item["Activation"] != "Passive":
+            # Items with an active: the active section's tooltip, else the item's `_desc` string.
+            active = [sec.get("DescKey") for _, sec in sections(card) if sec.get("Type") == "Active"]
+            text = summary([k for k in active if k] or [key + "_desc"], loc, item)
+            if text:
+                entities[iid]["summary"] = text
         for component in item.get("Components") or []:
             link("item:" + slug(shop[component]["Name"]), "upgrades_into", iid, src + ".Components")
 

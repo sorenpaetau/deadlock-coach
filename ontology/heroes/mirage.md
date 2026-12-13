@@ -108,7 +108,7 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 
 ## 4. Effects this hero applies
 
-Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
+Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
 - **damage over time** · Fire Scarabs (slot 1): 8 DPS, 5s, base [file ability-data.json#mirage_fire_beetles.DPS +1]
@@ -136,6 +136,7 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -143,7 +144,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **reveal** · Djinn's Mark (slot 3): 6s, base, on map after mark consumed or expired [text english.json#mirage_sand_phantom_passive_desc +1]
-  - gets through (wiki) · Metal Skin does_not_block (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
+  - gets through (wiki) · Metal Skin does_not_block — on-hit marks still apply
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -154,8 +155,9 @@ On enemies:
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
+  - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
-  - gets through (wiki) · Metal Skin does_not_block (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
+  - gets through (wiki) · Metal Skin does_not_block — on-hit marks still apply
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -164,7 +166,7 @@ On enemies:
 - **stun** · Djinn's Mark (slot 3): 0.5s, T3, maximum marks [text english.json#mirage_sand_phantom_t3_desc +1]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
-  - gets through (wiki) · Metal Skin does_not_block (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
+  - gets through (wiki) · Metal Skin does_not_block — on-hit marks still apply
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 

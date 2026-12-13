@@ -359,18 +359,20 @@ const GROUP_ORDER = { enemy: 0, own: 1, def: 2, rule: 3, named: 4, "": 5 };
 const SLOT_HEX = { weapon: "#e8833a", vitality: "#74b84f", spirit: "#a77ee0" };
 const slotCls = s => s ? "slot-" + s[0].toUpperCase() + s.slice(1) : "";
 const tierTxt = t => t ? "T" + t : "base";
+const SIDE_TXT = { enemy: "applied to enemies", own: "applied to self or allies", defended: "defended against" };  // graph_for target_side
 
 function nodeSpec(id) {
   const n = GV.nodes[id], s = { id, label: n.label, sub: "", color: "#c8bb9f", icon: n.icon || null, rx: 3, rule: false, group: n.group || "" };
   if (n.type === "item") {
-    const p = n.props || {};
-    s.color = SLOT_HEX[p.slot] || "#c8bb9f";
-    s.sub = [p.slot, p.tier ? "T" + p.tier : "", p.cost ? p.cost.toLocaleString() + " souls" : ""].filter(Boolean).join(" · ");
+    const p = n.props || {}, slot = n.slot || p.slot;  // graph_for node field slot
+    s.color = SLOT_HEX[slot] || "#c8bb9f";
+    s.sub = [slot, p.tier ? "T" + p.tier : "", p.cost ? p.cost.toLocaleString() + " souls" : ""].filter(Boolean).join(" · ");
   } else if (n.type === "ability") {
     s.color = "#8fb0c4"; s.sub = `${n.hero_name} · ${n.ultimate ? "ultimate" : "ability " + n.slot}`;
   } else if (n.type === "effect") {
     const g = GROUP[n.group] || GROUP.enemy;
-    s.color = g.color; s.rx = g.rx; s.sub = (n.props || {}).kind ? n.props.kind.replace("_", " ") : "";
+    s.color = g.color; s.rx = g.rx; const ek = n.effect_kind || (n.props || {}).kind;  // graph_for node field effect_kind
+    s.sub = ek ? ek.replace("_", " ") : "";
   } else if (n.type === "rule") {
     s.color = GROUP.rule.color; s.rule = true; s.label = n.label;
     s.sub = `rule · ${n.confirmed.length} wiki-confirmed` + (n.exceptions.length ? ` · ${n.exceptions.length} exception${n.exceptions.length > 1 ? "s" : ""}` : "");
@@ -524,7 +526,7 @@ function drawBand(band, key) {
 function legendHtml(v) {
   const ps = new Set(), styles = new Set(), groups = new Set(), types = new Set();
   v.bands.forEach(b => b.edges.forEach(e => { ps.add(e.p); styles.add(e.style); }));
-  Object.values(v.nodes).forEach(n => { types.add(n.type === "item" ? "item:" + ((n.props || {}).slot || "") : n.type); if (n.type === "effect") groups.add(n.group); });
+  Object.values(v.nodes).forEach(n => { types.add(n.type === "item" ? "item:" + (n.slot || (n.props || {}).slot || "") : (n.kind || n.type)); if (n.type === "effect") groups.add(n.group); });
   const line = (k) => `<span><svg width="38" height="10"><line x1="1" y1="5" x2="37" y2="5" stroke="#efe4cc" stroke-width="${STYLE[k].w}" stroke-dasharray="${STYLE[k].dash}" stroke-linecap="round"/></svg>${esc(STYLE[k].label)}</span>`;
   const box = (color, label, rx, dash) => `<span><svg width="22" height="14"><rect x="1" y="1" width="20" height="12" rx="${rx || 2}" fill="#19130d" stroke="${color}" stroke-width="1.6" ${dash ? 'stroke-dasharray="4 2"' : ""}/></svg>${esc(label)}</span>`;
   const nodeKeys = [];
@@ -656,13 +658,14 @@ function showNode(id) {
   if (!n) return;
   let head = "", body = "";
   if (n.type === "item") {
-    head = `<div class="kind">Item</div><h3 class="${slotCls(n.props.slot)}">${esc(n.label)}</h3>`;
+    head = `<div class="kind">Item</div><h3 class="${slotCls(n.slot || (n.props || {}).slot)}">${esc(n.label)}</h3>`;
   } else if (n.type === "ability") {
     head = `<div class="kind">Ability · ${nodeLink(n.hero)}</div><h3>${esc(n.label)}</h3><div class="note">${n.ultimate ? "Ultimate" : "Ability " + esc(n.slot)}</div>`;
     body = (n.upgrades || []).map(u => `<div class="fact"><b>T${esc(u.tier)} upgrade</b> ${esc(u.text || "")}
       ${(u.changes || []).length ? `<div class="note">${u.changes.map(c => `${esc(c.label || c.field)} ${c.delta > 0 ? "+" : ""}${esc(c.delta)}${esc(c.unit || "")}`).join(" · ")}</div>` : ""}${srcHtml(u.src)}</div>`).join("");
   } else if (n.type === "effect") {
-    head = `<div class="kind">Effect · ${esc((n.props || {}).kind || "")} · ${esc((GROUP[n.group] || {}).cap || "")}</div><h3>${esc(n.label)}</h3>`;
+    head = `<div class="kind">Effect · ${esc(n.effect_kind || (n.props || {}).kind || "")} · ${esc((GROUP[n.group] || {}).cap || "")}</div><h3>${esc(n.label)}</h3>` +
+      ((n.target_side || []).length ? `<div class="note">in this graph: ${esc(n.target_side.map(x => SIDE_TXT[x] || x).join(", "))}</div>` : "");
   } else if (n.type === "hero") {
     head = `<div class="kind">Hero</div><h3>${esc(n.label)}</h3>` + (n.sheet ? `<div class="note">page: <a href="${readerHref(n.sheet)}">fact sheet</a></div>` : "");
   } else if (n.type === "rule") {

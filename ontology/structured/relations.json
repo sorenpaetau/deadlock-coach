@@ -14968,10 +14968,11 @@
       "target": "enemy",
       "at_tier": 1,
       "magnitude": 8,
-      "unit": "%"
+      "unit": "%",
+      "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#drifter_shadow_mark_t1_desc + json/ability-cards.json#hero_drifter.2.Upgrades.0.BulletResistReduction"
+    "src": "localizations/english.json#drifter_shadow_mark_t1_desc + json/ability-cards.json#hero_drifter.2.Upgrades.0.BulletResistReduction + json/ability-data.json#drifter_shadow_mark.AbilityDuration"
   },
   {
     "s": "ability:drifter_stalker_s_mark",
@@ -14981,10 +14982,11 @@
       "target": "enemy",
       "at_tier": 3,
       "magnitude": 40,
-      "unit": "%"
+      "unit": "%",
+      "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades.2.HealAmpReceivePenaltyPercent"
+    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades.2.HealAmpReceivePenaltyPercent + json/ability-data.json#drifter_shadow_mark.AbilityDuration"
   },
   {
     "s": "ability:drifter_bloodscent",
@@ -15049,11 +15051,13 @@
     "q": {
       "target": "enemy",
       "at_tier": 0,
+      "magnitude": 15,
+      "unit": "m",
       "duration_s": 6.5,
-      "condition": "nearby enemy heroes"
+      "condition": "nearby enemy heroes; vision limited to this distance"
     },
     "tag": "text",
-    "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.AbilityDuration"
+    "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.SmallVisionDistance + json/ability-data.json#drifter_darkness.AbilityDuration"
   },
   {
     "s": "ability:drifter_eternal_night",
@@ -15271,10 +15275,12 @@
     "q": {
       "target": "enemy",
       "at_tier": 0,
-      "condition": "weapon damage stolen over time"
+      "magnitude": 25,
+      "unit": "weapon damage",
+      "condition": "maximum weapon damage stolen per target, over time"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_necro_fear_desc"
+    "src": "localizations/english.json#ability_necro_fear_desc + json/ability-data.json#ability_necro_fear.MaxStolenAttackDamage"
   },
   {
     "s": "ability:graves_borrowed_decree",
@@ -15283,10 +15289,13 @@
     "q": {
       "target": "enemy",
       "at_tier": 0,
+      "magnitude": 64,
+      "unit": "%",
+      "duration_s": 1.25,
       "condition": "innate ghoul explosion"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_necro_gravestone_desc_1"
+    "src": "localizations/english.json#ability_necro_gravestone_desc_1 + json/ability-data.json#ability_necro_gravestone.SlowPercent + json/ability-data.json#ability_necro_gravestone.SlowDuration"
   },
   {
     "s": "ability:grey_talon_charged_shot",
@@ -15916,10 +15925,11 @@
       "at_tier": 2,
       "magnitude": 35,
       "unit": "%",
+      "duration_s": 3,
       "condition": "burning"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades.1.OutgoingTechDamagePercent"
+    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades.1.OutgoingTechDamagePercent + json/ability-data.json#ability_afterburn.BurnDurationBase"
   },
   {
     "s": "ability:infernus_concussive_combustion",
@@ -16210,10 +16220,11 @@
     "q": {
       "target": "enemy",
       "at_tier": 2,
+      "duration_s": 4,
       "condition": "grenade debuff"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ice_grenade_t2_desc"
+    "src": "localizations/english.json#ability_ice_grenade_t2_desc + json/ability-data.json#ability_ice_grenade.SlowDuration"
   },
   {
     "s": "ability:kelvin_ice_path",
@@ -17179,10 +17190,11 @@
       "target": "enemy",
       "at_tier": 2,
       "magnitude": 28,
-      "unit": "%"
+      "unit": "%",
+      "duration_s": 2.5
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades.1.SlowPercent"
+    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades.1.SlowPercent + json/ability-data.json#ability_throw_sand.AbilityDuration"
   },
   {
     "s": "ability:mo_krill_sand_blast",
@@ -17192,10 +17204,11 @@
       "target": "enemy",
       "at_tier": 2,
       "magnitude": 28,
-      "unit": "%"
+      "unit": "%",
+      "duration_s": 2.5
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades.1.GroundDashReductionPercent"
+    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades.1.GroundDashReductionPercent + json/ability-data.json#ability_throw_sand.AbilityDuration"
   },
   {
     "s": "ability:mo_krill_combo",
@@ -17860,10 +17873,11 @@
       "at_tier": 0,
       "magnitude": 40,
       "unit": "%",
+      "duration_s": 4,
       "condition": "final detonation"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ratking_scrap_grenade_big_explosion_desc + json/ability-data.json#ability_ratking_scrap_grenade.BigExplosionSlowPercent"
+    "src": "localizations/english.json#ability_ratking_scrap_grenade_big_explosion_desc + json/ability-data.json#ability_ratking_scrap_grenade.BigExplosionSlowPercent + json/ability-data.json#ability_ratking_scrap_grenade.SlowDuration"
   },
   {
     "s": "ability:rat_king_rat_swarm",
@@ -17889,10 +17903,11 @@
       "at_tier": 0,
       "magnitude": 8,
       "unit": "spirit damage per bite",
+      "duration_s": 4,
       "condition": "per bite of each attached rat, dash shakes one off"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ratking_ratnibble_desc + json/ability-data.json#ability_ratking_ratnibble.DamagePerBite"
+    "src": "localizations/english.json#ability_ratking_ratnibble_desc + json/ability-data.json#ability_ratking_ratnibble.DamagePerBite + json/ability-data.json#ability_ratking_ratnibble.DebuffDuration"
   },
   {
     "s": "ability:rat_king_royal_pestments",
@@ -18149,10 +18164,11 @@
       "target": "enemy",
       "at_tier": 2,
       "magnitude": 35,
-      "unit": "%"
+      "unit": "%",
+      "duration_s": 3.0
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_familiar_ability02_t2_desc + json/ability-cards.json#hero_familiar.1.Upgrades.1.FireRateSlow"
+    "src": "localizations/english.json#ability_familiar_ability02_t2_desc + json/ability-cards.json#hero_familiar.1.Upgrades.1.FireRateSlow + json/ability-data.json#ability_familiar_ability02.EffectDuration"
   },
   {
     "s": "ability:rem_tag_along",
@@ -19915,10 +19931,11 @@
       "at_tier": 2,
       "magnitude": 8,
       "unit": "%",
+      "duration_s": 10,
       "condition": "initial hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades.1.BulletResistReduction"
+    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades.1.BulletResistReduction + json/ability-data.json#ability_viper_debuffdagger.StackDuration"
   },
   {
     "s": "ability:vyper_screwjab_dagger",
@@ -19929,10 +19946,11 @@
       "at_tier": 2,
       "magnitude": 6,
       "unit": "%",
+      "duration_s": 10,
       "condition": "per stack"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades.1.BulletResistReductionPerStack"
+    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades.1.BulletResistReductionPerStack + json/ability-data.json#ability_viper_debuffdagger.StackDuration"
   },
   {
     "s": "ability:vyper_lethal_venom",
@@ -22397,11 +22415,12 @@
       "target": "enemy",
       "part": "passive",
       "condition": "bullet hit",
+      "duration_s": 8,
       "magnitude": 8,
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.TechArmorDamageReduction"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.TechArmorDamageReduction + json/item-data.json#upgrade_spellslinger_headshots.DebuffDuration"
   },
   {
     "s": "item:spirit_rend",
@@ -22411,11 +22430,12 @@
       "target": "self",
       "part": "passive",
       "condition": "against the enemy the holder shot",
+      "duration_s": 8,
       "magnitude": 10,
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.AbilityLifestealPercentHero"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.AbilityLifestealPercentHero + json/item-data.json#upgrade_spellslinger_headshots.DebuffDuration"
   },
   {
     "s": "item:spirit_rend",
@@ -22425,11 +22445,12 @@
       "target": "ally",
       "part": "passive",
       "condition": "against the enemy the holder shot",
+      "duration_s": 8,
       "magnitude": 10,
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.AbilityLifestealPercentHero"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.AbilityLifestealPercentHero + json/item-data.json#upgrade_spellslinger_headshots.DebuffDuration"
   },
   {
     "s": "item:spirit_rend",
@@ -24055,6 +24076,7 @@
     "o": "ability:haze_fixation",
     "q": {
       "target": "self",
+      "effect": "effect:outgoing_damage_amp",
       "note": "blocks the bullet damage, including Fixation's bonus"
     },
     "tag": "wiki",
@@ -24066,6 +24088,7 @@
     "o": "ability:haze_fixation",
     "q": {
       "target": "self",
+      "effect": "effect:spirit_damage",
       "note": "stacks still build and the T1 spirit damage still lands"
     },
     "tag": "wiki",
@@ -24189,6 +24212,7 @@
     "o": "item:healbane",
     "q": {
       "target": "self",
+      "effect": "effect:healing_reduction",
       "note": "several players' Healbane stacks with diminishing returns; other same-source anti-heal does not stack"
     },
     "tag": "wiki",
@@ -24246,6 +24270,7 @@
     "o": "ability:celeste_light_eater",
     "q": {
       "target": "self",
+      "effect": "effect:spirit_damage",
       "note": "its on-hit prevention stops the bonus spirit damage"
     },
     "tag": "wiki",
