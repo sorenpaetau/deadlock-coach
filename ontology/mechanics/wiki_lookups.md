@@ -229,7 +229,8 @@ shortens duration but not build-up. Dispellable.
   Afterburn"; update history: Napalm T2 lifesteal 15 → 20% (2026-10-30).
 - **Compared with ours.** `infernus.md` line 65 (T2: −35% spirit) is correct. `healing_and_antiheal.md`
   line 87 ("Afterburn T2 / Napalm T2 | lifesteal") is **wrong** for Afterburn; it should be Napalm T2 and
-  Concussive Combustion T2. `effects.md` line 464 matches the wiki.
+  Concussive Combustion T2. `effects.md` line 464 (the hand-written version before 2026-12-12; the page is
+  now generated) matches the wiki.
 
 ## 8. Celeste
 

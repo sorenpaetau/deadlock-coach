@@ -26,7 +26,7 @@ tooltip text (english.json) or dated Valve patch notes in `changelogs/wiki/`; `[
   logic `[inferred]`.
 - **deadlock-api `/v1/assets/modifiers`** (113 entries, saved to `data/api_assets/modifiers.json`) has no
   purge, dispel, debuff or ultimate fields either. It does have the CC-diminish watcher, the barrier decay
-  tracker and the combat-status bullet-hit slow (see effects.md and damage_and_stacking.md). Its
+  tracker and the combat-status bullet-hit slow (see effects_notes.md and damage_and_stacking.md). Its
   `/v1/assets/items` `behaviours` field is empty for shop items.
 
 **Bottom line:** the data alone can't tell you whether Dispel Magic removes a given effect. The general rule

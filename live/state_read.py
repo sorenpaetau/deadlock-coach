@@ -35,9 +35,11 @@ item-cards.json): tech_damage = spirit, bullet_damage = bullet, melee_damage = m
 that are damage amounts. A card with two of these types prints "type unknown". Melee is listed apart; per
 ontology/mechanics/damage_and_stacking.md bullet resist also reduces melee.
 
-Effects of enemy items are a lookup of item name -> the row wording in ontology/mechanics/effects.md,
-healing_and_antiheal.md and removal_and_immunity.md (item rows only). "Answers" for the local player are the
-items those pages list against each effect type (ANSWERS below); owning one is reported, not judged.
+Effects of enemy items are a lookup of item name -> wording: crowd control, slows, resist shred and buff strips
+from ontology/structured/ (query.py effects_table() and rules, the facts behind ontology/mechanics/effects.md);
+heals and anti-heal from healing_and_antiheal.md; cleanses from removal_and_immunity.md (item rows only).
+"Answers" for the local player are the items listed against each effect type (ANSWERS below); owning one is
+reported, not judged.
 Slots: 9 base + 3 flex (one per enemy Walker killed, the 3rd when all are down), from
 ontology/mechanics/economy_and_slots.md; the padlocked flex slots are counted on the HUD when the HUD is yours.
 """
@@ -54,6 +56,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(PROJECT, 'calc'))
 import deadlock_calc as C  # noqa: E402
+sys.path.insert(0, PROJECT)
+from ontology.structured import query as Q  # noqa: E402
 
 GAP_PCT = 5.0
 FED_PCT = 25.0
@@ -73,13 +77,11 @@ MECH = os.path.join(PROJECT, 'ontology', 'mechanics')
 HEROES_DIR = os.path.join(PROJECT, 'ontology', 'heroes')
 
 # effect type per (page, section heading prefix)
+# Item effects on enemies (CC, slow, resist shred, buff removal) come from ontology/structured/ through query.py:
+# crowd-control effects -> CC; these effects -> slow / resist shred; item buff-strip rules -> buff removal.
+STRUCT_SLOW = ('slow', 'fire rate slow')
+STRUCT_SHRED = ('bullet resist shred', 'spirit resist shred', 'melee resist shred')
 SECTION_CAT = [
-    ('effects.md', 'Stun', 'CC'), ('effects.md', 'Silence', 'CC'), ('effects.md', 'Movement silence', 'CC'),
-    ('effects.md', 'Disarm', 'CC'), ('effects.md', 'Immobilize', 'CC'), ('effects.md', 'Sleep', 'CC'),
-    ('effects.md', 'Fear', 'CC'), ('effects.md', 'Hex', 'CC'), ('effects.md', 'Curse', 'CC'),
-    ('effects.md', 'Displacement', 'CC'), ('effects.md', 'Buff removal', 'buff removal'),
-    ('effects.md', 'Movement slow', 'slow'), ('effects.md', 'Fire-rate slow', 'slow'),
-    ('effects.md', 'Resist shred', 'resist shred'),
     ('healing_and_antiheal.md', 'Healing reduction', 'anti-heal'),
     ('healing_and_antiheal.md', 'Allies', 'heal/lifesteal'), ('healing_and_antiheal.md', 'Self only', 'heal/lifesteal'),
     ('removal_and_immunity.md', 'Item cleanses', 'immunity/cleanse'),
@@ -90,7 +92,7 @@ CAT_ORDER = ['anti-heal', 'heal/lifesteal', 'resist shred', 'CC', 'slow', 'immun
 #   anti-heal      <- healing_and_antiheal.md: Leech "Reduces the effect of enemy applied healing reduction"
 #   heal/lifesteal <- healing_and_antiheal.md, "Healing reduction" table (all item rows except Cheat Death)
 #   CC, slow       <- removal_and_immunity.md, item table + "What gets through each defensive tool"
-#   immunity/cleanse <- effects.md "Buff removal on enemies" (Cursed Relic)
+#   immunity/cleanse <- the item buff-strip rule in ontology/structured/rules.json (Cursed Relic)
 #   resist shred, buff removal: the pages list no item that answers them.
 ANSWERS = {
     'anti-heal': ['Leech'],
@@ -155,10 +157,50 @@ def edits(a, b):
     return prev[-1]
 
 
+def effect_cat(effect, kind):
+    """Category of a structured effect on enemies (see SECTION_CAT for the prose pages)."""
+    if effect in STRUCT_SLOW:
+        return 'slow'
+    if effect in STRUCT_SHRED:
+        return 'resist shred'
+    return 'CC' if kind == 'crowd_control' else None
+
+
+def structured_wording(r):
+    bits = [r['effect']]
+    if r['magnitude'] is not None:
+        unit = r['unit'] or ''
+        bits.append(f"{r['magnitude']:g}" + ('' if unit.startswith('%') or not unit else ' ') + unit)
+    if r['duration'] is not None:
+        bits.append(f"{r['duration']:g}s")
+    out = ' '.join(bits)
+    return out + (f" ({r['condition']})" if r['condition'] else '')
+
+
+def parse_structured(eff):
+    """Item effects on enemies from ontology/structured/ (query.effects_table) and item buff-strip rules
+    (query.rules): adds (category, 'structured', wording) per item, one entry per item and category."""
+    kinds = {e['name'].lower(): e['props']['kind'] for e in Q.entities.values() if e['type'] == 'effect'}
+    found = {}
+    for r in Q.effects_table():
+        if r['ability'] or r['target'] != 'enemy':
+            continue
+        cat = effect_cat(r['effect'], kinds.get(r['effect']))
+        if cat:
+            found.setdefault((r['source'], cat), []).append(structured_wording(r))
+    for r in Q.rules:
+        if r['s'].startswith('item:') and r['p'] == 'removes' and r['o_class']['kind'] == 'buff':
+            found.setdefault((Q.entities[r['s']]['name'], 'buff removal'), []).append(
+                f"{r['p']} {r['q'].get('scope', 'buffs')}")
+    for (name, cat), words in sorted(found.items()):
+        eff.setdefault(name.lower(), []).append((cat, 'structured', '; '.join(dict.fromkeys(words))))
+
+
 def parse_pages():
     """item name -> list of (category, page, short wording)."""
     eff = {}
-    for page in ('effects.md', 'healing_and_antiheal.md', 'removal_and_immunity.md'):
+    parse_structured(eff)
+    for page in ('healing_and_antiheal.md', 'removal_and_immunity.md'):
         cat = None
         for line in open(os.path.join(MECH, page), encoding='utf-8'):
             if line.startswith('#'):
@@ -867,7 +909,7 @@ def render(R, D):
         if its:
             effl.append(f'  {cat}: ' + ' ; '.join(f'{n} [{"+".join(v["owners"])}]: {short(v["wording"], 48)}'
                                                  for n, v in its.items()))
-    W('Enemy item effects (wording from ontology/mechanics/*.md):' + ('' if effl else ' none listed'))
+    W('Enemy item effects (wording from ontology/structured and ontology/mechanics/*.md):' + ('' if effl else ' none listed'))
     L.extend(effl)
     L.extend(render_damage(R['incoming_damage']))
     W(f'You ({loc["hero"]} [{loc["profile"] or "profile n/a"} hero], {k(loc["souls"])}): spent '

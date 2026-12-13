@@ -7,9 +7,10 @@ Facts and arithmetic only: no opinions, pick rates or play advice.
 Inputs (defaults relative to the project folder):
   data/deadlock-data/data         game files (hero-data, ability-cards, localization)
   calc/deadlock_calc.py           all DPS / health / ability-damage numbers come from here
-  ontology/mechanics/effects.md, removal_and_immunity.md, channels_and_interrupts.md
+  ontology/structured/ (section 4, through query.py), ontology/mechanics/removal_and_immunity.md,
+  channels_and_interrupts.md
 
-Usage:  python data_tools/build_hero_sheets.py [--data DIR] [--out DIR]
+Usage:  python data_tools/build_hero_sheets.py [--data DIR] [--out DIR] [--structured DIR]
 A new game patch means: update data/deadlock-data, re-run this script.
 Standard library only.
 """
@@ -19,6 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 sys.path.insert(0, os.path.join(PROJECT, "calc"))
 import deadlock_calc as dc  # noqa: E402
+sys.path.insert(0, PROJECT)
+from ontology.structured import query as Q  # noqa: E402
 
 MECH = os.path.join(PROJECT, "ontology", "mechanics")
 
@@ -375,40 +378,61 @@ WIKI_NOTES = {
     ],
 }
 
-EFFECT_KEYWORDS = [  # effects.md section prefix -> words looked for in the defensive-tool table
-    ("Stun", ["Stun"]), ("Silence", ["Silence"]), ("Movement silence", ["Silence"]),
-    ("Disarm", ["Disarm"]), ("Immobilize", ["Root", "Immobilize"]), ("Sleep", ["Sleep"]), ("Fear", ["Fear"]),
-    ("Hex", ["Hex", "pigeon"]), ("Curse", ["Curse"]), ("Displacement", []), ("Movement slow", ["Slow"]),
-    ("Fire-rate slow", ["fire-rate"]), ("Damage over time", ["damage", "DoT"]), ("Resist shred", ["shred"]),
-    ("Damage-taken amp", ["damage amp"]), ("Outgoing damage", []), ("Buff removal", []),
-]
-
-
-def effect_kind(sec):
-    for pre, kw in EFFECT_KEYWORDS:
-        if sec.startswith(pre):
-            return pre, kw
-    return sec, []
-
-
 def load_mechanics():
-    eff = []
-    for sec, hdr, row in parse_tables(os.path.join(MECH, "effects.md")):
-        if "owner" not in hdr or "source" not in hdr:
-            continue
-        owners = [o.strip() for o in row.get("owner", "").split("/") if o.strip()]
-        eff.append({"sec": sec, "row": row, "owners": owners})
-    tools = []
-    for sec, hdr, row in parse_tables(os.path.join(MECH, "removal_and_immunity.md")):
-        # the "Silence vs channels" row is about interrupts, not a defensive tool
-        if sec.startswith("What gets through") and "defensive tool" in hdr \
-                and not row.get("defensive tool", "").startswith("Silence vs"):
-            tools.append(row)
     chans = []
     for sec, hdr, row in parse_tables(os.path.join(MECH, "channels_and_interrupts.md")):
         if "channel time" in hdr and "hero" in hdr:
             chans.append(row)
-    return eff, tools, chans
+    return chans
+
+
+# ----------------------------------------------------------------------------------------- section 4 (structured)
+# Effects a hero applies, and the shop answers to the ones on enemies, come from ontology/structured/ through
+# its query.py interface: effects_table() and answers_for_hero(). The ontology is split by kind of fact
+# (AGENTS.md): per-entity effect facts live there; this script only renders them.
+MAGNITUDE_EFFECTS = {"slow", "fire rate slow", "bullet resist shred", "spirit resist shred", "damage amp"}
+ANSWER_HEAD = re.compile(r"^(?P<hero>.+?) (?P<slot>\d|ult) / (?P<ability>.+?) · (?:T(?P<tier>\d) )?"
+                         r"(?P<effect>.+?) → enemy")
+
+
+def structured_effects(Q, name):
+    """(rows from effects_table() for this hero, {(ability, tier, effect): [answer lines]})."""
+    rows = [r for r in Q.effects_table() if r["source"] == name and r["ability"]]
+    blocks, key = {}, None
+    for line in Q.answers_for_hero(name).splitlines()[1:]:
+        if line.startswith("  "):
+            if key is not None:
+                blocks[key].append(line.strip())
+            continue
+        m = ANSWER_HEAD.match(line)
+        key = (m.group("ability"), int(m.group("tier") or 0), m.group("effect")) if m else None
+        if key is not None and key in blocks:
+            key = None          # same ability, tier and effect again: answers are the same, keep the first
+        elif key is not None:
+            blocks[key] = []
+    return rows, blocks
+
+
+def short_cite(tag, src):
+    first, *more = src.split(" + ")
+    return f"[{tag} {first.rsplit('/', 1)[-1]}" + (f" +{len(more)}" if more else "") + "]"
+
+
+def effect_line(r, slot):
+    bits = []
+    if r["target"] != "enemy":
+        bits.append(r["target"])
+    if r["magnitude"] is not None:
+        unit = r["unit"] or ""
+        bits.append(f"{r['magnitude']:g}" + ("" if unit.startswith("%") or not unit else " ") + unit)
+    if r["duration"] is not None:
+        bits.append(f"{r['duration']:g}s")
+    bits.append(f"T{r['tier']}" if r["tier"] else "base")
+    if r["condition"]:
+        bits.append(r["condition"])
+    where = f"slot {slot}" if slot != "4" else "ultimate"
+    return (f"- **{r['effect']}** · {r['ability']} ({where}): " + ", ".join(bits) + " " +
+            short_cite(r["tag"], r["src"]))
 
 
 def load_dispel_list():
@@ -426,72 +450,6 @@ def load_dispel_list():
                 items.append((m.group(1), m.group(2) or ""))
         out[row["hero"]] = items
     return out
-
-
-def dispel_listed(source, hero_list):
-    """The wiki list entry matching an effects.md source cell ('Napalm', 'Afterburn T2'), or None."""
-    src = re.sub(r"\(.*?\)", "", source)
-    for s in src.split("/"):            # "Wrecked / Grapple Arm": try each name
-        s = re.sub(r"\bT[123]\b", "", s).strip().lower()
-        if not s:
-            continue
-        for ab, q in hero_list:
-            a = ab.lower()
-            if s == a or s.startswith(a) or a.startswith(s) or s in a:   # "Uppercut" in "Exploding Uppercut"
-                return ab, q
-    return None
-
-
-def answers_for(kind, kw, is_ult, row_text, tools, wiki_entry=None, hero_has_list=False):
-    out = []
-    # Dispel Magic: its rule is "all non-ultimate negative effects" [text]; the wiki keeps a curated list of
-    # what it removes [wiki: Dispel Magic], used when the ability is on it.
-    if "ModNoCleanse" in row_text:
-        out.append("Dispel Magic: does not remove it (`ModNoCleanse` on this ultimate) [file]")
-    elif is_ult:
-        out.append("Dispel Magic: does not purge ultimate debuffs [text]; no ultimate is on the wiki's removed list "
-                   "[wiki: Dispel Magic]")
-    else:
-        extra = ""
-        if kind in ("Stun", "Sleep"):
-            extra = "; it can't be cast while Stunned or Slept, so it can't end this effect once it lands"
-        if wiki_entry:
-            q = f" ({wiki_entry[1]})" if wiki_entry[1] else ""
-            out.append(f"Dispel Magic: {wiki_entry[0]}{q} is on the wiki's removed list{extra} "
-                       "[wiki: Dispel Magic]")
-        elif hero_has_list:
-            out.append(f"Dispel Magic: removes non-ultimate negative effects already on you{extra} [text]; this "
-                       "ability is not on the wiki's removed list (unconfirmed, not proven immune)")
-        else:
-            out.append(f"Dispel Magic: removes non-ultimate negative effects already on you{extra} [text]")
-    if kind not in ("Stun",):
-        out.append("Divine Barrier / Cheat Death: remove non-stun debuffs once [text]" +
-                   ("; Divine Barrier also removes ultimate debuffs [wiki: Status Effects]" if is_ult else ""))
-    for t in tools:
-        name = t.get("defensive tool", "")
-        if name.startswith("Dispel Magic") or name.startswith("Divine Barrier"):
-            continue
-        blocks, through, tag = t.get("blocks", ""), t.get("gets through", ""), t.get("tag", "")
-        hit_b = [k for k in kw if re.search(re.escape(k), blocks, re.I)]
-        hit_t = [k for k in kw if re.search(re.escape(k), through, re.I)]
-        if hit_b:
-            out.append(f"{name}: listed as blocking \"{hit_b[0]}\" ({blocks}) {tag}")
-        elif hit_t:
-            out.append(f"{name}: matched \"{hit_t[0]}\" in its 'gets through' column ({through}) {tag}")
-    if kind == "Displacement":
-        out.append("Unstoppable vs pulls / knock-ups: not in the files (removal_and_immunity.md, 'Not in the game "
-                   "files' #4) [unknown]")
-    return out
-
-
-def match_slot(source, names):
-    s = re.sub(r"\(.*?\)", "", source)
-    s = re.sub(r"\bT[123]\b", "", s).strip().lower()
-    for slot, n in names.items():
-        nl = n.lower()
-        if s.startswith(nl) or nl.startswith(s) or (s and s in nl):
-            return slot
-    return None
 
 
 # ----------------------------------------------------------------------------------------- page parts
@@ -662,14 +620,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=dc.DEFAULT_DATA)
     ap.add_argument("--out", default=os.path.join(PROJECT, "ontology", "heroes"))
+    ap.add_argument("--structured", default=os.path.join(PROJECT, "ontology", "structured"))
     a = ap.parse_args(argv)
+    Q.load(a.structured)
     os.makedirs(a.out, exist_ok=True)
     D = dc.Data(a.data)
     add_probes(D)
     vtxt = open(os.path.join(a.data, "version.txt"), encoding="utf-8").read()
     build = re.search(r"ClientVersion=(\d+)", vtxt).group(1)
     vdate = re.search(r"VersionDate=(.*)", vtxt).group(1).strip()
-    eff, tools, chans = load_mechanics()
+    chans = load_mechanics()
     dispel = load_dispel_list()
 
     heroes = sorted(D.heroes, key=lambda k: D.heroes[k]["Name"])
@@ -705,8 +665,8 @@ def main(argv=None):
         names = {s: cards[s]["Name"] for s in "1234" if cards.get(s)}
         o = [f"# {name}: facts and numbers", "",
              f"Game build {build} ({vdate}). Generated by `data_tools/build_hero_sheets.py` from the game files "
-             f"(`hero-data.json`, `ability-cards.json`, `localizations/english.json`), `calc/deadlock_calc.py` and "
-             f"`ontology/mechanics/*.md`. Facts and arithmetic only. Tags: [file] game data, [text] in-game tooltip "
+             f"(`hero-data.json`, `ability-cards.json`, `localizations/english.json`), `calc/deadlock_calc.py`, "
+             f"`ontology/structured/` (section 4) and `ontology/mechanics/*.md`. Facts and arithmetic only. Tags: [file] game data, [text] in-game tooltip "
              f"text, [inferred] arithmetic or reading, [wiki: Page] Deadlock Wiki page, paraphrased (via "
              f"`ontology/mechanics/`), [unknown]. Raw stat dump: `out/heroes/{slug(name)}.md`.", ""]
 
@@ -776,42 +736,31 @@ def main(argv=None):
 
         # ---- 4. effects
         o += ["## 4. Effects this hero applies", "",
-              "Rows from `ontology/mechanics/effects.md` (tags carried over). Answers from "
-              "`removal_and_immunity.md`: Dispel Magic by the wiki's curated removed list where the ability is on "
-              "it, else by its text rule; the other tools by keyword match against its \"What gets through each "
-              "defensive tool\" table (the matched word is shown).", ""]
-        mine = [e for e in eff if name in e["owners"]]
+              "Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero "
+              "(effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, "
+              "[tag source]) and, under each effect on enemies, `answers_for_hero()`: the shop items that "
+              "block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / "
+              "gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.", ""]
+        srows, ablocks = structured_effects(Q, name)
+        slot_of = {v: k for k, v in names.items()}
+        order = lambda r: (slot_of.get(r["ability"], "9"), r["effect"], r["tier"], r["target"], r["condition"])
         chan_rows = [c for c in chans if c.get("hero") == name]
-        chan_by_slot = {}
-        for c in chan_rows:
-            sl = "4" if c.get("slot") == "ult" else c.get("slot")
-            chan_by_slot[sl] = c
-        if not mine:
-            o.append("None listed in effects.md.")
         unknown_effects = []
-        for e in mine:
-            r = e["row"]
-            kind, kw = effect_kind(e["sec"])
-            is_ult = "(ult)" in r.get("type", "")
-            sl = match_slot(r.get("source", ""), names)
-            detail = [x for x in (r.get("effect"), r.get("kind"), r.get("resist"), r.get("magnitude"),
-                                  r.get("duration")) if x]
-            tag = r.get("tag", "")
-            note = r.get("note", "")
-            ch = ""
-            if sl and sl in chan_by_slot:
-                c = chan_by_slot[sl]
-                ch = f" **Channelled** ({c.get('channel time')} s; {c.get('bits')}) [file]."
-            o.append(f"- **{kind}**: {r.get('source')}" + (" (ultimate)" if is_ult else "") +
-                     (f": {', '.join(detail)}" if detail else "") + f" {tag}" + (f". Note: {note}" if note else "")
-                     + ch)
-            hero_list = dispel.get(name, [])
-            for ans in answers_for(kind, kw, is_ult, " ".join(r.values()), tools,
-                                   dispel_listed(r.get("source", ""), hero_list), bool(hero_list)):
-                o.append(f"  - {ans}")
-            if not r.get("magnitude") and "magnitude" in r and kind in ("Movement slow", "Fire-rate slow",
-                                                                         "Resist shred", "Damage-taken amp"):
-                unknown_effects.append(f"{kind} from {r.get('source')}: magnitude blank in effects.md")
+        on_enemy = sorted((r for r in srows if r["target"] == "enemy"), key=order)
+        on_friend = sorted((r for r in srows if r["target"] != "enemy"), key=order)
+        o.append("On enemies:")
+        if not on_enemy:
+            o.append("- none recorded")
+        for r in on_enemy:
+            o.append(effect_line(r, slot_of.get(r["ability"], "?")))
+            o += [f"  - {x}" for x in ablocks.get((r["ability"], r["tier"], r["effect"]), [])]
+            if r["magnitude"] is None and r["effect"] in MAGNITUDE_EFFECTS:
+                unknown_effects.append(f"{r['effect']} from {r['ability']}: magnitude not in the structured files")
+        o += ["", "On self and allies:"]
+        if not on_friend:
+            o.append("- none recorded")
+        for r in on_friend:
+            o.append(effect_line(r, slot_of.get(r["ability"], "?")))
         o.append("")
         o.append("Channels and interrupt flags (`channels_and_interrupts.md`, [file]):")
         if chan_rows:
@@ -1015,13 +964,12 @@ def write_readme(out_dir, build, vdate, index, D):
          "| lifesteal | hero lifesteal effectiveness is not 1.0 |",
          "",
          "## Section 4 answers", "",
-         "Dispel Magic: when the ability is on the wiki's curated removed list (tabulated in "
-         "removal_and_immunity.md) the page says so [wiki: Dispel Magic]; otherwise its text rule is applied "
-         "(non-ultimate negative effects; not while Stunned or Slept; ModNoCleanse ultimates survive). Divine "
-         "Barrier / Cheat Death 'remove non-stun debuffs'; Divine Barrier also removes ultimate debuffs "
-         "[wiki: Status Effects]. The other "
-         "defensive tools come from a keyword match of the effect type against the 'blocks' and 'gets through' "
-         "columns of removal_and_immunity.md; the matched word is printed so a wrong match is easy to see.", "",
+         "Effects and answers come from `ontology/structured/` through `query.py` (`effects_table()`, "
+         "`answers_for_hero()`); the same facts are tabulated per effect in `ontology/mechanics/effects.md`. "
+         "Each answer is marked: confirmed (the game text or files name the effect), confirmed (wiki) (a wiki "
+         "row names it, e.g. the Dispel Magic list), by rule (only a general rule such as \"removes non-ultimate "
+         "debuffs\" covers it), inferred (through a stat), gets through / not removed (wiki) (the wiki names an "
+         "exception). Debuff-resist items share one 'shorter duration' line.", "",
          "## Index", "",
          "Gun DPS and health ranks are at level 1 with no items. 'Not counted' lists abilities whose damage or "
          "gun boost the calculator could not count; with entries there, the label leans toward 'gun' more than "

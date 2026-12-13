@@ -2,12 +2,13 @@
 
 Usage:
   python match_facts.py <match.json> --hero <HeroName> [--out <file.md>]
-                        [--builds <dir>] [--assets <dir>] [--mechanics <dir>] [--screens <readings dir>]
+                        [--builds <dir>] [--assets <dir>] [--structured <dir>] [--screens <readings dir>]
 
 <match.json> is the raw response of deadlock-api `/v1/matches/{match_id}/metadata` (top-level `match_info`,
 `hero_build_ids`). Players are identified by hero name only: no player names or account ids are printed.
 Builds are read from <builds>/<build_id>.json (`/v1/builds/{hero_id}/{build_id}`, current version, not the
-version at match time). Answer tables come from ontology/mechanics/*.md. Standard library only.
+version at match time). Effects and their answers come from ontology/structured/ (query.py). Standard
+library only.
 """
 import argparse, glob, json, os, re, sys
 from collections import Counter, defaultdict
@@ -19,7 +20,7 @@ ap.add_argument("--hero", required=True)
 ap.add_argument("--out")
 ap.add_argument("--builds", default=os.path.join(ROOT, "data", "matches", "builds"))
 ap.add_argument("--assets", default=os.path.join(ROOT, "data", "api_assets"))
-ap.add_argument("--mechanics", default=os.path.join(ROOT, "ontology", "mechanics"))
+ap.add_argument("--structured", default=os.path.join(ROOT, "ontology", "structured"))
 ap.add_argument("--screens", help="data/screens/readings dir; adds the screen-vs-record section")
 A = ap.parse_args()
 
@@ -359,69 +360,58 @@ for e in ENEMIES:
     w("")
 
 # ---------------------------------------------------------------- counter-item check
-def md_rows(path):
-    """Yield (section heading, row dict) for every table row with source/type/owner columns."""
-    sec, hdr = None, None
-    with open(path, encoding="utf-8") as f:
-        for line in f:
-            line = line.rstrip("\n")
-            if line.startswith("## "):
-                sec, hdr = line[3:].strip(), None; continue
-            if not line.startswith("|"):
-                hdr = None if not line.strip() else hdr; continue
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if hdr is None:
-                hdr = cells; continue
-            if set(line) <= set("|-: "):
-                continue
-            if "source" in hdr and "owner" in hdr:
-                yield sec, dict(zip(hdr, cells))
+# Effects and their answers come from ontology/structured/ through its query.py interface (effects_table,
+# answers_for_hero, answers_for_effect, hero_card). Only debuffs and crowd control on enemies are checked.
+sys.path.insert(0, ROOT)
+from ontology.structured import query as Q  # noqa: E402
+Q.load(A.structured)
+Q_ITEMS = sorted((e["name"] for e in Q.entities.values() if e["type"] == "item"), key=len, reverse=True)
+Q_KIND = {e["name"].lower(): e["props"]["kind"] for e in Q.entities.values() if e["type"] == "effect"}
+MODE_RE = re.compile(r"^\s*(" + "|".join(re.escape(m) for m in sorted(Q.MODES, key=len, reverse=True)) + r") · (.*)$")
+MODE_RANK = {m: i for i, m in enumerate(Q.MODES)}
+VERB = {"does": "does not block", "does_not_block": "does not block"}
 
-# Answers, transcribed from removal_and_immunity.md ("Item cleanses and immunities" and "What gets through
-# each defensive tool") and healing_and_antiheal.md (Leech). verb: removes / prevents / shortens / reduces.
-DEBUFF_RESIST = ["Debuff Reducer", "Frenzy", "Scourge", "Weighted Shots", "Blood Tribute"]
-REMOVE_NONSTUN = ["Divine Barrier", "Cheat Death"]
-ANSWERS = {
-    "Stun": [("prevents", ["Unstoppable"]), ("removes next one", ["Indomitable"]),
-             ("barrier on it", ["Reactive Barrier"]), ("shortens", DEBUFF_RESIST)],
-    "Silence": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("prevents", ["Unstoppable"]),
-                ("removes next one", ["Indomitable"]), ("barrier on it", ["Reactive Barrier"]),
-                ("shortens", DEBUFF_RESIST)],
-    "Movement silence": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("prevents", ["Unstoppable"]),
-                         ("shortens", DEBUFF_RESIST)],
-    "Disarm": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("prevents", ["Unstoppable"]),
-               ("shortens", DEBUFF_RESIST)],
-    "Immobilize / root": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("prevents", ["Unstoppable"]),
-                          ("removes next one", ["Indomitable"]), ("barrier on it", ["Reactive Barrier"]),
-                          ("shortens", DEBUFF_RESIST)],
-    "Sleep": [("prevents", ["Unstoppable"]), ("removes next one", ["Indomitable"]),
-              ("barrier on it", ["Reactive Barrier"]), ("shortens", DEBUFF_RESIST)],
-    "Fear": [("removes next one", ["Indomitable"]), ("shortens", DEBUFF_RESIST)],
-    "Curse": [("prevents", ["Unstoppable"]), ("removes", ["Dispel Magic"] + REMOVE_NONSTUN)],
-    "Movement slow": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("prevents", ["Unstoppable", "Magic Carpet"]),
-                      ("reduces", ["Juggernaut", "Enduring Speed", "Fleetfoot"]), ("shortens", DEBUFF_RESIST)],
-    "Fire-rate slow": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("shortens", DEBUFF_RESIST)],
-    "Damage over time / bleed": [("removes", ["Dispel Magic"] + REMOVE_NONSTUN), ("shortens", DEBUFF_RESIST)],
-    "Healing reduction": [("reduces", ["Leech"])],
-}
-ULT_IMMUNE_TO = {"Dispel Magic"}  # "does not purge ultimates"
+def parse_answer(line):
+    """A query.py answer line -> [(mode, verb, item)]; non-item answers give []."""
+    m = MODE_RE.match(line)
+    if not m:
+        return []
+    mode, rest = m.groups()
+    if rest.startswith("shorter duration (debuff resist): "):
+        return [(mode, "shortens", re.sub(r" [\d.]+%$", "", x)) for x in rest.split(": ", 1)[1].split(", ")]
+    for n in Q_ITEMS:
+        if rest.startswith(n + " "):
+            verb = re.match(r"(?:T\d )?(?:(?:active|passive|innate) )?(\w+)", rest[len(n) + 1:]).group(1)
+            verb = VERB.get(verb, verb)
+            if mode == "by rule" and verb == "reduces":
+                verb = "shortens"        # debuff-resist rule: shorter duration
+            return [] if verb == "applies" else [(mode, verb, n)]
+    return []
 
-def norm_effect(sec):
-    if sec is None: return None
-    for k in ANSWERS:
-        if sec.lower().startswith(k.lower().split(" (")[0].lower()):
-            return k
-    if sec.lower().startswith("healing reduction"):
-        return "Healing reduction"
-    return sec.split(" (")[0]
+def hero_answers(hero):
+    """{(ability, tier, effect): [(mode, verb, item)]} from answers_for_hero, and the ultimate's name."""
+    out, key = {}, None
+    head = re.compile(r"^(.+?) (\d|ult) / (.+?) · (?:T(\d) )?(.+?) → enemy")
+    for line in Q.answers_for_hero(hero).splitlines()[1:]:
+        m = head.match(line)
+        if m:
+            key = (m.group(3), int(m.group(4) or 0), m.group(5))
+            out.setdefault(key, [])
+        elif key is not None:
+            out[key] += parse_answer(line)
+    ult = next((l.split(" ", 1)[1].split(" (")[0] for l in Q.hero_card(hero, compact=True).splitlines()
+                if l.startswith("ult ")), None)
+    return out, ult
 
 w("## Counter-item check (facts only)\n")
-w("Effect sources: rows of `ontology/mechanics/effects.md` and the anti-heal table of "
-  "`healing_and_antiheal.md` whose owner is one of the six enemy heroes (hero abilities, any tier, whether or "
-  "not the upgrade was taken) or whose item an enemy bought (with the first purchase time). Answers: items "
-  "that `removal_and_immunity.md` / `healing_and_antiheal.md` list against that effect, and when "
-  f"{HN[FS]} first bought each. Dispel Magic is not counted against effects from ultimates (\"does not purge "
-  "ultimates\"). Effects with no answer listed on those pages are shown with 'no answer listed'.\n")
+w("Effect sources: debuffs and crowd control on enemies in `ontology/structured/` (`query.effects_table()`, "
+  "the same rows as `ontology/mechanics/effects.md`) applied by one of the six enemy heroes (hero abilities, "
+  "any tier, whether or not the upgrade was taken) or by an item an enemy bought (with the first purchase "
+  "time). Answers: shop items that block, remove, reduce or shorten it, from `query.answers_for_hero()` / "
+  "`answers_for_effect()`, with the strongest evidence mode over the sources (confirmed, confirmed (wiki), "
+  "by rule, inferred) and '(not all sources)' when an item answers only some of them; rules that exclude "
+  "ultimates are already left out for ultimate sources. 'does not block (wiki)' / 'not removed (wiki)' are "
+  f"wiki exceptions. Last column: which listed items {HN[FS]} bought, first purchase time.\n")
 enemy_heroes = {HN[e["player_slot"]]: e for e in ENEMIES}
 enemy_item_first = {}
 for e in ENEMIES:
@@ -429,43 +419,66 @@ for e in ENEMIES:
         nm = iname(b["item_id"])
         key = (nm, HN[e["player_slot"]])
         enemy_item_first[key] = min(enemy_item_first.get(key, 1e9), b["game_time_s"])
-rows = list(md_rows(os.path.join(A.mechanics, "effects.md")))
-rows += [(s, r) for s, r in md_rows(os.path.join(A.mechanics, "healing_and_antiheal.md"))
-         if s and s.lower().startswith("healing reduction")]
-skip_secs = ("effect types", "how to read", "crowd-control diminishing", "not in the game")
-found = defaultdict(list)  # effect -> [(desc, is_ult)]
-for sec, r in rows:
-    if not sec or sec.lower().startswith(skip_secs):
+found = defaultdict(list)   # effect -> [(source description, [(mode, verb, item)])]
+hero_ans = {h: hero_answers(h) for h in sorted(enemy_heroes)}
+for r in Q.effects_table():
+    if r["target"] != "enemy" or Q_KIND.get(r["effect"]) not in ("debuff", "crowd_control"):
         continue
-    eff = norm_effect(sec)
-    typ = r.get("type", ""); owner = r.get("owner", ""); src = r.get("source", "")
-    if typ.startswith("hero ability") and owner in enemy_heroes:
-        found[eff].append((f"{owner}: {src}{' (ult)' if '(ult)' in typ else ''}", "(ult)" in typ))
-    elif typ.startswith("item"):
-        names = [n.strip() for n in re.split(r"/|,", src)]
+    eff = r["effect"]
+    if r["ability"] and r["source"] in enemy_heroes:
+        blocks, ult = hero_ans[r["source"]]
+        desc = f"{r['source']}: {r['ability']}" + (f" T{r['tier']}" if r["tier"] else "") + (
+            " (ult)" if r["ability"] == ult else "")
+        found[eff].append((desc, blocks.get((r["ability"], r["tier"], eff), [])))
+    elif not r["ability"]:
         for (nm, h), t in sorted(enemy_item_first.items(), key=lambda x: x[1]):
-            if nm in names:
-                found[eff].append((f"{h}: {nm} item (bought {mmss(t)})", False))
+            if nm == r["source"]:
+                ans = [a for line in Q.answers_for_effect(eff, nm).splitlines() for a in parse_answer(line)]
+                found[eff].append((f"{h}: {nm} item (bought {mmss(t)})", ans))
 focus_first = {}
 for b in shop_buys(F):
     focus_first.setdefault(iname(b["item_id"]), b["game_time_s"])
-w("| effect | enemy sources | answers listed on the mechanics pages | owned by " + HN[FS] + " (first bought) |")
+VERB_ORDER = ["blocks", "removes", "reduces", "shortens", "does not block", "removes (not removed, wiki)"]
+w("| effect | enemy sources | answers (shop items, evidence) | owned by " + HN[FS] + " (first bought) |")
 w("|---|---|---|---|")
 for eff, srcs in found.items():
-    seen = []; [seen.append(s) for s in srcs if s not in seen]
-    all_ult = all(u for _, u in seen)
-    ans = ANSWERS.get(eff)
-    if not ans:
-        w(f"| {eff} | {'; '.join(s for s, _ in seen)} | no answer listed | - |"); continue
+    seen = []
+    for s in srcs:
+        if s[0] not in [x[0] for x in seen]:
+            seen.append(s)
+    best, hits = {}, defaultdict(set)   # (verb, item) -> best mode; (verb, item) -> sources answered
+    for desc, ans in seen:
+        # A wiki row naming an ability (Metal Skin blocks Fixation's bullet damage) is returned for every
+        # effect of that ability; when the wiki also says the same item does not block this source, drop the
+        # positive line for this source.
+        through = {item for mode, verb, item in ans if verb == "does not block"}
+        ans = [a for a in ans if not (a[1] == "blocks" and a[2] in through)]
+        for mode, verb, item in ans:
+            if mode == "not removed (wiki)":
+                verb = "removes (not removed, wiki)"
+            k = (verb, item)
+            if k not in best or MODE_RANK[mode] < MODE_RANK[best[k]]:
+                best[k] = mode
+            hits[k].add(desc)
+    if not best:
+        w(f"| {eff} | {'; '.join(d for d, _ in seen)} | no item answer listed | - |"); continue
     listed, owned = [], []
-    for verb, items in ans:
-        its = [i for i in items if not (all_ult and i in ULT_IMMUNE_TO)]
-        if its: listed.append(f"{verb}: {', '.join(its)}")
+    for verb in VERB_ORDER + sorted({v for v, _ in best} - set(VERB_ORDER)):
+        its = sorted((i for v, i in best if v == verb), key=lambda i: (MODE_RANK[best[verb, i]], i))
+        if not its:
+            continue
+        cells = []
         for i in its:
-            if i in focus_first: owned.append(f"{i} ({mmss(focus_first[i])})")
-    note = " (Dispel Magic excluded: every listed source is an ultimate)" if all_ult and any(
-        "Dispel Magic" in it for _, it in ans) else ""
-    w(f"| {eff} | {'; '.join(s for s, _ in seen)} | {'; '.join(listed)}{note} | {', '.join(owned) or 'none'} |")
+            some = "" if len(hits[verb, i]) == len(seen) else ", not all sources"
+            mode = "" if verb.startswith(("does not", "removes (not")) else f" ({best[verb, i]}{some})"
+            cells.append(i + mode)
+        listed.append(f"{verb}: {', '.join(cells)}")
+        for i in its:
+            if i in focus_first and not verb.startswith(("does not", "removes (not")):
+                entry = f"{i} ({mmss(focus_first[i])})"
+                if entry not in owned:
+                    owned.append(entry)
+    w(f"| {eff} | {'; '.join(d for d, _ in seen)} | {'; '.join(listed)} | {', '.join(owned) or 'none'} |")
 w("")
 
 # ---------------------------------------------------------------- objectives

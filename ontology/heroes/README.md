@@ -41,7 +41,7 @@ Rank-based rules use the 45 heroes; 'top third' = rank 1-15.
 
 ## Section 4 answers
 
-Dispel Magic: when the ability is on the wiki's curated removed list (tabulated in removal_and_immunity.md) the page says so [wiki: Dispel Magic]; otherwise its text rule is applied (non-ultimate negative effects; not while Stunned or Slept; ModNoCleanse ultimates survive). Divine Barrier / Cheat Death 'remove non-stun debuffs'; Divine Barrier also removes ultimate debuffs [wiki: Status Effects]. The other defensive tools come from a keyword match of the effect type against the 'blocks' and 'gets through' columns of removal_and_immunity.md; the matched word is printed so a wrong match is easy to see.
+Effects and answers come from `ontology/structured/` through `query.py` (`effects_table()`, `answers_for_hero()`); the same facts are tabulated per effect in `ontology/mechanics/effects.md`. Each answer is marked: confirmed (the game text or files name the effect), confirmed (wiki) (a wiki row names it, e.g. the Dispel Magic list), by rule (only a general rule such as "removes non-ultimate debuffs" covers it), inferred (through a stat), gets through / not removed (wiki) (the wiki names an exception). Debuff-resist items share one 'shorter duration' line.
 
 ## Index
 
