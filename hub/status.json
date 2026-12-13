@@ -1,68 +1,29 @@
 {
-  "updated": "2026-12-12 18:40",
+  "updated": "2026-12-12 19:45",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
-  "running": [
-    {
-      "title": "Fixing the structured ontology",
-      "detail": "The ontology is now split: Codex's structured files hold who applies, removes and blocks what; the prose pages hold rules, formulas and wiki answers (ontology/COMPARISON.md says why). A subagent is fixing the structured side: cleanses covering crowd control, a place for wiki-confirmed facts, Unstoppable, missing effects, upgrade tiers"
-    }
-  ],
+  "running": [],
   "next": [
-    {
-      "title": "Generate from the structured files",
-      "detail": "The effects table, the effects section of each hero sheet, the hub's graphs and the live coach's hero cards, all built from ontology/structured/ once the fixes are in"
-    },
-    {
-      "title": "More coaching sessions and VOD reviews",
-      "detail": "The best material so far. Next fetch lifts the three-per-channel cap for them and targets what is still thin: Mid Boss and Rejuvenator timing, team-fight target priority, post-patch guides for Rem, Paige, Rat King"
-    },
-    {
-      "title": "A second match",
-      "detail": "Everything so far was tuned on one match. A second one tests the screen reader, the state read and the review on a game they have not seen"
-    },
-    {
-      "title": "Make the review a one-line command",
-      "detail": "Match id in, review out, so friends can use it without this session"
-    }
+    {"title": "More coaching sessions and VOD reviews", "detail": "The best material so far. Next fetch lifts the three-per-channel cap for them and targets what is still thin: Mid Boss and Rejuvenator timing, team-fight target priority, post-patch guides for Rem, Paige, Rat King"},
+    {"title": "A second match", "detail": "Everything so far was tuned on one match. A second one tests the screen reader, the state read and the review on a game they have not seen"},
+    {"title": "Make the review a one-line command", "detail": "Match id in, review out, so friends can use it without this session"},
+    {"title": "Fill the effects that still have no number", "detail": "200 effects on enemies have no magnitude or no duration in the structured files because the game files give no single field for them. Worth a pass by hand for the common ones"}
   ],
   "needs_you": [
-    {
-      "title": "Read the review of your match",
-      "detail": "data/reviews/153174882_review.md, written from the full record. Say where it is wrong or obvious; that is the test of the knowledge layer"
-    },
-    {
-      "title": "Try the live coach with your API key",
-      "detail": "live/coach_live.py is built and works in dry run; the real model call has never run. Steps in live/README.md. About $0.15 for the first press of a session and $0.01 for each later one at Sonnet 5.5 (estimates)"
-    },
-    {
-      "title": "One sandbox test, two minutes",
-      "detail": "Does weapon damage from items and from souls invested add or multiply? Holliday with Glass Cannon: a damage ratio of 2.39 means add, 2.85 means multiply. Steps in ontology/mechanics/formulas.md"
-    },
-    {
-      "title": "A licence for the repo",
-      "detail": "The repo is public with no licence chosen. MIT for the code is the usual pick; say the word"
-    }
+    {"title": "Read the review of your match", "detail": "data/reviews/153174882_review.md, written from the full record. Say where it is wrong or obvious; that is the test of the knowledge layer"},
+    {"title": "Try the live coach with your API key", "detail": "live/coach_live.py is built and works in dry run; the real model call has never run. Steps in live/README.md. About $0.15 for the first press of a session and $0.01 for each later one at Sonnet 5.5 (estimates)"},
+    {"title": "Look at the new graphs", "detail": "Graph previews now come from the structured ontology: try Haze, Dispel Magic, Cheat Death and Celeste vs Haze, and click a rule node. Say what reads badly"},
+    {"title": "One sandbox test, two minutes", "detail": "Does weapon damage from items and from souls invested add or multiply? Holliday with Glass Cannon: a damage ratio of 2.39 means add, 2.85 means multiply. Steps in ontology/mechanics/formulas.md"},
+    {"title": "A licence for the repo", "detail": "The repo is public with no licence chosen. MIT for the code is the usual pick; say the word"}
   ],
   "open_questions": [
-    {
-      "title": "Does weapon damage add or multiply?",
-      "detail": "The wiki's formula puts item and investment bonuses in one multiplier but never says so outright. The calculator assumes they add"
-    },
-    {
-      "title": "Does item damage trigger Celeste's Light Eater?",
-      "detail": "Light Eater adds spirit damage on every bullet and melee hit. Whether item damage such as Torment Pulse also triggers it is not on the wiki page"
-    },
-    {
-      "title": "Three wiki values that look doubtful",
-      "detail": "Graves 'cannot crit' (the game file says it can), Spirit Rend's -33%, and Shining Wonder's second upgrade (+90 or +80). Kept as both values in ontology/mechanics/wiki_lookups.md"
-    },
-    {
-      "title": "How far back does the death panel reach?",
-      "detail": "It varies between deaths and we do not know the rule. About a quarter of the damage sits behind 'Show More'"
-    },
-    {
-      "title": "What the calculator cannot value",
-      "detail": "Barriers, active items, fire-rate cuts, purges and anything given to teammates. The coach labels picks that rest on those as judgment"
-    }
+    {"title": "Does weapon damage add or multiply?", "detail": "The wiki's formula puts item and investment bonuses in one multiplier but never says so outright. The calculator assumes they add"},
+    {"title": "Does item damage trigger Celeste's Light Eater?", "detail": "Light Eater adds spirit damage on every bullet and melee hit. Whether item damage such as Torment Pulse also triggers it is not on the wiki page"},
+    {"title": "Three wiki values that look doubtful", "detail": "Graves 'cannot crit' (the game file says it can), Spirit Rend's -33%, and Shining Wonder's second upgrade (+90 or +80). Kept as both values in ontology/mechanics/wiki_lookups.md"},
+    {"title": "How far back does the death panel reach?", "detail": "It varies between deaths and we do not know the rule. About a quarter of the damage sits behind 'Show More'"},
+    {"title": "What the calculator cannot value", "detail": "Barriers, active items, fire-rate cuts, purges and anything given to teammates. The coach labels picks that rest on those as judgment"},
+    {"title": "Does Unstoppable block slows?", "detail": "The structured files say yes, inferred from a shared setting in the game files, not from the item's own text"}
+  ],
+  "settled_today": [
+    {"title": "The ontology is split by kind of fact", "detail": "ontology/structured/ (rebuilt from the game files: 481 entities, 1,937 relations, 28 rules, 161 wiki-confirmed rows) is the source for who applies, removes, blocks and reduces what. The effects page, the effects section of the hero sheets, the hub graphs and the live coach's hero cards are generated from it. Rules, formulas, wiki answers and open questions stay in the prose pages. See ontology/COMPARISON.md"}
   ]
 }
