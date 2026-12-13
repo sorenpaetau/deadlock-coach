@@ -49,13 +49,14 @@ KINDS = {
         bullet_resist_shred spirit_resist_shred melee_resist_shred damage_amp
         damage_reduction spirit_damage_reduction weapon_damage_reduction
         spirit_power_reduction dash_reduction reveal shooting_penalty fixation_stacks
-        max_health_steal static_charge vision_reduction accuracy_reduction""",
+        max_health_steal static_charge vision_reduction accuracy_reduction action_slow""",
     "buff": """barrier lifesteal bullet_lifesteal spirit_lifesteal melee_lifesteal
         move_speed fire_rate bullet_resist spirit_resist invulnerability death_immunity
         weapon_damage spirit_power healing_amp melee_damage_bonus unstoppable
         untargetable spirit_damage_amp outgoing_damage_amp bullet_evasion invisibility
         damage_deferral self_cast_redirect item_range item_duration barrier_amp
-        ability_duration ability_range ability_radius cooldown_reduction""",
+        ability_duration ability_range ability_radius cooldown_reduction
+        damage_resist max_health bullet_deflect damage_cap incoming_healing_amp action_speed melee_resist""",
     "event": """bullet_damage spirit_damage melee_damage healing interrupt cooldown_reset
         chain_lightning stamina_loss bullet_on_hit health_swap charge_restore
         ultimate_copy early_detonation extra_bounce extra_projectiles ability_trigger periodic_damage teleport""",
@@ -73,7 +74,17 @@ STATS = {
     "spirit_power_reduction": "spirit_power", "shooting_penalty": "move_speed",
     "weapon_damage_reduction": "weapon_damage", "spirit_damage_reduction": "spirit_damage",
     "accuracy_reduction": "accuracy", "bullet_evasion": "bullet_evasion", "vision_reduction": "vision",
+    "damage_resist": "damage_taken", "max_health": "max_health", "incoming_healing_amp": "incoming_healing",
+    "action_speed": "action_speed", "action_slow": "action_speed", "damage_cap": "damage_taken",
 }
+# A purge cannot take back a displacement that has already happened. Removal
+# rules skip these; immunity ("blocks") and duration rules still apply.
+INSTANT = {"knockback", "knockup", "pull", "swap"}
+# In-game wording treats crowd control as debuffs: Divine Barrier removes
+# "all non-stun debuffs", so a stun is a debuff. A debuff rule therefore covers
+# both kinds unless its text narrows it. Buff rules cover buffs only.
+COVERS = {"debuff": ["debuff", "crowd_control"], "buff": ["buff"]}
+WIKI = HERE / "wiki_facts.json"
 for stat in ("bullet_resist spirit_resist melee_resist move_speed fire_rate spirit_power "
              "weapon_damage lifesteal spirit_lifesteal bullet_lifesteal melee_lifesteal evasion").split():
     STATS[stat] = stat
@@ -115,18 +126,124 @@ def innate_stat(prop, loc):
     return name + suffix, value
 
 
+def clean(text, loc):
+    text = re.sub(r"<br\s*/?>", ". ", text or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\{g:citadel_inline_attribute:'([^']+)'\}",
+                  lambda m: loc.get("InlineAttribute_" + m[1], m[1]), text)
+    text = re.sub(r"\{g:citadel_binding:'([^']+)'\}", r"[\1]", text)
+    text = re.sub(r"\{s:([^}]+)\}", r"\1", text)
+    return " ".join(text.split())
+
+
+def upgrade_rows(card, loc, src):
+    """Each upgrade tier as field deltas from the card, plus its tooltip line when one exists.
+
+    Deltas add to the base value. Labels come from the card's own property names or
+    english.json `<Field>_label`; a field with neither keeps its key.
+    """
+    names = {}
+    for _, sec in sections(card):
+        for prop in properties(sec):
+            if prop.get("Name"):
+                names.setdefault(prop["Key"], prop["Name"])
+    for key, header in (card.get("Headers") or {}).items():
+        if header.get("Name"):
+            names.setdefault(key, header["Name"])
+    rows = []
+    for i, up in enumerate(card.get("Upgrades") or []):
+        changes = []
+        for field, value in up.items():
+            if field == "DescKey":
+                continue
+            change = {"field": field, "label": names.get(field) or loc.get(field + "_label") or field}
+            if isinstance(value, dict):
+                change["delta"] = value.get("Value")
+                scale = value.get("Scale")
+                if isinstance(scale, dict) and scale.get("Value"):
+                    change["scale"] = {"type": scale["Type"], "coefficient": scale["Value"]}
+            else:
+                change["delta"] = value
+            unit = loc.get(field + "_postfix")
+            if unit:
+                change["unit"] = unit.strip()
+            changes.append(change)
+        row = {"tier": i + 1, "changes": changes, "src": f"{src}.Upgrades.{i}"}
+        if up.get("DescKey") and loc.get(up["DescKey"]):
+            row["text"] = clean(loc[up["DescKey"]], loc)
+            row["src"] += " + localizations/english.json#" + up["DescKey"]
+        rows.append(row)
+    return rows
+
+
 def tooltip_mentions(card, loc):
     key = card["Key"]
     keys = {k for k in loc if k.startswith(key + "_desc") and not k.endswith("_old")}
     keys.update(sec.get("DescKey") for _, sec in sections(card))
     keys.update(up.get("DescKey") for up in card.get("Upgrades", []))
-    text = " ".join(loc.get(k, "") for k in sorted(keys - {None}))
-    text = re.sub(r"<[^>]+>", " ", text)
-    text = re.sub(r"\{g:citadel_inline_attribute:'([^']+)'\}",
-                  lambda m: loc.get("InlineAttribute_" + m[1], m[1]), text)
-    text = " ".join(text.split())
+    text = clean(" ".join(loc.get(k, "") for k in sorted(keys - {None})), loc)
     return {effect for effect, pattern in MENTIONS.items()
             if re.search(rf"\b(?:{pattern})\b", text, re.I)}
+
+
+WIKI_PREDICATES = {"applies", "removes", "blocks", "reduces", "does_not_block", "ignores",
+                   "triggered_by", "not_triggered_by", "stacks_with"}
+
+
+def merge_wiki(path, entities, relations, rules):
+    """Merge hand-kept facts from the wiki (see wiki_facts.json and mechanics/wiki_lookups.md).
+
+    A row that names a `rule` attaches to that rule's `confirmed` list (or `exceptions`
+    when `exception` is true) instead of becoming a relation, so the rule stays one record.
+    Other rows become relations tagged `wiki`. Wiki-only rules go in `rules`.
+    """
+    if not path.exists():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    by_id = {r["id"]: r for r in rules}
+
+    def check(eid):
+        if eid.startswith("effect:") and eid[7:] in KIND:
+            return
+        if eid not in entities:
+            raise KeyError(f"{path.name}: unknown id {eid}")
+
+    for r in data.get("rules", []):
+        check(r["s"])
+        if r["id"] in by_id:
+            raise ValueError(f"{path.name}: duplicate rule {r['id']}")
+        q = dict(r["q"])
+        if r["s"].startswith("ability:"):
+            q.setdefault("at_tier", 0)
+        rule = {"id": r["id"], "s": r["s"], "p": r["p"],
+                "o_class": {"type": "effect", "kind": r["kind"], "covers": list(r.get("covers") or COVERS[r["kind"]])},
+                "q": q, "except": list(r.get("except", [])), "tag": "wiki", "src": r["src"],
+                "confirmed": [], "exceptions": []}
+        rules.append(rule)
+        by_id[rule["id"]] = rule
+    for row in data["rows"]:
+        check(row["s"])
+        if "o" in row:
+            check(row["o"])
+        if "effect" in row:
+            check(row["effect"])
+        if "rule" in row:
+            target = by_id[row["rule"]]
+            if target["s"] != row["s"]:
+                raise ValueError(f"{path.name}: {row['rule']} belongs to {target['s']}, not {row['s']}")
+            entry = {k: row[k] for k in ("o", "effect", "at_tier", "scope", "note") if k in row}
+            entry.update(tag="wiki", src=row["src"])
+            target["exceptions" if row.get("exception") else "confirmed"].append(entry)
+            continue
+        if row["p"] not in WIKI_PREDICATES:
+            raise ValueError(f"{path.name}: unexpected predicate {row['p']}")
+        q = {"target": row.get("target", "self")}
+        if row["s"].startswith("ability:"):
+            q["at_tier"] = row.get("at_tier", 0)
+        for key in ("magnitude", "unit", "duration_s", "condition", "note"):
+            if key in row:
+                q[key] = row[key]
+        relations.append(dict(s=row["s"], p=row["p"], o=row["o"], q=q, tag="wiki", src=row["src"]))
 
 
 def build(data):
@@ -166,6 +283,7 @@ def build(data):
             props = {HEADERS[k]: v["Value"] for k, v in card["Headers"].items()
                      if k in HEADERS and not v.get("Hidden") and v["Value"] != -1}
             entity(aid, name, props, src)
+            entities[aid]["upgrades"] = upgrade_rows(card, loc, src)
             link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
             mentions[aid] = tooltip_mentions(card, loc)
             # The same scaled stat can appear in both a header and the body.
@@ -245,15 +363,19 @@ def build(data):
             s, src, q = resolve(name, src, target, q)
             link(s, p, "effect:" + effect, src, tag, **q)
 
-        def rule(name, rid, group, target="self", p="removes", tag="text", *, src, exceptions=(), **q):
+        def rule(name, rid, group, target="self", p="removes", tag="text", *, src, exceptions=(),
+                 covers=None, **q):
             s, src, q = resolve(name, src, target, q)
-            rules.append({"id": "rule:" + rid, "s": s, "p": p, "o_class": {"type": "effect", "kind": group},
-                          "q": q, "except": list(exceptions), "tag": tag, "src": src})
+            o_class = {"type": "effect", "kind": group, "covers": list(covers or COVERS[group])}
+            rules.append({"id": "rule:" + rid, "s": s, "p": p, "o_class": o_class,
+                          "q": q, "except": list(exceptions), "tag": tag, "src": src,
+                          "confirmed": [], "exceptions": []})
 
         module.extract(add, rule, raw, raw_cards)
 
     reviewed("ability", ability_effects, abilities, cards)
     reviewed("item", item_effects, shop, shop_cards)
+    merge_wiki(WIKI, entities, relations, rules)
     for r in sorted(relations, key=lambda row: row["p"] != "applies"):
         eid = r["o"]
         if eid.startswith("effect:") and eid not in entities:
@@ -268,20 +390,25 @@ def build(data):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("data", nargs="?", type=Path, default=DATA)
+    parser.add_argument("--out", type=Path, default=HERE,
+                        help="folder for entities/relations/rules.json and REPORT.md (default: this folder)")
     args = parser.parse_args()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
     version = re.search(r"ClientVersion=(\d+)", (args.data / "version.txt").read_text()).group(1)
     entities, relations, rules, mentions = build(args.data)
     for name, rows in [("entities", entities), ("relations", relations), ("rules", rules)]:
-        (HERE / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
-                                              encoding="utf-8", newline="\n")
+        (out / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
+                                             encoding="utf-8", newline="\n")
     # Queries load the generated files. Run the competency questions on this build.
     if __package__:
-        from . import questions
+        from . import query, questions
     else:
-        import questions
+        import query, questions
+    query.load(out)
     report = audit.report(HERE.parent, version, entities, relations, rules, mentions, questions.table())
     report += "\n" + "\n".join(questions.cards()) + "\n"
-    (HERE / "REPORT.md").write_text(report, encoding="utf-8", newline="\n")
+    (out / "REPORT.md").write_text(report, encoding="utf-8", newline="\n")
     print(report.split("\n\n")[1])
 
 

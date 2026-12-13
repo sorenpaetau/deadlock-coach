@@ -29,7 +29,11 @@ Use a full ID for ambiguous names, e.g. `ability:silver_transformed_lycan_curse`
 
 1. Identify the part of the ability that matters. On Seven's Static Charge, the initial charge lasts 3.5 s and the subsequent area stun lasts 0.9 s at base. They have different answers.
 2. Check who receives the effect, its tier, the trigger, and whether the response must already be active. A self penalty cannot be recommended as a way to weaken an opponent.
-3. Treat **class candidate** as a conditional inference. Dispel Magic's text covers non-ultimate negative effects. It never names Static Charge. It also forbids activation while stunned or asleep. Report the timing constraint and the uncertainty about this particular purge.
+3. Read the answer mode. **confirmed**: the game text or files name this effect. **confirmed (wiki)**: a general rule
+   ("removes all non-ultimate debuffs") plus a wiki row naming this ability or item (Dispel Magic vs Static Charge).
+   **by rule**: only the general rule covers it; nothing names the pair, so it is a conditional inference.
+   **not removed (wiki)** / **gets through (wiki)**: a wiki row names an exception (Knockdown's stun vs Dispel Magic;
+   Fixation's stacks through Metal Skin). Dispel Magic also forbids activation while stunned or asleep; report timing.
 4. Use **inferred** for a link through a stat, such as enemy healing reduction against a healing ability. **Excluded ultimate** and **activation blocked** refer to the stated rule or stage only. **Unknown** means the files or this index do not establish a match.
 5. Cite the source key and preserve the label. A line ending in `+2` has two more references in the JSON. Keep build popularity, advice and player statistics outside the answer until the mechanic is established.
 
@@ -37,6 +41,45 @@ Use a full ID for ambiguous names, e.g. `ability:silver_transformed_lycan_curse`
 Use `what_answers` to see those, and supply `--source` for ultimate exclusions, resistance bypass and explicit no-cleanse flags.
 Use `ability` for individual scaling fields. `hero` hides routine range, radius, duration, charge and cooldown multipliers.
 These calls do not simulate a fight or rank purchases.
+
+## Interface for generators (stable)
+
+Other scripts (effects table, hero-sheet effects sections, hub graphs, live coach cards) read this folder only
+through these functions. Call `query.load(folder)` first to read a build written with `--out`; the default is this
+folder. Names accept display names or full ids. All are on the command line too
+(`python ontology/structured/query.py <function> ...`, see `--help`).
+
+| Function | Returns |
+|---|---|
+| `hero_card(name, compact=False)` | Text. Full: kit, effects with citations, one `Tn upgrade:` line per tier, wiki confirmations. Compact: one line per effect (`[Tn] effect → target magnitude duration`), no ids or citations, about 400–800 characters per hero. |
+| `item_card(name, compact=False)` | Text, same two forms for an item. |
+| `team_cards(names, compact=True)` | Text: the hero cards for a list (or comma string) of heroes, blank line between. |
+| `answers_for_effect(effect, source=None)` | Text: same as `what_answers`; each line starts with its mode. |
+| `answers_for_hero(name)` | Text: per effect the hero applies to enemies, the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / not removed (wiki), with holder costs. Debuff-resist rules share one line. |
+| `effects_table()` | List of dicts, keys `effect, source, ability, target, magnitude, unit, duration, tier, condition, tag, src`, sorted on effect, source, ability, tier, target. Every `applies` row (enemy, self and ally). `source` is the hero or item name; `ability` is empty for items. |
+| `graph_for(kind, name, opponent=None)` | Dict `{"nodes": [...], "edges": [...]}` for kind `hero`, `item` or `matchup` (`graph_for("matchup", "Seven", "Haze")` or `"Seven vs Haze"`). Nodes: `id, type, label`. Edges: `s, p, o, tag, src` plus qualifiers. A general rule is one node (`rule:...`) with one `has_rule` edge from its holder; wiki confirmations add `confirmed_on` / `exception_for` edges from the rule node only to nodes already in the graph. |
+
+`build.py --out <dir>` writes the three JSON files and REPORT.md into `<dir>` (default: this folder), so a rebuild
+can be diffed before replacing the committed files. The build is deterministic: two runs give byte-identical JSON.
+
+## Wiki facts
+
+[wiki_facts.json](wiki_facts.json) is hand-maintained from `ontology/mechanics/wiki_lookups.md` (deadlock.wiki,
+CC BY-NC-SA 4.0: short paraphrases only, never training data). `build.py` merges it with tag `wiki`:
+- a row with `rule` becomes an entry in that rule's `confirmed` list, or `exceptions` with `"exception": true`
+  (`o` = the ability or item named, optional `effect`, `at_tier` = the wiki's "after Tn", or `scope` for a whole
+  class such as "ultimate debuffs");
+- any other row becomes a relation (`applies`, `blocks`, `does_not_block`, `ignores`, `triggered_by`,
+  `not_triggered_by`, `stacks_with`) with `q.note`;
+- `rules` adds a rule that only the wiki states (Shocking Reanimation's purge).
+Each row's `src` names the wiki page and section as wiki_lookups.md records it. Edit the JSON by hand; ids are
+checked at build time.
+
+Removal rules carry `o_class.covers`: a debuff rule covers `debuff` and `crowd_control`, because the game's own
+wording counts crowd control as debuffs ("non-stun debuffs"). `except` then removes what the text excludes
+(stun for Divine Barrier and Cheat Death; ultimates for Dispel Magic, Smoke Bomb, Frozen Shelter, The Cube,
+Wretched Vapors and Quantum Entanglement; nothing for Kingside Knight). Knockback, knockup, pull and swap are
+instantaneous and never answered by a removal rule.
 
 ## Data in ten lines
 
@@ -48,13 +91,16 @@ These calls do not simulate a fight or rank purchases.
 6. `target` is relative to the caster. `also_self` means both benefit. `can_self_cast` allows either target.
 7. `at_tier` is the first applicable upgrade level, with 0 for base. Magnitudes use the named effect's direction. `part` distinguishes innate, passive and active.
 8. `scales_with` points to a `stat:` literal. `field`, `base` and `coefficient` refer to one card field. The game uses several different scaling formulas.
-9. [rules.json](rules.json) records each class statement once, with scope and exceptions. Effects use buff, debuff, crowd_control or event. Events such as completed hits and heal ticks stay outside purge rules.
-10. `tag` describes the evidence for each fact. `file` denotes structured data, `text` a tooltip, `inferred` an interpretation. `src` lists relative file paths and keys separated by ` + `.
+9. [rules.json](rules.json) records each class statement once, with `q.scope` in the tooltip's terms, `except`, `o_class.covers`, and the wiki `confirmed` / `exceptions` lists. Effects use buff, debuff, crowd_control or event. Events such as completed hits and heal ticks stay outside purge rules.
+10. `tag` describes the evidence for each fact. `file` denotes structured data, `text` a tooltip, `inferred` an interpretation, `wiki` a row from wiki_facts.json. `src` lists relative file paths and keys separated by ` + ` (list positions are numbers, e.g. `Upgrades.2`); wiki sources start with `deadlock.wiki/`.
+
+Ability entities also carry `upgrades`: one entry per tier with the changed card fields (`field`, `label`, `delta`, optional `scale` and `unit`), the tooltip text, and `src`.
 
 ## Rebuild and verify
 
 ```powershell
 python ontology/structured/build.py data/deadlock-data/data
+python ontology/structured/build.py --out data/scratch/rebuild   # compare before replacing
 python -m unittest -v ontology.structured.test_interactions
 ```
 
@@ -84,7 +130,7 @@ and adapts the [W3C pattern for relation attributes](https://www.w3.org/TR/swbp-
 
 ### Three weak areas
 
-- **Exact purge and immunity exceptions.** Most tools name effect classes. Test important pairs in the game, starting with the charge before Seven's stun. Keep observations separate from file evidence.
-- **Conditional and multi-stage effects.** Numeric changes after an effect's first tier, interactions with other abilities and unresolved modifier triggers are incomplete. Review the [unmatched sources](REPORT.md#comparison-with-effectsmd) before promoting any.
+- **Exact purge and immunity exceptions.** Most tools name effect classes. The wiki confirms Dispel Magic's list and a few others; every other pair is "by rule". Keep observations separate from file evidence.
+- **Conditional and multi-stage effects.** Upgrade deltas are printed per tier on the cards, but an effect's magnitude is stored at the tier that introduces it; later deltas are not folded into it. Interactions with other abilities and unresolved modifier triggers are incomplete. Review the [unmatched sources](REPORT.md#comparison-with-effectsmd) before promoting any.
 - **Stacking and final values.** Coefficients and base effects do not establish stacking order, caps, or enhanced and corrupted variants. No final damage or net healing result is implied.
 

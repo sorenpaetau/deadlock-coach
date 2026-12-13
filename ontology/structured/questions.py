@@ -40,9 +40,15 @@ CASES = [
     ("What can prevent sleep or remove it automatically?", query.what_answers, ("sleep",),
      ("Unstoppable active blocks sleep", "Indomitable passive removes sleep"), ("Dispel Magic",)),
     ("Can I use Dispel Magic before and after Static Charge detonates?", query.interaction, ("Dispel Magic", "Static Charge"),
-     ("3.5s", "class candidate", "0.9s", "activation blocked"), ()),
+     ("3.5s", "confirmed (wiki)", "0.9s", "activation blocked"), ()),
     ("Does Dispel Magic cover Pocket's Affliction?", query.interaction, ("Dispel Magic", "Affliction"),
-     ("excluded ultimate",), ("class candidate",)),
+     ("excluded ultimate",), ("by rule",)),
+    ("Does Divine Barrier remove Binding Word's silence?", query.what_answers, ("silence", "Binding Word"),
+     ("by rule · Divine Barrier active removes all non-stun debuffs", "Cheat Death"), ()),
+    ("Does Dispel Magic remove Knockdown's stun?", query.what_answers, ("stun", "Knockdown"),
+     ("not removed (wiki) · Dispel Magic", "the stun itself is not removed"), ("by rule · Dispel Magic",)),
+    ("What still gets through Metal Skin from Fixation?", query.interaction, ("Metal Skin", "Fixation"),
+     ("gets through (wiki)", "T1 spirit damage still lands"), ()),
     ("Which part of Static Charge scales with Duration Extender?", query.interaction, ("Duration Extender", "Static Charge"),
      ("imbued ability only", "StunDuration (base 0.9)"), ("ShockDelay",)),
     ("Can Mystic Expansion affect both distance and radius?", query.interaction, ("Mystic Expansion", "Static Charge"),
@@ -54,7 +60,7 @@ CASES = [
     ("Does the no-cleanse flag matter for Indomitable?", query.interaction, ("Indomitable", "Singularity"),
      ("excluded by no-cleanse flag",), ()),
     ("Do the files establish a cleanse for Storm Cloud's damage ticks?", query.what_answers, ("periodic damage", "Storm Cloud"),
-     ("periodic damage on enemy", "Interaction unknown"), ("Dispel Magic", "class candidate")),
+     ("periodic damage on enemy", "Interaction unknown"), ("Dispel Magic", "by rule")),
     ("Which part of Metal Skin answers Bullet Dance?", query.interaction, ("Metal Skin", "Bullet Dance"),
      ("innate reduces bullet damage on self 12%", "active blocks bullet damage on self for 5s"), ("blocks spirit damage",)),
     ("Does the evidence establish Metal Skin versus Tankbuster?", query.interaction, ("Metal Skin", "Tankbuster"),
@@ -62,7 +68,8 @@ CASES = [
     ("Are Capacitor's two triggers and timers separate?", query.item, ("Capacitor",),
      ("built from Tesla Bullets", "cooldown 40s", "passive cooldown 0.2s", "active applies slow", "passive applies chain lightning"), ()),
     ("Do both heroes and items supply responses in a matchup?", query.matchup, ("Seven", "Haze"),
-     ("Smoke Bomb T3 removes debuffs", "Indomitable passive removes stun", "Metal Skin active blocks bullet damage"), ()),
+     ("Smoke Bomb T3 removes non-ultimate debuffs", "Indomitable passive removes stun",
+      "Metal Skin active blocks bullet damage"), ()),
 ]
 
 
@@ -101,7 +108,8 @@ def table():
 def cards():
     yield "## Six reference cards"
     yield ""
-    yield "These show base values and the tier that introduces each effect. Later numerical upgrades are partial."
+    yield ("These show base values, the tier that introduces each effect, and one line per upgrade tier "
+           "with the changed fields.")
     for fn, names in [(query.hero, ("Celeste", "Haze", "Warden")),
                       (query.item, ("Dispel Magic", "Healbane", "Metal Skin"))]:
         for name in names:

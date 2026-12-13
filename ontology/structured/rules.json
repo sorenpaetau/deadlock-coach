@@ -5,17 +5,24 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "at_tier": 3,
       "magnitude": 20,
       "unit": "%"
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_passive_beefy_t3_desc + json/ability-cards.json#hero_atlas.3.Upgrades"
+    "src": "localizations/english.json#citadel_ability_passive_beefy_t3_desc + json/ability-cards.json#hero_atlas.3.Upgrades.2.StatusResistancePercent",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:ability_baba_bench_run_debuff_resist",
@@ -23,10 +30,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "at_tier": 0,
       "magnitude": 25,
       "unit": "%",
@@ -34,7 +46,9 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.StatusResistancePercent + json/ability-data.json#ability_baba_bench_run.AbilityDuration"
+    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.StatusResistancePercent + json/ability-data.json#ability_baba_bench_run.AbilityDuration",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:citadel_ability_sticky_bomb_debuff_resist",
@@ -42,10 +56,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "at_tier": 3,
       "magnitude": 25,
       "unit": "%",
@@ -54,7 +73,9 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_sticky_bomb_t3_desc + json/ability-cards.json#hero_bebop.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_sticky_bomb_t3_desc + json/ability-cards.json#hero_bebop.2.Upgrades.2.StatusResistancePercent + json/ability-cards.json#hero_bebop.2.Upgrades.2.MovementSpeedBonusDuration",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:quantum_entanglement_reduces_debuffs",
@@ -62,19 +83,33 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
       "magnitude": 50,
       "unit": "%",
-      "at_tier": 3
+      "at_tier": 3,
+      "scope": "non-ultimate debuffs"
     },
     "except": [
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_void_sphere_t3_desc + json/ability-cards.json#hero_dynamo.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_void_sphere_t3_desc + json/ability-cards.json#hero_dynamo.2.Upgrades.2.ReduceDebuffs",
+    "confirmed": [],
+    "exceptions": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "does not remove ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ]
   },
   {
     "id": "rule:smoke_bomb_removes_debuffs",
@@ -82,17 +117,31 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
-      "at_tier": 3
+      "at_tier": 3,
+      "scope": "non-ultimate debuffs"
     },
     "except": [
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#ability_smoke_bomb_t3_desc"
+    "src": "localizations/english.json#ability_smoke_bomb_t3_desc",
+    "confirmed": [],
+    "exceptions": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "does not remove ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ]
   },
   {
     "id": "rule:frozen_shelter_removes_debuffs",
@@ -100,18 +149,32 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "ally",
       "also_self": true,
-      "at_tier": 3
+      "at_tier": 3,
+      "scope": "non-ultimate debuffs"
     },
     "except": [
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#ability_ice_dome_t3_desc"
+    "src": "localizations/english.json#ability_ice_dome_t3_desc",
+    "confirmed": [],
+    "exceptions": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "does not remove ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ]
   },
   {
     "id": "rule:leech_therapy_reduces_buffs",
@@ -119,18 +182,24 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "buff"
+      "kind": "buff",
+      "covers": [
+        "buff"
+      ]
     },
     "q": {
       "target": "enemy",
       "magnitude": 0.65,
       "unit": "s/s",
+      "scope": "enemy buff durations",
       "condition": "shortens buff durations while attached",
       "at_tier": 0
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_nurse_leech_therapy_desc + json/ability-data.json#ability_nurse_leech_therapy.LeechEatDurationPerSecond"
+    "src": "localizations/english.json#ability_nurse_leech_therapy_desc + json/ability-data.json#ability_nurse_leech_therapy.LeechEatDurationPerSecond",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:wretched_vapors_removes_debuffs",
@@ -138,18 +207,25 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "ally",
       "can_self_cast": true,
-      "at_tier": 3
+      "at_tier": 3,
+      "scope": "non-ultimate debuffs"
     },
     "except": [
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#ability_nurse_adrenaline_rush_t3_desc"
+    "src": "localizations/english.json#ability_nurse_adrenaline_rush_t3_desc",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:kingside_knight_removes_debuffs",
@@ -157,16 +233,23 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "all debuffs",
       "condition": "after a move",
       "at_tier": 3
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_chessmaster_knightbuff_t3_desc"
+    "src": "localizations/english.json#ability_chessmaster_knightbuff_t3_desc",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:ability_frank_selfzap_debuff_resist",
@@ -174,17 +257,24 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "at_tier": 3,
       "magnitude": 50,
       "unit": "%"
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_selfzap_t3_desc + json/ability-cards.json#hero_frank.2.Upgrades"
+    "src": "localizations/english.json#ability_frank_selfzap_t3_desc + json/ability-cards.json#hero_frank.2.Upgrades.2.StatusResistancePercent",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:the_cube_removes_debuffs",
@@ -192,18 +282,32 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "ally",
       "can_self_cast": true,
-      "at_tier": 3
+      "at_tier": 3,
+      "scope": "all non-ultimate debuffs"
     },
     "except": [
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#viscous_restorative_goo_t3_desc"
+    "src": "localizations/english.json#viscous_restorative_goo_t3_desc",
+    "confirmed": [],
+    "exceptions": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "does not remove ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ]
   },
   {
     "id": "rule:ability_warden_high_alert_debuff_resist",
@@ -211,10 +315,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "at_tier": 3,
       "magnitude": 30,
       "unit": "%",
@@ -222,7 +331,9 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_warden_high_alert_t3_desc + json/ability-cards.json#hero_warden.2.Upgrades + json/ability-data.json#ability_warden_high_alert.AbilityDuration"
+    "src": "localizations/english.json#ability_warden_high_alert_t3_desc + json/ability-cards.json#hero_warden.2.Upgrades.2.StatusResistancePercent + json/ability-data.json#ability_warden_high_alert.AbilityDuration",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:shadow_transformation_blocks_debuffs",
@@ -230,17 +341,30 @@
     "p": "blocks",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
-      "scope": "negative effects",
+      "scope": "negative status effects",
       "condition": "during transformation",
       "at_tier": 0
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_infinity_slash_desc + json/ability-data.json#citadel_ability_infinity_slash.BuffModifier"
+    "src": "localizations/english.json#citadel_ability_infinity_slash_desc + json/ability-data.json#citadel_ability_infinity_slash.BuffModifier",
+    "confirmed": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "also removes ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ],
+    "exceptions": []
   },
   {
     "id": "rule:dispel_magic_removes_debuffs",
@@ -248,11 +372,15 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
-      "scope": "negative effects",
+      "scope": "all non-ultimate negative effects",
       "cannot_activate_while": [
         "stun",
         "sleep"
@@ -264,7 +392,682 @@
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration"
+    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration",
+    "confirmed": [
+      {
+        "o": "ability:abrams_siphon_life",
+        "note": "one damage tick",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:abrams_shoulder_charge",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:apollo_disengaging_sigil",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:apollo_riposte",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:baba_threadsap",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:baba_baba_s_brew",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:bebop_exploding_uppercut",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:bebop_sticky_bomb",
+        "note": "the bomb drops to the ground",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:bebop_grapple_arm",
+        "at_tier": 1,
+        "note": "also its brief slow right after the drag",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:billy_bashdown",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:billy_blasted",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:calico_gloom_bombs",
+        "at_tier": 2,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:celeste_light_eater",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:celeste_dazzling_trick",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:deadman_danny_chimera_mk1",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:deadman_danny_jettison_fuel",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:drifter_rend",
+        "at_tier": 3,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:drifter_stalker_s_mark",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:dynamo_kinetic_pulse",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:graves_jar_of_dead",
+        "at_tier": 2,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:graves_grasping_hands",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:graves_essence_theft",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:grey_talon_rain_of_arrows",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:grey_talon_spirit_snare",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:haze_sleep_dagger",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:haze_fixation",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:holliday_powder_keg",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:holliday_crackshot",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:infernus_napalm",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:infernus_flame_dash",
+        "note": "including the short lingering burn",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:infernus_afterburn",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:ivy_entangling_thorns",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:ivy_stone_form",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:kelvin_frost_grenade",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:kelvin_arctic_beam",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:lady_geist_life_drain",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:lady_geist_malice",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:lash_ground_strike",
+        "at_tier": 2,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:lash_flog",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mcginnis_spectral_wall",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mina_love_bites",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mirage_fire_scarabs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mirage_dust_devil",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mirage_djinn_s_mark",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mo_krill_scorn",
+        "note": "only if cast at the same moment, plus its T3 debuff",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mo_krill_burrow",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:mo_krill_sand_blast",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:paige_bookwyrm",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:paige_captivating_read",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:paradox_pulse_grenade",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:paradox_time_wall",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:paradox_kinetic_carbine",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:pocket_barrage",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:pocket_enchanter_s_satchel",
+        "at_tier": 3,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:rat_king_scrap_grenade",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:rat_king_rat_swarm",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:rem_pillow_toss",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:seven_lightning_ball",
+        "at_tier": 2,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:seven_power_surge",
+        "at_tier": 3,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:shiv_serrated_knives",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:shiv_slice_and_dice",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:silver_boot_kick",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:silver_entangling_bola",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:silver_transformed_mauling_leap",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:silver_transformed_tail_whack",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:sinclair_vexing_bolt",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:solomon_setup_bishop",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:solomon_rook_battery",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:the_doorman_call_bell",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:the_doorman_luggage_cart",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:venator_consecrating_grenade",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:venator_hex_lined_snap_trap",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:victor_pain_battery",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:victor_aura_of_suffering",
+        "note": "one damage tick and the T1 debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:vindicta_stake",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:vindicta_crow_familiar",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:violet_flow_state",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:violet_still_life",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:viscous_splatter",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:viscous_puddle_punch",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:vyper_screwjab_dagger",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:vyper_lethal_venom",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:warden_alchemical_flask",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:warden_binding_word",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:wraith_card_trick",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:yamato_power_slash",
+        "at_tier": 1,
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:yamato_flying_slash",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "ability:yamato_crimson_slash",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
+      },
+      {
+        "o": "item:stalker",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:slowing_bullets",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:spirit_shredder",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:weakening_headshot",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:hollow_point",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:point_blank",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:spirit_rend",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:toxic_bullets",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:capacitor",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:crippling_headshot",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:crushing_fists",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:silencer",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:healbane",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:lifestrike",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:inhibitor",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:siphon_bullets",
+        "note": "the attacker keeps the health it gained",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:phantom_strike",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:rusted_barrel",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:spirit_strike",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:bullet_resist_shredder",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:cold_front",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:mystic_slow",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:mystic_vulnerability",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:slowing_hex",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:spirit_sap",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:suppressor",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:decay",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:disarming_hex",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:knockdown",
+        "note": "only the debuff before the stun",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:silence_wave",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:spirit_snatch",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:arctic_blast",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:escalating_exposure",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:focus_lens",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:lightning_scroll",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:mystic_reverb",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:spirit_burn",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "o": "item:vortex_web",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      }
+    ],
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "the stun itself is not removed",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
+      },
+      {
+        "scope": "ultimate debuffs",
+        "note": "does not remove ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ]
   },
   {
     "id": "rule:divine_barrier_cleanse",
@@ -272,18 +1075,32 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "ally",
       "can_self_cast": true,
+      "scope": "all non-stun debuffs",
       "part": "active"
     },
     "except": [
       "stun"
     ],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier"
+    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier",
+    "confirmed": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "also removes ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ],
+    "exceptions": []
   },
   {
     "id": "rule:cheat_death_cleanse",
@@ -291,10 +1108,15 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "all non-stun debuffs",
       "part": "passive",
       "condition": "on otherwise lethal damage"
     },
@@ -302,7 +1124,9 @@
       "stun"
     ],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death"
+    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:cursed_relic_strips_buffs",
@@ -310,17 +1134,23 @@
     "p": "removes",
     "o_class": {
       "type": "effect",
-      "kind": "buff"
+      "kind": "buff",
+      "covers": [
+        "buff"
+      ]
     },
     "q": {
       "target": "enemy",
+      "scope": "all non-ultimate buffs",
       "part": "active"
     },
     "except": [
       "from ultimates"
     ],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:counterspell_parry",
@@ -328,18 +1158,67 @@
     "p": "blocks",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
-      "scope": "parried ability or item",
+      "scope": "damage and effects of the parried ability or item",
       "part": "passive",
       "condition": "enemy ability or item caught by next parry (includes its damage)",
       "duration_s": 0.8
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell"
+    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell.SpellParryDuration",
+    "confirmed": [],
+    "exceptions": []
+  },
+  {
+    "id": "rule:unstoppable_suppresses_debuffs",
+    "s": "item:unstoppable",
+    "p": "blocks",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
+    },
+    "q": {
+      "target": "self",
+      "scope": "negative status effects (suppressed while active)",
+      "cannot_activate_while": [
+        "stun",
+        "sleep"
+      ],
+      "part": "active",
+      "condition": "cannot activate while stunned or asleep",
+      "duration_s": 5.5
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration",
+    "confirmed": [
+      {
+        "o": "ability:infernus_afterburn",
+        "at_tier": 2,
+        "note": "suppresses the burn's spirit damage reduction while active",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Infernus#Abilities, Afterburn"
+      },
+      {
+        "o": "item:silencer",
+        "note": "suppresses its spirit damage reduction while active",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Infernus#Abilities, Afterburn"
+      }
+    ],
+    "exceptions": []
   },
   {
     "id": "rule:debuff_reducer_duration",
@@ -347,11 +1226,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
-      "scope": "negative effects",
+      "scope": "duration of all negative effects",
       "part": "passive",
       "condition": "duration only",
       "magnitude": 25,
@@ -359,7 +1242,16 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_debuff_reducer_desc + json/item-data.json#upgrade_debuff_reducer"
+    "src": "localizations/english.json#upgrade_debuff_reducer_desc + json/item-data.json#upgrade_debuff_reducer.StatusResistancePercent",
+    "confirmed": [
+      {
+        "o": "ability:infernus_afterburn",
+        "note": "debuff resist shortens the burn, not the build-up",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Infernus#Abilities, Afterburn"
+      }
+    ],
+    "exceptions": []
   },
   {
     "id": "rule:spellbreaker_resist",
@@ -367,10 +1259,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 25,
@@ -378,7 +1275,9 @@
     },
     "except": [],
     "tag": "file",
-    "src": "json/item-data.json#upgrade_spellbreaker + json/item-cards.json#upgrade_spellbreaker.Info1 + localizations/english.json#StatusResistancePercent_label"
+    "src": "json/item-data.json#upgrade_spellbreaker.StatusResistancePercent + json/item-cards.json#upgrade_spellbreaker.Info1 + localizations/english.json#StatusResistancePercent_label",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:unstoppable_resist",
@@ -386,10 +1285,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 25,
@@ -397,7 +1301,9 @@
     },
     "except": [],
     "tag": "file",
-    "src": "json/item-data.json#upgrade_unstoppable + json/item-cards.json#upgrade_unstoppable.Info1 + localizations/english.json#StatusResistancePercent_label"
+    "src": "json/item-data.json#upgrade_unstoppable.StatusResistancePercent + json/item-cards.json#upgrade_unstoppable.Info1 + localizations/english.json#StatusResistancePercent_label",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:weighted_shots_resist",
@@ -405,10 +1311,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 22,
@@ -416,7 +1327,9 @@
     },
     "except": [],
     "tag": "file",
-    "src": "json/item-data.json#upgrade_weighted_shots + json/item-cards.json#upgrade_weighted_shots.Info1 + localizations/english.json#StatusResistancePercent_label"
+    "src": "json/item-data.json#upgrade_weighted_shots.StatusResistancePercent + json/item-cards.json#upgrade_weighted_shots.Info1 + localizations/english.json#StatusResistancePercent_label",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:blood_tribute_resist",
@@ -424,10 +1337,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 8,
@@ -435,7 +1353,9 @@
     },
     "except": [],
     "tag": "file",
-    "src": "json/item-data.json#upgrade_blood_tribute + json/item-cards.json#upgrade_blood_tribute.Info1 + localizations/english.json#InnateStatusResistancePercent_label"
+    "src": "json/item-data.json#upgrade_blood_tribute.InnateStatusResistancePercent + json/item-cards.json#upgrade_blood_tribute.Info1 + localizations/english.json#InnateStatusResistancePercent_label",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:blood_tribute_active_resist",
@@ -443,10 +1363,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "part": "active",
       "condition": "while toggled, costs 50 HP/s",
       "magnitude": 35,
@@ -454,7 +1379,9 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_blood_tribute_desc + json/item-data.json#upgrade_blood_tribute"
+    "src": "localizations/english.json#upgrade_blood_tribute_desc + json/item-data.json#upgrade_blood_tribute.StatusResistancePercent",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:frenzy_resist",
@@ -462,10 +1389,15 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "self",
+      "scope": "debuff duration",
       "part": "passive",
       "condition": "below 50% HP, also reduces existing debuffs",
       "duration_s": 10,
@@ -474,7 +1406,9 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fervor_passive + json/item-data.json#upgrade_fervor"
+    "src": "localizations/english.json#upgrade_fervor_passive + json/item-data.json#upgrade_fervor.FervorStatusResistancePercent + json/item-data.json#upgrade_fervor.AbilityDuration",
+    "confirmed": [],
+    "exceptions": []
   },
   {
     "id": "rule:scourge_resist",
@@ -482,11 +1416,16 @@
     "p": "reduces",
     "o_class": {
       "type": "effect",
-      "kind": "debuff"
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
     },
     "q": {
       "target": "ally",
       "can_self_cast": true,
+      "scope": "debuff duration",
       "part": "active",
       "condition": "also reduces existing debuffs",
       "duration_s": 10,
@@ -495,6 +1434,39 @@
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord"
+    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord.StatusResistancePercent + json/item-data.json#upgrade_discord.AbilityDuration",
+    "confirmed": [],
+    "exceptions": []
+  },
+  {
+    "id": "rule:shocking_reanimation_purge",
+    "s": "ability:victor_shocking_reanimation",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff",
+      "covers": [
+        "debuff",
+        "crowd_control"
+      ]
+    },
+    "q": {
+      "target": "self",
+      "scope": "debuffs, including ultimate debuffs",
+      "condition": "on reanimation; listed in the wiki purge table, not in the tooltip",
+      "at_tier": 0
+    },
+    "except": [],
+    "tag": "wiki",
+    "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge",
+    "confirmed": [
+      {
+        "scope": "ultimate debuffs",
+        "note": "also removes ultimate debuffs",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Status_Effects#Countering Debuffs, Purge"
+      }
+    ],
+    "exceptions": []
   }
 ]

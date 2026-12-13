@@ -15,7 +15,9 @@ def extract(add, rule, items, cards):
         item = items[key]
         section = cards[key][f"Info{info}"]
         loc = (section.get("DescKey") or "").lstrip("#")
-        refs = [f"json/item-data.json#{key}"]
+        # Cite the exact item-data field each number comes from.
+        fields = [f for f in (value, duration) if f]
+        refs = [f"json/item-data.json#{key}.{f}" for f in fields] or [f"json/item-data.json#{key}"]
         if loc and tag != "file":
             refs.insert(0, f"localizations/english.json#{loc}")
         else:
@@ -54,29 +56,40 @@ def extract(add, rule, items, cards):
     buff = "BuffDuration"
     locked = dict(cannot_activate_while=["stun", "sleep"],
                   condition="cannot activate while stunned or asleep")
+    # Scopes paraphrase each tooltip. "Debuffs" include crowd control in the game's
+    # own wording, so each debuff rule covers both kinds (build.COVERS).
     own("Dispel Magic", "dispel_magic_removes_debuffs", p="removes", kind="debuff",
-        scope="negative effects", exceptions=("from ultimates",), **locked)
+        scope="all non-ultimate negative effects", exceptions=("from ultimates",), **locked)
     own("Dispel Magic", "healing", "HealOnActivate", unit="HP", condition="if anything was purged")
     own("Dispel Magic", "move_speed", "ActiveBonusMoveSpeed", buff, unit="m/s",
         condition="if anything was purged")
     friendly("Divine Barrier", "divine_barrier_cleanse", p="removes", kind="debuff",
-             exceptions=("stun",))
+             scope="all non-stun debuffs", exceptions=("stun",))
     own("Cheat Death", "cheat_death_cleanse", p="removes", kind="debuff",
-        exceptions=("stun",), condition="on otherwise lethal damage")
+        scope="all non-stun debuffs", exceptions=("stun",), condition="on otherwise lethal damage")
     for effect, value in (("death_immunity", None), ("healing_reduction", "HealAmpReceivePenaltyPercent"),
                           ("damage_reduction", "DeathImmunityDamageReduction")):
         own("Cheat Death", effect, value, "DeathImmunityDuration", condition="on otherwise lethal damage")
     mark("Cursed Relic", "cursed_relic_strips_buffs", info=1, p="removes", kind="buff",
-         exceptions=("from ultimates",))
+         scope="all non-ultimate buffs", exceptions=("from ultimates",))
     own("Counterspell", "counterspell_parry", duration="SpellParryDuration", kind="debuff",
-        p="blocks", scope="parried ability or item",
+        p="blocks", scope="damage and effects of the parried ability or item",
         condition="enemy ability or item caught by next parry (includes its damage)")
     own("Counterspell", "healing", "HealOnSuccess", unit="HP", condition="successful spell parry")
+    own("Counterspell", "spirit_power", "SpiritPower", buff, unit="power", condition="successful spell parry")
+    own("Counterspell", "move_speed", "BonusMoveSpeed", buff, unit="m/s", condition="successful spell parry")
 
-    # These only assert the effects the tooltips name. Unstoppable's broader
-    # temporary suppression is not proof of removal or immunity to every debuff.
+    # Unstoppable names five immunities and also suppresses other negative status
+    # effects while active. Suppression is a block for the duration, not a purge.
     for effect in ("stun", "silence", "sleep", "root", "disarm"):
         own("Unstoppable", effect, duration=time, p="blocks", **locked)
+    own("Unstoppable", "unstoppable_suppresses_debuffs", duration=time, p="blocks", kind="debuff",
+        scope="negative status effects (suppressed while active)", **locked)
+    # The item's modifier is not in the dump. Every "Unstoppable" class modifier that is
+    # (e.g. Seismic Impact T3) carries SlowImmune in its state mask.
+    own("Unstoppable", "slow", duration=time, p="blocks", tag="inferred",
+        condition="Unstoppable state mask includes SlowImmune",
+        extra_src="json/ability-data.json#citadel_ability_bull_leap.ImmunityModifier.EnabledStateMask")
     for effect in ("stun", "chain", "root", "sleep", "silence", "fear"):
         own("Indomitable", effect, p="removes", condition="next qualifying effect, automatically")
     own("Indomitable", "barrier", "VexBarrierCombatBarrier", time, unit="HP",
@@ -97,18 +110,19 @@ def extract(add, rule, items, cards):
             chance_pct=items[keys["Plated Armor"]][chance])
     own("Spellbreaker", "spirit_damage", "SpiritDamageReductionProc", p="reduces",
         condition="next high spirit hit (threshold {DamageThreshold})")
+    resist = "debuff duration"
     own("Debuff Reducer", "debuff_reducer_duration", "StatusResistancePercent", p="reduces",
-        kind="debuff", scope="negative effects", condition="duration only")
+        kind="debuff", scope="duration of all negative effects", condition="duration only")
     for name in ("Spellbreaker", "Unstoppable", "Weighted Shots", "Blood Tribute"):
         field = "InnateStatusResistancePercent" if name == "Blood Tribute" else "StatusResistancePercent"
         own(name, name.lower().replace(" ", "_") + "_resist", field, info=1,
-            p="reduces", kind="debuff", condition="innate debuff resistance", tag="file",
+            p="reduces", kind="debuff", scope=resist, condition="innate debuff resistance", tag="file",
             extra_src=f"localizations/english.json#{field}_label")
-    own("Blood Tribute", "blood_tribute_active_resist", "StatusResistancePercent",
+    own("Blood Tribute", "blood_tribute_active_resist", "StatusResistancePercent", scope=resist,
         p="reduces", kind="debuff", condition="while toggled, costs {HealthDrainedPerSecond} HP/s")
-    own("Frenzy", "frenzy_resist", "FervorStatusResistancePercent", time, p="reduces",
+    own("Frenzy", "frenzy_resist", "FervorStatusResistancePercent", time, p="reduces", scope=resist,
         kind="debuff", condition="below {LowHealthThreshold}% HP, also reduces existing debuffs")
-    friendly("Scourge", "scourge_resist", "StatusResistancePercent", time, p="reduces",
+    friendly("Scourge", "scourge_resist", "StatusResistancePercent", time, p="reduces", scope=resist,
              kind="debuff", condition="also reduces existing debuffs")
     own("Enduring Speed", "slow", "SlowResistancePercent", p="reduces", condition="enemy movement penalties")
     own("Juggernaut", "slow", "SlowResistancePercent", p="reduces", info=1, tag="file")
@@ -202,6 +216,8 @@ def extract(add, rule, items, cards):
     mark("Stalker", "reveal", duration=debuff, condition=wound + ", through walls")
     mark("Siphon Bullets", "max_health_steal", "HealthStealPctHero", "StealDuration",
          condition="bullet hit, health restored on expiry")
+    own("Siphon Bullets", "max_health", "HealthStealPctHero", "StealDuration", unit="% of victim max HP",
+        condition="stolen by bullet hits on heroes, kept until each stack expires")
     mark("Scourge", "periodic_damage", "MaxHealthPercentAsDPS", time, unit="% max HP/s",
          condition="while in the friendly target's {AuraRadius} aura")
     mark("Torment Pulse", "spirit_damage", "DamagePulseAmount", unit="damage",
@@ -293,6 +309,12 @@ def extract(add, rule, items, cards):
         ("Spirit Shielding", 2, "CombatBarrier", "BarrierDuration", "{DamageThreshold} spirit damage from enemy heroes in {DamageWindow}s"),
     ):
         own(name, "barrier", field, dur, info=info, unit="HP", condition=trigger)
+    # The card lists a resist in the same triggered section as the barrier
+    # (ConditionallyApplied). The tooltip names only the barrier, hence tag file.
+    for name, effect, field, kind in (("Weapon Shielding", "bullet_resist", "BulletResist", "weapon"),
+                                      ("Spirit Shielding", "spirit_resist", "TechResist", "spirit")):
+        own(name, effect, field, info=2, tag="file",
+            condition=f"granted with the barrier on {{DamageThreshold}} {kind} damage from enemy heroes in {{DamageWindow}}s")
     mark("Heroic Aura", "bullet_resist", "BulletResist", target="ally", condition="friendly units within {Radius}")
     on_heal = "when healed by holder, excludes innate regen and passive bullet/spirit lifesteal"
     for target in ("self", "ally"):
@@ -310,6 +332,21 @@ def extract(add, rule, items, cards):
     friendly("Scourge", "spirit_resist", "TechResist", time)
     own("Warp Stone", "bullet_resist", "BulletResist", "CasterBuffDuration", info=1, condition="after teleport")
     own("Ethereal Shift", "spirit_resist", "TechResist", buff, condition="after void state")
+    own("Ethereal Shift", "spirit_power", "BonusSpirit", buff, unit="power", condition="after void state")
+    own("Ethereal Shift", "move_speed", "BonusMoveSpeed", buff, unit="m/s", condition="after void state")
+    # Self buffs whose numbers sit in a passive or active card section (found by a field scan).
+    own("Enchanter's Emblem", "spirit_power", "TechPower", unit="power", condition="above {LifeThreshold}% health")
+    own("Enchanter's Emblem", "cooldown_reduction", "CooldownReduction", condition="above {LifeThreshold}% health")
+    own("Spiritual Overflow", "spirit_power", "BonusSpirit", time, unit="power",
+        condition="after charging by shooting heroes")
+    own("Infuser", "spirit_power", "BonusSpirit", time, unit="power")
+    own("Diviner's Kevlar", "spirit_power", "TechPower", buff, unit="power", condition="on ultimate cast")
+    own("Shadow Weave", "spirit_power", "AmbushBonusTechPower", "AmbushDuration", info=3, unit="power",
+        condition="ambush after breaking stealth with attack or ability")
+    own("Opening Rounds", "weapon_damage", "BaseAttackDamagePercentBonus",
+        condition="against enemies above {EnemyLifeThreshold}% health")
+    own("Rebuttal", "outgoing_damage_amp", "BonusDamagePercent", buff, condition="successful parry against hero")
+    own("Arcane Surge", "ability_duration", "BonusAbilityDurationPercent", condition="next ability within {AbilityDuration}s of dash-jump")
     own("Fury Trance", "spirit_resist", "TechResist", time)
     own("Colossus", "bullet_resist", "BuffBulletResist", time)
     own("Colossus", "spirit_resist", "BuffTechResist", time)

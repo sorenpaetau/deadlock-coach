@@ -13650,7 +13650,35 @@
       "duration_s": 3
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_bull_charge_t1_desc + json/ability-cards.json#hero_atlas.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_bull_charge_t1_desc + json/ability-cards.json#hero_atlas.2.Upgrades.0.SlowPercent + json/ability-cards.json#hero_atlas.2.Upgrades.0.SlowDuration"
+  },
+  {
+    "s": "ability:abrams_shoulder_charge",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 1.5,
+      "unit": "weapon damage",
+      "duration_s": 6,
+      "condition": "on hero collide"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_bull_charge_t3_desc + json/ability-cards.json#hero_atlas.2.Upgrades.2.WeaponDamageBonus + json/ability-cards.json#hero_atlas.2.Upgrades.2.WeaponPowerIncreaseDuration"
+  },
+  {
+    "s": "ability:abrams_infernal_resilience",
+    "p": "applies",
+    "o": "effect:max_health",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 200,
+      "unit": "HP"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_atlas.3.Upgrades.0 + json/ability-cards.json#hero_atlas.3.Upgrades.0.BonusMaxHealth"
   },
   {
     "s": "ability:abrams_infernal_resilience",
@@ -13678,7 +13706,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/ability-cards.json#hero_atlas.3.Upgrades"
+    "src": "json/ability-cards.json#hero_atlas.3.Upgrades.1 + json/ability-cards.json#hero_atlas.3.Upgrades.1.MeleeLifesteal"
   },
   {
     "s": "ability:abrams_seismic_impact",
@@ -13704,7 +13732,7 @@
       "condition": "on cast"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_bull_leap_t3_desc + json/ability-cards.json#hero_atlas.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_bull_leap_t3_desc + json/ability-cards.json#hero_atlas.4.Upgrades.2.ImmunityDuration"
   },
   {
     "s": "ability:apollo_disengaging_sigil",
@@ -13732,7 +13760,7 @@
       "duration_s": 8
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_fencer_throwblade_t1_desc + json/ability-cards.json#hero_fencer.1.Upgrades"
+    "src": "localizations/english.json#ability_fencer_throwblade_t1_desc + json/ability-cards.json#hero_fencer.1.Upgrades.0.BonusFireRate + json/ability-cards.json#hero_fencer.1.Upgrades.0.BuffDuration"
   },
   {
     "s": "ability:apollo_riposte",
@@ -13743,6 +13771,19 @@
       "at_tier": 0,
       "duration_s": 0.3,
       "condition": "while deflecting"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_fencer_riposte_desc + json/ability-data.json#ability_fencer_riposte.ParryWindow"
+  },
+  {
+    "s": "ability:apollo_riposte",
+    "p": "blocks",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "duration_s": 0.3,
+      "condition": "ability damage while deflecting; bullets are reflected"
     },
     "tag": "text",
     "src": "localizations/english.json#ability_fencer_riposte_desc + json/ability-data.json#ability_fencer_riposte.ParryWindow"
@@ -13811,7 +13852,7 @@
       "condition": "against Riposte target"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_fencer_riposte_t3_desc + json/ability-cards.json#hero_fencer.2.Upgrades"
+    "src": "localizations/english.json#ability_fencer_riposte_t3_desc + json/ability-cards.json#hero_fencer.2.Upgrades.2.TargetLifesteal + json/ability-cards.json#hero_fencer.2.Upgrades.2.TargetLifestealDuration"
   },
   {
     "s": "ability:apollo_flawless_advance",
@@ -13825,7 +13866,7 @@
       "condition": "perfect hit on hero"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_fencer_lunge_t1_desc + json/ability-cards.json#hero_fencer.3.Upgrades"
+    "src": "localizations/english.json#ability_fencer_lunge_t1_desc + json/ability-cards.json#hero_fencer.3.Upgrades.0.HealFixedHealth"
   },
   {
     "s": "ability:apollo_flawless_advance",
@@ -13839,7 +13880,7 @@
       "condition": "during lunge"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_fencer_lunge_t2_desc + json/ability-cards.json#hero_fencer.3.Upgrades"
+    "src": "localizations/english.json#ability_fencer_lunge_t2_desc + json/ability-cards.json#hero_fencer.3.Upgrades.1.BulletResist"
   },
   {
     "s": "ability:apollo_itani_lo_sahn",
@@ -13937,6 +13978,22 @@
     "src": "localizations/english.json#ability_fencer_ultimate_desc"
   },
   {
+    "s": "ability:apollo_itani_lo_sahn",
+    "p": "applies",
+    "o": "effect:damage_resist",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "uncleanseable": true,
+      "magnitude": 70,
+      "unit": "%",
+      "duration_s": 1.8,
+      "condition": "struck enemies take less damage while in slow motion"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_fencer_ultimate_desc + json/ability-data.json#ability_fencer_ultimate.IncomingDamageReductionPercent + json/ability-data.json#ability_fencer_ultimate.DebuffDuration"
+  },
+  {
     "s": "ability:baba_threadsap",
     "p": "applies",
     "o": "effect:spirit_power_reduction",
@@ -13963,7 +14020,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_baba_bubbling_brew_t3_desc + json/ability-cards.json#hero_baba.1.Upgrades"
+    "src": "localizations/english.json#ability_baba_bubbling_brew_t3_desc + json/ability-cards.json#hero_baba.1.Upgrades.2.PullDistance"
   },
   {
     "s": "ability:baba_granny_long_legs",
@@ -13990,7 +14047,21 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_baba_bench_run_t3_desc + json/ability-cards.json#hero_baba.2.Upgrades"
+    "src": "localizations/english.json#ability_baba_bench_run_t3_desc + json/ability-cards.json#hero_baba.2.Upgrades.2.MeleeLifesteal"
+  },
+  {
+    "s": "ability:baba_granny_long_legs",
+    "p": "applies",
+    "o": "effect:melee_resist",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 25,
+      "unit": "%",
+      "duration_s": 10
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.MeleeResist + json/ability-data.json#ability_baba_bench_run.AbilityDuration"
   },
   {
     "s": "ability:baba_granny_long_legs",
@@ -14169,7 +14240,7 @@
       "condition": "of missing health on hero hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_uppercut_t3_desc + json/ability-cards.json#hero_bebop.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_uppercut_t3_desc + json/ability-cards.json#hero_bebop.1.Upgrades.2.MissingHPHeal"
   },
   {
     "s": "ability:bebop_exploding_uppercut",
@@ -14197,7 +14268,7 @@
       "condition": "on cast"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_sticky_bomb_t3_desc + json/ability-cards.json#hero_bebop.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_sticky_bomb_t3_desc + json/ability-cards.json#hero_bebop.2.Upgrades.2.MovementSpeedBonus + json/ability-cards.json#hero_bebop.2.Upgrades.2.MovementSpeedBonusDuration"
   },
   {
     "s": "ability:bebop_grapple_arm",
@@ -14262,7 +14333,7 @@
       "condition": "weapon damage against victim"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_hook_t1_desc + json/ability-cards.json#hero_bebop.3.Upgrades"
+    "src": "localizations/english.json#citadel_ability_hook_t1_desc + json/ability-cards.json#hero_bebop.3.Upgrades.0.BulletAmp + json/ability-cards.json#hero_bebop.3.Upgrades.0.BulletAmpDuration"
   },
   {
     "s": "ability:bebop_hyper_beam",
@@ -14291,7 +14362,7 @@
       "condition": "of beam damage to heroes"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_bebop_laser_beam_t3_desc + json/ability-cards.json#hero_bebop.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_bebop_laser_beam_t3_desc + json/ability-cards.json#hero_bebop.4.Upgrades.2.BeamLifesteal"
   },
   {
     "s": "ability:billy_bashdown",
@@ -14332,6 +14403,35 @@
     "src": "localizations/english.json#ability_punkgoat_goatflip_desc"
   },
   {
+    "s": "ability:billy_rising_ram",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 25,
+      "unit": "%",
+      "duration_s": 5,
+      "condition": "on impact"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_punkgoat_goatflip_t1_desc + json/ability-cards.json#hero_punkgoat.2.Upgrades.0.WeaponDamageBurst + json/ability-cards.json#hero_punkgoat.2.Upgrades.0.WeaponDamageBurstDuration"
+  },
+  {
+    "s": "ability:billy_rising_ram",
+    "p": "applies",
+    "o": "effect:max_health",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 15,
+      "unit": "%",
+      "duration_s": 20
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.2.Upgrades.2 + json/ability-cards.json#hero_punkgoat.2.Upgrades.2.MaxHealthBuffPct + json/ability-cards.json#hero_punkgoat.2.Upgrades.2.MaxHealthBuffDuration"
+  },
+  {
     "s": "ability:billy_blasted",
     "p": "applies",
     "o": "effect:damage_amp",
@@ -14359,7 +14459,7 @@
       "condition": "on use"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_punkgoat_blasted_t2_desc + json/ability-cards.json#hero_punkgoat.3.Upgrades"
+    "src": "localizations/english.json#ability_punkgoat_blasted_t2_desc + json/ability-cards.json#hero_punkgoat.3.Upgrades.1.GainSlamOnUse"
   },
   {
     "s": "ability:billy_chain_gang",
@@ -14411,7 +14511,35 @@
       "condition": "per hero pulled"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_punkgoat_tether_t3_desc + json/ability-cards.json#hero_punkgoat.4.Upgrades"
+    "src": "localizations/english.json#ability_punkgoat_tether_t3_desc + json/ability-cards.json#hero_punkgoat.4.Upgrades.2.UnstoppablePerHero"
+  },
+  {
+    "s": "ability:billy_chain_gang",
+    "p": "applies",
+    "o": "effect:bullet_resist",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 40,
+      "unit": "%",
+      "condition": "during Chain Gang"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_punkgoat_tether_t1_desc + json/ability-cards.json#hero_punkgoat.4.Upgrades.0.BulletResist"
+  },
+  {
+    "s": "ability:billy_chain_gang",
+    "p": "applies",
+    "o": "effect:spirit_resist",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 40,
+      "unit": "%",
+      "condition": "during Chain Gang"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_punkgoat_tether_t1_desc + json/ability-cards.json#hero_punkgoat.4.Upgrades.0.TechResist"
   },
   {
     "s": "ability:calico_gloom_bombs",
@@ -14426,7 +14554,7 @@
       "condition": "per bomb touch"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_nano_clustergrenade_t2_desc + json/ability-cards.json#hero_nano.1.Upgrades"
+    "src": "localizations/english.json#ability_nano_clustergrenade_t2_desc + json/ability-cards.json#hero_nano.1.Upgrades.1.MeleeResistReduction + json/ability-cards.json#hero_nano.1.Upgrades.1.MeleeResistReductionDuration"
   },
   {
     "s": "ability:calico_leaping_slash",
@@ -14460,6 +14588,20 @@
   {
     "s": "ability:calico_ava",
     "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "self",
+      "at_tier": 2,
+      "magnitude": 15,
+      "unit": "HP/s",
+      "condition": "while possessing Ava"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nano_catform_t2_desc + json/ability-cards.json#hero_nano.3.Upgrades.1.HealthRegen"
+  },
+  {
+    "s": "ability:calico_ava",
+    "p": "applies",
     "o": "effect:outgoing_damage_amp",
     "q": {
       "target": "self",
@@ -14470,7 +14612,7 @@
       "condition": "maximum, duration is linger time"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_nano_catform_t3_desc + json/ability-cards.json#hero_nano.3.Upgrades"
+    "src": "localizations/english.json#ability_nano_catform_t3_desc + json/ability-cards.json#hero_nano.3.Upgrades.2.OutgoingDamagePercent + json/ability-cards.json#hero_nano.3.Upgrades.2.DamageAmpDuration"
   },
   {
     "s": "ability:calico_return_to_shadows",
@@ -14510,7 +14652,7 @@
       "condition": "on completion"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_nano_shadow_pulse_t3_desc + json/ability-cards.json#hero_nano.4.Upgrades"
+    "src": "localizations/english.json#ability_nano_shadow_pulse_t3_desc + json/ability-cards.json#hero_nano.4.Upgrades.2.HealAmount"
   },
   {
     "s": "ability:celeste_light_eater",
@@ -14526,6 +14668,21 @@
     },
     "tag": "text",
     "src": "localizations/english.json#ability_unicorn_radiantblast_desc + json/ability-data.json#ability_unicorn_radiantblast.AbilityLifestealPercentHero + json/ability-data.json#ability_unicorn_radiantblast.AbilityDuration"
+  },
+  {
+    "s": "ability:celeste_light_eater",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 15,
+      "unit": "damage",
+      "duration_s": 8,
+      "condition": "each Celeste attack on a blasted enemy"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_unicorn_radiantblast_desc + json/ability-cards.json#hero_unicorn.1.Info2 + json/ability-data.json#ability_unicorn_radiantblast.Damage + json/ability-data.json#ability_unicorn_radiantblast.AbilityDuration"
   },
   {
     "s": "ability:celeste_dazzling_trick",
@@ -14578,7 +14735,7 @@
       "unit": "m/s"
     },
     "tag": "file",
-    "src": "json/ability-cards.json#hero_unicorn.2.Upgrades"
+    "src": "json/ability-cards.json#hero_unicorn.2.Upgrades.0 + json/ability-cards.json#hero_unicorn.2.Upgrades.0.BonusMoveSpeed"
   },
   {
     "s": "ability:celeste_radiant_daggers",
@@ -14609,7 +14766,7 @@
       "condition": "per stack on hero hit"
     },
     "tag": "file",
-    "src": "json/ability-cards.json#hero_unicorn.3.Upgrades + json/ability-data.json#ability_unicorn_luminousstrike.BuffDuration"
+    "src": "json/ability-cards.json#hero_unicorn.3.Upgrades.2 + json/ability-cards.json#hero_unicorn.3.Upgrades.2.FireRatePerStack + json/ability-data.json#ability_unicorn_luminousstrike.BuffDuration"
   },
   {
     "s": "ability:celeste_shining_wonder",
@@ -14694,7 +14851,7 @@
       "condition": "on hero hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_deadpack_rocketeer_t2_desc + json/ability-cards.json#hero_deadpack.2.Upgrades"
+    "src": "localizations/english.json#ability_deadpack_rocketeer_t2_desc + json/ability-cards.json#hero_deadpack.2.Upgrades.1.HealOnHit"
   },
   {
     "s": "ability:deadman_danny_jettison_fuel",
@@ -14737,7 +14894,7 @@
       "condition": "backblast hits"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_deadpack_flamethrower_t2_desc + json/ability-cards.json#hero_deadpack.3.Upgrades"
+    "src": "localizations/english.json#ability_deadpack_flamethrower_t2_desc + json/ability-cards.json#hero_deadpack.3.Upgrades.1.BonusFireRate + json/ability-cards.json#hero_deadpack.3.Upgrades.1.BuffDuration"
   },
   {
     "s": "ability:deadman_danny_close_the_deal",
@@ -14786,7 +14943,7 @@
       "condition": "close range"
     },
     "tag": "text",
-    "src": "localizations/english.json#drifter_blood_blast_t3_desc + json/ability-cards.json#hero_drifter.1.Upgrades"
+    "src": "localizations/english.json#drifter_blood_blast_t3_desc + json/ability-cards.json#hero_drifter.1.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:drifter_stalker_s_mark",
@@ -14814,7 +14971,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#drifter_shadow_mark_t1_desc + json/ability-cards.json#hero_drifter.2.Upgrades"
+    "src": "localizations/english.json#drifter_shadow_mark_t1_desc + json/ability-cards.json#hero_drifter.2.Upgrades.0.BulletResistReduction"
   },
   {
     "s": "ability:drifter_stalker_s_mark",
@@ -14827,7 +14984,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades"
+    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades.2.HealAmpReceivePenaltyPercent"
   },
   {
     "s": "ability:drifter_bloodscent",
@@ -14855,7 +15012,35 @@
       "condition": "missing health on isolated hero death"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_drifter_hunger_t2_desc + json/ability-cards.json#hero_drifter.3.Upgrades"
+    "src": "localizations/english.json#ability_drifter_hunger_t2_desc + json/ability-cards.json#hero_drifter.3.Upgrades.1.HealOnKillPct"
+  },
+  {
+    "s": "ability:drifter_bloodscent",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 3,
+      "unit": "m/s",
+      "condition": "around an isolated enemy hero"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_drifter_hunger_t1_desc + json/ability-cards.json#hero_drifter.3.Upgrades.0.BonusMoveSpeed"
+  },
+  {
+    "s": "ability:drifter_bloodscent",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 3,
+      "unit": "weapon damage",
+      "condition": "permanent, per isolated hero death nearby"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_drifter_hunger_passive_desc + json/ability-cards.json#hero_drifter.3.Info2 + json/ability-data.json#ability_drifter_hunger.WeaponDmgPerIsolationKill"
   },
   {
     "s": "ability:drifter_eternal_night",
@@ -14908,7 +15093,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_stomp_t2_desc + json/ability-cards.json#hero_dynamo.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_stomp_t2_desc + json/ability-cards.json#hero_dynamo.1.Upgrades.1.SlowPercent + json/ability-cards.json#hero_dynamo.1.Upgrades.1.SlowDuration"
   },
   {
     "s": "ability:dynamo_kinetic_pulse",
@@ -14923,7 +15108,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_stomp_t2_desc + json/ability-cards.json#hero_dynamo.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_stomp_t2_desc + json/ability-cards.json#hero_dynamo.1.Upgrades.1.BulletResistReduction + json/ability-cards.json#hero_dynamo.1.Upgrades.1.SlowDuration"
   },
   {
     "s": "ability:dynamo_quantum_entanglement",
@@ -14965,7 +15150,22 @@
       "condition": "aura during channel"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_nikuman_t1_desc + json/ability-cards.json#hero_dynamo.3.Upgrades"
+    "src": "localizations/english.json#citadel_ability_nikuman_t1_desc + json/ability-cards.json#hero_dynamo.3.Upgrades.0.MovementSpeedBonus"
+  },
+  {
+    "s": "ability:dynamo_rejuvenating_aurora",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "ally",
+      "at_tier": 3,
+      "also_self": true,
+      "magnitude": 2.5,
+      "unit": "% max HP/s",
+      "condition": "nearby, per second"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_nikuman_t3_desc + json/ability-cards.json#hero_dynamo.3.Upgrades.2.HealMaxHealthPercent"
   },
   {
     "s": "ability:dynamo_singularity",
@@ -15020,7 +15220,7 @@
       "condition": "per death pickup"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_necro_hauntingskull_t1_desc + json/ability-cards.json#hero_necro.1.Upgrades"
+    "src": "localizations/english.json#ability_necro_hauntingskull_t1_desc + json/ability-cards.json#hero_necro.1.Upgrades.0.HealPerPickup"
   },
   {
     "s": "ability:graves_jar_of_dead",
@@ -15035,7 +15235,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_necro_hauntingskull_t2_desc + json/ability-cards.json#hero_necro.1.Upgrades"
+    "src": "localizations/english.json#ability_necro_hauntingskull_t2_desc + json/ability-cards.json#hero_necro.1.Upgrades.1.SlowPercent + json/ability-cards.json#hero_necro.1.Upgrades.1.SlowDuration"
   },
   {
     "s": "ability:graves_grasping_hands",
@@ -15128,7 +15328,7 @@
       "condition": "airborne weapon damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_power_jump_t1_desc + json/ability-cards.json#hero_orion.2.Upgrades"
+    "src": "localizations/english.json#ability_power_jump_t1_desc + json/ability-cards.json#hero_orion.2.Upgrades.0.SlowPercent + json/ability-cards.json#hero_orion.2.Upgrades.0.SlowDuration"
   },
   {
     "s": "ability:grey_talon_rain_of_arrows",
@@ -15142,7 +15342,35 @@
       "condition": "airborne"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_power_jump_t3_desc + json/ability-cards.json#hero_orion.2.Upgrades"
+    "src": "localizations/english.json#ability_power_jump_t3_desc + json/ability-cards.json#hero_orion.2.Upgrades.2.BulletLifestealPercent"
+  },
+  {
+    "s": "ability:grey_talon_rain_of_arrows",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 3,
+      "unit": "weapon damage",
+      "condition": "airborne"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_power_jump_desc + json/ability-data.json#ability_power_jump.WeaponDamageBonus"
+  },
+  {
+    "s": "ability:grey_talon_rain_of_arrows",
+    "p": "applies",
+    "o": "effect:bullet_evasion",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 30,
+      "unit": "%",
+      "condition": "airborne"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_power_jump_t3_desc + json/ability-cards.json#hero_orion.2.Upgrades.2.EvasionPercent"
   },
   {
     "s": "ability:grey_talon_rain_of_arrows",
@@ -15156,7 +15384,7 @@
       "condition": "airborne"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_power_jump_t3_desc + json/ability-cards.json#hero_orion.2.Upgrades"
+    "src": "localizations/english.json#ability_power_jump_t3_desc + json/ability-cards.json#hero_orion.2.Upgrades.2.TechLifestealPercent"
   },
   {
     "s": "ability:grey_talon_spirit_snare",
@@ -15235,7 +15463,7 @@
       "duration_s": 10
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_immobilize_trap_t2_desc + json/ability-cards.json#hero_orion.3.Upgrades"
+    "src": "localizations/english.json#ability_immobilize_trap_t2_desc + json/ability-cards.json#hero_orion.3.Upgrades.1.BulletArmorReduction + json/ability-cards.json#hero_orion.3.Upgrades.1.DebuffDuration"
   },
   {
     "s": "ability:grey_talon_guided_owl",
@@ -15276,7 +15504,7 @@
       "condition": "wake-up"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_sleep_dagger_t1_desc + json/ability-cards.json#hero_haze.1.Upgrades"
+    "src": "localizations/english.json#ability_sleep_dagger_t1_desc + json/ability-cards.json#hero_haze.1.Upgrades.0.BulletResistReduction + json/ability-cards.json#hero_haze.1.Upgrades.0.BulletResistReductionDuration"
   },
   {
     "s": "ability:haze_sleep_dagger",
@@ -15290,7 +15518,7 @@
       "unit": "stacks"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_sleep_dagger_t2_desc + json/ability-cards.json#hero_haze.1.Upgrades"
+    "src": "localizations/english.json#ability_sleep_dagger_t2_desc + json/ability-cards.json#hero_haze.1.Upgrades.1.FixationStacks"
   },
   {
     "s": "ability:haze_sleep_dagger",
@@ -15305,7 +15533,7 @@
       "condition": "wake-up"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_sleep_dagger_t3_desc + json/ability-cards.json#hero_haze.1.Upgrades"
+    "src": "localizations/english.json#ability_sleep_dagger_t3_desc + json/ability-cards.json#hero_haze.1.Upgrades.2.SlowPercent + json/ability-cards.json#hero_haze.1.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:haze_sleep_dagger",
@@ -15318,7 +15546,7 @@
       "condition": "wake-up, text and field differ on magnitude"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_sleep_dagger_t3_desc + json/ability-cards.json#hero_haze.1.Upgrades"
+    "src": "localizations/english.json#ability_sleep_dagger_t3_desc + json/ability-cards.json#hero_haze.1.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:haze_smoke_bomb",
@@ -15345,7 +15573,7 @@
       "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_smoke_bomb_t3_desc + json/ability-cards.json#hero_haze.2.Upgrades"
+    "src": "localizations/english.json#ability_smoke_bomb_t3_desc + json/ability-cards.json#hero_haze.2.Upgrades.2.BulletLifesteal + json/ability-cards.json#hero_haze.2.Upgrades.2.PostInvisBuffDuration"
   },
   {
     "s": "ability:haze_fixation",
@@ -15354,13 +15582,14 @@
     "q": {
       "target": "self",
       "at_tier": 0,
+      "max_stacks": 40,
       "magnitude": 0.2,
       "unit": "bullet damage",
       "duration_s": 6,
       "condition": "per stack against target, one per bullet or three per headshot"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_stacking_damage_desc + json/ability-data.json#ability_stacking_damage.DamageBonusFixedPerStack + json/ability-data.json#ability_stacking_damage.AbilityDuration"
+    "src": "localizations/english.json#ability_stacking_damage_desc + json/ability-data.json#ability_stacking_damage.MaxStacks + json/ability-data.json#ability_stacking_damage.DamageBonusFixedPerStack + json/ability-data.json#ability_stacking_damage.AbilityDuration"
   },
   {
     "s": "ability:haze_fixation",
@@ -15375,7 +15604,21 @@
       "condition": "every 20 stacks"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_stacking_damage_t1_desc + json/ability-cards.json#hero_haze.3.Upgrades"
+    "src": "localizations/english.json#ability_stacking_damage_t1_desc + json/ability-cards.json#hero_haze.3.Upgrades.0.SlowPercent + json/ability-cards.json#hero_haze.3.Upgrades.0.SlowDuration"
+  },
+  {
+    "s": "ability:haze_fixation",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 1,
+      "magnitude": 40,
+      "unit": "damage",
+      "condition": "every 20 stacks"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_stacking_damage_t1_desc + json/ability-cards.json#hero_haze.3.Upgrades.0.ProcDamage"
   },
   {
     "s": "ability:haze_bullet_dance",
@@ -15487,7 +15730,7 @@
       "condition": "landing"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_bounce_pad_t2_desc + json/ability-cards.json#hero_astro.2.Upgrades"
+    "src": "localizations/english.json#ability_bounce_pad_t2_desc + json/ability-cards.json#hero_astro.2.Upgrades.1.SpeedOnLand + json/ability-cards.json#hero_astro.2.Upgrades.1.SpeedOnLandDuration"
   },
   {
     "s": "ability:holliday_bounce_pad",
@@ -15500,7 +15743,7 @@
       "condition": "stomp"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_bounce_pad_t3_desc + json/ability-cards.json#hero_astro.2.Upgrades"
+    "src": "localizations/english.json#ability_bounce_pad_t3_desc + json/ability-cards.json#hero_astro.2.Upgrades.2.StompStunDuration"
   },
   {
     "s": "ability:holliday_crackshot",
@@ -15530,7 +15773,7 @@
       "condition": "headshot"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_crackshot_t2_desc + json/ability-cards.json#hero_astro.3.Upgrades"
+    "src": "localizations/english.json#ability_crackshot_t2_desc + json/ability-cards.json#hero_astro.3.Upgrades.1.BulletResistReduction + json/ability-cards.json#hero_astro.3.Upgrades.1.BulletResistReductionDuration"
   },
   {
     "s": "ability:holliday_spirit_lasso",
@@ -15603,7 +15846,7 @@
       "condition": "against coated heroes"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_incendiary_projectile_t2_desc + json/ability-cards.json#hero_inferno.1.Upgrades"
+    "src": "localizations/english.json#ability_incendiary_projectile_t2_desc + json/ability-cards.json#hero_inferno.1.Upgrades.1.LifestealPercentHero"
   },
   {
     "s": "ability:infernus_napalm",
@@ -15618,7 +15861,7 @@
       "condition": "coated targets"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_incendiary_projectile_t3_desc + json/ability-cards.json#hero_inferno.1.Upgrades + json/ability-data.json#ability_incendiary_projectile.DebuffDuration"
+    "src": "localizations/english.json#ability_incendiary_projectile_t3_desc + json/ability-cards.json#hero_inferno.1.Upgrades.2.HealAmpReceivePenaltyPercent + json/ability-data.json#ability_incendiary_projectile.DebuffDuration"
   },
   {
     "s": "ability:infernus_flame_dash",
@@ -15676,7 +15919,7 @@
       "condition": "burning"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades"
+    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades.1.OutgoingTechDamagePercent"
   },
   {
     "s": "ability:infernus_concussive_combustion",
@@ -15715,7 +15958,7 @@
       "condition": "explosion"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_fire_bomb_t2_desc + json/ability-cards.json#hero_inferno.4.Upgrades"
+    "src": "localizations/english.json#ability_fire_bomb_t2_desc + json/ability-cards.json#hero_inferno.4.Upgrades.1.LifeStealPercentOnHit"
   },
   {
     "s": "ability:ivy_entangling_thorns",
@@ -15756,7 +15999,7 @@
       "condition": "2s in thorns"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_tengu_urn_t3_desc + json/ability-cards.json#hero_tengu.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_tengu_urn_t3_desc + json/ability-cards.json#hero_tengu.1.Upgrades.2.EntangleDuration"
   },
   {
     "s": "ability:ivy_kudzu_connection",
@@ -15805,6 +16048,21 @@
     },
     "tag": "text",
     "src": "localizations/english.json#citadel_ability_tangotether_desc + json/ability-data.json#citadel_ability_tangotether.TetherSharedHealPct + json/ability-data.json#citadel_ability_tangotether.AbilityDuration"
+  },
+  {
+    "s": "ability:ivy_kudzu_connection",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "ally",
+      "at_tier": 1,
+      "also_self": true,
+      "magnitude": 2,
+      "unit": "m/s",
+      "condition": "linked"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_tengu.2.Upgrades.0 + json/ability-cards.json#hero_tengu.2.Upgrades.0.MoveSpeedBonus"
   },
   {
     "s": "ability:ivy_stone_form",
@@ -15888,7 +16146,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_tengu_airlift_t1_desc + json/ability-cards.json#hero_tengu.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_tengu_airlift_t1_desc + json/ability-cards.json#hero_tengu.4.Upgrades.0.SlowPercent + json/ability-cards.json#hero_tengu.4.Upgrades.0.DebuffDuration"
   },
   {
     "s": "ability:ivy_air_drop",
@@ -15903,7 +16161,7 @@
       "condition": "flight ends"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_tengu_airlift_t2_desc + json/ability-cards.json#hero_tengu.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_tengu_airlift_t2_desc + json/ability-cards.json#hero_tengu.4.Upgrades.1.AirDropBulletShield"
   },
   {
     "s": "ability:ivy_air_drop",
@@ -15916,7 +16174,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_tengu_airlift_t3_desc + json/ability-cards.json#hero_tengu.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_tengu_airlift_t3_desc + json/ability-cards.json#hero_tengu.4.Upgrades.2.SilenceDuration"
   },
   {
     "s": "ability:kelvin_frost_grenade",
@@ -15974,6 +16232,34 @@
   },
   {
     "s": "ability:kelvin_ice_path",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 20,
+      "unit": "Spirit",
+      "condition": "Kelvin on Ice Path"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_icepath_t3_desc + json/ability-cards.json#hero_kelvin.2.Upgrades.2.BonusSpirit"
+  },
+  {
+    "s": "ability:kelvin_ice_path",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 30,
+      "unit": "%",
+      "condition": "Kelvin on Ice Path"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_icepath_t3_desc + json/ability-cards.json#hero_kelvin.2.Upgrades.2.BonusSpiritPct"
+  },
+  {
+    "s": "ability:kelvin_ice_path",
     "p": "reduces",
     "o": "effect:slow",
     "q": {
@@ -15998,7 +16284,7 @@
       "condition": "on path"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_icepath_t1_desc + json/ability-cards.json#hero_kelvin.2.Upgrades"
+    "src": "localizations/english.json#ability_icepath_t1_desc + json/ability-cards.json#hero_kelvin.2.Upgrades.0.BulletResist"
   },
   {
     "s": "ability:kelvin_arctic_beam",
@@ -16029,6 +16315,21 @@
     },
     "tag": "text",
     "src": "localizations/english.json#ability_icebeam_desc + json/ability-data.json#ability_icebeam.MaxFireRateSlowPercent + json/ability-data.json#ability_icebeam.SlowDuration"
+  },
+  {
+    "s": "ability:kelvin_arctic_beam",
+    "p": "applies",
+    "o": "effect:dash_reduction",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 18,
+      "unit": "%",
+      "duration_s": 0.6,
+      "condition": "maximum after sustained beam"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_kelvin.3.Info1 + json/ability-data.json#ability_icebeam.MaxGroundDashReductionPercent + json/ability-data.json#ability_icebeam.SlowDuration"
   },
   {
     "s": "ability:kelvin_frozen_shelter",
@@ -16070,7 +16371,7 @@
       "condition": "inside dome"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ice_dome_t2_desc + json/ability-cards.json#hero_kelvin.4.Upgrades"
+    "src": "localizations/english.json#ability_ice_dome_t2_desc + json/ability-cards.json#hero_kelvin.4.Upgrades.1.FireRateSlow"
   },
   {
     "s": "ability:lady_geist_essence_bomb",
@@ -16085,7 +16386,7 @@
       "condition": "in spill"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_blood_bomb_t3_desc + json/ability-cards.json#hero_ghost.1.Upgrades"
+    "src": "localizations/english.json#ability_blood_bomb_t3_desc + json/ability-cards.json#hero_ghost.1.Upgrades.2.BloodSpillDPSPercent + json/ability-cards.json#hero_ghost.1.Upgrades.2.BloodSpillDuration"
   },
   {
     "s": "ability:lady_geist_life_drain",
@@ -16179,7 +16480,7 @@
       "condition": "within 25m"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_health_swap_t2_desc + json/ability-cards.json#hero_ghost.4.Upgrades"
+    "src": "localizations/english.json#ability_health_swap_t2_desc + json/ability-cards.json#hero_ghost.4.Upgrades.1.SilenceDuration"
   },
   {
     "s": "ability:lady_geist_soul_exchange",
@@ -16194,7 +16495,7 @@
       "condition": "on cast"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_health_swap_t3_desc + json/ability-cards.json#hero_ghost.4.Upgrades"
+    "src": "localizations/english.json#ability_health_swap_t3_desc + json/ability-cards.json#hero_ghost.4.Upgrades.2.TechResist + json/ability-cards.json#hero_ghost.4.Upgrades.2.SelfBuffDuration"
   },
   {
     "s": "ability:lady_geist_soul_exchange",
@@ -16209,7 +16510,22 @@
       "condition": "on cast"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_health_swap_t3_desc + json/ability-cards.json#hero_ghost.4.Upgrades"
+    "src": "localizations/english.json#ability_health_swap_t3_desc + json/ability-cards.json#hero_ghost.4.Upgrades.2.BonusFireRate + json/ability-cards.json#hero_ghost.4.Upgrades.2.SelfBuffDuration"
+  },
+  {
+    "s": "ability:lady_geist_soul_exchange",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 60,
+      "unit": "Spirit",
+      "duration_s": 8,
+      "condition": "on cast"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_health_swap_t3_desc + json/ability-cards.json#hero_ghost.4.Upgrades.2.BonusSpirit + json/ability-cards.json#hero_ghost.4.Upgrades.2.SelfBuffDuration"
   },
   {
     "s": "ability:lash_ground_strike",
@@ -16221,7 +16537,7 @@
       "duration_s": 1
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_lash_down_strike_t2_desc + json/ability-cards.json#hero_lash.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_lash_down_strike_t2_desc + json/ability-cards.json#hero_lash.1.Upgrades.1.TossDuration"
   },
   {
     "s": "ability:lash_ground_strike",
@@ -16235,12 +16551,12 @@
       "duration_s": 3
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_lash_down_strike_t2_desc + json/ability-cards.json#hero_lash.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_lash_down_strike_t2_desc + json/ability-cards.json#hero_lash.1.Upgrades.1.EnemySlowPct + json/ability-cards.json#hero_lash.1.Upgrades.1.SlowDuration"
   },
   {
     "s": "ability:lash_grapple",
     "p": "applies",
-    "o": "effect:outgoing_damage_amp",
+    "o": "effect:weapon_damage",
     "q": {
       "target": "self",
       "at_tier": 2,
@@ -16249,7 +16565,7 @@
       "duration_s": 6
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_lash_t2_desc + json/ability-cards.json#hero_lash.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_lash_t2_desc + json/ability-cards.json#hero_lash.2.Upgrades.1.WeaponDamageBonus + json/ability-cards.json#hero_lash.2.Upgrades.1.WeaponDamageBonusDuration"
   },
   {
     "s": "ability:lash_flog",
@@ -16277,7 +16593,7 @@
       "duration_s": 3
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_lash_flog_t1_desc + json/ability-cards.json#hero_lash.3.Upgrades"
+    "src": "localizations/english.json#ability_lash_flog_t1_desc + json/ability-cards.json#hero_lash.3.Upgrades.0.EnemySlowPct + json/ability-cards.json#hero_lash.3.Upgrades.0.EnemySlowDuration"
   },
   {
     "s": "ability:lash_flog",
@@ -16290,7 +16606,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_lash_flog_t2_desc + json/ability-cards.json#hero_lash.3.Upgrades"
+    "src": "localizations/english.json#ability_lash_flog_t2_desc + json/ability-cards.json#hero_lash.3.Upgrades.1.FireRateSlow"
   },
   {
     "s": "ability:lash_death_slam",
@@ -16342,7 +16658,7 @@
       "condition": "landing radius"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_lash_ultimate_t3_desc + json/ability-cards.json#hero_lash.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_lash_ultimate_t3_desc + json/ability-cards.json#hero_lash.4.Upgrades.2.StunDuration"
   },
   {
     "s": "ability:mcginnis_mini_turret",
@@ -16384,7 +16700,21 @@
       "condition": "nearby"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_mobile_resupply_t3_desc + json/ability-cards.json#hero_forge.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_mobile_resupply_t3_desc + json/ability-cards.json#hero_forge.2.Upgrades.2.SpiritResist"
+  },
+  {
+    "s": "ability:mcginnis_medicinal_specter",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "ally",
+      "at_tier": 3,
+      "magnitude": 2.0,
+      "unit": "% max HP/s",
+      "condition": "nearby, per second"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_mobile_resupply_t3_desc + json/ability-cards.json#hero_forge.2.Upgrades.2.MaxHealthRegenPct"
   },
   {
     "s": "ability:mcginnis_spectral_wall",
@@ -16414,7 +16744,7 @@
       "condition": "from McGinnis only"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_fissure_wall_t1_desc + json/ability-cards.json#hero_forge.3.Upgrades"
+    "src": "localizations/english.json#citadel_ability_fissure_wall_t1_desc + json/ability-cards.json#hero_forge.3.Upgrades.0.BonusDamagePercent + json/ability-cards.json#hero_forge.3.Upgrades.0.DebuffDuration"
   },
   {
     "s": "ability:mcginnis_heavy_barrage",
@@ -16440,7 +16770,7 @@
       "duration_s": 1
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_rocket_barrage_t1_desc + json/ability-cards.json#hero_forge.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_rocket_barrage_t1_desc + json/ability-cards.json#hero_forge.4.Upgrades.0.MoveSlowPercent + json/ability-cards.json#hero_forge.4.Upgrades.0.MoveSlowDuration"
   },
   {
     "s": "ability:mcginnis_heavy_barrage",
@@ -16449,10 +16779,12 @@
     "q": {
       "target": "enemy",
       "at_tier": 1,
+      "magnitude": 16,
+      "unit": "%",
       "duration_s": 1
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_rocket_barrage_t1_desc + json/ability-cards.json#hero_forge.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_rocket_barrage_t1_desc + json/ability-cards.json#hero_forge.4.Upgrades.0.EnemyDashSlowPercent + json/ability-cards.json#hero_forge.4.Upgrades.0.MoveSlowDuration"
   },
   {
     "s": "ability:mina_rake",
@@ -16494,7 +16826,7 @@
       "condition": "cast"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_vampirebat_batblink_t1_desc + json/ability-cards.json#hero_vampirebat.2.Upgrades"
+    "src": "localizations/english.json#ability_vampirebat_batblink_t1_desc + json/ability-cards.json#hero_vampirebat.2.Upgrades.0.BonusFireRate + json/ability-cards.json#hero_vampirebat.2.Upgrades.0.BuffDuration"
   },
   {
     "s": "ability:mina_love_bites",
@@ -16509,7 +16841,7 @@
       "condition": "bite procs"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_vampirebat_lovebites_t1_desc + json/ability-cards.json#hero_vampirebat.3.Upgrades"
+    "src": "localizations/english.json#ability_vampirebat_lovebites_t1_desc + json/ability-cards.json#hero_vampirebat.3.Upgrades.0.SlowPercent + json/ability-cards.json#hero_vampirebat.3.Upgrades.0.SlowDuration"
   },
   {
     "s": "ability:mina_love_bites",
@@ -16524,7 +16856,7 @@
       "condition": "bite procs"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_vampirebat_lovebites_t3_desc + json/ability-cards.json#hero_vampirebat.3.Upgrades"
+    "src": "localizations/english.json#ability_vampirebat_lovebites_t3_desc + json/ability-cards.json#hero_vampirebat.3.Upgrades.2.BonusFireRate + json/ability-cards.json#hero_vampirebat.3.Upgrades.2.BuffDuration"
   },
   {
     "s": "ability:mina_nox_nostra",
@@ -16649,7 +16981,7 @@
       "condition": "fading on proc"
     },
     "tag": "text",
-    "src": "localizations/english.json#mirage_sand_phantom_t1_desc + json/ability-cards.json#hero_mirage.3.Upgrades"
+    "src": "localizations/english.json#mirage_sand_phantom_t1_desc + json/ability-cards.json#hero_mirage.3.Upgrades.0.MovementSpeedSlow + json/ability-cards.json#hero_mirage.3.Upgrades.0.SlowDuration"
   },
   {
     "s": "ability:mirage_djinn_s_mark",
@@ -16662,7 +16994,7 @@
       "condition": "maximum marks"
     },
     "tag": "text",
-    "src": "localizations/english.json#mirage_sand_phantom_t3_desc + json/ability-cards.json#hero_mirage.3.Upgrades"
+    "src": "localizations/english.json#mirage_sand_phantom_t3_desc + json/ability-cards.json#hero_mirage.3.Upgrades.2.StunDuration"
   },
   {
     "s": "ability:mirage_traveler",
@@ -16713,7 +17045,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#mirage_teleport_t1_desc + json/ability-cards.json#hero_mirage.4.Upgrades"
+    "src": "localizations/english.json#mirage_teleport_t1_desc + json/ability-cards.json#hero_mirage.4.Upgrades.0.BonusFireRate"
   },
   {
     "s": "ability:mirage_traveler",
@@ -16726,7 +17058,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#mirage_teleport_t1_desc + json/ability-cards.json#hero_mirage.4.Upgrades"
+    "src": "localizations/english.json#mirage_teleport_t1_desc + json/ability-cards.json#hero_mirage.4.Upgrades.0.BonusMoveSpeed"
   },
   {
     "s": "ability:mo_krill_scorn",
@@ -16755,7 +17087,7 @@
       "condition": "stacking, Mo & Krill only"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_intimidate_t3_desc + json/ability-cards.json#hero_krill.1.Upgrades"
+    "src": "localizations/english.json#ability_intimidate_t3_desc + json/ability-cards.json#hero_krill.1.Upgrades.2.DamageBonus + json/ability-cards.json#hero_krill.1.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:mo_krill_burrow",
@@ -16850,7 +17182,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades"
+    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades.1.SlowPercent"
   },
   {
     "s": "ability:mo_krill_sand_blast",
@@ -16863,7 +17195,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades"
+    "src": "localizations/english.json#ability_throw_sand_t2_desc + json/ability-cards.json#hero_krill.3.Upgrades.1.GroundDashReductionPercent"
   },
   {
     "s": "ability:mo_krill_combo",
@@ -16904,7 +17236,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ult_combo_t1_desc + json/ability-cards.json#hero_krill.4.Upgrades"
+    "src": "localizations/english.json#ability_ult_combo_t1_desc + json/ability-cards.json#hero_krill.4.Upgrades.0.LifeStealPercentOnHit"
   },
   {
     "s": "ability:mo_krill_combo",
@@ -16917,7 +17249,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ult_combo_t2_desc + json/ability-cards.json#hero_krill.4.Upgrades"
+    "src": "localizations/english.json#ability_ult_combo_t2_desc + json/ability-cards.json#hero_krill.4.Upgrades.1.BulletResist"
   },
   {
     "s": "ability:nurse_harrow_leech_therapy",
@@ -16949,6 +17281,48 @@
     "src": "localizations/english.json#ability_nurse_leech_therapy_leech_desc + json/ability-data.json#ability_nurse_leech_therapy.HealPercentOfLeechDamage"
   },
   {
+    "s": "ability:nurse_harrow_leech_therapy",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 0.6,
+      "unit": "HP/s",
+      "condition": "permanent regen per leech picked up"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_leech_therapy_leech_desc + json/ability-cards.json#hero_nurse.1.Info2 + json/ability-data.json#ability_nurse_leech_therapy.RegenPerLeechPickup"
+  },
+  {
+    "s": "ability:nurse_harrow_leech_therapy",
+    "p": "applies",
+    "o": "effect:fire_rate",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 5,
+      "unit": "%",
+      "condition": "permanent per leech picked up"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_leech_therapy_leech_desc + json/ability-cards.json#hero_nurse.1.Info2 + json/ability-data.json#ability_nurse_leech_therapy.FireRatePerLeechPickup"
+  },
+  {
+    "s": "ability:nurse_harrow_leech_therapy",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "at_tier": 2,
+      "magnitude": 4,
+      "unit": "Spirit",
+      "condition": "per leech stack"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_leech_therapy_t2_desc + json/ability-cards.json#hero_nurse.1.Upgrades.1.SpiritPowerPerLeechStack"
+  },
+  {
     "s": "ability:nurse_harrow_wretched_vapors",
     "p": "applies",
     "o": "effect:damage_deferral",
@@ -16963,6 +17337,52 @@
     },
     "tag": "text",
     "src": "localizations/english.json#ability_nurse_adrenaline_rush_desc + json/ability-data.json#ability_nurse_adrenaline_rush.DeferredDamagePercent + json/ability-data.json#ability_nurse_adrenaline_rush.AbilityDuration"
+  },
+  {
+    "s": "ability:nurse_harrow_wretched_vapors",
+    "p": "applies",
+    "o": "effect:action_speed",
+    "q": {
+      "target": "ally",
+      "at_tier": 0,
+      "can_self_cast": true,
+      "magnitude": 25,
+      "unit": "%",
+      "duration_s": 4,
+      "condition": "specter rush, all actions faster"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_adrenaline_rush_desc + json/ability-data.json#ability_nurse_adrenaline_rush.RushTimeScaleBonusPercent + json/ability-data.json#ability_nurse_adrenaline_rush.AbilityDuration"
+  },
+  {
+    "s": "ability:nurse_harrow_wretched_vapors",
+    "p": "applies",
+    "o": "effect:action_slow",
+    "q": {
+      "target": "ally",
+      "at_tier": 0,
+      "can_self_cast": true,
+      "magnitude": 20,
+      "unit": "%",
+      "duration_s": 4,
+      "condition": "specter crash after the rush, all actions slower"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_adrenaline_rush_desc + json/ability-data.json#ability_nurse_adrenaline_rush.CrashTimeScalePenaltyPercent + json/ability-data.json#ability_nurse_adrenaline_rush.CrashDuration"
+  },
+  {
+    "s": "ability:nurse_harrow_wretched_vapors",
+    "p": "applies",
+    "o": "effect:incoming_healing_amp",
+    "q": {
+      "target": "ally",
+      "at_tier": 2,
+      "can_self_cast": true,
+      "magnitude": 20,
+      "unit": "%"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_adrenaline_rush_t2_desc + json/ability-cards.json#hero_nurse.2.Upgrades.1.HealingEffectivenessPercent"
   },
   {
     "s": "ability:nurse_harrow_healing_needles",
@@ -17056,6 +17476,20 @@
     "src": "json/ability-cards.json#hero_nurse.4.Info1 + json/ability-data.json#ability_nurse_fear.FireRateSlow"
   },
   {
+    "s": "ability:nurse_harrow_lurking_terrors",
+    "p": "applies",
+    "o": "effect:damage_resist",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 50,
+      "unit": "%",
+      "condition": "while channeling"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_fear_t3_desc + json/ability-cards.json#hero_nurse.4.Upgrades.2.DamageResistPctWhileChanneling"
+  },
+  {
     "s": "ability:paige_bookwyrm",
     "p": "applies",
     "o": "effect:periodic_damage",
@@ -17109,7 +17543,7 @@
       "condition": "while barrier holds"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_bookworm_knightbarrier_t1_desc + json/ability-cards.json#hero_bookworm.2.Upgrades"
+    "src": "localizations/english.json#ability_bookworm_knightbarrier_t1_desc + json/ability-cards.json#hero_bookworm.2.Upgrades.0.BonusFireRate"
   },
   {
     "s": "ability:paige_captivating_read",
@@ -17151,7 +17585,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_bookworm_aoemagic_t3_desc + json/ability-cards.json#hero_bookworm.3.Upgrades"
+    "src": "localizations/english.json#ability_bookworm_aoemagic_t3_desc + json/ability-cards.json#hero_bookworm.3.Upgrades.2.TechArmorDamageReduction + json/ability-cards.json#hero_bookworm.3.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:paige_rallying_charge",
@@ -17234,7 +17668,22 @@
       "condition": "touch wall"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_chrono_time_wall_t2_desc + json/ability-cards.json#hero_chrono.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_chrono_time_wall_t2_desc + json/ability-cards.json#hero_chrono.2.Upgrades.1.DebuffDuration"
+  },
+  {
+    "s": "ability:paradox_time_wall",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "ally",
+      "at_tier": 0,
+      "also_self": true,
+      "magnitude": 30,
+      "unit": "%",
+      "condition": "friendly bullets through the wall"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_chrono_time_wall_desc + json/ability-data.json#citadel_ability_chrono_time_wall.FriendlyBulletDamageBonus"
   },
   {
     "s": "ability:paradox_kinetic_carbine",
@@ -17285,7 +17734,7 @@
       "duration_s": 8
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_chrono_swap_t1_desc + json/ability-cards.json#hero_chrono.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_chrono_swap_t1_desc + json/ability-cards.json#hero_chrono.4.Upgrades.0.CombatBarrier + json/ability-cards.json#hero_chrono.4.Upgrades.0.BarrierDuration"
   },
   {
     "s": "ability:pocket_barrage",
@@ -17330,7 +17779,7 @@
       "duration_s": 6
     },
     "tag": "text",
-    "src": "localizations/english.json#synth_plasma_flux_t2_desc + json/ability-cards.json#hero_synth.2.Upgrades"
+    "src": "localizations/english.json#synth_plasma_flux_t2_desc + json/ability-cards.json#hero_synth.2.Upgrades.1.WeaponDamageBonus + json/ability-cards.json#hero_synth.2.Upgrades.1.WeaponDamageBonusDuration"
   },
   {
     "s": "ability:pocket_enchanter_s_satchel",
@@ -17344,7 +17793,7 @@
       "duration_s": 4.0
     },
     "tag": "text",
-    "src": "localizations/english.json#synth_pulse_t3_desc + json/ability-cards.json#hero_synth.3.Upgrades"
+    "src": "localizations/english.json#synth_pulse_t3_desc + json/ability-cards.json#hero_synth.3.Upgrades.2.MoveSlowPercent + json/ability-cards.json#hero_synth.3.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:pocket_enchanter_s_satchel",
@@ -17353,10 +17802,12 @@
     "q": {
       "target": "enemy",
       "at_tier": 3,
+      "magnitude": 40,
+      "unit": "%",
       "duration_s": 4.0
     },
     "tag": "text",
-    "src": "localizations/english.json#synth_pulse_t3_desc + json/ability-cards.json#hero_synth.3.Upgrades"
+    "src": "localizations/english.json#synth_pulse_t3_desc + json/ability-cards.json#hero_synth.3.Upgrades.2.FireRateSlow + json/ability-cards.json#hero_synth.3.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:pocket_affliction",
@@ -17436,10 +17887,12 @@
     "q": {
       "target": "enemy",
       "at_tier": 0,
-      "condition": "attached rats, dash shakes one off"
+      "magnitude": 8,
+      "unit": "spirit damage per bite",
+      "condition": "per bite of each attached rat, dash shakes one off"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_ratking_ratnibble_desc"
+    "src": "localizations/english.json#ability_ratking_ratnibble_desc + json/ability-data.json#ability_ratking_ratnibble.DamagePerBite"
   },
   {
     "s": "ability:rat_king_royal_pestments",
@@ -17457,6 +17910,35 @@
     "src": "localizations/english.json#ability_ratking_ratarmor_desc + json/ability-data.json#ability_ratking_ratarmor.MaxHealthPct + json/ability-data.json#ability_ratking_ratarmor.AbilityDuration"
   },
   {
+    "s": "ability:rat_king_royal_pestments",
+    "p": "applies",
+    "o": "effect:bullet_deflect",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 15,
+      "unit": "%",
+      "duration_s": 6,
+      "condition": "chance per bullet while the armor holds, deflected back at the attacker"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_ratking_ratarmor_desc + json/ability-data.json#ability_ratking_ratarmor.ReturnFireChance + json/ability-data.json#ability_ratking_ratarmor.AbilityDuration"
+  },
+  {
+    "s": "ability:rat_king_royal_pestments",
+    "p": "applies",
+    "o": "effect:damage_cap",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 250,
+      "unit": "damage per hit",
+      "condition": "any single hit capped while wearing it"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_ratking_ratarmor_t3_desc + json/ability-cards.json#hero_ratking.3.Upgrades.2.MaxDamagePerHit"
+  },
+  {
     "s": "ability:rat_king_rule_ratannia",
     "p": "blocks",
     "o": "effect:slow",
@@ -17467,6 +17949,20 @@
     },
     "tag": "text",
     "src": "localizations/english.json#ability_ratking_standard_bearer_desc"
+  },
+  {
+    "s": "ability:rat_king_rule_ratannia",
+    "p": "applies",
+    "o": "effect:damage_resist",
+    "q": {
+      "target": "ally",
+      "at_tier": 0,
+      "magnitude": 15,
+      "unit": "%",
+      "condition": "near banner"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_ratking_standard_bearer_desc + json/ability-cards.json#hero_ratking.4.Info1 + json/ability-data.json#ability_ratking_standard_bearer.AllyDamageReduction"
   },
   {
     "s": "ability:rat_king_rule_ratannia",
@@ -17558,7 +18054,7 @@
       "condition": "while napping"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades"
+    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades.1.BonusItemRangePercent"
   },
   {
     "s": "ability:rem_tag_along",
@@ -17572,7 +18068,7 @@
       "condition": "while napping"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades"
+    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades.1.BonusItemDurationPercent"
   },
   {
     "s": "ability:rem_tag_along",
@@ -17586,7 +18082,37 @@
       "condition": "while napping"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades"
+    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades.1.BonusBarrierAmpPercent"
+  },
+  {
+    "s": "ability:rem_tag_along",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 35,
+      "unit": "Spirit",
+      "duration_s": 10,
+      "condition": "while napping and after"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_familiar_attach_t3_desc + json/ability-cards.json#hero_familiar.2.Upgrades.2.BonusSpiritPower + json/ability-cards.json#hero_familiar.2.Upgrades.2.HopOffEffecDuration"
+  },
+  {
+    "s": "ability:rem_tag_along",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 15,
+      "unit": "%",
+      "duration_s": 10,
+      "condition": "while napping and after"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_familiar_attach_t3_desc + json/ability-cards.json#hero_familiar.2.Upgrades.2.TechPowerPercent + json/ability-cards.json#hero_familiar.2.Upgrades.2.HopOffEffecDuration"
   },
   {
     "s": "ability:rem_pillow_toss",
@@ -17626,7 +18152,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_familiar_ability02_t2_desc + json/ability-cards.json#hero_familiar.1.Upgrades"
+    "src": "localizations/english.json#ability_familiar_ability02_t2_desc + json/ability-cards.json#hero_familiar.1.Upgrades.1.FireRateSlow"
   },
   {
     "s": "ability:rem_tag_along",
@@ -17768,6 +18294,34 @@
     "src": "localizations/english.json#ability_familiar_ability01_t3_desc"
   },
   {
+    "s": "ability:rem_naptime",
+    "p": "applies",
+    "o": "effect:damage_resist",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 30,
+      "unit": "%",
+      "condition": "while channeling"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_familiar.4.Info1 + json/ability-data.json#ability_familiar_ability01.DamageResistPctWhileChanneling"
+  },
+  {
+    "s": "ability:rem_naptime",
+    "p": "applies",
+    "o": "effect:stamina_loss",
+    "q": {
+      "target": "enemy",
+      "at_tier": 1,
+      "magnitude": 1,
+      "unit": "stamina",
+      "condition": "on waking"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_familiar_ability01_t1_desc + json/ability-cards.json#hero_familiar.4.Upgrades.0.ConsumeStaminaOnWake"
+  },
+  {
     "s": "ability:seven_lightning_ball",
     "p": "applies",
     "o": "effect:slow",
@@ -17779,7 +18333,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_lightning_ball_t2_desc + json/ability-cards.json#hero_gigawatt.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_lightning_ball_t2_desc + json/ability-cards.json#hero_gigawatt.1.Upgrades.1.SlowPercent"
   },
   {
     "s": "ability:seven_static_charge",
@@ -17818,7 +18372,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_power_surge_t2_desc + json/ability-cards.json#hero_gigawatt.3.Upgrades"
+    "src": "localizations/english.json#ability_power_surge_t2_desc + json/ability-cards.json#hero_gigawatt.3.Upgrades.1.BonusMoveSpeed"
   },
   {
     "s": "ability:seven_power_surge",
@@ -17831,7 +18385,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_power_surge_t3_desc + json/ability-cards.json#hero_gigawatt.3.Upgrades"
+    "src": "localizations/english.json#ability_power_surge_t3_desc + json/ability-cards.json#hero_gigawatt.3.Upgrades.2.TechResistDebuff"
   },
   {
     "s": "ability:seven_storm_cloud",
@@ -17872,7 +18426,7 @@
       "condition": "channeling"
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_storm_cloud_t1_desc + json/ability-cards.json#hero_gigawatt.4.Upgrades"
+    "src": "localizations/english.json#citadel_ability_storm_cloud_t1_desc + json/ability-cards.json#hero_gigawatt.4.Upgrades.0.BulletResistOnActive"
   },
   {
     "s": "ability:shiv_serrated_knives",
@@ -17975,7 +18529,7 @@
       "condition": "on kick"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_kickflip_t3_desc + json/ability-cards.json#hero_werewolf.2.Upgrades"
+    "src": "localizations/english.json#ability_werewolf_kickflip_t3_desc + json/ability-cards.json#hero_werewolf.2.Upgrades.2.OutgoingDamagePercent + json/ability-cards.json#hero_werewolf.2.Upgrades.2.DebuffDuration"
   },
   {
     "s": "ability:silver_entangling_bola",
@@ -18034,10 +18588,54 @@
     "q": {
       "target": "self",
       "at_tier": 0,
-      "condition": "stacking on enemy heroes in wolf form"
+      "magnitude": 60,
+      "unit": "%",
+      "condition": "maximum, stacking on enemy heroes in wolf form"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_transformation_desc"
+    "src": "localizations/english.json#ability_werewolf_transformation_desc + json/ability-data.json#ability_werewolf_transformation.BonusFireRate"
+  },
+  {
+    "s": "ability:silver_lycan_curse",
+    "p": "applies",
+    "o": "effect:max_health",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 125,
+      "unit": "HP",
+      "condition": "in wolf form"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_werewolf_transformation_desc + json/ability-data.json#ability_werewolf_transformation.BonusHealth"
+  },
+  {
+    "s": "ability:silver_lycan_curse",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 1.5,
+      "unit": "m/s",
+      "condition": "in wolf form"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.4.Info1 + json/ability-data.json#ability_werewolf_transformation.BonusMoveSpeed"
+  },
+  {
+    "s": "ability:silver_lycan_curse",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 30,
+      "unit": "%",
+      "condition": "of missing health on transform"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.4.Info1 + json/ability-data.json#ability_werewolf_transformation.MissingHealthPercentHeal"
   },
   {
     "s": "ability:silver_lycan_curse",
@@ -18051,7 +18649,7 @@
       "condition": "in wolf form"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf.4.Upgrades"
+    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf.4.Upgrades.0.BulletResist"
   },
   {
     "s": "ability:silver_lycan_curse",
@@ -18065,7 +18663,7 @@
       "condition": "in wolf form"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf.4.Upgrades"
+    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf.4.Upgrades.0.TechResist"
   },
   {
     "s": "ability:silver_transformed_lycan_curse",
@@ -18074,10 +18672,54 @@
     "q": {
       "target": "self",
       "at_tier": 0,
-      "condition": "stacking on enemy heroes in wolf form"
+      "magnitude": 60,
+      "unit": "%",
+      "condition": "maximum, stacking on enemy heroes in wolf form"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_transformation_desc"
+    "src": "localizations/english.json#ability_werewolf_transformation_desc + json/ability-data.json#ability_werewolf_transformation.BonusFireRate"
+  },
+  {
+    "s": "ability:silver_transformed_lycan_curse",
+    "p": "applies",
+    "o": "effect:max_health",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 125,
+      "unit": "HP",
+      "condition": "in wolf form"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_werewolf_transformation_desc + json/ability-data.json#ability_werewolf_transformation.BonusHealth"
+  },
+  {
+    "s": "ability:silver_transformed_lycan_curse",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 1.5,
+      "unit": "m/s",
+      "condition": "in wolf form"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.4.Info1 + json/ability-data.json#ability_werewolf_transformation.BonusMoveSpeed"
+  },
+  {
+    "s": "ability:silver_transformed_lycan_curse",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 30,
+      "unit": "%",
+      "condition": "of missing health on transform"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.4.Info1 + json/ability-data.json#ability_werewolf_transformation.MissingHealthPercentHeal"
   },
   {
     "s": "ability:silver_transformed_lycan_curse",
@@ -18091,7 +18733,7 @@
       "condition": "in wolf form"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf_transformed.4.Upgrades"
+    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf_transformed.4.Upgrades.0.BulletResist"
   },
   {
     "s": "ability:silver_transformed_lycan_curse",
@@ -18105,7 +18747,7 @@
       "condition": "in wolf form"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf_transformed.4.Upgrades"
+    "src": "localizations/english.json#ability_werewolf_transformation_t1_desc + json/ability-cards.json#hero_werewolf_transformed.4.Upgrades.0.TechResist"
   },
   {
     "s": "ability:silver_transformed_go_for_the_throat",
@@ -18200,7 +18842,7 @@
       "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_magician_magicbolt_t1_desc + json/ability-cards.json#hero_magician.1.Upgrades"
+    "src": "localizations/english.json#ability_magician_magicbolt_t1_desc + json/ability-cards.json#hero_magician.1.Upgrades.0.FireRateSlow + json/ability-cards.json#hero_magician.1.Upgrades.0.DebuffDuration"
   },
   {
     "s": "ability:sinclair_spectral_assistant",
@@ -18285,7 +18927,7 @@
       "condition": "per impact, stacks five times"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_chessmaster_throwbishop_t3_desc + json/ability-cards.json#hero_chessmaster.1.Upgrades"
+    "src": "localizations/english.json#ability_chessmaster_throwbishop_t3_desc + json/ability-cards.json#hero_chessmaster.1.Upgrades.2.TechArmorDamageReductionPerStack + json/ability-cards.json#hero_chessmaster.1.Upgrades.2.StackDuration"
   },
   {
     "s": "ability:solomon_kingside_knight",
@@ -18352,7 +18994,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_chessmaster_forkpiece_t1_desc + json/ability-cards.json#hero_chessmaster.3.Upgrades"
+    "src": "localizations/english.json#ability_chessmaster_forkpiece_t1_desc + json/ability-cards.json#hero_chessmaster.3.Upgrades.0.FireRateSlow + json/ability-cards.json#hero_chessmaster.3.Upgrades.0.DebuffDuration"
   },
   {
     "s": "ability:solomon_develop_queen",
@@ -18422,7 +19064,7 @@
       "condition": "first trip through doors"
     },
     "tag": "inferred",
-    "src": "localizations/english.json#ability_doorman_doorway_t2_desc + json/ability-cards.json#hero_doorman.2.Upgrades"
+    "src": "localizations/english.json#ability_doorman_doorway_t2_desc + json/ability-cards.json#hero_doorman.2.Upgrades.1.CombatBarrier + json/ability-cards.json#hero_doorman.2.Upgrades.1.BarrierDuration"
   },
   {
     "s": "ability:the_doorman_luggage_cart",
@@ -18459,7 +19101,7 @@
       "condition": "wall impact"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_doorman_luggage_cart_t3_desc + json/ability-cards.json#hero_doorman.3.Upgrades"
+    "src": "localizations/english.json#ability_doorman_luggage_cart_t3_desc + json/ability-cards.json#hero_doorman.3.Upgrades.2.StunDuration"
   },
   {
     "s": "ability:the_doorman_hotel_guest",
@@ -18485,7 +19127,7 @@
       "condition": "failed checkout"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_doorman_hotel_t2_desc + json/ability-cards.json#hero_doorman.4.Upgrades"
+    "src": "localizations/english.json#ability_doorman_hotel_t2_desc + json/ability-cards.json#hero_doorman.4.Upgrades.1.LateCheckoutStun"
   },
   {
     "s": "ability:the_doorman_hotel_guest",
@@ -18590,7 +19232,7 @@
       "condition": "revealed target, Venator only"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_priest_beartrap_t3_desc + json/ability-cards.json#hero_priest.3.Upgrades"
+    "src": "localizations/english.json#ability_priest_beartrap_t3_desc + json/ability-cards.json#hero_priest.3.Upgrades.2.IncomingDamagePercentFromCaster"
   },
   {
     "s": "ability:venator_ira_domini",
@@ -18604,7 +19246,7 @@
       "condition": "while active"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_priest_weaponswap_t1_desc + json/ability-cards.json#hero_priest.4.Upgrades"
+    "src": "localizations/english.json#ability_priest_weaponswap_t1_desc + json/ability-cards.json#hero_priest.4.Upgrades.0.BonusMoveSpeed"
   },
   {
     "s": "ability:victor_pain_battery",
@@ -18619,7 +19261,7 @@
       "condition": "on hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_shocktarget2_t1_desc + json/ability-cards.json#hero_frank.1.Upgrades"
+    "src": "localizations/english.json#ability_frank_shocktarget2_t1_desc + json/ability-cards.json#hero_frank.1.Upgrades.0.SlowPercent + json/ability-cards.json#hero_frank.1.Upgrades.0.SlowDuration"
   },
   {
     "s": "ability:victor_pain_battery",
@@ -18633,7 +19275,7 @@
       "condition": "missing health on hero hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_shocktarget2_t3_desc + json/ability-cards.json#hero_frank.1.Upgrades"
+    "src": "localizations/english.json#ability_frank_shocktarget2_t3_desc + json/ability-cards.json#hero_frank.1.Upgrades.2.MissingHealthPercentHeal"
   },
   {
     "s": "ability:victor_jumpstart",
@@ -18686,10 +19328,12 @@
     "q": {
       "target": "self",
       "at_tier": 0,
+      "magnitude": 70,
+      "unit": "% of the aura DPS",
       "condition": "self damage during channel"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_painaura_desc"
+    "src": "localizations/english.json#ability_frank_painaura_desc + json/ability-data.json#ability_frank_painaura.SelfDamagePercentage"
   },
   {
     "s": "ability:victor_aura_of_suffering",
@@ -18703,7 +19347,7 @@
       "condition": "in aura"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_painaura_t1_desc + json/ability-cards.json#hero_frank.3.Upgrades"
+    "src": "localizations/english.json#ability_frank_painaura_t1_desc + json/ability-cards.json#hero_frank.3.Upgrades.0.SlowPercent"
   },
   {
     "s": "ability:victor_aura_of_suffering",
@@ -18712,10 +19356,12 @@
     "q": {
       "target": "enemy",
       "at_tier": 1,
+      "magnitude": 22,
+      "unit": "%",
       "condition": "in aura"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_painaura_t1_desc"
+    "src": "localizations/english.json#ability_frank_painaura_t1_desc + json/ability-cards.json#hero_frank.3.Upgrades.0.EnemyDashSlowPercent"
   },
   {
     "s": "ability:victor_aura_of_suffering",
@@ -18729,7 +19375,7 @@
       "condition": "in aura"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_painaura_t3_desc + json/ability-cards.json#hero_frank.3.Upgrades"
+    "src": "localizations/english.json#ability_frank_painaura_t3_desc + json/ability-cards.json#hero_frank.3.Upgrades.2.IncomingDamagePercent"
   },
   {
     "s": "ability:victor_shocking_reanimation",
@@ -18783,7 +19429,21 @@
       "condition": "on cooldown"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_frank_revive_t1_desc + json/ability-cards.json#hero_frank.4.Upgrades"
+    "src": "localizations/english.json#ability_frank_revive_t1_desc + json/ability-cards.json#hero_frank.4.Upgrades.0.BonusFireRate"
+  },
+  {
+    "s": "ability:victor_shocking_reanimation",
+    "p": "applies",
+    "o": "effect:bullet_on_hit",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 6.0,
+      "unit": "spirit damage",
+      "condition": "while on cooldown"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_frank_revive_t1_desc + json/ability-cards.json#hero_frank.4.Upgrades.0.BonusDamagePerBullet"
   },
   {
     "s": "ability:vindicta_stake",
@@ -18880,7 +19540,7 @@
       "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_hornet_sting_t1_desc + json/ability-cards.json#hero_hornet.3.Upgrades + json/ability-data.json#citadel_ability_hornet_sting.DebuffDuration"
+    "src": "localizations/english.json#citadel_ability_hornet_sting_t1_desc + json/ability-cards.json#hero_hornet.3.Upgrades.0.HealAmpReceivePenaltyPercent + json/ability-data.json#citadel_ability_hornet_sting.DebuffDuration"
   },
   {
     "s": "ability:vindicta_assassinate",
@@ -18909,7 +19569,7 @@
       "condition": "per Empower stack, up to five"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_artist_homingbrush_t2_desc + json/ability-cards.json#hero_artist.1.Upgrades"
+    "src": "localizations/english.json#ability_artist_homingbrush_t2_desc + json/ability-cards.json#hero_artist.1.Upgrades.1.BonusFireRatePerStack + json/ability-cards.json#hero_artist.1.Upgrades.1.StackDuration"
   },
   {
     "s": "ability:violet_flow_state",
@@ -18939,7 +19599,7 @@
       "condition": "maximum on slide"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_artist_rollingprojectile_t3_desc + json/ability-cards.json#hero_artist.2.Upgrades"
+    "src": "localizations/english.json#ability_artist_rollingprojectile_t3_desc + json/ability-cards.json#hero_artist.2.Upgrades.2.OutgoingDamagePercent + json/ability-cards.json#hero_artist.2.Upgrades.2.DamageAmpDuration"
   },
   {
     "s": "ability:violet_still_life",
@@ -18980,7 +19640,35 @@
       "condition": "subject while drawing"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_artist_tether_t2_desc + json/ability-cards.json#hero_artist.3.Upgrades"
+    "src": "localizations/english.json#ability_artist_tether_t2_desc + json/ability-cards.json#hero_artist.3.Upgrades.1.OutgoingDamagePercent"
+  },
+  {
+    "s": "ability:violet_still_life",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 15,
+      "unit": "HP/s",
+      "duration_s": 4,
+      "condition": "while drawing"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_artist_tether_t1_desc + json/ability-cards.json#hero_artist.3.Upgrades.0.HealthRegen + json/ability-cards.json#hero_artist.3.Upgrades.0.BuffDuration"
+  },
+  {
+    "s": "ability:violet_still_life",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 20,
+      "unit": "%"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_artist_tether_t3_desc + json/ability-cards.json#hero_artist.3.Upgrades.2.BonusMoveSpeedPercent"
   },
   {
     "s": "ability:violet_abstract_landscape",
@@ -19047,7 +19735,7 @@
       "condition": "buffed"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_artist_bamboogrove_t2_desc + json/ability-cards.json#hero_artist.4.Upgrades"
+    "src": "localizations/english.json#ability_artist_bamboogrove_t2_desc + json/ability-cards.json#hero_artist.4.Upgrades.1.AbilityLifestealPercentHero"
   },
   {
     "s": "ability:viscous_splatter",
@@ -19107,7 +19795,7 @@
       "condition": "on exit"
     },
     "tag": "text",
-    "src": "localizations/english.json#viscous_restorative_goo_buff_desc + localizations/english.json#viscous_restorative_goo_t1_desc + json/ability-cards.json#hero_viscous.2.Upgrades + json/ability-data.json#viscous_restorative_goo.PostCubeBuffDuration"
+    "src": "localizations/english.json#viscous_restorative_goo_buff_desc + localizations/english.json#viscous_restorative_goo_t1_desc + json/ability-cards.json#hero_viscous.2.Upgrades.0.BonusMoveSpeed + json/ability-data.json#viscous_restorative_goo.PostCubeBuffDuration"
   },
   {
     "s": "ability:viscous_puddle_punch",
@@ -19160,7 +19848,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#viscous_telepunch_t2_desc + json/ability-cards.json#hero_viscous.3.Upgrades"
+    "src": "localizations/english.json#viscous_telepunch_t2_desc + json/ability-cards.json#hero_viscous.3.Upgrades.1.LifeStealPercentOnHit"
   },
   {
     "s": "ability:viscous_goo_ball",
@@ -19230,7 +19918,7 @@
       "condition": "initial hit"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades"
+    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades.1.BulletResistReduction"
   },
   {
     "s": "ability:vyper_screwjab_dagger",
@@ -19244,7 +19932,7 @@
       "condition": "per stack"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades"
+    "src": "localizations/english.json#ability_viper_debuffdagger_t2_desc + json/ability-cards.json#hero_viper.1.Upgrades.1.BulletResistReductionPerStack"
   },
   {
     "s": "ability:vyper_lethal_venom",
@@ -19257,7 +19945,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_viper_venom_t2_desc + json/ability-cards.json#hero_viper.2.Upgrades"
+    "src": "localizations/english.json#ability_viper_venom_t2_desc + json/ability-cards.json#hero_viper.2.Upgrades.1.HealAmpReceivePenaltyPercent"
   },
   {
     "s": "ability:vyper_slither",
@@ -19272,7 +19960,7 @@
       "condition": "on slide"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_viper_snakedash_t3_desc + json/ability-cards.json#hero_viper.3.Upgrades"
+    "src": "localizations/english.json#ability_viper_snakedash_t3_desc + json/ability-cards.json#hero_viper.3.Upgrades.2.CombatBarrier + json/ability-cards.json#hero_viper.3.Upgrades.2.BuffDuration"
   },
   {
     "s": "ability:vyper_petrifying_bola",
@@ -19354,7 +20042,7 @@
       "unit": "stamina"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_warden_crowd_control_t1_desc + json/ability-cards.json#hero_warden.1.Upgrades"
+    "src": "localizations/english.json#ability_warden_crowd_control_t1_desc + json/ability-cards.json#hero_warden.1.Upgrades.0.StaminaReduction"
   },
   {
     "s": "ability:warden_alchemical_flask",
@@ -19367,7 +20055,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_warden_crowd_control_t3_desc + json/ability-cards.json#hero_warden.1.Upgrades"
+    "src": "localizations/english.json#ability_warden_crowd_control_t3_desc + json/ability-cards.json#hero_warden.1.Upgrades.2.FireRateSlow"
   },
   {
     "s": "ability:warden_willpower",
@@ -19424,7 +20112,7 @@
       "condition": "Warden's bullets against trapped heroes only"
     },
     "tag": "text",
-    "src": "localizations/english.json#ability_warden_lock_down_t1_desc + json/ability-cards.json#hero_warden.3.Upgrades"
+    "src": "localizations/english.json#ability_warden_lock_down_t1_desc + json/ability-cards.json#hero_warden.3.Upgrades.0.BulletArmorReduction + json/ability-cards.json#hero_warden.3.Upgrades.0.BulletArmorReductionDuration"
   },
   {
     "s": "ability:warden_binding_word",
@@ -19576,7 +20264,7 @@
       "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_projectmind_t2_desc + json/ability-cards.json#hero_wraith.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_projectmind_t2_desc + json/ability-cards.json#hero_wraith.2.Upgrades.1.CombatBarrier + json/ability-cards.json#hero_wraith.2.Upgrades.1.BarrierDuration"
   },
   {
     "s": "ability:wraith_full_auto",
@@ -19703,7 +20391,7 @@
       "duration_s": 3
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_power_slash_t1_desc + json/ability-cards.json#hero_yamato.1.Upgrades"
+    "src": "localizations/english.json#citadel_ability_power_slash_t1_desc + json/ability-cards.json#hero_yamato.1.Upgrades.0.SlowPercent + json/ability-cards.json#hero_yamato.1.Upgrades.0.SlowDuration"
   },
   {
     "s": "ability:yamato_flying_slash",
@@ -19732,7 +20420,7 @@
       "duration_s": 6
     },
     "tag": "text",
-    "src": "localizations/english.json#citadel_ability_flying_strike_t2_desc + json/ability-cards.json#hero_yamato.2.Upgrades"
+    "src": "localizations/english.json#citadel_ability_flying_strike_t2_desc + json/ability-cards.json#hero_yamato.2.Upgrades.1.SpiritBonus + json/ability-cards.json#hero_yamato.2.Upgrades.1.BuffDuration"
   },
   {
     "s": "ability:yamato_crimson_slash",
@@ -19763,6 +20451,35 @@
     "src": "localizations/english.json#citadel_ability_healing_slash_desc + json/ability-data.json#citadel_ability_healing_slash.HealFixedHealth"
   },
   {
+    "s": "ability:yamato_crimson_slash",
+    "p": "applies",
+    "o": "effect:melee_damage_bonus",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 30,
+      "unit": "%",
+      "duration_s": 4,
+      "condition": "on hit"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_healing_slash_t1_desc + json/ability-cards.json#hero_yamato.3.Upgrades.0.BuffMeleeDamage + json/ability-cards.json#hero_yamato.3.Upgrades.0.BuffDuration"
+  },
+  {
+    "s": "ability:yamato_crimson_slash",
+    "p": "applies",
+    "o": "effect:healing",
+    "q": {
+      "target": "self",
+      "at_tier": 2,
+      "magnitude": 6,
+      "unit": "%",
+      "condition": "of max health on hero hit"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_healing_slash_t2_desc + json/ability-cards.json#hero_yamato.3.Upgrades.1.HealMaxHealth"
+  },
+  {
     "s": "ability:yamato_shadow_transformation",
     "p": "applies",
     "o": "effect:invulnerability",
@@ -19773,6 +20490,32 @@
     },
     "tag": "text",
     "src": "localizations/english.json#citadel_ability_infinity_slash_desc"
+  },
+  {
+    "s": "ability:yamato_shadow_transformation",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "self",
+      "at_tier": 1,
+      "magnitude": 7,
+      "unit": "weapon damage"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_yamato.4.Upgrades.0 + json/ability-cards.json#hero_yamato.4.Upgrades.0.WeaponDamageBonus"
+  },
+  {
+    "s": "ability:yamato_shadow_transformation",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "at_tier": 2,
+      "magnitude": 4,
+      "unit": "m/s"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_infinity_slash_t2_desc + json/ability-cards.json#hero_yamato.4.Upgrades.1.BonusMoveSpeed"
   },
   {
     "s": "ability:yamato_shadow_transformation",
@@ -19828,7 +20571,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration"
+    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration.HealOnActivate"
   },
   {
     "s": "item:dispel_magic",
@@ -19843,7 +20586,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration"
+    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration.ActiveBonusMoveSpeed + json/item-data.json#upgrade_reduce_debuff_duration.BuffDuration"
   },
   {
     "s": "item:cheat_death",
@@ -19856,7 +20599,7 @@
       "duration_s": 4.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death"
+    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death.DeathImmunityDuration"
   },
   {
     "s": "item:cheat_death",
@@ -19871,7 +20614,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death"
+    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_cheat_death.DeathImmunityDuration"
   },
   {
     "s": "item:cheat_death",
@@ -19886,7 +20629,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death"
+    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death.DeathImmunityDamageReduction + json/item-data.json#upgrade_cheat_death.DeathImmunityDuration"
   },
   {
     "s": "item:counterspell",
@@ -19900,7 +20643,37 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell"
+    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell.HealOnSuccess"
+  },
+  {
+    "s": "item:counterspell",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "successful spell parry",
+      "duration_s": 6,
+      "magnitude": 20,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell.SpiritPower + json/item-data.json#upgrade_counterspell.BuffDuration"
+  },
+  {
+    "s": "item:counterspell",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "successful spell parry",
+      "duration_s": 6,
+      "magnitude": 1.75,
+      "unit": "m/s"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell.BonusMoveSpeed + json/item-data.json#upgrade_counterspell.BuffDuration"
   },
   {
     "s": "item:unstoppable",
@@ -19917,7 +20690,7 @@
       "duration_s": 5.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable"
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration"
   },
   {
     "s": "item:unstoppable",
@@ -19934,7 +20707,7 @@
       "duration_s": 5.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable"
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration"
   },
   {
     "s": "item:unstoppable",
@@ -19951,7 +20724,7 @@
       "duration_s": 5.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable"
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration"
   },
   {
     "s": "item:unstoppable",
@@ -19968,7 +20741,7 @@
       "duration_s": 5.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable"
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration"
   },
   {
     "s": "item:unstoppable",
@@ -19985,7 +20758,20 @@
       "duration_s": 5.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable"
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration"
+  },
+  {
+    "s": "item:unstoppable",
+    "p": "blocks",
+    "o": "effect:slow",
+    "q": {
+      "target": "self",
+      "part": "active",
+      "condition": "Unstoppable state mask includes SlowImmune",
+      "duration_s": 5.5
+    },
+    "tag": "inferred",
+    "src": "localizations/english.json#upgrade_unstoppable_desc + json/item-data.json#upgrade_unstoppable.AbilityDuration + json/ability-data.json#citadel_ability_bull_leap.ImmunityModifier.EnabledStateMask"
   },
   {
     "s": "item:indomitable",
@@ -20072,7 +20858,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_upgrade_auto_cleanse_desc + json/item-data.json#upgrade_auto_cleanse"
+    "src": "localizations/english.json#upgrade_upgrade_auto_cleanse_desc + json/item-data.json#upgrade_auto_cleanse.VexBarrierCombatBarrier + json/item-data.json#upgrade_auto_cleanse.AbilityDuration"
   },
   {
     "s": "item:reactive_barrier",
@@ -20087,7 +20873,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_vex_barrier_desc + json/item-data.json#upgrade_vex_barrier"
+    "src": "localizations/english.json#upgrade_vex_barrier_desc + json/item-data.json#upgrade_vex_barrier.VexBarrierCombatBarrier + json/item-data.json#upgrade_vex_barrier.AbilityDuration"
   },
   {
     "s": "item:metal_skin",
@@ -20099,7 +20885,7 @@
       "duration_s": 5.0
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_metal_skin_desc + json/item-data.json#upgrade_metal_skin"
+    "src": "localizations/english.json#upgrade_metal_skin_desc + json/item-data.json#upgrade_metal_skin.AbilityDuration"
   },
   {
     "s": "item:metal_skin",
@@ -20114,7 +20900,7 @@
       "unit": "m/s"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_metal_skin + json/item-cards.json#upgrade_metal_skin.Info2 + localizations/english.json#ActiveMoveSpeedPenalty_label"
+    "src": "json/item-data.json#upgrade_metal_skin.ActiveMoveSpeedPenalty + json/item-data.json#upgrade_metal_skin.AbilityDuration + json/item-cards.json#upgrade_metal_skin.Info2 + localizations/english.json#ActiveMoveSpeedPenalty_label"
   },
   {
     "s": "item:metal_skin",
@@ -20128,7 +20914,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_metal_skin + json/item-cards.json#upgrade_metal_skin.Info2 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_metal_skin.GroundDashReductionPercent + json/item-data.json#upgrade_metal_skin.AbilityDuration + json/item-cards.json#upgrade_metal_skin.Info2 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:ethereal_shift",
@@ -20140,7 +20926,7 @@
       "duration_s": 4.0
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_self_bubble_desc + json/item-data.json#upgrade_self_bubble"
+    "src": "localizations/english.json#upgrade_self_bubble_desc + json/item-data.json#upgrade_self_bubble.AbilityDuration"
   },
   {
     "s": "item:magic_carpet",
@@ -20153,7 +20939,7 @@
       "duration_s": 12
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_carpet_desc + json/item-data.json#upgrade_magic_carpet"
+    "src": "localizations/english.json#upgrade_magic_carpet_desc + json/item-data.json#upgrade_magic_carpet.AbilityDuration"
   },
   {
     "s": "item:leech",
@@ -20205,7 +20991,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellbreaker_desc + json/item-data.json#upgrade_spellbreaker"
+    "src": "localizations/english.json#upgrade_spellbreaker_desc + json/item-data.json#upgrade_spellbreaker.SpiritDamageReductionProc"
   },
   {
     "s": "item:enduring_speed",
@@ -20219,7 +21005,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cardio_calibrator_desc + json/item-data.json#upgrade_cardio_calibrator"
+    "src": "localizations/english.json#upgrade_cardio_calibrator_desc + json/item-data.json#upgrade_cardio_calibrator.SlowResistancePercent"
   },
   {
     "s": "item:juggernaut",
@@ -20232,7 +21018,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_juggernaut + json/item-cards.json#upgrade_juggernaut.Info1"
+    "src": "json/item-data.json#upgrade_juggernaut.SlowResistancePercent + json/item-cards.json#upgrade_juggernaut.Info1"
   },
   {
     "s": "item:fleetfoot",
@@ -20246,7 +21032,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fleetfoot_boots_active_desc + json/item-data.json#upgrade_fleetfoot_boots"
+    "src": "localizations/english.json#upgrade_fleetfoot_boots_active_desc + json/item-data.json#upgrade_fleetfoot_boots.SlowResistancePercent + json/item-data.json#upgrade_fleetfoot_boots.AbilityDuration"
   },
   {
     "s": "item:fleetfoot",
@@ -20260,7 +21046,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fleetfoot_boots_active_desc + json/item-data.json#upgrade_fleetfoot_boots"
+    "src": "localizations/english.json#upgrade_fleetfoot_boots_active_desc + json/item-data.json#upgrade_fleetfoot_boots.ActiveBonusMoveSpeed + json/item-data.json#upgrade_fleetfoot_boots.AbilityDuration"
   },
   {
     "s": "item:fleetfoot",
@@ -20284,7 +21070,7 @@
       "duration_s": 6.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance"
+    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance.AbilityDuration"
   },
   {
     "s": "item:knockdown",
@@ -20297,7 +21083,7 @@
       "duration_s": 0.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_target_stun_desc + json/item-data.json#upgrade_target_stun"
+    "src": "localizations/english.json#upgrade_target_stun_desc + json/item-data.json#upgrade_target_stun.StunDuration"
   },
   {
     "s": "item:crushing_fists",
@@ -20310,7 +21096,7 @@
       "duration_s": 0.75
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_crushing_fists_desc + json/item-data.json#upgrade_crushing_fists"
+    "src": "localizations/english.json#upgrade_crushing_fists_desc + json/item-data.json#upgrade_crushing_fists.StunDuration"
   },
   {
     "s": "item:lightning_scroll",
@@ -20323,7 +21109,7 @@
       "duration_s": 0.75
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_ultimate_burst_desc + json/item-data.json#upgrade_ultimate_burst + localizations/english.json#upgrade_ultimate_burst_hint"
+    "src": "localizations/english.json#upgrade_ultimate_burst_desc + json/item-data.json#upgrade_ultimate_burst.StunDuration + localizations/english.json#upgrade_ultimate_burst_hint"
   },
   {
     "s": "item:arctic_blast",
@@ -20335,7 +21121,7 @@
       "duration_s": 1
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_arctic_blast_desc + json/item-data.json#upgrade_arctic_blast"
+    "src": "localizations/english.json#upgrade_arctic_blast_desc + json/item-data.json#upgrade_arctic_blast.FreezeDuration"
   },
   {
     "s": "item:arctic_blast",
@@ -20350,7 +21136,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_arctic_blast_desc + json/item-data.json#upgrade_arctic_blast"
+    "src": "localizations/english.json#upgrade_arctic_blast_desc + json/item-data.json#upgrade_arctic_blast.SlowPercent + json/item-data.json#upgrade_arctic_blast.SlowDuration"
   },
   {
     "s": "item:arctic_blast",
@@ -20375,7 +21161,7 @@
       "duration_s": 3
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_targeted_silence_desc + json/item-data.json#upgrade_targeted_silence"
+    "src": "localizations/english.json#upgrade_targeted_silence_desc + json/item-data.json#upgrade_targeted_silence.AbilityDuration"
   },
   {
     "s": "item:focus_lens",
@@ -20388,7 +21174,7 @@
       "duration_s": 4.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_focus_lens_desc + json/item-data.json#upgrade_focus_lens"
+    "src": "localizations/english.json#upgrade_focus_lens_desc + json/item-data.json#upgrade_focus_lens.AbilityDuration"
   },
   {
     "s": "item:silencer",
@@ -20401,7 +21187,7 @@
       "duration_s": 2.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_proc_silence_desc + json/item-data.json#upgrade_proc_silence"
+    "src": "localizations/english.json#upgrade_proc_silence_desc + json/item-data.json#upgrade_proc_silence.SilenceDuration"
   },
   {
     "s": "item:silencer",
@@ -20416,7 +21202,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_proc_silence_debuff_desc + json/item-data.json#upgrade_proc_silence"
+    "src": "localizations/english.json#upgrade_proc_silence_debuff_desc + json/item-data.json#upgrade_proc_silence.TechDamageReduction + json/item-data.json#upgrade_proc_silence.DebuffDuration"
   },
   {
     "s": "item:disarming_hex",
@@ -20428,7 +21214,7 @@
       "duration_s": 4.25
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_greater_withering_whip_desc + json/item-data.json#upgrade_greater_withering_whip"
+    "src": "localizations/english.json#upgrade_greater_withering_whip_desc + json/item-data.json#upgrade_greater_withering_whip.AbilityDuration"
   },
   {
     "s": "item:phantom_strike",
@@ -20465,7 +21251,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_phantom_strike_desc + json/item-data.json#upgrade_phantom_strike"
+    "src": "localizations/english.json#upgrade_phantom_strike_desc + json/item-data.json#upgrade_phantom_strike.SlowPercent + json/item-data.json#upgrade_phantom_strike.SlowDuration"
   },
   {
     "s": "item:cursed_relic",
@@ -20477,7 +21263,7 @@
       "duration_s": 3.25
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch.AbilityDuration"
   },
   {
     "s": "item:cursed_relic",
@@ -20489,7 +21275,7 @@
       "duration_s": 3.25
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch.AbilityDuration"
   },
   {
     "s": "item:cursed_relic",
@@ -20501,7 +21287,7 @@
       "duration_s": 3.25
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch.AbilityDuration"
   },
   {
     "s": "item:cursed_relic",
@@ -20513,7 +21299,7 @@
       "duration_s": 3.25
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch.AbilityDuration"
   },
   {
     "s": "item:cursed_relic",
@@ -20538,7 +21324,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch.OutgoingDamagePenaltyPercent + json/item-data.json#upgrade_glitch.AbilityDuration"
   },
   {
     "s": "item:fury_trance",
@@ -20550,7 +21336,7 @@
       "duration_s": 6.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance"
+    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance.AbilityDuration"
   },
   {
     "s": "item:fury_trance",
@@ -20562,7 +21348,7 @@
       "duration_s": 6.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance"
+    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance.AbilityDuration"
   },
   {
     "s": "item:fury_trance",
@@ -20574,7 +21360,7 @@
       "duration_s": 6.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance"
+    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance.AbilityDuration"
   },
   {
     "s": "item:slowing_hex",
@@ -20587,7 +21373,7 @@
       "duration_s": 3.5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_containment_desc + json/item-data.json#upgrade_containment"
+    "src": "localizations/english.json#upgrade_containment_desc + json/item-data.json#upgrade_containment.AbilityDuration"
   },
   {
     "s": "item:capacitor",
@@ -20602,7 +21388,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_capacitor_desc + json/item-data.json#upgrade_capacitor"
+    "src": "localizations/english.json#upgrade_capacitor_desc + json/item-data.json#upgrade_capacitor.MaxSlowPercent + json/item-data.json#upgrade_capacitor.SlowDuration"
   },
   {
     "s": "item:capacitor",
@@ -20649,7 +21435,7 @@
       "duration_s": 0.5
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_aoe_root + json/item-cards.json#upgrade_aoe_root.Info2"
+    "src": "json/item-data.json#upgrade_aoe_root.TetherDuration + json/item-cards.json#upgrade_aoe_root.Info2"
   },
   {
     "s": "item:vortex_web",
@@ -20687,7 +21473,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cold_front_desc + json/item-data.json#upgrade_cold_front"
+    "src": "localizations/english.json#upgrade_cold_front_desc + json/item-data.json#upgrade_cold_front.MovementSpeedSlow + json/item-data.json#upgrade_cold_front.AbilityDuration"
   },
   {
     "s": "item:mystic_reverb",
@@ -20701,7 +21487,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_bleed_desc + json/item-data.json#upgrade_mystic_reverb"
+    "src": "localizations/english.json#upgrade_tech_bleed_desc + json/item-data.json#upgrade_mystic_reverb.MovementSpeedSlow"
   },
   {
     "s": "item:lightning_scroll",
@@ -20715,7 +21501,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_ultimate_burst + json/item-cards.json#upgrade_ultimate_burst.Info1 + localizations/english.json#LightningScrollMysticSlow_label"
+    "src": "json/item-data.json#upgrade_ultimate_burst.MovementSpeedSlow + json/item-cards.json#upgrade_ultimate_burst.Info1 + localizations/english.json#LightningScrollMysticSlow_label"
   },
   {
     "s": "item:point_blank",
@@ -20730,7 +21516,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_close_quarter_combat_desc + json/item-data.json#upgrade_close_quarter_combat"
+    "src": "localizations/english.json#upgrade_close_quarter_combat_desc + json/item-data.json#upgrade_close_quarter_combat.SlowPercent + json/item-data.json#upgrade_close_quarter_combat.SlowDuration"
   },
   {
     "s": "item:lifestrike",
@@ -20745,7 +21531,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_boxing_glove_desc + json/item-data.json#upgrade_boxing_glove"
+    "src": "localizations/english.json#upgrade_boxing_glove_desc + json/item-data.json#upgrade_boxing_glove.SlowPercent + json/item-data.json#upgrade_boxing_glove.SlowDuration"
   },
   {
     "s": "item:slowing_bullets",
@@ -20760,7 +21546,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_slowing_bullets_desc + json/item-data.json#upgrade_slowing_bullets"
+    "src": "localizations/english.json#upgrade_slowing_bullets_desc + json/item-data.json#upgrade_slowing_bullets.SlowPercent + json/item-data.json#upgrade_slowing_bullets.SlowDuration"
   },
   {
     "s": "item:slowing_bullets",
@@ -20775,7 +21561,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_slowing_bullets + json/item-cards.json#upgrade_slowing_bullets.Info1 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_slowing_bullets.GroundDashReductionPercent + json/item-data.json#upgrade_slowing_bullets.SlowDuration + json/item-cards.json#upgrade_slowing_bullets.Info1 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:weighted_shots",
@@ -20790,7 +21576,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_weighted_shots_desc + json/item-data.json#upgrade_weighted_shots"
+    "src": "localizations/english.json#upgrade_weighted_shots_desc + json/item-data.json#upgrade_weighted_shots.SlowPercent + json/item-data.json#upgrade_weighted_shots.SlowDuration"
   },
   {
     "s": "item:weighted_shots",
@@ -20805,7 +21591,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_weighted_shots + json/item-cards.json#upgrade_weighted_shots.Info2 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_weighted_shots.GroundDashReductionPercent + json/item-data.json#upgrade_weighted_shots.SlowDuration + json/item-cards.json#upgrade_weighted_shots.Info2 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:mystic_slow",
@@ -20820,7 +21606,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_slow_desc + json/item-data.json#upgrade_magic_slow"
+    "src": "localizations/english.json#upgrade_magic_slow_desc + json/item-data.json#upgrade_magic_slow.MovementSpeedSlow + json/item-data.json#upgrade_magic_slow.AbilityDuration"
   },
   {
     "s": "item:mystic_slow",
@@ -20835,7 +21621,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_magic_slow + json/item-cards.json#upgrade_magic_slow.Info2 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_magic_slow.GroundDashReductionPercent + json/item-data.json#upgrade_magic_slow.AbilityDuration + json/item-cards.json#upgrade_magic_slow.Info2 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:slowing_hex",
@@ -20850,7 +21636,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_containment_desc + json/item-data.json#upgrade_containment"
+    "src": "localizations/english.json#upgrade_containment_desc + json/item-data.json#upgrade_containment.SlowPercent + json/item-data.json#upgrade_containment.AbilityDuration"
   },
   {
     "s": "item:slowing_hex",
@@ -20865,7 +21651,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_containment + json/item-cards.json#upgrade_containment.Info2 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_containment.GroundDashReductionPercent + json/item-data.json#upgrade_containment.AbilityDuration + json/item-cards.json#upgrade_containment.Info2 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:colossus",
@@ -20880,7 +21666,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus"
+    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus.SlowPercent + json/item-data.json#upgrade_colossus.AbilityDuration"
   },
   {
     "s": "item:colossus",
@@ -20895,7 +21681,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_colossus + json/item-cards.json#upgrade_colossus.Info2 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_colossus.GroundDashReductionPercent + json/item-data.json#upgrade_colossus.AbilityDuration + json/item-cards.json#upgrade_colossus.Info2 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:vortex_web",
@@ -20910,7 +21696,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_aoe_root_active + json/item-data.json#upgrade_aoe_root"
+    "src": "localizations/english.json#upgrade_aoe_root_active + json/item-data.json#upgrade_aoe_root.SlowPercent + json/item-data.json#upgrade_aoe_root.AbilityDuration"
   },
   {
     "s": "item:vortex_web",
@@ -20925,7 +21711,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_aoe_root + json/item-cards.json#upgrade_aoe_root.Info2 + localizations/english.json#GroundDashReductionPercent_label"
+    "src": "json/item-data.json#upgrade_aoe_root.GroundDashReductionPercent + json/item-data.json#upgrade_aoe_root.AbilityDuration + json/item-cards.json#upgrade_aoe_root.Info2 + localizations/english.json#GroundDashReductionPercent_label"
   },
   {
     "s": "item:juggernaut",
@@ -20940,7 +21726,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_juggernaut_slow_desc + json/item-data.json#upgrade_juggernaut"
+    "src": "localizations/english.json#upgrade_juggernaut_slow_desc + json/item-data.json#upgrade_juggernaut.FireRateSlow + json/item-data.json#upgrade_juggernaut.FireRateSlowDuration"
   },
   {
     "s": "item:rusted_barrel",
@@ -20954,7 +21740,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_withering_whip_desc + json/item-data.json#upgrade_withering_whip"
+    "src": "localizations/english.json#upgrade_withering_whip_desc + json/item-data.json#upgrade_withering_whip.FireRateSlow + json/item-data.json#upgrade_withering_whip.AbilityDuration"
   },
   {
     "s": "item:suppressor",
@@ -20969,7 +21755,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_suppressor_desc + json/item-data.json#upgrade_suppressor"
+    "src": "localizations/english.json#upgrade_suppressor_desc + json/item-data.json#upgrade_suppressor.FireRateSlow + json/item-data.json#upgrade_suppressor.AbilityDuration"
   },
   {
     "s": "item:hunter_s_aura",
@@ -20983,7 +21769,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_bullet_armor_reduction_aura_desc + json/item-data.json#upgrade_bullet_armor_reduction_aura"
+    "src": "localizations/english.json#upgrade_bullet_armor_reduction_aura_desc + json/item-data.json#upgrade_bullet_armor_reduction_aura.FireRateSlow"
   },
   {
     "s": "item:hunter_s_aura",
@@ -20997,7 +21783,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_bullet_armor_reduction_aura_desc + json/item-data.json#upgrade_bullet_armor_reduction_aura"
+    "src": "localizations/english.json#upgrade_bullet_armor_reduction_aura_desc + json/item-data.json#upgrade_bullet_armor_reduction_aura.BulletArmorReduction"
   },
   {
     "s": "item:crippling_headshot",
@@ -21012,7 +21798,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_banshee_slugs_headshots_desc + json/item-data.json#upgrade_banshee_slugs"
+    "src": "localizations/english.json#upgrade_banshee_slugs_headshots_desc + json/item-data.json#upgrade_banshee_slugs.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_banshee_slugs.DebuffDuration"
   },
   {
     "s": "item:decay",
@@ -21027,7 +21813,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_rupture + json/item-cards.json#upgrade_rupture.Info2"
+    "src": "json/item-data.json#upgrade_rupture.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_rupture.AbilityDuration + json/item-cards.json#upgrade_rupture.Info2"
   },
   {
     "s": "item:healbane",
@@ -21042,7 +21828,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_healbane_desc + json/item-data.json#upgrade_healbane"
+    "src": "localizations/english.json#upgrade_healbane_desc + json/item-data.json#upgrade_healbane.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_healbane.AbilityDuration"
   },
   {
     "s": "item:inhibitor",
@@ -21057,7 +21843,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_inhibitor_desc + json/item-data.json#upgrade_inhibitor"
+    "src": "localizations/english.json#upgrade_inhibitor_desc + json/item-data.json#upgrade_inhibitor.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_inhibitor.DebuffDuration"
   },
   {
     "s": "item:spirit_burn",
@@ -21072,7 +21858,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_burn_desc + json/item-data.json#upgrade_spirit_burn"
+    "src": "localizations/english.json#upgrade_spirit_burn_desc + json/item-data.json#upgrade_spirit_burn.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_spirit_burn.DebuffDuration"
   },
   {
     "s": "item:toxic_bullets",
@@ -21087,7 +21873,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_toxic_bullets_desc + json/item-data.json#upgrade_toxic_bullets"
+    "src": "localizations/english.json#upgrade_toxic_bullets_desc + json/item-data.json#upgrade_toxic_bullets.HealAmpReceivePenaltyPercent + json/item-data.json#upgrade_toxic_bullets.DotDuration"
   },
   {
     "s": "item:inhibitor",
@@ -21102,7 +21888,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_inhibitor_desc + json/item-data.json#upgrade_inhibitor"
+    "src": "localizations/english.json#upgrade_inhibitor_desc + json/item-data.json#upgrade_inhibitor.OutgoingDamagePenaltyPercent + json/item-data.json#upgrade_inhibitor.DebuffDuration"
   },
   {
     "s": "item:decay",
@@ -21117,7 +21903,7 @@
       "unit": "% current HP/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_rupture_desc + json/item-data.json#upgrade_rupture"
+    "src": "localizations/english.json#upgrade_rupture_desc + json/item-data.json#upgrade_rupture.DotHealthPercent + json/item-data.json#upgrade_rupture.AbilityDuration"
   },
   {
     "s": "item:toxic_bullets",
@@ -21132,7 +21918,7 @@
       "unit": "% max HP/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_toxic_bullets_desc + json/item-data.json#upgrade_toxic_bullets"
+    "src": "localizations/english.json#upgrade_toxic_bullets_desc + json/item-data.json#upgrade_toxic_bullets.DotHealthPercent + json/item-data.json#upgrade_toxic_bullets.DotDuration"
   },
   {
     "s": "item:spirit_burn",
@@ -21147,7 +21933,7 @@
       "unit": "damage/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_burn_desc + json/item-data.json#upgrade_spirit_burn"
+    "src": "localizations/english.json#upgrade_spirit_burn_desc + json/item-data.json#upgrade_spirit_burn.DPS + json/item-data.json#upgrade_spirit_burn.DebuffDuration"
   },
   {
     "s": "item:stalker",
@@ -21162,7 +21948,7 @@
       "unit": "spirit damage/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_weapon_backstabber_desc + json/item-data.json#upgrade_weapon_backstabber"
+    "src": "localizations/english.json#upgrade_weapon_backstabber_desc + json/item-data.json#upgrade_weapon_backstabber.DPS + json/item-data.json#upgrade_weapon_backstabber.DebuffDuration"
   },
   {
     "s": "item:stalker",
@@ -21175,7 +21961,7 @@
       "duration_s": 5
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_weapon_backstabber_desc + json/item-data.json#upgrade_weapon_backstabber"
+    "src": "localizations/english.json#upgrade_weapon_backstabber_desc + json/item-data.json#upgrade_weapon_backstabber.DebuffDuration"
   },
   {
     "s": "item:siphon_bullets",
@@ -21190,7 +21976,22 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_siphon_bullets_desc_passive2 + json/item-data.json#upgrade_siphon_bullets"
+    "src": "localizations/english.json#upgrade_siphon_bullets_desc_passive2 + json/item-data.json#upgrade_siphon_bullets.HealthStealPctHero + json/item-data.json#upgrade_siphon_bullets.StealDuration"
+  },
+  {
+    "s": "item:siphon_bullets",
+    "p": "applies",
+    "o": "effect:max_health",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "stolen by bullet hits on heroes, kept until each stack expires",
+      "duration_s": 17,
+      "magnitude": 2.5,
+      "unit": "% of victim max HP"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_siphon_bullets_desc_passive2 + json/item-data.json#upgrade_siphon_bullets.HealthStealPctHero + json/item-data.json#upgrade_siphon_bullets.StealDuration"
   },
   {
     "s": "item:scourge",
@@ -21205,7 +22006,7 @@
       "unit": "% max HP/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord"
+    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord.MaxHealthPercentAsDPS + json/item-data.json#upgrade_discord.AbilityDuration"
   },
   {
     "s": "item:torment_pulse",
@@ -21219,7 +22020,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_damage_pulse_desc + json/item-data.json#upgrade_tech_damage_pulse"
+    "src": "localizations/english.json#upgrade_tech_damage_pulse_desc + json/item-data.json#upgrade_tech_damage_pulse.DamagePulseAmount"
   },
   {
     "s": "item:tankbuster",
@@ -21234,7 +22035,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_shock_desc + json/item-data.json#upgrade_magic_shock"
+    "src": "localizations/english.json#upgrade_magic_shock_desc + json/item-data.json#upgrade_magic_shock.Damage"
   },
   {
     "s": "item:alchemical_fire",
@@ -21249,7 +22050,7 @@
       "unit": "spirit damage/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_thermal_detonator_desc + json/item-data.json#upgrade_thermal_detonator"
+    "src": "localizations/english.json#upgrade_thermal_detonator_desc + json/item-data.json#upgrade_thermal_detonator.DPS + json/item-data.json#upgrade_thermal_detonator.AbilityDuration"
   },
   {
     "s": "item:alchemical_fire",
@@ -21263,7 +22064,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_thermal_detonator_desc + json/item-data.json#upgrade_thermal_detonator"
+    "src": "localizations/english.json#upgrade_thermal_detonator_desc + json/item-data.json#upgrade_thermal_detonator.BulletArmorReduction"
   },
   {
     "s": "item:crushing_fists",
@@ -21278,7 +22079,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_crushing_fists_desc + json/item-data.json#upgrade_crushing_fists"
+    "src": "localizations/english.json#upgrade_crushing_fists_desc + json/item-data.json#upgrade_crushing_fists.BulletResistReduction + json/item-data.json#upgrade_crushing_fists.DebuffDuration"
   },
   {
     "s": "item:hollow_point",
@@ -21293,7 +22094,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_hollow_point_rounds_desc + json/item-data.json#upgrade_hollow_point_rounds"
+    "src": "localizations/english.json#upgrade_hollow_point_rounds_desc + json/item-data.json#upgrade_hollow_point_rounds.BulletArmorReduction + json/item-data.json#upgrade_hollow_point_rounds.DebuffDuration"
   },
   {
     "s": "item:bullet_resist_shredder",
@@ -21308,7 +22109,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_bullet_resist_shredder_desc + json/item-data.json#upgrade_bullet_resist_shredder"
+    "src": "localizations/english.json#upgrade_bullet_resist_shredder_desc + json/item-data.json#upgrade_bullet_resist_shredder.BulletArmorReduction + json/item-data.json#upgrade_bullet_resist_shredder.AbilityDuration"
   },
   {
     "s": "item:weakening_headshot",
@@ -21323,7 +22124,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_headshot_booster2_desc + json/item-data.json#upgrade_headshot_booster2"
+    "src": "localizations/english.json#upgrade_headshot_booster2_desc + json/item-data.json#upgrade_headshot_booster2.BulletResistReduction + json/item-data.json#upgrade_headshot_booster2.DebuffDuration"
   },
   {
     "s": "item:crippling_headshot",
@@ -21338,7 +22139,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_banshee_slugs_headshots_desc + json/item-data.json#upgrade_banshee_slugs"
+    "src": "localizations/english.json#upgrade_banshee_slugs_headshots_desc + json/item-data.json#upgrade_banshee_slugs.BulletResistReduction + json/item-data.json#upgrade_banshee_slugs.DebuffDuration"
   },
   {
     "s": "item:stalker",
@@ -21353,7 +22154,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_weapon_backstabber_desc + json/item-data.json#upgrade_weapon_backstabber"
+    "src": "localizations/english.json#upgrade_weapon_backstabber_desc + json/item-data.json#upgrade_weapon_backstabber.BulletResistReduction + json/item-data.json#upgrade_weapon_backstabber.DebuffDuration"
   },
   {
     "s": "item:disarming_hex",
@@ -21367,7 +22168,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_greater_withering_whip_desc + json/item-data.json#upgrade_greater_withering_whip"
+    "src": "localizations/english.json#upgrade_greater_withering_whip_desc + json/item-data.json#upgrade_greater_withering_whip.BulletArmorReduction + json/item-data.json#upgrade_greater_withering_whip.AbilityDuration"
   },
   {
     "s": "item:rusted_barrel",
@@ -21381,7 +22182,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_withering_whip_desc + json/item-data.json#upgrade_withering_whip"
+    "src": "localizations/english.json#upgrade_withering_whip_desc + json/item-data.json#upgrade_withering_whip.BulletArmorReduction + json/item-data.json#upgrade_withering_whip.AbilityDuration"
   },
   {
     "s": "item:crippling_headshot",
@@ -21396,7 +22197,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_banshee_slugs_headshots_desc + json/item-data.json#upgrade_banshee_slugs"
+    "src": "localizations/english.json#upgrade_banshee_slugs_headshots_desc + json/item-data.json#upgrade_banshee_slugs.MagicResistReduction + json/item-data.json#upgrade_banshee_slugs.DebuffDuration"
   },
   {
     "s": "item:mystic_vulnerability",
@@ -21411,7 +22212,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_vulnerability_desc + json/item-data.json#upgrade_magic_vulnerability"
+    "src": "localizations/english.json#upgrade_magic_vulnerability_desc + json/item-data.json#upgrade_magic_vulnerability.TechArmorDamageReduction + json/item-data.json#upgrade_magic_vulnerability.AbilityDuration"
   },
   {
     "s": "item:focus_lens",
@@ -21425,7 +22226,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_focus_lens + json/item-cards.json#upgrade_focus_lens.Info2"
+    "src": "json/item-data.json#upgrade_focus_lens.MagicResistReduction + json/item-data.json#upgrade_focus_lens.ResistReductionDuration + json/item-cards.json#upgrade_focus_lens.Info2"
   },
   {
     "s": "item:focus_lens",
@@ -21438,7 +22239,7 @@
       "unit": "power"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_focus_lens + json/item-cards.json#upgrade_focus_lens.Info2"
+    "src": "json/item-data.json#upgrade_focus_lens.TechPowerReduction + json/item-cards.json#upgrade_focus_lens.Info2"
   },
   {
     "s": "item:spirit_sap",
@@ -21452,7 +22253,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_sap_desc + json/item-data.json#upgrade_spirit_sap"
+    "src": "localizations/english.json#upgrade_spirit_sap_desc + json/item-data.json#upgrade_spirit_sap.MagicResistReduction + json/item-data.json#upgrade_spirit_sap.AbilityDuration"
   },
   {
     "s": "item:spirit_sap",
@@ -21466,7 +22267,7 @@
       "unit": "power"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_sap_desc + json/item-data.json#upgrade_spirit_sap"
+    "src": "localizations/english.json#upgrade_spirit_sap_desc + json/item-data.json#upgrade_spirit_sap.TechPowerReduction + json/item-data.json#upgrade_spirit_sap.AbilityDuration"
   },
   {
     "s": "item:spirit_strike",
@@ -21481,7 +22282,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_acolytes_glove_desc + json/item-data.json#upgrade_acolytes_glove"
+    "src": "localizations/english.json#upgrade_acolytes_glove_desc + json/item-data.json#upgrade_acolytes_glove.TechArmorDamageReduction + json/item-data.json#upgrade_acolytes_glove.AbilityDuration"
   },
   {
     "s": "item:spirit_snatch",
@@ -21496,7 +22297,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch"
+    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch.TechArmorDamageReduction + json/item-data.json#upgrade_spirit_snatch.AbilityDuration"
   },
   {
     "s": "item:spirit_snatch",
@@ -21511,7 +22312,7 @@
       "unit": "power"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch"
+    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch.TechPowerReduction + json/item-data.json#upgrade_spirit_snatch.AbilityDuration"
   },
   {
     "s": "item:spirit_snatch",
@@ -21526,7 +22327,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch"
+    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch.TechArmorGain + json/item-data.json#upgrade_spirit_snatch.AbilityDuration"
   },
   {
     "s": "item:spirit_snatch",
@@ -21541,7 +22342,7 @@
       "unit": "power"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch"
+    "src": "localizations/english.json#upgrade_spirit_snatch_desc + json/item-data.json#upgrade_spirit_snatch.TechPowerGain + json/item-data.json#upgrade_spirit_snatch.AbilityDuration"
   },
   {
     "s": "item:spirit_shredder",
@@ -21556,7 +22357,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_defense_shredders_desc + json/item-data.json#upgrade_tech_defense_shredders"
+    "src": "localizations/english.json#upgrade_tech_defense_shredders_desc + json/item-data.json#upgrade_tech_defense_shredders.TechArmorDamageReduction + json/item-data.json#upgrade_tech_defense_shredders.DebuffDuration"
   },
   {
     "s": "item:spirit_shredder",
@@ -21571,7 +22372,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_defense_shredders_desc + json/item-data.json#upgrade_tech_defense_shredders"
+    "src": "localizations/english.json#upgrade_tech_defense_shredders_desc + json/item-data.json#upgrade_tech_defense_shredders.AbilityLifestealPercentHero + json/item-data.json#upgrade_tech_defense_shredders.DebuffDuration"
   },
   {
     "s": "item:spirit_shredder",
@@ -21586,7 +22387,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_defense_shredders_desc + json/item-data.json#upgrade_tech_defense_shredders"
+    "src": "localizations/english.json#upgrade_tech_defense_shredders_desc + json/item-data.json#upgrade_tech_defense_shredders.AbilityLifestealPercentHero + json/item-data.json#upgrade_tech_defense_shredders.DebuffDuration"
   },
   {
     "s": "item:spirit_rend",
@@ -21600,7 +22401,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.TechArmorDamageReduction"
   },
   {
     "s": "item:spirit_rend",
@@ -21614,7 +22415,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.AbilityLifestealPercentHero"
   },
   {
     "s": "item:spirit_rend",
@@ -21628,7 +22429,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part1_desc + json/item-data.json#upgrade_spellslinger_headshots.AbilityLifestealPercentHero"
   },
   {
     "s": "item:spirit_rend",
@@ -21643,7 +22444,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spellslinger_headshots_part2_desc + json/item-data.json#upgrade_spellslinger_headshots"
+    "src": "localizations/english.json#upgrade_spellslinger_headshots_part2_desc + json/item-data.json#upgrade_spellslinger_headshots.MagicResistReduction + json/item-data.json#upgrade_spellslinger_headshots.DebuffDuration"
   },
   {
     "s": "item:escalating_exposure",
@@ -21658,7 +22459,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_escalating_exposure_desc + json/item-data.json#upgrade_escalating_exposure"
+    "src": "localizations/english.json#upgrade_escalating_exposure_desc + json/item-data.json#upgrade_escalating_exposure.MagicIncreasePerStack + json/item-data.json#upgrade_escalating_exposure.AbilityDuration"
   },
   {
     "s": "item:escalating_exposure",
@@ -21672,7 +22473,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_escalating_exposure + json/item-cards.json#upgrade_escalating_exposure.Info1 + localizations/english.json#EscalatingExposureTechArmorDamageReduction_label"
+    "src": "json/item-data.json#upgrade_escalating_exposure.TechArmorDamageReduction + json/item-cards.json#upgrade_escalating_exposure.Info1 + localizations/english.json#EscalatingExposureTechArmorDamageReduction_label"
   },
   {
     "s": "item:tesla_bullets",
@@ -21686,7 +22487,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_chain_lightning_desc + json/item-data.json#upgrade_chain_lightning"
+    "src": "localizations/english.json#upgrade_chain_lightning_desc + json/item-data.json#upgrade_chain_lightning.DamagePerChain"
   },
   {
     "s": "item:capacitor",
@@ -21700,7 +22501,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_chain_lightning_desc + json/item-data.json#upgrade_capacitor"
+    "src": "localizations/english.json#upgrade_chain_lightning_desc + json/item-data.json#upgrade_capacitor.DamagePerChain"
   },
   {
     "s": "item:healbane",
@@ -21714,7 +22515,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_healbane_desc + json/item-data.json#upgrade_healbane"
+    "src": "localizations/english.json#upgrade_healbane_desc + json/item-data.json#upgrade_healbane.HealOnKill"
   },
   {
     "s": "item:headhunter",
@@ -21728,7 +22529,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_headhunter_desc + json/item-data.json#upgrade_headhunter"
+    "src": "localizations/english.json#upgrade_headhunter_desc + json/item-data.json#upgrade_headhunter.HealPercentPerHeadshot"
   },
   {
     "s": "item:restorative_shot",
@@ -21742,7 +22543,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_medic_bullets_desc + json/item-data.json#upgrade_medic_bullets"
+    "src": "localizations/english.json#upgrade_medic_bullets_desc + json/item-data.json#upgrade_medic_bullets.HealFromHero"
   },
   {
     "s": "item:restorative_locket",
@@ -21756,7 +22557,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_restorative_locket_active_desc + json/item-data.json#upgrade_restorative_locket"
+    "src": "localizations/english.json#upgrade_restorative_locket_active_desc + json/item-data.json#upgrade_restorative_locket.HealPerStack"
   },
   {
     "s": "item:rebuttal",
@@ -21770,7 +22571,7 @@
       "unit": "% of damage parried"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_melee_rebuttal_desc + json/item-data.json#upgrade_melee_rebuttal"
+    "src": "localizations/english.json#upgrade_melee_rebuttal_desc + json/item-data.json#upgrade_melee_rebuttal.ParrySuccessHealPercentage"
   },
   {
     "s": "item:melee_lifesteal",
@@ -21784,7 +22585,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_lifestrike_gauntlets_desc + json/item-data.json#upgrade_lifestrike_gauntlets"
+    "src": "localizations/english.json#upgrade_lifestrike_gauntlets_desc + json/item-data.json#upgrade_lifestrike_gauntlets.LifestrikeHeal"
   },
   {
     "s": "item:lifestrike",
@@ -21798,7 +22599,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_boxing_glove_desc + json/item-data.json#upgrade_boxing_glove"
+    "src": "localizations/english.json#upgrade_boxing_glove_desc + json/item-data.json#upgrade_boxing_glove.LifestealHeal"
   },
   {
     "s": "item:veil_walker",
@@ -21812,7 +22613,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_veil_walker_desc + json/item-data.json#upgrade_veil_walker"
+    "src": "localizations/english.json#upgrade_veil_walker_desc + json/item-data.json#upgrade_veil_walker.HealOnVeil"
   },
   {
     "s": "item:veil_walker",
@@ -21825,7 +22626,7 @@
       "duration_s": 8
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_veil_walker_desc + json/item-data.json#upgrade_veil_walker"
+    "src": "localizations/english.json#upgrade_veil_walker_desc + json/item-data.json#upgrade_veil_walker.InvisDuration"
   },
   {
     "s": "item:shadow_weave",
@@ -21838,7 +22639,7 @@
       "duration_s": 13
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cloaking_device_active_desc + json/item-data.json#upgrade_cloaking_device_active + localizations/english.json#upgrade_cloaking_device_active_ambush_desc"
+    "src": "localizations/english.json#upgrade_cloaking_device_active_desc + json/item-data.json#upgrade_cloaking_device_active.AbilityDuration + localizations/english.json#upgrade_cloaking_device_active_ambush_desc"
   },
   {
     "s": "item:shadow_weave",
@@ -21853,7 +22654,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_cloaking_device_active_ambush_desc + json/item-data.json#upgrade_cloaking_device_active"
+    "src": "localizations/english.json#upgrade_cloaking_device_active_ambush_desc + json/item-data.json#upgrade_cloaking_device_active.AmbushBonusWeaponDamage + json/item-data.json#upgrade_cloaking_device_active.AmbushDuration"
   },
   {
     "s": "item:mystic_regeneration",
@@ -21868,7 +22669,7 @@
       "unit": "HP/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_mystic_regeneration_desc + json/item-data.json#upgrade_mystic_regeneration"
+    "src": "localizations/english.json#upgrade_mystic_regeneration_desc + json/item-data.json#upgrade_mystic_regeneration.Regeneration + json/item-data.json#upgrade_mystic_regeneration.RegenerationDuration"
   },
   {
     "s": "item:radiant_regeneration",
@@ -21883,7 +22684,7 @@
       "unit": "HP/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_mystic_regeneration_desc + json/item-data.json#upgrade_resonant_healing"
+    "src": "localizations/english.json#upgrade_mystic_regeneration_desc + json/item-data.json#upgrade_resonant_healing.Regeneration + json/item-data.json#upgrade_resonant_healing.RegenerationDuration"
   },
   {
     "s": "item:radiant_regeneration",
@@ -21897,7 +22698,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_resonant_healing_desc + json/item-data.json#upgrade_resonant_healing"
+    "src": "localizations/english.json#upgrade_resonant_healing_desc + json/item-data.json#upgrade_resonant_healing.HealingPerCast"
   },
   {
     "s": "item:healing_booster",
@@ -21911,7 +22712,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_healing_booster + json/item-cards.json#upgrade_healing_booster.Info2"
+    "src": "json/item-data.json#upgrade_healing_booster.HealAmpCastPercent + json/item-cards.json#upgrade_healing_booster.Info2"
   },
   {
     "s": "item:healing_tempo",
@@ -21925,7 +22726,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_healbuff + json/item-cards.json#upgrade_healbuff.Info1"
+    "src": "json/item-data.json#upgrade_healbuff.HealAmpCastPercent + json/item-cards.json#upgrade_healbuff.Info1"
   },
   {
     "s": "item:healing_rite",
@@ -21941,7 +22742,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_health_stimpak_desc + json/item-data.json#upgrade_health_stimpak"
+    "src": "localizations/english.json#upgrade_health_stimpak_desc + json/item-data.json#upgrade_health_stimpak.TotalHealthRegen + json/item-data.json#upgrade_health_stimpak.RegenDuration"
   },
   {
     "s": "item:rescue_beam",
@@ -21957,7 +22758,7 @@
       "unit": "% max HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_rescue_beam_desc + json/item-data.json#upgrade_rescue_beam"
+    "src": "localizations/english.json#upgrade_rescue_beam_desc + json/item-data.json#upgrade_rescue_beam.HealPercentAmount + json/item-data.json#upgrade_rescue_beam.AbilityChannelTime"
   },
   {
     "s": "item:divine_barrier",
@@ -21973,7 +22774,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier"
+    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier.CombatBarrier + json/item-data.json#upgrade_divine_barrier.BuffDuration"
   },
   {
     "s": "item:divine_barrier",
@@ -21988,7 +22789,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier"
+    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier.BonusMoveSpeed + json/item-data.json#upgrade_divine_barrier.BuffDuration"
   },
   {
     "s": "item:guardian_ward",
@@ -22004,7 +22805,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_guardian_ward_desc + json/item-data.json#upgrade_guardian_ward"
+    "src": "localizations/english.json#upgrade_guardian_ward_desc + json/item-data.json#upgrade_guardian_ward.GuardianWardCombatBarrier + json/item-data.json#upgrade_guardian_ward.BuffDuration"
   },
   {
     "s": "item:guardian_ward",
@@ -22019,7 +22820,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_guardian_ward_desc + json/item-data.json#upgrade_guardian_ward"
+    "src": "localizations/english.json#upgrade_guardian_ward_desc + json/item-data.json#upgrade_guardian_ward.BonusMoveSpeed + json/item-data.json#upgrade_guardian_ward.BuffDuration"
   },
   {
     "s": "item:diviner_s_kevlar",
@@ -22034,7 +22835,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_diviners_kevlar_desc + json/item-data.json#upgrade_diviners_kevlar"
+    "src": "localizations/english.json#upgrade_diviners_kevlar_desc + json/item-data.json#upgrade_diviners_kevlar.CombatBarrier + json/item-data.json#upgrade_diviners_kevlar.BuffDuration"
   },
   {
     "s": "item:grit",
@@ -22048,7 +22849,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_grit_desc + json/item-data.json#upgrade_grit"
+    "src": "localizations/english.json#upgrade_grit_desc + json/item-data.json#upgrade_grit.CombatBarrier + json/item-data.json#upgrade_grit.BarrierDuration"
   },
   {
     "s": "item:majestic_leap",
@@ -22063,7 +22864,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_rocket_booster_desc + json/item-data.json#upgrade_rocket_booster"
+    "src": "localizations/english.json#upgrade_rocket_booster_desc + json/item-data.json#upgrade_rocket_booster.CombatBarrier + json/item-data.json#upgrade_rocket_booster.BarrierDuration"
   },
   {
     "s": "item:weapon_shielding",
@@ -22078,7 +22879,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_weapon_shielding_desc + json/item-data.json#upgrade_weapon_shielding"
+    "src": "localizations/english.json#upgrade_weapon_shielding_desc + json/item-data.json#upgrade_weapon_shielding.CombatBarrier + json/item-data.json#upgrade_weapon_shielding.BarrierDuration"
   },
   {
     "s": "item:spirit_shielding",
@@ -22093,7 +22894,35 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_spirit_bubble_desc + json/item-data.json#upgrade_spirit_bubble"
+    "src": "localizations/english.json#upgrade_spirit_bubble_desc + json/item-data.json#upgrade_spirit_bubble.CombatBarrier + json/item-data.json#upgrade_spirit_bubble.BarrierDuration"
+  },
+  {
+    "s": "item:weapon_shielding",
+    "p": "applies",
+    "o": "effect:bullet_resist",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "granted with the barrier on 250 weapon damage from enemy heroes in 4.0s",
+      "magnitude": 18,
+      "unit": "%"
+    },
+    "tag": "file",
+    "src": "json/item-data.json#upgrade_weapon_shielding.BulletResist + json/item-cards.json#upgrade_weapon_shielding.Info2"
+  },
+  {
+    "s": "item:spirit_shielding",
+    "p": "applies",
+    "o": "effect:spirit_resist",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "granted with the barrier on 225 spirit damage from enemy heroes in 3.5s",
+      "magnitude": 15,
+      "unit": "%"
+    },
+    "tag": "file",
+    "src": "json/item-data.json#upgrade_spirit_bubble.TechResist + json/item-cards.json#upgrade_spirit_bubble.Info2"
   },
   {
     "s": "item:heroic_aura",
@@ -22107,7 +22936,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_dps_aura_desc + json/item-data.json#upgrade_dps_aura"
+    "src": "localizations/english.json#upgrade_dps_aura_desc + json/item-data.json#upgrade_dps_aura.BulletResist"
   },
   {
     "s": "item:healing_tempo",
@@ -22122,7 +22951,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff"
+    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff.BonusFireRate + json/item-data.json#upgrade_healbuff.BuffDuration"
   },
   {
     "s": "item:healing_tempo",
@@ -22137,7 +22966,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff"
+    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff.BonusMoveSpeed + json/item-data.json#upgrade_healbuff.BuffDuration"
   },
   {
     "s": "item:healing_nova",
@@ -22152,7 +22981,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_health_nova_desc + json/item-data.json#upgrade_health_nova"
+    "src": "localizations/english.json#upgrade_health_nova_desc + json/item-data.json#upgrade_health_nova.TotalHealthRegen + json/item-data.json#upgrade_health_nova.RegenDuration"
   },
   {
     "s": "item:heroic_aura",
@@ -22167,7 +22996,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura"
+    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura.BonusFireRate + json/item-data.json#upgrade_dps_aura.AbilityDuration"
   },
   {
     "s": "item:heroic_aura",
@@ -22182,7 +23011,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura"
+    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura.ActiveBonusMoveSpeed + json/item-data.json#upgrade_dps_aura.AbilityDuration"
   },
   {
     "s": "item:healing_tempo",
@@ -22197,7 +23026,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff"
+    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff.BonusFireRate + json/item-data.json#upgrade_healbuff.BuffDuration"
   },
   {
     "s": "item:healing_tempo",
@@ -22212,7 +23041,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff"
+    "src": "localizations/english.json#upgrade_healbuff_desc + json/item-data.json#upgrade_healbuff.BonusMoveSpeed + json/item-data.json#upgrade_healbuff.BuffDuration"
   },
   {
     "s": "item:healing_nova",
@@ -22227,7 +23056,7 @@
       "unit": "HP"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_health_nova_desc + json/item-data.json#upgrade_health_nova"
+    "src": "localizations/english.json#upgrade_health_nova_desc + json/item-data.json#upgrade_health_nova.TotalHealthRegen + json/item-data.json#upgrade_health_nova.RegenDuration"
   },
   {
     "s": "item:heroic_aura",
@@ -22242,7 +23071,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura"
+    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura.BonusFireRate + json/item-data.json#upgrade_dps_aura.AbilityDuration"
   },
   {
     "s": "item:heroic_aura",
@@ -22257,7 +23086,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura"
+    "src": "localizations/english.json#upgrade_dps_aura_active_desc + json/item-data.json#upgrade_dps_aura.ActiveBonusMoveSpeed + json/item-data.json#upgrade_dps_aura.AbilityDuration"
   },
   {
     "s": "item:scourge",
@@ -22272,7 +23101,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord"
+    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord.TechResist + json/item-data.json#upgrade_discord.AbilityDuration"
   },
   {
     "s": "item:warp_stone",
@@ -22287,7 +23116,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_warp_stone_desc + json/item-data.json#upgrade_warp_stone"
+    "src": "localizations/english.json#upgrade_warp_stone_desc + json/item-data.json#upgrade_warp_stone.BulletResist + json/item-data.json#upgrade_warp_stone.CasterBuffDuration"
   },
   {
     "s": "item:ethereal_shift",
@@ -22302,7 +23131,167 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_self_bubble_desc2 + json/item-data.json#upgrade_self_bubble"
+    "src": "localizations/english.json#upgrade_self_bubble_desc2 + json/item-data.json#upgrade_self_bubble.TechResist + json/item-data.json#upgrade_self_bubble.BuffDuration"
+  },
+  {
+    "s": "item:ethereal_shift",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "active",
+      "condition": "after void state",
+      "duration_s": 5,
+      "magnitude": 20,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_self_bubble_desc2 + json/item-data.json#upgrade_self_bubble.BonusSpirit + json/item-data.json#upgrade_self_bubble.BuffDuration"
+  },
+  {
+    "s": "item:ethereal_shift",
+    "p": "applies",
+    "o": "effect:move_speed",
+    "q": {
+      "target": "self",
+      "part": "active",
+      "condition": "after void state",
+      "duration_s": 5,
+      "magnitude": 3.0,
+      "unit": "m/s"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_self_bubble_desc2 + json/item-data.json#upgrade_self_bubble.BonusMoveSpeed + json/item-data.json#upgrade_self_bubble.BuffDuration"
+  },
+  {
+    "s": "item:enchanter_s_emblem",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "above 65% health",
+      "magnitude": 15,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_magic_shield_desc + json/item-data.json#upgrade_magic_shield.TechPower"
+  },
+  {
+    "s": "item:enchanter_s_emblem",
+    "p": "applies",
+    "o": "effect:cooldown_reduction",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "above 65% health",
+      "magnitude": 5,
+      "unit": "%"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_magic_shield_desc + json/item-data.json#upgrade_magic_shield.CooldownReduction"
+  },
+  {
+    "s": "item:spiritual_overflow",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "after charging by shooting heroes",
+      "duration_s": 15,
+      "magnitude": 30,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_tech_overflow_desc + json/item-data.json#upgrade_tech_overflow.BonusSpirit + json/item-data.json#upgrade_tech_overflow.AbilityDuration"
+  },
+  {
+    "s": "item:infuser",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "active",
+      "duration_s": 7,
+      "magnitude": 30,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_infuser_desc + json/item-data.json#upgrade_infuser.BonusSpirit + json/item-data.json#upgrade_infuser.AbilityDuration"
+  },
+  {
+    "s": "item:diviner_s_kevlar",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "on ultimate cast",
+      "duration_s": 20,
+      "magnitude": 40,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_diviners_kevlar_desc + json/item-data.json#upgrade_diviners_kevlar.TechPower + json/item-data.json#upgrade_diviners_kevlar.BuffDuration"
+  },
+  {
+    "s": "item:shadow_weave",
+    "p": "applies",
+    "o": "effect:spirit_power",
+    "q": {
+      "target": "self",
+      "part": "active",
+      "condition": "ambush after breaking stealth with attack or ability",
+      "duration_s": 5,
+      "magnitude": 25,
+      "unit": "power"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_cloaking_device_active_ambush_desc + json/item-data.json#upgrade_cloaking_device_active.AmbushBonusTechPower + json/item-data.json#upgrade_cloaking_device_active.AmbushDuration"
+  },
+  {
+    "s": "item:opening_rounds",
+    "p": "applies",
+    "o": "effect:weapon_damage",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "against enemies above 50% health",
+      "magnitude": 25,
+      "unit": "%"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_pristine_emblem_desc + json/item-data.json#upgrade_pristine_emblem.BaseAttackDamagePercentBonus"
+  },
+  {
+    "s": "item:rebuttal",
+    "p": "applies",
+    "o": "effect:outgoing_damage_amp",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "successful parry against hero",
+      "duration_s": 6,
+      "magnitude": 30,
+      "unit": "%"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_melee_rebuttal_desc + json/item-data.json#upgrade_melee_rebuttal.BonusDamagePercent + json/item-data.json#upgrade_melee_rebuttal.BuffDuration"
+  },
+  {
+    "s": "item:arcane_surge",
+    "p": "applies",
+    "o": "effect:ability_duration",
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "next ability within 7s of dash-jump",
+      "magnitude": 15,
+      "unit": "%"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_arcane_surge_desc + json/item-data.json#upgrade_arcane_surge.BonusAbilityDurationPercent"
   },
   {
     "s": "item:fury_trance",
@@ -22316,7 +23305,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance"
+    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance.TechResist + json/item-data.json#upgrade_fury_trance.AbilityDuration"
   },
   {
     "s": "item:colossus",
@@ -22330,7 +23319,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus"
+    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus.BuffBulletResist + json/item-data.json#upgrade_colossus.AbilityDuration"
   },
   {
     "s": "item:colossus",
@@ -22344,7 +23333,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus"
+    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus.BuffTechResist + json/item-data.json#upgrade_colossus.AbilityDuration"
   },
   {
     "s": "item:colossus",
@@ -22358,7 +23347,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus"
+    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus.BonusMeleeDamagePercent + json/item-data.json#upgrade_colossus.AbilityDuration"
   },
   {
     "s": "item:bullet_resilience",
@@ -22372,7 +23361,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_improved_bullet_armor_desc + json/item-data.json#upgrade_improved_bullet_armor"
+    "src": "localizations/english.json#upgrade_improved_bullet_armor_desc + json/item-data.json#upgrade_improved_bullet_armor.BulletResistBelowThreshold"
   },
   {
     "s": "item:spirit_resilience",
@@ -22386,7 +23375,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_purge_desc + json/item-data.json#upgrade_tech_purge"
+    "src": "localizations/english.json#upgrade_tech_purge_desc + json/item-data.json#upgrade_tech_purge.TechResistBelowThreshold"
   },
   {
     "s": "item:escalating_resilience",
@@ -22401,7 +23390,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_reinforcing_casings_desc + json/item-data.json#upgrade_reinforcing_casings + localizations/english.json#MaxArmorStacks_label"
+    "src": "localizations/english.json#upgrade_reinforcing_casings_desc + json/item-data.json#upgrade_reinforcing_casings.BulletResistPerStack + json/item-data.json#upgrade_reinforcing_casings.BulletResistDuration + localizations/english.json#MaxArmorStacks_label"
   },
   {
     "s": "item:active_reload",
@@ -22416,7 +23405,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_active_reload_desc + json/item-data.json#upgrade_active_reload"
+    "src": "localizations/english.json#upgrade_active_reload_desc + json/item-data.json#upgrade_active_reload.BulletLifestealPercent + json/item-data.json#upgrade_active_reload.AbilityDuration"
   },
   {
     "s": "item:vampiric_burst",
@@ -22430,7 +23419,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_surging_power_active + json/item-data.json#upgrade_surging_power + localizations/english.json#ActiveBonusLifesteal_label"
+    "src": "localizations/english.json#upgrade_surging_power_active + json/item-data.json#upgrade_surging_power.ActiveBonusLifesteal + json/item-data.json#upgrade_surging_power.AbilityDuration + localizations/english.json#ActiveBonusLifesteal_label"
   },
   {
     "s": "item:infuser",
@@ -22444,7 +23433,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_infuser_desc + json/item-data.json#upgrade_infuser"
+    "src": "localizations/english.json#upgrade_infuser_desc + json/item-data.json#upgrade_infuser.AbilityLifestealPercentHero + json/item-data.json#upgrade_infuser.AbilityDuration"
   },
   {
     "s": "item:spiritual_overflow",
@@ -22459,7 +23448,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_overflow_desc + json/item-data.json#upgrade_tech_overflow"
+    "src": "localizations/english.json#upgrade_tech_overflow_desc + json/item-data.json#upgrade_tech_overflow.BonusSpiritLifesteal + json/item-data.json#upgrade_tech_overflow.AbilityDuration"
   },
   {
     "s": "item:mystic_reverb",
@@ -22473,7 +23462,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_bleed_desc + json/item-data.json#upgrade_mystic_reverb"
+    "src": "localizations/english.json#upgrade_tech_bleed_desc + json/item-data.json#upgrade_mystic_reverb.ImbueAbilityLifesteal"
   },
   {
     "s": "item:refresher",
@@ -22526,7 +23515,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_arcane_extension_desc + json/item-data.json#upgrade_arcane_extension"
+    "src": "localizations/english.json#upgrade_arcane_extension_desc + json/item-data.json#upgrade_arcane_extension.BonusAbilityDurationPercent"
   },
   {
     "s": "item:compress_cooldown",
@@ -22541,7 +23530,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_tempo_desc + json/item-data.json#upgrade_magic_tempo"
+    "src": "localizations/english.json#upgrade_magic_tempo_desc + json/item-data.json#upgrade_magic_tempo.CooldownReduction"
   },
   {
     "s": "item:mystic_expansion",
@@ -22556,7 +23545,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_reach_desc + json/item-data.json#upgrade_magic_reach"
+    "src": "localizations/english.json#upgrade_magic_reach_desc + json/item-data.json#upgrade_magic_reach.TechRangeMultiplier"
   },
   {
     "s": "item:mystic_expansion",
@@ -22571,7 +23560,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_reach_desc + json/item-data.json#upgrade_magic_reach"
+    "src": "localizations/english.json#upgrade_magic_reach_desc + json/item-data.json#upgrade_magic_reach.TechRadiusMultiplier"
   },
   {
     "s": "item:ballistic_enchantment",
@@ -22586,7 +23575,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_bulletshredimbue_desc + json/item-data.json#upgrade_bulletshredimbue"
+    "src": "localizations/english.json#upgrade_bulletshredimbue_desc + json/item-data.json#upgrade_bulletshredimbue.TechRangeMultiplier"
   },
   {
     "s": "item:armor_piercer",
@@ -22613,7 +23602,7 @@
       "unit": "% original damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_ricochet_desc + json/item-data.json#upgrade_ricochet"
+    "src": "localizations/english.json#upgrade_ricochet_desc + json/item-data.json#upgrade_ricochet.RicochetDamagePercent"
   },
   {
     "s": "item:mystic_shot",
@@ -22627,7 +23616,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_crackshot_desc + json/item-data.json#upgrade_crackshot"
+    "src": "localizations/english.json#upgrade_crackshot_desc + json/item-data.json#upgrade_crackshot.ProcBonusMagicDamage"
   },
   {
     "s": "item:mystic_burst",
@@ -22641,7 +23630,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_burst_desc + json/item-data.json#upgrade_magic_burst"
+    "src": "localizations/english.json#upgrade_magic_burst_desc + json/item-data.json#upgrade_magic_burst.Damage"
   },
   {
     "s": "item:mercurial_magnum",
@@ -22655,7 +23644,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_ethereal_bullets_desc + json/item-data.json#upgrade_ethereal_bullets"
+    "src": "localizations/english.json#upgrade_ethereal_bullets_desc + json/item-data.json#upgrade_ethereal_bullets.BulletsBonusMagicDamage"
   },
   {
     "s": "item:quicksilver_reload",
@@ -22669,7 +23658,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_quick_silver_desc + json/item-data.json#upgrade_quick_silver"
+    "src": "localizations/english.json#upgrade_quick_silver_desc + json/item-data.json#upgrade_quick_silver.Damage"
   },
   {
     "s": "item:quicksilver_reload",
@@ -22683,7 +23672,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_quick_silver_desc + json/item-data.json#upgrade_quick_silver"
+    "src": "localizations/english.json#upgrade_quick_silver_desc + json/item-data.json#upgrade_quick_silver.BonusFireRate"
   },
   {
     "s": "item:mercurial_magnum",
@@ -22697,7 +23686,7 @@
       "unit": "damage"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_ethereal_bullets_desc + json/item-data.json#upgrade_ethereal_bullets"
+    "src": "localizations/english.json#upgrade_ethereal_bullets_desc + json/item-data.json#upgrade_ethereal_bullets.Damage"
   },
   {
     "s": "item:mercurial_magnum",
@@ -22711,7 +23700,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_ethereal_bullets_desc + json/item-data.json#upgrade_ethereal_bullets"
+    "src": "localizations/english.json#upgrade_ethereal_bullets_desc + json/item-data.json#upgrade_ethereal_bullets.BonusFireRate"
   },
   {
     "s": "item:golden_goose_egg",
@@ -22725,7 +23714,7 @@
       "unit": "%"
     },
     "tag": "file",
-    "src": "json/item-data.json#upgrade_goose_egg + json/item-cards.json#upgrade_goose_egg.Info1"
+    "src": "json/item-data.json#upgrade_goose_egg.OutgoingDamagePenaltyPercent + json/item-cards.json#upgrade_goose_egg.Info1"
   },
   {
     "s": "item:lucky_shot",
@@ -22739,7 +23728,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_critshot_desc + json/item-data.json#upgrade_critshot"
+    "src": "localizations/english.json#upgrade_critshot_desc + json/item-data.json#upgrade_critshot.CritDamagePercent"
   },
   {
     "s": "item:intensifying_magazine",
@@ -22753,7 +23742,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_intensifying_clip_desc + json/item-data.json#upgrade_intensifying_clip"
+    "src": "localizations/english.json#upgrade_intensifying_clip_desc + json/item-data.json#upgrade_intensifying_clip.BaseAttackDamagePercentAtMaxDuration"
   },
   {
     "s": "item:split_shot",
@@ -22768,7 +23757,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_split_shot_desc + json/item-data.json#upgrade_split_shot"
+    "src": "localizations/english.json#upgrade_split_shot_desc + json/item-data.json#upgrade_split_shot.WeaponDamagePerStack + json/item-data.json#upgrade_split_shot.WeaponDamageBonusDuration"
   },
   {
     "s": "item:ballistic_enchantment",
@@ -22783,7 +23772,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_bulletshredimbue_desc + json/item-data.json#upgrade_bulletshredimbue"
+    "src": "localizations/english.json#upgrade_bulletshredimbue_desc + json/item-data.json#upgrade_bulletshredimbue.WeaponPowerPerStack + json/item-data.json#upgrade_bulletshredimbue.AbilityDuration"
   },
   {
     "s": "item:berserker",
@@ -22798,7 +23787,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_berserker_desc + json/item-data.json#upgrade_berserker"
+    "src": "localizations/english.json#upgrade_berserker_desc + json/item-data.json#upgrade_berserker.WeaponPowerPerStack + json/item-data.json#upgrade_berserker.DamageDuration"
   },
   {
     "s": "item:battle_vest",
@@ -22812,7 +23801,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_regenerating_bullet_shield_desc + json/item-data.json#upgrade_regenerating_bullet_shield"
+    "src": "localizations/english.json#upgrade_regenerating_bullet_shield_desc + json/item-data.json#upgrade_regenerating_bullet_shield.BaseAttackDamagePercent"
   },
   {
     "s": "item:hollow_point",
@@ -22826,7 +23815,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_hollow_point_rounds_desc + json/item-data.json#upgrade_hollow_point_rounds"
+    "src": "localizations/english.json#upgrade_hollow_point_rounds_desc + json/item-data.json#upgrade_hollow_point_rounds.BaseAttackDamagePercent"
   },
   {
     "s": "item:battle_vest",
@@ -22840,7 +23829,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_regenerating_bullet_shield_desc + json/item-data.json#upgrade_regenerating_bullet_shield"
+    "src": "localizations/english.json#upgrade_regenerating_bullet_shield_desc + json/item-data.json#upgrade_regenerating_bullet_shield.BonusFireRate"
   },
   {
     "s": "item:spellslinger",
@@ -22855,7 +23844,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_enchanted_holsters_desc + json/item-data.json#upgrade_enchanted_holsters"
+    "src": "localizations/english.json#upgrade_enchanted_holsters_desc + json/item-data.json#upgrade_enchanted_holsters.BonusFireRate + json/item-data.json#upgrade_enchanted_holsters.BuffDuration"
   },
   {
     "s": "item:glass_cannon",
@@ -22869,7 +23858,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_glass_cannon_desc + json/item-data.json#upgrade_glass_cannon"
+    "src": "localizations/english.json#upgrade_glass_cannon_desc + json/item-data.json#upgrade_glass_cannon.FireRatePerKill"
   },
   {
     "s": "item:kinetic_dash",
@@ -22884,7 +23873,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_kinetic_sash_desc + json/item-data.json#upgrade_kinetic_sash"
+    "src": "localizations/english.json#upgrade_kinetic_sash_desc + json/item-data.json#upgrade_kinetic_sash.BonusFireRate + json/item-data.json#upgrade_kinetic_sash.AbilityDuration"
   },
   {
     "s": "item:arcane_surge",
@@ -22898,7 +23887,7 @@
       "unit": "power"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_arcane_surge_desc + json/item-data.json#upgrade_arcane_surge"
+    "src": "localizations/english.json#upgrade_arcane_surge_desc + json/item-data.json#upgrade_arcane_surge.SpiritPower"
   },
   {
     "s": "item:surge_of_power",
@@ -22913,7 +23902,7 @@
       "unit": "power"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_storm_desc + json/item-data.json#upgrade_magic_storm"
+    "src": "localizations/english.json#upgrade_magic_storm_desc + json/item-data.json#upgrade_magic_storm.ImbuedTechPower"
   },
   {
     "s": "item:surge_of_power",
@@ -22928,7 +23917,7 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_magic_storm_desc + json/item-data.json#upgrade_magic_storm"
+    "src": "localizations/english.json#upgrade_magic_storm_desc + json/item-data.json#upgrade_magic_storm.BonusMoveSpeed + json/item-data.json#upgrade_magic_storm.MovementSpeedBonusDuration"
   },
   {
     "s": "item:fury_trance",
@@ -22942,7 +23931,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance"
+    "src": "localizations/english.json#upgrade_fury_trance_active + json/item-data.json#upgrade_fury_trance.ActiveBonusFireRate + json/item-data.json#upgrade_fury_trance.AbilityDuration"
   },
   {
     "s": "item:vampiric_burst",
@@ -22956,7 +23945,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_surging_power_active + json/item-data.json#upgrade_surging_power"
+    "src": "localizations/english.json#upgrade_surging_power_active + json/item-data.json#upgrade_surging_power.ActiveBonusFireRate + json/item-data.json#upgrade_surging_power.AbilityDuration"
   },
   {
     "s": "item:active_reload",
@@ -22971,7 +23960,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_active_reload_desc + json/item-data.json#upgrade_active_reload"
+    "src": "localizations/english.json#upgrade_active_reload_desc + json/item-data.json#upgrade_active_reload.BonusFireRate + json/item-data.json#upgrade_active_reload.AbilityDuration"
   },
   {
     "s": "item:burst_fire",
@@ -22986,7 +23975,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_burst_fire_desc + json/item-data.json#upgrade_burst_fire"
+    "src": "localizations/english.json#upgrade_burst_fire_desc + json/item-data.json#upgrade_burst_fire.ActivatedFireRate + json/item-data.json#upgrade_burst_fire.AbilityDuration"
   },
   {
     "s": "item:spiritual_overflow",
@@ -23001,7 +23990,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_tech_overflow_desc + json/item-data.json#upgrade_tech_overflow"
+    "src": "localizations/english.json#upgrade_tech_overflow_desc + json/item-data.json#upgrade_tech_overflow.BonusFireRate + json/item-data.json#upgrade_tech_overflow.AbilityDuration"
   },
   {
     "s": "item:blood_tribute",
@@ -23015,7 +24004,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_blood_tribute_desc + json/item-data.json#upgrade_blood_tribute"
+    "src": "localizations/english.json#upgrade_blood_tribute_desc + json/item-data.json#upgrade_blood_tribute.BonusFireRate"
   },
   {
     "s": "item:frenzy",
@@ -23030,7 +24019,7 @@
       "unit": "%"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_fervor_passive + json/item-data.json#upgrade_fervor"
+    "src": "localizations/english.json#upgrade_fervor_passive + json/item-data.json#upgrade_fervor.FervorFireRate + json/item-data.json#upgrade_fervor.AbilityDuration"
   },
   {
     "s": "item:fortitude",
@@ -23044,7 +24033,7 @@
       "unit": "% max HP regen"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_chonky_desc + json/item-data.json#upgrade_chonky"
+    "src": "localizations/english.json#upgrade_chonky_desc + json/item-data.json#upgrade_chonky.HealLifePercentOutOfCombat"
   },
   {
     "s": "item:fortitude",
@@ -23058,6 +24047,256 @@
       "unit": "m/s"
     },
     "tag": "text",
-    "src": "localizations/english.json#upgrade_chonky_high_health_passive_desc + json/item-data.json#upgrade_chonky"
+    "src": "localizations/english.json#upgrade_chonky_high_health_passive_desc + json/item-data.json#upgrade_chonky.BonusMoveSpeed"
+  },
+  {
+    "s": "item:metal_skin",
+    "p": "blocks",
+    "o": "ability:haze_fixation",
+    "q": {
+      "target": "self",
+      "note": "blocks the bullet damage, including Fixation's bonus"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Metal_Skin#Notes"
+  },
+  {
+    "s": "item:metal_skin",
+    "p": "does_not_block",
+    "o": "ability:haze_fixation",
+    "q": {
+      "target": "self",
+      "note": "stacks still build and the T1 spirit damage still lands"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Metal_Skin#Notes"
+  },
+  {
+    "s": "item:metal_skin",
+    "p": "does_not_block",
+    "o": "ability:mirage_djinn_s_mark",
+    "q": {
+      "target": "self",
+      "note": "on-hit marks still apply"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Metal_Skin#Notes"
+  },
+  {
+    "s": "item:metal_skin",
+    "p": "does_not_block",
+    "o": "item:slowing_bullets",
+    "q": {
+      "target": "self",
+      "note": "bullet build-ups and on-hit effects still apply"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Metal_Skin#Notes"
+  },
+  {
+    "s": "item:metal_skin",
+    "p": "does_not_block",
+    "o": "ability:paradox_kinetic_carbine",
+    "q": {
+      "target": "self",
+      "note": "spirit damage, not bullets"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Metal_Skin#Notes"
+  },
+  {
+    "s": "item:metal_skin",
+    "p": "does_not_block",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "self",
+      "note": "bullet-worded effects do not cover melee"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Weapon_Damage#(section not recorded)"
+  },
+  {
+    "s": "item:toxic_bullets",
+    "p": "not_triggered_by",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "self",
+      "note": "bullet-worded effect, melee does not apply it"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Weapon_Damage#(section not recorded)"
+  },
+  {
+    "s": "item:slowing_bullets",
+    "p": "triggered_by",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "self",
+      "note": "melee also applies it"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Weapon_Damage#(section not recorded)"
+  },
+  {
+    "s": "item:weighted_shots",
+    "p": "triggered_by",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "self",
+      "note": "melee also applies it"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Weapon_Damage#(section not recorded)"
+  },
+  {
+    "s": "item:siphon_bullets",
+    "p": "ignores",
+    "o": "effect:healing_reduction",
+    "q": {
+      "target": "self",
+      "note": "its health steal is not cut by healing reduction"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Healing#Incoming Healing"
+  },
+  {
+    "s": "ability:lady_geist_soul_exchange",
+    "p": "ignores",
+    "o": "effect:healing_reduction",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "note": "the health swap is not cut by healing reduction"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Healing#Incoming Healing"
+  },
+  {
+    "s": "ability:pocket_affliction",
+    "p": "ignores",
+    "o": "effect:incoming_healing_amp",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "note": "the T3 healing block is total and ignores incoming-heal amps"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Healing#Incoming Healing"
+  },
+  {
+    "s": "item:healbane",
+    "p": "stacks_with",
+    "o": "item:healbane",
+    "q": {
+      "target": "self",
+      "note": "several players' Healbane stacks with diminishing returns; other same-source anti-heal does not stack"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Healing#Incoming Healing"
+  },
+  {
+    "s": "item:cheat_death",
+    "p": "applies",
+    "o": "effect:healing_reduction",
+    "q": {
+      "target": "self",
+      "note": "confirms the holder's healing penalty for the death-immunity window"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Healing#Incoming Healing"
+  },
+  {
+    "s": "item:cheat_death",
+    "p": "applies",
+    "o": "effect:damage_reduction",
+    "q": {
+      "target": "self",
+      "note": "confirms the holder's outgoing damage penalty in the same window"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Damage_Amplification#(section not recorded)"
+  },
+  {
+    "s": "ability:nurse_harrow_wretched_vapors",
+    "p": "applies",
+    "o": "effect:incoming_healing_amp",
+    "q": {
+      "target": "ally",
+      "at_tier": 2,
+      "note": "confirms the T2 incoming healing bonus"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Healing#Incoming Healing"
+  },
+  {
+    "s": "ability:celeste_light_eater",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "note": "triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Celeste#Abilities"
+  },
+  {
+    "s": "item:plated_armor",
+    "p": "blocks",
+    "o": "ability:celeste_light_eater",
+    "q": {
+      "target": "self",
+      "note": "its on-hit prevention stops the bonus spirit damage"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Celeste#Abilities"
+  },
+  {
+    "s": "ability:celeste_radiant_daggers",
+    "p": "applies",
+    "o": "effect:spirit_damage_amp",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "note": "the amp also covers flat spirit damage from items such as Stalker"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Celeste#Abilities"
+  },
+  {
+    "s": "ability:rem_tag_along",
+    "p": "applies",
+    "o": "effect:untargetable",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "note": "untargetable while napping"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Rem#(section not recorded)"
+  },
+  {
+    "s": "ability:rem_tag_along",
+    "p": "applies",
+    "o": "effect:invulnerability",
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "note": "immune to damage while napping; knocked off by an ultimate stun"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Rem#(section not recorded)"
+  },
+  {
+    "s": "ability:rat_king_rule_ratannia",
+    "p": "applies",
+    "o": "effect:damage_resist",
+    "q": {
+      "target": "ally",
+      "at_tier": 0,
+      "note": "the wiki calls this pure damage resist and lists the banner as its only source"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Damage_Resistance#(section not recorded)"
   }
 ]
