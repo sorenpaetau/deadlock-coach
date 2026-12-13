@@ -1,0 +1,289 @@
+"""Build the interaction index from a local deadlock-data/data directory."""
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+
+if __package__:
+    from . import ability_effects, item_effects, audit
+else:
+    import ability_effects, item_effects, audit
+
+HERE = Path(__file__).resolve().parent
+DATA = HERE.parents[1] / "data/deadlock-data/data"
+
+# Only explicit innate properties become relations automatically. Free-text
+# patterns flag things to inspect, never facts. Reviewed mappings are in the two
+# *_effects modules, keyed by the individual ability or item.
+INNATE = {
+    "BulletResist": ("reduces", "bullet_damage"),
+    "TechResist": ("reduces", "spirit_damage"),
+    "MeleeResistPercent": ("reduces", "melee_damage"),
+    "BulletLifestealPercent": ("applies", "bullet_lifesteal"),
+    "AbilityLifestealPercentHero": ("applies", "spirit_lifesteal"),
+    "AbilityLifestealPercentHeroPassive": ("applies", "spirit_lifesteal"),
+}
+MENTIONS = {
+    "stun": r"stun(?:s|ned|ning)?", "sleep": r"sleep(?:s|ing)?|asleep|slept",
+    "silence": r"silenc(?:e[ds]?|ing)", "disarm": r"disarm(?:s|ed|ing)?",
+    "root": r"immobiliz\w*|root(?:s|ed|ing)?", "fear": r"fear(?:s|ed)?",
+    "slow": r"slow(?:s|ed|ing)?|-\d+% move speed",
+    "fire_rate_slow": r"(?:reduced |-\d+% )fire rate", "curse": r"curse[ds]?",
+    "healing_reduction": r"(?:reduc\w*|prevent\w*) (?:all |incoming )?healing",
+    "barrier": r"barriers?", "healing": r"heal(?:s|ed|ing)?",
+    "bleed": r"bleed(?:s|ing)?", "damage_over_time": r"damage over time",
+    "pull": r"pull(?:s|ed|ing)?", "knockback": r"knock(?:s|ed)? ?back",
+    "knockup": r"knock(?:s|ed)? ?up", "swap": r"swap(?:s|ped|ping)?",
+    "freeze": r"freez\w*|frozen", "petrify": r"petrif\w*", "hex": r"hex(?:es|ed)?",
+    "invisibility": r"invisib\w*", "invulnerability": r"invulnerab\w*",
+    "unstoppable": r"unstoppable", "interrupt": r"interrupt(?:s|ed|ing)?",
+}
+# Groups are interpretations of the cited examples. A hit or a heal is
+# an event, never a status that can be purged after it happens.
+KINDS = {
+    "crowd_control": """stun silence movement_silence disarm root sleep fear hex petrify
+        freeze time_stop curse knockup knockback pull lift swap chain stamina_lock
+        stamina_regen_lock item_lock banish tether""",
+    "debuff": """slow fire_rate_slow damage_over_time bleed healing_reduction
+        bullet_resist_shred spirit_resist_shred melee_resist_shred damage_amp
+        damage_reduction spirit_damage_reduction weapon_damage_reduction
+        spirit_power_reduction dash_reduction reveal shooting_penalty fixation_stacks
+        max_health_steal static_charge vision_reduction accuracy_reduction""",
+    "buff": """barrier lifesteal bullet_lifesteal spirit_lifesteal melee_lifesteal
+        move_speed fire_rate bullet_resist spirit_resist invulnerability death_immunity
+        weapon_damage spirit_power healing_amp melee_damage_bonus unstoppable
+        untargetable spirit_damage_amp outgoing_damage_amp bullet_evasion invisibility
+        damage_deferral self_cast_redirect item_range item_duration barrier_amp
+        ability_duration ability_range ability_radius cooldown_reduction""",
+    "event": """bullet_damage spirit_damage melee_damage healing interrupt cooldown_reset
+        chain_lightning stamina_loss bullet_on_hit health_swap charge_restore
+        ultimate_copy early_detonation extra_bounce extra_projectiles ability_trigger periodic_damage teleport""",
+}
+KIND = {slug: kind for kind, slugs in KINDS.items() for slug in slugs.split()}
+STATS = {
+    "slow": "move_speed", "fire_rate_slow": "fire_rate", "healing_reduction": "incoming_healing",
+    "healing_amp": "healing", "damage_amp": "damage_taken", "damage_reduction": "damage_dealt",
+    "spirit_damage_amp": "spirit_damage_dealt", "outgoing_damage_amp": "damage_dealt",
+    "dash_reduction": "dash_distance", "melee_damage_bonus": "melee_damage",
+    "stamina_loss": "stamina", "max_health_steal": "max_health",
+    "barrier_amp": "barrier_effectiveness", "item_range": "item_range", "item_duration": "item_duration",
+    "ability_duration": "duration", "ability_range": "range", "ability_radius": "radius",
+    "cooldown_reduction": "cooldown",
+    "spirit_power_reduction": "spirit_power", "shooting_penalty": "move_speed",
+    "weapon_damage_reduction": "weapon_damage", "spirit_damage_reduction": "spirit_damage",
+    "accuracy_reduction": "accuracy", "bullet_evasion": "bullet_evasion", "vision_reduction": "vision",
+}
+for stat in ("bullet_resist spirit_resist melee_resist move_speed fire_rate spirit_power "
+             "weapon_damage lifesteal spirit_lifesteal bullet_lifesteal melee_lifesteal evasion").split():
+    STATS[stat] = stat
+    if stat.endswith("_resist"):
+        STATS[stat + "_shred"] = stat
+
+HEADERS = {"AbilityCooldown": "cooldown_s", "AbilityCastRange": "range_m",
+           "AbilityDuration": "duration_s", "AbilityChannelTime": "channel_s",
+           "AbilityCharges": "charges", "Radius": "radius_m",
+           "AbilityCooldownBetweenCharge": "charge_delay_s"}
+SLOTS = {"Armor": "vitality", "Tech": "spirit", "Weapon": "weapon"}
+
+
+def slug(text):
+    return re.sub("[^a-z0-9]+", "_", text.lower()).strip("_")
+
+
+def sections(card):
+    for key, part in card.items():
+        if key.startswith("Info") and part:
+            yield key, part
+
+
+def properties(section):
+    main = section.get("Main") or []
+    if isinstance(main, dict):
+        main = main.get("Props") or []
+    return main + (section.get("Alt") or [])
+
+
+def innate_stat(prop, loc):
+    key, value = prop["Key"], prop["Value"]
+    name = slug(loc.get(key + "_label") or re.sub(r"([a-z])([A-Z])", r"\1 \2", key))
+    suffix = {"%": "_pct", "s": "_s"}.get(loc.get(key + "_postfix"), "")
+    if isinstance(value, str) and value.endswith("m"):
+        value, suffix = float(value[:-1]), "_mps" if "Speed" in key else "_m"
+    if "Regen" in key:
+        suffix = "_per_s"
+    return name + suffix, value
+
+
+def tooltip_mentions(card, loc):
+    key = card["Key"]
+    keys = {k for k in loc if k.startswith(key + "_desc") and not k.endswith("_old")}
+    keys.update(sec.get("DescKey") for _, sec in sections(card))
+    keys.update(up.get("DescKey") for up in card.get("Upgrades", []))
+    text = " ".join(loc.get(k, "") for k in sorted(keys - {None}))
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\{g:citadel_inline_attribute:'([^']+)'\}",
+                  lambda m: loc.get("InlineAttribute_" + m[1], m[1]), text)
+    text = " ".join(text.split())
+    return {effect for effect, pattern in MENTIONS.items()
+            if re.search(rf"\b(?:{pattern})\b", text, re.I)}
+
+
+def build(data):
+    def load(name):
+        return json.loads((data / (name + ".json")).read_text(encoding="utf-8"))
+
+    heroes, abilities, cards, items, shop_cards, loc = map(load, [
+        "json/hero-data", "json/ability-data", "json/ability-cards",
+        "json/item-data", "json/item-cards", "localizations/english"])
+    shop = {k: v for k, v in items.items() if v.get("Cost") and v.get("Name")
+            and not v.get("StreetBrawl") and not v.get("IsDisabled") and v.get("Tier") in (1, 2, 3, 4)}
+    entities, relations, rules, mentions = {}, [], [], {}
+    refs = {}
+
+    def entity(eid, name, props, src, tag="file"):
+        if eid in entities:
+            raise ValueError(f"Duplicate entity {eid}")
+        entities[eid] = dict(id=eid, type=eid.split(":")[0], name=name,
+                             props=props, src=src, tag=tag)
+
+    def link(s, p, o, src, tag="file", **q):
+        relations.append(dict(s=s, p=p, o=o, q=q, tag=tag, src=src))
+
+    for hk, hero in heroes.items():
+        if not hero.get("IsSelectable") or hero.get("IsDisabled") or hero["Name"] in ("TargetDummy", "Generic Person"):
+            continue
+        hid = "hero:" + slug(hero["Name"])
+        entity(hid, hero["Name"], dict(max_health=hero["MaxHealth"], stamina=hero["Stamina"],
+               move_speed_mps=hero["MaxMoveSpeed"]), "json/hero-data.json#" + hk)
+        for slot in "1234":
+            card = cards[hk][slot]
+            name, key = card["Name"], card["Key"]
+            aid = "ability:" + slug(hero["Name"] + " " + name)
+            src = f"json/ability-cards.json#{hk}.{slot}"
+            refs[aid] = {"@card": src, "@data": "json/ability-data.json#" + key,
+                         "@text": "localizations/english.json#" + key}
+            props = {HEADERS[k]: v["Value"] for k, v in card["Headers"].items()
+                     if k in HEADERS and not v.get("Hidden") and v["Value"] != -1}
+            entity(aid, name, props, src)
+            link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
+            mentions[aid] = tooltip_mentions(card, loc)
+            # The same scaled stat can appear in both a header and the body.
+            seen = set()
+            for part, sec in [("Headers", card["Headers"]), *sections(card)]:
+                fields = sec.items() if part == "Headers" else [(p["Key"], p) for p in properties(sec)]
+                for field, prop in fields:
+                    scales = prop.get("Scale") or []
+                    for sc in scales if isinstance(scales, list) else [scales]:
+                        if prop.get("Hidden") or not sc["Value"] or prop["Value"] in (None, -1):
+                            continue
+                        signature = (field, sc["Type"], sc["Value"], prop["Value"])
+                        if signature in seen:
+                            continue
+                        seen.add(signature)
+                        link(aid, "scales_with", "stat:" + sc["Type"], src + "." + part,
+                             field=field, base=prop["Value"], coefficient=sc["Value"])
+
+    for key, item in shop.items():
+        card = shop_cards[key]
+        iid = "item:" + slug(item["Name"])
+        src, csrc = "json/item-data.json#" + key, "json/item-cards.json#" + key
+        refs[iid] = {"@card": csrc, "@item": src, "@text": "localizations/english.json#" + key}
+        props = dict(slot=SLOTS[item["Slot"]], tier=item["Tier"], cost=item["Cost"],
+                     activation=item["Activation"], cooldown_s=item.get("AbilityCooldown"))
+        if item.get("IsImbue"):
+            props["imbue"] = True
+        if item.get("AbilityCastRange"):
+            distance = item["AbilityCastRange"]
+            if isinstance(distance, dict):
+                distance = distance["Value"]
+            props["range_m"] = float(str(distance).removesuffix("m"))
+        for part, sec in sections(card):
+            if sec.get("Cooldown") is not None:
+                if sec["Cooldown"] != props["cooldown_s"] and props["cooldown_s"] is not None:
+                    props[slug(sec["Type"]) + "_cooldown_s"] = sec["Cooldown"]
+                else:
+                    props["cooldown_s"] = sec["Cooldown"]
+            if sec["Type"] != "Innate":
+                continue
+            for v in properties(sec):
+                field = v["Key"]
+                if v.get("UsageFlags") == "ConditionallyApplied" or field.startswith("NonPlayer"):
+                    continue
+                label, number = innate_stat(v, loc)
+                if number in (None, ""):
+                    continue
+                props[label] = number
+                if field in INNATE:
+                    p, effect = INNATE[field]
+                    link(iid, p, "effect:" + effect, csrc + "." + part, target="self",
+                         magnitude=number, unit="%", part="innate")
+        entity(iid, item["Name"], props, src + " + " + csrc)
+        for component in item.get("Components") or []:
+            link("item:" + slug(shop[component]["Name"]), "upgrades_into", iid, src + ".Components")
+
+    def reviewed(kind, module, raw, raw_cards):
+        names = Counter(e["name"] for e in entities.values() if e["type"] == kind)
+        lookup = {e["name"]: eid for eid, e in entities.items()
+                  if e["type"] == kind and names[e["name"]] == 1}
+        if kind == "ability":
+            for r in relations:
+                if r["p"] == "has_ability":
+                    lookup[entities[r["s"]]["name"] + "/" + entities[r["o"]]["name"]] = r["o"]
+
+        def resolve(name, src, target, q):
+            s = lookup[name]
+            for token, path in refs[s].items():
+                src = src.replace(token, path)
+            if kind == "ability":
+                q.setdefault("at_tier", 0)
+                if "related_ability" in q:
+                    q["related_ability"] = lookup[q["related_ability"]]
+            return s, src, {"target": target, **q}
+
+        def add(name, effect, target="enemy", p="applies", tag="text", *, src, **q):
+            s, src, q = resolve(name, src, target, q)
+            link(s, p, "effect:" + effect, src, tag, **q)
+
+        def rule(name, rid, group, target="self", p="removes", tag="text", *, src, exceptions=(), **q):
+            s, src, q = resolve(name, src, target, q)
+            rules.append({"id": "rule:" + rid, "s": s, "p": p, "o_class": {"type": "effect", "kind": group},
+                          "q": q, "except": list(exceptions), "tag": tag, "src": src})
+
+        module.extract(add, rule, raw, raw_cards)
+
+    reviewed("ability", ability_effects, abilities, cards)
+    reviewed("item", item_effects, shop, shop_cards)
+    for r in sorted(relations, key=lambda row: row["p"] != "applies"):
+        eid = r["o"]
+        if eid.startswith("effect:") and eid not in entities:
+            key = eid.split(":")[1]
+            props = {"kind": KIND[key]}
+            if key in STATS:
+                props["stat"] = STATS[key]
+            entity(eid, key.replace("_", " ").capitalize(), props, r["src"], "inferred")
+    return list(entities.values()), relations, rules, mentions
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("data", nargs="?", type=Path, default=DATA)
+    args = parser.parse_args()
+    version = re.search(r"ClientVersion=(\d+)", (args.data / "version.txt").read_text()).group(1)
+    entities, relations, rules, mentions = build(args.data)
+    for name, rows in [("entities", entities), ("relations", relations), ("rules", rules)]:
+        (HERE / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
+                                              encoding="utf-8", newline="\n")
+    # Queries load the generated files. Run the competency questions on this build.
+    if __package__:
+        from . import questions
+    else:
+        import questions
+    report = audit.report(HERE.parent, version, entities, relations, rules, mentions, questions.table())
+    report += "\n" + "\n".join(questions.cards()) + "\n"
+    (HERE / "REPORT.md").write_text(report, encoding="utf-8", newline="\n")
+    print(report.split("\n\n")[1])
+
+
+if __name__ == "__main__":
+    main()

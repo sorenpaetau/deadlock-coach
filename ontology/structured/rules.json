@@ -1,0 +1,500 @@
+[
+  {
+    "id": "rule:citadel_ability_passive_beefy_debuff_resist",
+    "s": "ability:abrams_infernal_resilience",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 20,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_passive_beefy_t3_desc + json/ability-cards.json#hero_atlas.3.Upgrades"
+  },
+  {
+    "id": "rule:ability_baba_bench_run_debuff_resist",
+    "s": "ability:baba_granny_long_legs",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "at_tier": 0,
+      "magnitude": 25,
+      "unit": "%",
+      "duration_s": 10
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.StatusResistancePercent + json/ability-data.json#ability_baba_bench_run.AbilityDuration"
+  },
+  {
+    "id": "rule:citadel_ability_sticky_bomb_debuff_resist",
+    "s": "ability:bebop_sticky_bomb",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 25,
+      "unit": "%",
+      "duration_s": 6,
+      "condition": "on cast"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_sticky_bomb_t3_desc + json/ability-cards.json#hero_bebop.2.Upgrades"
+  },
+  {
+    "id": "rule:quantum_entanglement_reduces_debuffs",
+    "s": "ability:dynamo_quantum_entanglement",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "magnitude": 50,
+      "unit": "%",
+      "at_tier": 3
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_void_sphere_t3_desc + json/ability-cards.json#hero_dynamo.2.Upgrades"
+  },
+  {
+    "id": "rule:smoke_bomb_removes_debuffs",
+    "s": "ability:haze_smoke_bomb",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "at_tier": 3
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#ability_smoke_bomb_t3_desc"
+  },
+  {
+    "id": "rule:frozen_shelter_removes_debuffs",
+    "s": "ability:kelvin_frozen_shelter",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "ally",
+      "also_self": true,
+      "at_tier": 3
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#ability_ice_dome_t3_desc"
+  },
+  {
+    "id": "rule:leech_therapy_reduces_buffs",
+    "s": "ability:nurse_harrow_leech_therapy",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "buff"
+    },
+    "q": {
+      "target": "enemy",
+      "magnitude": 0.65,
+      "unit": "s/s",
+      "condition": "shortens buff durations while attached",
+      "at_tier": 0
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_leech_therapy_desc + json/ability-data.json#ability_nurse_leech_therapy.LeechEatDurationPerSecond"
+  },
+  {
+    "id": "rule:wretched_vapors_removes_debuffs",
+    "s": "ability:nurse_harrow_wretched_vapors",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "ally",
+      "can_self_cast": true,
+      "at_tier": 3
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#ability_nurse_adrenaline_rush_t3_desc"
+  },
+  {
+    "id": "rule:kingside_knight_removes_debuffs",
+    "s": "ability:solomon_kingside_knight",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "condition": "after a move",
+      "at_tier": 3
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#ability_chessmaster_knightbuff_t3_desc"
+  },
+  {
+    "id": "rule:ability_frank_selfzap_debuff_resist",
+    "s": "ability:victor_jumpstart",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 50,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#ability_frank_selfzap_t3_desc + json/ability-cards.json#hero_frank.2.Upgrades"
+  },
+  {
+    "id": "rule:the_cube_removes_debuffs",
+    "s": "ability:viscous_the_cube",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "ally",
+      "can_self_cast": true,
+      "at_tier": 3
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#viscous_restorative_goo_t3_desc"
+  },
+  {
+    "id": "rule:ability_warden_high_alert_debuff_resist",
+    "s": "ability:warden_willpower",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "at_tier": 3,
+      "magnitude": 30,
+      "unit": "%",
+      "duration_s": 5
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#ability_warden_high_alert_t3_desc + json/ability-cards.json#hero_warden.2.Upgrades + json/ability-data.json#ability_warden_high_alert.AbilityDuration"
+  },
+  {
+    "id": "rule:shadow_transformation_blocks_debuffs",
+    "s": "ability:yamato_shadow_transformation",
+    "p": "blocks",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "scope": "negative effects",
+      "condition": "during transformation",
+      "at_tier": 0
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_infinity_slash_desc + json/ability-data.json#citadel_ability_infinity_slash.BuffModifier"
+  },
+  {
+    "id": "rule:dispel_magic_removes_debuffs",
+    "s": "item:dispel_magic",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "scope": "negative effects",
+      "cannot_activate_while": [
+        "stun",
+        "sleep"
+      ],
+      "part": "active",
+      "condition": "cannot activate while stunned or asleep"
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_reduce_debuff_duration_active_desc + json/item-data.json#upgrade_reduce_debuff_duration"
+  },
+  {
+    "id": "rule:divine_barrier_cleanse",
+    "s": "item:divine_barrier",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "ally",
+      "can_self_cast": true,
+      "part": "active"
+    },
+    "except": [
+      "stun"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_divine_barrier_desc + json/item-data.json#upgrade_divine_barrier"
+  },
+  {
+    "id": "rule:cheat_death_cleanse",
+    "s": "item:cheat_death",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "on otherwise lethal damage"
+    },
+    "except": [
+      "stun"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death"
+  },
+  {
+    "id": "rule:cursed_relic_strips_buffs",
+    "s": "item:cursed_relic",
+    "p": "removes",
+    "o_class": {
+      "type": "effect",
+      "kind": "buff"
+    },
+    "q": {
+      "target": "enemy",
+      "part": "active"
+    },
+    "except": [
+      "from ultimates"
+    ],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch"
+  },
+  {
+    "id": "rule:counterspell_parry",
+    "s": "item:counterspell",
+    "p": "blocks",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "scope": "parried ability or item",
+      "part": "passive",
+      "condition": "enemy ability or item caught by next parry (includes its damage)",
+      "duration_s": 0.8
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_counterspell_desc + json/item-data.json#upgrade_counterspell"
+  },
+  {
+    "id": "rule:debuff_reducer_duration",
+    "s": "item:debuff_reducer",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "scope": "negative effects",
+      "part": "passive",
+      "condition": "duration only",
+      "magnitude": 25,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_debuff_reducer_desc + json/item-data.json#upgrade_debuff_reducer"
+  },
+  {
+    "id": "rule:spellbreaker_resist",
+    "s": "item:spellbreaker",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "innate",
+      "condition": "innate debuff resistance",
+      "magnitude": 25,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "file",
+    "src": "json/item-data.json#upgrade_spellbreaker + json/item-cards.json#upgrade_spellbreaker.Info1 + localizations/english.json#StatusResistancePercent_label"
+  },
+  {
+    "id": "rule:unstoppable_resist",
+    "s": "item:unstoppable",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "innate",
+      "condition": "innate debuff resistance",
+      "magnitude": 25,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "file",
+    "src": "json/item-data.json#upgrade_unstoppable + json/item-cards.json#upgrade_unstoppable.Info1 + localizations/english.json#StatusResistancePercent_label"
+  },
+  {
+    "id": "rule:weighted_shots_resist",
+    "s": "item:weighted_shots",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "innate",
+      "condition": "innate debuff resistance",
+      "magnitude": 22,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "file",
+    "src": "json/item-data.json#upgrade_weighted_shots + json/item-cards.json#upgrade_weighted_shots.Info1 + localizations/english.json#StatusResistancePercent_label"
+  },
+  {
+    "id": "rule:blood_tribute_resist",
+    "s": "item:blood_tribute",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "innate",
+      "condition": "innate debuff resistance",
+      "magnitude": 8,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "file",
+    "src": "json/item-data.json#upgrade_blood_tribute + json/item-cards.json#upgrade_blood_tribute.Info1 + localizations/english.json#InnateStatusResistancePercent_label"
+  },
+  {
+    "id": "rule:blood_tribute_active_resist",
+    "s": "item:blood_tribute",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "active",
+      "condition": "while toggled, costs 50 HP/s",
+      "magnitude": 35,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_blood_tribute_desc + json/item-data.json#upgrade_blood_tribute"
+  },
+  {
+    "id": "rule:frenzy_resist",
+    "s": "item:frenzy",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "self",
+      "part": "passive",
+      "condition": "below 50% HP, also reduces existing debuffs",
+      "duration_s": 10,
+      "magnitude": 40,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_fervor_passive + json/item-data.json#upgrade_fervor"
+  },
+  {
+    "id": "rule:scourge_resist",
+    "s": "item:scourge",
+    "p": "reduces",
+    "o_class": {
+      "type": "effect",
+      "kind": "debuff"
+    },
+    "q": {
+      "target": "ally",
+      "can_self_cast": true,
+      "part": "active",
+      "condition": "also reduces existing debuffs",
+      "duration_s": 10,
+      "magnitude": 20,
+      "unit": "%"
+    },
+    "except": [],
+    "tag": "text",
+    "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord"
+  }
+]

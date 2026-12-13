@@ -1,0 +1,6041 @@
+[
+  {
+    "id": "hero:violet",
+    "type": "hero",
+    "name": "Violet",
+    "props": {
+      "max_health": 675.0,
+      "stamina": 3.0,
+      "move_speed_mps": 6.9
+    },
+    "src": "json/hero-data.json#hero_artist",
+    "tag": "file"
+  },
+  {
+    "id": "ability:violet_living_ink",
+    "type": "ability",
+    "name": "Living Ink",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 22,
+      "charge_delay_s": 7,
+      "duration_s": 10,
+      "radius_m": 2.5
+    },
+    "src": "json/ability-cards.json#hero_artist.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:violet_flow_state",
+    "type": "ability",
+    "name": "Flow State",
+    "props": {
+      "cooldown_s": 23
+    },
+    "src": "json/ability-cards.json#hero_artist.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:violet_still_life",
+    "type": "ability",
+    "name": "Still Life",
+    "props": {
+      "range_m": 25,
+      "channel_s": 2.6,
+      "cooldown_s": 35
+    },
+    "src": "json/ability-cards.json#hero_artist.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:violet_abstract_landscape",
+    "type": "ability",
+    "name": "Abstract Landscape",
+    "props": {
+      "cooldown_s": 180,
+      "duration_s": 6
+    },
+    "src": "json/ability-cards.json#hero_artist.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:holliday",
+    "type": "hero",
+    "name": "Holliday",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 2,
+      "move_speed_mps": 8.2
+    },
+    "src": "json/hero-data.json#hero_astro",
+    "tag": "file"
+  },
+  {
+    "id": "ability:holliday_powder_keg",
+    "type": "ability",
+    "name": "Powder Keg",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 28.0,
+      "charge_delay_s": 7.5,
+      "radius_m": 6
+    },
+    "src": "json/ability-cards.json#hero_astro.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:holliday_bounce_pad",
+    "type": "ability",
+    "name": "Bounce Pad",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 41,
+      "charge_delay_s": 3.5,
+      "duration_s": 22,
+      "radius_m": 9
+    },
+    "src": "json/ability-cards.json#hero_astro.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:holliday_crackshot",
+    "type": "ability",
+    "name": "Crackshot",
+    "props": {
+      "cooldown_s": 20
+    },
+    "src": "json/ability-cards.json#hero_astro.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:holliday_spirit_lasso",
+    "type": "ability",
+    "name": "Spirit Lasso",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 130,
+      "duration_s": 2.25
+    },
+    "src": "json/ability-cards.json#hero_astro.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:abrams",
+    "type": "hero",
+    "name": "Abrams",
+    "props": {
+      "max_health": 760.0,
+      "stamina": 3,
+      "move_speed_mps": 6.4
+    },
+    "src": "json/hero-data.json#hero_atlas",
+    "tag": "file"
+  },
+  {
+    "id": "ability:abrams_siphon_life",
+    "type": "ability",
+    "name": "Siphon Life",
+    "props": {
+      "cooldown_s": 42.0,
+      "duration_s": 4,
+      "radius_m": 8
+    },
+    "src": "json/ability-cards.json#hero_atlas.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:abrams_shoulder_charge",
+    "type": "ability",
+    "name": "Shoulder Charge",
+    "props": {
+      "cooldown_s": 33.0,
+      "duration_s": 1.4
+    },
+    "src": "json/ability-cards.json#hero_atlas.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:abrams_infernal_resilience",
+    "type": "ability",
+    "name": "Infernal Resilience",
+    "props": {},
+    "src": "json/ability-cards.json#hero_atlas.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:abrams_seismic_impact",
+    "type": "ability",
+    "name": "Seismic Impact",
+    "props": {
+      "cooldown_s": 215.0
+    },
+    "src": "json/ability-cards.json#hero_atlas.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:baba",
+    "type": "hero",
+    "name": "Baba",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 2,
+      "move_speed_mps": 6.4
+    },
+    "src": "json/hero-data.json#hero_baba",
+    "tag": "file"
+  },
+  {
+    "id": "ability:baba_threadsap",
+    "type": "ability",
+    "name": "Threadsap",
+    "props": {
+      "range_m": 35,
+      "charges": 1,
+      "cooldown_s": 26.0,
+      "charge_delay_s": 6
+    },
+    "src": "json/ability-cards.json#hero_baba.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:baba_granny_long_legs",
+    "type": "ability",
+    "name": "Granny Long Legs",
+    "props": {
+      "cooldown_s": 30,
+      "duration_s": 10,
+      "radius_m": 8
+    },
+    "src": "json/ability-cards.json#hero_baba.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:baba_baba_s_brew",
+    "type": "ability",
+    "name": "Baba's Brew",
+    "props": {
+      "cooldown_s": 28.0,
+      "radius_m": 6
+    },
+    "src": "json/ability-cards.json#hero_baba.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:baba_feed_the_birds",
+    "type": "ability",
+    "name": "Feed The Birds",
+    "props": {
+      "range_m": 20,
+      "channel_s": 6.5,
+      "cooldown_s": 150.0
+    },
+    "src": "json/ability-cards.json#hero_baba.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:bebop",
+    "type": "hero",
+    "name": "Bebop",
+    "props": {
+      "max_health": 830.0,
+      "stamina": 3,
+      "move_speed_mps": 6.45
+    },
+    "src": "json/hero-data.json#hero_bebop",
+    "tag": "file"
+  },
+  {
+    "id": "ability:bebop_exploding_uppercut",
+    "type": "ability",
+    "name": "Exploding Uppercut",
+    "props": {
+      "cooldown_s": 22.0
+    },
+    "src": "json/ability-cards.json#hero_bebop.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:bebop_sticky_bomb",
+    "type": "ability",
+    "name": "Sticky Bomb",
+    "props": {
+      "range_m": 6,
+      "cooldown_s": 18.0,
+      "radius_m": 8
+    },
+    "src": "json/ability-cards.json#hero_bebop.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:bebop_grapple_arm",
+    "type": "ability",
+    "name": "Grapple Arm",
+    "props": {
+      "range_m": 30,
+      "cooldown_s": 23.0
+    },
+    "src": "json/ability-cards.json#hero_bebop.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:bebop_hyper_beam",
+    "type": "ability",
+    "name": "Hyper Beam",
+    "props": {
+      "channel_s": 11,
+      "cooldown_s": 120.0
+    },
+    "src": "json/ability-cards.json#hero_bebop.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:paige",
+    "type": "hero",
+    "name": "Paige",
+    "props": {
+      "max_health": 650.0,
+      "stamina": 3,
+      "move_speed_mps": 6.9
+    },
+    "src": "json/hero-data.json#hero_bookworm",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paige_bookwyrm",
+    "type": "ability",
+    "name": "Bookwyrm",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 33,
+      "charge_delay_s": 7,
+      "duration_s": 5,
+      "radius_m": 4
+    },
+    "src": "json/ability-cards.json#hero_bookworm.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paige_plot_armor",
+    "type": "ability",
+    "name": "Plot Armor",
+    "props": {
+      "range_m": 35,
+      "cooldown_s": 28.0,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_bookworm.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paige_captivating_read",
+    "type": "ability",
+    "name": "Captivating Read",
+    "props": {
+      "range_m": 30,
+      "cooldown_s": 30,
+      "radius_m": 7.5
+    },
+    "src": "json/ability-cards.json#hero_bookworm.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paige_rallying_charge",
+    "type": "ability",
+    "name": "Rallying Charge",
+    "props": {
+      "range_m": 600,
+      "channel_s": 0.7,
+      "cooldown_s": 210,
+      "duration_s": 13
+    },
+    "src": "json/ability-cards.json#hero_bookworm.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:solomon",
+    "type": "hero",
+    "name": "Solomon",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 2,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_chessmaster",
+    "tag": "file"
+  },
+  {
+    "id": "ability:solomon_setup_bishop",
+    "type": "ability",
+    "name": "Setup Bishop",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 12
+    },
+    "src": "json/ability-cards.json#hero_chessmaster.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:solomon_kingside_knight",
+    "type": "ability",
+    "name": "Kingside Knight",
+    "props": {
+      "range_m": 28,
+      "cooldown_s": 25
+    },
+    "src": "json/ability-cards.json#hero_chessmaster.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:solomon_rook_battery",
+    "type": "ability",
+    "name": "Rook Battery",
+    "props": {
+      "cooldown_s": 33
+    },
+    "src": "json/ability-cards.json#hero_chessmaster.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:solomon_develop_queen",
+    "type": "ability",
+    "name": "Develop Queen",
+    "props": {
+      "range_m": 30,
+      "cooldown_s": 240
+    },
+    "src": "json/ability-cards.json#hero_chessmaster.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:paradox",
+    "type": "hero",
+    "name": "Paradox",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_chrono",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paradox_pulse_grenade",
+    "type": "ability",
+    "name": "Pulse Grenade",
+    "props": {
+      "cooldown_s": 32.0,
+      "duration_s": 3.2,
+      "radius_m": 5.5
+    },
+    "src": "json/ability-cards.json#hero_chrono.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paradox_time_wall",
+    "type": "ability",
+    "name": "Time Wall",
+    "props": {
+      "cooldown_s": 25.0,
+      "charge_delay_s": 2,
+      "duration_s": 5.5
+    },
+    "src": "json/ability-cards.json#hero_chrono.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paradox_kinetic_carbine",
+    "type": "ability",
+    "name": "Kinetic Carbine",
+    "props": {
+      "cooldown_s": 28.0
+    },
+    "src": "json/ability-cards.json#hero_chrono.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:paradox_paradoxical_swap",
+    "type": "ability",
+    "name": "Paradoxical Swap",
+    "props": {
+      "range_m": 25,
+      "cooldown_s": 95.0
+    },
+    "src": "json/ability-cards.json#hero_chrono.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:deadman_danny",
+    "type": "hero",
+    "name": "Deadman Danny",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3.0,
+      "move_speed_mps": 6.4
+    },
+    "src": "json/hero-data.json#hero_deadpack",
+    "tag": "file"
+  },
+  {
+    "id": "ability:deadman_danny_strix_salvo",
+    "type": "ability",
+    "name": "Strix Salvo",
+    "props": {
+      "range_m": 35,
+      "cooldown_s": 26.0
+    },
+    "src": "json/ability-cards.json#hero_deadpack.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:deadman_danny_chimera_mk1",
+    "type": "ability",
+    "name": "Chimera Mk1",
+    "props": {
+      "cooldown_s": 21.0,
+      "radius_m": 6.5
+    },
+    "src": "json/ability-cards.json#hero_deadpack.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:deadman_danny_jettison_fuel",
+    "type": "ability",
+    "name": "Jettison Fuel",
+    "props": {
+      "range_m": 22.0,
+      "cooldown_s": 22.0,
+      "duration_s": 2.0
+    },
+    "src": "json/ability-cards.json#hero_deadpack.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:deadman_danny_close_the_deal",
+    "type": "ability",
+    "name": "Close The Deal",
+    "props": {
+      "range_m": 10.0,
+      "cooldown_s": 135.0
+    },
+    "src": "json/ability-cards.json#hero_deadpack.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:the_doorman",
+    "type": "hero",
+    "name": "The Doorman",
+    "props": {
+      "max_health": 715.0,
+      "stamina": 3,
+      "move_speed_mps": 7.9
+    },
+    "src": "json/hero-data.json#hero_doorman",
+    "tag": "file"
+  },
+  {
+    "id": "ability:the_doorman_call_bell",
+    "type": "ability",
+    "name": "Call Bell",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 18.0,
+      "charge_delay_s": 7,
+      "duration_s": 4,
+      "radius_m": 5.5
+    },
+    "src": "json/ability-cards.json#hero_doorman.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:the_doorman_doorway",
+    "type": "ability",
+    "name": "Doorway",
+    "props": {
+      "range_m": 50,
+      "cooldown_s": 45,
+      "duration_s": 15
+    },
+    "src": "json/ability-cards.json#hero_doorman.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:the_doorman_luggage_cart",
+    "type": "ability",
+    "name": "Luggage Cart",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 30
+    },
+    "src": "json/ability-cards.json#hero_doorman.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:the_doorman_hotel_guest",
+    "type": "ability",
+    "name": "Hotel Guest",
+    "props": {
+      "range_m": 7,
+      "channel_s": 1,
+      "cooldown_s": 140,
+      "duration_s": 6.5
+    },
+    "src": "json/ability-cards.json#hero_doorman.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:drifter",
+    "type": "hero",
+    "name": "Drifter",
+    "props": {
+      "max_health": 715.0,
+      "stamina": 3,
+      "move_speed_mps": 6.9
+    },
+    "src": "json/hero-data.json#hero_drifter",
+    "tag": "file"
+  },
+  {
+    "id": "ability:drifter_rend",
+    "type": "ability",
+    "name": "Rend",
+    "props": {
+      "range_m": 16,
+      "cooldown_s": 16.0
+    },
+    "src": "json/ability-cards.json#hero_drifter.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:drifter_stalker_s_mark",
+    "type": "ability",
+    "name": "Stalker's Mark",
+    "props": {
+      "cooldown_s": 26,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_drifter.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:drifter_bloodscent",
+    "type": "ability",
+    "name": "Bloodscent",
+    "props": {
+      "range_m": 80
+    },
+    "src": "json/ability-cards.json#hero_drifter.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:drifter_eternal_night",
+    "type": "ability",
+    "name": "Eternal Night",
+    "props": {
+      "range_m": 100,
+      "cooldown_s": 145.0,
+      "duration_s": 6.5
+    },
+    "src": "json/ability-cards.json#hero_drifter.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:dynamo",
+    "type": "hero",
+    "name": "Dynamo",
+    "props": {
+      "max_health": 830.0,
+      "stamina": 3,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_dynamo",
+    "tag": "file"
+  },
+  {
+    "id": "ability:dynamo_kinetic_pulse",
+    "type": "ability",
+    "name": "Kinetic Pulse",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 26.0,
+      "charge_delay_s": 5
+    },
+    "src": "json/ability-cards.json#hero_dynamo.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:dynamo_quantum_entanglement",
+    "type": "ability",
+    "name": "Quantum Entanglement",
+    "props": {
+      "range_m": 10,
+      "cooldown_s": 20,
+      "duration_s": 1.4
+    },
+    "src": "json/ability-cards.json#hero_dynamo.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:dynamo_rejuvenating_aurora",
+    "type": "ability",
+    "name": "Rejuvenating Aurora",
+    "props": {
+      "channel_s": 5,
+      "cooldown_s": 48.0
+    },
+    "src": "json/ability-cards.json#hero_dynamo.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:dynamo_singularity",
+    "type": "ability",
+    "name": "Singularity",
+    "props": {
+      "channel_s": 2.75,
+      "cooldown_s": 250.0
+    },
+    "src": "json/ability-cards.json#hero_dynamo.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:rem",
+    "type": "hero",
+    "name": "Rem",
+    "props": {
+      "max_health": 650.0,
+      "stamina": 3.0,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_familiar",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rem_pillow_toss",
+    "type": "ability",
+    "name": "Pillow Toss",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 25.0,
+      "charge_delay_s": 8,
+      "radius_m": 5
+    },
+    "src": "json/ability-cards.json#hero_familiar.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rem_tag_along",
+    "type": "ability",
+    "name": "Tag Along",
+    "props": {
+      "range_m": 23,
+      "cooldown_s": 40,
+      "duration_s": 5.5
+    },
+    "src": "json/ability-cards.json#hero_familiar.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rem_lil_helpers",
+    "type": "ability",
+    "name": "Lil Helpers",
+    "props": {
+      "range_m": 45
+    },
+    "src": "json/ability-cards.json#hero_familiar.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rem_naptime",
+    "type": "ability",
+    "name": "Naptime",
+    "props": {
+      "range_m": 24,
+      "channel_s": 1.9,
+      "cooldown_s": 200.0,
+      "radius_m": 19.0
+    },
+    "src": "json/ability-cards.json#hero_familiar.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:apollo",
+    "type": "hero",
+    "name": "Apollo",
+    "props": {
+      "max_health": 730.0,
+      "stamina": 3,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_fencer",
+    "tag": "file"
+  },
+  {
+    "id": "ability:apollo_disengaging_sigil",
+    "type": "ability",
+    "name": "Disengaging Sigil",
+    "props": {
+      "cooldown_s": 11
+    },
+    "src": "json/ability-cards.json#hero_fencer.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:apollo_riposte",
+    "type": "ability",
+    "name": "Riposte",
+    "props": {
+      "range_m": 35,
+      "channel_s": 0.8,
+      "cooldown_s": 20
+    },
+    "src": "json/ability-cards.json#hero_fencer.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:apollo_flawless_advance",
+    "type": "ability",
+    "name": "Flawless Advance",
+    "props": {
+      "cooldown_s": 30,
+      "duration_s": 8
+    },
+    "src": "json/ability-cards.json#hero_fencer.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:apollo_itani_lo_sahn",
+    "type": "ability",
+    "name": "Itani Lo Sahn",
+    "props": {
+      "cooldown_s": 145
+    },
+    "src": "json/ability-cards.json#hero_fencer.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:mcginnis",
+    "type": "hero",
+    "name": "McGinnis",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 2,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_forge",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mcginnis_mini_turret",
+    "type": "ability",
+    "name": "Mini Turret",
+    "props": {
+      "range_m": 20,
+      "charges": 1,
+      "cooldown_s": 18.0,
+      "charge_delay_s": 3
+    },
+    "src": "json/ability-cards.json#hero_forge.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mcginnis_medicinal_specter",
+    "type": "ability",
+    "name": "Medicinal Specter",
+    "props": {
+      "range_m": 15,
+      "cooldown_s": 50.0,
+      "duration_s": 6.5
+    },
+    "src": "json/ability-cards.json#hero_forge.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mcginnis_spectral_wall",
+    "type": "ability",
+    "name": "Spectral Wall",
+    "props": {
+      "range_m": 50,
+      "cooldown_s": 50.0,
+      "duration_s": 6.0
+    },
+    "src": "json/ability-cards.json#hero_forge.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mcginnis_heavy_barrage",
+    "type": "ability",
+    "name": "Heavy Barrage",
+    "props": {
+      "range_m": 36,
+      "cooldown_s": 200.0,
+      "duration_s": 8
+    },
+    "src": "json/ability-cards.json#hero_forge.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:victor",
+    "type": "hero",
+    "name": "Victor",
+    "props": {
+      "max_health": 760.0,
+      "stamina": 3,
+      "move_speed_mps": 6.3
+    },
+    "src": "json/hero-data.json#hero_frank",
+    "tag": "file"
+  },
+  {
+    "id": "ability:victor_pain_battery",
+    "type": "ability",
+    "name": "Pain Battery",
+    "props": {
+      "range_m": 28,
+      "cooldown_s": 2
+    },
+    "src": "json/ability-cards.json#hero_frank.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:victor_jumpstart",
+    "type": "ability",
+    "name": "Jumpstart",
+    "props": {
+      "channel_s": 0.35,
+      "charges": 1,
+      "cooldown_s": 30,
+      "charge_delay_s": 8,
+      "duration_s": 4.5
+    },
+    "src": "json/ability-cards.json#hero_frank.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:victor_aura_of_suffering",
+    "type": "ability",
+    "name": "Aura of Suffering",
+    "props": {
+      "cooldown_s": 2.0,
+      "duration_s": 8,
+      "radius_m": 8
+    },
+    "src": "json/ability-cards.json#hero_frank.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:victor_shocking_reanimation",
+    "type": "ability",
+    "name": "Shocking Reanimation",
+    "props": {
+      "channel_s": 3,
+      "cooldown_s": 240,
+      "radius_m": 18
+    },
+    "src": "json/ability-cards.json#hero_frank.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:lady_geist",
+    "type": "hero",
+    "name": "Lady Geist",
+    "props": {
+      "max_health": 830.0,
+      "stamina": 3,
+      "move_speed_mps": 6.3
+    },
+    "src": "json/hero-data.json#hero_ghost",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lady_geist_essence_bomb",
+    "type": "ability",
+    "name": "Essence Bomb",
+    "props": {
+      "cooldown_s": 14.0,
+      "radius_m": 7
+    },
+    "src": "json/ability-cards.json#hero_ghost.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lady_geist_life_drain",
+    "type": "ability",
+    "name": "Life Drain",
+    "props": {
+      "range_m": 18,
+      "cooldown_s": 34.0,
+      "charge_delay_s": 0.1,
+      "duration_s": 2.5
+    },
+    "src": "json/ability-cards.json#hero_ghost.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lady_geist_malice",
+    "type": "ability",
+    "name": "Malice",
+    "props": {
+      "cooldown_s": 6
+    },
+    "src": "json/ability-cards.json#hero_ghost.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lady_geist_soul_exchange",
+    "type": "ability",
+    "name": "Soul Exchange",
+    "props": {
+      "range_m": 5.5,
+      "cooldown_s": 220.0,
+      "duration_s": 0.25
+    },
+    "src": "json/ability-cards.json#hero_ghost.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:seven",
+    "type": "hero",
+    "name": "Seven",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_gigawatt",
+    "tag": "file"
+  },
+  {
+    "id": "ability:seven_lightning_ball",
+    "type": "ability",
+    "name": "Lightning Ball",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 26.0,
+      "charge_delay_s": 6
+    },
+    "src": "json/ability-cards.json#hero_gigawatt.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:seven_static_charge",
+    "type": "ability",
+    "name": "Static Charge",
+    "props": {
+      "range_m": 15,
+      "cooldown_s": 42.0
+    },
+    "src": "json/ability-cards.json#hero_gigawatt.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:seven_power_surge",
+    "type": "ability",
+    "name": "Power Surge",
+    "props": {
+      "cooldown_s": 50.0,
+      "duration_s": 10
+    },
+    "src": "json/ability-cards.json#hero_gigawatt.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:seven_storm_cloud",
+    "type": "ability",
+    "name": "Storm Cloud",
+    "props": {
+      "channel_s": 7,
+      "cooldown_s": 205.0,
+      "radius_m": 30
+    },
+    "src": "json/ability-cards.json#hero_gigawatt.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:haze",
+    "type": "hero",
+    "name": "Haze",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 8.2
+    },
+    "src": "json/hero-data.json#hero_haze",
+    "tag": "file"
+  },
+  {
+    "id": "ability:haze_sleep_dagger",
+    "type": "ability",
+    "name": "Sleep Dagger",
+    "props": {
+      "cooldown_s": 30.0
+    },
+    "src": "json/ability-cards.json#hero_haze.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:haze_smoke_bomb",
+    "type": "ability",
+    "name": "Smoke Bomb",
+    "props": {
+      "cooldown_s": 33.0,
+      "charge_delay_s": 7,
+      "duration_s": 8
+    },
+    "src": "json/ability-cards.json#hero_haze.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:haze_fixation",
+    "type": "ability",
+    "name": "Fixation",
+    "props": {
+      "duration_s": 6
+    },
+    "src": "json/ability-cards.json#hero_haze.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:haze_bullet_dance",
+    "type": "ability",
+    "name": "Bullet Dance",
+    "props": {
+      "cooldown_s": 165.0,
+      "duration_s": 3.5,
+      "radius_m": 16
+    },
+    "src": "json/ability-cards.json#hero_haze.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:vindicta",
+    "type": "hero",
+    "name": "Vindicta",
+    "props": {
+      "max_health": 715.0,
+      "stamina": 2,
+      "move_speed_mps": 7.9
+    },
+    "src": "json/hero-data.json#hero_hornet",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vindicta_stake",
+    "type": "ability",
+    "name": "Stake",
+    "props": {
+      "cooldown_s": 40.0
+    },
+    "src": "json/ability-cards.json#hero_hornet.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vindicta_flight",
+    "type": "ability",
+    "name": "Flight",
+    "props": {
+      "channel_s": 0.2,
+      "cooldown_s": 42.0,
+      "duration_s": 13
+    },
+    "src": "json/ability-cards.json#hero_hornet.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vindicta_crow_familiar",
+    "type": "ability",
+    "name": "Crow Familiar",
+    "props": {
+      "cooldown_s": 32.0
+    },
+    "src": "json/ability-cards.json#hero_hornet.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vindicta_assassinate",
+    "type": "ability",
+    "name": "Assassinate",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 55.0,
+      "charge_delay_s": 2.5
+    },
+    "src": "json/ability-cards.json#hero_hornet.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:infernus",
+    "type": "hero",
+    "name": "Infernus",
+    "props": {
+      "max_health": 785.0,
+      "stamina": 3,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_inferno",
+    "tag": "file"
+  },
+  {
+    "id": "ability:infernus_napalm",
+    "type": "ability",
+    "name": "Napalm",
+    "props": {
+      "range_m": 20,
+      "charges": 1,
+      "cooldown_s": 25.0,
+      "charge_delay_s": 6
+    },
+    "src": "json/ability-cards.json#hero_inferno.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:infernus_flame_dash",
+    "type": "ability",
+    "name": "Flame Dash",
+    "props": {
+      "cooldown_s": 38.0,
+      "charge_delay_s": 14,
+      "duration_s": 3.0
+    },
+    "src": "json/ability-cards.json#hero_inferno.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:infernus_afterburn",
+    "type": "ability",
+    "name": "Afterburn",
+    "props": {},
+    "src": "json/ability-cards.json#hero_inferno.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:infernus_concussive_combustion",
+    "type": "ability",
+    "name": "Concussive Combustion",
+    "props": {
+      "cooldown_s": 190.0,
+      "radius_m": 12
+    },
+    "src": "json/ability-cards.json#hero_inferno.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:kelvin",
+    "type": "hero",
+    "name": "Kelvin",
+    "props": {
+      "max_health": 830.0,
+      "stamina": 3,
+      "move_speed_mps": 6.5
+    },
+    "src": "json/hero-data.json#hero_kelvin",
+    "tag": "file"
+  },
+  {
+    "id": "ability:kelvin_frost_grenade",
+    "type": "ability",
+    "name": "Frost Grenade",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 30.0,
+      "charge_delay_s": 7,
+      "radius_m": 6.5
+    },
+    "src": "json/ability-cards.json#hero_kelvin.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:kelvin_ice_path",
+    "type": "ability",
+    "name": "Ice Path",
+    "props": {
+      "cooldown_s": 50.0,
+      "duration_s": 8
+    },
+    "src": "json/ability-cards.json#hero_kelvin.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:kelvin_arctic_beam",
+    "type": "ability",
+    "name": "Arctic Beam",
+    "props": {
+      "cooldown_s": 29.0,
+      "duration_s": 5.0
+    },
+    "src": "json/ability-cards.json#hero_kelvin.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:kelvin_frozen_shelter",
+    "type": "ability",
+    "name": "Frozen Shelter",
+    "props": {
+      "range_m": 8,
+      "cooldown_s": 190,
+      "duration_s": 5,
+      "radius_m": 10
+    },
+    "src": "json/ability-cards.json#hero_kelvin.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:mo_krill",
+    "type": "hero",
+    "name": "Mo & Krill",
+    "props": {
+      "max_health": 880.0,
+      "stamina": 3,
+      "move_speed_mps": 8.0
+    },
+    "src": "json/hero-data.json#hero_krill",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mo_krill_scorn",
+    "type": "ability",
+    "name": "Scorn",
+    "props": {
+      "cooldown_s": 13,
+      "radius_m": 9
+    },
+    "src": "json/ability-cards.json#hero_krill.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mo_krill_burrow",
+    "type": "ability",
+    "name": "Burrow",
+    "props": {
+      "channel_s": 5,
+      "cooldown_s": 40.0,
+      "radius_m": 5.5
+    },
+    "src": "json/ability-cards.json#hero_krill.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mo_krill_sand_blast",
+    "type": "ability",
+    "name": "Sand Blast",
+    "props": {
+      "range_m": 25,
+      "cooldown_s": 40.0,
+      "duration_s": 2.5
+    },
+    "src": "json/ability-cards.json#hero_krill.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mo_krill_combo",
+    "type": "ability",
+    "name": "Combo",
+    "props": {
+      "range_m": 4.0,
+      "channel_s": 2.4,
+      "cooldown_s": 150.0
+    },
+    "src": "json/ability-cards.json#hero_krill.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:lash",
+    "type": "hero",
+    "name": "Lash",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 3,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_lash",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lash_ground_strike",
+    "type": "ability",
+    "name": "Ground Strike",
+    "props": {
+      "cooldown_s": 18.0,
+      "radius_m": 10
+    },
+    "src": "json/ability-cards.json#hero_lash.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lash_grapple",
+    "type": "ability",
+    "name": "Grapple",
+    "props": {
+      "range_m": 30,
+      "charges": 1,
+      "cooldown_s": 35.0,
+      "charge_delay_s": 2
+    },
+    "src": "json/ability-cards.json#hero_lash.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lash_flog",
+    "type": "ability",
+    "name": "Flog",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 26.0
+    },
+    "src": "json/ability-cards.json#hero_lash.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:lash_death_slam",
+    "type": "ability",
+    "name": "Death Slam",
+    "props": {
+      "range_m": 20,
+      "channel_s": 2.3,
+      "cooldown_s": 170.0
+    },
+    "src": "json/ability-cards.json#hero_lash.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:sinclair",
+    "type": "hero",
+    "name": "Sinclair",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_magician",
+    "tag": "file"
+  },
+  {
+    "id": "ability:sinclair_vexing_bolt",
+    "type": "ability",
+    "name": "Vexing Bolt",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 24,
+      "charge_delay_s": 3,
+      "radius_m": 3.25
+    },
+    "src": "json/ability-cards.json#hero_magician.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:sinclair_spectral_assistant",
+    "type": "ability",
+    "name": "Spectral Assistant",
+    "props": {
+      "range_m": 15,
+      "cooldown_s": 40,
+      "duration_s": 6
+    },
+    "src": "json/ability-cards.json#hero_magician.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:sinclair_rabbit_hex",
+    "type": "ability",
+    "name": "Rabbit Hex",
+    "props": {
+      "range_m": 24,
+      "cooldown_s": 26,
+      "radius_m": 6
+    },
+    "src": "json/ability-cards.json#hero_magician.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:sinclair_audience_participation",
+    "type": "ability",
+    "name": "Audience Participation",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 85
+    },
+    "src": "json/ability-cards.json#hero_magician.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:mirage",
+    "type": "hero",
+    "name": "Mirage",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 7.0
+    },
+    "src": "json/hero-data.json#hero_mirage",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mirage_fire_scarabs",
+    "type": "ability",
+    "name": "Fire Scarabs",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 35,
+      "charge_delay_s": 1
+    },
+    "src": "json/ability-cards.json#hero_mirage.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mirage_dust_devil",
+    "type": "ability",
+    "name": "Dust Devil",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 36.0,
+      "radius_m": 4
+    },
+    "src": "json/ability-cards.json#hero_mirage.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mirage_djinn_s_mark",
+    "type": "ability",
+    "name": "Djinn's Mark",
+    "props": {
+      "cooldown_s": 2.75
+    },
+    "src": "json/ability-cards.json#hero_mirage.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mirage_traveler",
+    "type": "ability",
+    "name": "Traveler",
+    "props": {
+      "cooldown_s": 140.0
+    },
+    "src": "json/ability-cards.json#hero_mirage.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:calico",
+    "type": "hero",
+    "name": "Calico",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 6.8
+    },
+    "src": "json/hero-data.json#hero_nano",
+    "tag": "file"
+  },
+  {
+    "id": "ability:calico_gloom_bombs",
+    "type": "ability",
+    "name": "Gloom Bombs",
+    "props": {
+      "cooldown_s": 14,
+      "radius_m": 3.0
+    },
+    "src": "json/ability-cards.json#hero_nano.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:calico_leaping_slash",
+    "type": "ability",
+    "name": "Leaping Slash",
+    "props": {
+      "range_m": 9,
+      "cooldown_s": 13
+    },
+    "src": "json/ability-cards.json#hero_nano.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:calico_ava",
+    "type": "ability",
+    "name": "Ava",
+    "props": {
+      "cooldown_s": 30
+    },
+    "src": "json/ability-cards.json#hero_nano.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:calico_return_to_shadows",
+    "type": "ability",
+    "name": "Return to Shadows",
+    "props": {
+      "channel_s": 3,
+      "cooldown_s": 115,
+      "radius_m": 7.5
+    },
+    "src": "json/ability-cards.json#hero_nano.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:graves",
+    "type": "hero",
+    "name": "Graves",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 2.0,
+      "move_speed_mps": 6.5
+    },
+    "src": "json/hero-data.json#hero_necro",
+    "tag": "file"
+  },
+  {
+    "id": "ability:graves_jar_of_dead",
+    "type": "ability",
+    "name": "Jar of Dead",
+    "props": {
+      "charges": 4,
+      "charge_delay_s": 13
+    },
+    "src": "json/ability-cards.json#hero_necro.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:graves_grasping_hands",
+    "type": "ability",
+    "name": "Grasping Hands",
+    "props": {
+      "range_m": 24,
+      "cooldown_s": 34,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_necro.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:graves_essence_theft",
+    "type": "ability",
+    "name": "Essence Theft",
+    "props": {
+      "duration_s": 4
+    },
+    "src": "json/ability-cards.json#hero_necro.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:graves_borrowed_decree",
+    "type": "ability",
+    "name": "Borrowed Decree",
+    "props": {
+      "range_m": 20,
+      "channel_s": 0.66,
+      "cooldown_s": 140,
+      "duration_s": 16
+    },
+    "src": "json/ability-cards.json#hero_necro.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:nurse_harrow",
+    "type": "hero",
+    "name": "Nurse Harrow",
+    "props": {
+      "max_health": 695,
+      "stamina": 3,
+      "move_speed_mps": 6.8
+    },
+    "src": "json/hero-data.json#hero_nurse",
+    "tag": "file"
+  },
+  {
+    "id": "ability:nurse_harrow_leech_therapy",
+    "type": "ability",
+    "name": "Leech Therapy",
+    "props": {
+      "cooldown_s": 30,
+      "duration_s": 5,
+      "radius_m": 6.5
+    },
+    "src": "json/ability-cards.json#hero_nurse.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:nurse_harrow_wretched_vapors",
+    "type": "ability",
+    "name": "Wretched Vapors",
+    "props": {
+      "range_m": 13,
+      "cooldown_s": 40,
+      "duration_s": 4
+    },
+    "src": "json/ability-cards.json#hero_nurse.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:nurse_harrow_healing_needles",
+    "type": "ability",
+    "name": "Healing Needles",
+    "props": {
+      "charges": 1
+    },
+    "src": "json/ability-cards.json#hero_nurse.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:nurse_harrow_lurking_terrors",
+    "type": "ability",
+    "name": "Lurking Terrors",
+    "props": {
+      "range_m": 35,
+      "channel_s": 7.0,
+      "cooldown_s": 200.0
+    },
+    "src": "json/ability-cards.json#hero_nurse.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:grey_talon",
+    "type": "hero",
+    "name": "Grey Talon",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 4,
+      "move_speed_mps": 6.3
+    },
+    "src": "json/hero-data.json#hero_orion",
+    "tag": "file"
+  },
+  {
+    "id": "ability:grey_talon_charged_shot",
+    "type": "ability",
+    "name": "Charged Shot",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 17.0,
+      "charge_delay_s": 4
+    },
+    "src": "json/ability-cards.json#hero_orion.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:grey_talon_rain_of_arrows",
+    "type": "ability",
+    "name": "Rain of Arrows",
+    "props": {
+      "cooldown_s": 25.0,
+      "duration_s": 4
+    },
+    "src": "json/ability-cards.json#hero_orion.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:grey_talon_spirit_snare",
+    "type": "ability",
+    "name": "Spirit Snare",
+    "props": {
+      "cooldown_s": 34,
+      "radius_m": 6.5
+    },
+    "src": "json/ability-cards.json#hero_orion.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:grey_talon_guided_owl",
+    "type": "ability",
+    "name": "Guided Owl",
+    "props": {
+      "channel_s": 20,
+      "cooldown_s": 125.0
+    },
+    "src": "json/ability-cards.json#hero_orion.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:venator",
+    "type": "hero",
+    "name": "Venator",
+    "props": {
+      "max_health": 775.0,
+      "stamina": 3,
+      "move_speed_mps": 6.4
+    },
+    "src": "json/hero-data.json#hero_priest",
+    "tag": "file"
+  },
+  {
+    "id": "ability:venator_consecrating_grenade",
+    "type": "ability",
+    "name": "Consecrating Grenade",
+    "props": {
+      "cooldown_s": 25,
+      "charge_delay_s": 3,
+      "radius_m": 4.5
+    },
+    "src": "json/ability-cards.json#hero_priest.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:venator_gutshot",
+    "type": "ability",
+    "name": "Gutshot",
+    "props": {
+      "range_m": 10,
+      "cooldown_s": 20
+    },
+    "src": "json/ability-cards.json#hero_priest.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:venator_hex_lined_snap_trap",
+    "type": "ability",
+    "name": "Hex-Lined Snap Trap",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 28,
+      "charge_delay_s": 8,
+      "radius_m": 2
+    },
+    "src": "json/ability-cards.json#hero_priest.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:venator_ira_domini",
+    "type": "ability",
+    "name": "Ira Domini",
+    "props": {
+      "cooldown_s": 160,
+      "duration_s": 15
+    },
+    "src": "json/ability-cards.json#hero_priest.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:billy",
+    "type": "hero",
+    "name": "Billy",
+    "props": {
+      "max_health": 775.0,
+      "stamina": 3,
+      "move_speed_mps": 7.0
+    },
+    "src": "json/hero-data.json#hero_punkgoat",
+    "tag": "file"
+  },
+  {
+    "id": "ability:billy_bashdown",
+    "type": "ability",
+    "name": "Bashdown",
+    "props": {
+      "range_m": 4,
+      "channel_s": 0.3,
+      "charges": 1,
+      "cooldown_s": 35,
+      "charge_delay_s": 8
+    },
+    "src": "json/ability-cards.json#hero_punkgoat.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:billy_rising_ram",
+    "type": "ability",
+    "name": "Rising Ram",
+    "props": {
+      "cooldown_s": 32,
+      "duration_s": 0.3
+    },
+    "src": "json/ability-cards.json#hero_punkgoat.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:billy_blasted",
+    "type": "ability",
+    "name": "Blasted",
+    "props": {
+      "cooldown_s": 25,
+      "duration_s": 8.0
+    },
+    "src": "json/ability-cards.json#hero_punkgoat.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:billy_chain_gang",
+    "type": "ability",
+    "name": "Chain Gang",
+    "props": {
+      "range_m": 12.0,
+      "cooldown_s": 175,
+      "duration_s": 2.8
+    },
+    "src": "json/ability-cards.json#hero_punkgoat.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:rat_king",
+    "type": "hero",
+    "name": "Rat King",
+    "props": {
+      "max_health": 760,
+      "stamina": 3,
+      "move_speed_mps": 6.8
+    },
+    "src": "json/hero-data.json#hero_ratking",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rat_king_scrap_grenade",
+    "type": "ability",
+    "name": "Scrap Grenade",
+    "props": {
+      "cooldown_s": 26
+    },
+    "src": "json/ability-cards.json#hero_ratking.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rat_king_rat_swarm",
+    "type": "ability",
+    "name": "Rat Swarm",
+    "props": {
+      "range_m": 50,
+      "charges": 1,
+      "cooldown_s": 24,
+      "charge_delay_s": 8,
+      "duration_s": 6,
+      "radius_m": 10
+    },
+    "src": "json/ability-cards.json#hero_ratking.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rat_king_royal_pestments",
+    "type": "ability",
+    "name": "Royal Pestments",
+    "props": {
+      "cooldown_s": 22.0,
+      "duration_s": 6
+    },
+    "src": "json/ability-cards.json#hero_ratking.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:rat_king_rule_ratannia",
+    "type": "ability",
+    "name": "Rule, Ratannia!",
+    "props": {
+      "cooldown_s": 180,
+      "duration_s": 10,
+      "radius_m": 20
+    },
+    "src": "json/ability-cards.json#hero_ratking.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:shiv",
+    "type": "hero",
+    "name": "Shiv",
+    "props": {
+      "max_health": 785.0,
+      "stamina": 3,
+      "move_speed_mps": 6.5
+    },
+    "src": "json/hero-data.json#hero_shiv",
+    "tag": "file"
+  },
+  {
+    "id": "ability:shiv_serrated_knives",
+    "type": "ability",
+    "name": "Serrated Knives",
+    "props": {
+      "channel_s": 0.2,
+      "charges": 2,
+      "cooldown_s": 16,
+      "charge_delay_s": 2
+    },
+    "src": "json/ability-cards.json#hero_shiv.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:shiv_slice_and_dice",
+    "type": "ability",
+    "name": "Slice and Dice",
+    "props": {
+      "cooldown_s": 16.0
+    },
+    "src": "json/ability-cards.json#hero_shiv.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:shiv_bloodletting",
+    "type": "ability",
+    "name": "Bloodletting",
+    "props": {
+      "cooldown_s": 25.0
+    },
+    "src": "json/ability-cards.json#hero_shiv.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:shiv_killing_blow",
+    "type": "ability",
+    "name": "Killing Blow",
+    "props": {
+      "range_m": 12,
+      "cooldown_s": 145.0
+    },
+    "src": "json/ability-cards.json#hero_shiv.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:pocket",
+    "type": "hero",
+    "name": "Pocket",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 3,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_synth",
+    "tag": "file"
+  },
+  {
+    "id": "ability:pocket_barrage",
+    "type": "ability",
+    "name": "Barrage",
+    "props": {
+      "channel_s": 2,
+      "cooldown_s": 32.0,
+      "radius_m": 4.5
+    },
+    "src": "json/ability-cards.json#hero_synth.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:pocket_flying_cloak",
+    "type": "ability",
+    "name": "Flying Cloak",
+    "props": {
+      "cooldown_s": 26.0,
+      "radius_m": 5
+    },
+    "src": "json/ability-cards.json#hero_synth.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:pocket_enchanter_s_satchel",
+    "type": "ability",
+    "name": "Enchanter's Satchel",
+    "props": {
+      "channel_s": 1.5,
+      "cooldown_s": 17.0,
+      "radius_m": 12
+    },
+    "src": "json/ability-cards.json#hero_synth.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:pocket_affliction",
+    "type": "ability",
+    "name": "Affliction",
+    "props": {
+      "cooldown_s": 170.0,
+      "radius_m": 9
+    },
+    "src": "json/ability-cards.json#hero_synth.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:ivy",
+    "type": "hero",
+    "name": "Ivy",
+    "props": {
+      "max_health": 715.0,
+      "stamina": 4,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_tengu",
+    "tag": "file"
+  },
+  {
+    "id": "ability:ivy_entangling_thorns",
+    "type": "ability",
+    "name": "Entangling Thorns",
+    "props": {
+      "charges": 1,
+      "cooldown_s": 32.0,
+      "charge_delay_s": 5,
+      "duration_s": 4,
+      "radius_m": 6
+    },
+    "src": "json/ability-cards.json#hero_tengu.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:ivy_kudzu_connection",
+    "type": "ability",
+    "name": "Kudzu Connection",
+    "props": {
+      "range_m": 16,
+      "cooldown_s": 37.0,
+      "duration_s": 12
+    },
+    "src": "json/ability-cards.json#hero_tengu.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:ivy_stone_form",
+    "type": "ability",
+    "name": "Stone Form",
+    "props": {
+      "cooldown_s": 40.0,
+      "duration_s": 3,
+      "radius_m": 5.75
+    },
+    "src": "json/ability-cards.json#hero_tengu.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:ivy_air_drop",
+    "type": "ability",
+    "name": "Air Drop",
+    "props": {
+      "range_m": 22,
+      "cooldown_s": 100.0,
+      "duration_s": 21.0
+    },
+    "src": "json/ability-cards.json#hero_tengu.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:celeste",
+    "type": "hero",
+    "name": "Celeste",
+    "props": {
+      "max_health": 655.0,
+      "stamina": 4,
+      "move_speed_mps": 6.2
+    },
+    "src": "json/hero-data.json#hero_unicorn",
+    "tag": "file"
+  },
+  {
+    "id": "ability:celeste_light_eater",
+    "type": "ability",
+    "name": "Light Eater",
+    "props": {
+      "range_m": 10,
+      "cooldown_s": 20,
+      "duration_s": 8
+    },
+    "src": "json/ability-cards.json#hero_unicorn.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:celeste_dazzling_trick",
+    "type": "ability",
+    "name": "Dazzling Trick",
+    "props": {
+      "cooldown_s": 38
+    },
+    "src": "json/ability-cards.json#hero_unicorn.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:celeste_radiant_daggers",
+    "type": "ability",
+    "name": "Radiant Daggers",
+    "props": {
+      "range_m": 25,
+      "charges": 1,
+      "cooldown_s": 33,
+      "charge_delay_s": 2
+    },
+    "src": "json/ability-cards.json#hero_unicorn.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:celeste_shining_wonder",
+    "type": "ability",
+    "name": "Shining Wonder",
+    "props": {
+      "cooldown_s": 170
+    },
+    "src": "json/ability-cards.json#hero_unicorn.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:mina",
+    "type": "hero",
+    "name": "Mina",
+    "props": {
+      "max_health": 630.0,
+      "stamina": 2.0,
+      "move_speed_mps": 6.5
+    },
+    "src": "json/hero-data.json#hero_vampirebat",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mina_rake",
+    "type": "ability",
+    "name": "Rake",
+    "props": {
+      "range_m": 10,
+      "cooldown_s": 16
+    },
+    "src": "json/ability-cards.json#hero_vampirebat.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mina_sanguine_retreat",
+    "type": "ability",
+    "name": "Sanguine Retreat",
+    "props": {
+      "range_m": 9,
+      "cooldown_s": 32,
+      "duration_s": 0.65
+    },
+    "src": "json/ability-cards.json#hero_vampirebat.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mina_love_bites",
+    "type": "ability",
+    "name": "Love Bites",
+    "props": {},
+    "src": "json/ability-cards.json#hero_vampirebat.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:mina_nox_nostra",
+    "type": "ability",
+    "name": "Nox Nostra",
+    "props": {
+      "range_m": 40,
+      "cooldown_s": 150
+    },
+    "src": "json/ability-cards.json#hero_vampirebat.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:vyper",
+    "type": "hero",
+    "name": "Vyper",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 4,
+      "move_speed_mps": 6.9
+    },
+    "src": "json/hero-data.json#hero_viper",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vyper_screwjab_dagger",
+    "type": "ability",
+    "name": "Screwjab Dagger",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 10,
+      "charge_delay_s": 4.0
+    },
+    "src": "json/ability-cards.json#hero_viper.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vyper_lethal_venom",
+    "type": "ability",
+    "name": "Lethal Venom",
+    "props": {
+      "range_m": 10,
+      "cooldown_s": 28.0
+    },
+    "src": "json/ability-cards.json#hero_viper.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vyper_slither",
+    "type": "ability",
+    "name": "Slither",
+    "props": {},
+    "src": "json/ability-cards.json#hero_viper.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:vyper_petrifying_bola",
+    "type": "ability",
+    "name": "Petrifying Bola",
+    "props": {
+      "cooldown_s": 115,
+      "radius_m": 12
+    },
+    "src": "json/ability-cards.json#hero_viper.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:viscous",
+    "type": "hero",
+    "name": "Viscous",
+    "props": {
+      "max_health": 740.0,
+      "stamina": 3,
+      "move_speed_mps": 7.2
+    },
+    "src": "json/hero-data.json#hero_viscous",
+    "tag": "file"
+  },
+  {
+    "id": "ability:viscous_splatter",
+    "type": "ability",
+    "name": "Splatter",
+    "props": {
+      "cooldown_s": 26.0,
+      "radius_m": 5
+    },
+    "src": "json/ability-cards.json#hero_viscous.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:viscous_the_cube",
+    "type": "ability",
+    "name": "The Cube",
+    "props": {
+      "range_m": 20,
+      "cooldown_s": 42.0,
+      "duration_s": 3
+    },
+    "src": "json/ability-cards.json#hero_viscous.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:viscous_puddle_punch",
+    "type": "ability",
+    "name": "Puddle Punch",
+    "props": {
+      "range_m": 40,
+      "charges": 1,
+      "cooldown_s": 24.0,
+      "charge_delay_s": 1.7,
+      "radius_m": 4
+    },
+    "src": "json/ability-cards.json#hero_viscous.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:viscous_goo_ball",
+    "type": "ability",
+    "name": "Goo Ball",
+    "props": {
+      "cooldown_s": 150,
+      "duration_s": 11
+    },
+    "src": "json/ability-cards.json#hero_viscous.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:warden",
+    "type": "hero",
+    "name": "Warden",
+    "props": {
+      "max_health": 765.0,
+      "stamina": 3,
+      "move_speed_mps": 6.3
+    },
+    "src": "json/hero-data.json#hero_warden",
+    "tag": "file"
+  },
+  {
+    "id": "ability:warden_alchemical_flask",
+    "type": "ability",
+    "name": "Alchemical Flask",
+    "props": {
+      "cooldown_s": 12.0,
+      "radius_m": 5.5
+    },
+    "src": "json/ability-cards.json#hero_warden.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:warden_willpower",
+    "type": "ability",
+    "name": "Willpower",
+    "props": {
+      "cooldown_s": 40,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_warden.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:warden_binding_word",
+    "type": "ability",
+    "name": "Binding Word",
+    "props": {
+      "range_m": 15,
+      "cooldown_s": 34
+    },
+    "src": "json/ability-cards.json#hero_warden.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:warden_last_stand",
+    "type": "ability",
+    "name": "Last Stand",
+    "props": {
+      "cooldown_s": 180.0,
+      "duration_s": 6,
+      "radius_m": 11
+    },
+    "src": "json/ability-cards.json#hero_warden.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:silver",
+    "type": "hero",
+    "name": "Silver",
+    "props": {
+      "max_health": 785.0,
+      "stamina": 2,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_werewolf",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_slam_fire",
+    "type": "ability",
+    "name": "Slam Fire",
+    "props": {
+      "cooldown_s": 25,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_werewolf.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_boot_kick",
+    "type": "ability",
+    "name": "Boot Kick",
+    "props": {
+      "range_m": 10.6,
+      "channel_s": 0.35,
+      "cooldown_s": 21
+    },
+    "src": "json/ability-cards.json#hero_werewolf.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_entangling_bola",
+    "type": "ability",
+    "name": "Entangling Bola",
+    "props": {
+      "cooldown_s": 23
+    },
+    "src": "json/ability-cards.json#hero_werewolf.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_lycan_curse",
+    "type": "ability",
+    "name": "Lycan Curse",
+    "props": {
+      "cooldown_s": 60,
+      "duration_s": 15
+    },
+    "src": "json/ability-cards.json#hero_werewolf.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:silver_transformed",
+    "type": "hero",
+    "name": "Silver (Transformed)",
+    "props": {
+      "max_health": 785.0,
+      "stamina": 2,
+      "move_speed_mps": 6.7
+    },
+    "src": "json/hero-data.json#hero_werewolf_transformed",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_transformed_go_for_the_throat",
+    "type": "ability",
+    "name": "Go For The Throat",
+    "props": {
+      "range_m": 7.5,
+      "cooldown_s": 6.5
+    },
+    "src": "json/ability-cards.json#hero_werewolf_transformed.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_transformed_mauling_leap",
+    "type": "ability",
+    "name": "Mauling Leap",
+    "props": {
+      "range_m": 18.1,
+      "channel_s": 0.55,
+      "cooldown_s": 16
+    },
+    "src": "json/ability-cards.json#hero_werewolf_transformed.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_transformed_tail_whack",
+    "type": "ability",
+    "name": "Tail Whack",
+    "props": {
+      "cooldown_s": 18
+    },
+    "src": "json/ability-cards.json#hero_werewolf_transformed.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:silver_transformed_lycan_curse",
+    "type": "ability",
+    "name": "Lycan Curse",
+    "props": {
+      "cooldown_s": 60,
+      "duration_s": 15
+    },
+    "src": "json/ability-cards.json#hero_werewolf_transformed.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:wraith",
+    "type": "hero",
+    "name": "Wraith",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 6.8
+    },
+    "src": "json/hero-data.json#hero_wraith",
+    "tag": "file"
+  },
+  {
+    "id": "ability:wraith_card_trick",
+    "type": "ability",
+    "name": "Card Trick",
+    "props": {
+      "charges": 2,
+      "cooldown_s": 0.6,
+      "radius_m": 4
+    },
+    "src": "json/ability-cards.json#hero_wraith.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:wraith_project_mind",
+    "type": "ability",
+    "name": "Project Mind",
+    "props": {
+      "range_m": 25,
+      "cooldown_s": 50.0
+    },
+    "src": "json/ability-cards.json#hero_wraith.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:wraith_full_auto",
+    "type": "ability",
+    "name": "Full Auto",
+    "props": {
+      "cooldown_s": 45,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_wraith.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:wraith_telekinesis",
+    "type": "ability",
+    "name": "Telekinesis",
+    "props": {
+      "range_m": 10,
+      "channel_s": 1.25,
+      "cooldown_s": 150,
+      "duration_s": 2.25
+    },
+    "src": "json/ability-cards.json#hero_wraith.4",
+    "tag": "file"
+  },
+  {
+    "id": "hero:yamato",
+    "type": "hero",
+    "name": "Yamato",
+    "props": {
+      "max_health": 695.0,
+      "stamina": 3,
+      "move_speed_mps": 8.2
+    },
+    "src": "json/hero-data.json#hero_yamato",
+    "tag": "file"
+  },
+  {
+    "id": "ability:yamato_power_slash",
+    "type": "ability",
+    "name": "Power Slash",
+    "props": {
+      "cooldown_s": 12
+    },
+    "src": "json/ability-cards.json#hero_yamato.1",
+    "tag": "file"
+  },
+  {
+    "id": "ability:yamato_flying_slash",
+    "type": "ability",
+    "name": "Flying Slash",
+    "props": {
+      "range_m": 23,
+      "cooldown_s": 36.0,
+      "charge_delay_s": 5
+    },
+    "src": "json/ability-cards.json#hero_yamato.2",
+    "tag": "file"
+  },
+  {
+    "id": "ability:yamato_crimson_slash",
+    "type": "ability",
+    "name": "Crimson Slash",
+    "props": {
+      "cooldown_s": 16,
+      "radius_m": 13
+    },
+    "src": "json/ability-cards.json#hero_yamato.3",
+    "tag": "file"
+  },
+  {
+    "id": "ability:yamato_shadow_transformation",
+    "type": "ability",
+    "name": "Shadow Transformation",
+    "props": {
+      "channel_s": 1.5,
+      "cooldown_s": 160.0,
+      "duration_s": 5
+    },
+    "src": "json/ability-cards.json#hero_yamato.4",
+    "tag": "file"
+  },
+  {
+    "id": "item:echo_shard",
+    "type": "item",
+    "name": "Echo Shard",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 30.0,
+      "imbue": true,
+      "spirit_resist_pct": 5,
+      "bullet_resist_pct": 5
+    },
+    "src": "json/item-data.json#upgrade_ability_power_shard + json/item-cards.json#upgrade_ability_power_shard",
+    "tag": "file"
+  },
+  {
+    "id": "item:refresher",
+    "type": "item",
+    "name": "Refresher",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 300
+    },
+    "src": "json/item-data.json#upgrade_ability_refresher + json/item-cards.json#upgrade_ability_refresher",
+    "tag": "file"
+  },
+  {
+    "id": "item:witchmail",
+    "type": "item",
+    "name": "Witchmail",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 1,
+      "spirit_resist_pct": 22,
+      "spirit_power": 14
+    },
+    "src": "json/item-data.json#upgrade_absorbing_armor + json/item-cards.json#upgrade_absorbing_armor",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_strike",
+    "type": "item",
+    "name": "Spirit Strike",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": 8
+    },
+    "src": "json/item-data.json#upgrade_acolytes_glove + json/item-cards.json#upgrade_acolytes_glove",
+    "tag": "file"
+  },
+  {
+    "id": "item:active_reload",
+    "type": "item",
+    "name": "Active Reload",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 12,
+      "max_ammo_pct": 20
+    },
+    "src": "json/item-data.json#upgrade_active_reload + json/item-cards.json#upgrade_active_reload",
+    "tag": "file"
+  },
+  {
+    "id": "item:vortex_web",
+    "type": "item",
+    "name": "Vortex Web",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Press",
+      "cooldown_s": 42.0,
+      "range_m": 30.0,
+      "ability_range_pct": 8,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_aoe_root + json/item-cards.json#upgrade_aoe_root",
+    "tag": "file"
+  },
+  {
+    "id": "item:armor_piercer",
+    "type": "item",
+    "name": "Armor Piercer",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_velocity_pct": 60,
+      "weapon_damage_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_aprounds + json/item-cards.json#upgrade_aprounds",
+    "tag": "file"
+  },
+  {
+    "id": "item:duration_extender",
+    "type": "item",
+    "name": "Duration Extender",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "imbue": true
+    },
+    "src": "json/item-data.json#upgrade_arcane_extension + json/item-cards.json#upgrade_arcane_extension",
+    "tag": "file"
+  },
+  {
+    "id": "item:arcane_surge",
+    "type": "item",
+    "name": "Arcane Surge",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "stamina": 1,
+      "stamina_recovery_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_arcane_surge + json/item-cards.json#upgrade_arcane_surge",
+    "tag": "file"
+  },
+  {
+    "id": "item:arctic_blast",
+    "type": "item",
+    "name": "Arctic Blast",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 24.0,
+      "spirit_resist_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_arctic_blast + json/item-cards.json#upgrade_arctic_blast",
+    "tag": "file"
+  },
+  {
+    "id": "item:indomitable",
+    "type": "item",
+    "name": "Indomitable",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 55,
+      "bullet_resist_pct": 10,
+      "spirit_resist_pct": 10,
+      "out_of_combat_regen_per_s": 2.0
+    },
+    "src": "json/item-data.json#upgrade_auto_cleanse + json/item-cards.json#upgrade_auto_cleanse",
+    "tag": "file"
+  },
+  {
+    "id": "item:crippling_headshot",
+    "type": "item",
+    "name": "Crippling Headshot",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 125
+    },
+    "src": "json/item-data.json#upgrade_banshee_slugs + json/item-cards.json#upgrade_banshee_slugs",
+    "tag": "file"
+  },
+  {
+    "id": "item:berserker",
+    "type": "item",
+    "name": "Berserker",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_resist_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_berserker + json/item-cards.json#upgrade_berserker",
+    "tag": "file"
+  },
+  {
+    "id": "item:swift_striker",
+    "type": "item",
+    "name": "Swift Striker",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "fire_rate_pct": 20,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_blitz_bullets + json/item-cards.json#upgrade_blitz_bullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:blood_tribute",
+    "type": "item",
+    "name": "Blood Tribute",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCastToggle",
+      "cooldown_s": null,
+      "debuff_resist_pct": 8,
+      "spirit_resist_pct": 8,
+      "out_of_combat_regen_per_s": 4
+    },
+    "src": "json/item-data.json#upgrade_blood_tribute + json/item-cards.json#upgrade_blood_tribute",
+    "tag": "file"
+  },
+  {
+    "id": "item:boundless_spirit",
+    "type": "item",
+    "name": "Boundless Spirit",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_power_pct": 15,
+      "spirit_power": 30,
+      "bonus_health": 75,
+      "out_of_combat_regen_per_s": 4
+    },
+    "src": "json/item-data.json#upgrade_boundless_spirit + json/item-cards.json#upgrade_boundless_spirit",
+    "tag": "file"
+  },
+  {
+    "id": "item:lifestrike",
+    "type": "item",
+    "name": "Lifestrike",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 4,
+      "melee_damage_pct": 16,
+      "bonus_health": 125
+    },
+    "src": "json/item-data.json#upgrade_boxing_glove + json/item-cards.json#upgrade_boxing_glove",
+    "tag": "file"
+  },
+  {
+    "id": "item:hunter_s_aura",
+    "type": "item",
+    "name": "Hunter's Aura",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 100,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_bullet_armor_reduction_aura + json/item-cards.json#upgrade_bullet_armor_reduction_aura",
+    "tag": "file"
+  },
+  {
+    "id": "item:bullet_resist_shredder",
+    "type": "item",
+    "name": "Bullet Resist Shredder",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_resist_pct": 9,
+      "weapon_damage_pct": 9
+    },
+    "src": "json/item-data.json#upgrade_bullet_resist_shredder + json/item-cards.json#upgrade_bullet_resist_shredder",
+    "tag": "file"
+  },
+  {
+    "id": "item:ballistic_enchantment",
+    "type": "item",
+    "name": "Ballistic Enchantment",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "imbue": true
+    },
+    "src": "json/item-data.json#upgrade_bulletshredimbue + json/item-cards.json#upgrade_bulletshredimbue",
+    "tag": "file"
+  },
+  {
+    "id": "item:burst_fire",
+    "type": "item",
+    "name": "Burst Fire",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 9,
+      "slide_distance_pct": 50,
+      "fire_rate_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_burst_fire + json/item-cards.json#upgrade_burst_fire",
+    "tag": "file"
+  },
+  {
+    "id": "item:capacitor",
+    "type": "item",
+    "name": "Capacitor",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 40,
+      "fire_rate_pct": 5,
+      "passive_cooldown_s": 0.2
+    },
+    "src": "json/item-data.json#upgrade_capacitor + json/item-cards.json#upgrade_capacitor",
+    "tag": "file"
+  },
+  {
+    "id": "item:enduring_speed",
+    "type": "item",
+    "name": "Enduring Speed",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "move_speed_mps": 2.0,
+      "out_of_combat_regen_per_s": 2
+    },
+    "src": "json/item-data.json#upgrade_cardio_calibrator + json/item-cards.json#upgrade_cardio_calibrator",
+    "tag": "file"
+  },
+  {
+    "id": "item:tesla_bullets",
+    "type": "item",
+    "name": "Tesla Bullets",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 0.2
+    },
+    "src": "json/item-data.json#upgrade_chain_lightning + json/item-cards.json#upgrade_chain_lightning",
+    "tag": "file"
+  },
+  {
+    "id": "item:cheat_death",
+    "type": "item",
+    "name": "Cheat Death",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 105.0,
+      "bonus_health": 200,
+      "bullet_resist_pct": 15
+    },
+    "src": "json/item-data.json#upgrade_cheat_death + json/item-cards.json#upgrade_cheat_death",
+    "tag": "file"
+  },
+  {
+    "id": "item:fortitude",
+    "type": "item",
+    "name": "Fortitude",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 375
+    },
+    "src": "json/item-data.json#upgrade_chonky + json/item-cards.json#upgrade_chonky",
+    "tag": "file"
+  },
+  {
+    "id": "item:extended_magazine",
+    "type": "item",
+    "name": "Extended Magazine",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "max_ammo_pct": 30,
+      "weapon_damage_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_clip_size + json/item-cards.json#upgrade_clip_size",
+    "tag": "file"
+  },
+  {
+    "id": "item:shadow_weave",
+    "type": "item",
+    "name": "Shadow Weave",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 37.0,
+      "out_of_combat_regen_per_s": 5,
+      "sprint_speed_mps": 2.0
+    },
+    "src": "json/item-data.json#upgrade_cloaking_device_active + json/item-cards.json#upgrade_cloaking_device_active",
+    "tag": "file"
+  },
+  {
+    "id": "item:point_blank",
+    "type": "item",
+    "name": "Point Blank",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 75,
+      "melee_resist_pct": 30
+    },
+    "src": "json/item-data.json#upgrade_close_quarter_combat + json/item-cards.json#upgrade_close_quarter_combat",
+    "tag": "file"
+  },
+  {
+    "id": "item:close_quarters",
+    "type": "item",
+    "name": "Close Quarters",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "melee_resist_pct": 20
+    },
+    "src": "json/item-data.json#upgrade_close_range + json/item-cards.json#upgrade_close_range",
+    "tag": "file"
+  },
+  {
+    "id": "item:cold_front",
+    "type": "item",
+    "name": "Cold Front",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "InstantCast",
+      "cooldown_s": 25.0,
+      "spirit_resist_pct": 6
+    },
+    "src": "json/item-data.json#upgrade_cold_front + json/item-cards.json#upgrade_cold_front",
+    "tag": "file"
+  },
+  {
+    "id": "item:colossus",
+    "type": "item",
+    "name": "Colossus",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 37.0,
+      "base_health_pct": 25,
+      "weapon_damage_pct": 15
+    },
+    "src": "json/item-data.json#upgrade_colossus + json/item-cards.json#upgrade_colossus",
+    "tag": "file"
+  },
+  {
+    "id": "item:slowing_hex",
+    "type": "item",
+    "name": "Slowing Hex",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Press",
+      "cooldown_s": 29,
+      "range_m": 25.0,
+      "sprint_speed_mps": 0.5
+    },
+    "src": "json/item-data.json#upgrade_containment + json/item-cards.json#upgrade_containment",
+    "tag": "file"
+  },
+  {
+    "id": "item:superior_cooldown",
+    "type": "item",
+    "name": "Superior Cooldown",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "out_of_combat_regen_per_s": 4
+    },
+    "src": "json/item-data.json#upgrade_cooldown_reduction + json/item-cards.json#upgrade_cooldown_reduction",
+    "tag": "file"
+  },
+  {
+    "id": "item:counterspell",
+    "type": "item",
+    "name": "Counterspell",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 23.0,
+      "bonus_health": 50,
+      "spirit_power": 5
+    },
+    "src": "json/item-data.json#upgrade_counterspell + json/item-cards.json#upgrade_counterspell",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_shot",
+    "type": "item",
+    "name": "Mystic Shot",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 8,
+      "spirit_power": 7
+    },
+    "src": "json/item-data.json#upgrade_crackshot + json/item-cards.json#upgrade_crackshot",
+    "tag": "file"
+  },
+  {
+    "id": "item:lucky_shot",
+    "type": "item",
+    "name": "Lucky Shot",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "max_ammo_pct": 30
+    },
+    "src": "json/item-data.json#upgrade_critshot + json/item-cards.json#upgrade_critshot",
+    "tag": "file"
+  },
+  {
+    "id": "item:crushing_fists",
+    "type": "item",
+    "name": "Crushing Fists",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 5,
+      "heavy_melee_distance_pct": 60,
+      "melee_damage_pct": 22,
+      "bullet_resist_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_crushing_fists + json/item-cards.json#upgrade_crushing_fists",
+    "tag": "file"
+  },
+  {
+    "id": "item:leech",
+    "type": "item",
+    "name": "Leech",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_lifesteal_pct": 30,
+      "bullet_lifesteal_pct": 30,
+      "bonus_health": 180,
+      "weapon_damage_pct": 12,
+      "spirit_power": 12
+    },
+    "src": "json/item-data.json#upgrade_damage_recycler + json/item-cards.json#upgrade_damage_recycler",
+    "tag": "file"
+  },
+  {
+    "id": "item:debuff_reducer",
+    "type": "item",
+    "name": "Debuff Reducer",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 90
+    },
+    "src": "json/item-data.json#upgrade_debuff_reducer + json/item-cards.json#upgrade_debuff_reducer",
+    "tag": "file"
+  },
+  {
+    "id": "item:plated_armor",
+    "type": "item",
+    "name": "Plated Armor",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 1,
+      "bonus_health": 130
+    },
+    "src": "json/item-data.json#upgrade_deflecting_armor + json/item-cards.json#upgrade_deflecting_armor",
+    "tag": "file"
+  },
+  {
+    "id": "item:scourge",
+    "type": "item",
+    "name": "Scourge",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Press",
+      "cooldown_s": 35.0,
+      "range_m": 35.0,
+      "bonus_health": 100
+    },
+    "src": "json/item-data.json#upgrade_discord + json/item-cards.json#upgrade_discord",
+    "tag": "file"
+  },
+  {
+    "id": "item:divine_barrier",
+    "type": "item",
+    "name": "Divine Barrier",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Press",
+      "cooldown_s": 55,
+      "range_m": 40.0,
+      "ability_range_pct": 10,
+      "out_of_combat_regen_per_s": 1.5
+    },
+    "src": "json/item-data.json#upgrade_divine_barrier + json/item-cards.json#upgrade_divine_barrier",
+    "tag": "file"
+  },
+  {
+    "id": "item:diviner_s_kevlar",
+    "type": "item",
+    "name": "Diviner's Kevlar",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 40.0,
+      "ability_duration_pct": 15,
+      "ultimate_cooldown_reduction_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_diviners_kevlar + json/item-cards.json#upgrade_diviners_kevlar",
+    "tag": "file"
+  },
+  {
+    "id": "item:heroic_aura",
+    "type": "item",
+    "name": "Heroic Aura",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 22.0,
+      "sprint_speed_mps": 1.5
+    },
+    "src": "json/item-data.json#upgrade_dps_aura + json/item-cards.json#upgrade_dps_aura",
+    "tag": "file"
+  },
+  {
+    "id": "item:spellslinger",
+    "type": "item",
+    "name": "Spellslinger",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "ability_cooldown_reduction_pct": 5
+    },
+    "src": "json/item-data.json#upgrade_enchanted_holsters + json/item-cards.json#upgrade_enchanted_holsters",
+    "tag": "file"
+  },
+  {
+    "id": "item:extra_regen",
+    "type": "item",
+    "name": "Extra Regen",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "health_regen_per_s": 2.5,
+      "out_of_combat_regen_per_s": 1.5
+    },
+    "src": "json/item-data.json#upgrade_endurance + json/item-cards.json#upgrade_endurance",
+    "tag": "file"
+  },
+  {
+    "id": "item:escalating_exposure",
+    "type": "item",
+    "name": "Escalating Exposure",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 0.7,
+      "spirit_resist_pct": 17
+    },
+    "src": "json/item-data.json#upgrade_escalating_exposure + json/item-cards.json#upgrade_escalating_exposure",
+    "tag": "file"
+  },
+  {
+    "id": "item:mercurial_magnum",
+    "type": "item",
+    "name": "Mercurial Magnum",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 15,
+      "imbue": true,
+      "max_ammo_pct": 20,
+      "spirit_power": 7
+    },
+    "src": "json/item-data.json#upgrade_ethereal_bullets + json/item-cards.json#upgrade_ethereal_bullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:express_shot",
+    "type": "item",
+    "name": "Express Shot",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 8,
+      "bullet_velocity_pct": 60,
+      "weapon_damage_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_express_shot + json/item-cards.json#upgrade_express_shot",
+    "tag": "file"
+  },
+  {
+    "id": "item:extra_charge",
+    "type": "item",
+    "name": "Extra Charge",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_ability_charges": 1,
+      "bonus_spirit_power_for_charged_abilities": 7
+    },
+    "src": "json/item-data.json#upgrade_extra_charge + json/item-cards.json#upgrade_extra_charge",
+    "tag": "file"
+  },
+  {
+    "id": "item:frenzy",
+    "type": "item",
+    "name": "Frenzy",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 16,
+      "bonus_health": 160,
+      "fire_rate_pct": 15,
+      "bullet_lifesteal_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_fervor + json/item-cards.json#upgrade_fervor",
+    "tag": "file"
+  },
+  {
+    "id": "item:fleetfoot",
+    "type": "item",
+    "name": "Fleetfoot",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "InstantCast",
+      "cooldown_s": 16.0,
+      "weapon_damage_pct": 6,
+      "slide_distance_pct": 35,
+      "bullet_resist_pct": 6
+    },
+    "src": "json/item-data.json#upgrade_fleetfoot_boots + json/item-cards.json#upgrade_fleetfoot_boots",
+    "tag": "file"
+  },
+  {
+    "id": "item:focus_lens",
+    "type": "item",
+    "name": "Focus Lens",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Press",
+      "cooldown_s": 40,
+      "range_m": 25.0,
+      "fire_rate_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_focus_lens + json/item-cards.json#upgrade_focus_lens",
+    "tag": "file"
+  },
+  {
+    "id": "item:fury_trance",
+    "type": "item",
+    "name": "Fury Trance",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 18.0,
+      "bullet_lifesteal_pct": 15,
+      "bonus_health": 100,
+      "weapon_damage_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_fury_trance + json/item-cards.json#upgrade_fury_trance",
+    "tag": "file"
+  },
+  {
+    "id": "item:glass_cannon",
+    "type": "item",
+    "name": "Glass Cannon",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "weapon_damage_pct": 85,
+      "max_health_pct": -13
+    },
+    "src": "json/item-data.json#upgrade_glass_cannon + json/item-cards.json#upgrade_glass_cannon",
+    "tag": "file"
+  },
+  {
+    "id": "item:cursed_relic",
+    "type": "item",
+    "name": "Cursed Relic",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Press",
+      "cooldown_s": 55.0,
+      "range_m": 20.0
+    },
+    "src": "json/item-data.json#upgrade_glitch + json/item-cards.json#upgrade_glitch",
+    "tag": "file"
+  },
+  {
+    "id": "item:golden_goose_egg",
+    "type": "item",
+    "name": "Golden Goose Egg",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "InstantCast",
+      "cooldown_s": null,
+      "damage_penalty_pct": -12,
+      "sprint_speed_mps": 1.0,
+      "out_of_combat_regen_per_s": 1
+    },
+    "src": "json/item-data.json#upgrade_goose_egg + json/item-cards.json#upgrade_goose_egg",
+    "tag": "file"
+  },
+  {
+    "id": "item:disarming_hex",
+    "type": "item",
+    "name": "Disarming Hex",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Press",
+      "cooldown_s": 16.0,
+      "range_m": 32.0,
+      "bonus_health": 75,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_greater_withering_whip + json/item-cards.json#upgrade_greater_withering_whip",
+    "tag": "file"
+  },
+  {
+    "id": "item:grit",
+    "type": "item",
+    "name": "Grit",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "InstantCast",
+      "cooldown_s": 60,
+      "out_of_combat_regen_per_s": 1.0
+    },
+    "src": "json/item-data.json#upgrade_grit + json/item-cards.json#upgrade_grit",
+    "tag": "file"
+  },
+  {
+    "id": "item:guardian_ward",
+    "type": "item",
+    "name": "Guardian Ward",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Press",
+      "cooldown_s": 60,
+      "range_m": 40.0,
+      "ability_range_pct": 8,
+      "out_of_combat_regen_per_s": 1.5
+    },
+    "src": "json/item-data.json#upgrade_guardian_ward + json/item-cards.json#upgrade_guardian_ward",
+    "tag": "file"
+  },
+  {
+    "id": "item:headhunter",
+    "type": "item",
+    "name": "Headhunter",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 8,
+      "weapon_damage_pct": 5,
+      "bonus_health": 50
+    },
+    "src": "json/item-data.json#upgrade_headhunter + json/item-cards.json#upgrade_headhunter",
+    "tag": "file"
+  },
+  {
+    "id": "item:headshot_booster",
+    "type": "item",
+    "name": "Headshot Booster",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": 9,
+      "bonus_health": 30
+    },
+    "src": "json/item-data.json#upgrade_headshot_booster + json/item-cards.json#upgrade_headshot_booster",
+    "tag": "file"
+  },
+  {
+    "id": "item:weakening_headshot",
+    "type": "item",
+    "name": "Weakening Headshot",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 60
+    },
+    "src": "json/item-data.json#upgrade_headshot_booster2 + json/item-cards.json#upgrade_headshot_booster2",
+    "tag": "file"
+  },
+  {
+    "id": "item:healbane",
+    "type": "item",
+    "name": "Healbane",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_power": 7
+    },
+    "src": "json/item-data.json#upgrade_healbane + json/item-cards.json#upgrade_healbane",
+    "tag": "file"
+  },
+  {
+    "id": "item:healing_tempo",
+    "type": "item",
+    "name": "Healing Tempo",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 1,
+      "outgoing_healing_pct": 25,
+      "spirit_resist_pct": 10,
+      "health_regen_per_s": 6,
+      "out_of_combat_regen_per_s": 4
+    },
+    "src": "json/item-data.json#upgrade_healbuff + json/item-cards.json#upgrade_healbuff",
+    "tag": "file"
+  },
+  {
+    "id": "item:healing_booster",
+    "type": "item",
+    "name": "Healing Booster",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "out_of_combat_regen_per_s": 2
+    },
+    "src": "json/item-data.json#upgrade_healing_booster + json/item-cards.json#upgrade_healing_booster",
+    "tag": "file"
+  },
+  {
+    "id": "item:extra_health",
+    "type": "item",
+    "name": "Extra Health",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 210
+    },
+    "src": "json/item-data.json#upgrade_health + json/item-cards.json#upgrade_health",
+    "tag": "file"
+  },
+  {
+    "id": "item:healing_nova",
+    "type": "item",
+    "name": "Healing Nova",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 60,
+      "ability_range_pct": 5,
+      "spirit_power": 8
+    },
+    "src": "json/item-data.json#upgrade_health_nova + json/item-cards.json#upgrade_health_nova",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_lifesteal",
+    "type": "item",
+    "name": "Spirit Lifesteal",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_lifesteal_pct": 15,
+      "bonus_health": 90,
+      "spirit_power": 8
+    },
+    "src": "json/item-data.json#upgrade_health_stealing_magic + json/item-cards.json#upgrade_health_stealing_magic",
+    "tag": "file"
+  },
+  {
+    "id": "item:healing_rite",
+    "type": "item",
+    "name": "Healing Rite",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Press",
+      "cooldown_s": 70,
+      "range_m": 30.0
+    },
+    "src": "json/item-data.json#upgrade_health_stimpak + json/item-cards.json#upgrade_health_stimpak",
+    "tag": "file"
+  },
+  {
+    "id": "item:high_velocity_rounds",
+    "type": "item",
+    "name": "High-Velocity Rounds",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_velocity_pct": 45,
+      "weapon_damage_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_high_velocity_mag + json/item-cards.json#upgrade_high_velocity_mag",
+    "tag": "file"
+  },
+  {
+    "id": "item:hollow_point",
+    "type": "item",
+    "name": "Hollow Point",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "out_of_combat_regen_per_s": 4.5,
+      "bonus_health": 125
+    },
+    "src": "json/item-data.json#upgrade_hollow_point_rounds + json/item-cards.json#upgrade_hollow_point_rounds",
+    "tag": "file"
+  },
+  {
+    "id": "item:superior_duration",
+    "type": "item",
+    "name": "Superior Duration",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_resist_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_imbued_duration_extender + json/item-cards.json#upgrade_imbued_duration_extender",
+    "tag": "file"
+  },
+  {
+    "id": "item:bullet_resilience",
+    "type": "item",
+    "name": "Bullet Resilience",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_resist_pct": 35,
+      "out_of_combat_regen_per_s": 5
+    },
+    "src": "json/item-data.json#upgrade_improved_bullet_armor + json/item-cards.json#upgrade_improved_bullet_armor",
+    "tag": "file"
+  },
+  {
+    "id": "item:extra_spirit",
+    "type": "item",
+    "name": "Extra Spirit",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_power": 10
+    },
+    "src": "json/item-data.json#upgrade_improved_spirit + json/item-cards.json#upgrade_improved_spirit",
+    "tag": "file"
+  },
+  {
+    "id": "item:extra_stamina",
+    "type": "item",
+    "name": "Extra Stamina",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "stamina": 1,
+      "stamina_recovery_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_improved_stamina + json/item-cards.json#upgrade_improved_stamina",
+    "tag": "file"
+  },
+  {
+    "id": "item:infuser",
+    "type": "item",
+    "name": "Infuser",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 30.0,
+      "spirit_lifesteal_pct": 15,
+      "spirit_resist_pct": 10,
+      "bonus_health": 100,
+      "spirit_power": 8
+    },
+    "src": "json/item-data.json#upgrade_infuser + json/item-cards.json#upgrade_infuser",
+    "tag": "file"
+  },
+  {
+    "id": "item:inhibitor",
+    "type": "item",
+    "name": "Inhibitor",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "weapon_damage_pct": 10,
+      "bonus_health": 150
+    },
+    "src": "json/item-data.json#upgrade_inhibitor + json/item-cards.json#upgrade_inhibitor",
+    "tag": "file"
+  },
+  {
+    "id": "item:intensifying_magazine",
+    "type": "item",
+    "name": "Intensifying Magazine",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "max_ammo_pct": 20
+    },
+    "src": "json/item-data.json#upgrade_intensifying_clip + json/item-cards.json#upgrade_intensifying_clip",
+    "tag": "file"
+  },
+  {
+    "id": "item:juggernaut",
+    "type": "item",
+    "name": "Juggernaut",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "slow_resist_pct": 50,
+      "move_speed_mps": 2.5,
+      "melee_resist_pct": 25,
+      "health_regen_per_s": 15
+    },
+    "src": "json/item-data.json#upgrade_juggernaut + json/item-cards.json#upgrade_juggernaut",
+    "tag": "file"
+  },
+  {
+    "id": "item:kinetic_dash",
+    "type": "item",
+    "name": "Kinetic Dash",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "stamina": 1,
+      "stamina_recovery_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_kinetic_sash + json/item-cards.json#upgrade_kinetic_sash",
+    "tag": "file"
+  },
+  {
+    "id": "item:melee_lifesteal",
+    "type": "item",
+    "name": "Melee Lifesteal",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": 8,
+      "melee_damage_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_lifestrike_gauntlets + json/item-cards.json#upgrade_lifestrike_gauntlets",
+    "tag": "file"
+  },
+  {
+    "id": "item:long_range",
+    "type": "item",
+    "name": "Long Range",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "weapon_fall_off_range_pct": 8,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_long_range + json/item-cards.json#upgrade_long_range",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_burst",
+    "type": "item",
+    "name": "Mystic Burst",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": 14
+    },
+    "src": "json/item-data.json#upgrade_magic_burst + json/item-cards.json#upgrade_magic_burst",
+    "tag": "file"
+  },
+  {
+    "id": "item:magic_carpet",
+    "type": "item",
+    "name": "Magic Carpet",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 32.0,
+      "ability_duration_pct": 15,
+      "bonus_health": 125,
+      "spirit_power": 14,
+      "gravity_scale_pct": -15,
+      "air_control_pct": 25
+    },
+    "src": "json/item-data.json#upgrade_magic_carpet + json/item-cards.json#upgrade_magic_carpet",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_expansion",
+    "type": "item",
+    "name": "Mystic Expansion",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "imbue": true
+    },
+    "src": "json/item-data.json#upgrade_magic_reach + json/item-cards.json#upgrade_magic_reach",
+    "tag": "file"
+  },
+  {
+    "id": "item:enchanter_s_emblem",
+    "type": "item",
+    "name": "Enchanter's Emblem",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_resist_pct": 18,
+      "out_of_combat_regen_per_s": 2
+    },
+    "src": "json/item-data.json#upgrade_magic_shield + json/item-cards.json#upgrade_magic_shield",
+    "tag": "file"
+  },
+  {
+    "id": "item:tankbuster",
+    "type": "item",
+    "name": "Tankbuster",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 14,
+      "bonus_health": 50
+    },
+    "src": "json/item-data.json#upgrade_magic_shock + json/item-cards.json#upgrade_magic_shock",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_slow",
+    "type": "item",
+    "name": "Mystic Slow",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 50,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_magic_slow + json/item-cards.json#upgrade_magic_slow",
+    "tag": "file"
+  },
+  {
+    "id": "item:surge_of_power",
+    "type": "item",
+    "name": "Surge of Power",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 14,
+      "imbue": true
+    },
+    "src": "json/item-data.json#upgrade_magic_storm + json/item-cards.json#upgrade_magic_storm",
+    "tag": "file"
+  },
+  {
+    "id": "item:compress_cooldown",
+    "type": "item",
+    "name": "Compress Cooldown",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "imbue": true
+    },
+    "src": "json/item-data.json#upgrade_magic_tempo + json/item-cards.json#upgrade_magic_tempo",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_vulnerability",
+    "type": "item",
+    "name": "Mystic Vulnerability",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_resist_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_magic_vulnerability + json/item-cards.json#upgrade_magic_vulnerability",
+    "tag": "file"
+  },
+  {
+    "id": "item:restorative_shot",
+    "type": "item",
+    "name": "Restorative Shot",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": 6,
+      "weapon_damage_pct": 6
+    },
+    "src": "json/item-data.json#upgrade_medic_bullets + json/item-cards.json#upgrade_medic_bullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:melee_charge",
+    "type": "item",
+    "name": "Melee Charge",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 5,
+      "heavy_melee_distance_pct": 50,
+      "melee_damage_pct": 10,
+      "bullet_resist_pct": 6
+    },
+    "src": "json/item-data.json#upgrade_melee_charge + json/item-cards.json#upgrade_melee_charge",
+    "tag": "file"
+  },
+  {
+    "id": "item:rebuttal",
+    "type": "item",
+    "name": "Rebuttal",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "parry_cooldown_s": 1.25,
+      "melee_resist_pct": 18,
+      "bonus_health": 75
+    },
+    "src": "json/item-data.json#upgrade_melee_rebuttal + json/item-cards.json#upgrade_melee_rebuttal",
+    "tag": "file"
+  },
+  {
+    "id": "item:metal_skin",
+    "type": "item",
+    "name": "Metal Skin",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 24.0,
+      "bullet_resist_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_metal_skin + json/item-cards.json#upgrade_metal_skin",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_regeneration",
+    "type": "item",
+    "name": "Mystic Regeneration",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 50
+    },
+    "src": "json/item-data.json#upgrade_mystic_regeneration + json/item-cards.json#upgrade_mystic_regeneration",
+    "tag": "file"
+  },
+  {
+    "id": "item:mystic_reverb",
+    "type": "item",
+    "name": "Mystic Reverb",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 6.25,
+      "imbue": true,
+      "spirit_lifesteal_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_mystic_reverb + json/item-cards.json#upgrade_mystic_reverb",
+    "tag": "file"
+  },
+  {
+    "id": "item:monster_rounds",
+    "type": "item",
+    "name": "Monster Rounds",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "out_of_combat_regen_per_s": 1
+    },
+    "src": "json/item-data.json#upgrade_non_player_bonus + json/item-cards.json#upgrade_non_player_bonus",
+    "tag": "file"
+  },
+  {
+    "id": "item:cultist_sacrifice",
+    "type": "item",
+    "name": "Cultist Sacrifice",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Press",
+      "cooldown_s": 270,
+      "range_m": 7.0,
+      "out_of_combat_regen_per_s": 2
+    },
+    "src": "json/item-data.json#upgrade_non_player_bonus_sacrifice + json/item-cards.json#upgrade_non_player_bonus_sacrifice",
+    "tag": "file"
+  },
+  {
+    "id": "item:phantom_strike",
+    "type": "item",
+    "name": "Phantom Strike",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Press",
+      "cooldown_s": 35.0,
+      "range_m": 25.0,
+      "weapon_damage_pct": 15,
+      "spirit_power": 8
+    },
+    "src": "json/item-data.json#upgrade_phantom_strike + json/item-cards.json#upgrade_phantom_strike",
+    "tag": "file"
+  },
+  {
+    "id": "item:opening_rounds",
+    "type": "item",
+    "name": "Opening Rounds",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_velocity_pct": 60,
+      "weapon_damage_pct": 8,
+      "spirit_power": 7
+    },
+    "src": "json/item-data.json#upgrade_pristine_emblem + json/item-cards.json#upgrade_pristine_emblem",
+    "tag": "file"
+  },
+  {
+    "id": "item:silencer",
+    "type": "item",
+    "name": "Silencer",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_resist_pct": 12
+    },
+    "src": "json/item-data.json#upgrade_proc_silence + json/item-cards.json#upgrade_proc_silence",
+    "tag": "file"
+  },
+  {
+    "id": "item:quicksilver_reload",
+    "type": "item",
+    "name": "Quicksilver Reload",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 18,
+      "imbue": true
+    },
+    "src": "json/item-data.json#upgrade_quick_silver + json/item-cards.json#upgrade_quick_silver",
+    "tag": "file"
+  },
+  {
+    "id": "item:rapid_recharge",
+    "type": "item",
+    "name": "Rapid Recharge",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_ability_charges": 2,
+      "faster_time_between_charges_pct": 30,
+      "cooldown_reduction_for_charged_abilities_pct": 14,
+      "bonus_spirit_power_for_charged_abilities": 14
+    },
+    "src": "json/item-data.json#upgrade_rapid_recharge + json/item-cards.json#upgrade_rapid_recharge",
+    "tag": "file"
+  },
+  {
+    "id": "item:rapid_rounds",
+    "type": "item",
+    "name": "Rapid Rounds",
+    "props": {
+      "slot": "weapon",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "fire_rate_pct": 9
+    },
+    "src": "json/item-data.json#upgrade_rapid_rounds + json/item-cards.json#upgrade_rapid_rounds",
+    "tag": "file"
+  },
+  {
+    "id": "item:recharging_rush",
+    "type": "item",
+    "name": "Recharging Rush",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 25,
+      "max_ammo_pct": 20,
+      "weapon_damage_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_rechargingbullets + json/item-cards.json#upgrade_rechargingbullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:dispel_magic",
+    "type": "item",
+    "name": "Dispel Magic",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 52.0,
+      "spirit_resist_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_reduce_debuff_duration + json/item-cards.json#upgrade_reduce_debuff_duration",
+    "tag": "file"
+  },
+  {
+    "id": "item:battle_vest",
+    "type": "item",
+    "name": "Battle Vest",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_resist_pct": 18,
+      "out_of_combat_regen_per_s": 3
+    },
+    "src": "json/item-data.json#upgrade_regenerating_bullet_shield + json/item-cards.json#upgrade_regenerating_bullet_shield",
+    "tag": "file"
+  },
+  {
+    "id": "item:escalating_resilience",
+    "type": "item",
+    "name": "Escalating Resilience",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "max_ammo_pct": 35,
+      "bonus_health": 75,
+      "weapon_damage_pct": 18
+    },
+    "src": "json/item-data.json#upgrade_reinforcing_casings + json/item-cards.json#upgrade_reinforcing_casings",
+    "tag": "file"
+  },
+  {
+    "id": "item:rescue_beam",
+    "type": "item",
+    "name": "Rescue Beam",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Press",
+      "cooldown_s": 60.0,
+      "range_m": 35.0,
+      "sprint_speed_mps": 0.75,
+      "ability_range_pct": 6
+    },
+    "src": "json/item-data.json#upgrade_rescue_beam + json/item-cards.json#upgrade_rescue_beam",
+    "tag": "file"
+  },
+  {
+    "id": "item:radiant_regeneration",
+    "type": "item",
+    "name": "Radiant Regeneration",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 6,
+      "bonus_health": 90
+    },
+    "src": "json/item-data.json#upgrade_resonant_healing + json/item-cards.json#upgrade_resonant_healing",
+    "tag": "file"
+  },
+  {
+    "id": "item:restorative_locket",
+    "type": "item",
+    "name": "Restorative Locket",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "InstantCast",
+      "cooldown_s": 20.0,
+      "range_m": 32.0,
+      "spirit_resist_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_restorative_locket + json/item-cards.json#upgrade_restorative_locket",
+    "tag": "file"
+  },
+  {
+    "id": "item:return_fire",
+    "type": "item",
+    "name": "Return Fire",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "InstantCast",
+      "cooldown_s": 23.0,
+      "bullet_resist_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_return_fire + json/item-cards.json#upgrade_return_fire",
+    "tag": "file"
+  },
+  {
+    "id": "item:ricochet",
+    "type": "item",
+    "name": "Ricochet",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "fire_rate_pct": 18
+    },
+    "src": "json/item-data.json#upgrade_ricochet + json/item-cards.json#upgrade_ricochet",
+    "tag": "file"
+  },
+  {
+    "id": "item:majestic_leap",
+    "type": "item",
+    "name": "Majestic Leap",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 45
+    },
+    "src": "json/item-data.json#upgrade_rocket_booster + json/item-cards.json#upgrade_rocket_booster",
+    "tag": "file"
+  },
+  {
+    "id": "item:decay",
+    "type": "item",
+    "name": "Decay",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Press",
+      "cooldown_s": 30.0,
+      "range_m": 20.0,
+      "spirit_power": 8,
+      "bonus_health": 65
+    },
+    "src": "json/item-data.json#upgrade_rupture + json/item-cards.json#upgrade_rupture",
+    "tag": "file"
+  },
+  {
+    "id": "item:ethereal_shift",
+    "type": "item",
+    "name": "Ethereal Shift",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 37.0
+    },
+    "src": "json/item-data.json#upgrade_self_bubble + json/item-cards.json#upgrade_self_bubble",
+    "tag": "file"
+  },
+  {
+    "id": "item:sharpshooter",
+    "type": "item",
+    "name": "Sharpshooter",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "weapon_fall_off_range_pct": 18,
+      "weapon_zoom_pct": 25,
+      "bullet_velocity_pct": 60,
+      "weapon_damage_pct": 10,
+      "sprint_speed_mps": 1.0,
+      "move_speed_mps": -0.7
+    },
+    "src": "json/item-data.json#upgrade_sharpshooter + json/item-cards.json#upgrade_sharpshooter",
+    "tag": "file"
+  },
+  {
+    "id": "item:siphon_bullets",
+    "type": "item",
+    "name": "Siphon Bullets",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 1.2,
+      "weapon_damage_pct": 15,
+      "bullet_resist_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_siphon_bullets + json/item-cards.json#upgrade_siphon_bullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:slowing_bullets",
+    "type": "item",
+    "name": "Slowing Bullets",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null
+    },
+    "src": "json/item-data.json#upgrade_slowing_bullets + json/item-cards.json#upgrade_slowing_bullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:improved_spirit",
+    "type": "item",
+    "name": "Improved Spirit",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_power": 18,
+      "out_of_combat_regen_per_s": 1.5
+    },
+    "src": "json/item-data.json#upgrade_soaring_spirit + json/item-cards.json#upgrade_soaring_spirit",
+    "tag": "file"
+  },
+  {
+    "id": "item:spellbreaker",
+    "type": "item",
+    "name": "Spellbreaker",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": 9,
+      "spirit_resist_pct": 18,
+      "debuff_resist_pct": 25,
+      "bonus_health": 90
+    },
+    "src": "json/item-data.json#upgrade_spellbreaker + json/item-cards.json#upgrade_spellbreaker",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_rend",
+    "type": "item",
+    "name": "Spirit Rend",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 2,
+      "bonus_health": 75
+    },
+    "src": "json/item-data.json#upgrade_spellslinger_headshots + json/item-cards.json#upgrade_spellslinger_headshots",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_shielding",
+    "type": "item",
+    "name": "Spirit Shielding",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 45,
+      "out_of_combat_regen_per_s": 2.5
+    },
+    "src": "json/item-data.json#upgrade_spirit_bubble + json/item-cards.json#upgrade_spirit_bubble",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_burn",
+    "type": "item",
+    "name": "Spirit Burn",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "ability_range_pct": 6
+    },
+    "src": "json/item-data.json#upgrade_spirit_burn + json/item-cards.json#upgrade_spirit_burn",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_sap",
+    "type": "item",
+    "name": "Spirit Sap",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Press",
+      "cooldown_s": 22,
+      "range_m": 35.0,
+      "bonus_health": 50
+    },
+    "src": "json/item-data.json#upgrade_spirit_sap + json/item-cards.json#upgrade_spirit_sap",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_snatch",
+    "type": "item",
+    "name": "Spirit Snatch",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 6,
+      "melee_damage_pct": 7,
+      "bonus_health": 75
+    },
+    "src": "json/item-data.json#upgrade_spirit_snatch + json/item-cards.json#upgrade_spirit_snatch",
+    "tag": "file"
+  },
+  {
+    "id": "item:split_shot",
+    "type": "item",
+    "name": "Split Shot",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "InstantCast",
+      "cooldown_s": 27
+    },
+    "src": "json/item-data.json#upgrade_split_shot + json/item-cards.json#upgrade_split_shot",
+    "tag": "file"
+  },
+  {
+    "id": "item:sprint_boots",
+    "type": "item",
+    "name": "Sprint Boots",
+    "props": {
+      "slot": "vitality",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "sprint_speed_mps": 2.0,
+      "out_of_combat_regen_per_s": 2
+    },
+    "src": "json/item-data.json#upgrade_sprint_booster + json/item-cards.json#upgrade_sprint_booster",
+    "tag": "file"
+  },
+  {
+    "id": "item:stamina_mastery",
+    "type": "item",
+    "name": "Stamina Mastery",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "stamina": 2,
+      "stamina_recovery_pct": 18,
+      "air_jump_dash_distance_pct": 23
+    },
+    "src": "json/item-data.json#upgrade_superior_stamina + json/item-cards.json#upgrade_superior_stamina",
+    "tag": "file"
+  },
+  {
+    "id": "item:suppressor",
+    "type": "item",
+    "name": "Suppressor",
+    "props": {
+      "slot": "spirit",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_power": 6,
+      "bullet_resist_pct": 8
+    },
+    "src": "json/item-data.json#upgrade_suppressor + json/item-cards.json#upgrade_suppressor",
+    "tag": "file"
+  },
+  {
+    "id": "item:vampiric_burst",
+    "type": "item",
+    "name": "Vampiric Burst",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 30.0,
+      "bullet_lifesteal_pct": 15,
+      "bullet_resist_pct": 10,
+      "bonus_health": 100,
+      "weapon_damage_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_surging_power + json/item-cards.json#upgrade_surging_power",
+    "tag": "file"
+  },
+  {
+    "id": "item:knockdown",
+    "type": "item",
+    "name": "Knockdown",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Press",
+      "cooldown_s": 35.0,
+      "range_m": 45.0,
+      "bonus_health": 75,
+      "ability_range_pct": 5
+    },
+    "src": "json/item-data.json#upgrade_target_stun + json/item-cards.json#upgrade_target_stun",
+    "tag": "file"
+  },
+  {
+    "id": "item:silence_wave",
+    "type": "item",
+    "name": "Silence Wave",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 42.0,
+      "range_m": 40.0,
+      "bonus_health": 90
+    },
+    "src": "json/item-data.json#upgrade_targeted_silence + json/item-cards.json#upgrade_targeted_silence",
+    "tag": "file"
+  },
+  {
+    "id": "item:torment_pulse",
+    "type": "item",
+    "name": "Torment Pulse",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 1.4,
+      "bonus_health": 100,
+      "melee_resist_pct": 22
+    },
+    "src": "json/item-data.json#upgrade_tech_damage_pulse + json/item-cards.json#upgrade_tech_damage_pulse",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_shredder",
+    "type": "item",
+    "name": "Spirit Shredder",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null
+    },
+    "src": "json/item-data.json#upgrade_tech_defense_shredders + json/item-cards.json#upgrade_tech_defense_shredders",
+    "tag": "file"
+  },
+  {
+    "id": "item:spiritual_overflow",
+    "type": "item",
+    "name": "Spiritual Overflow",
+    "props": {
+      "slot": "weapon",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "ability_duration_pct": 13,
+      "spirit_lifesteal_pct": 15,
+      "bonus_health": 90,
+      "spirit_power": 8
+    },
+    "src": "json/item-data.json#upgrade_tech_overflow + json/item-cards.json#upgrade_tech_overflow",
+    "tag": "file"
+  },
+  {
+    "id": "item:spirit_resilience",
+    "type": "item",
+    "name": "Spirit Resilience",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_resist_pct": 30,
+      "out_of_combat_regen_per_s": 3
+    },
+    "src": "json/item-data.json#upgrade_tech_purge + json/item-cards.json#upgrade_tech_purge",
+    "tag": "file"
+  },
+  {
+    "id": "item:greater_expansion",
+    "type": "item",
+    "name": "Greater Expansion",
+    "props": {
+      "slot": "spirit",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "spirit_resist_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_tech_range + json/item-cards.json#upgrade_tech_range",
+    "tag": "file"
+  },
+  {
+    "id": "item:alchemical_fire",
+    "type": "item",
+    "name": "Alchemical Fire",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Press",
+      "cooldown_s": 30.0,
+      "spirit_power": 10
+    },
+    "src": "json/item-data.json#upgrade_thermal_detonator + json/item-cards.json#upgrade_thermal_detonator",
+    "tag": "file"
+  },
+  {
+    "id": "item:titanic_magazine",
+    "type": "item",
+    "name": "Titanic Magazine",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "max_ammo_pct": 100,
+      "weapon_damage_pct": 14
+    },
+    "src": "json/item-data.json#upgrade_titan_round + json/item-cards.json#upgrade_titan_round",
+    "tag": "file"
+  },
+  {
+    "id": "item:toxic_bullets",
+    "type": "item",
+    "name": "Toxic Bullets",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null
+    },
+    "src": "json/item-data.json#upgrade_toxic_bullets + json/item-cards.json#upgrade_toxic_bullets",
+    "tag": "file"
+  },
+  {
+    "id": "item:transcendent_cooldown",
+    "type": "item",
+    "name": "Transcendent Cooldown",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "out_of_combat_regen_per_s": 4
+    },
+    "src": "json/item-data.json#upgrade_transcendent_cooldown + json/item-cards.json#upgrade_transcendent_cooldown",
+    "tag": "file"
+  },
+  {
+    "id": "item:trophy_collector",
+    "type": "item",
+    "name": "Trophy Collector",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "sprint_speed_mps": 2.0,
+      "out_of_combat_regen_per_s": 2
+    },
+    "src": "json/item-data.json#upgrade_trophy_collector + json/item-cards.json#upgrade_trophy_collector",
+    "tag": "file"
+  },
+  {
+    "id": "item:lightning_scroll",
+    "type": "item",
+    "name": "Lightning Scroll",
+    "props": {
+      "slot": "spirit",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bonus_health": 50,
+      "sprint_speed_mps": 0.75
+    },
+    "src": "json/item-data.json#upgrade_ultimate_burst + json/item-cards.json#upgrade_ultimate_burst",
+    "tag": "file"
+  },
+  {
+    "id": "item:unstoppable",
+    "type": "item",
+    "name": "Unstoppable",
+    "props": {
+      "slot": "vitality",
+      "tier": 4,
+      "cost": 6400,
+      "activation": "InstantCast",
+      "cooldown_s": 60.0,
+      "debuff_resist_pct": 25,
+      "bonus_health": 125
+    },
+    "src": "json/item-data.json#upgrade_unstoppable + json/item-cards.json#upgrade_unstoppable",
+    "tag": "file"
+  },
+  {
+    "id": "item:bullet_lifesteal",
+    "type": "item",
+    "name": "Bullet Lifesteal",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "bullet_lifesteal_pct": 15,
+      "bonus_health": 90,
+      "weapon_damage_pct": 10
+    },
+    "src": "json/item-data.json#upgrade_vampire + json/item-cards.json#upgrade_vampire",
+    "tag": "file"
+  },
+  {
+    "id": "item:veil_walker",
+    "type": "item",
+    "name": "Veil Walker",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": 15.0,
+      "bonus_health": 125,
+      "spirit_power": 6
+    },
+    "src": "json/item-data.json#upgrade_veil_walker + json/item-cards.json#upgrade_veil_walker",
+    "tag": "file"
+  },
+  {
+    "id": "item:reactive_barrier",
+    "type": "item",
+    "name": "Reactive Barrier",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 55,
+      "out_of_combat_regen_per_s": 1.0
+    },
+    "src": "json/item-data.json#upgrade_vex_barrier + json/item-cards.json#upgrade_vex_barrier",
+    "tag": "file"
+  },
+  {
+    "id": "item:warp_stone",
+    "type": "item",
+    "name": "Warp Stone",
+    "props": {
+      "slot": "vitality",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "InstantCast",
+      "cooldown_s": 16.0,
+      "range_m": 11.0
+    },
+    "src": "json/item-data.json#upgrade_warp_stone + json/item-cards.json#upgrade_warp_stone",
+    "tag": "file"
+  },
+  {
+    "id": "item:stalker",
+    "type": "item",
+    "name": "Stalker",
+    "props": {
+      "slot": "weapon",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 6,
+      "footstep_sound_distance_pct": -50,
+      "bonus_health": 50
+    },
+    "src": "json/item-data.json#upgrade_weapon_backstabber + json/item-cards.json#upgrade_weapon_backstabber",
+    "tag": "file"
+  },
+  {
+    "id": "item:weapon_shielding",
+    "type": "item",
+    "name": "Weapon Shielding",
+    "props": {
+      "slot": "vitality",
+      "tier": 2,
+      "cost": 1600,
+      "activation": "Passive",
+      "cooldown_s": 35,
+      "out_of_combat_regen_per_s": 2.5
+    },
+    "src": "json/item-data.json#upgrade_weapon_shielding + json/item-cards.json#upgrade_weapon_shielding",
+    "tag": "file"
+  },
+  {
+    "id": "item:weighted_shots",
+    "type": "item",
+    "name": "Weighted Shots",
+    "props": {
+      "slot": "weapon",
+      "tier": 3,
+      "cost": 3200,
+      "activation": "Passive",
+      "cooldown_s": null,
+      "weapon_damage_pct": 30,
+      "debuff_resist_pct": 22,
+      "stamina_recovery_pct": -14,
+      "move_speed_mps": -0.5
+    },
+    "src": "json/item-data.json#upgrade_weighted_shots + json/item-cards.json#upgrade_weighted_shots",
+    "tag": "file"
+  },
+  {
+    "id": "item:rusted_barrel",
+    "type": "item",
+    "name": "Rusted Barrel",
+    "props": {
+      "slot": "spirit",
+      "tier": 1,
+      "cost": 800,
+      "activation": "Press",
+      "cooldown_s": 16.0,
+      "range_m": 32.0,
+      "bonus_health": 60,
+      "sprint_speed_mps": 0.5
+    },
+    "src": "json/item-data.json#upgrade_withering_whip + json/item-cards.json#upgrade_withering_whip",
+    "tag": "file"
+  },
+  {
+    "id": "effect:spirit_lifesteal",
+    "type": "effect",
+    "name": "Spirit lifesteal",
+    "props": {
+      "kind": "buff",
+      "stat": "spirit_lifesteal"
+    },
+    "src": "json/item-cards.json#upgrade_damage_recycler.Info1",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bullet_lifesteal",
+    "type": "effect",
+    "name": "Bullet lifesteal",
+    "props": {
+      "kind": "buff",
+      "stat": "bullet_lifesteal"
+    },
+    "src": "json/item-cards.json#upgrade_damage_recycler.Info1",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:periodic_damage",
+    "type": "effect",
+    "name": "Periodic damage",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#citadel_ability_bull_heal_desc + json/ability-data.json#citadel_ability_bull_heal.DPS + json/ability-data.json#citadel_ability_bull_heal.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:healing",
+    "type": "effect",
+    "name": "Healing",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#citadel_ability_bull_heal_desc + json/ability-data.json#citadel_ability_bull_heal.HealingFactor + json/ability-data.json#citadel_ability_bull_heal.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:pull",
+    "type": "effect",
+    "name": "Pull",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#citadel_ability_bull_charge_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:stun",
+    "type": "effect",
+    "name": "Stun",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#citadel_ability_bull_charge_desc + json/ability-data.json#citadel_ability_bull_charge.StunDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:slow",
+    "type": "effect",
+    "name": "Slow",
+    "props": {
+      "kind": "debuff",
+      "stat": "move_speed"
+    },
+    "src": "localizations/english.json#citadel_ability_bull_charge_t1_desc + json/ability-cards.json#hero_atlas.2.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:melee_lifesteal",
+    "type": "effect",
+    "name": "Melee lifesteal",
+    "props": {
+      "kind": "buff",
+      "stat": "melee_lifesteal"
+    },
+    "src": "json/ability-cards.json#hero_atlas.3.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:unstoppable",
+    "type": "effect",
+    "name": "Unstoppable",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#citadel_ability_bull_leap_t3_desc + json/ability-cards.json#hero_atlas.4.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:fire_rate",
+    "type": "effect",
+    "name": "Fire rate",
+    "props": {
+      "kind": "buff",
+      "stat": "fire_rate"
+    },
+    "src": "localizations/english.json#ability_fencer_throwblade_t1_desc + json/ability-cards.json#hero_fencer.1.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:invulnerability",
+    "type": "effect",
+    "name": "Invulnerability",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#ability_fencer_riposte_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:knockback",
+    "type": "effect",
+    "name": "Knockback",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_fencer_riposte_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:stamina_lock",
+    "type": "effect",
+    "name": "Stamina lock",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_fencer_riposte_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:lifesteal",
+    "type": "effect",
+    "name": "Lifesteal",
+    "props": {
+      "kind": "buff",
+      "stat": "lifesteal"
+    },
+    "src": "localizations/english.json#ability_fencer_riposte_t3_desc + json/ability-cards.json#hero_fencer.2.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bullet_resist",
+    "type": "effect",
+    "name": "Bullet resist",
+    "props": {
+      "kind": "buff",
+      "stat": "bullet_resist"
+    },
+    "src": "localizations/english.json#ability_fencer_lunge_t2_desc + json/ability-cards.json#hero_fencer.3.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:time_stop",
+    "type": "effect",
+    "name": "Time stop",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_fencer_ultimate_desc + json/ability-data.json#ability_fencer_ultimate.TargetModifier + json/ability-data.json#ability_fencer_ultimate.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:disarm",
+    "type": "effect",
+    "name": "Disarm",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "json/ability-data.json#ability_fencer_ultimate.TargetModifier + json/ability-data.json#ability_fencer_ultimate.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:silence",
+    "type": "effect",
+    "name": "Silence",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "json/ability-data.json#ability_fencer_ultimate.TargetModifier + json/ability-data.json#ability_fencer_ultimate.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:movement_silence",
+    "type": "effect",
+    "name": "Movement silence",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "json/ability-data.json#ability_fencer_ultimate.TargetModifier + json/ability-data.json#ability_fencer_ultimate.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:curse",
+    "type": "effect",
+    "name": "Curse",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "json/ability-data.json#ability_fencer_ultimate.TargetModifier + json/ability-data.json#ability_fencer_ultimate.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_power_reduction",
+    "type": "effect",
+    "name": "Spirit power reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "spirit_power"
+    },
+    "src": "localizations/english.json#ability_baba_bubbling_brew_desc + json/ability-data.json#ability_baba_bubbling_brew.TechPowerGain + json/ability-data.json#ability_baba_bubbling_brew.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:move_speed",
+    "type": "effect",
+    "name": "Move speed",
+    "props": {
+      "kind": "buff",
+      "stat": "move_speed"
+    },
+    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.BonusMoveSpeed + json/ability-data.json#ability_baba_bench_run.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:knockup",
+    "type": "effect",
+    "name": "Knockup",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.GroundPoundKnockUpDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:barrier",
+    "type": "effect",
+    "name": "Barrier",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#ability_baba_hexing_brew_desc + json/ability-data.json#ability_baba_hexing_brew.CombatBarrier + json/ability-data.json#ability_baba_hexing_brew.BarrierDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:damage_over_time",
+    "type": "effect",
+    "name": "Damage over time",
+    "props": {
+      "kind": "debuff"
+    },
+    "src": "localizations/english.json#ability_baba_hexing_brew_desc + json/ability-data.json#ability_baba_hexing_brew.DamagePerSecond + json/ability-data.json#ability_baba_hexing_brew.BurnDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_resist_shred",
+    "type": "effect",
+    "name": "Spirit resist shred",
+    "props": {
+      "kind": "debuff",
+      "stat": "spirit_resist"
+    },
+    "src": "localizations/english.json#ability_baba_hexing_brew_desc + json/ability-data.json#ability_baba_hexing_brew.SpiritResistReduction + json/ability-data.json#ability_baba_hexing_brew.BurnDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:hex",
+    "type": "effect",
+    "name": "Hex",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_baba_ultimate_2_desc + json/ability-data.json#ability_baba_ultimate_2.HexDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:fire_rate_slow",
+    "type": "effect",
+    "name": "Fire rate slow",
+    "props": {
+      "kind": "debuff",
+      "stat": "fire_rate"
+    },
+    "src": "localizations/english.json#citadel_ability_uppercut_desc + json/ability-data.json#citadel_ability_uppercut.BonusFireRate + json/ability-data.json#citadel_ability_uppercut.ExplodeDebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:cooldown_reset",
+    "type": "effect",
+    "name": "Cooldown reset",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#citadel_ability_uppercut_t3_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:outgoing_damage_amp",
+    "type": "effect",
+    "name": "Outgoing damage amp",
+    "props": {
+      "kind": "buff",
+      "stat": "damage_dealt"
+    },
+    "src": "localizations/english.json#citadel_ability_hook_t1_desc + json/ability-cards.json#hero_bebop.3.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:damage_amp",
+    "type": "effect",
+    "name": "Damage amp",
+    "props": {
+      "kind": "debuff",
+      "stat": "damage_taken"
+    },
+    "src": "localizations/english.json#ability_punkgoat_blasted_desc + json/ability-data.json#ability_punkgoat_blasted.BulletDamageAmp + json/ability-data.json#ability_punkgoat_blasted.BulletDamageAmpDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:charge_restore",
+    "type": "effect",
+    "name": "Charge restore",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_punkgoat_blasted_t2_desc + json/ability-cards.json#hero_punkgoat.3.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:melee_resist_shred",
+    "type": "effect",
+    "name": "Melee resist shred",
+    "props": {
+      "kind": "debuff",
+      "stat": "melee_resist"
+    },
+    "src": "localizations/english.json#ability_nano_clustergrenade_t2_desc + json/ability-cards.json#hero_nano.1.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:untargetable",
+    "type": "effect",
+    "name": "Untargetable",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#ability_nano_shadow_pulse_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:extra_bounce",
+    "type": "effect",
+    "name": "Extra bounce",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_unicorn_prismaticguard_t3_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_damage_amp",
+    "type": "effect",
+    "name": "Spirit damage amp",
+    "props": {
+      "kind": "buff",
+      "stat": "spirit_damage_dealt"
+    },
+    "src": "localizations/english.json#ability_unicorn_luminousstrike_desc + json/ability-data.json#ability_unicorn_luminousstrike.BuffMaxStacks + json/ability-data.json#ability_unicorn_luminousstrike.MagicIncreasePerStack + json/ability-data.json#ability_unicorn_luminousstrike.BuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:dash_reduction",
+    "type": "effect",
+    "name": "Dash reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "dash_distance"
+    },
+    "src": "localizations/english.json#ability_unicorn_dazzlingorb_desc + json/ability-data.json#ability_unicorn_dazzlingorb.GroundDashReductionPercent + json/ability-data.json#ability_unicorn_dazzlingorb.SlowDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bullet_resist_shred",
+    "type": "effect",
+    "name": "Bullet resist shred",
+    "props": {
+      "kind": "debuff",
+      "stat": "bullet_resist"
+    },
+    "src": "localizations/english.json#ability_deadpack_flamethrower_desc + json/ability-data.json#ability_deadpack_flamethrower.BulletResistReduction + json/ability-data.json#ability_deadpack_flamethrower.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:lift",
+    "type": "effect",
+    "name": "Lift",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_deadpack_ultimate_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bleed",
+    "type": "effect",
+    "name": "Bleed",
+    "props": {
+      "kind": "debuff"
+    },
+    "src": "localizations/english.json#drifter_shadow_mark_desc + json/ability-data.json#drifter_shadow_mark.DotHealthPercent + json/ability-data.json#drifter_shadow_mark.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:healing_reduction",
+    "type": "effect",
+    "name": "Healing reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "incoming_healing"
+    },
+    "src": "localizations/english.json#drifter_shadow_mark_t3_desc + json/ability-cards.json#hero_drifter.2.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:vision_reduction",
+    "type": "effect",
+    "name": "Vision reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "vision"
+    },
+    "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:reveal",
+    "type": "effect",
+    "name": "Reveal",
+    "props": {
+      "kind": "debuff"
+    },
+    "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.RevealDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:root",
+    "type": "effect",
+    "name": "Root",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_necro_zombiewall_desc + json/ability-data.json#ability_necro_zombiewall.ImmobilizeDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:weapon_damage_reduction",
+    "type": "effect",
+    "name": "Weapon damage reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "weapon_damage"
+    },
+    "src": "localizations/english.json#ability_necro_fear_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_damage",
+    "type": "effect",
+    "name": "Spirit damage",
+    "props": {
+      "kind": "event"
+    },
+    "src": "json/ability-cards.json#hero_orion.1.Info1 + localizations/english.json#ability_charged_shot_desc + json/ability-data.json#ability_charged_shot.Damage",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:early_detonation",
+    "type": "effect",
+    "name": "Early detonation",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_immobilize_trap_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:interrupt",
+    "type": "effect",
+    "name": "Interrupt",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_immobilize_trap_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:sleep",
+    "type": "effect",
+    "name": "Sleep",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_sleep_dagger_desc + json/ability-data.json#ability_sleep_dagger.SleepDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:fixation_stacks",
+    "type": "effect",
+    "name": "Fixation stacks",
+    "props": {
+      "kind": "debuff"
+    },
+    "src": "localizations/english.json#ability_sleep_dagger_t2_desc + json/ability-cards.json#hero_haze.1.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:invisibility",
+    "type": "effect",
+    "name": "Invisibility",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#ability_smoke_bomb_desc + json/ability-data.json#ability_smoke_bomb.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bullet_evasion",
+    "type": "effect",
+    "name": "Bullet evasion",
+    "props": {
+      "kind": "buff",
+      "stat": "bullet_evasion"
+    },
+    "src": "json/ability-cards.json#hero_haze.4.Info1 + json/ability-data.json#ability_bullet_flurry.EvasionPercent + json/ability-data.json#ability_bullet_flurry.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bullet_damage",
+    "type": "effect",
+    "name": "Bullet damage",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_bullet_flurry_desc + json/ability-data.json#ability_bullet_flurry.WeaponDamageBonus + json/ability-data.json#ability_bullet_flurry.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_damage_reduction",
+    "type": "effect",
+    "name": "Spirit damage reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "spirit_damage"
+    },
+    "src": "localizations/english.json#ability_afterburn_t2_desc + json/ability-cards.json#hero_inferno.3.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:damage_reduction",
+    "type": "effect",
+    "name": "Damage reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "damage_dealt"
+    },
+    "src": "localizations/english.json#citadel_ability_tengu_airlift_desc + json/ability-data.json#citadel_ability_tengu_airlift.AllyOutgoingDamagePercent",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:stamina_regen_lock",
+    "type": "effect",
+    "name": "Stamina regen lock",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_ice_grenade_t2_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:health_swap",
+    "type": "effect",
+    "name": "Health swap",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_health_swap_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_resist",
+    "type": "effect",
+    "name": "Spirit resist",
+    "props": {
+      "kind": "buff",
+      "stat": "spirit_resist"
+    },
+    "src": "localizations/english.json#ability_health_swap_t3_desc + json/ability-cards.json#hero_ghost.4.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:extra_projectiles",
+    "type": "effect",
+    "name": "Extra projectiles",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_vampirebat_batswarm_desc + json/ability-data.json#ability_vampirebat_batswarm.BonusBatsPerProc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:teleport",
+    "type": "effect",
+    "name": "Teleport",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#mirage_teleport_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:damage_deferral",
+    "type": "effect",
+    "name": "Damage deferral",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#ability_nurse_adrenaline_rush_desc + json/ability-data.json#ability_nurse_adrenaline_rush.DeferredDamagePercent + json/ability-data.json#ability_nurse_adrenaline_rush.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:fear",
+    "type": "effect",
+    "name": "Fear",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_nurse_fear_desc + json/ability-data.json#ability_nurse_fear.DebuffDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:swap",
+    "type": "effect",
+    "name": "Swap",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#citadel_ability_chrono_swap_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:ability_trigger",
+    "type": "effect",
+    "name": "Ability trigger",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_ratking_standard_bearer_slam_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:self_cast_redirect",
+    "type": "effect",
+    "name": "Self cast redirect",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#ability_familiar_attach_desc",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:item_range",
+    "type": "effect",
+    "name": "Item range",
+    "props": {
+      "kind": "buff",
+      "stat": "item_range"
+    },
+    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:item_duration",
+    "type": "effect",
+    "name": "Item duration",
+    "props": {
+      "kind": "buff",
+      "stat": "item_duration"
+    },
+    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:barrier_amp",
+    "type": "effect",
+    "name": "Barrier amp",
+    "props": {
+      "kind": "buff",
+      "stat": "barrier_effectiveness"
+    },
+    "src": "localizations/english.json#ability_familiar_attach_t2_desc + json/ability-cards.json#hero_familiar.2.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:static_charge",
+    "type": "effect",
+    "name": "Static charge",
+    "props": {
+      "kind": "debuff"
+    },
+    "src": "localizations/english.json#citadel_ability_static_charge_desc + json/ability-data.json#citadel_ability_static_charge.ShockDelay",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:ultimate_copy",
+    "type": "effect",
+    "name": "Ultimate copy",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#ability_magician_copyult_desc + json/ability-data.json#ability_magician_copyult.CopiedUltWindow",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:accuracy_reduction",
+    "type": "effect",
+    "name": "Accuracy reduction",
+    "props": {
+      "kind": "debuff",
+      "stat": "accuracy"
+    },
+    "src": "localizations/english.json#ability_doorman_bomb_desc + json/ability-data.json#ability_doorman_bomb.DebuffAccuracy",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:banish",
+    "type": "effect",
+    "name": "Banish",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_doorman_hotel_desc + json/ability-data.json#ability_doorman_hotel.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:tether",
+    "type": "effect",
+    "name": "Tether",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#citadel_ability_hornet_chain_desc + json/ability-data.json#citadel_ability_hornet_chain.ChainDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:bullet_on_hit",
+    "type": "effect",
+    "name": "Bullet on hit",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#citadel_ability_hornet_leap_desc + json/ability-data.json#citadel_ability_hornet_leap.MagicDamagePerBullet + json/ability-data.json#citadel_ability_hornet_leap.AbilityDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:weapon_damage",
+    "type": "effect",
+    "name": "Weapon damage",
+    "props": {
+      "kind": "buff",
+      "stat": "weapon_damage"
+    },
+    "src": "localizations/english.json#citadel_ability_hornet_snipe_desc + json/ability-data.json#citadel_ability_hornet_snipe.WeaponDamageBonusPerKill",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:spirit_power",
+    "type": "effect",
+    "name": "Spirit power",
+    "props": {
+      "kind": "buff",
+      "stat": "spirit_power"
+    },
+    "src": "localizations/english.json#ability_artist_bamboogrove_desc + json/ability-data.json#ability_artist_bamboogrove.TechPower",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:petrify",
+    "type": "effect",
+    "name": "Petrify",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#ability_viper_petrifybola_desc + localizations/english.json#ability_viper_venom_desc + json/ability-data.json#ability_viper_petrifybola.PetrifyDuration",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:stamina_loss",
+    "type": "effect",
+    "name": "Stamina loss",
+    "props": {
+      "kind": "event",
+      "stat": "stamina"
+    },
+    "src": "localizations/english.json#ability_warden_crowd_control_t1_desc + json/ability-cards.json#hero_warden.1.Upgrades",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:death_immunity",
+    "type": "effect",
+    "name": "Death immunity",
+    "props": {
+      "kind": "buff"
+    },
+    "src": "localizations/english.json#upgrade_cheat_death_unkillable_passive + json/item-data.json#upgrade_cheat_death",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:freeze",
+    "type": "effect",
+    "name": "Freeze",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#upgrade_arctic_blast_desc + json/item-data.json#upgrade_arctic_blast",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:item_lock",
+    "type": "effect",
+    "name": "Item lock",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#upgrade_glitch_desc + json/item-data.json#upgrade_glitch",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:max_health_steal",
+    "type": "effect",
+    "name": "Max health steal",
+    "props": {
+      "kind": "debuff",
+      "stat": "max_health"
+    },
+    "src": "localizations/english.json#upgrade_siphon_bullets_desc_passive2 + json/item-data.json#upgrade_siphon_bullets",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:chain_lightning",
+    "type": "effect",
+    "name": "Chain lightning",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#upgrade_chain_lightning_desc + json/item-data.json#upgrade_chain_lightning",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:healing_amp",
+    "type": "effect",
+    "name": "Healing amp",
+    "props": {
+      "kind": "buff",
+      "stat": "healing"
+    },
+    "src": "json/item-data.json#upgrade_healing_booster + json/item-cards.json#upgrade_healing_booster.Info2",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:melee_damage_bonus",
+    "type": "effect",
+    "name": "Melee damage bonus",
+    "props": {
+      "kind": "buff",
+      "stat": "melee_damage"
+    },
+    "src": "localizations/english.json#upgrade_colossus_desc + json/item-data.json#upgrade_colossus",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:ability_duration",
+    "type": "effect",
+    "name": "Ability duration",
+    "props": {
+      "kind": "buff",
+      "stat": "duration"
+    },
+    "src": "localizations/english.json#upgrade_arcane_extension_desc + json/item-data.json#upgrade_arcane_extension",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:cooldown_reduction",
+    "type": "effect",
+    "name": "Cooldown reduction",
+    "props": {
+      "kind": "buff",
+      "stat": "cooldown"
+    },
+    "src": "localizations/english.json#upgrade_magic_tempo_desc + json/item-data.json#upgrade_magic_tempo",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:ability_range",
+    "type": "effect",
+    "name": "Ability range",
+    "props": {
+      "kind": "buff",
+      "stat": "range"
+    },
+    "src": "localizations/english.json#upgrade_magic_reach_desc + json/item-data.json#upgrade_magic_reach",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:ability_radius",
+    "type": "effect",
+    "name": "Ability radius",
+    "props": {
+      "kind": "buff",
+      "stat": "radius"
+    },
+    "src": "localizations/english.json#upgrade_magic_reach_desc + json/item-data.json#upgrade_magic_reach",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:melee_damage",
+    "type": "effect",
+    "name": "Melee damage",
+    "props": {
+      "kind": "event"
+    },
+    "src": "json/item-cards.json#upgrade_close_quarter_combat.Info1",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:chain",
+    "type": "effect",
+    "name": "Chain",
+    "props": {
+      "kind": "crowd_control"
+    },
+    "src": "localizations/english.json#upgrade_upgrade_auto_cleanse_desc + json/item-data.json#upgrade_auto_cleanse",
+    "tag": "inferred"
+  },
+  {
+    "id": "effect:shooting_penalty",
+    "type": "effect",
+    "name": "Shooting penalty",
+    "props": {
+      "kind": "debuff",
+      "stat": "move_speed"
+    },
+    "src": "localizations/english.json#upgrade_fleetfoot_boots_passive_desc + json/item-data.json#upgrade_fleetfoot_boots",
+    "tag": "inferred"
+  }
+]
