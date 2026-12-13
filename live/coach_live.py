@@ -10,8 +10,12 @@ to data/live/session_<match_id>.jsonl. The hub's Live tab (hub/server.py, /api/l
 
 Prompt (coach/snapshot_prompt.md is the template; its prompt block is read at start):
   system  = instructions + rules pages + out/items.md + the opinion layer        (cache breakpoint 1)
-  user    = hero sheets of the heroes on the board (same all match)              (cache breakpoint 2)
-            + the state read (changes every press)
+  user    = hero block (same all match)                                          (cache breakpoint 2)
+              your whole sheet (ontology/heroes/); teammates one line each, with what they give allies;
+              per enemy the compact card from ontology/structured/query.py, damage numbers and upgrade lines,
+              each enemy-facing effect with its shop answers (answers_for_hero), the sheet's damage profile
+            + enemy items in play (structured item cards, de-duplicated, at most 25 lines)
+            + the state read (both change every press)
 The API key is read only from the ANTHROPIC_API_KEY environment variable; it is never printed or written.
 Without it the script says so once and runs as --dry-run. The only network call is to api.anthropic.com.
 
@@ -54,6 +58,7 @@ RULES_PAGES = [  # coach/snapshot_prompt.md "Always" list (healing page always l
     "ontology/mechanics/healing_and_antiheal.md",
 ]
 ITEMS = "out/items.md"
+STRUCTURED = "ontology/structured"
 SITUATIONS = "playbook/situations.md"
 TEMPLATE = "coach/snapshot_prompt.md"
 
@@ -62,7 +67,9 @@ LIVE_ADDENDUM = """LIVE MODE (this overrides the template above where they diffe
   **Can't see**: . Nothing before or after them, no "Working notes". At most 110 words in total.
 - No calculator output is attached; the numbers in the state read (spend, steps, max HP / EHP, souls in hand
   against tier prices) are the arithmetic you have. Item prices and stats are in the item list.
-- The hero sheets in the user message cover the heroes on the board; the one marked (you) is the player's."""
+- The hero block in the user message covers the heroes on the board: the player's whole sheet (marked you),
+  one line per teammate with what it gives allies, and a card per enemy with each effect's shop answers.
+  The enemy items in play (actives and effects on enemies) sit next to the state read."""
 
 
 # ------------------------------------------------------------------ small helpers
@@ -158,127 +165,342 @@ def static_system():
     return "\n\n".join(parts), which
 
 
-def sheet_sections(text):
-    """'## N. Title' sections of a hero sheet (data_tools/build_hero_sheets.py layout) -> {N: body}."""
-    out = {}
-    for m in re.finditer(r"^## (\d+)\. [^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S):
-        out[int(m.group(1))] = m.group(2)
-    return out
-
-
-def abilities_of(sec2):
-    """[(heading, {field: text}, [upgrade lines])] from section 2 ("Abilities")."""
-    out = []
-    for m in re.finditer(r"^### ([^\n]+)\n(.*?)(?=^### |\Z)", sec2, re.M | re.S):
-        fields, ups = {}, []
-        for ln in m.group(2).splitlines():
-            f = re.match(r"- (What it does|Base damage|Numbers) \[\w+\]: (.*)", ln)
-            if f:
-                fields[f.group(1)] = f.group(2).strip()
-            u = re.match(r"- (T[123]): (.*?) \[text\]", ln)
-            if u:
-                ups.append(f"{u.group(1)} {u.group(2).strip()}")
-        out.append((m.group(1).strip(), fields, ups))
-    return out
-
-
 def clip(s, n):
     s = re.sub(r"\s+", " ", s or "").strip()
     return s if len(s) <= n else s[:n - 1].rstrip() + "…"
 
 
-def label_line(text):
-    m = re.search(r"\*\*Label: (\w+)\*\* \(([^)]*)\)", text)
-    return f"damage profile {m.group(1)} ({m.group(2)})" if m else "damage profile not on the sheet"
+# ---- the structured ontology (ontology/structured/query.py, its stable generator interface only)
+_Q = None
 
 
-def effects_digest(sec4):
-    """Section 4 effect bullets, each with the names of its listed answers (the reasons are dropped)."""
-    out, cur, ans = [], None, []
-    for ln in (sec4 or "").splitlines():
-        top = re.match(r"- \*\*([^*]+)\*\*: (.*)", ln)
-        sub = re.match(r"\s+- ([^:]+):", ln)
-        if top:
-            if cur:
-                out.append(cur + (" | answers: " + ", ".join(ans) if ans else ""))
-            what = re.sub(r"\s*\[\w+\]|\s*Note: .*|`[^`]*`", "", top.group(2)).strip(" .")
-            cur, ans = f"  - {top.group(1)}: {clip(what, 90)}", []
-        elif sub and cur:
-            ans.append(sub.group(1).strip())
-    if cur:
-        out.append(cur + (" | answers: " + ", ".join(ans) if ans else ""))
+def structured():
+    global _Q
+    if _Q is None:
+        if PROJECT not in sys.path:
+            sys.path.insert(0, PROJECT)
+        from ontology.structured import query as q
+        q.load(rel(STRUCTURED))
+        _Q = q
+    return _Q
+
+
+def sheet_section(text, words):
+    """Body of the first '## ' section of a hero sheet whose heading contains `words` (by text, not position)."""
+    for m in re.finditer(r"^## ([^\n]*)\n(.*?)(?=^## |\Z)", text, re.M | re.S):
+        if words.lower() in m.group(1).lower():
+            return m.group(2)
+    return ""
+
+
+def md_tables(text):
+    """Markdown tables in text -> [[{header: cell}]]."""
+    out, cur, head = [], None, None
+    for ln in text.splitlines() + [""]:
+        if ln.startswith("|"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            if head is None:
+                head, cur = cells, []
+            elif not all(re.fullmatch(r":?-+:?", c) for c in cells):
+                cur.append(dict(zip(head, cells)))
+        elif head is not None:
+            out.append(cur)
+            head, cur = None, None
     return out
 
 
-def hero_digest(name, text):
-    """Enemy digest: damage profile, each ability in 1-2 lines (what it does, base damage, cooldown, upgrades),
-    and the effects with the answers the mechanics pages list."""
-    S = sheet_sections(text)
-    hp = re.search(r"\| max health \| ([\d,]+) \|", S.get(1, ""))
-    lines = [f"{label_line(S.get(3, ''))}; max health {hp.group(1) if hp else '?'} at level 1"]
-    for head, f, ups in abilities_of(S.get(2, "")):
-        cd = re.search(r"cooldown ([^;]+)", f.get("Numbers", ""))
-        dmg = f.get("Base damage", "")
-        bits = [clip(f.get("What it does"), 170)]
-        if dmg and not dmg.startswith("none"):
-            bits.append("damage: " + clip(dmg, 70))
-        bits.append("cd " + (cd.group(1).strip() if cd else "?"))
-        lines.append(f"- {head}: " + "; ".join(bits))
-        if ups:
-            lines.append("  upgrades: " + clip("; ".join(ups), 160))
-    eff = effects_digest(S.get(4, ""))
-    if eff:
-        lines.append("- effects it applies (answers from ontology/mechanics/removal_and_immunity.md):")
-        lines += eff
+def damage_profile(text):
+    """The sheet's damage-profile label plus the 'mid' row of its two tables (gun vs ability rotation, and what
+    +10 spirit power / +10% weapon damage add). Columns are found by header text."""
+    sec = sheet_section(text, "damage profile")
+    lab = re.search(r"\*\*Label: (\w+)\*\* \(([^)]*)\)", sec)
+    line = f"damage profile {lab.group(1)} ({lab.group(2)})" if lab else "damage profile not on the sheet"
+    mid = [r for t in md_tables(sec) for r in t if r.get("point") == "mid"]
+    a = next((r for r in mid if "gun 10 s" in r), None)
+    b = next((r for r in mid if "+10 SP: rotation" in r), None)
+    if a:
+        line += (f"; at mid ({a.get('souls', '?')} souls, tiers {a.get('tiers', '?')}, no items): gun {a['gun 10 s']} "
+                 f"per 10 s vs ability rotation {a.get('ability rotation', '?')} (rotation share "
+                 f"{a.get('rotation share', '?')}, {a.get('share without ultimate', '?')} without the ult)")
+    if b:
+        line += (f"; +10 spirit power adds {b.get('+10 SP: rotation', '?')} to the rotation, +10% weapon damage "
+                 f"adds {b.get('+10% weapon: gun 10 s', '?')} to the gun")
+    return line
+
+
+CITE = re.compile(r"\s*\[(?:file|text|wiki|calc|inferred)[^\]]*\]")
+DMG_KEY = re.compile(r"Damage|DPS")
+NOT_DMG = re.compile(r"Pct|Percent|Threshold|Radius|Range|Reduction|Resist|Amp|Duration")
+
+
+def ability_extras(full, hero):
+    """From the full hero card: per ability name, the damage numbers with their scaling and the upgrade lines
+    (stat-key parentheses and citations dropped)."""
+    out, cur = {}, None
+    for ln in full.splitlines():
+        ln = CITE.sub("", ln).rstrip()
+        h = re.match(re.escape(hero) + r" (?:\d|ult) / (.+?)(?: · .*)?$", ln)
+        if h:
+            cur = out.setdefault(h.group(1).strip(), {"dmg": [], "up": []})
+            continue
+        if cur is None:
+            continue
+        d = re.match(r"\s+(\w+) \(base ([^)]+)\) scales with (.+?) x ([-\d.]+)$", ln)
+        if d and DMG_KEY.search(d.group(1)) and not NOT_DMG.search(d.group(1)):
+            cur["dmg"].append(f"{d.group(1)} {d.group(2)} (+{d.group(4)} x {d.group(3)})")
+        u = re.match(r"\s+(T\d) upgrade: (.*)$", ln)
+        if u:
+            txt = re.sub(r"\s*\((?:[A-Za-z]+ [-+][^,()]*,? ?)+\)$", "", u.group(2)).replace(" .", ".")
+            cur["up"].append(f"{u.group(1)} {clip(txt, 90)}")
+    return out
+
+
+# Answers that a general rule gives to (nearly) every enemy debuff. Only a grouping for display: each effect's
+# own answer list is checked, and a member it lacks is named ("debuff set minus X").
+DEBUFF_SET = (("Dispel Magic", "removes"), ("Divine Barrier", "removes"), ("Cheat Death", "removes"),
+              ("Counterspell", "blocks"), ("Unstoppable", "blocks"))
+VERBS = ("does_not_block", "does_not_remove", "blocks", "removes", "reduces")
+MODE_TAG = {"confirmed": "", "confirmed (wiki)": "wiki", "by rule": "rule", "inferred": "inferred",
+            "gets through (wiki)": "wiki: gets through", "not removed (wiki)": "wiki: not removed"}
+
+
+def parse_answers(text, hero):
+    """answers_for_hero text -> ({(ability, effect line): [answer dict]}, legend facts)."""
+    out, cur, legend = {}, None, {}
+    for ln in text.splitlines():
+        h = re.match(re.escape(hero) + r" (?:\d|ult) / (.+?) · (.+)$", ln)
+        if h:
+            cur = out.setdefault((h.group(1).strip(), h.group(2).strip()), [])
+            continue
+        a = re.match(r"\s+(.+?) · (.+)$", ln)
+        if not (a and cur is not None):
+            continue
+        mode, rest = a.group(1), a.group(2)
+        if rest.startswith("shorter duration (debuff resist)"):
+            cur.append({"kind": "debuff_resist"})
+            legend["debuff_resist"] = rest.split(":", 1)[1].strip()
+            continue
+        cost = re.search(r"\(holder cost: ([^)]*)\)", rest)
+        rest = re.sub(r"\s*\(holder cost: [^)]*\)", "", rest)
+        note = ""
+        if " — " in rest:
+            rest, note = rest.split(" — ", 1)
+        act = re.search(r"\((active|passive)\)", rest)
+        rest = re.sub(r"\s*\((active|passive)\)", "", rest).strip()
+        m = re.match(r"(.+?) (" + "|".join(VERBS) + r")\b", rest)
+        item, verb = (m.group(1), m.group(2)) if m else (rest, "")
+        ans = {"kind": "item", "item": item, "verb": verb, "mode": mode, "act": act.group(1) if act else "",
+               "cost": bool(cost), "note": note.strip()}
+        if cost and item not in legend:
+            legend.setdefault("costs", {})[item] = cost.group(1)
+        cur.append(ans)
+    return out, legend
+
+
+def render_answers(ans):
+    """One effect's answers in one line: the items outside the debuff set first, then the set (with any member
+    that is confirmed more strongly than by rule, and any member it lacks)."""
+    items = [a for a in ans if a["kind"] == "item"]
+    std = {(i, v) for i, v in DEBUFF_SET}
+    have = {(a["item"], a["verb"]) for a in items}
+    in_set = [p for p in DEBUFF_SET if p in have]
+    use_set = len(in_set) >= 3
+    bits, seen = [], set()
+    contested = {a["item"] for a in items if a["verb"].startswith("does_not")} & \
+                {a["item"] for a in items if not a["verb"].startswith("does_not")}
+    for a in items:
+        key = (a["item"], a["verb"])
+        if key in seen:
+            continue
+        seen.add(key)
+        if use_set and key in std and a["mode"] == "by rule" and not a["note"]:
+            continue
+        if a["item"] in contested and not a["verb"].startswith("does_not"):
+            continue
+        verb = a["verb"].replace("does_not_", "does not ").replace("_", " ")
+        if a["item"] in contested:
+            bits.append(f"{a['item']}: wiki rows disagree (one says it {a['verb'].replace('does_not_', '')}s this, "
+                        f"one says it gets through)")
+            continue
+        tags = [t for t in (a["act"] if not (use_set and key in std) else "", MODE_TAG.get(a["mode"], a["mode"]),
+                            a["note"], "holder cost" if a["cost"] and a["item"] != "Cheat Death" else "") if t]
+        bits.append(f"{a['item']} {verb}" + (f" ({', '.join(tags)})" if tags else ""))
+    if use_set:
+        lacks = [i for i, v in DEBUFF_SET if (i, v) not in have]
+        bits.append("debuff set" + (" minus " + ", ".join(lacks) if lacks else ""))
+    if any(a["kind"] == "debuff_resist" for a in ans):
+        bits.append("debuff resist")
+    return "; ".join(bits) if bits else "no shop answer listed"
+
+
+def enemy_card(q, hero, sheet_text, legend):
+    """Compact structured card + damage numbers + upgrade lines, each enemy-facing effect with its answers."""
+    compact = q.hero_card(hero, compact=True).splitlines()
+    extras = ability_extras(q.hero_card(hero), hero)
+    answers, leg = parse_answers(q.answers_for_hero(hero), hero)
+    for k, v in leg.items():
+        if k == "costs":
+            legend.setdefault("costs", {}).update(v)
+        else:
+            legend[k] = v
+    lines = [compact[0] + (f"; {damage_profile(sheet_text)}" if sheet_text else "")]
+    used, ab = set(), None
+
+    def close(name):
+        ex = extras.get(name or "")
+        if ex and ex["dmg"]:
+            lines.append("  damage: " + "; ".join(ex["dmg"]))
+        if ex and ex["up"]:
+            lines.append("  upgrades: " + "; ".join(ex["up"]))
+
+    for ln in compact[1:]:
+        h = re.match(r"(?:\d|ult) (.+?)(?: \((.*)\))?$", ln)
+        if h and not ln.startswith(" "):
+            close(ab)
+            ab = h.group(1).strip()
+            lines.append(ln)
+            continue
+        eff = ln.strip()
+        key = (ab, eff)
+        if key in answers:
+            used.add(key)
+            lines.append(f"{ln} | answers: {render_answers(answers[key])}")
+        else:
+            lines.append(ln)
+    close(ab)
+    for key, ans in answers.items():          # an answered effect the compact card words differently
+        if key not in used:
+            lines.append(f"  ({key[0]}) {key[1]} | answers: {render_answers(ans)}")
     return "\n".join(lines)
 
 
-def teammate_line(text):
-    S = sheet_sections(text)
-    names = [re.sub(r"^(Ability \d|Ultimate): ", lambda m: "ult " if m.group(1) == "Ultimate" else "", h)
-             for h, _, _ in abilities_of(S.get(2, ""))]
-    lab = re.search(r"\*\*Label: (\w+)\*\*", S.get(3, ""))
-    return f"{lab.group(1) if lab else '?'}; abilities: {', '.join(names)}"
+def legend_text(legend):
+    costs = legend.get("costs", {})
+    cd = costs.get("Cheat Death")
+    out = ["Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade tier),"
+           " damage numbers with their scaling, upgrade lines, and after `| answers:` the shop items that block,"
+           " remove or reduce that effect. No tag = the game text names it; (wiki) = a wiki row names this pair;"
+           " (rule) = only a general rule covers it, a likely but unproven answer; (inferred) = linked through a stat.",
+           "\"debuff set\" = the answers a general rule gives to an enemy debuff: Dispel Magic removes (active, not"
+           " ultimates; it cannot be cast while stunned or asleep), Divine Barrier removes (active, on an ally or"
+           " self), Cheat Death removes (passive, on the death save" + (f"; the holder then takes {cd}" if cd else "")
+           + "), Counterspell blocks (passive), Unstoppable blocks (active). \"minus X\" = X is not an answer here.",
+           ]
+    if legend.get("debuff_resist"):
+        out.append(f"\"debuff resist\" = by rule, debuff resist shortens it: {legend['debuff_resist']}.")
+    return "\n".join(out)
+
+
+def teammate_line(q, hero, sheet_text, table):
+    names = []
+    for ln in q.hero_card(hero, compact=True).splitlines()[1:]:
+        h = re.match(r"(\d|ult) (.+?)(?: \(.*\))?$", ln)
+        if h and not ln.startswith(" "):
+            names.append(("ult " if h.group(1) == "ult" else "") + h.group(2))
+    lab = re.search(r"\*\*Label: (\w+)\*\*", sheet_section(sheet_text, "damage profile"))
+    gives = []
+    for r in table:
+        if r["source"] == hero and "ally" in r["target"]:
+            unit = r["unit"] if r["unit"] in ("%", "") else " " + r["unit"]
+            mag = "" if r["magnitude"] is None else f" {r['magnitude']:g}{unit}"
+            dur = "" if r["duration"] is None else f" {r['duration']:g}s"
+            cond = f" ({r['condition']})" if r["condition"] else ""
+            tier = f"T{r['tier']} " if r["tier"] else ""
+            gives.append(f"{r['ability']} {tier}{r['effect']}{mag}{dur} -> {r['target']}{cond}")
+    line = f"{lab.group(1) if lab else '?'}; abilities: {', '.join(names)}"
+    return line + ("; gives allies: " + "; ".join(gives) if gives else "; gives allies: nothing in the files")
 
 
 def hero_sheets(R):
-    """Per-match hero block: your whole sheet, one line per teammate, a digest per enemy. Sorted, so the block is
-    identical for every press of a match and stays cached."""
+    """Per-match hero block: your whole sheet, one line per teammate (with what it gives allies), a structured
+    card per enemy. Sorted, so the block is identical for every press of a match and stays cached."""
+    q = structured()
+    table = q.effects_table()
     rows = R.get("players") or []
     you = [r for r in rows if r.get("you")]
     ours = sorted({r["hero"].rstrip("?") for r in rows if r["team"] == "ours" and not r.get("you")})
     enemy = sorted({r["hero"].rstrip("?") for r in rows if r["team"] == "enemy"})
     order = [(you[0]["hero"].rstrip("?"), "you")] if you else []
     order += [(h, "teammate") for h in ours] + [(h, "enemy") for h in enemy]
-    full, mates, foes, missing = [], [], [], []
+    full, mates, foes, missing, legend = [], [], [], [], {}
     for h, role in order:
         p = os.path.join(PROJECT, "ontology", "heroes", slug(h) + ".md")
-        if not os.path.exists(p):
-            missing.append(h)
-            continue
-        with open(p, encoding="utf-8") as f:
-            text = f.read()
+        text = ""
+        if os.path.exists(p):
+            with open(p, encoding="utf-8") as f:
+                text = f.read()
         src = f"ontology/heroes/{slug(h)}.md"
-        if role == "you":
-            full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
-        elif role == "teammate":
-            mates.append(f"- {h}: {teammate_line(text)}")
-        else:
-            foes.append(f"=== {h} (enemy), digest of {src} ===\n{hero_digest(h, text)}")
-    parts = full + (["=== Teammates (one line each) ===\n" + "\n".join(mates)] if mates else []) + foes
+        try:
+            if role == "you":
+                if not text:
+                    raise FileNotFoundError(src)
+                full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
+            elif role == "teammate":
+                mates.append(f"- {h}: {teammate_line(q, h, text, table)}")
+            else:
+                foes.append(f"=== {h} (enemy) ===\n{enemy_card(q, h, text, legend)}")
+        except (ValueError, KeyError, FileNotFoundError):
+            missing.append(h)
+    parts = full + (["=== Teammates (one line each; \"gives allies\" from the structured files) ===\n"
+                     + "\n".join(mates)] if mates else [])
+    if foes:
+        parts.append("=== Enemies ===\n" + legend_text(legend))
+    parts += foes
     return "<hero_sheets>\n" + "\n\n".join(parts) + "\n</hero_sheets>", [h for h, _ in order], missing
 
 
+# ---- enemy items in play (uncached: they change during the match)
+ITEM_CAP = 25
+
+
+def enemy_items(q, R):
+    """One compact line per distinct enemy item that has an active or applies an effect to enemies, with its
+    owners. Passive items show only their enemy-facing lines; actives show all. At most ITEM_CAP lines."""
+    owners = {}
+    for e in R.get("enemies") or []:
+        for its in (e.get("items") or {}).values():
+            for n in its:
+                owners.setdefault(n, []).append(e["hero"].rstrip("?"))
+    rows, unknown = [], []
+    for n in sorted(owners):
+        try:
+            card = q.item_card(n, compact=True).splitlines()
+        except (ValueError, KeyError):
+            unknown.append(n)
+            continue
+        head = card[0]
+        active = not re.search(r", passive\b", head)
+        effs = [ln.strip() for ln in card[1:]]
+        hits = [x for x in effs if "→ enemy" in x]
+        if not (active or hits):
+            continue
+        shown = effs if active else hits
+        price = re.search(r"T(\d)", head)
+        rank = (0 if active and hits else 1 if hits else 2, -int(price.group(1)) if price else 0, n)
+        who = "+".join(sorted(set(owners[n])))
+        rows.append((rank, f"- {head} [{who}]: " + ("; ".join(shown) if shown else "no effect lines in the files")))
+    rows.sort()
+    lines = [r for _, r in rows[:ITEM_CAP]]
+    if len(rows) > ITEM_CAP:
+        lines.append(f"- {len(rows) - ITEM_CAP} more not shown")
+    if unknown:
+        lines.append("- not in the structured files: " + ", ".join(unknown))
+    head = ("<enemy_items_in_play source=\"ontology/structured item cards; items with an active or an effect on "
+            "enemies; passive items show only their enemy-facing lines\">")
+    return head + "\n" + "\n".join(lines) + "\n</enemy_items_in_play>"
+
+
 # ------------------------------------------------------------------ the model call (raw HTTPS, urllib)
-def request_body(model, system_text, sheets, state, think, ttl="1h"):
+def request_body(model, system_text, sheets, state, think, ttl="1h", items=""):
     # Both breakpoints get the same TTL (a longer TTL may not follow a shorter one; shared/prompt-caching.md).
     cc = {"type": "ephemeral", "ttl": "1h"} if ttl == "1h" else {"type": "ephemeral"}
+    fresh = (items + "\n\n" if items else "") + f"<state_read>\n{state}\n</state_read>\n\nWrite the message now."
     body = {
         "model": model,
         "system": [{"type": "text", "text": system_text, "cache_control": dict(cc)}],
         "messages": [{"role": "user", "content": [
             {"type": "text", "text": sheets, "cache_control": dict(cc)},
-            {"type": "text", "text": f"<state_read>\n{state}\n</state_read>\n\nWrite the message now."},
+            {"type": "text", "text": fresh},
         ]}],
     }
     if think:
@@ -391,6 +613,7 @@ class Coach:
         self.system_text, self.opinion_section = static_system()
         print(f"static context: {len(self.system_text):,} chars (~{est_tokens(len(self.system_text)):,} tokens), "
               f"opinion section '{self.opinion_section}'", flush=True)
+        structured()                       # the structured ontology, loaded once
         import read_frame as RF            # pillow / numpy / winrt OCR (the existing reader)
         import read_scoreboard as SB
         import read_digits as DG
@@ -468,15 +691,17 @@ class Coach:
         # 3. prompt
         t2 = time.perf_counter()
         sheets, board, missing = hero_sheets(R)
-        body = request_body(self.a.model, self.system_text, sheets, state, self.a.think, self.a.cache_ttl)
+        items = enemy_items(structured(), R)
+        body = request_body(self.a.model, self.system_text, sheets, state, self.a.think, self.a.cache_ttl, items)
         user_state = body["messages"][0]["content"][1]["text"]
         size = {"system_chars": len(self.system_text), "hero_sheets_chars": len(sheets),
-                "state_chars": len(user_state)}
+                "state_chars": len(user_state), "enemy_items_chars": len(items)}
         size.update({"system_tokens_est": est_tokens(size["system_chars"]),
                      "hero_sheets_tokens_est": est_tokens(size["hero_sheets_chars"]),
                      "state_tokens_est": est_tokens(size["state_chars"]),
                      "note": "tokens ~ chars/4; system is cached for the session, hero sheets for the match, "
-                             "the state read is new every press"})
+                             "the enemy items in play and the state read are new every press (state_chars "
+                             "counts both)"})
         size["est_cost_usd"] = press_costs(self.a.model, size, self.a.cache_ttl)
         T["prompt_s"] = round(time.perf_counter() - t2, 3)
         warnings = list(R.get("flags", []))
@@ -495,7 +720,8 @@ class Coach:
             self.publish(dict(base, status="dry_run", message=None, parts={}, usage=None, timings=T))
             print(f"{name} [{clock}] dry run: read {T['read_s']} s, state {T['state_s']} s, prompt "
                   f"{T['prompt_s']} s; system ~{size['system_tokens_est']:,} tok (cached), hero sheets "
-                  f"~{size['hero_sheets_tokens_est']:,} tok (cached per match), state ~{size['state_tokens_est']:,} tok",
+                  f"~{size['hero_sheets_tokens_est']:,} tok (cached per match), enemy items + state "
+                  f"~{size['state_tokens_est']:,} tok (items {size['enemy_items_chars']:,} chars)",
                   flush=True)
             c = size["est_cost_usd"]
             print(f"  est. cost at {self.a.model}, cache TTL {c['ttl']}: first press ${c['first_press']}, within TTL "

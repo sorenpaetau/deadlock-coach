@@ -38,7 +38,8 @@ Sizes are bytes on disk; tokens are about bytes / 4.
 | input | what for | size |
 |---|---|---|
 | the state read (`live/state_read.py READING.json --hero <H> --history <readings dir>`) | the game state | 5-8 KB |
-| enemy hero sheets: only section 2 ("Abilities": the "What it does" line and the Dispel lines) for each enemy | what their kit puts on you, and what removes it | about 0.5 KB each if cut, 10-13 KB each whole |
+| per enemy: the compact card from `ontology/structured/query.py` (`hero_card(compact=True)`: abilities with cooldown, each effect with target, tier, magnitude, duration), damage numbers and upgrade lines from the full card, each enemy-facing effect with its shop answers (`answers_for_hero`, marked game text / wiki / rule / inferred), and the damage-profile line of `ontology/heroes/<hero>.md`; teammates one line each with what they give allies (`effects_table`) | what their kit puts on you, what answers it, and what your team gives you | about 3.5 KB per enemy; the live coach's whole hero block is about 28 KB |
+| enemy items in play: one `item_card(compact=True)` line per distinct enemy item with an active or an effect on enemies (at most 25) | what their items put on you | 0.5-2 KB |
 | `out/items.md`: only the items you can afford now, upgrade targets of items you own, and items named by a matched situation | candidate buys | 5-10 KB if cut; 62 KB whole |
 | the matched sections of `playbook/situations/*.md` (2-4 sections, chosen by state, see below) | opinion, with author counts | 3-6 KB |
 | `macro.md` "Respawn time", "Hero kill bounty", objective timer rows, only when the Play line needs them | timers | 2-4 KB |
