@@ -13,6 +13,9 @@ Safety rules (enforced in allowed()):
     images under data/icons/ (other files there contain other players' names);
   * GET and HEAD only, bound to 127.0.0.1 (``--lan`` binds all interfaces; opt-in, off by default);
   * /api/live reads exactly one file, data/live/latest.json (written by live/coach_live.py).
+
+Graph previews come from ontology/structured/query.py (graph_for), imported once and reloaded when its JSON
+files change; viz/build_data.py is no longer used by the hub.
 """
 import argparse
 import json
@@ -40,6 +43,10 @@ LAYERS = [
     ("rules", "Rules and numbers",
      "How the game works: effects, removal and immunity, healing, channels, economy, damage formulas. Written from "
      "the game files and in-game text, every line tagged with where it came from.", ["ontology/mechanics"]),
+    ("structured", "Structured ontology",
+     "Per-entity effect facts (who applies, removes, blocks or reduces what, with target, magnitude, duration and "
+     "upgrade tier) as entities, relations and rules, rebuilt by build.py from the game files. The graph previews "
+     "and the hero table's effects column are drawn from it.", ["ontology/structured"]),
     ("heroes", "Hero fact sheets",
      "One page per hero: abilities, upgrades and the numbers that matter, from game build 6913.",
      ["ontology/heroes"]),
@@ -232,6 +239,10 @@ def overview():
                        "md_files": md, "lines": lines, "mtime": fmt_time(mt) if mt else None})
     src = parse_sources()
     heroes = hero_list()
+    try:
+        fx, meta, fx_err = sq_hero_effects(), sq_meta(), None
+    except Exception as e:  # the tracker still loads if the structured files are mid-rebuild
+        fx, meta, fx_err = {}, None, f"{type(e).__name__}: {e}"
     rows = []
     for h in heroes:
         names = [h["name"]] + (["Holiday"] if h["name"] == "Holliday" else []) + \
@@ -245,8 +256,23 @@ def overview():
                      "sheet": page(f"ontology/heroes/{h['slug']}.md"),
                      "stats": page(f"stats/heroes/{h['slug']}.md"),
                      "playbook": page(f"playbook/heroes/{h['slug']}.md"),
-                     "sources": len(n_src)})
+                     "sources": len(n_src),
+                     "effects": fx.get(h["name"], {}).get("effects"),
+                     "effects_enemy": fx.get(h["name"], {}).get("enemy")})
     for L in layers:
+        if L["key"] == "structured":
+            if meta:
+                t = meta["entity_types"]
+                L["extra"] = (f"{meta['entities']:,} entities ({t.get('hero', 0)} heroes, {t.get('ability', 0)} "
+                              f"abilities, {t.get('item', 0)} items, {t.get('effect', 0)} effects), "
+                              f"{meta['relations']:,} relations, {meta['rules']} rules. {meta['wiki_rows']} "
+                              f"wiki-confirmed rows ({meta['wiki_relations']} relations, {meta['wiki_confirmed']} "
+                              f"rule confirmations, {meta['wiki_exceptions']} exceptions). Built {meta['built']}.")
+                L["structured"] = meta
+            else:
+                L["extra"] = "Could not read the structured files: " + fx_err
+            L["md_files"] = sorted(L["md_files"], key=lambda p: (not p.endswith("README.md"), p)) + \
+                ["ontology/COMPARISON.md"] * os.path.exists(os.path.join(ROOT, "ontology", "COMPARISON.md"))
         if L["key"] == "playbook":
             L["extra"] = f"{sum(1 for r in rows if r['playbook'])} of {len(rows)} heroes have a playbook page"
         if L["key"] == "heroes":
@@ -272,44 +298,360 @@ def overview():
             "generated": fmt_time(time.time())}
 
 
-# ------------------------------------------------------------------ graph data (reuses viz/build_data.py)
-_graph_lock = threading.Lock()
-_graph_cache = {"key": None, "data": None}
+# ------------------------------------------------------------------ graph data (ontology/structured/query.py)
+# The graph previews are drawn from query.graph_for (the structured files are the source of truth for per-entity
+# effect facts). The module is imported once and reloaded with query.load() when one of its JSON files changes.
+# graph_for's nodes carry only id/type/label, so the side-panel details (props, upgrades, a rule's wiki lists) are
+# read from the same loaded data (query.entities, query.slots, query.rules); nothing is computed differently.
+STRUCT = os.path.join(ROOT, "ontology", "structured")
+STRUCT_FILES = ("entities", "relations", "rules")
+sys.dont_write_bytecode = True  # the hub writes nothing, not even __pycache__ next to query.py
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from ontology.structured import query as SQ  # noqa: E402
+
+_sq_lock = threading.RLock()
+_sq_state = {"key": None, "loaded": None}
+DEFENSE_P = ("blocks", "removes", "reduces")
 
 
-def graph_inputs():
-    files = [os.path.join(ROOT, "viz", "build_data.py"), os.path.join(ROOT, "out", "graph.json"),
-             os.path.join(ROOT, "out", "items.md")]
-    for sub in ("ontology/mechanics", "out/heroes"):
-        d = os.path.join(ROOT, sub)
-        files += [os.path.join(d, f) for f in os.listdir(d)] if os.path.isdir(d) else []
-    return files
+def sq_ready():
+    """Reload the structured files when their modification time changed. Call with _sq_lock held."""
+    key = tuple(os.path.getmtime(os.path.join(STRUCT, n + ".json")) for n in STRUCT_FILES)
+    if _sq_state["key"] != key:
+        SQ.load(STRUCT)
+        _sq_state.update(key=key, loaded=time.time())
+    return SQ
 
 
-def graph_data():
-    """Run viz/build_data.py's extraction (everything above its report section) in memory.
+def sq_meta():
+    """Counts for the tracker card and the graph page footer."""
+    with _sq_lock:
+        sq_ready()
+        wiki_rel = sum(1 for r in SQ.relations if r["tag"] == "wiki")
+        conf = sum(len(r.get("confirmed", [])) for r in SQ.rules)
+        exc = sum(len(r.get("exceptions", [])) for r in SQ.rules)
+        types = Counter(e["type"] for e in SQ.entities.values())
+        built = max(os.path.getmtime(os.path.join(STRUCT, n + ".json")) for n in STRUCT_FILES)
+        return {"entities": len(SQ.entities), "entity_types": dict(types), "relations": len(SQ.relations),
+                "rules": len(SQ.rules), "wiki_relations": wiki_rel, "wiki_confirmed": conf, "wiki_exceptions": exc,
+                "wiki_rows": wiki_rel + conf + exc, "built": fmt_time(built)}
 
-    The script writes viz/index.html at the end; we execute only the part that builds `data`, so nothing on
-    disk changes. Cached until any input file changes."""
-    key = tuple((f, os.path.getmtime(f)) for f in graph_inputs() if os.path.exists(f))
-    with _graph_lock:
-        if _graph_cache["key"] == key:
-            return _graph_cache["data"]
-        path = os.path.join(ROOT, "viz", "build_data.py")
-        src = open(path, encoding="utf-8").read()
-        marker = "# ---------------------------------------------------------------- report"
-        cut = src.find(marker)
-        if cut < 0:
-            raise RuntimeError("viz/build_data.py: report marker not found")
-        ns = {"__file__": path, "__name__": "hub_viz_data"}
-        exec(compile(src[:cut], path, "exec"), ns)
-        data = dict(ns["data"])
-        data["skipped"] = [{"src": s, "reason": r, "row": row} for s, r, row in ns.get("skipped", [])]
-        data["icons"] = icon_map()
-        data["generated"] = fmt_time(time.time())
-        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        _graph_cache.update(key=key, data=body)
-        return body
+
+def sq_hero_effects():
+    """Per hero name: number of `applies` rows of its kit, and how many target enemies (from effects_table)."""
+    with _sq_lock:
+        sq_ready()
+        out = {}
+        for row in SQ.effects_table():
+            if not row["ability"]:
+                continue
+            d = out.setdefault(row["source"], {"effects": 0, "enemy": 0})
+            d["effects"] += 1
+            d["enemy"] += row["target"].startswith("enemy")
+        return out
+
+
+def _ent_label(eid):
+    if eid.startswith("rule:"):
+        return next((f"{r['p']} {SQ._object(r)}" for r in SQ.rules if r["id"] == eid), eid)
+    if eid not in SQ.entities:
+        return eid
+    if eid in SQ.slots:
+        return f"{SQ.entities[SQ.slots[eid]['s']]['name']} · {SQ.entities[eid]['name']}"
+    return SQ.entities[eid]["name"]
+
+
+def _list_entry(entry):
+    d = {k: entry[k] for k in ("o", "at_tier", "note", "scope", "src", "tag") if k in entry}
+    if "o" in entry:
+        d["label"] = _ent_label(entry["o"])
+    if "effect" in entry:
+        d["effect"] = _ent_label(entry["effect"])
+    return d
+
+
+def node_info(eid, icons):
+    """Everything the side panel shows for one node."""
+    if eid.startswith("rule:"):
+        r = next(x for x in SQ.rules if x["id"] == eid)
+        q = r["q"]
+        return {"id": eid, "type": "rule", "label": f"{r['p']} {SQ._object(r)}", "p": r["p"],
+                "holder": r["s"], "holder_label": _ent_label(r["s"]), "scope": q.get("scope", ""),
+                "covers": r["o_class"].get("covers", [r["o_class"]["kind"]]), "except": r["except"],
+                "q": {k: v for k, v in q.items() if k != "scope"}, "tag": r["tag"], "src": r["src"],
+                "confirmed": [_list_entry(e) for e in r.get("confirmed", [])],
+                "exceptions": [_list_entry(e) for e in r.get("exceptions", [])]}
+    e = SQ.entities[eid]
+    d = {"id": eid, "type": e["type"], "label": e["name"], "name": e["name"], "props": e.get("props", {}),
+         "tag": e.get("tag"), "src": e.get("src", "")}
+    if e["type"] == "ability" and eid in SQ.slots:
+        s = SQ.slots[eid]
+        d.update(hero=s["s"], hero_name=SQ.entities[s["s"]]["name"], slot=s["q"].get("slot"),
+                 ultimate=s["q"].get("is_ultimate", False), upgrades=e.get("upgrades", []),
+                 icon=icons["heroes"].get(SQ.entities[s["s"]]["name"]))
+    elif e["type"] == "item":
+        d["icon"] = icons["items"].get(e["name"])
+    elif e["type"] == "hero":
+        d["icon"] = icons["heroes"].get(e["name"])
+        sheet = "ontology/heroes/" + re.sub(r"[^a-z0-9]+", "-", e["name"].lower().replace("&", "")
+                                            .replace("(", "").replace(")", "")).strip("-") + ".md"
+        d["sheet"] = sheet if os.path.exists(os.path.join(ROOT, sheet)) else None
+    return d
+
+
+def _uniq(edges):
+    seen, out = set(), []
+    for e in edges:
+        k = json.dumps(e, sort_keys=True)
+        if k not in seen:
+            seen.add(k)
+            out.append(e)
+    return out
+
+
+def _effect_group(e):
+    """Which side an effect node sits on: applied to enemies, to self/allies, or defended against."""
+    if e["p"] in DEFENSE_P:
+        return "def"
+    return "enemy" if e.get("target", "enemy") == "enemy" else "own"
+
+
+STYLE_RANK = {"file": 0, "text": 1, "wiki": 2, "rule": 3, "inferred": 4}
+
+
+class Band:
+    """One drawn picture: columns of node ids plus merged edges (parallel facts become one line)."""
+
+    def __init__(self, title, heads):
+        self.title, self.heads = title, heads
+        self.cols = [[] for _ in heads]
+        self.where = {}  # node id -> column
+        self.group = {}
+        self.edges = {}  # (s, o, p) -> drawn edge
+        self.base = {}  # drawn id -> ontology id
+
+    def add(self, nid, col, group="", base=None):
+        if nid not in self.where:
+            self.where[nid] = col
+            self.cols[col].append(nid)
+            self.group[nid] = group
+            self.base[nid] = base or nid
+        return nid
+
+    def edge(self, s, o, fact):
+        p = fact["p"]
+        style = "rule" if p == "has_rule" else fact["tag"]
+        k = (s, o, p)
+        d = self.edges.setdefault(k, {"s": s, "o": o, "p": p, "facts": [], "style": style})
+        d["facts"].append(fact)
+        if STYLE_RANK.get(style, 9) < STYLE_RANK.get(d["style"], 9):
+            d["style"] = style
+
+    def out(self):
+        edges = []
+        for d in self.edges.values():
+            tiers = {f["at_tier"] for f in d["facts"] if "at_tier" in f}
+            if d["p"] == "has_rule":  # graph_for's has_rule edge has no tier; the rule's own q.at_tier does
+                r = next((x for x in SQ.rules if x["id"] == d["o"]), None)
+                if r and "at_tier" in r["q"]:
+                    tiers.add(r["q"]["at_tier"])
+                    d["rule_tier"] = r["q"]["at_tier"]
+            tiers = sorted(tiers)
+            d["tiers"] = tiers
+            d["tags"] = sorted({f["tag"] for f in d["facts"]})
+            edges.append(d)
+        return {"title": self.title, "heads": self.heads, "cols": self.cols, "groups": self.group,
+                "base": self.base, "edges": edges}
+
+
+def _slot_key(aid):
+    s = SQ.slots.get(aid, {}).get("q", {})
+    return (1 if s.get("is_ultimate") else 0, str(s.get("slot", "")))
+
+
+def kit_band(selfg, hid, title, heads, with_hero=True, extra=None):
+    """Hero (optional) -> abilities -> effects/rules -> answers, from graph_for("matchup", H, H).
+
+    graph_for("hero") has the kit; the self-matchup adds the shop items that answer the hero's enemy-facing
+    effects (the same answers a real matchup shows). `extra` = (graph, kit ids of the other hero) adds the other
+    side's own abilities that hold a removal/block rule or a direct defense against these effects."""
+    b = Band(title, heads)
+    c0 = 0 if with_hero else -1
+    abil_col, eff_col, ans_col = c0 + 1, c0 + 2, c0 + 3
+    if with_hero:
+        b.add(hid, 0)
+    kit = sorted((e["o"] for e in selfg["edges"] if e["p"] == "has_ability" and e["s"] == hid), key=_slot_key)
+    for aid in kit:
+        b.add(aid, abil_col)
+    kitset = set(kit)
+    drawn = set()
+
+    def draw(e, s, o):
+        b.edge(s, o, e)
+        drawn.add(json.dumps(e, sort_keys=True))
+
+    for e in selfg["edges"]:
+        s, o, p = e["s"], e["o"], e["p"]
+        if p == "has_ability" and s == hid:
+            if with_hero:
+                draw(e, s, o)
+            else:
+                drawn.add(json.dumps(e, sort_keys=True))  # shown by the column heading
+        elif s in kitset and o.startswith("effect:"):
+            g = _effect_group(e)
+            draw(e, s, b.add(f"{o}#{g}", eff_col, g, o))
+        elif s in kitset and o.startswith("rule:"):
+            draw(e, s, b.add(o, eff_col, "rule"))
+        elif s.startswith("item:"):
+            b.add(s, ans_col)
+            if o.startswith("effect:"):
+                g = "enemy" if p in DEFENSE_P else _effect_group(e)
+                draw(e, s, b.add(f"{o}#{g}", eff_col, g, o))
+            elif o.startswith("rule:"):
+                draw(e, s, b.add(o, eff_col, "rule"))
+            elif o in kitset:
+                draw(e, s, o)
+            else:  # e.g. an item relation to an ability outside the kit: still drawn
+                b.add(o, ans_col)
+                draw(e, s, o)
+        elif s in kitset:  # wiki relation from an ability to an item or ability
+            b.add(o, ans_col)
+            draw(e, s, o)
+    if extra:
+        other_g, other_kit = extra
+        for e in other_g["edges"]:
+            s, o, p = e["s"], e["o"], e["p"]
+            if s not in other_kit:
+                continue
+            if p == "has_rule":
+                r = next(x for x in SQ.rules if x["id"] == o)
+                if r["p"] in ("removes", "blocks"):
+                    b.add(s, ans_col)
+                    draw(e, s, b.add(o, eff_col, "rule"))
+            elif p in ("removes", "blocks") and f"{o}#enemy" in b.where:
+                b.add(s, ans_col)
+                draw(e, s, f"{o}#enemy")
+    # wiki confirmations / exceptions between a rule and an ability or item drawn in this band
+    sources = [selfg] + ([extra[0]] if extra else [])
+    for g in sources:
+        for e in g["edges"]:
+            if e["p"] in ("confirmed_on", "exception_for") and e["s"] in b.where and e["o"] in b.where:
+                draw(e, e["s"], e["o"])
+    # answers: own abilities first, then items by name
+    b.cols[ans_col].sort(key=lambda n: (0 if n.startswith("ability:") else 1, _ent_label(n)))
+    return b, drawn
+
+
+def item_band(g, iid):
+    b = Band("", ["Built from / upgrades into", "Item", "Effects, rules and named abilities"])
+    b.add(iid, 1)
+    drawn = set()
+    for e in g["edges"]:
+        s, o, p = e["s"], e["o"], e["p"]
+        if p == "upgrades_into":
+            b.add(s if o == iid else o, 0)
+            b.edge(s, o, e)
+        elif o.startswith("effect:"):
+            grp = _effect_group(e)
+            b.edge(s, b.add(f"{o}#{grp}", 2, grp, o), e)
+        elif o.startswith("rule:"):
+            b.edge(s, b.add(o, 2, "rule"), e)
+        elif e["p"] in ("confirmed_on", "exception_for"):
+            continue  # after the loop, when both ends are placed
+        else:
+            b.add(o, 2, "named")
+            b.edge(s, o, e)
+        drawn.add(json.dumps(e, sort_keys=True))
+    for e in g["edges"]:
+        if e["p"] in ("confirmed_on", "exception_for") and e["s"] in b.where and e["o"] in b.where:
+            b.edge(e["s"], e["o"], e)
+            drawn.add(json.dumps(e, sort_keys=True))
+    return b, drawn
+
+
+def _self_graph(hid):
+    g = SQ.graph_for("matchup", hid, hid)
+    return {"nodes": g["nodes"], "edges": _uniq(g["edges"])}
+
+
+def graph_view(kind, name, opponent=None):
+    """The JSON for one graph preview: bands to draw, node details, and any relation left undrawn."""
+    icons = icon_map()
+    with _sq_lock:
+        sq_ready()
+        if kind == "hero":
+            hid = SQ._find(name, "hero")
+            base = SQ.graph_for("hero", hid)
+            selfg = _self_graph(hid)
+            hname = SQ.entities[hid]["name"]
+            band, drawn = kit_band(selfg, hid, "", ["Hero", "Abilities", "Effects and rules", "Items that answer"])
+            bands, graph = [band], selfg
+            title = f"{hname}: abilities, effects, answers"
+            why = (f"What each of {hname}'s abilities applies (to enemies, or to {hname} and allies), the rules "
+                   f"it carries, and the shop items that block, remove or reduce its enemy-facing effects "
+                   f"(graph_for hero, plus the item answers graph_for gives in a matchup).")
+            extra = {"graph_for_hero": {"nodes": len(base["nodes"]), "edges": len(base["edges"])}}
+        elif kind == "item":
+            iid = SQ._find(name, "item")
+            graph = SQ.graph_for("item", iid)
+            graph = {"nodes": graph["nodes"], "edges": _uniq(graph["edges"])}
+            band, drawn = item_band(graph, iid)
+            bands = [band]
+            iname = SQ.entities[iid]["name"]
+            title = f"{iname}: what it touches"
+            why = (f"What {iname} applies, blocks, removes or reduces, the general rules it carries (one node "
+                   f"each; click a rule for its wiki-confirmed list and exceptions), and what it is built from "
+                   f"or upgrades into.")
+            extra = {}
+        elif kind == "matchup":
+            if opponent is None:
+                name, opponent = (re.split(r"\s+vs\.?\s+", name, flags=re.I) + [""])[:2]
+            a, b = SQ._find(name, "hero"), SQ._find(opponent, "hero")
+            main = SQ.graph_for("matchup", a, b)
+            graph = {"nodes": main["nodes"], "edges": _uniq(main["edges"])}
+            an, bn = SQ.entities[a]["name"], SQ.entities[b]["name"]
+            sa, sb = _self_graph(a), _self_graph(b)
+            kit_a = {e["o"] for e in sa["edges"] if e["p"] == "has_ability" and e["s"] == a}
+            kit_b = {e["o"] for e in sb["edges"] if e["p"] == "has_ability" and e["s"] == b}
+            b1, d1 = kit_band(sa, a, f"{an} brings → {bn} answers with",
+                              [an, f"{an}'s abilities", "Effects and rules", f"{bn}'s answers (own abilities, items)"],
+                              extra=(main, kit_b))
+            b2, d2 = kit_band(sb, b, f"{bn} brings → {an} answers with",
+                              [bn, f"{bn}'s abilities", "Effects and rules", f"{an}'s answers (own abilities, items)"],
+                              extra=(main, kit_a))
+            bands, drawn = [b1, b2], d1 | d2
+            title = f"Matchup: {an} against {bn}"
+            why = ("Each side's abilities, the effects they apply (enemy-facing and on their own side), and what "
+                   "the other side answers them with: its own abilities that remove or block, then shop items.")
+            extra = {}
+        else:
+            raise ValueError("kind must be hero, item or matchup")
+        ids = {n for bd in bands for n in bd.where}
+        nodes = {}
+        for bd in bands:
+            for nid, base_id in bd.base.items():
+                info = dict(node_info(base_id, icons))
+                info["id"], info["base"], info["group"] = nid, base_id, bd.group.get(nid, "")
+                nodes[nid] = info
+        drawn_keys = {json.dumps(e, sort_keys=True) for bd in bands for d in bd.edges.values() for e in d["facts"]}
+        undrawn = [e for e in graph["edges"] if json.dumps(e, sort_keys=True) not in drawn_keys | drawn]
+        out_bands = [bd.out() for bd in bands]
+        return {"kind": kind, "title": title, "why": why, "bands": out_bands, "nodes": nodes,
+                "graph_for": {"nodes": len(graph["nodes"]), "edges": len(graph["edges"]), **extra},
+                "drawn": {"nodes": len(ids), "edges": sum(len(bd["edges"]) for bd in out_bands),
+                          "facts": sum(len(d["facts"]) for bd in out_bands for d in bd["edges"])},
+                "undrawn": undrawn, "meta": sq_meta()}
+
+
+def graph_index():
+    """Picker lists and counts for the graph page."""
+    with _sq_lock:
+        sq_ready()
+        heroes = sorted(e["name"] for e in SQ.entities.values() if e["type"] == "hero")
+        with_rel = {r["s"] for r in SQ.relations if r["p"] != "upgrades_into"} | {r["s"] for r in SQ.rules}
+        items = sorted(e["name"] for eid, e in SQ.entities.items() if e["type"] == "item" and eid in with_rel)
+        return {"heroes": heroes, "items": items, "meta": sq_meta()}
 
 
 # ------------------------------------------------------------------ live coach (live/coach_live.py)
@@ -390,8 +732,16 @@ class Handler(BaseHTTPRequestHandler):
             st = os.stat(full)
             return self.send_json({"path": rel_of(full), "mtime": fmt_time(st.st_mtime),
                                    "text": read_text(rel_of(full))}, head)
+        if path == "/api/graph/index":
+            return self.send_json(graph_index(), head)
         if path == "/api/graph":
-            return self.send_json(graph_data(), head)
+            kind = (q.get("kind") or ["hero"])[0]
+            name = (q.get("name") or q.get("a") or [""])[0]
+            opp = (q.get("b") or [None])[0]
+            try:
+                return self.send_json(graph_view(kind, name, opp), head)
+            except ValueError as e:  # unknown or ambiguous name: say so instead of a 500
+                return self.send(404, str(e), head=head)
         if path == "/api/live":
             return self.send_json(live_latest(), head)
         if path.startswith("/api/"):

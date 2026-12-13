@@ -55,14 +55,15 @@ async function viewTracker() {
         `<span class="muted">no markdown files</span>`}</div>
     </div>`).join("");
   const half = Math.ceil(ov.coverage.length / 2);
-  const covTable = rows => `<table class="grid"><thead><tr><th>Hero</th><th>Fact sheet</th><th>Statistics</th><th>Playbook</th><th>Sources</th></tr></thead><tbody>
+  const covTable = rows => `<table class="grid"><thead><tr><th>Hero</th><th>Fact sheet</th><th>Statistics</th><th>Playbook</th><th>Sources</th><th title="applies rows for the hero's kit in ontology/structured (all targets · on enemies)">Effects</th></tr></thead><tbody>
     ${rows.map(r => {
       const icon = ov.icons.heroes[r.name];
       const cell = (p, cls) => `<td class="c">${p ? `<a href="${readerHref(p)}" title="${esc(p)}"><span class="dot ${cls}"></span></a>` : ""}</td>`;
       return `<tr><td><span class="heroname">${icon ? `<img src="/${esc(icon)}" alt="">` : `<span style="width:26px"></span>`}
           <a href="#/graphs/hero/${encodeURIComponent(r.name)}" title="Graph preview">${esc(r.name)}</a></span></td>
         ${cell(r.sheet, "")}${cell(r.stats, "stats")}${cell(r.playbook, "play")}
-        <td class="c">${r.sources ? r.sources : ""}</td></tr>`;
+        <td class="c">${r.sources ? r.sources : ""}</td>
+        <td class="c">${r.effects ? `<a href="#/graphs/hero/${encodeURIComponent(r.name)}" title="${r.effects} effect rows in ontology/structured, ${r.effects_enemy} on enemies">${r.effects}<small class="muted"> · ${r.effects_enemy}</small></a>` : ""}</td></tr>`;
     }).join("")}</tbody></table>`;
   const nPlay = ov.coverage.filter(r => r.playbook).length;
   $app.innerHTML = `
@@ -73,7 +74,7 @@ async function viewTracker() {
     </div>
     ${sectionTitle("The layers", "computed from the files just now")}
     <div class="cards">${cards}</div>
-    ${sectionTitle("Hero coverage", `${ov.coverage.length} heroes · ${nPlay} with a playbook page · sources = rows in sources_fetched.md naming the hero`)}
+    ${sectionTitle("Hero coverage", `${ov.coverage.length} heroes · ${nPlay} with a playbook page · sources = rows in sources_fetched.md naming the hero · effects = effect rows in ontology/structured (all · on enemies)`)}
     <div class="frame cov-wrap"><div class="two">${covTable(ov.coverage.slice(0, half))}${covTable(ov.coverage.slice(half))}</div></div>
     ${sectionTitle("Recent activity")}
     <div class="two">
@@ -327,210 +328,71 @@ function list(lines, start, base, used) {
 }
 
 /* ====================================================================== graphs */
-let G = null;
-const KIND_COLOR = { applies: "#d9b45b", removes: "#7cc9a6", blocks: "#8fb0c4", resists: "#b69be0", counters: "#e07a5f",
-  has: "#7d6a4c", "does not stop": "#d86a5a", upgrades: "#7d6a4c" };
-const DASH = { file: "", text: "7 4", inferred: "1.5 4" };
-const SLOT_COLOR = { Weapon: "var(--weapon)", Vitality: "var(--vital)", Spirit: "var(--spirit)" };
-const SLOT_HEX = { Weapon: "#e8833a", Vitality: "#74b84f", Spirit: "#a77ee0" };
-const TAG_RANK = { inferred: 0, text: 1, file: 2 };
-const ANSWER = new Set(["removes", "blocks", "reduces"]);
+/* Drawn from ontology/structured via the server (/api/graph, which calls query.graph_for). The server returns
+   bands (columns of node ids + merged edges, each edge carrying its facts) and node details; this code lays them
+   out and draws them. A general rule is one node, never fanned out into effect edges. */
+let GI = null;   // /api/graph/index: picker lists and counts
+let GV = null;   // the graph on screen
+const P_COLOR = { applies: "#d9b45b", removes: "#7cc9a6", blocks: "#8fb0c4", reduces: "#b69be0", has_rule: "#c79be0",
+  confirmed_on: "#6fc3d6", exception_for: "#e07a5f", does_not_block: "#d86a5a", has_ability: "#7d6a4c",
+  upgrades_into: "#7d6a4c", ignores: "#d86a5a", triggered_by: "#a9a08c", not_triggered_by: "#a9a08c", stacks_with: "#a9a08c" };
+const P_LABEL = { applies: "applies", removes: "removes", blocks: "blocks", reduces: "reduces", has_rule: "has rule",
+  confirmed_on: "wiki: confirmed on", exception_for: "wiki: exception", does_not_block: "does not block",
+  has_ability: "has", upgrades_into: "upgrades into", ignores: "ignores", triggered_by: "triggered by",
+  not_triggered_by: "not triggered by", stacks_with: "stacks with" };
+/* how the fact is known -> line style */
+const STYLE = {
+  file: { dash: "", w: 1.6, label: "[file] confirmed from game data" },
+  text: { dash: "7 4", w: 1.6, label: "[text] from in-game item / ability text" },
+  wiki: { dash: "12 3 2 3", w: 1.6, label: "[wiki] wiki-confirmed" },
+  rule: { dash: "4 2", w: 2.8, label: "by rule (holder → its general rule)" },
+  inferred: { dash: "1.5 4", w: 1.6, label: "[inferred] an interpretation" },
+};
+const GROUP = {
+  enemy: { color: "#d9b45b", rx: 3, cap: "on enemies" },
+  own: { color: "#7cc9a6", rx: 14, cap: "on self / allies" },
+  def: { color: "#8fb0c4", rx: 3, cap: "defends its holder against" },
+  rule: { color: "#c79be0", rx: 3, cap: "general rules" },
+  named: { color: "#c8bb9f", rx: 3, cap: "named in a wiki row" },
+};
+const GROUP_ORDER = { enemy: 0, own: 1, def: 2, rule: 3, named: 4, "": 5 };
+const SLOT_HEX = { weapon: "#e8833a", vitality: "#74b84f", spirit: "#a77ee0" };
+const slotCls = s => s ? "slot-" + s[0].toUpperCase() + s.slice(1) : "";
+const tierTxt = t => t ? "T" + t : "base";
 
-async function loadGraph() {
-  if (G) return G;
-  const d = await api("/api/graph");
-  const byId = {}, out = {}, inn = {};
-  d.nodes.forEach(n => byId[n.id] = n);
-  d.rels.forEach(r => { (out[r.s] = out[r.s] || []).push(r); (inn[r.o] = inn[r.o] || []).push(r); });
-  G = { ...d, byId, out, inn };
-  return G;
-}
-function relLabel(r) {
-  if (r.kind === "reduces") return r.o === "eff:healing" && /derived/.test(r.note || "") ? "counters" : "resists";
-  if (r.kind === "has_ability") return "has";
-  if (r.kind === "no_stop") return "does not stop";
-  if (r.kind === "upgrades_into") return "upgrades";
-  return r.kind;
-}
-const heroOf = n => n.type === "ability" ? G.byId[n.hero] : n.type === "hero" ? n : null;
-function heroIcon(name) {
-  const ic = G.icons.heroes;
-  return ic[name] || ic[name.replace(/\s*\(.*\)$/, "")] || null;
-}
-function nodeSpec(id, extra) {
-  const n = G.byId[id];
-  const s = { id, label: n.name, sub: "", color: "#c8bb9f", icon: null, ...extra };
+function nodeSpec(id) {
+  const n = GV.nodes[id], s = { id, label: n.label, sub: "", color: "#c8bb9f", icon: n.icon || null, rx: 3, rule: false, group: n.group || "" };
   if (n.type === "item") {
-    s.color = SLOT_HEX[n.slot] || "#c8bb9f"; s.icon = G.icons.items[n.name];
-    s.sub = s.sub || [n.slot, n.tier ? "T" + n.tier : "", n.cost ? n.cost.toLocaleString() + " souls" : ""].filter(Boolean).join(" · ");
+    const p = n.props || {};
+    s.color = SLOT_HEX[p.slot] || "#c8bb9f";
+    s.sub = [p.slot, p.tier ? "T" + p.tier : "", p.cost ? p.cost.toLocaleString() + " souls" : ""].filter(Boolean).join(" · ");
   } else if (n.type === "ability") {
-    const h = G.byId[n.hero];
-    s.label = n.name; s.color = "#8fb0c4"; s.icon = heroIcon(h.name);
-    s.sub = s.sub || `${h.name} · ${n.slot === "ult" ? "ultimate" : "ability " + n.slot}`;
+    s.color = "#8fb0c4"; s.sub = `${n.hero_name} · ${n.ultimate ? "ultimate" : "ability " + n.slot}`;
   } else if (n.type === "effect") {
-    s.color = "#d9b45b"; s.sub = s.sub || n.group;
+    const g = GROUP[n.group] || GROUP.enemy;
+    s.color = g.color; s.rx = g.rx; s.sub = (n.props || {}).kind ? n.props.kind.replace("_", " ") : "";
+  } else if (n.type === "rule") {
+    s.color = GROUP.rule.color; s.rule = true; s.label = n.label;
+    s.sub = `rule · ${n.confirmed.length} wiki-confirmed` + (n.exceptions.length ? ` · ${n.exceptions.length} exception${n.exceptions.length > 1 ? "s" : ""}` : "");
   } else if (n.type === "hero") {
-    s.color = "#e0a6a0"; s.icon = heroIcon(n.name); s.sub = s.sub || "hero";
+    s.color = "#e0a6a0"; s.sub = "hero";
   }
+  if (s.label.length > 46) { s.title = s.label; s.label = s.label.slice(0, 44) + "…"; }
   return s;
 }
-/* merge parallel relations (e.g. two "applies" rows at different tiers) into one drawn edge */
-function edgeFrom(rels) {
-  const r0 = rels[0];
-  const tag = rels.map(r => r.tag).sort((a, b) => TAG_RANK[b] - TAG_RANK[a])[0];
-  const tiers = [...new Set(rels.map(r => r.tier).filter(Boolean))];
-  const allTiered = rels.every(r => r.tier);
-  const label = relLabel(r0) + (allTiered && tiers.length ? " · " + tiers.join("/") : "");
-  return { s: r0.s, o: r0.o, kind: relLabel(r0), label, tag, rels };
-}
-function groupEdges(rels) {
-  const m = new Map();
-  for (const r of rels) { const k = r.s + "|" + r.o + "|" + relLabel(r); (m.get(k) || m.set(k, []).get(k)).push(r); }
-  return [...m.values()].map(edgeFrom);
-}
-function answerScore(r) { return (r.rule ? 0 : 10) + TAG_RANK[r.tag] * 2 + ({ removes: 3, blocks: 2, reduces: 1 }[r.kind] || 0); }
-
-/* pick a readable subset of "candidate" nodes that connect to target nodes: every target gets its best one or two,
-   then nodes that connect to several targets, up to a total cap */
-function pickCovering(targets, candRels, keyOf, perTarget, cap) {
-  const byCand = new Map();
-  for (const t of targets) for (const r of candRels(t)) {
-    const k = keyOf(r, t);
-    if (!byCand.has(k)) byCand.set(k, { k, score: 0, targets: new Set(), rels: [] });
-    const c = byCand.get(k);
-    if (!c.targets.has(t)) c.score += answerScore(r);
-    c.targets.add(t); c.rels.push(r);
-  }
-  // score sums the facts: an explicit, game-file fact outranks a rule expansion even if the rule covers more targets
-  const cands = [...byCand.values()].sort((a, b) => b.score - a.score || b.targets.size - a.targets.size || a.k.localeCompare(b.k));
-  const chosen = new Set(), perCount = {};
-  for (let round = 0; round < perTarget; round++)
-    for (const t of targets) {
-      if (chosen.size >= cap) break;
-      if ((perCount[t] || 0) > round) continue;
-      const best = cands.filter(c => !chosen.has(c.k) && c.targets.has(t))[0];
-      if (best) { chosen.add(best.k); best.targets.forEach(x => perCount[x] = (perCount[x] || 0) + 1); }
-    }
-  const totals = {};
-  for (const t of targets) totals[t] = cands.filter(c => c.targets.has(t)).length;
-  return { chosen: cands.filter(c => chosen.has(c.k)), totals };
+function edgeLabel(e) {
+  let l = P_LABEL[e.p] || e.p.replace(/_/g, " ");
+  if (e.tiers.length && e.tiers.some(t => t > 0)) l += " · " + e.tiers.map(tierTxt).join("/");
+  if (e.style !== "wiki" && e.tags.includes("wiki")) l += " +wiki";
+  return l;
 }
 
-function relsOk(r, opts) { return opts.rules || !r.rule; }
-
-/* ---- the three graph kinds; each returns {title, why, bands:[{title, cols:[[spec]], edges, heads}]} */
-function heroGraph(heroName, opts) {
-  const hid = "hero:" + heroName, hero = G.byId[hid];
-  if (!hero) return null;
-  const abil = hero.abilities.slice().sort((a, b) => String(G.byId[a].slot).localeCompare(String(G.byId[b].slot)));
-  const abEdges = [], effects = new Set(), applied = new Set();
-  for (const a of abil) {
-    const rels = (G.out[a] || []).filter(r => r.kind !== "has_ability" && relsOk(r, opts));
-    rels.forEach(r => { effects.add(r.o); if (r.kind === "applies") applied.add(r.o); });
-    abEdges.push(...groupEdges(rels));
-  }
-  const targets = [...applied];
-  const { chosen, totals } = pickCovering(targets,
-    t => (G.inn[t] || []).filter(r => ANSWER.has(r.kind) && r.s.startsWith("item:") && relsOk(r, opts)),
-    r => r.s, 3, 14);
-  const ansEdges = groupEdges(chosen.flatMap(c => c.rels));
-  const shown = {};
-  ansEdges.forEach(e => shown[e.o] = (shown[e.o] || new Set()).add(e.s));
-  const effCol = [...effects].map(e => {
-    const more = applied.has(e) ? (totals[e] || 0) - (shown[e] ? shown[e].size : 0) : 0;
-    return nodeSpec(e, applied.has(e) ? { sub: `${totals[e] || 0} items answer it` + (more > 0 ? ` · ${more} not shown` : "") } : {});
-  });
-  return {
-    title: `${heroName}: abilities, effects, answers`,
-    why: `What each of ${heroName}'s abilities applies, and the shop items that remove, block or resist it (up to three per effect, items that answer several effects first).`,
-    bands: [{
-      heads: ["Hero", "Abilities", "Effects", "Items that answer"],
-      cols: [[nodeSpec(hid)], abil.map(a => nodeSpec(a)), effCol, chosen.map(c => nodeSpec(c.k))],
-      edges: [...abil.map(a => ({ s: hid, o: a, kind: "has", label: "has", tag: "file", rels: (G.out[hid] || []).filter(r => r.o === a) })),
-        ...abEdges, ...ansEdges],
-    }],
-  };
-}
-
-function itemGraph(itemName, opts) {
-  const iid = "item:" + itemName, item = G.byId[iid];
-  if (!item) return null;
-  const rels = (G.out[iid] || []).filter(r => r.kind !== "upgrades_into");
-  const edges = groupEdges(rels);
-  const effects = [...new Set(rels.map(r => r.o))];
-  const answered = [...new Set(rels.filter(r => ANSWER.has(r.kind)).map(r => r.o))];
-  // one example ability per answered effect (game-file facts first), each drawn only to the effect it was picked
-  // for, so the picture stays a fan rather than a hairball; the panel lists every ability
-  const chosen = [], chosenSet = new Set(), totals = {};
-  for (const e of answered) {
-    const cand = (G.inn[e] || []).filter(r => r.kind === "applies" && r.s.startsWith("ab:"));
-    totals[e] = new Set(cand.map(r => r.s)).size;
-    cand.sort((a, b) => TAG_RANK[b.tag] - TAG_RANK[a.tag] || G.byId[a.s].hero.localeCompare(G.byId[b.s].hero));
-    const pick = cand.find(r => !chosenSet.has(r.s));
-    if (pick) { chosenSet.add(pick.s); chosen.push({ k: pick.s, rels: cand.filter(r => r.s === pick.s) }); }
-  }
-  const abEdges = groupEdges(chosen.flatMap(c => c.rels));
-  const effCol = effects.map(e => {
-    if (!answered.includes(e)) return nodeSpec(e);
-    const n = totals[e] || 0;
-    return nodeSpec(e, { sub: n ? `${n} hero abilities apply it · 1 shown` : "no hero ability applies it" });
-  });
-  const ups = (G.out[iid] || []).filter(r => r.kind === "upgrades_into").map(r => G.byId[r.o].name);
-  const from = (G.inn[iid] || []).filter(r => r.kind === "upgrades_into").map(r => G.byId[r.s].name);
-  return {
-    title: `${itemName}: what it touches`,
-    why: (PRESET_WHY[itemName] || `What ${itemName} applies, removes, blocks or resists, and an example hero ability for each effect it answers (click an effect for the full list).`) +
-      (from.length ? ` Built from ${from.join(", ")}.` : "") + (ups.length ? ` Upgrades into ${ups.join(", ")}.` : ""),
-    bands: [{
-      heads: ["Item", "Effects", "Example hero ability"],
-      cols: [[nodeSpec(iid)], effCol, chosen.map(c => nodeSpec(c.k))],
-      edges: [...edges, ...abEdges],
-    }],
-  };
-}
-
-function matchBand(A, B, opts) {
-  const ha = G.byId["hero:" + A], hb = G.byId["hero:" + B];
-  const abil = ha.abilities;
-  const relsA = abil.flatMap(a => (G.out[a] || []).filter(r => r.kind === "applies"));
-  const effects = [...new Set(relsA.map(r => r.o))];
-  const bAbil = new Set(hb.abilities);
-  const { chosen, totals } = pickCovering(effects,
-    t => (G.inn[t] || []).filter(r => ANSWER.has(r.kind) && relsOk(r, opts) && (r.s.startsWith("item:") || bAbil.has(r.s))),
-    r => r.s, 3, 14);
-  const ansEdges = groupEdges(chosen.flatMap(c => c.rels));
-  const shown = {};
-  ansEdges.forEach(e => shown[e.o] = (shown[e.o] || new Set()).add(e.s));
-  const answers = chosen.map(c => nodeSpec(c.k)).sort((x, y) => (G.byId[x.id].type === "ability" ? -1 : 0) - (G.byId[y.id].type === "ability" ? -1 : 0));
-  return {
-    title: `${A} brings → ${B} answers with`,
-    heads: [`${A}'s abilities`, "Effects", `${B}'s answers (own abilities and items)`],
-    cols: [abil.map(a => nodeSpec(a)), effects.map(e => {
-      const more = (totals[e] || 0) - (shown[e] ? shown[e].size : 0);
-      return nodeSpec(e, { sub: `${totals[e] || 0} answers` + (more > 0 ? ` · ${more} not shown` : "") });
-    }), answers],
-    edges: [...groupEdges(relsA), ...ansEdges],
-  };
-}
-function matchupGraph(A, B, opts) {
-  if (!G.byId["hero:" + A] || !G.byId["hero:" + B]) return null;
-  return {
-    title: `Matchup: ${A} against ${B}`,
-    why: `The effects each side brings and what the other side can answer them with: its own abilities first, then items (up to three per effect).`,
-    bands: [matchBand(A, B, opts), matchBand(B, A, opts)],
-  };
-}
-
-const PRESET_WHY = {
-  "Dispel Magic": "The removal item: an active cleanse whose list is mostly inferred from a general rule (\"removes debuffs\"), which is why many lines are dotted.",
-  "Healbane": "The cheap anti-heal: applies healing reduction, which counters every hero ability that heals.",
-  "Unstoppable": "The immunity item: suppresses stun, silence, sleep, root and disarm for a few seconds, and the page also records what still gets through.",
-};
 const PRESETS = [
   { label: "Celeste", hash: "hero/Celeste" },
   { label: "Dispel Magic", hash: "item/Dispel Magic" },
-  { label: "Healbane", hash: "item/Healbane" },
-  { label: "Unstoppable", hash: "item/Unstoppable" },
+  { label: "Cheat Death", hash: "item/Cheat Death" },
+  { label: "Warden", hash: "hero/Warden" },
+  { label: "Haze", hash: "hero/Haze" },
   { label: "Celeste vs Haze", hash: "matchup/Celeste/Haze" },
 ];
 
@@ -554,65 +416,84 @@ function layoutBand(band) {
     const ns = (nb[n.id] || []).filter(x => colOf[x] === ci + dir);
     return ns.length ? ns.reduce((a, x) => a + idx[x], 0) / ns.length : idx[n.id];
   };
+  // groups (on enemies / on self / rules ...) stay together; inside a group, order by the neighbours' positions
+  const gsort = (c, b) => c.sort((x, y) => (GROUP_ORDER[x.group] - GROUP_ORDER[y.group]) || (b[x.id] - b[y.id]));
   for (let pass = 0; pass < 3; pass++) {
-    for (let ci = 1; ci < cols.length; ci++) { const b = {}; cols[ci].forEach(n => b[n.id] = bary(n, ci, -1)); cols[ci].sort((x, y) => b[x.id] - b[y.id]); reindex(); }
-    for (let ci = cols.length - 2; ci >= 0; ci--) { if (cols[ci].length < 2) continue; const b = {}; cols[ci].forEach(n => b[n.id] = bary(n, ci, 1)); cols[ci].sort((x, y) => b[x.id] - b[y.id]); reindex(); }
+    for (let ci = 1; ci < cols.length; ci++) { const b = {}; cols[ci].forEach(n => b[n.id] = bary(n, ci, -1)); gsort(cols[ci], b); reindex(); }
+    for (let ci = cols.length - 2; ci >= 0; ci--) { if (cols[ci].length < 2) continue; const b = {}; cols[ci].forEach(n => b[n.id] = bary(n, ci, 1)); gsort(cols[ci], b); reindex(); }
   }
   const F = '14px "Segoe UI", system-ui, sans-serif', FS = '11.5px "Segoe UI", system-ui, sans-serif';
-  const GAP = 112, VG = 12, TOP = 30;
+  const GAP = 124, VG = 12, TOP = 30, CAP = 20;
   let x = 4;
-  const heights = [];
+  const heights = [], caps = [];
   cols.forEach((c, ci) => {
     const headW = band.heads && band.heads[ci] ? textW(band.heads[ci].toUpperCase(), 'bold 12.5px "Segoe UI", sans-serif') * 1.2 + 6 : 0;
-    const w = Math.max(120, headW, ...c.map(n => Math.max(textW(n.label, F), n.sub ? textW(n.sub, FS) : 0) + (n.icon ? 40 : 20)));
-    let y = 0;
-    c.forEach(n => { const h = n.sub ? 44 : 32; pos[n.id] = { x, y, w, h, n }; y += h + VG; });
-    heights.push(y - VG);
+    const w = c.length ? Math.max(120, headW, ...c.map(n => Math.max(textW(n.label, F), n.sub ? textW(n.sub, FS) : 0) + (n.icon ? 40 : 20))) : 60;
+    const multi = new Set(c.map(n => n.group)).size > 1 || c.some(n => n.group === "own" || n.group === "rule");
+    let y = 0, last = null;
+    c.forEach(n => {
+      if (multi && n.group !== last) {
+        if (last !== null) y += 6;
+        caps.push({ ci, x, y, text: (GROUP[n.group] || {}).cap || "" }); y += CAP; last = n.group;
+      }
+      const h = n.sub ? 44 : 32; pos[n.id] = { x, y, w, h, n }; y += h + VG;
+    });
+    heights.push(Math.max(0, y - VG));
     c.colX = x; c.colW = w;
     x += w + GAP;
   });
   const H = Math.max(...heights, 32);
-  cols.forEach((c, ci) => { const off = TOP + (H - heights[ci]) / 2; c.forEach(n => pos[n.id].y += off); });
-  return { cols, pos, W: x - GAP + 8, H: H + TOP + 10 };
+  const offs = cols.map((c, ci) => TOP + (H - heights[ci]) / 2);
+  cols.forEach((c, ci) => c.forEach(n => pos[n.id].y += offs[ci]));
+  caps.forEach(cp => cp.y += offs[cp.ci]);
+  return { cols, pos, caps, W: x - GAP + 8, H: H + TOP + 10 };
 }
 function drawBand(band, key) {
   const L = layoutBand(band);
   const { pos } = L;
   const parts = [];
-  const defs = Object.entries(KIND_COLOR).map(([k, c]) =>
-    `<marker id="ar-${key}-${k.replace(/\s/g, "_")}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("");
+  const defs = Object.entries(P_COLOR).map(([k, c]) =>
+    `<marker id="ar-${key}-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("");
   parts.push(`<defs>${defs}</defs>`);
-  L.cols.forEach((c, ci) => { if (band.heads && band.heads[ci]) parts.push(`<text class="colhead" x="${c.colX}" y="14">${esc(band.heads[ci])}</text>`); });
+  L.cols.forEach((c, ci) => { if (band.heads && band.heads[ci] && c.length) parts.push(`<text class="colhead" x="${c.colX}" y="14">${esc(band.heads[ci])}</text>`); });
+  L.caps.forEach(cp => parts.push(`<text class="gcap" x="${cp.x + 2}" y="${cp.y + 13}">${esc(cp.text)}</text>`));
   const labels = [];
   band.edges.forEach((e, ei) => {
     const a = pos[e.s], b = pos[e.o];
     if (!a || !b) return;
-    const leftFirst = a.x < b.x;
-    const L1 = leftFirst ? a : b, R1 = leftFirst ? b : a;
-    const x1 = L1.x + L1.w, y1 = L1.y + L1.h / 2, x2 = R1.x, y2 = R1.y + R1.h / 2;
-    const dx = (x2 - x1) * 0.5;
-    const col = KIND_COLOR[e.kind] || "#aaa";
-    const mk = `url(#ar-${key}-${e.kind.replace(/\s/g, "_")})`;
-    const markerAttr = leftFirst ? `marker-end="${mk}"` : `marker-start="${mk}"`;
-    const d = `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
-    // put the label where the lines are spread out: near the wider column
-    const nL = L.cols.find(c => c.includes(L1.n)).length, nR = L.cols.find(c => c.includes(R1.n)).length;
-    const t = nL * 2 < nR ? 0.72 : nR * 2 < nL ? 0.28 : 0.5, u = 1 - t;
-    const lx = u * u * u * x1 + 3 * u * u * t * (x1 + dx) + 3 * u * t * t * (x2 - dx) + t * t * t * x2;
-    const ly = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2;
-    labels.push({ ei, lx, ly, text: e.label, col, gap: Math.round(x1) });
-    parts.push(`<g class="edge" data-e="${ei}" data-s="${esc(e.s)}" data-o="${esc(e.o)}"><path d="${d}" stroke="${col}" stroke-dasharray="${DASH[e.tag] || ""}" stroke-linecap="round" ${markerAttr}/>` +
-      `<path d="${d}" stroke="transparent" stroke-width="10"/><!--L${ei}--></g>`);
+    let d, lx, ly, x1;
+    const col = P_COLOR[e.p] || "#aaa", st = STYLE[e.style] || STYLE.file;
+    const mk = `url(#ar-${key}-${P_COLOR[e.p] ? e.p : "applies"})`;
+    if (a.x === b.x) {  // same column (e.g. a rule confirmed on an item next to it): a loop on the right
+      const y1 = a.y + a.h / 2, y2 = b.y + b.h / 2, xr = a.x + a.w;
+      d = `M${xr},${y1} C${xr + 60},${y1} ${xr + 60},${y2} ${xr},${y2}`;
+      lx = xr + 46; ly = (y1 + y2) / 2; x1 = xr;
+      parts.push(`<g class="edge" data-e="${ei}" data-s="${esc(e.s)}" data-o="${esc(e.o)}"><path d="${d}" stroke="${col}" stroke-dasharray="${st.dash}" stroke-width="${st.w}" stroke-linecap="round" marker-end="${mk}"/>` +
+        `<path d="${d}" stroke="transparent" stroke-width="10"/><!--L${ei}--></g>`);
+    } else {
+      const leftFirst = a.x < b.x;
+      const L1 = leftFirst ? a : b, R1 = leftFirst ? b : a;
+      x1 = L1.x + L1.w; const y1 = L1.y + L1.h / 2, x2 = R1.x, y2 = R1.y + R1.h / 2;
+      const dx = (x2 - x1) * 0.5;
+      const markerAttr = leftFirst ? `marker-end="${mk}"` : `marker-start="${mk}"`;
+      d = `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+      const nL = L.cols.find(c => c.includes(L1.n)).length, nR = L.cols.find(c => c.includes(R1.n)).length;
+      const t = nL * 2 < nR ? 0.72 : nR * 2 < nL ? 0.28 : 0.5, u = 1 - t;
+      lx = u * u * u * x1 + 3 * u * u * t * (x1 + dx) + 3 * u * t * t * (x2 - dx) + t * t * t * x2;
+      ly = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2;
+      parts.push(`<g class="edge" data-e="${ei}" data-s="${esc(e.s)}" data-o="${esc(e.o)}"><path d="${d}" stroke="${col}" stroke-dasharray="${st.dash}" stroke-width="${st.w}" stroke-linecap="round" ${markerAttr}/>` +
+        `<path d="${d}" stroke="transparent" stroke-width="10"/><!--L${ei}--></g>`);
+    }
+    labels.push({ ei, lx, ly, text: edgeLabel(e), col, gap: Math.round(x1) });
   });
   // nudge labels in the same column gap so they don't sit on top of each other
   const byGap = {};
   labels.forEach(l => (byGap[l.gap] = byGap[l.gap] || []).push(l));
   const gapHeads = [];
   Object.values(byGap).forEach(ls => {
-    // every line in this gap says the same thing: say it once above the gap instead of on each line
     if (ls.length > 2 && new Set(ls.map(l => l.text)).size === 1) {
       ls.forEach(l => l.hide = true);
-      gapHeads.push(`<text x="${ls[0].gap + 56}" y="14" text-anchor="middle" style="fill:${ls[0].col};font-size:12.5px">${esc(ls[0].text)} →</text>`);
+      gapHeads.push(`<text x="${ls[0].gap + 62}" y="14" text-anchor="middle" style="fill:${ls[0].col};font-size:12.5px">${esc(ls[0].text)} →</text>`);
       return;
     }
     ls.sort((p, q) => p.ly - q.ly); for (let k = 1; k < ls.length; k++) if (ls[k].ly < ls[k - 1].ly + 15) ls[k].ly = ls[k - 1].ly + 15;
@@ -624,71 +505,81 @@ function drawBand(band, key) {
     svg = svg.replace(`<!--L${l.ei}-->`, `<rect x="${l.lx - w / 2}" y="${l.ly - 8}" width="${w}" height="15" rx="2"/><text x="${l.lx}" y="${l.ly + 4}" text-anchor="middle" style="fill:${l.col}">${esc(l.text)}</text>`);
   });
   const maxY = Math.max(L.H, ...labels.map(l => l.ly + 12));
+  const maxX = Math.max(L.W, ...labels.map(l => l.lx + 70));
   const nodes = Object.values(pos).map(p => {
     const n = p.n;
     const ty = n.sub ? p.y + 19 : p.y + p.h / 2 + 5;
     const tx = p.x + (n.icon ? 36 : 10);
-    return `<g class="node" data-id="${esc(n.id)}"><rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="3" stroke="${n.color}"/>` +
-      `<rect x="${p.x}" y="${p.y}" width="4" height="${p.h}" fill="${n.color}"/>` +
+    return `<g class="node${n.rule ? " rule" : ""}${n.group === "own" ? " own" : ""}" data-id="${esc(n.id)}">${n.title ? `<title>${esc(n.title)}</title>` : ""}` +
+      `<rect class="box" x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="${n.rx}" stroke="${n.color}"${n.rule ? ' stroke-dasharray="6 3"' : ""}/>` +
+      (n.rx > 6 ? "" : `<rect x="${p.x}" y="${p.y}" width="4" height="${p.h}" fill="${n.color}"/>`) +
       (n.icon ? `<image href="/${esc(n.icon)}" x="${p.x + 8}" y="${p.y + (p.h - 24) / 2}" width="24" height="24" preserveAspectRatio="xMidYMid slice"/>` : "") +
       `<text x="${tx}" y="${ty}">${esc(n.label)}</text>` +
       (n.sub ? `<text class="sub" x="${tx}" y="${p.y + 35}">${esc(n.sub)}</text>` : "") + `</g>`;
   }).join("");
-  return `<svg class="g" data-band="${key}" width="${L.W}" height="${maxY}" viewBox="0 0 ${L.W} ${maxY}">${svg}${nodes}</svg>`;
+  return `<svg class="g" data-band="${key}" width="${maxX}" height="${maxY}" viewBox="0 0 ${maxX} ${maxY}">${svg}${nodes}</svg>`;
 }
 
-function legendHtml() {
-  const kinds = ["applies", "removes", "blocks", "resists", "counters", "does not stop", "has"];
-  const line = (dash, label) => `<span><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="#efe4cc" stroke-width="1.8" stroke-dasharray="${dash}" stroke-linecap="round"/></svg>${label}</span>`;
-  return `<div class="legend">${kinds.map(k => `<span><i style="background:${KIND_COLOR[k]}"></i>${k}</span>`).join("")}</div>
-    <div class="legend">${line("", "[file] from the game files")}${line("7 4", "[text] from in-game item and ability text")}${line("1.5 4", "[inferred] from a general rule")}
-      <span><i style="background:var(--weapon)"></i>weapon item</span><span><i style="background:var(--vital)"></i>vitality item</span>
-      <span><i style="background:var(--spirit)"></i>spirit item</span><span><i style="background:var(--effect)"></i>effect</span>
-      <span><i style="background:var(--ability)"></i>ability</span><span><i style="background:var(--hero)"></i>hero</span></div>`;
+/* legend: only what this graph draws */
+function legendHtml(v) {
+  const ps = new Set(), styles = new Set(), groups = new Set(), types = new Set();
+  v.bands.forEach(b => b.edges.forEach(e => { ps.add(e.p); styles.add(e.style); }));
+  Object.values(v.nodes).forEach(n => { types.add(n.type === "item" ? "item:" + ((n.props || {}).slot || "") : n.type); if (n.type === "effect") groups.add(n.group); });
+  const line = (k) => `<span><svg width="38" height="10"><line x1="1" y1="5" x2="37" y2="5" stroke="#efe4cc" stroke-width="${STYLE[k].w}" stroke-dasharray="${STYLE[k].dash}" stroke-linecap="round"/></svg>${esc(STYLE[k].label)}</span>`;
+  const box = (color, label, rx, dash) => `<span><svg width="22" height="14"><rect x="1" y="1" width="20" height="12" rx="${rx || 2}" fill="#19130d" stroke="${color}" stroke-width="1.6" ${dash ? 'stroke-dasharray="4 2"' : ""}/></svg>${esc(label)}</span>`;
+  const nodeKeys = [];
+  if (types.has("hero")) nodeKeys.push(box("#e0a6a0", "hero"));
+  if (types.has("ability")) nodeKeys.push(box("#8fb0c4", "ability"));
+  for (const s of ["weapon", "vitality", "spirit"]) if (types.has("item:" + s)) nodeKeys.push(box(SLOT_HEX[s], s + " item"));
+  if (groups.has("enemy")) nodeKeys.push(box(GROUP.enemy.color, "effect on enemies"));
+  if (groups.has("own")) nodeKeys.push(box(GROUP.own.color, "effect on self / allies (buff)", 6));
+  if (groups.has("def")) nodeKeys.push(box(GROUP.def.color, "effect it defends against"));
+  if (types.has("rule")) nodeKeys.push(box(GROUP.rule.color, "general rule (one node; click for its wiki list)", 2, true));
+  return `<div class="legend">${[...ps].sort().map(p => `<span><i style="background:${P_COLOR[p] || "#aaa"}"></i>${esc(P_LABEL[p] || p)}</span>`).join("")}</div>
+    <div class="legend">${Object.keys(STYLE).filter(k => styles.has(k)).map(line).join("")}</div>
+    <div class="legend">${nodeKeys.join("")}<span class="muted">T1/T2/T3 on a line = the upgrade tier that adds the effect</span></div>`;
 }
 
 async function viewGraphs(arg) {
-  await loadGraph();
+  GI = GI || await api("/api/graph/index");
   const parts = (arg || "").split("/").map(decodeURIComponent);
-  const kind = parts[0] || "hero";
-  const opts = { rules: localStorage.getItem("hub.rules") !== "0" };
-  let spec = null, curHash = "";
-  if (kind === "hero") { spec = heroGraph(parts[1] || "Celeste", opts); curHash = "hero/" + (parts[1] || "Celeste"); }
-  else if (kind === "item") { spec = itemGraph(parts[1] || "Dispel Magic", opts); curHash = "item/" + (parts[1] || "Dispel Magic"); }
-  else if (kind === "matchup") { spec = matchupGraph(parts[1] || "Celeste", parts[2] || "Haze", opts); curHash = `matchup/${parts[1] || "Celeste"}/${parts[2] || "Haze"}`; }
-  const heroes = G.nodes.filter(n => n.type === "hero").map(n => n.name).sort();
-  const items = G.nodes.filter(n => n.type === "item" && (G.out[n.id] || []).some(r => r.kind !== "upgrades_into")).map(n => n.name).sort();
+  const kind = ["hero", "item", "matchup"].includes(parts[0]) ? parts[0] : "hero";
+  let url, curHash;
+  if (kind === "hero") { const h = parts[1] || "Celeste"; url = "/api/graph?kind=hero&name=" + encodeURIComponent(h); curHash = "hero/" + h; }
+  else if (kind === "item") { const i = parts[1] || "Dispel Magic"; url = "/api/graph?kind=item&name=" + encodeURIComponent(i); curHash = "item/" + i; }
+  else { const a = parts[1] || "Celeste", b = parts[2] || "Haze"; url = `/api/graph?kind=matchup&a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}`; curHash = `matchup/${a}/${b}`; }
+  let v = null, err = "";
+  try { v = await api(url); } catch (e) { err = e.message; }
+  GV = v;
   const opt = (list, sel) => list.map(x => `<option ${x === sel ? "selected" : ""}>${esc(x)}</option>`).join("");
-  const nRule = G.rels.filter(r => r.rule).length;
+  const m = GI.meta;
   $app.innerHTML = `
     <div class="gbar">
       ${PRESETS.map(p => `<a class="preset ${p.hash === curHash ? "on" : ""}" href="#/graphs/${p.hash.split("/").map(encodeURIComponent).join("/")}">${esc(p.label)}</a>`).join("")}
-      <a class="preset" href="/viz/index.html" target="_blank">Full explorer ↗</a>
+      <a class="preset" href="/viz/index.html" target="_blank" title="Built from the earlier prose table on 2026-12-12; these previews are the current view">Old explorer (prose table) ↗</a>
     </div>
     <div class="gbar picker">
-      <label>Hero <select id="pkHero">${opt(heroes, kind === "hero" ? parts[1] : "Celeste")}</select></label><button id="goHero">Show</button>
-      <label>Item <select id="pkItem">${opt(items, kind === "item" ? parts[1] : "Dispel Magic")}</select></label><button id="goItem">Show</button>
-      <label>Matchup <select id="pkA">${opt(heroes, kind === "matchup" ? parts[1] : "Celeste")}</select> vs <select id="pkB">${opt(heroes, kind === "matchup" ? parts[2] : "Haze")}</select></label><button id="goMatch">Show</button>
-      <label title="${nRule} relations come from expanding a general rule such as 'removes debuffs' or 'debuff resist' to every debuff type"><input type="checkbox" id="rules" ${opts.rules ? "checked" : ""}> include rule-expanded answers</label>
+      <label>Hero <select id="pkHero">${opt(GI.heroes, kind === "hero" ? parts[1] || "Celeste" : "Celeste")}</select></label><button id="goHero">Show</button>
+      <label>Item <select id="pkItem">${opt(GI.items, kind === "item" ? parts[1] || "Dispel Magic" : "Dispel Magic")}</select></label><button id="goItem">Show</button>
+      <label>Matchup <select id="pkA">${opt(GI.heroes, kind === "matchup" ? parts[1] || "Celeste" : "Celeste")}</select> vs <select id="pkB">${opt(GI.heroes, kind === "matchup" ? parts[2] || "Haze" : "Haze")}</select></label><button id="goMatch">Show</button>
     </div>
     <div class="gwrap">
-      <div class="frame gcanvas" id="gcanvas">${spec ? `
-        <h3>${esc(spec.title)}</h3><p class="why">${esc(spec.why)}</p>${legendHtml()}
-        ${spec.bands.map((b, k) => `${b.title ? `<div class="band">${esc(b.title)}</div>` : ""}${drawBand(b, "b" + k)}`).join("")}
-        <p class="note">Data: viz/build_data.py run in memory over ${G.sources.map(esc).join(", ")} · game build ${esc(G.build)} · ${G.nodes.length} nodes, ${G.rels.length} relations · read ${esc(G.generated)}.</p>
-        <details class="skips"><summary>${G.skipped.length} table rows the extractor could not map (fix them in the markdown)</summary>${G.skipped.map(s => `<div>[${esc(s.src.split("/").pop())}] ${esc(s.reason)}${s.row ? "<br>" + esc(s.row.slice(0, 220)) : ""}</div>`).join("")}</details>`
-        : `<p class="muted">Nothing to draw for that choice.</p>`}
+      <div class="frame gcanvas" id="gcanvas">${v ? `
+        <h3>${esc(v.title)}</h3><p class="why">${esc(v.why)}</p>${legendHtml(v)}
+        ${v.bands.map((b, k) => `${b.title ? `<div class="band">${esc(b.title)}</div>` : ""}${drawBand({ ...b, cols: b.cols.map(c => c.map(nodeSpec)) }, "b" + k)}`).join("")}
+        <p class="note">Data: ontology/structured via query.graph_for · ${m.entities.toLocaleString()} entities, ${m.relations.toLocaleString()} relations, ${m.rules} rules, ${m.wiki_rows} wiki rows · built ${esc(m.built)}.
+          This graph: graph_for gave ${v.graph_for.nodes} nodes and ${v.graph_for.edges} relations; drawn as ${v.drawn.nodes} boxes and ${v.drawn.edges} lines (parallel facts share a line).</p>
+        <details class="skips"><summary>${v.undrawn.length ? v.undrawn.length + " relations from graph_for that this view could not draw" : "Every relation graph_for returned is drawn"}</summary>${v.undrawn.map(u => `<div>${esc(u.s)} ${esc(u.p)} ${esc(u.o)} [${esc(u.tag)}] ${esc(u.src)}</div>`).join("")}</details>`
+        : `<p class="muted">Nothing to draw for that choice. ${esc(err)}</p>`}
       </div>
-      <aside class="frame side" id="side"><div class="kind">Details</div><p class="muted">Click a node or a line to see its facts and the source row it came from. Hover a node to highlight its connections.</p></aside>
+      <aside class="frame side" id="side"><div class="kind">Details</div><p class="muted">Click a node or a line to see its facts, the source reference and how it is known. A rule node lists its wiki-confirmed abilities and items and its exceptions. Hover a node to highlight its connections.</p></aside>
     </div>`;
   const nav = h => { location.hash = "#/graphs/" + h.split("/").map(encodeURIComponent).join("/"); };
   document.getElementById("goHero").onclick = () => nav("hero/" + document.getElementById("pkHero").value);
   document.getElementById("goItem").onclick = () => nav("item/" + document.getElementById("pkItem").value);
   document.getElementById("goMatch").onclick = () => nav(`matchup/${document.getElementById("pkA").value}/${document.getElementById("pkB").value}`);
-  document.getElementById("rules").onchange = e => { localStorage.setItem("hub.rules", e.target.checked ? "1" : "0"); route(); };
-  if (!spec) return;
+  if (!v) return;
   const canvas = document.getElementById("gcanvas");
-  const allEdges = spec.bands.map(b => b.edges);
   canvas.addEventListener("click", ev => {
     const nodeEl = ev.target.closest(".node"), edgeEl = ev.target.closest(".edge");
     const svg = ev.target.closest("svg.g");
@@ -697,7 +588,7 @@ async function viewGraphs(arg) {
       nodeEl.classList.add("sel");
       showNode(nodeEl.dataset.id);
     } else if (edgeEl && svg) {
-      showEdge(allEdges[+svg.dataset.band.slice(1)][+edgeEl.dataset.e]);
+      showEdge(v.bands[+svg.dataset.band.slice(1)].edges[+edgeEl.dataset.e]);
     }
   });
   canvas.addEventListener("mouseover", ev => {
@@ -724,58 +615,76 @@ async function viewGraphs(arg) {
 }
 
 /* ---- side panel */
-function srcLink(src) {
-  return /\.md$/.test(src) ? `<a href="${readerHref(src)}">${esc(src)}</a>` : /\*/.test(src) ? esc(src) : `<a href="/${encodeURI(src)}" target="_blank">${esc(src)}</a>`;
+const tagBadge = t => t ? `<span class="tag ${esc(t)}">${esc(t)}</span>` : "";
+function srcHtml(src) {
+  return (src || "").split(" + ").filter(Boolean).map(s => `<span class="row">${esc(s)}</span>`).join("");
 }
-const tagBadge = t => `<span class="tag ${esc(t)}">${esc(t)}</span>`;
-function relFact(r, selfId) {
-  const other = r.s === selfId ? r.o : r.s;
-  const on = G.byId[other];
-  const dir = r.s === selfId ? relLabel(r) : `${relLabel(r)} ←`;
-  const oname = on ? (on.type === "ability" ? `${G.byId[on.hero].name} · ${on.name}` : on.name) : other;
-  const bits = ["detail", "magnitude", "duration"].map(k => r[k]).filter(Boolean).map(esc).join(" · ");
-  return `<div class="fact"><b>${esc(dir)}</b> <a href="#" data-node="${esc(other)}">${esc(oname)}</a>${r.tier ? ` <span class="note">(${esc(r.tier)})</span>` : ""}${tagBadge(r.tag)}
-    ${bits ? `<div>${bits}</div>` : ""}${r.note ? `<div class="note">${esc(r.note)}</div>` : ""}
-    <div class="note">source: ${(r.srcs || []).map(srcLink).join(", ")}</div>
-    ${(r.rows || []).slice(0, 3).map(row => `<span class="row">${esc(row)}</span>`).join("")}</div>`;
+function nameOf(id) {
+  const n = GV.nodes[id];
+  if (!n) return id;
+  return n.type === "ability" ? `${n.hero_name} · ${n.label}` : n.type === "effect" ? `${n.label} (${(GROUP[n.group] || {}).cap || ""})` : n.label;
+}
+function nodeLink(id) { return GV.nodes[id] ? `<a href="#" data-node="${esc(id)}">${esc(nameOf(id))}</a>` : esc(id); }
+function factHtml(f, e) {
+  const bits = [];
+  if (f.target) bits.push("target: " + f.target);
+  if ("at_tier" in f) bits.push(f.at_tier ? `from upgrade T${f.at_tier}` : "base (no upgrade needed)");
+  else if (e && e.rule_tier !== undefined) bits.push(e.rule_tier ? `rule from upgrade T${e.rule_tier}` : "rule at base");
+  if (f.magnitude !== undefined) bits.push(`${f.magnitude}${f.unit && !String(f.unit).startsWith("%") ? " " : ""}${f.unit || ""}`);
+  if (f.duration_s !== undefined) bits.push(`${f.duration_s}s`);
+  return `<div class="fact"><b>${esc(P_LABEL[f.p] || f.p)}</b>${tagBadge(f.tag)}${f.p === "has_rule" ? tagBadge("rule") : ""}
+    ${bits.length ? `<div>${esc(bits.join(" · "))}</div>` : ""}
+    ${f.condition ? `<div class="note">condition: ${esc(f.condition)}</div>` : ""}${f.note ? `<div class="note">${esc(f.note)}</div>` : ""}
+    <div class="note">source:</div>${srcHtml(f.src)}</div>`;
 }
 function showEdge(e) {
   const side = document.getElementById("side");
-  const a = G.byId[e.s], b = G.byId[e.o];
-  side.innerHTML = `<div class="kind">Relation</div><h3>${esc(a.name)} <span style="color:${KIND_COLOR[e.kind]}">${esc(e.label)}</span> ${esc(b.name)}</h3>
-    ${e.rels.map(r => relFact(r, r.s)).join("")}`;
+  side.innerHTML = `<div class="kind">Relation · ${esc((STYLE[e.style] || {}).label || e.style)}</div>
+    <h3 style="font-size:18px">${nodeLink(e.s)} <span style="color:${P_COLOR[e.p] || "#aaa"}">${esc(edgeLabel(e))}</span> ${nodeLink(e.o)}</h3>
+    ${e.facts.map(f => factHtml(f, e)).join("")}`;
+}
+function listEntry(x) {
+  const bits = [x.effect ? "effect: " + x.effect : "", x.at_tier ? `after T${x.at_tier}` : "", x.scope ? "scope: " + x.scope : ""].filter(Boolean).join(" · ");
+  return `<li>${x.o ? (GV.nodes[x.o] ? nodeLink(x.o) : esc(x.label)) : "<i>whole class</i>"}${bits ? ` <span class="note">(${esc(bits)})</span>` : ""}${x.note ? `<div class="note">${esc(x.note)}</div>` : ""}<div class="note">${esc(x.src || "")}</div></li>`;
+}
+function propsHtml(p) {
+  const ks = Object.entries(p || {}).filter(([, val]) => val !== null && val !== undefined);
+  return ks.length ? `<div class="note" style="color:var(--cream2)">${ks.map(([k, val]) => `${esc(k.replace(/_/g, " "))}: <b>${esc(val)}</b>`).join(" · ")}</div>` : "";
 }
 function showNode(id) {
-  const n = G.byId[id], side = document.getElementById("side");
+  const n = GV.nodes[id], side = document.getElementById("side");
   if (!n) return;
-  const slug = s => s.toLowerCase().replace(/\s*\((.*)\)/, "-$1").replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   let head = "", body = "";
   if (n.type === "item") {
-    head = `<div class="kind">Item</div><h3 class="slot-${esc(n.slot)}">${esc(n.name)}</h3>
-      <div>${[`<span class="slot-${esc(n.slot)}">${esc(n.slot)}</span>`, n.tier ? "Tier " + n.tier : "", n.cost ? n.cost.toLocaleString() + " souls" : "", esc(n.activation || "")].filter(Boolean).join(" · ")}</div>`;
-    body = (n.text || []).map(t => `<div class="note" style="color:var(--cream2)">${esc(t)}</div>`).join("") + `<div class="note">source: ${srcLink("out/items.md")}</div>`;
+    head = `<div class="kind">Item</div><h3 class="${slotCls(n.props.slot)}">${esc(n.label)}</h3>`;
   } else if (n.type === "ability") {
-    const h = G.byId[n.hero];
-    head = `<div class="kind">Ability · <a href="#" data-node="${esc(h.id)}">${esc(h.name)}</a></div><h3>${esc(n.name)}</h3><div class="note">${n.slot === "ult" ? "Ultimate" : "Ability " + esc(n.slot)}${n.channel ? " · " + esc(n.channel) : ""}</div>`;
-    body = (n.text || []).map(t => `<div class="note" style="color:var(--cream2)">${esc(t)}</div>`).join("") + (h.file ? `<div class="note">source: ${srcLink(h.file)}</div>` : "");
+    head = `<div class="kind">Ability · ${nodeLink(n.hero)}</div><h3>${esc(n.label)}</h3><div class="note">${n.ultimate ? "Ultimate" : "Ability " + esc(n.slot)}</div>`;
+    body = (n.upgrades || []).map(u => `<div class="fact"><b>T${esc(u.tier)} upgrade</b> ${esc(u.text || "")}
+      ${(u.changes || []).length ? `<div class="note">${u.changes.map(c => `${esc(c.label || c.field)} ${c.delta > 0 ? "+" : ""}${esc(c.delta)}${esc(c.unit || "")}`).join(" · ")}</div>` : ""}${srcHtml(u.src)}</div>`).join("");
   } else if (n.type === "effect") {
-    head = `<div class="kind">Effect · ${esc(n.group)}</div><h3>${esc(n.name)}</h3>`;
-    body = (n.text || []).slice(0, 4).map(t => `<div class="md" style="font-size:14.5px;line-height:1.55">${inline(t, n.page)}</div>`).join("") + `<div class="note">page: ${srcLink(n.page)}</div>`;
+    head = `<div class="kind">Effect · ${esc((n.props || {}).kind || "")} · ${esc((GROUP[n.group] || {}).cap || "")}</div><h3>${esc(n.label)}</h3>`;
   } else if (n.type === "hero") {
-    const s = slug(n.name);
-    head = `<div class="kind">Hero</div><h3>${esc(n.name)}</h3>`;
-    body = (n.stats || []).map(t => `<div class="note" style="color:var(--cream2)">${esc(t)}</div>`).join("") +
-      `<div class="note">pages: <a href="${readerHref(`ontology/heroes/${s}.md`)}">fact sheet</a> · <a href="${readerHref(`stats/heroes/${s}.md`)}">statistics</a> · <a href="${readerHref(`playbook/heroes/${s}.md`)}">playbook</a> (if it exists)</div>` +
-      `<div class="fact">Abilities: ${(n.abilities || []).map(a => `<a href="#" data-node="${esc(a)}">${esc(G.byId[a].name)}</a>`).join(", ")}</div>`;
+    head = `<div class="kind">Hero</div><h3>${esc(n.label)}</h3>` + (n.sheet ? `<div class="note">page: <a href="${readerHref(n.sheet)}">fact sheet</a></div>` : "");
+  } else if (n.type === "rule") {
+    const q = n.q || {};
+    head = `<div class="kind">General rule · held by ${nodeLink(n.holder)}${GV.nodes[n.holder] ? "" : " " + esc(n.holder_label)}</div><h3 style="font-size:19px">${esc(n.label)}</h3>`;
+    body = `<div class="note">covers: ${esc(n.covers.join(", "))}${n.except.length ? " · except: " + esc(n.except.join(", ")) : ""}</div>` +
+      `<div class="note">${esc(["target: " + (q.target || "?"), q.part ? "part: " + q.part : "", "at_tier" in q ? (q.at_tier ? "from upgrade T" + q.at_tier : "base") : "",
+        q.magnitude !== undefined ? `${q.magnitude}${q.unit || ""}` : "", q.duration_s !== undefined ? q.duration_s + "s" : ""].filter(Boolean).join(" · "))}</div>` +
+      (q.condition ? `<div class="note">condition: ${esc(q.condition)}</div>` : "") +
+      (q.cannot_activate_while ? `<div class="note">cannot activate while: ${esc(q.cannot_activate_while.join(", "))}</div>` : "") +
+      `<div class="kind" style="margin-top:10px">Wiki-confirmed (${n.confirmed.length})</div>` +
+      (n.confirmed.length ? `<ul>${n.confirmed.map(listEntry).join("")}</ul>` : `<div class="note">No wiki row names a specific ability or item for this rule; every match is "by rule".</div>`) +
+      `<div class="kind" style="margin-top:10px">Exceptions (${n.exceptions.length})</div>` +
+      (n.exceptions.length ? `<ul>${n.exceptions.map(listEntry).join("")}</ul>` : `<div class="note">None recorded beyond the rule's own text.</div>`);
   }
-  const rels = [...(G.out[id] || []), ...(G.inn[id] || [])].filter(r => r.kind !== "has_ability");
-  const order = { applies: 0, removes: 1, blocks: 2, reduces: 3, no_stop: 4, upgrades_into: 5 };
-  rels.sort((a, b) => (order[a.kind] - order[b.kind]) || (TAG_RANK[b.tag] - TAG_RANK[a.tag]));
-  const LIM = 40;
-  side.innerHTML = head + `<div style="margin:8px 0">${body}</div>` +
-    `<div class="kind" style="margin-top:12px">${rels.length} relations in the ontology</div>` +
-    rels.slice(0, LIM).map(r => relFact(r, id)).join("") +
-    (rels.length > LIM ? `<div class="note">… ${rels.length - LIM} more; see the full explorer.</div>` : "");
+  const src = `<div class="note" style="margin-top:6px">fact source ${tagBadge(n.tag)}</div>${srcHtml(n.src)}`;
+  const rels = [];
+  GV.bands.forEach(b => b.edges.forEach(e => { if (e.s === id || e.o === id) rels.push(e); }));
+  side.innerHTML = head + propsHtml(n.props) + `<div style="margin:8px 0">${body}${src}</div>` +
+    `<div class="kind" style="margin-top:12px">${rels.length} line${rels.length === 1 ? "" : "s"} in this graph</div>` +
+    rels.map(e => `<div class="fact">${e.s === id ? "" : nodeLink(e.s) + " "}<b style="color:${P_COLOR[e.p] || "#aaa"}">${esc(edgeLabel(e))}</b>${e.o === id ? "" : " " + nodeLink(e.o)} ${[...new Set(e.facts.map(f => f.tag))].map(tagBadge).join("")}${e.style === "rule" ? tagBadge("rule") : ""}
+      ${e.facts.map(f => [f.target ? "target " + f.target : "", f.magnitude !== undefined ? `${f.magnitude}${f.unit || ""}` : "", f.duration_s !== undefined ? f.duration_s + "s" : "", f.condition || f.note || ""].filter(Boolean).join(" · ")).filter(Boolean).map(t => `<div class="note">${esc(t)}</div>`).join("")}</div>`).join("");
   side.scrollTop = 0;
   if (window.innerWidth <= 1200) side.scrollIntoView({ block: "nearest", behavior: "smooth" });
 }

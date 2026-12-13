@@ -261,6 +261,13 @@ svg.g .colhead { fill: var(--brass); font: 700 12.5px var(--display); letter-spa
 .tag.file { color: #b9d79b; border-color: #5d7a45; }
 .tag.text { color: #e8c77e; border-color: #7a6232; }
 .tag.inferred { color: #d6a3a0; border-color: #7a4a45; }
+.tag.wiki { color: #9fd6e2; border-color: #3f6f7a; }
+.tag.rule { color: #d8b8ec; border-color: #6a4f7d; }
+svg.g .gcap { fill: var(--muted); font-size: 11.5px; font-style: italic; letter-spacing: 0.04em; }
+svg.g .node.rule rect.box { fill: #1d1422; }
+svg.g .node.own rect.box { fill: #122019; }
+svg.g .node.rule:hover rect.box, svg.g .node.rule.sel rect.box { fill: #2c1f33; }
+svg.g .node.own:hover rect.box, svg.g .node.own.sel rect.box { fill: #1b3026; }
 .side .slot-Weapon { color: var(--weapon); } .side .slot-Vitality { color: var(--vital); } .side .slot-Spirit { color: var(--spirit); }
 .note { font-size: 14px; color: var(--muted); }
 .warnbox { border-left: 3px solid var(--amber); padding: 6px 12px; background: rgba(227,155,58,0.07); font-size: 14.5px; color: var(--cream2); margin: 10px 0; }

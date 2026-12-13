@@ -23,7 +23,10 @@ is visible to the local network (Windows may ask to allow Python through the fir
 - The contents of `hub/status.json`: running now, next, needs you, open questions, and the "updated" time.
 - One card per layer (rules, hero sheets, statistics, playbook, sources, coach tests and reviews, live reading,
   calculator): file count, total lines of text files, last change, links into the reader. Counted when you load it.
-- Hero coverage: one row per hero (the 45 fact sheets; Silver (Transformed) has its own sheet as in the game
+- The structured ontology card adds entity, relation and rule counts, wiki-confirmed rows and build time, read from
+  `ontology/structured/*.json`.
+- Hero coverage: one row per hero (Effects column = the kit's `applies` rows in `ontology/structured`, all · on
+  enemies) (the 45 fact sheets; Silver (Transformed) has its own sheet as in the game
   files), with dots linking to the fact sheet, statistics page and playbook page, and how many rows of
   `playbook/sources_fetched.md` name that hero. Clicking a hero name opens its graph preview.
 - Recent activity: the last 15 commits (`git log`, read-only) and the job logs in `logs/`, newest first.
@@ -35,15 +38,22 @@ is visible to the local network (Windows may ask to allow Python through the fir
   shown as links, never loaded).
 
 **Graph previews** (`#/graphs/...`)
-- Presets: Celeste (abilities → effects → items that answer them); Dispel Magic, Healbane, Unstoppable (what each
-  applies, removes, blocks or resists → one example hero ability per effect); Celeste vs Haze (each side's effects
-  and what the other side answers them with, its own abilities first, then items).
-- Pickers for any hero, item, or pair of heroes; a checkbox to hide relations that were expanded from a general
-  rule ("removes debuffs", "debuff resist"). Line style shows the source tag: solid [file], dashed [text], dotted
-  [inferred]. Click a node or a line for its facts, the source file and the original table row.
-- The data comes from `viz/build_data.py`: the server runs the part of that script that builds the data (everything
-  above its report section) in memory, so nothing on disk changes, and caches it until an input file changes. The
-  full explorer is at `/viz/index.html` (rebuild it with `python viz/build_data.py`).
+- Drawn from `ontology/structured/` through `query.graph_for` (the module is imported once and reloaded with
+  `query.load()` when entities/relations/rules.json change). `viz/build_data.py` is no longer used by the hub.
+- Hero: hero → abilities → effects and rules → items that answer (the hero graph plus the item answers that
+  `graph_for("matchup", H, H)` gives). Item: built from / upgrades into → item → effects, rules, wiki-named
+  abilities. Matchup: two bands, each side's kit and what the other side answers with (its own abilities that
+  hold a removal or block rule, then items).
+- A general rule ("removes all non-ultimate negative effects") is one dashed violet node attached to its item or
+  ability, with its count of wiki-confirmed entries; clicking it lists them and the exceptions. Effects are grouped
+  into on enemies (square amber), on self / allies (rounded green) and defended against.
+- Line colour = predicate; line style = how the fact is known: solid [file], dashed [text], dash-dot [wiki], thick
+  short dashes = by rule (holder → rule), dotted [inferred]. T1/T2/T3 on a line = the upgrade tier. The legend
+  shows only what is drawn. Click a node or line for every fact behind it, its tag and its source key.
+- Under each graph: graph_for's node and relation counts, the drawn counts, and any relation that could not be
+  drawn (none, for every hero, every item with relations, and a sample of matchups, on 2026-12-12).
+- API: `/api/graph/index` (picker lists, counts), `/api/graph?kind=hero&name=X`, `?kind=item&name=X`,
+  `?kind=matchup&a=X&b=Y`. The old explorer `/viz/index.html` (prose table, 2026-12-12) is linked but outdated.
 
 **Live** (`#/live`)
 - The latest message from `live/coach_live.py` (see `live/README.md`), polled from `/api/live` every 2 seconds:
@@ -60,7 +70,8 @@ names). Everything else under `data/` answers 403. `/api/live` reads exactly one
 (hero names only), and is not a way into the rest of `data/live/`. GET/HEAD only, bound to 127.0.0.1 unless
 `--lan` is given.
 
-API: `/api/status`, `/api/overview`, `/api/tree`, `/api/file?path=<repo path>.md`, `/api/graph`, `/api/live`.
+API: `/api/status`, `/api/overview`, `/api/tree`, `/api/file?path=<repo path>.md`, `/api/graph/index`,
+`/api/graph?kind=...`, `/api/live`.
 
 ## Updating status.json (lead agent)
 
