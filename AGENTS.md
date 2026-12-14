@@ -145,17 +145,23 @@ game/       shared by every tool: catalog.py (the one reader of data/deadlock-da
 calc/       deadlock_calc.py (the calculator, --selfcheck), item_models.py, record_check.py, MODEL_NOTES.md
 coach/      tools.py (the model's six tools), loop.py (tool loop), api.py (Messages API client, prices),
             prompt.py (prompt pieces and hero block shared by live and review), review.py (post-match review),
-            snapshot_prompt.md, review_prompt.md
+            snapshot.py (one moment as a plain JSON-able dict of facts, built from the reader and match memory),
+            sections.py (named context blocks: a function from the snapshot to text, with a kind and a 'says'
+            line; a mode is a list of names), request.py (the live request from a mode's sections, cache-ordered,
+            --with/--without/--list-sections), briefs/live_buy.md (the live brief), snapshot_prompt.md and
+            review_prompt.md (the review's templates)
 live/       capture_tab.ps1, read_*.py + glyphs*/ (the reader), match_state.py, buy_memory.py, buy_moment.py,
             state_read.py, coach_live.py (live loop), buy_session.py (offline buy requests), score_*.py
             (reader against match records), fetch_icons.py, NOTES.md (the reader's lab notebook)
 data_tools/ generators of tracked pages (build_hero_sheets, build_effects_page, build_stats, build_source_index,
             recount_sources), fetchers (fetch_api_assets, fetch_match_record; fetch_pages, fetch_transcripts,
             save_firecrawl_* record how the playbook sources were gathered), match_facts.py (post-match facts)
-stats/      generated behaviour pages from deadlock-api
+stats/      generated behaviour pages from deadlock-api; matchups.json (hero-vs-hero win rates for the
+            off-by-default measured.matchups section)
 playbook/   opinion pages by situation, per hero, sources lists
 hub/        the local web page (server.py, app.js)
-eval/       the test modules and theorycraft/ (first rules-only runs)
+eval/       the test modules, check_snapshot_moments.py (old buy-moment blocks vs new snapshots, fact by fact),
+            fixtures/snapshots/ (anonymised snapshots for test_sections.py) and theorycraft/ (first rules-only runs)
 audit/      the 2026-12-14 audits: approach, code health, calculator and tools
 logs/       one log per job
 data/       gitignored: deadlock-data/, api_assets/, icons/, matches/, screens/, sources/, reviews/, buy_tests/
