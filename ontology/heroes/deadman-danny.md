@@ -47,7 +47,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 2: Chimera Mk1
 - What it does [text]: Hold [mantle] to fly, building up heat. When max heat is reached, your jetpack will begin to overheat. Overheating: After a short delay, dive to the ground. Upon impact, create an explosion that deals damage and launches you and nearby enemies.
-- Base damage [file]: Explosion Damage 70 (+1.5 x SP); Explosion Damage 70 bullet (+1.4 x bonus weapon damage %)
+- Base damage [file]: Explosion Damage 70 (+1.5 x SP); Explosion Damage 70 bullet (+1.4 damage per 1% bonus weapon damage)
 - Numbers [file]: cooldown 21 s; range Radius 6.5 m; channel 5 s
 - Spirit scaling [file]: Explosion Damage +1.5 x SP
 - Other card stats [file]: Cooldown 21s; Self Stun 1.3s; Self Damage 10% Max Health
@@ -57,7 +57,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Jettison Fuel
 - What it does [text]: Spray fuel dealing Weapon DPS and shredding Bullet Resist, building up to a huge backblast that deals Spirit Damage and knocks you backwards. Vents the jetpack when dealing damage.
-- Base damage [file]: Damage Per Second 30/s bullet (+0.8 x bonus weapon damage %); Burst Damage 35 (+0.95 x SP)
+- Base damage [file]: Damage Per Second 30/s bullet (+0.8 damage per 1% bonus weapon damage); Burst Damage 35 (+0.95 x SP)
 - Numbers [file]: cooldown 22 s; range: none on the card; duration 2 s
 - Spirit scaling [file]: Burst Damage +0.95 x SP
 - Other card stats [file]: Bullet Resist -15%; Debuff Duration 7s

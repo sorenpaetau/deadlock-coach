@@ -126,7 +126,10 @@ Against these, an interrupt only works before the Unstoppable tier is bought, or
 
 1. **Exactly which CC types interrupt a channel** (stun yes? immobilize? displacement? disarm on gun
    channels like Hyper Beam?). Only individual tooltips mention it.
-2. Whether **Silencer's** build-up silence interrupts (Silence Wave explicitly doesn't).
+2. Whether **Silencer's** build-up silence interrupts (Silence Wave explicitly doesn't). More generally, not
+   established: **whether a silence interrupts an ability already channelling** (only Silence Wave's tooltip
+   says, and it says no; Cursed Relic interrupts by its own text). Asked by a coach test on 2026-12-14 (Silencer
+   against Seven's Storm Cloud); the `interaction` tool prints this as NOT ESTABLISHED. Look up or test.
 3. The list of **"Silence" vs "Silence Glyph"** behaviour since the rename: does Focus Lens interrupt?
 4. Whether Unstoppable-while-channeling also blocks Cursed Relic (the 2025-12-16 fix says Curse no longer
    dispels Unstoppable targets, but not whether it interrupts them).

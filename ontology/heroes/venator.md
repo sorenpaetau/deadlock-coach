@@ -38,7 +38,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Consecrating Grenade
 - What it does [text]: Fire a grenade that bounces before exploding, dealing Weapon Damage and setting enemies on fire. Burning targets deal Pure Damage to enemies in the area and suffer from reduced healing.
-- Base damage [file]: Damage 35 bullet (+1 x bonus weapon damage %); Damage Per Second 10/s pure (+1 x bonus weapon damage %) [On Hit]
+- Base damage [file]: Damage 35 bullet (+1 damage per 1% bonus weapon damage); Damage Per Second 10/s pure (+1 damage per 1% bonus weapon damage) [On Hit]
 - Numbers [file]: cooldown 25 s; range Radius 4.5 m, Burn Radius 4.5 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Incoming Healing -30%; Burn Duration 3.5s
@@ -48,7 +48,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 2: Gutshot
 - What it does [text]: Fire a blast with your shotgun, dealing Weapon Damage and pushing enemies back. Enemies near a wall receive Stun and take Bullet Damage.
-- Base damage [file]: Damage 60 bullet (+0.7 x bonus weapon damage %); Bonus Damage 30 bullet (+0.8 x bonus weapon damage %) [On Wall Hit]
+- Base damage [file]: Damage 60 bullet (+0.7 damage per 1% bonus weapon damage); Bonus Damage 30 bullet (+0.8 damage per 1% bonus weapon damage) [On Wall Hit]
 - Numbers [file]: cooldown 20 s; range Cast Range 10 m, Wall Stun Range 7 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Stun Duration 0.6s
@@ -68,7 +68,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ultimate: Ira Domini
 - What it does [text]: Load your crossbow with 3 stakes, dealing massively increased Weapon Damage. The final stake is blessed, dealing bonus Pure Damage and executing low-health enemies.
-- Base damage [file]: Damage 120 bullet (+1.5 x bonus weapon damage %); Bonus Damage 95 (+1 x bonus weapon damage %) [While Blessed]
+- Base damage [file]: Damage 120 bullet (+1.5 damage per 1% bonus weapon damage); Bonus Damage 95 (+1 damage per 1% bonus weapon damage) [While Blessed]
 - Numbers [file]: cooldown 160 s; range: none on the card; duration 15 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Execute Threshold 8%
@@ -87,11 +87,11 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 | late | 32,100 | 30 | 3,3,3,2 | 33 | 764 | 802 | 51% | 534 | 41% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Consecrating Grenade (cd 20 s): Damage 35 bullet (35 + 1 x bonus weapon damage %) + Damage Per Second 35.6/s x 4.5 s (card stat Burn Duration 4.5 s) = **195**
-- [2] Gutshot (cd 10 s): Damage 85 bullet (85 + 0.7 x bonus weapon damage %) = **85**
+- [1] Consecrating Grenade (cd 20 s): Damage 35 bullet (35 + 1 damage per 1% bonus weapon damage) + Damage Per Second 35.6/s x 4.5 s (card stat Burn Duration 4.5 s) = **195**
+- [2] Gutshot (cd 10 s): Damage 85 bullet (85 + 0.7 damage per 1% bonus weapon damage) = **85**
   - not counted: Bonus Damage 30: a second hit row; only the largest hit is counted (can't tell if both land)
 - [3] Hex-Lined Snap Trap (cd 17 s): Damage 118.7 (80 + 2.2 x SP) = **119**
-- [4] Ira Domini (cd 145 s): Bonus Damage 217.6 (217.6 + 1 x bonus weapon damage %) = **218**
+- [4] Ira Domini (cd 145 s): Bonus Damage 217.6 (217.6 + 1 damage per 1% bonus weapon damage) = **218**
   - not counted: Damage 120: a second hit row; only the largest hit is counted (can't tell if both land)
 - Gun: 58.4 sustained DPS x 10 s = **584**
 

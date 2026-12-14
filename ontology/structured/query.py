@@ -1522,6 +1522,7 @@ def interaction(answer, source, compact=False):
         lines = [_compact_match(ln) for ln in lines]
         lines.insert(0, f"{_label(tool)} vs {_label(sid)} (short form: effects with the same answers together, no "
                         f"citations; 'detail' for every line with its source)")
+        lines[1:1] = _cc_vs_source_lines(tool, sid)
         for effs, short in merged:
             lines.append("- " + " | ".join(effs))
             lines.extend("    " + m for m in short)
@@ -1530,12 +1531,65 @@ def interaction(answer, source, compact=False):
         lines.append(heads[0])
         lines.extend("  also: " + h.split(" applies spirit damage on enemy ", 1)[-1] for h in heads[1:])
         lines.extend("  " + line for line in matches)
+    lines += _cc_vs_source_lines(tool, sid)
     if not blocks:
         lines += _type_mismatch(tool, sid)
     lines += dmg_lines
     if not lines:
         return f"Unknown interaction between {_label(tool)} and {_label(sid)}. {_cite(entities[tool])} {_cite(entities[sid])}"
     return "\n".join(lines)
+
+
+CC_ON_SOURCE = ("effect:silence", "effect:stun", "effect:disarm", "effect:sleep", "effect:interrupt")
+
+
+def _cc_vs_source_lines(tool, sid):
+    """When the answer puts crowd control on the enemy and the source is an ability: does it stop the source,
+    and if the source is a channel, does it end one already running. Said as far as the files and tooltips
+    establish it, and 'not established' where they do not."""
+    if not sid.startswith("ability:"):
+        return []
+    ccs = [r for r in applications if r["s"] == tool and r["o"] in CC_ON_SOURCE and r["q"].get("target") == "enemy"]
+    if not ccs:
+        return []
+    e = entities[sid]
+    bits = (e.get("behaviour") or {}).get("bits") or []
+    chan = "Channelled" in bits
+    name = e["name"]
+    out = []
+    for r in ccs:
+        kind = r["o"][7:]
+        dur = r["q"].get("duration_s")
+        cond = str(r["q"].get("condition") or "")
+        d = f" {dur:g} s" if dur else ""
+        tag = r["tag"]
+        if kind == "disarm":
+            out.append(f"crowd control · {_label(tool)} disarm{d}: stops the gun, not abilities; {name} is not "
+                       f"stopped by it [{tag}; effect: disarm]")
+            continue
+        if kind == "silence" and "NotSilencable" in bits:
+            out.append(f"crowd control · {_label(tool)} silence{d}: {name} is marked not silencable [file]")
+            continue
+        if kind == "silence":
+            line = f"crowd control · {_label(tool)} silence{d}: stops a new cast of {name} while it lasts [{tag}]"
+            if chan:
+                if any(x["o"] == "effect:interrupt" for x in ccs):
+                    line += "; it also interrupts (next line)"
+                elif "not interrupt" in cond:
+                    line += f"; it does not interrupt {name} once it is channelling [{tag}]"
+                else:
+                    line += (f"; NOT ESTABLISHED: whether a silence interrupts an ability already channelling "
+                             f"({name} is a channel [file]; open question in ontology/mechanics/"
+                             f"channels_and_interrupts.md)")
+            out.append(line + (f" — {cond}" if cond and "not interrupt" not in cond else ""))
+        elif kind == "interrupt":
+            out.append(f"crowd control · {_label(tool)} interrupts{d}: ends {name}"
+                       + (" while it channels" if chan else "") + f" [{tag}]")
+        elif kind in ("stun", "sleep"):
+            out.append(f"crowd control · {_label(tool)} {kind}{d}: stops {name} being cast while it lasts [{tag}]"
+                       + (f"; ending a channel already running: likely, not in the files [inferred]" if chan else "")
+                       + (f" — {cond}" if cond else ""))
+    return out
 
 
 def _spirit_k(r):
@@ -1707,9 +1761,11 @@ def _resist_exempt(source_id, effect_id):
 
 
 WEAPON_STATS = ("weapon_damage_increase", "weapon_damage")
-OTHER_STAT_WORDS = {"weapon_damage_increase": "bonus weapon damage %", "weapon_damage": "bonus weapon damage %",
-                    "weapon_power": "base weapon damage (Kinetic Carbine [wiki])", "melee": "light melee damage",
-                    "heavy_melee": "heavy melee damage", "power_increase": "boons"}
+# the unit one coefficient step is per: "+1 per 1% bonus weapon damage", not "x bonus weapon damage %"
+OTHER_STAT_WORDS = {"weapon_damage_increase": "1% bonus weapon damage", "weapon_damage": "1% bonus weapon damage",
+                    "weapon_power": "point of base weapon damage (Kinetic Carbine [wiki])",
+                    "melee": "point of light melee damage", "heavy_melee": "point of heavy melee damage",
+                    "power_increase": "boon"}
 OTHER_STAT_ARG = {"weapon_damage_increase": "the holder's weapon damage % or build",
                   "weapon_damage": "the holder's weapon damage % or build",
                   "melee": "the holder's light melee or build", "heavy_melee": "the holder's heavy melee or build",
@@ -1809,7 +1865,8 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                                   tag=STEP_TAGS["spirit"]))
             elif s["stat"] in WEAPON_STATS and weapon_pct is not None:
                 value += s["coefficient"] * weapon_pct
-                steps.append(dict(step=f"+ {s['coefficient']:g} x {weapon_pct:g} bonus weapon damage %",
+                steps.append(dict(step=f"+ {s['coefficient'] * weapon_pct:g} ({s['coefficient']:g} damage per 1% "
+                                       f"bonus weapon damage, at {weapon_pct:g}%)",
                                   value=round(value, 3), tag="inferred"))
             elif s["stat"] == "power_increase" and boons is not None:
                 value += s["coefficient"] * boons
@@ -1818,11 +1875,12 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                     (light_melee if s["stat"] == "melee" else heavy_melee) is not None:
                 m = light_melee if s["stat"] == "melee" else heavy_melee
                 value += s["coefficient"] * m
-                steps.append(dict(step=f"+ {s['coefficient']:g} x {m:g} {s['stat'].replace('_', ' ')} damage",
+                steps.append(dict(step=f"+ {s['coefficient'] * m:g} ({s['coefficient']:g} per point of "
+                                       f"{'light melee' if s['stat'] == 'melee' else 'heavy melee'} damage, at {m:g})",
                                   value=round(value, 3), tag="inferred"))
             elif s["stat"] != "spirit":
                 what = OTHER_STAT_WORDS.get(s["stat"], s["stat"])
-                steps.append(dict(step=f"NOT INCLUDED: scales with {what} x {s['coefficient']:g}"
+                steps.append(dict(step=f"NOT INCLUDED: +{s['coefficient']:g} per {what}"
                                        + (f" (give {OTHER_STAT_ARG[s['stat']]})" if s["stat"] in OTHER_STAT_ARG
                                           else ": not modelled, formula not in the files")
                                        + "; the number is without it",

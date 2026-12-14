@@ -133,6 +133,11 @@ class Ctx:
             self.props.setdefault(k, (p, bn, bt, cd, cu))
         self.reads, self.nvs, self.used, self.rules, self.effects = set(), [], set(), set(), []
 
+    def held(self, u):
+        """An uptime share, or 1.0 when the caller asks for the debuff held on the target (compute's
+        debuff_full): the 'while it is up' figure next to the averaged one."""
+        return 1.0 if self.key in (self.env.get("debuff_full") or ()) else u
+
     # ---- reading the card
     def has(self, k):
         return k in self.props
@@ -610,14 +615,17 @@ def _(c):
     up, shots, t = _buildup_uptime(c)
     c.read("BuildUpDuration", "DebuffDuration")
     v = c.v("OutgoingDamagePenaltyPercent")
-    c.add("enemy_out_dmg", -v * up, f"target deals {v:g}% damage after {shots} shots ({t:.1f}s), x {up:.2f}")
+    up = c.held(up)
+    c.add("enemy_out_dmg", -v * up, f"target deals {v:g}% damage for {c.v('DebuffDuration'):g}s after {shots} shots "
+                                     f"({t:.1f}s of firing), x {up:.2f}", peak=-v)
     c.nv("enemy_heal", "HealAmpReceivePenaltyPercent", "HealAmpRegenPenaltyPercent")
 
 
 @model("upgrade_juggernaut")
 def _(c):
-    u = c.a("debuff_uptime")
-    c.add("enemy_fire_slow", c.v("FireRateSlow") * u, f"enemies shooting you: fire rate -{c.v('FireRateSlow'):g}%, x {u:.2f}")
+    u = c.held(c.a("debuff_uptime"))
+    c.add("enemy_fire_slow", c.v("FireRateSlow") * u, f"enemies shooting you: fire rate -{c.v('FireRateSlow'):g}%, x {u:.2f}",
+          peak=c.v("FireRateSlow"))
     c.read("FireRateSlowDuration")
 
 
@@ -744,7 +752,8 @@ def _(c):
     cd = c.block_cd("BulletArmorReduction")
     up = c.uptime(c.v("AbilityDuration"), cd)
     c.add("bullet_shred", c.v("BulletArmorReduction") * up, f"target bullet resist {c.v('BulletArmorReduction'):g}% active 5 s/{cd:g}s, x {up:.2f}", peak=c.v("BulletArmorReduction"))
-    c.add("enemy_fire_slow", c.v("FireRateSlow") * up, f"target fire rate -{c.v('FireRateSlow'):g}%, x {up:.2f}")
+    c.add("enemy_fire_slow", c.v("FireRateSlow") * c.held(up), f"target fire rate -{c.v('FireRateSlow'):g}%, "
+          f"x {c.held(up):.2f}", peak=c.v("FireRateSlow"))
     c.read("AbilityCastRange")
 
 
@@ -849,8 +858,9 @@ def _(c):
 
 @model("upgrade_suppressor")
 def _(c):
-    u = c.a("debuff_uptime")
-    c.add("enemy_fire_slow", c.v("FireRateSlow") * u, f"target fire rate -{c.v('FireRateSlow'):g}% after your spirit damage, x {u:.2f}")
+    u = c.held(c.a("debuff_uptime"))
+    c.add("enemy_fire_slow", c.v("FireRateSlow") * u, f"target fire rate -{c.v('FireRateSlow'):g}% after your spirit "
+          f"damage, x {u:.2f}", peak=c.v("FireRateSlow"))
     c.read("AbilityDuration")
 
 
@@ -1414,7 +1424,8 @@ def _(c):
     m1 = c.v("SingleTargetPlayerMultiplier")
     m = m1 if c.a("nearby_enemies") < 1 else 1
     c.add("bullet_shred", c.v("BulletArmorReduction") * m * ia, f"enemy bullet resist {c.v('BulletArmorReduction'):g}% x{m:g} (one enemy near) in 15 m, x {ia:.2f} (in_aura)", peak=c.v("BulletArmorReduction") * m)
-    c.add("enemy_fire_slow", c.v("FireRateSlow") * m * ia, f"enemy fire rate -{c.v('FireRateSlow'):g}% x{m:g}, x {ia:.2f}")
+    c.add("enemy_fire_slow", c.v("FireRateSlow") * m * c.held(ia), f"enemy fire rate -{c.v('FireRateSlow'):g}% "
+          f"x{m:g}, x {c.held(ia):.2f}", peak=c.v("FireRateSlow") * m)
     c.read("Radius")
 
 
@@ -1570,7 +1581,7 @@ def _(c):
     # build-up for ImmunityDuration after the silence, so one debuff per fight [text: upgrade_proc_silence_desc]
     _, shots, t = _buildup_uptime(c)
     T, d = c.T(), c.v("DebuffDuration")
-    u = min(max(0.0, T - t), d) / T if T else 0.0
+    u = c.held(min(max(0.0, T - t), d) / T if T else 0.0)
     c.add("enemy_spirit_out", -c.v("TechDamageReduction") * u,
           f"target spirit damage {c.v('TechDamageReduction'):g}% for {d:g}s once the build-up fills ({shots} hits, "
           f"{t:.1f}s of firing with every bullet hitting), x {u:.2f} of a {T:g}s fight (fight_s)",

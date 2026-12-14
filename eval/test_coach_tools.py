@@ -313,7 +313,7 @@ class ToolTests(unittest.TestCase):
                "candidates": ["Suppressor", "Spirit Shielding", "Spirit Lifesteal", "Battle Vest", "Rusted Barrel"],
                "brief": True}
         out = run("calculator", inp)
-        self.assertLess(len(out), 1600)
+        self.assertLess(len(out), 1800)     # 1,600 until round 7 added the debuff line and fight damage
         self.assertIn("do not add rows", out)
         rows = {ln[2:].split(" 1,")[0].split(" 800")[0]: ln for ln in out.splitlines() if ln.startswith("- ")}
         self.assertIn("debuff_uptime=1", rows["Suppressor"])
@@ -607,6 +607,87 @@ class ReviewRequestTests(unittest.TestCase):
         self.assertEqual(res["text"], "# Review\nfine")
         self.assertFalse(any(c["is_error"] for c in res["calls"]), res["calls"])
         self.assertEqual(breakpoints(fake.requests[1]), 3)
+
+
+def run(name, inp):
+    """One tool call through the coach's tool runner; fails on a tool error."""
+    r = CT.run_tool(name, inp)
+    if r["is_error"]:
+        raise AssertionError(r["content"])
+    return r["content"]
+
+
+class CalculatorRound7Tests(unittest.TestCase):
+    """Match 3 round 3 (Venator vs Seven, data/buy_tests/match3_round3/gaps.md, 2026-12-14): items valued for what
+    they deny, silence vs channel, melee in the fight, upgrade families."""
+
+    M5 = {"hero": "Venator", "level": 30,
+          "items": ["Restorative Shot", "Extra Health", "Titanic Magazine", "Fleetfoot", "Berserker", "Spellslinger",
+                    "Close Quarters", "Swift Striker", "Battle Vest", "Spirit Resilience", "Rapid Recharge"],
+          "ability_tiers": [3, 3, 1, 3], "free_slots": 1, "target_hero": "Seven", "target_souls": 43000,
+          "target_items": ["Opening Rounds", "Cultist Sacrifice", "Battle Vest", "Enchanter's Emblem", "Healbane",
+                           "Spirit Lifesteal", "Mystic Expansion", "Superior Duration", "Rapid Recharge",
+                           "Escalating Exposure", "Boundless Spirit", "Spirit Burn"],
+          "target_tiers": [3, 2, 3, 3], "brief": True}
+
+    def rows(self, cands):
+        out = run("calculator", dict(self.M5, candidates=cands))
+        return {ln[2:].split(" ")[0]: ln for ln in out.splitlines() if ln.startswith("- ")}
+
+    def test_silencer_debuff_and_denial_against_seven(self):
+        r = self.rows(["Silencer", "Inhibitor", "Colossus"])
+        self.assertIn("DEBUFF ON SEVEN: its spirit damage -25%", r["Silencer"])
+        self.assertIn("while it is on him", r["Silencer"])
+        self.assertIn("DENIES silence", r["Silencer"])
+        self.assertIn("Static Charge", r["Silencer"])
+        self.assertIn("not established", r["Silencer"])
+        self.assertNotIn("crowd control", r["Silencer"].split("DENIES")[0])
+        self.assertIn("DEBUFF ON SEVEN: all its damage -30%", r["Inhibitor"])
+        self.assertNotIn("DEBUFF", r["Colossus"])
+
+    def test_cut_and_deny_items(self):
+        sys.path.insert(0, os.path.join(ROOT, "calc"))
+        import deadlock_calc as C
+        D = C.Data(C.DEFAULT_DATA)
+        import argparse
+        a = argparse.Namespace(target="Seven", target_items=["Mystic Burst"], target_souls=43000, target_tiers="3,2,3,3")
+        eh = C.parse_enemy_hits(D, a, 43000, dict((k, v[0]) for k, v in C.ASSUMPTIONS.items()))
+        for name in ("Knockdown", "Silence Wave", "Cursed Relic", "Disarming Hex"):
+            self.assertTrue(C.deny_words(D, D.find_item(name), eh).startswith("DENIES"), name)
+        self.assertIn("disarm", C.deny_words(D, D.find_item("Disarming Hex"), eh))
+        self.assertNotIn("not established", C.deny_words(D, D.find_item("Silence Wave"), eh))
+
+    def test_silence_vs_channel_interaction(self):
+        out = run("interaction", {"answer": "Silencer", "source": "Storm Cloud"})
+        self.assertIn("NOT ESTABLISHED: whether a silence interrupts an ability already channelling", out)
+        out = run("interaction", {"answer": "Silence Wave", "source": "Storm Cloud"})
+        self.assertIn("does not interrupt Storm Cloud", out)
+        out = run("interaction", {"answer": "Cursed Relic", "source": "Storm Cloud"})
+        self.assertIn("interrupts", out)
+
+    def test_melee_counted_and_family(self):
+        out = run("calculator", {"hero": "Venator", "souls": 5800, "items": ["Extra Health"],
+                                 "ability_tiers": [0, 2, 0, 0], "candidates": ["Melee Charge"], "brief": True})
+        self.assertIn("melee_hits=1", out)
+        self.assertIn("fight damage +", out)
+        out = run("calculator", {"hero": "Venator", "souls": 30000, "items": ["Extra Health"],
+                                 "ability_tiers": [1, 1, 1, 1], "candidates": ["Fortitude", "Colossus"], "brief": True})
+        self.assertEqual(out.count("SHARES your Extra Health"), 2)
+        self.assertIn("same family: Colossus", run("lookup", {"name": "Fortitude"}))
+
+    def test_what_answers_leads_with_threat(self):
+        out = run("what_answers", {"hero": "Seven", "budget": 7866, "owned_items": ["Extra Health"],
+                                   "ability_tiers": [3, 2, 3, 3]})
+        self.assertLess(out.index("THREAT"), out.index("Answers to its effects"))
+        self.assertLess(out.index("CHANNEL Storm Cloud"), out.index("Answers to its effects"))
+        minor = [ln for ln in out.splitlines() if ln.startswith("Minor (")]
+        self.assertTrue(minor)
+        self.assertNotIn("T2 slow", out.split("Minor (")[0])
+
+    def test_weapon_scaling_wording(self):
+        out = run("ability_numbers", {"name": "Gutshot", "weapon_damage_pct": 26})
+        self.assertIn("per 1% bonus weapon damage", out)
+        self.assertNotIn("x bonus weapon damage %", out)
 
 
 if __name__ == "__main__":

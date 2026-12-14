@@ -236,7 +236,22 @@ def _captured(fn, *a, errors=None, **kw):
 
 
 # ------------------------------------------------------------------ the tools
+DETAIL_MAX = 2   # candidates per long-form result; the rest come back in the brief form (10k characters for 3)
+
+
 def t_calculator(inp):
+    cands = inp.get("candidates")
+    if inp.get("detail") and not inp.get("full_report") and isinstance(cands, list) and len(cands) > DETAIL_MAX:
+        # split: the long form for the first two, the brief form for the rest, said at the top
+        long_ = _calculator(dict(inp, candidates=cands[:DETAIL_MAX]))
+        rest = _calculator(dict(inp, candidates=cands[DETAIL_MAX:], detail=False, brief=True))
+        rest = "\n".join(ln for ln in rest.splitlines() if ln.startswith("- "))
+        return (f"LONG FORM FOR {', '.join(cands[:DETAIL_MAX])} ONLY (the long form takes {DETAIL_MAX} candidates "
+                f"per call; ask again with the others for theirs). The others, brief form:\n{rest}\n\n{long_}")
+    return _calculator(inp)
+
+
+def _calculator(inp):
     c = calc()
     hero = _str(inp, "hero", True)
     argv = [hero]
@@ -590,6 +605,13 @@ def _upgrade_path(name, owned):
                  + (f"; which builds from {', '.join(D.shop[x]['Name'] + ' (' + format(D.shop[x]['Cost'], ',') + ')' for x in chain)}"
                     if chain else ""))
     lines.append(f"  builds into: " + (", ".join(f"{D.shop[x]['Name']} ({D.shop[x]['Cost']:,})" for x in into) or "nothing"))
+    # siblings: other upgrades of the same component; the component is consumed by whichever is bought first
+    for comp in direct:
+        sib = sorted((x for x in D.builds_into.get(comp, ()) if x in D.shop and x != k), key=lambda x: D.shop[x]["Cost"])
+        if sib:
+            lines.append(f"  same family: {', '.join(D.shop[x]['Name'] for x in sib)} also build{'s' if len(sib) == 1 else ''} from "
+                         f"{D.shop[comp]['Name']}: buying one consumes it, so the other costs its full list price "
+                         f"[file: Components]")
     if owned:
         res = c._candidate(D, own, it["Name"])[1]
         if isinstance(res, str):
@@ -710,10 +732,18 @@ def _answers_at_shop(text, budget, owned):
                 found.setdefault(k, {}).setdefault(what, how)
             if re.search(r"(?<![\w'])" + re.escape(nm) + r"(?![\w'])", ans) and k not in found:
                 found.setdefault(k, {}).setdefault(what, "see line")
-    now, later, have = [], [], []
+    now, later, have, minor = [], [], [], {}
     for k, effs in found.items():
         res = c._candidate(D, own, D.shop[k]["Name"])[1]
-        eff = "; ".join(f"{w} ({h})" for w, h in list(effs.items())[:3]) + (f"; +{len(effs) - 3} more" if len(effs) > 3 else "")
+        # a slow is minor next to damage and hard crowd control: its answers go on one short line at the end
+        major = {w: h for w, h in effs.items() if not _minor_effect(w)}
+        for w, h in effs.items():
+            if _minor_effect(w):
+                pay = "owned" if isinstance(res, str) else f"{res[1]:,}"
+                minor.setdefault(w, []).append(f"{D.shop[k]['Name']} {pay}" + (f" ({h})" if h != "confirmed" else ""))
+        if not major:
+            continue
+        eff = "; ".join(f"{w} ({h})" for w, h in list(major.items())[:3]) + (f"; +{len(major) - 3} more" if len(major) > 3 else "")
         if isinstance(res, str):
             have.append(f"{D.shop[k]['Name']} ({res}): {eff}")
             continue
@@ -726,17 +756,12 @@ def _answers_at_shop(text, budget, owned):
     out.append(f"AT THE SHOP (budget {f'{budget:,.0f}' if budget is not None else 'not given'}; "
                f"owned: {', '.join(D.shop[k]['Name'] for k in own) or 'none given'}); an upgrade pays the difference "
                f"[record].")
+    # what defines the threat first: the damage its abilities deal, its channels and what breaks them; then the
+    # answers to that damage; then answers to its other effects; minor effects (slows) last and short
+    # (2026-12-14: the line-of-sight line sat under price-ranked answers to a slow)
+    out.append("THREAT, what deals the damage:")
+    out += ["  " + ln for ln in dmg]
     out += [ln for ln in head if ln.startswith("CHANNEL")]
-    if have:
-        out.append("  you already own: " + " | ".join(have))
-    if now:
-        out.append("  affordable now, cheapest first:")
-        out += ["    " + r for _, r in sorted(now)]
-    else:
-        out.append("  affordable now: none of the answers")
-    if later:
-        out.append("  not affordable yet: " + ", ".join(r.split(":")[0].replace(" pay", "") for _, r in sorted(later)))
-    # damage answers (resist, barriers) for the kinds this kit deals, the ones in budget, largest first
     q = query()
     for kind, tag in (("spirit", "  spirit:"), ("bullet", "  gun:")):
         if not any(ln.startswith(tag) for ln in dmg):
@@ -753,9 +778,25 @@ def _answers_at_shop(text, budget, owned):
             elif budget is None or res[1] <= budget:
                 rows.append((k, f"{st} [pay {res[1]:,}" + (f", upgrades your {D.shop[res[2][0]]['Name']}" if res[2] else "") + "]"))
         if rows:
-            out.append(f"  {kind} damage answers in budget or owned (ranked by size; conditions as written): "
+            out.append(f"{kind} damage answers in budget or owned (ranked by size; conditions as written): "
                        + " | ".join(r for _, r in rows[:5]))
-    return "\n".join(out + dmg)
+    out.append("Answers to its effects (stuns, silences, item effects), affordable now, cheapest first:"
+               if now else "Answers to its effects: none affordable now")
+    out += ["  " + r for _, r in sorted(now)]
+    if have:
+        out.append("  you already own: " + " | ".join(have))
+    if later:
+        out.append("  not affordable yet: " + ", ".join(r.split(":")[0].replace(" pay", "") for _, r in sorted(later)))
+    for w, its in minor.items():
+        out.append(f"Minor ({w}: a slow, not damage): " + ", ".join(sorted(its)[:6])
+                   + (f", +{len(its) - 6} more" if len(its) > 6 else "") + " (price; how known if not confirmed)")
+    return "\n".join(out)
+
+
+def _minor_effect(what):
+    """An effect line that is a movement slow ('Lightning Ball · T2 slow'): minor next to damage and hard crowd
+    control. Fire-rate slows are not movement slows and stay."""
+    return bool(re.search(r"\bslow\b", what)) and "fire rate" not in what
 
 
 def t_interaction(inp):

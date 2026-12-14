@@ -360,3 +360,42 @@ Before/after of the complained-about calls: scratchpad script `r5/calls.py` run 
 - calc/MODEL_NOTES.md regenerated (--item-notes); calc/README.md weapon-scaling paragraph updated.
 - Checks: 4 unittest modules 85 OK; selfcheck failures 0, cross-check 0 differ; record_check identical to HEAD
   (unexplained 22 / 12 / 22 over the 4 records now present); both review dry runs and the live dry run exit 0.
+
+## Round 7 (2026-12-14): data/buy_tests/match3_round3/gaps.md, tool sections
+Re-ran the coach's calls at HEAD 4d1bc14 (scratch archive), then after each fix.
+1. Items valued for what they deny. compute() takes optional `debuff_full` (the debuff held on the target);
+   Ctx.held(). New in deadlock_calc.py: enemy_kit (parse_enemy_hits returns "kit"), cut_words, deny_words,
+   CC_DENY, ENEMY_CUT. Brief and compact rows now carry "DEBUFF ON <target>: ... your EHP vs <the damage it
+   cuts> +X while it is on him (item stats included); +Y at the model's uptime xU" and "DENIES <cc> N s on
+   <target>: his abilities <name dmg> ...; gets through: ...". Spirit Power cuts (TechPowerReduction) print the
+   target's hits before -> after. "crowd control" is dropped from "not valued" when a DENIES line exists.
+   The calculator's own split of the target's damage by type is not printed (it read gun-heavy for a spirit
+   Seven: the ult is averaged over its cooldown). Items affected (scan, Seven as target): Crushing Fists,
+   Cursed Relic, Disarming Hex, Focus Lens, Hunter's Aura, Inhibitor, Juggernaut, Knockdown, Lightning Scroll,
+   Phantom Strike, Rusted Barrel, Silence Wave, Silencer, Spirit Sap, Spirit Snatch, Suppressor.
+   Damage-amp debuffs (shred, Escalating Exposure) were already in fight damage with debuff_uptime: no change.
+2. query.interaction: `_cc_vs_source_lines` for an item with silence / stun / disarm / interrupt on an
+   ability. Silencer and Cursed Relic silence vs Storm Cloud: "NOT ESTABLISHED: whether a silence interrupts an
+   ability already channelling"; Silence Wave: "does not interrupt" [text]; Cursed Relic: interrupts [text];
+   stuns: likely, [inferred]. Added the general question to open question 2 of
+   ontology/mechanics/channels_and_interrupts.md.
+3. Melee: R["melee_fight_damage"] = melee_hits heavy melees x heavy melee x the target's bullet factor, in
+   fight_damage and the report; melee_hits joins the IF tag when it moves a row. Melee Charge (Venator, 5,800
+   souls): before "bullet EHP +107 (+6%)", after "fight damage +112 (+7%) [IF ability_hit_rate=1, melee_hits=1;
+   worst end +45]".
+4. Wording "+k damage per 1% bonus weapon damage, at W%" (calc report, query ability_numbers steps, NOT INCLUDED
+   step, hero sheets). Melee: "k per point of heavy melee damage, at M". 3 hero sheets changed.
+5. what_answers at the shop: THREAT block (ability damage, Spellbreaker line), CHANNEL lines, damage answers,
+   then answers to effects, then "Minor (<slow>): ..." one line. Movement slows only.
+6. Sale rows: the second number is now labelled "WITHOUT THE SALE (as if a slot were free)". Long form with
+   three or more candidates: 5 rows + 2 ability lines per candidate, then a count; the tool splits detail calls
+   over 2 candidates (long form for the first 2, brief rows for the rest, said at the top). 9.6k -> 6.9k.
+7. lookup: "same family: X also builds from <component>: buying one consumes it" [file]. Compare rows (brief
+   and compact): "SHARES your <component> with <other>: buy one and the other costs its full list price".
+8. Point Blank: the IF tag was dropped because the first shown number (melee EHP) was flat. gain_brief now
+   shows fight damage when it moves >= 4% and tags the first shown number that rests on the assumptions. The
+   worst-end tag names only the assumptions that move that number (Colossus no longer prints melee_hits=3).
+- Tests: CalculatorRound7Tests (6). Brief-size bound 1,600 -> 1,800 (debuff line and fight damage added).
+- Checks: 4 unittest modules 91 OK; selfcheck failures 0, cross-check 0 differ; record_check identical
+  (exact 369 / 310 / 354, unexplained 22 / 12 / 22); build.py output unchanged; MODEL_NOTES unchanged; effects
+  page regenerated; both review dry runs and the live dry run exit 0.

@@ -285,7 +285,7 @@ def rotation(D, hk, R, tiers):
             ut = " [card prop not typed as damage; calculator skips it, added here]" if h.get("untyped") else ""
             sc = h.get("scaled") or {}
             terms = ([f"{g(h['k'])} x SP"] if h.get("k") or not sc else []) + \
-                [f"{g(k)} x bonus weapon damage %" for t_, k in sc.items() if t_ in dc.WEAPON_SCALES] + \
+                [f"{g(k)} damage per 1% bonus weapon damage" for t_, k in sc.items() if t_ in dc.WEAPON_SCALES] + \
                 [f"{g(k)} x {'light' if t_ == 'melee' else 'heavy'} melee" for t_, k in sc.items() if t_ in dc.MELEE_SCALES]
             kind = f" {h['dtype']}" if h.get("dtype") not in (None, "spirit") else ""
             e["parts"].append((f"{h['name']} {fmt(h['value'])}{kind} ({fmt(h['base'])} + {' + '.join(terms)}){ut}",
@@ -492,7 +492,7 @@ def ability_block(D, hk, slot, card, base_R):
         nums.append(f"{d['name']} {fmt(d['base'])}" + (f"/s" if d["per_second"] else "")
                     + (f" {d['dtype']}" if d.get("dtype") and d["dtype"] != "spirit" else "")
                     + (f" (+{g(d['k'])} x SP)" if d["k"] else "")
-                    + "".join(f" (+{g(k)} x bonus weapon damage %)" for t_, k in sc.items() if t_ in dc.WEAPON_SCALES)
+                    + "".join(f" (+{g(k)} damage per 1% bonus weapon damage)" for t_, k in sc.items() if t_ in dc.WEAPON_SCALES)
                     + "".join(f" (+{g(k)} x {'light' if t_ == 'melee' else 'heavy'} melee)" for t_, k in sc.items()
                               if t_ in dc.MELEE_SCALES)
                     + (f" [{t.strip(':')}]" if t else ""))

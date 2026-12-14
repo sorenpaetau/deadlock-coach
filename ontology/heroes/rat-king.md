@@ -39,7 +39,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Scrap Grenade
 - What it does [text]: Throw a grenade of scrap that detonates multiple times, dealing Bullet Damage and applying Slow. The grenade can be meleed to knock it away.
-- Base damage [file]: Detonation Damage 60 bullet (+0.6 x bonus weapon damage %)
+- Base damage [file]: Detonation Damage 60 bullet (+0.6 damage per 1% bonus weapon damage)
 - Numbers [file]: cooldown 26 s; range: none on the card
 - Spirit scaling [file]: Move Speed +0.08 x SP
 - Other card stats [file]: Move Speed 20%; Detonations 3; Detonation Radius 8m; Slow Duration 4s; Big Detonation Move Speed 40%; Slow Duration 4s
@@ -69,7 +69,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ultimate: Rule, Ratannia!
 - What it does [text]: Charge up and summon the banner of Ratannia, granting all nearby allies increased Move Speed, immunity from slows, and reduced incoming damage while near the banner.
-- Base damage [file]: Damage 200 bullet (+1.2 x bonus weapon damage %) [Banner Slam]
+- Base damage [file]: Damage 200 bullet (+1.2 damage per 1% bonus weapon damage) [Banner Slam]
 - Numbers [file]: cooldown 180 s; range: none on the card; duration 10 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Move Speed 5m; Damage Reduction 15%; Radius 20m; Move Speed 40%; Flag Duration 12s; Radius 20m
@@ -88,12 +88,12 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 | late | 32,100 | 30 | 3,3,3,2 | 33 | 671 | 475 | 41% | 275 | 29% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Scrap Grenade (cd 18 s): Detonation Damage 120 bullet (120 + 0.6 x bonus weapon damage %) = **120**
+- [1] Scrap Grenade (cd 18 s): Detonation Damage 120 bullet (120 + 0.6 damage per 1% bonus weapon damage) = **120**
 - [2] Rat Swarm (cd 24 s): 0 counted
   - not counted: Damage per Bite 9.4 (= 8 + 0.08 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [3] Royal Pestments (cd 14 s): 0 counted
   - not counted: no damage number on the card
-- [4] Rule, Ratannia! (cd 155 s): Damage 200 bullet (200 + 1.2 x bonus weapon damage %) = **200**
+- [4] Rule, Ratannia! (cd 155 s): Damage 200 bullet (200 + 1.2 damage per 1% bonus weapon damage) = **200**
 - Gun: 53.4 sustained DPS x 10 s = **534**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
