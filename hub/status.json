@@ -1,52 +1,21 @@
 {
-  "updated": "2026-12-13 20:40",
+  "updated": "2026-12-13 20:55",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
   "running": [
-    "Calculator: model every item and how abilities respond to a build (Opus)",
-    "Playbook fixes: honest source counts, rebuilt live summary, shorter coach brief (Opus)",
-    "Wiki lookups: how duration, cooldown, resist and damage modifiers combine (Opus, browser pane)",
-    "Capture running for a second normal match (data/screens/match2)",
-    "Codex: break-the-ontology audit, GitHub issue 2 (was cut off by the restart)"
+    "Calculator: stop applying items to timers the game marks as non-scaling, plus a with-items cross-check (Opus)",
+    "Capture running for a second normal match (data/screens/match2)"
   ],
   "next": [
-    {
-      "title": "More coaching sessions and VOD reviews",
-      "detail": "The best material so far. Next fetch lifts the three-per-channel cap for them and targets what is still thin: Mid Boss and Rejuvenator timing, team-fight target priority, post-patch guides for Rem, Paige, Rat King"
-    },
-    {
-      "title": "A second match",
-      "detail": "Everything so far was tuned on one match. A second one tests the screen reader, the state read and the review on a game they have not seen"
-    },
-    {
-      "title": "Make the review a one-line command",
-      "detail": "Match id in, review out, so friends can use it without this session"
-    },
-    {
-      "title": "Fill the effects that still have no number",
-      "detail": "200 effects on enemies have no magnitude or no duration in the structured files because the game files give no single field for them. Worth a pass by hand for the common ones"
-    }
+    "Read the second match: reader accuracy on a match it was not fitted to, then a review from the record",
+    "Give the coach the calculator and ontology lookups as tools it can call",
+    "Fetch sources for states with no sourced principle (enemy shred, enemy anti-heal, gun-heavy while behind, when you are the fed one)",
+    "One number routine shared by the calculator and the ontology"
   ],
   "needs_you": [
-    {
-      "title": "Read the review of your match",
-      "detail": "data/reviews/153174882_review.md, written from the full record. Say where it is wrong or obvious; that is the test of the knowledge layer"
-    },
-    {
-      "title": "Try the live coach with your API key",
-      "detail": "live/coach_live.py is built and works in dry run; the real model call has never run. Steps in live/README.md. About $0.15 for the first press of a session and $0.01 for each later one at Sonnet 5.5 (estimates)"
-    },
-    {
-      "title": "Look at the new graphs",
-      "detail": "Graph previews now come from the structured ontology: try Haze, Dispel Magic, Cheat Death and Celeste vs Haze, and click a rule node. Say what reads badly"
-    },
-    {
-      "title": "One sandbox test, two minutes",
-      "detail": "Does weapon damage from items and from souls invested add or multiply? Holliday with Glass Cannon: a damage ratio of 2.39 means add, 2.85 means multiply. Steps in ontology/mechanics/formulas.md"
-    },
-    {
-      "title": "A licence for the repo",
-      "detail": "The repo is public with no licence chosen. MIT for the code is the usual pick; say the word"
-    }
+    "Three sandbox tests (ontology/mechanics/timers.md section 5): do two debuff-resist sources add or multiply; does an upgrade add to or replace the spirit coefficient; do weapon damage from items and investment add or multiply",
+    "Try the live coach with your own API key (the model call has never run)",
+    "Read the rebuilt live summary at the top of playbook/situations.md and say what reads wrong",
+    "A licence for the repo"
   ],
   "open_questions": [
     {
@@ -75,8 +44,11 @@
     }
   ],
   "settled_today": [
-    "Timers and scaling are in the structured ontology: upgrade tiers, spirit coefficients, which timers items change, ability_numbers() for a given build",
-    "Match-data tools audited and fixed (data_tools/REDTEAM.md)",
-    "Opinion layer audited (playbook/REDTEAM.md); fixes in progress"
+    "Ontology: upgrade tiers, spirit scaling, which timers items change, ability_numbers(); then fixed against Codex audit (all 24 of its tests pass)",
+    "Calculator: every item line modelled or named, assumptions printed, abilities respond to the build",
+    "How modifiers combine: mostly settled from the wiki (wiki_lookups.md section 13)",
+    "Opinion layer: audited, source counts split into named creators and Reddit, live summary rebuilt, coach brief shortened",
+    "Match-data tools: audited and fixed (data_tools/REDTEAM.md)",
+    "Coach is trusted like a smart person: short brief, labelled information, no claim checker (AGENTS.md)"
   ]
 }
