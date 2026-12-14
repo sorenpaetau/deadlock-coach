@@ -14,8 +14,9 @@ Snapshot = {
   "me":      {hero, level (the souls table's level: HUD + 1), souls_in_hand, net_worth (board souls at the board
               read), kda [k, d, a], alive (bool), respawn_in_s, items [name], items_unread (HUD cells not read),
               items_not_in_build, new_since_last_shop, sold_since_last_shop, last_shop_s,
-              slots {usable, filled, free, flex_locked}, abilities [{name, tier}] (tier None = not read, -1 = not
-              unlocked), abilities_age_s, spend {slot: souls}, next_step {slot: {spent, bonus_now, threshold,
+              slots {usable, filled, free, flex_locked}, abilities [{name, tier, age_s}] (tier None = not read,
+              -1 = not unlocked; age_s = that column's last read; None also when the upgrade panel and your
+              scoreboard bars disagree), abilities_age_s (the last panel read), spend {slot: souls}, next_step {slot: {spent, bonus_now, threshold,
               need, bonus_next, unit}}, income_per_min, income_span_s, max_health (calculator), max_health_read
               (board), resists {bullet, spirit} (%), ehp {bullet, spirit}},
   "plan":    {build_read (bool), shop_reads, tiles_seen_now, categories [{index, name, optional, tiles [{item,
@@ -218,6 +219,10 @@ def _age(now, t):
     return None if now is None or t is None else int(now - t)
 
 
+def mmss_(t):
+    return "?" if t is None else f"{int(t) // 60}:{int(t) % 60:02d}"
+
+
 # ---------------------------------------------------------------- the build
 def plan_of(st, rd, D, inv, unread, souls, clock_s, rate, owned_marked):
     """The loaded build with marks and prices for this inventory (buy_moment's settled build)."""
@@ -360,8 +365,20 @@ def from_screen(st, rd, hero, R=None, D=None, tab=None, hero_id=None):
     names = BMM.ability_names(hero)
     o = b["own"]
     if o.get("tiers"):
-        me["abilities"] = [{"name": n, "tier": (None if t is None else -1 if u is False else t)}
-                           for n, t, u in zip(names, o["tiers"], o["unlocked"])]
+        tcol = o.get("t_col") or [o.get("t")] * 4
+        bd = b["board"].get(hero) or {}
+        btiers = bd.get("tiers") or [None] * 4
+        me["abilities"] = []
+        for n, t, u, tc, bt in zip(names, o["tiers"], o["unlocked"], tcol, btiers):
+            a = {"name": n, "tier": None if t is None else -1 if u is False else t, "age_s": _age(clock_s, tc)}
+            # the two sources: the own upgrade panel and your column's scoreboard bars (which show a locked
+            # ability as 0). When both are read and differ, one of them is old or misread: not read.
+            if a["tier"] is not None and bt is not None and max(a["tier"], 0) != bt:
+                U(f"your {n} tier: the upgrade panel (read {mmss_(tc)}) says "
+                  f"{'locked' if a['tier'] < 0 else 'T' + str(a['tier'])}, your scoreboard bars (read "
+                  f"{mmss_(bd.get('t'))}) say T{bt}; not read")
+                a["tier"] = None
+            me["abilities"].append(a)
         me["abilities_age_s"] = _age(clock_s, o.get("t"))
         if any(a["tier"] is None for a in me["abilities"]):
             U("your ability tiers: " + ", ".join(a["name"] for a in me["abilities"] if a["tier"] is None)
@@ -738,7 +755,8 @@ def from_record(record, hero, t, D=None):
     usable = ECON.BASE_SLOTS + flex
     me["slots"] = {"usable": usable, "filled": len(inv), "free": usable - len(inv), "flex_locked": ECON.FLEX_SLOTS - flex}
     tiers = REC.tiers_at(F, t, slot_ids(F), is_ability)
-    me["abilities"] = [{"name": n, "tier": -1 if x is None else x} for n, x in zip(BMM.ability_names(hero), tiers)]
+    me["abilities"] = [{"name": n, "tier": -1 if x is None else x, "age_s": 0}
+                       for n, x in zip(BMM.ability_names(hero), tiers)]
     me["abilities_age_s"] = 0
     me["spend"] = spend_of(D, inv)
     me["next_step"] = steps_of(D, me["spend"])

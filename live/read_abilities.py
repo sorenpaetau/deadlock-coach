@@ -9,6 +9,11 @@ What the screen shows (measured on matches 153174882 and 154070738, logs/2026-12
     green pill = affordable now; "LOCKED" over a column with no pills = not unlocked. The panel is the local
     player's own, also while dead and spectating a teammate;
   - shop frames show neither (the shop covers the board and the panel is closed): own tiers come from memory.
+  - (2026-12-14) a tooltip or banner can lie over a panel column; an opaque green one passed for three bought
+    pills (Bebop's ultimate read T3 while it had no upgrade). A column is read only when the panel background
+    shows in the gaps between its pills and just above and below them: pills sit on the background, a cover
+    does not. The next pill you can buy is drawn bright (pale green, light green or white): read as affordable.
+    A locked ultimate you can unlock is one white "UNLOCK" block over the whole column: read as locked.
 Record check: deadlock-api lists one item entry per ability point spent on an ability (unlock, then each tier),
 so tier = entries - 1, unlocked = entries >= 1.
 """
@@ -25,6 +30,7 @@ PANEL_Y = (1249, 1220, 1191)               # T1 (bottom), T2, T3
 PILL_BOUGHT = np.array([45, 104, 67])
 PILL_OPEN = np.array([35, 35, 30])
 PANEL_BG = np.array([47, 45, 40])
+PANEL_GAPS = (1263, 1234, 1205, 1175)       # panel background below T1, between the pills, above T3
 
 
 def _green(c):
@@ -81,6 +87,10 @@ def board(a, dy, players):
     return res
 
 
+def _white(c):
+    return c.mean() > 200 and np.ptp(c) < 40
+
+
 def _close(c, ref, tol):
     return bool(np.all(np.abs(c - ref) <= tol))
 
@@ -88,22 +98,28 @@ def _close(c, ref, tol):
 def own_panel(a):
     """The local player's upgrade panel: {'tiers': [..], 'unlocked': [..], 'next_affordable': [..]} or None when
     the panel is not open / not readable. Per column: tier (0-3) or None, unlocked True/False/None."""
-    cells = []
-    for y in PANEL_Y:
-        row = []
-        for x in PANEL_X:
-            p = np.median(a[y - 3:y + 4, x - 40:x - 25].reshape(-1, 3).astype(np.int32), 0)
-            if _close(p, PILL_BOUGHT, 12):
-                row.append('B')
+    cells = [[None] * 4 for _ in PANEL_Y]
+    for c, x in enumerate(PANEL_X):
+        gaps = [np.median(a[y - 1:y + 2, x - 40:x - 25].reshape(-1, 3).astype(np.int32), 0) for y in PANEL_GAPS]
+        pills = [np.median(a[y - 3:y + 4, x - 40:x - 25].reshape(-1, 3).astype(np.int32), 0) for y in PANEL_Y]
+        if all(_white(p) for p in pills + gaps[1:3]):
+            for r in range(3):
+                cells[r][c] = 'U'                   # one white UNLOCK block over the column: locked, unlockable
+            continue
+        covered = not all(_close(g, PANEL_BG, 7) for g in gaps)
+        for r, p in enumerate(pills):
+            if covered:
+                cells[r][c] = '?'                   # something lies over the column: not read
+            elif _close(p, PILL_BOUGHT, 12):
+                cells[r][c] = 'B'
             elif _close(p, PILL_OPEN, 8):
-                row.append('O')
-            elif p[1] > 200 and p[0] > 110 and p[1] - p[0] > 25:
-                row.append('A')                     # pale green: affordable now
+                cells[r][c] = 'O'
+            elif p.mean() > 150 and p[1] >= p[0]:
+                cells[r][c] = 'A'                   # drawn bright (pale or light green, white): affordable now
             elif _close(p, PANEL_BG, 7):
-                row.append('-')                     # no pill (locked column)
+                cells[r][c] = '-'                   # no pill (locked column)
             else:
-                row.append('?')
-        cells.append(row)
+                cells[r][c] = '?'
     tiers, unlocked, afford = [], [], []
     seen = 0
     for c in range(4):
@@ -112,6 +128,9 @@ def own_panel(a):
             tiers.append(None); unlocked.append(None); afford.append(None)
             continue
         seen += 1
+        if col == ['U', 'U', 'U']:
+            tiers.append(0); unlocked.append(False); afford.append(True)
+            continue
         if col == ['-', '-', '-']:
             tiers.append(0); unlocked.append(False); afford.append(False)
             continue

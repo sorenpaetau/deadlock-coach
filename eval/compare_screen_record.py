@@ -1,10 +1,11 @@
 """Reader check: the Snapshot read from the screen against the Snapshot cut from the match record.
 
 Usage: python -X utf8 -I eval/compare_screen_record.py [snapshot.json ...]
-Default: data/buy_tests/sections_v1/*/*.snapshot.json (14 shop moments of three matches). The record is picked by
+Default: data/buy_tests/sections_v3/*/*.snapshot.json (14 shop moments of three matches). The record is picked by
 the snapshot's hero (RECORDS below). Each field is compared at the game time the screen read it: own souls, items,
-level and deaths at the shop's time; own tiers at the time of the upgrade-panel read; each enemy's items at the
-time of that column's read; enemy souls, enemy tiers and the team gap at the board read.
+level and deaths at the shop's time; own tiers at the time each column of the upgrade panel was read (also one
+ability at a time, "own tier, each"); each enemy's items at the time of that column's read; enemy souls, enemy
+tiers and the team gap at the board read.
 
 A difference is put in one of these:
 - timing: the screen value equals the record at the shop time though the read was older, or the record changes
@@ -118,10 +119,16 @@ def compare(scr, R):
     else:
         add("own level", me["level"], rm["level"])
     st = [a["tier"] for a in me["abilities"]]
-    ta = t - (me.get("abilities_age_s") or 0)
-    tiers = lambda x: [a["tier"] for a in R.at(x)["me"]["abilities"]]
-    add("own tiers", None if any(x is None for x in st) else st, tiers(ta), tiers(t),
-        edge=[tiers(ta - EDGE_S), tiers(ta + EDGE_S)])
+    # each ability at the time its column was last read (age_s; older snapshots have one age for all four)
+    tas = [t - (a.get("age_s") if a.get("age_s") is not None else me.get("abilities_age_s") or 0)
+           for a in me["abilities"]]
+    tier_at = lambda i, x: R.at(x)["me"]["abilities"][i]["tier"]
+    tiers = lambda d=0: [tier_at(i, x + d) for i, x in enumerate(tas)]
+    add("own tiers", None if any(x is None for x in st) else st, tiers(), [tier_at(i, t) for i in range(len(st))],
+        edge=[tiers(-EDGE_S), tiers(EDGE_S)])
+    for i, a in enumerate(me["abilities"]):          # the same, one ability at a time
+        add("own tier, each", a["tier"], tier_at(i, tas[i]), tier_at(i, t), who=a["name"],
+            edge=[tier_at(i, tas[i] - EDGE_S), tier_at(i, tas[i] + EDGE_S)])
     rb = {e["hero"]: e for e in board["enemies"]}
     rn = {e["hero"]: e for e in now["enemies"]}
     for e in scr["enemies"]:
@@ -167,7 +174,7 @@ VERDICT = {True: "agree", "timing": "timing", "between samples": "between sample
 
 
 def main(argv):
-    paths = argv or sorted(glob.glob(os.path.join(ROOT, "data", "buy_tests", "sections_v1", "*", "*.snapshot.json")))
+    paths = argv or sorted(glob.glob(os.path.join(ROOT, "data", "buy_tests", "sections_v3", "*", "*.snapshot.json")))
     D = SNAP.SR.C.Data(SNAP.SR.C.DEFAULT_DATA)
     recs, tally = {}, {}
     for path in paths:

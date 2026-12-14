@@ -146,6 +146,8 @@ def fold_tab(st, rd, hero, D=None):
         cu = o.get('unlocked') or [None] * 4
         o['tiers'] = [x if y is None else (y if x is None else max(x, y)) for x, y in zip(cur, tiers)]
         o['unlocked'] = [x if y is None else (bool(y) or bool(x)) for x, y in zip(cu, unl)]
+        # each column's own read time: a column covered on this frame keeps its older value and its older time
+        o['t_col'] = [x if y is None else t for x, y in zip(o.get('t_col') or [None] * 4, tiers)]
         o['t'], o['file'] = t, rd.get('file')
     for p in rd['players']:
         h = (p.get('hero') or {}).get('value')
