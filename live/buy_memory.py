@@ -24,10 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-import match_state as MS          # noqa: E402
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+from live import match_state as MS  # noqa: E402
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 from game import economy as ECON  # noqa: E402
@@ -209,7 +206,7 @@ def fold_tab(st, rd, hero, D=None):
 def panel_summary(rd, D, me):
     """Compact summary of one death panel: total, killer, top sources with amount and type."""
     try:
-        import state_read as SR
+        from live import state_read as SR
         d = json.loads(json.dumps(rd))
         SR.resolve_heroes(d, None, None)
         enemies = {p['_hero'].rstrip('?') for p in d['players'] if p['team'] != me['team']}

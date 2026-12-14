@@ -5,10 +5,7 @@ to extraction. A changed tooltip or value should prompt review of the case.
 """
 from subprocess import list2cmdline
 
-if __package__:
-    from . import query
-else:
-    import query
+from ontology.structured import query
 
 
 # Question, function, arguments, required answer fragments, forbidden fragments.

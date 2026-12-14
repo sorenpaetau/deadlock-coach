@@ -16,6 +16,9 @@ Usage (from the project folder):
 """
 import argparse, math, os, re, sys
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 # =====================================================================================================
 # ASSUMPTIONS. Every rule here is [inferred], [unknown] or [wiki] (see formulas.md and its Sandbox test
 # sheet). [wiki] = stated on the Deadlock Wiki, read 2026-12-12 (ontology/mechanics/wiki_lookups.md), not
@@ -238,9 +241,8 @@ NO_RANGE = {"imbue_slot"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-if PROJECT not in sys.path:
-    sys.path.insert(0, PROJECT)
 from game import catalog          # noqa: E402
+from game.errors import InputError, exits_on_input_error  # noqa: E402
 from game import text as T        # noqa: E402
 from game import economy          # noqa: E402
 DEFAULT_DATA = catalog.GAME_DATA
@@ -248,6 +250,10 @@ DEFAULT_API = catalog.API_ASSETS
 DEFAULT_SHEETS = os.path.join(PROJECT, "out", "heroes")
 
 SLOT_NAME = economy.SLOT_NAME
+
+
+class CalcError(InputError):
+    """An unknown or ambiguous name, or a setting the calculator cannot read; the message says which."""
 
 # Item stat keys (in the card's "Innate" block) that feed the computed numbers. [file] keys, labels from
 # localization: BaseAttackDamagePercent = "Weapon Damage %", TechPower = "Spirit Power", etc.
@@ -367,7 +373,7 @@ class Data:
         cands = [k for k, h in self.heroes.items() if h["Name"].lower().startswith(n)]
         if len(cands) == 1:
             return cands[0]
-        raise SystemExit(f"Unknown hero '{name}'. Try --list-heroes.")
+        raise CalcError(f"Unknown hero '{name}'. Try --list-heroes.")
 
     def find_item(self, name):
         n = name.lower().strip()
@@ -378,8 +384,8 @@ class Data:
         if len(cands) == 1:
             return cands[0]
         if cands:
-            raise SystemExit(f"Item '{name}' is ambiguous: " + ", ".join(self.shop[c]["Name"] for c in cands))
-        raise SystemExit(f"Unknown item '{name}'. Try --list-items.")
+            raise CalcError(f"Item '{name}' is ambiguous: " + ", ".join(self.shop[c]["Name"] for c in cands))
+        raise CalcError(f"Unknown item '{name}'. Try --list-items.")
 
     def boons_from_souls(self, souls):
         return sum(1 for r in self.souls_rows if r.get("PowerIncrease") and r["RequiredSouls"] <= souls)
@@ -394,8 +400,7 @@ class Data:
 
 
 # ----------------------------------------------------------------------------------------- items
-sys.path.insert(0, HERE)          # -I does not put the script's folder on the path
-import item_models as IM          # noqa: E402
+from calc import item_models as IM  # noqa: E402
 
 
 def item_lines(D, key):
@@ -847,7 +852,7 @@ def parse_imbue(D, hkey, text):
         if (cards.get(s) or {}).get("Name", "").lower() == target.lower():
             return k, int(s)
     names = ", ".join(f"{s} = {(cards.get(s) or {}).get('Name')}" for s in ("1", "2", "3"))
-    raise SystemExit(f"imbue target '{target}' is not one of {D.heroes[hkey]['Name']}'s abilities; give a slot or a name "
+    raise CalcError(f"imbue target '{target}' is not one of {D.heroes[hkey]['Name']}'s abilities; give a slot or a name "
                      f"({names}; ultimates cannot be imbued by most items)")
 
 
@@ -868,11 +873,11 @@ def parse_pickups(text):
         if n in ("move_speed", "clip_pct"):
             continue      # recorded by match records, no number in the calculator
         if n not in PICKUP_CHANNELS:
-            raise SystemExit(f"pickups take {', '.join(PICKUP_CHANNELS)} (got '{n}')")
+            raise CalcError(f"pickups take {', '.join(PICKUP_CHANNELS)} (got '{n}')")
         try:
             out[n] = out.get(n, 0.0) + float(v)
         except ValueError:
-            raise SystemExit(f"pickup value for {n} is not a number: '{v}'")
+            raise CalcError(f"pickup value for {n} is not a number: '{v}'")
     return out
 
 
@@ -902,7 +907,7 @@ def parse_enemy_hits(D, a, souls, A):
             tt = tuple(int(x) for x in a.target_tiers.split(","))
             assert len(tt) == 4 and all(0 <= t <= 3 for t in tt)
         except (ValueError, AssertionError):
-            raise SystemExit(f"target tiers are four numbers 0-3, e.g. 2,1,1,3 (got '{a.target_tiers}')")
+            raise CalcError(f"target tiers are four numbers 0-3, e.g. 2,1,1,3 (got '{a.target_tiers}')")
         hits, said = enemy_spirit_hits(D, th, tk, ts, tt, A), f"tiers {','.join(map(str, tt))} as given"
     else:
         tt = (0, 0, 0, 0)
@@ -955,11 +960,11 @@ def parse_enemy_shred(D, a, hk, souls, A):
         for part in a.enemy_shred.replace(" ", "").split(","):
             n, _, v = part.partition("=")
             if n not in ("bullet", "spirit"):
-                raise SystemExit(f"enemy shred takes bullet and spirit, e.g. bullet=10,spirit=8+10 (got '{part}')")
+                raise CalcError(f"enemy shred takes bullet and spirit, e.g. bullet=10,spirit=8+10 (got '{part}')")
             try:
                 es[n] += [float(x) for x in v.split("+") if x]
             except ValueError:
-                raise SystemExit(f"enemy shred for {n} is not a number: '{v}'")
+                raise CalcError(f"enemy shred for {n} is not a number: '{v}'")
         said.append(f"shred figure given: {a.enemy_shred}" + (" (taken as the whole shred: target items not added)"
                                                               if a.attacker_items is None and a.target_items else ""))
     if es is not None:
@@ -1787,7 +1792,6 @@ _QUERY = []
 def _query():
     """ontology/structured/query.py, loaded once (read only)."""
     if not _QUERY:
-        sys.path.insert(0, PROJECT)
         from ontology.structured import query as Q
         Q.load(os.path.join(PROJECT, "ontology", "structured"))
         _QUERY.append(Q)
@@ -1984,7 +1988,7 @@ def shared_component_words(D, item_keys, cands):
     for cname in cands:
         try:
             ck, res = _candidate(D, item_keys, cname)
-        except SystemExit:
+        except CalcError:
             continue
         if isinstance(res, str):
             continue
@@ -2429,7 +2433,6 @@ def structured_crosscheck(D, verbose=True):
     """Every ability with a cooldown item, a duration item, a range item and a charge item, against
     ontology/structured query.ability_numbers (read only). Returns the list of differences."""
     try:
-        sys.path.insert(0, PROJECT)
         from ontology.structured import query as Q
     except Exception as e:  # noqa
         print(f"  structured cross-check skipped: {type(e).__name__}: {e}")
@@ -2602,6 +2605,7 @@ def item_notes(D):
 
 
 # ----------------------------------------------------------------------------------------- main
+@exits_on_input_error
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Naive Deadlock stat calculator (see the ASSUMPTIONS block at the top).")
     ap.add_argument("hero", nargs="?", help="hero name, e.g. Haze, 'Lady Geist', hero_atlas")

@@ -26,9 +26,9 @@ import json
 import os
 import sys
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 

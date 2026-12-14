@@ -31,6 +31,9 @@ from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 ROOT = os.path.realpath(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HUB = os.path.join(ROOT, "hub")
 GIT = r"C:\Program Files\Git\cmd\git.exe"
@@ -317,8 +320,6 @@ def overview():
 STRUCT = os.path.join(ROOT, "ontology", "structured")
 STRUCT_FILES = ("entities", "relations", "rules")
 sys.dont_write_bytecode = True  # the hub writes nothing, not even __pycache__ next to query.py
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
 from ontology.structured import query as SQ  # noqa: E402
 
 _sq_lock = threading.RLock()

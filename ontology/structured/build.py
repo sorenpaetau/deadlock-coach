@@ -6,12 +6,9 @@ from pathlib import Path
 import re
 import sys
 
-if __package__:
-    from . import ability_effects, item_effects, audit, upgrade_ops
-else:
-    # run by path (test_interactions.py does): the repo root, for the game package
+if __name__ == "__main__" and not __package__:   # run by path (test_interactions.py does): the repo root
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    import ability_effects, item_effects, audit, upgrade_ops
+from ontology.structured import ability_effects, item_effects, audit, upgrade_ops  # noqa: E402
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 
@@ -958,10 +955,7 @@ def main():
         (out / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
                                              encoding="utf-8", newline="\n")
     # Queries load the generated files. Run the competency questions on this build.
-    if __package__:
-        from . import query, questions
-    else:
-        import query, questions
+    from ontology.structured import query, questions
     query.load(out)
     report = audit.report(HERE.parent, version, entities, relations, rules, mentions, questions.table())
     report += "\n" + "\n".join(questions.cards()) + "\n"

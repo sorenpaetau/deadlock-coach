@@ -91,7 +91,6 @@ class MatchFactsTests(unittest.TestCase):
         self.assertRegex(self.t, r"\| 21:00-24:00 \| 3,578 \| 54% \|")
 
     def test_build_json_runs_in_the_calculator(self):
-        sys.path.insert(0, ROOT)
         from coach import tools as CT
         blobs = [json.loads(m) for m in re.findall(r"`(\{\"(?:hero|target_hero)\".*?\})`", self.t)]
         focus = [b for b in blobs if "hero" in b]
@@ -124,7 +123,6 @@ class MatchFactsTests(unittest.TestCase):
         for b in answers[:2]:
             r = CT.run_tool("what_answers", b)
             self.assertFalse(r["is_error"], r["content"][:300])
-        sys.path.insert(0, os.path.join(ROOT, "ontology", "structured"))
         for b in [h for h in holders if h["holder_hero"] in ("Lash", "Victor")][:3]:
             ab = {"Lash": "Ground Strike", "Victor": "Pain Battery", "Paige": "Conjured Fortress", "Shiv": "Serrated Knives",
                   "Haze": "Sleep Dagger", "Graves": "Grasping Hands"}.get(b["holder_hero"])
@@ -179,9 +177,8 @@ class MatchFacts2Tests(unittest.TestCase):
 class ReviewRequestTests(unittest.TestCase):
     """coach/review.py's assembly: the live opinion block reframed, enemy cards cut to the kit (test-3 gap reports)."""
     def test_opinion_reframed_and_cards_cut(self):
-        sys.path.insert(0, ROOT)
         from coach import review as RV
-        op, missed = RV.review_opinion(RV.LV.opinion_layer()[0])
+        op, missed = RV.review_opinion(RV.P.opinion_layer()[0])
         self.assertEqual(missed, [])
         self.assertNotIn("the read shows", op)
         self.assertIn("The match record shows positions each second", op)

@@ -93,3 +93,44 @@ Left as is (different rules, not copies): match_facts `unspent_before` (inventor
 match_facts `held_by_slot` (already uses `inventory`), score_shop's closure of components.
 
 Result `g2`: IDENTICAL to base; 91 tests OK; self-check 0 failures; structured identical; extras IDENTICAL.
+
+## 3. Importable packages, no path patching (commit "packages")
+
+Done with two edit scripts (scratchpad `g3_packages.py`, `g3_split.py`; each edit asserts its old text occurs once).
+
+- `__init__.py` (one docstring line) in calc, coach, live, data_tools, ontology, ontology/structured, eval, hub.
+- Every repo import is by package path: `from calc import deadlock_calc as C`, `from live import state_read as SR`,
+  `from ontology.structured import query`, ... (19 lazy sibling imports in coach_live alone). The `if __package__:
+  from . import x / else: import x` pairs in ontology/structured are gone.
+- No `sys.path.insert` in library code. The one bootstrap left is the same two lines at the top of each script that
+  is run by path, guarded so it does nothing on import or under `-m`:
+  `if __name__ == "__main__" and not __package__: sys.path.insert(0, <repo root>)`. In: calc/deadlock_calc.py,
+  calc/record_check.py, coach/review.py, coach/tools.py, data_tools/{build_effects_page, build_hero_sheets,
+  build_stats, fetch_match_record, match_facts}.py, hub/server.py, live/{buy_moment, buy_session, coach_live,
+  fetch_icons, match_state, read_frame, read_kda, read_scoreboard, read_shop, score_abilities, score_reader,
+  score_shop, state_read}.py, ontology/structured/build.py, eval/test_coach_tools.py. (`python -I path` does not put
+  the script's folder or the cwd on the path, so a script run that way needs it; `python -m pkg.mod` from the root
+  does not.) Checked: 20 entry points start with `python -m ...` (`--help`, rc 0; read_frame has no argparse and
+  fails on `--help` at HEAD too).
+- The cycle: the model API client (`API_URL` .. `SERVER_FALLBACK`, `request_body`, `call_api`, `cost_usd`,
+  `press_costs`) moved verbatim to `coach/api.py`; the prompt pieces both modes use (`rel`, `read_text`, `slug`,
+  the page constants, `template_prompt`, `md_section`, `opinion_layer`, `rules_block`, `structured`, the hero block
+  `hero_sheets` and its helpers) to `coach/prompt.py`. coach_live imports them under the same names, so its own code
+  and its users (buy_session sets `CL.BUY_OPINION`, reads `CL.DEFAULT_MODEL`) are unchanged. coach/review.py imports
+  `coach.api` and `coach.prompt`; importing it now loads no `live.*` module (checked in `sys.modules`). The two tests
+  that reached through `RV.LV` now use `RV.P`.
+- Exceptions: `game/errors.py` holds `InputError(ValueError)` and `exits_on_input_error`, a decorator for `main()`
+  that turns it into `sys.exit(message)` (same stderr text and status 1 as the old `raise SystemExit(message)`).
+  Raised instead of SystemExit in library code: deadlock_calc (`CalcError(InputError)`: unknown/ambiguous hero or
+  item, imbue target, pickups, target tiers, enemy shred), state_read.build (wrong kind, layout, hero not on board),
+  score_reader.column_truth, coach_live.offline_buy_block and its "local player not settled", coach/prompt
+  template_prompt, review.roster / run_facts. Catch sites updated: calc `_upgrade_competition`, tools `_captured`
+  (both kinds) and the three find wrappers, coach_live hero_api_id / state read / buy moment, state_read (2),
+  buy_session. main() functions keep their own SystemExits for argument checks.
+
+Error-path change (no golden covers it): an InputError is an Exception, so the broad "never crash" handlers now catch
+an unknown-name error where a SystemExit used to pass through them and end the process: coach/tools.py run_tool
+(reports "error from X (internal, CalcError)"), coach_live's frame / memory / fold handlers, buy_memory 217,
+buy_moment 335, the calculator's self-check and structured cross-check, hub/server 254 and 735.
+
+Result `g3`: IDENTICAL to base; 91 tests OK; self-check 0; structured identical; extras IDENTICAL.

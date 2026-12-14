@@ -27,17 +27,17 @@ import os
 import re
 import sys
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-import match_state as MS          # noqa: E402
-import read_shop as RS            # noqa: E402
-import buy_memory as BMM          # noqa: E402
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+from live import match_state as MS  # noqa: E402
+from live import read_shop as RS    # noqa: E402
+from live import buy_memory as BMM  # noqa: E402
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 from game import economy as ECON  # noqa: E402
+from game.errors import exits_on_input_error  # noqa: E402
 
 SAME_PLACE = 15          # px: a tile read at the same place in two frames
 SWITCH_MIN_TILES = 6     # a build switch needs at least this many lattice tiles in the frame ...
@@ -615,6 +615,7 @@ def moment(st, rd, R, clock_s, snap, inv):
                                   'souls': ((rd.get('hud') or {}).get('souls_in_hand') or {}).get('value')})
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('frame', help='a saved shop_*.png')
@@ -622,7 +623,7 @@ def main():
     ap.add_argument('--history', required=True, help='folder with the Tab readings of the same match')
     ap.add_argument('--shop-readings', help='folder of shop readings of the same match (default <history>/shop)')
     a = ap.parse_args()
-    import coach_live as CLV
+    from live import coach_live as CLV
     print(CLV.offline_buy_block(a.frame, a.hero, a.history, a.shop_readings)[0])
 
 

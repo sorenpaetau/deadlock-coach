@@ -6,10 +6,7 @@ or a mention of a teammate's debuff into a new enemy application.
 """
 
 
-if __package__:
-    from . import upgrade_ops
-else:
-    import upgrade_ops
+from ontology.structured import upgrade_ops
 
 TIMER_SCALES = ("duration", "cooldown", "charge_cooldown", "max_charges", "range", "radius")
 

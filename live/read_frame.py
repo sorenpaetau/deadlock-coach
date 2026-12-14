@@ -24,14 +24,15 @@ import time
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import read_scoreboard as SB          # noqa: E402
-import read_digits as DG             # noqa: E402
-import read_kda as KDA               # noqa: E402
-import read_names as NM              # noqa: E402
-import ocr_win as OCR                # noqa: E402
-import read_shop as RS               # noqa: E402
-import read_abilities as RA          # noqa: E402
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from live import read_scoreboard as SB     # noqa: E402
+from live import read_digits as DG        # noqa: E402
+from live import read_kda as KDA          # noqa: E402
+from live import read_names as NM         # noqa: E402
+from live import ocr_win as OCR           # noqa: E402
+from live import read_shop as RS          # noqa: E402
+from live import read_abilities as RA     # noqa: E402
 
 REF_CX = 1720.0
 

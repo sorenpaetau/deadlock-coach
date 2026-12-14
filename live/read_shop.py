@@ -35,10 +35,9 @@ import sys
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
 
 PANEL = (1340, 30, 2840, 1300)
@@ -140,7 +139,7 @@ def tint(a, cx, cy):
 
 # ---------------------------------------------------------------- the read
 def ocr_lines(img):
-    import ocr_win as OCR
+    from live import ocr_win as OCR
     lines = OCR.ocr(img.crop(PANEL), scale=1.5, words=True)
     L = []
     for ln in lines:

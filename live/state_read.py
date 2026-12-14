@@ -52,14 +52,15 @@ import re
 import statistics
 import sys
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(PROJECT, 'calc'))
-import deadlock_calc as C  # noqa: E402
-sys.path.insert(0, PROJECT)
+from calc import deadlock_calc as C  # noqa: E402
 from ontology.structured import query as Q  # noqa: E402
 from game import text as T  # noqa: E402
 from game import economy as ECON  # noqa: E402
+from game.errors import InputError, exits_on_input_error  # noqa: E402
 
 GAP_PCT = 5.0
 FED_PCT = 25.0
@@ -562,7 +563,7 @@ def match_source(D, src, attacker, att_items, enemy, pool=None):
         hk = None
         try:
             hk = D.find_hero(attacker)
-        except SystemExit:
+        except InputError:
             pass
         for s, c in sorted((D.acards.get(hk) or {}).items()):
             if s in '1234' and c.get('Name'):
@@ -599,7 +600,7 @@ def match_source(D, src, attacker, att_items, enemy, pool=None):
         for h, its in pool.items():
             try:
                 hk = D.find_hero(h)
-            except SystemExit:
+            except InputError:
                 hk = None
             for sl, c in sorted((D.acards.get(hk) or {}).items()):
                 if sl in '1234' and c.get('Name'):
@@ -710,13 +711,13 @@ def build(reading, hero, prevs=None, hist_dir=None):
     D = C.Data(C.DEFAULT_DATA, C.DEFAULT_API)
     d = load(reading)
     if d.get('kind') != 'tab':
-        raise SystemExit(f'{reading}: kind is {d.get("kind")!r}, not an in-game Tab frame'
+        raise InputError(f'{reading}: kind is {d.get("kind")!r}, not an in-game Tab frame'
                          + (f' ({"; ".join(d["warnings"])})' if d.get('warnings') else ''))
     if d.get('layout', 'normal') != 'normal':
         # Street Brawl (4v4): names / souls / K/D/A are cropped at 6v6 positions and the left team's names land on
         # the wrong item columns; team totals and thresholds assume 6 a side. A 6v6 board misdetected as Street
         # Brawl (a darker frame) gave the local player another player's items.
-        raise SystemExit(f'{reading}: layout {d.get("layout")!r}; only the 6v6 board is supported'
+        raise InputError(f'{reading}: layout {d.get("layout")!r}; only the 6v6 board is supported'
                          + (f' ({"; ".join(d["warnings"])})' if d.get('warnings') else ''))
     notes = []
     earlier = earlier_readings(d, prevs, hist_dir, notes)
@@ -732,7 +733,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
         resolve_heroes(pv, None, None)
     me = next((p for p in players if p['_hero'].rstrip('?').lower() == hero.lower()), None)
     if not me:
-        raise SystemExit(f'{hero} not found on the board')
+        raise InputError(f'{hero} not found on the board')
     mine = me['team']
     theirs = 'right' if mine == 'left' else 'left'
     for side in ('left', 'right'):
@@ -1227,6 +1228,7 @@ def render(R, D):
     return '\n'.join(L)
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('reading')

@@ -40,43 +40,23 @@ import os
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-if PROJECT not in sys.path:
-    sys.path.insert(1, PROJECT)
 from coach import tools as CT          # noqa: E402  (coach/tools.py, coach/loop.py)
 from coach import loop as CL           # noqa: E402
 from game import text as T             # noqa: E402
-
-API_URL = "https://api.anthropic.com/v1/messages"
-API_VERSION = "2026-10-21"
-FALLBACK_BETA = "server-side-fallback-2026-07-01"
-DEFAULT_MODEL = "claude-sonnet-5-5"
-MODELS = ("claude-sonnet-5-5", "claude-haiku-5-5", "claude-opus-5-5", "claude-fable-5-2")
-# USD per million tokens: input, output, cache read (from the claude-api skill's model table, cached 2026-11-03).
-# Cache writes are billed at 1.25x input (5-minute TTL) or 2x input (1-hour TTL).
-PRICES = {
-    "claude-sonnet-5-5": (2.00, 10.00, 0.10),
-    "claude-haiku-5-5": (0.10, 0.50, 0.01),      # cache-read price not listed in the skill: 0.1x input assumed
-    "claude-opus-5-5": (4.00, 20.00, 0.20),
-    "claude-fable-5-2": (8.00, 40.00, 0.20),
-}
-SERVER_FALLBACK = {"claude-sonnet-5-5", "claude-opus-5-5", "claude-fable-5-2"}   # Haiku 5.5 has none
-
-RULES_PAGES = [  # coach/snapshot_prompt.md "Always" list (healing page always loaded so the cached prefix is stable)
-    "ontology/mechanics/economy_and_slots.md",
-    "ontology/mechanics/damage_and_stacking.md",
-    "ontology/mechanics/removal_and_immunity.md",
-    "ontology/mechanics/healing_and_antiheal.md",
-]
-ITEMS = "out/items.md"
-STRUCTURED = "ontology/structured"
-SITUATIONS = "playbook/situations.md"
-TEMPLATE = "coach/snapshot_prompt.md"
+from game.errors import InputError, exits_on_input_error  # noqa: E402
+# moved to coach/api.py and coach/prompt.py (shared with coach/review.py); imported here under the same names
+from coach.api import (API_URL, API_VERSION, FALLBACK_BETA, DEFAULT_MODEL, MODELS, PRICES,  # noqa: E402,F401
+                       SERVER_FALLBACK, request_body, call_api, WRITE_MULT, cost_usd, press_costs)
+from coach.prompt import (RULES_PAGES, ITEMS, STRUCTURED, SITUATIONS, TEMPLATE, ITEMS_HEAD,  # noqa: E402,F401
+                          rel, read_text, slug, template_prompt, md_section, opinion_layer, rules_block,
+                          clip, structured, sheet_section, md_tables, damage_profile, ability_extras,
+                          parse_answers, render_answers, enemy_card, legend_text, teammate_line,
+                          drop_section, enemy_line, hero_sheets)
 
 LIVE_ADDENDUM = """LIVE MODE (this overrides the template above where they differ):
 - Output only the four labelled parts, each starting on its own line exactly as **Read**:, **Buy**:, **Play**:,
@@ -90,31 +70,15 @@ TOOLS_LINE = """- The player is waiting in a match: each tool round costs them s
   number or a lookup would change the pick. Tool rounds are capped; a note says when none are left."""
 NO_TOOLS_LINE = """- No tools and no calculator output in this mode; the numbers in the state read (spend, steps, max HP / EHP,
   souls in hand against tier prices) are the arithmetic you have. Item prices and stats are in the item list."""
-ITEMS_HEAD = {"full": f"=== {ITEMS} (every shop item; Enhanced / Corrupted lines are deltas) ===",
-              "index": f"=== {ITEMS}, one line per item (the `lookup` tool gives the full entry) ==="}
 
 
 # ------------------------------------------------------------------ small helpers
-def rel(p):
-    return os.path.join(PROJECT, p.replace("/", os.sep))
-
-
-def read_text(p):
-    with open(rel(p), encoding="utf-8") as f:
-        return f.read()
-
-
 def now_iso():
     return time.strftime("%Y-%m-%d %H:%M:%S")
 
 
 def est_tokens(chars):
     return round(chars / 4)
-
-
-def slug(hero):
-    """Hero name as read (a trailing '?' marks a portrait-only read) -> the hero page's file name."""
-    return T.slug((hero or "").rstrip("?"))
 
 
 def write_json_atomic(path, obj):
@@ -128,55 +92,6 @@ def write_json_atomic(path, obj):
         except PermissionError:
             time.sleep(0.05)
     os.replace(tmp, path)
-
-
-# ------------------------------------------------------------------ static context (cached)
-def template_prompt(tools=True, path=TEMPLATE):
-    """The prompt block of a template (coach/snapshot_prompt.md), without its placeholder lines and the
-    Working-notes part; without tools, also without the paragraph about tools ("You have tools...")."""
-    md = read_text(path)
-    m = re.search(r"## The prompt\s*```\n(.*?)\n```", md, re.S)
-    if not m:
-        raise SystemExit(f"{path}: prompt block not found")
-    paras = re.split(r"\n\s*\n", m.group(1))
-    keep = []
-    for p in paras:
-        if p.lstrip().startswith("Then, under a"):
-            continue
-        if not tools and p.lstrip().startswith("You have tools"):
-            continue
-        lines = [ln for ln in p.splitlines() if not re.search(r"\{[^}]+\}", ln)
-                 and not re.match(r"\s*</?(rules_and_numbers|opinion|state_read)\b", ln)]
-        if lines:
-            keep.append("\n".join(lines))
-    return "\n\n".join(keep)
-
-
-def md_section(text, title_re):
-    """Body of the first '## ' section whose heading matches title_re, up to the next '## '."""
-    m = re.search(r"^## (" + title_re + r")[^\n]*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-    return (m.group(0).strip() if m else None)
-
-
-def opinion_layer():
-    text = read_text(SITUATIONS)
-    sec = md_section(text, r"For a live prompt")
-    which = "For a live prompt"
-    if not sec:
-        sec = md_section(text, r"1\. The most repeated ideas")
-        which = "1. The most repeated ideas"
-    return sec or "", which
-
-
-def rules_block(items="full"):
-    """<rules_and_numbers>: the four mechanics pages and the item list (whole, or the one-line index)."""
-    parts = ["<rules_and_numbers>"]
-    for p in RULES_PAGES:
-        parts.append(f"=== {p} ===\n{read_text(p).strip()}")
-    body = read_text(ITEMS).strip() if items == "full" else CT.item_index()
-    parts.append(f"{ITEMS_HEAD[items]}\n{body}")
-    parts.append("</rules_and_numbers>")
-    return "\n\n".join(parts)
 
 
 # Buy requests: the four mechanics pages (~45k chars) and the whole item list (~62k) were mostly unread by
@@ -234,7 +149,7 @@ def buy_static_system(tools=True, opinion=None):
 def relevant_items(build, inv, R, D):
     """Full items.md entries for: the build's unowned items, owned items and what they upgrade into, and items an
     enemy holds (confident reads). Everything else is in the index."""
-    import buy_moment as BM
+    from live import buy_moment as BM
     I = BM.Items(D)
     owned = list(dict.fromkeys(inv or []))
     names = []
@@ -265,310 +180,6 @@ def static_system(tools=True, items="full"):
     parts.append(f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
                  f'source="{SITUATIONS}, section {which}">\n{op}\n</opinion>')
     return "\n\n".join(parts), which
-
-
-def clip(s, n):
-    s = re.sub(r"\s+", " ", s or "").strip()
-    return s if len(s) <= n else s[:n - 1].rstrip() + "…"
-
-
-# ---- the structured ontology (ontology/structured/query.py, its stable generator interface only)
-_Q = None
-
-
-def structured():
-    global _Q
-    if _Q is None:
-        if PROJECT not in sys.path:
-            sys.path.insert(0, PROJECT)
-        from ontology.structured import query as q
-        q.load(rel(STRUCTURED))
-        _Q = q
-    return _Q
-
-
-def sheet_section(text, words):
-    """Body of the first '## ' section of a hero sheet whose heading contains `words` (by text, not position)."""
-    for m in re.finditer(r"^## ([^\n]*)\n(.*?)(?=^## |\Z)", text, re.M | re.S):
-        if words.lower() in m.group(1).lower():
-            return m.group(2)
-    return ""
-
-
-def md_tables(text):
-    """Markdown tables in text -> [[{header: cell}]]."""
-    out, cur, head = [], None, None
-    for ln in text.splitlines() + [""]:
-        if ln.startswith("|"):
-            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
-            if head is None:
-                head, cur = cells, []
-            elif not all(re.fullmatch(r":?-+:?", c) for c in cells):
-                cur.append(dict(zip(head, cells)))
-        elif head is not None:
-            out.append(cur)
-            head, cur = None, None
-    return out
-
-
-def damage_profile(text):
-    """The sheet's damage-profile label plus the 'mid' row of its two tables (gun vs ability rotation, and what
-    +10 spirit power / +10% weapon damage add). Columns are found by header text."""
-    sec = sheet_section(text, "damage profile")
-    lab = re.search(r"\*\*Label: (\w+)\*\* \(([^)]*)\)", sec)
-    line = f"damage profile {lab.group(1)} ({lab.group(2)})" if lab else "damage profile not on the sheet"
-    mid = [r for t in md_tables(sec) for r in t if r.get("point") == "mid"]
-    a = next((r for r in mid if "gun 10 s" in r), None)
-    b = next((r for r in mid if "+10 SP: rotation" in r), None)
-    if a:
-        line += (f"; at mid ({a.get('souls', '?')} souls, tiers {a.get('tiers', '?')}, no items): gun {a['gun 10 s']} "
-                 f"per 10 s vs ability rotation {a.get('ability rotation', '?')} (rotation share "
-                 f"{a.get('rotation share', '?')}, {a.get('share without ultimate', '?')} without the ult)")
-    if b:
-        line += (f"; +10 spirit power adds {b.get('+10 SP: rotation', '?')} to the rotation, +10% weapon damage "
-                 f"adds {b.get('+10% weapon: gun 10 s', '?')} to the gun")
-    return line
-
-
-CITE = re.compile(r"\s*\[(?:file|text|wiki|calc|inferred)[^\]]*\]")
-DMG_KEY = re.compile(r"Damage|DPS")
-NOT_DMG = re.compile(r"Pct|Percent|Threshold|Radius|Range|Reduction|Resist|Amp|Duration")
-
-
-def ability_extras(full, hero):
-    """From the full hero card: per ability name, the damage numbers with their scaling and the upgrade lines
-    (stat-key parentheses and citations dropped)."""
-    out, cur = {}, None
-    for ln in full.splitlines():
-        ln = CITE.sub("", ln).rstrip()
-        h = re.match(re.escape(hero) + r" (?:\d|ult) / (.+?)(?: · .*)?$", ln)
-        if h:
-            cur = out.setdefault(h.group(1).strip(), {"dmg": [], "up": []})
-            continue
-        if cur is None:
-            continue
-        d = re.match(r"\s+(\w+) \(base ([^)]+)\) scales with (.+?) x ([-\d.]+)$", ln)
-        if d and DMG_KEY.search(d.group(1)) and not NOT_DMG.search(d.group(1)):
-            cur["dmg"].append(f"{d.group(1)} {d.group(2)} (+{d.group(4)} x {d.group(3)})")
-        u = re.match(r"\s+(T\d) upgrade: (.*)$", ln)
-        if u:
-            txt = re.sub(r"\s*\((?:[A-Za-z]+ [-+][^,()]*,? ?)+\)$", "", u.group(2)).replace(" .", ".")
-            cur["up"].append(f"{u.group(1)} {clip(txt, 90)}")
-    return out
-
-
-# Answers that a general rule gives to (nearly) every enemy debuff. Only a grouping for display: each effect's
-# own answer list is checked, and a member it lacks is named ("debuff set minus X").
-DEBUFF_SET = (("Dispel Magic", "removes"), ("Divine Barrier", "removes"), ("Cheat Death", "removes"),
-              ("Counterspell", "blocks"), ("Unstoppable", "blocks"))
-MODE_TAG = {"confirmed": "", "confirmed (wiki)": "wiki", "by rule": "rule", "inferred": "inferred",
-            "gets through (wiki)": "wiki: gets through", "not removed (wiki)": "wiki: not removed"}
-
-
-def parse_answers(rows):
-    """answers_for_hero_rows -> ({(ability, compact effect line): [answer dict]}, legend facts). The rows are
-    data (query.py's public rows API); nothing here parses answer text."""
-    out, legend, resist = {}, {}, []
-    for r in rows:
-        cur = out.setdefault((r["ability"], r["fact"]), [])
-        if r["how"] == "no shop answer":
-            continue
-        if r["group"] == "debuff_resist":
-            if not any(a["kind"] == "debuff_resist" for a in cur):
-                cur.append({"kind": "debuff_resist"})
-            amt = "" if r["magnitude"] is None else f" {r['magnitude']:g}{r['unit'] or ''}"
-            resist.append(f"{r['answer']}{amt}")
-            continue
-        part = r["part"] if r["part"] in ("active", "passive") else ""
-        ans = {"kind": "item", "item": r["answer"], "verb": r["predicate"], "mode": r["how"], "act": part,
-               "cost": bool(r["holder_cost"]), "note": r["note"] or ""}
-        if r["holder_cost"]:
-            legend.setdefault("costs", {}).setdefault(r["answer"], "; ".join(r["holder_cost"]))
-        cur.append(ans)
-    if resist:
-        legend["debuff_resist"] = ", ".join(dict.fromkeys(resist))
-    return out, legend
-
-
-def render_answers(ans):
-    """One effect's answers in one line: the items outside the debuff set first, then the set (with any member
-    that is confirmed more strongly than by rule, and any member it lacks)."""
-    items = [a for a in ans if a["kind"] == "item"]
-    std = {(i, v) for i, v in DEBUFF_SET}
-    have = {(a["item"], a["verb"]) for a in items}
-    in_set = [p for p in DEBUFF_SET if p in have]
-    use_set = len(in_set) >= 3
-    bits, seen = [], set()
-    for a in items:
-        key = (a["item"], a["verb"])
-        if key in seen:
-            continue
-        seen.add(key)
-        if use_set and key in std and a["mode"] == "by rule" and not a["note"]:
-            continue
-        # A wiki row with two halves (Metal Skin blocks Fixation's bullet bonus; the stacks still land) is one
-        # answer whose note carries the second half (query.py scopes wiki rows to one effect).
-        verb = a["verb"].replace("does_not_", "does not ").replace("_", " ")
-        tags = [t for t in (a["act"] if not (use_set and key in std) else "", MODE_TAG.get(a["mode"], a["mode"]),
-                            a["note"], "holder cost" if a["cost"] and a["item"] != "Cheat Death" else "") if t]
-        bits.append(f"{a['item']} {verb}" + (f" ({', '.join(tags)})" if tags else ""))
-    if use_set:
-        lacks = [i for i, v in DEBUFF_SET if (i, v) not in have]
-        bits.append("debuff set" + (" minus " + ", ".join(lacks) if lacks else ""))
-    if any(a["kind"] == "debuff_resist" for a in ans):
-        bits.append("debuff resist")
-    return "; ".join(bits) if bits else "no shop answer listed"
-
-
-def enemy_card(q, hero, sheet_text, legend, answers_on=True):
-    """Compact structured card + damage numbers + upgrade lines, each enemy-facing effect with its answers
-    (answers_on=False: without the answers, which `what_answers` gives)."""
-    compact = q.hero_card(hero, compact=True).splitlines()
-    extras = ability_extras(q.hero_card(hero), hero)
-    answers, leg = parse_answers(q.answers_for_hero_rows(hero))
-    for k, v in leg.items():
-        if k == "costs":
-            legend.setdefault("costs", {}).update(v)
-        else:
-            legend[k] = v
-    lines = [compact[0] + (f"; {damage_profile(sheet_text)}" if sheet_text else "")]
-    used, ab = set(), None
-
-    def close(name):
-        ex = extras.get(name or "")
-        if ex and ex["dmg"]:
-            lines.append("  damage: " + "; ".join(ex["dmg"]))
-        if ex and ex["up"]:
-            lines.append("  upgrades: " + "; ".join(ex["up"]))
-
-    for ln in compact[1:]:
-        # ability line: "n Name (cd ..) — plain-language summary"; the summary is kept on the card
-        h = re.match(r"(?:\d|ult) (.+?)(?: \((.*)\))?$", ln.split(" — ", 1)[0])
-        if h and not ln.startswith(" "):
-            close(ab)
-            ab = h.group(1).strip()
-            lines.append(ln)
-            continue
-        eff = ln.strip()
-        key = (ab, eff)
-        if key in answers and answers_on:
-            used.add(key)
-            lines.append(f"{ln} | answers: {render_answers(answers[key])}")
-        else:
-            lines.append(ln)
-    close(ab)
-    for key, ans in answers.items():          # an answered effect the compact card words differently
-        if key not in used and answers_on:
-            lines.append(f"  ({key[0]}) {key[1]} | answers: {render_answers(ans)}")
-    return "\n".join(lines)
-
-
-def legend_text(legend):
-    costs = legend.get("costs", {})
-    cd = costs.get("Cheat Death")
-    out = ["Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade tier),"
-           " damage numbers with their scaling, upgrade lines, and after `| answers:` the shop items that block,"
-           " remove or reduce that effect. No tag = the game text names it; (wiki) = a wiki row names this pair;"
-           " (rule) = only a general rule covers it, a likely but unproven answer; (inferred) = linked through a stat.",
-           "\"debuff set\" = the answers a general rule gives to an enemy debuff: Dispel Magic removes (active, not"
-           " ultimates; it cannot be cast while stunned or asleep), Divine Barrier removes (active, on an ally or"
-           " self), Cheat Death removes (passive, on the death save" + (f"; the holder then takes {cd}" if cd else "")
-           + "), Counterspell blocks (passive), Unstoppable blocks (active). \"minus X\" = X is not an answer here.",
-           ]
-    if legend.get("debuff_resist"):
-        out.append(f"\"debuff resist\" = by rule, debuff resist shortens it: {legend['debuff_resist']}.")
-    return "\n".join(out)
-
-
-def teammate_line(q, hero, sheet_text, table):
-    names = []
-    for ln in q.hero_card(hero, compact=True).splitlines()[1:]:
-        h = re.match(r"(\d|ult) (.+?)(?: \(.*\))?$", ln.split(" — ", 1)[0])
-        if h and not ln.startswith(" "):
-            names.append(("ult " if h.group(1) == "ult" else "") + h.group(2))
-    lab = re.search(r"\*\*Label: (\w+)\*\*", sheet_section(sheet_text, "damage profile"))
-    gives = []
-    for r in table:
-        if r["source"] == hero and "ally" in r["target"]:
-            unit = r["unit"] if r["unit"] in ("%", "") else " " + r["unit"]
-            mag = "" if r["magnitude"] is None else f" {r['magnitude']:g}{unit}"
-            dur = "" if r["duration"] is None else f" {r['duration']:g}s"
-            cond = f" ({r['condition']})" if r["condition"] else ""
-            tier = f"T{r['tier']} " if r["tier"] else ""
-            gives.append(f"{r['ability']} {tier}{r['effect']}{mag}{dur} -> {r['target']}{cond}")
-    line = f"{lab.group(1) if lab else '?'}; abilities: {', '.join(names)}"
-    return line + ("; gives allies: " + "; ".join(gives) if gives else "; gives allies: nothing in the files")
-
-
-def drop_section(text, words):
-    """The sheet without its '## ' section whose heading contains `words`."""
-    return re.sub(r"^## [^\n]*" + re.escape(words) + r"[^\n]*\n.*?(?=^## |\Z)", "", text, flags=re.M | re.S | re.I)
-
-
-def enemy_line(q, hero, sheet_text):
-    """One line for an enemy without a full card in a buy request: damage label and ability names."""
-    names = []
-    for ln in q.hero_card(hero, compact=True).splitlines()[1:]:
-        h = re.match(r"(\d|ult) (.+?)(?: \(.*\))?$", ln.split(" — ", 1)[0])
-        if h and not ln.startswith(" "):
-            names.append(("ult " if h.group(1) == "ult" else "") + h.group(2))
-    lab = re.search(r"\*\*Label: (\w+)\*\*", sheet_section(sheet_text, "damage profile"))
-    return f"{lab.group(1) if lab else '?'}; abilities: {', '.join(names)}"
-
-
-def hero_sheets(R, answers_on=True, full_enemies=None):
-    """Per-match hero block: your whole sheet, one line per teammate (with what it gives allies), a structured
-    card per enemy. Sorted, so the block is identical for every press of a match and stays cached.
-    `full_enemies` (buy requests): only these enemies get the full card, the rest one line each."""
-    q = structured()
-    table = q.effects_table()
-    rows = R.get("players") or []
-    you = [r for r in rows if r.get("you")]
-    ours = sorted({r["hero"].rstrip("?") for r in rows if r["team"] == "ours" and not r.get("you")})
-    enemy = sorted({r["hero"].rstrip("?") for r in rows if r["team"] == "enemy"})
-    order = [(you[0]["hero"].rstrip("?"), "you")] if you else []
-    order += [(h, "teammate") for h in ours] + [(h, "enemy") for h in enemy]
-    full, mates, foes, missing, legend, short = [], [], [], [], {}, []
-    for h, role in order:
-        p = os.path.join(PROJECT, "ontology", "heroes", slug(h) + ".md")
-        text = ""
-        if os.path.exists(p):
-            with open(p, encoding="utf-8") as f:
-                text = f.read()
-        src = f"ontology/heroes/{slug(h)}.md"
-        try:
-            if role == "you":
-                if not text:
-                    raise FileNotFoundError(src)
-                if answers_on:
-                    full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
-                else:
-                    # buy requests: section 3 (damage profile, an [inferred] no-item rotation table) also
-                    # goes; the calculator gives the same numbers for the actual build
-                    full.append(f"=== {h} (you), sheet without section 3 (damage profile; the calculator has it for "
-                                f"your build) and section 4 (effects you apply and the enemy shop answers to them): "
-                                f"{src} ===\n"
-                                + drop_section(drop_section(text, 'Effects this hero applies'), 'Damage profile').strip())
-            elif role == "teammate":
-                mates.append(f"- {h}: {teammate_line(q, h, text, table)}")
-            elif full_enemies is not None and h not in full_enemies:
-                short.append(f"- {h}: {enemy_line(q, h, text)}")
-            else:
-                foes.append(f"=== {h} (enemy) ===\n{enemy_card(q, h, text, legend, answers_on)}")
-        except (ValueError, KeyError, FileNotFoundError):
-            missing.append(h)
-    parts = full + (["=== Teammates (one line each; \"gives allies\" from the structured files) ===\n"
-                     + "\n".join(mates)] if mates else [])
-    if foes or short:
-        parts.append("=== Enemies ===\n" + (legend_text(legend) if answers_on else
-                     "Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade "
-                     "tier), damage numbers with their scaling and upgrade lines. The shop answers to each effect are "
-                     "one `what_answers` call away."))
-    parts += foes
-    if short:
-        parts.append("=== Other enemies (one line each: not in a death panel read this match and not among the two "
-                     "with the most souls; `lookup` gives the full card) ===\n" + "\n".join(short))
-    return "<hero_sheets>\n" + "\n\n".join(parts) + "\n</hero_sheets>", [h for h, _ in order], missing
 
 
 # ---- enemy items in play (uncached: they change during the match)
@@ -612,125 +223,6 @@ def enemy_items(q, R):
     return head + "\n" + "\n".join(lines) + "\n</enemy_items_in_play>"
 
 
-# ------------------------------------------------------------------ the model call (raw HTTPS, urllib)
-def request_body(model, system_text, sheets, state, think, ttl="1h", items="", tools=None, fresh=None):
-    # Both breakpoints get the same TTL (a longer TTL may not follow a shorter one; shared/prompt-caching.md).
-    # Tools render before system, so breakpoint 1 caches tools + system together.
-    cc = {"type": "ephemeral", "ttl": "1h"} if ttl == "1h" else {"type": "ephemeral"}
-    if fresh is None:
-        fresh = (items + "\n\n" if items else "") + f"<state_read>\n{state}\n</state_read>\n\nWrite the message now."
-    body = {"model": model}
-    if tools:
-        body["tools"] = tools
-    body.update({
-        "system": [{"type": "text", "text": system_text, "cache_control": dict(cc)}],
-        "messages": [{"role": "user", "content": [
-            {"type": "text", "text": sheets, "cache_control": dict(cc)},
-            {"type": "text", "text": fresh},
-        ]}],
-    })
-    if tools:
-        # Breakpoint 3 (5 min): the press's own state, so a tool round re-reads it from cache instead of paying
-        # full input again. The loop adds breakpoint 4 on the newest tool results. 1h entries come first.
-        body["messages"][0]["content"][1]["cache_control"] = {"type": "ephemeral"}
-    if think:
-        body["thinking"] = {"type": "adaptive"}
-        body["output_config"] = {"effort": "medium"}
-        body["max_tokens"] = 8000
-    else:
-        # Thinking off where the model allows it; Opus 5.5 / Fable 5.2 always think, so effort low + more room.
-        # With tools, the tool calls themselves are output tokens: a little more room per request.
-        room = 1000 if tools else 600
-        if model == "claude-sonnet-5-5":
-            body["thinking"] = {"type": "between_tools"}
-            body["max_tokens"] = room
-        elif model == "claude-haiku-5-5":
-            body["thinking"] = {"type": "disabled"}
-            body["max_tokens"] = room
-        else:
-            body["max_tokens"] = 3000
-        body["output_config"] = {"effort": "low"}
-    if model in SERVER_FALLBACK:
-        body["fallbacks"] = "default"
-    return body
-
-
-def call_api(key, body, timeout):
-    headers = {"content-type": "application/json", "x-api-key": key, "anthropic-version": API_VERSION}
-    if "fallbacks" in body:
-        headers["anthropic-beta"] = FALLBACK_BETA
-    data = json.dumps(body).encode("utf-8")
-    delay = 1.0
-    for attempt in range(3):
-        req = urllib.request.Request(API_URL, data=data, headers=headers, method="POST")
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return json.loads(r.read().decode("utf-8")), None
-        except urllib.error.HTTPError as e:
-            try:
-                err = json.loads(e.read().decode("utf-8", "replace")).get("error", {})
-            except ValueError:
-                err = {}
-            msg = f"API error {e.code} {err.get('type', '')}: {err.get('message', e.reason)}"
-            if e.code in (429, 500, 502, 503, 529) and attempt < 2:
-                ra = e.headers.get("retry-after")
-                time.sleep(min(float(ra) if ra and ra.replace(".", "", 1).isdigit() else delay, 10))
-                delay *= 2
-                continue
-            return None, msg
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            if attempt < 1:
-                time.sleep(delay)
-                continue
-            return None, f"network error: {getattr(e, 'reason', e)}"
-    return None, "API error: retries exhausted"
-
-
-WRITE_MULT = {"5m": 1.25, "1h": 2.0}   # cache-write price as a multiple of input (shared/prompt-caching.md)
-
-
-def cost_usd(model, u, ttl="1h"):
-    p = PRICES.get(model)
-    if not p or not u:
-        return None
-    i, o, cr = p
-    cc = u.get("cache_creation") or {}
-    if cc:                                           # per-TTL breakdown when the API returns it
-        write = cc.get("ephemeral_5m_input_tokens", 0) * i * 1.25 + cc.get("ephemeral_1h_input_tokens", 0) * i * 2.0
-    else:
-        write = u.get("cache_creation_input_tokens", 0) * i * WRITE_MULT[ttl]
-    return round((u.get("input_tokens", 0) * i + write + u.get("cache_read_input_tokens", 0) * cr
-                  + u.get("output_tokens", 0) * o) / 1e6, 5)
-
-
-def press_costs(model, size, ttl, out_tokens=250, tool_out=150, tool_result_tokens=1500):
-    """Rough USD per press from the dry-run sizes: (first press of the session, a press while both cache entries
-    are alive, a press after they expired). Equal for the first and the expired case: both rewrite everything.
-    `per_tool_round` = what one extra round adds while the cache is warm: the cached prefix read again, the state
-    read, the tool call (tool_out tokens, written then re-read as input) and its results (tool_result_tokens, an
-    assumption: one or two calls of 3-6k characters) as uncached input."""
-    cached = size["system_tokens_est"] + size.get("tools_tokens_est", 0) + size["hero_sheets_tokens_est"]
-    st = size["state_tokens_est"]
-    if size.get("tools_tokens_est"):
-        # with tools the state block is a 5-minute cache write (breakpoint 3), and so are the tool results
-        five = {"ephemeral_5m_input_tokens": st}
-        one = {"ephemeral_1h_input_tokens": cached} if ttl == "1h" else {"ephemeral_5m_input_tokens": cached + st}
-        cold = cost_usd(model, {"output_tokens": out_tokens, "cache_creation": dict(five, **one)
-                                if ttl == "1h" else one}, ttl)
-        warm = cost_usd(model, {"output_tokens": out_tokens, "cache_read_input_tokens": cached,
-                                "cache_creation": five}, ttl)
-        extra = cost_usd(model, {"cache_read_input_tokens": cached + st, "output_tokens": tool_out,
-                                 "cache_creation": {"ephemeral_5m_input_tokens": tool_out + tool_result_tokens}}, ttl)
-    else:
-        fresh = {"input_tokens": st, "output_tokens": out_tokens}
-        cold = cost_usd(model, dict(fresh, cache_creation_input_tokens=cached), ttl)
-        warm = cost_usd(model, dict(fresh, cache_read_input_tokens=cached), ttl)
-        extra = None
-    return {"first_press": cold, "within_ttl": warm, "after_ttl": cold, "per_tool_round": extra, "ttl": ttl,
-            "assumed_output_tokens": out_tokens, "assumed_tool_call_tokens": tool_out,
-            "assumed_tool_result_tokens": tool_result_tokens}
-
-
 def split_parts(text):
     """Pull the four labelled parts out of the message; anything unparsed stays in 'raw'."""
     out = {}
@@ -750,7 +242,7 @@ def split_parts(text):
 def hero_api_id(D, hero):
     try:
         return (D.api_heroes or {}).get(D.find_hero(hero), {}).get("id")
-    except SystemExit:
+    except InputError:
         return None
 
 
@@ -760,7 +252,7 @@ _DATA = None
 def game_data():
     global _DATA
     if _DATA is None:
-        import state_read as SR
+        from live import state_read as SR
         _DATA = SR.C.Data(SR.C.DEFAULT_DATA, SR.C.DEFAULT_API)
     return _DATA
 
@@ -768,7 +260,7 @@ def game_data():
 def fold_tab_memory(st, rec, hero):
     """A Tab reading (after match_state.update) into the buy memory: clock offsets, ability tiers, slots, deaths,
     death panels, readable item lists. Never stops the coach."""
-    import buy_memory as BMM
+    from live import buy_memory as BMM
     try:
         BMM.fold_tab(st, rec, hero, game_data())
     except Exception as e:
@@ -779,9 +271,9 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
     """Shop reading + match memory (changed in place) -> (fresh text of the buy request, info). The state read
     comes from the latest Tab reading captured before this frame (last_tab, else searched in `history`). Every
     game time shown is the memory's clock model (capture time - median offset of the last Tab reads)."""
-    import buy_moment as BM
-    import buy_memory as BMM
-    import state_read as SR
+    from live import buy_moment as BM
+    from live import buy_memory as BMM
+    from live import state_read as SR
     cap = MS_cap(rec)
     tab = None
     if last_tab and os.path.exists(last_tab):
@@ -888,7 +380,7 @@ def trim_state_for_buy(state):
 
 
 def MS_cap(rec):
-    import match_state as MS
+    from live import match_state as MS
     return MS.cap_abs(rec) if rec and rec.get("captured") else None
 
 
@@ -897,10 +389,10 @@ def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=Tr
     fresh memory: Tab readings from `history` (match_state roster + buy memory), shop frames (read and cached in
     <history>/shop, gitignored data/). Yields (shop reading, memory) at every shop frame with the shop open, up to
     `frame` when upto."""
-    import read_frame as RF
-    import read_scoreboard as SB
-    import read_digits as DG
-    import match_state as MS
+    from live import read_frame as RF
+    from live import read_scoreboard as SB
+    from live import read_digits as DG
+    from live import match_state as MS
     folder = os.path.dirname(os.path.abspath(frame)) if frame and frame.endswith(".png") else os.path.abspath(frame)
     shop_readings = shop_readings or os.path.join(history, "shop")
     os.makedirs(shop_readings, exist_ok=True)
@@ -940,7 +432,7 @@ def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=Tr
     stop = MS.cap_abs(json.load(open(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json"),
                                   encoding="utf-8"))) if upto and frame.endswith(".png") and \
         os.path.exists(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json")) else None
-    import buy_memory as BMM
+    from live import buy_memory as BMM
     pending = []                       # Tab readings of this match folded before the local player was known
     for cap, name, kind, d in ev:
         if stop is not None and cap > stop:
@@ -960,7 +452,7 @@ def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=Tr
 def local_known(st, aug, hero, pending):
     """Detect the local player from this Tab reading; fold it into the buy memory as that hero (the --hero
     override wins). Readings seen before the player was known are kept in `pending` and folded once it is."""
-    import buy_memory as BMM
+    from live import buy_memory as BMM
     b = BMM.B(st)
     seen = BMM.detect_local(st, aug)
     use = hero or seen
@@ -981,7 +473,7 @@ def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
     shop frame of the same match captured before it."""
     out = None
     tab_dir = history
-    import buy_memory as BMM
+    from live import buy_memory as BMM
     for rec, st in offline_memory(frame, hero, history, shop_readings, icons):
         use = BMM.B(st).get("hero_used") or hero
         if not use:
@@ -991,12 +483,12 @@ def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
         if rec.get("file") == os.path.basename(frame):
             break
     if out is None or os.path.basename(frame) not in out[1]["block"]:
-        raise SystemExit(f"{frame}: not a shop frame with the shop open")
+        raise InputError(f"{frame}: not a shop frame with the shop open")
     return out
 
 
 def BM_latest_tab_path(history, rec, hero=None):
-    import buy_moment as BM
+    from live import buy_moment as BM
     cap = MS_cap(rec)
     t = BM.latest_tab(history, cap, hero) if cap is not None else None
     return t[1] if t else None
@@ -1054,11 +546,11 @@ class Coach:
               f"tools {tchars:,} chars (~{est_tokens(tchars):,} tokens), items {a.items}, tool rounds "
               f"{a.tool_rounds}, opinion section '{self.opinion_section}'", flush=True)
         structured()                       # the structured ontology, loaded once
-        import read_frame as RF            # pillow / numpy / winrt OCR (the existing reader)
-        import read_scoreboard as SB
-        import read_digits as DG
-        import state_read as SR
-        import match_state as MS           # per-match memory: roster, match id, last good values (on disk)
+        from live import read_frame as RF            # pillow / numpy / winrt OCR (the existing reader)
+        from live import read_scoreboard as SB
+        from live import read_digits as DG
+        from live import state_read as SR
+        from live import match_state as MS           # per-match memory: roster, match id, last good values (on disk)
         self.RF, self.SR, self.MS = RF, SR, MS
         self.state_path = os.path.join(self.readings_dir, "match_state.json")
         self.components = MS.components_from_assets(os.path.join(os.path.dirname(os.path.abspath(a.icons)), "api_assets"))
@@ -1144,7 +636,7 @@ class Coach:
                 return
             R, D = self.SR.build(rpath, self.hero, [], self.a.history)
             state = self.SR.render(R, D)
-        except SystemExit as e:
+        except (SystemExit, InputError) as e:
             self.publish(dict(base, status="error", error=f"state read failed: {e}", timings=T), False)
             print(f"{name}: state read failed: {e}", flush=True)
             return
@@ -1258,9 +750,9 @@ class Coach:
         st = self.MS.load(self.state_path) or self.MS.new_state()
         try:
             if not self.hero:
-                raise SystemExit("local player not settled yet from the screen (give --hero to set it)")
+                raise InputError("local player not settled yet from the screen (give --hero to set it)")
             text, info = buy_request_parts(rec, st, self.hero, self.a.history, self.last_tab)
-        except SystemExit as e:
+        except (SystemExit, InputError) as e:
             self.publish(dict(base, kind="buy", status="error", error=f"buy moment failed: {e}", timings=T), False)
             print(f"{name}: buy moment failed: {e}", flush=True)
             return
@@ -1333,6 +825,7 @@ class Coach:
                 time.sleep(self.a.poll)
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--hero", default=None,

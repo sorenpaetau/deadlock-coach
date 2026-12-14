@@ -14,9 +14,10 @@ import re
 import sys
 from collections import defaultdict
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-sys.path.insert(0, PROJECT)
 from ontology.structured import query  # noqa: E402
 from game import catalog  # noqa: E402
 

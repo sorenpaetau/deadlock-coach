@@ -12,9 +12,9 @@ import os
 import sys
 import unittest
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
 
 from coach import loop as CL      # noqa: E402
 from coach import tools as CT     # noqa: E402
@@ -482,8 +482,7 @@ class CalculatorRound6Tests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        sys.path.insert(0, os.path.join(ROOT, "calc"))
-        import deadlock_calc as C
+        from calc import deadlock_calc as C
         cls.C = C
         cls.D = C.Data(C.DEFAULT_DATA)
 
@@ -567,8 +566,7 @@ class RecordCheckTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        sys.path.insert(0, os.path.join(ROOT, "calc"))
-        import record_check as RC
+        from calc import record_check as RC
         cls.RC = RC
         cls.D = RC.C.Data(RC.C.DEFAULT_DATA)
         cls.AS = RC.Assets()
@@ -614,7 +612,7 @@ class ReviewRequestTests(unittest.TestCase):
         F, R, hero = RV.roster(match, "celeste")
         self.assertEqual(hero, "Celeste")
         self.assertEqual(sum(1 for p in R["players"] if p.get("you")), 1)
-        sheets, board, missing = RV.LV.hero_sheets(R)
+        sheets, board, missing = RV.P.hero_sheets(R)
         self.assertEqual(missing, [])
         a = SimpleNamespace(model="claude-opus-5-5", max_tokens=16000, effort="high", cache_ttl="5m")
         body = RV.request_body(a, RV.system_text("index"), sheets, "## Result\n- facts here", hero, "153174882")
@@ -668,8 +666,7 @@ class CalculatorRound7Tests(unittest.TestCase):
         self.assertNotIn("DEBUFF", r["Colossus"])
 
     def test_cut_and_deny_items(self):
-        sys.path.insert(0, os.path.join(ROOT, "calc"))
-        import deadlock_calc as C
+        from calc import deadlock_calc as C
         D = C.Data(C.DEFAULT_DATA)
         import argparse
         a = argparse.Namespace(target="Seven", target_items=["Mystic Burst"], target_souls=43000, target_tiers="3,2,3,3")

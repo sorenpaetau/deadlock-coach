@@ -37,10 +37,12 @@ held upgrade); level = the sample's `level`; ability tiers from `upgrade_info >>
 import argparse, ast, itertools, json, os, re, sys
 from collections import Counter
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-import deadlock_calc as C          # noqa: E402
+from calc import deadlock_calc as C  # noqa: E402
+from game.errors import exits_on_input_error  # noqa: E402
 from game import catalog           # noqa: E402
 from game import text as T         # noqa: E402
 from game import economy as ECON   # noqa: E402
@@ -323,6 +325,7 @@ def mmss(t):
     return T.mmss(t, signed=False, trunc=True)
 
 
+@exits_on_input_error
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("records", nargs="*")

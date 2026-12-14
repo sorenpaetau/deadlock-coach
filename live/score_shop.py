@@ -29,10 +29,12 @@ import os
 import sys
 from collections import Counter, defaultdict
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import score_reader as SR      # noqa: E402  (Record, frame_clocks, mmss)
-from game import text as T     # noqa: E402  (score_reader puts the repo root on the path)
+from live import score_reader as SR  # noqa: E402  (Record, frame_clocks, mmss)
+from game import text as T  # noqa: E402
+from game.errors import exits_on_input_error  # noqa: E402
 
 IN_FLUX = 3
 NEAR_SAMPLE = 20
@@ -87,6 +89,7 @@ class Truth(SR.Record):
         self.by_name_id = {i['name']: iid for iid, i in self.ITEMS.items() if i.get('type') == 'upgrade'}
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('record')

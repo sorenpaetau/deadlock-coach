@@ -10,7 +10,8 @@ UA = "deadlock-ontology-hobby/0.1"
 ITEM_FIELDS = [("shop", "shop_image"), ("image", "image")]
 HERO_FIELDS = [("sm", "icon_image_small"), ("vert", "top_bar_vertical_image"), ("card", "icon_hero_card")]
 
-sys.path.insert(0, ROOT)
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 items_json = catalog.get().api_items

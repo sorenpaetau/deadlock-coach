@@ -32,17 +32,18 @@ import subprocess
 import sys
 import time
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-for _p in (PROJECT, os.path.join(PROJECT, "live")):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
 
-import coach_live as LV                 # noqa: E402  (prompt pieces, hero block, API call, prices)
+from coach import api as model_api     # noqa: E402  (the model API call, prices)
+from coach import prompt as P           # noqa: E402  (prompt pieces, the hero block; shared with the live coach)
 from coach import loop as CL            # noqa: E402
 from coach import tools as CT           # noqa: E402
 from game import catalog                # noqa: E402
 from game import record as REC          # noqa: E402
+from game.errors import InputError, exits_on_input_error  # noqa: E402
 
 API = REC.API
 TEMPLATE = "coach/review_prompt.md"
@@ -88,13 +89,13 @@ def load_assets():
 
 
 def roster(match, hero):
-    """-> (focus player dict, R for coach_live.hero_sheets, names by team) or SystemExit if the hero is absent."""
+    """-> (focus player dict, R for coach/prompt.py hero_sheets, names by team); InputError if the hero is absent."""
     names = load_assets()
     players = match["match_info"]["players"]
     by = [(p, names.get(p["hero_id"], f"hero{p['hero_id']}")) for p in players]
     focus = [p for p, n in by if n.lower() == hero.lower()]
     if not focus:
-        raise SystemExit(f"hero {hero!r} is not in match {match['match_info'].get('match_id')}; heroes: "
+        raise InputError(f"hero {hero!r} is not in match {match['match_info'].get('match_id')}; heroes: "
                          + ", ".join(sorted(n for _, n in by)))
     F = focus[0]
     R = {"players": [{"hero": n, "team": "ours" if p["team"] == F["team"] else "enemy",
@@ -124,7 +125,7 @@ def run_facts(match_path, hero, out):
            "--out", out]
     p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if p.returncode != 0 or not os.path.exists(out):
-        raise SystemExit(f"match_facts.py failed ({p.returncode}): {(p.stderr or p.stdout).strip()[-1500:]}")
+        raise InputError(f"match_facts.py failed ({p.returncode}): {(p.stderr or p.stdout).strip()[-1500:]}")
     with open(out, encoding="utf-8") as f:
         return f.read()
 
@@ -151,7 +152,7 @@ def md_heading_section(text, title):
 
 
 def macro_block(include_rift=True):
-    text = LV.read_text(MACRO)
+    text = P.read_text(MACRO)
     titles = [t for t in MACRO_SECTIONS if include_rift or t != "Unstable Rift"]
     secs = [s for s in (md_heading_section(text, t) for t in titles) if s]
     head = text.split("\n## ", 1)[0].split("\nConventions:", 1)[0].strip()   # title + tag legend
@@ -246,7 +247,7 @@ def item_block(mine, enemy):
     full = [r for r in rows if r.split(" | ")[0] in mine]
     def names(sel):
         return "; ".join(f"{r[0]} ({r[1]})" for r in (x.split(" | ") for x in rows) if sel(r[0]))
-    return (f"=== {LV.ITEMS}: the {len(full)} items the player bought, one line each ===\n"
+    return (f"=== {P.ITEMS}: the {len(full)} items the player bought, one line each ===\n"
             + head.split(": ", 1)[1] + "\n" + "\n".join(full)
             + "\n\nItems the enemies bought (name, slot tier cost; `lookup` for the entry): "
             + names(lambda n: n in enemy and n not in mine))
@@ -255,11 +256,11 @@ def item_block(mine, enemy):
 def review_rules_block(match, hero=None):
     heroes, allh, mine, enemy = match_scope(match, hero)
     parts = ["<rules_and_numbers>"]
-    for p in LV.RULES_PAGES:
+    for p in P.RULES_PAGES:
         if p in REVIEW_SKIP_PAGES:
             continue
         parts.append(f"=== {p} (cut to this match's heroes; see the index line at the end) ===\n"
-                     + trim_page(p, LV.read_text(p).strip(), heroes, allh))
+                     + trim_page(p, P.read_text(p).strip(), heroes, allh))
     parts.append(item_block(mine, enemy))
     koth = custom_stat(match, "Comeback Gold Koth")
     parts.append(macro_block(include_rift=bool(koth)))
@@ -316,7 +317,7 @@ def review_opinion(op):
 def system_text(items, match=None, hero=None):
     """The system block. With the match record, the rules part is cut to the match (review_rules_block); without
     it, the live coach's whole rules block plus the macro sections."""
-    op, which = LV.opinion_layer()
+    op, which = P.opinion_layer()
     op, missed = review_opinion(op)
     if missed:
         print("opinion block: these review swaps no longer match playbook/situations.md: " + "; ".join(missed), flush=True)
@@ -324,11 +325,11 @@ def system_text(items, match=None, hero=None):
     if match is not None:
         rules = review_rules_block(match, hero)
     else:
-        rules = LV.rules_block(items)
+        rules = P.rules_block(items)
         rules = rules.replace("\n</rules_and_numbers>", "\n\n" + macro_block() + "\n</rules_and_numbers>", 1)
-    parts = [LV.template_prompt(True, TEMPLATE), rules,
+    parts = [P.template_prompt(True, TEMPLATE), rules,
              f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
-             f'source="{LV.SITUATIONS}, section {which}">\n{op}\n</opinion>']
+             f'source="{P.SITUATIONS}, section {which}">\n{op}\n</opinion>']
     return "\n\n".join(parts)
 
 
@@ -381,7 +382,7 @@ def request_body(a, system, sheets, facts, hero, mid):
                 {"type": "text", "text": record},
                 {"type": "text", "text": ask, "cache_control": dict(cc)}]}],
             "thinking": {"type": "adaptive"}, "output_config": {"effort": a.effort}}
-    if a.model in LV.SERVER_FALLBACK:
+    if a.model in model_api.SERVER_FALLBACK:
         body["fallbacks"] = "default"
     return body
 
@@ -400,13 +401,13 @@ def est_cost(model, body, rounds=4, out_per_round=1500, final_out=3000, result_t
         grown += out_per_round + result_tokens
     usages.append({"cache_read_input_tokens": prompt + grown, "output_tokens": final_out,
                    "cache_creation": {"ephemeral_5m_input_tokens": out_per_round + result_tokens}})
-    total = sum(LV.cost_usd(model, u, ttl) or 0 for u in usages)
+    total = sum(model_api.cost_usd(model, u, ttl) or 0 for u in usages)
     return round(total, 3), prompt
 
 
 def write_review(path, a, mid, hero, res, facts_path, seconds):
     served = res["served_by"] or a.model
-    usd = sum(LV.cost_usd(served, u, a.cache_ttl) or 0 for u in res["usages"])
+    usd = sum(model_api.cost_usd(served, u, a.cache_ttl) or 0 for u in res["usages"])
     u = res["usage"]
     lines = [f"# Review: match {mid}, {hero}", "",
              f"Generated {time.strftime('%Y-%m-%d %H:%M')} by `coach/review.py` with {served} (effort {a.effort}); "
@@ -426,6 +427,7 @@ def write_review(path, a, mid, hero, res, facts_path, seconds):
         f.write("\n".join(lines) + "\n")
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("match_id")
@@ -474,11 +476,11 @@ def main():
     F, R, hero = roster(match, a.hero)
     print(f"match {mid}, hero {hero}", flush=True)
     print(fetch_build(match, F, rel("data/matches/builds")), flush=True)
-    slug = LV.slug(hero)
+    slug = P.slug(hero)
     facts_path = rel(f"data/reviews/{mid}_{slug}_facts.md")
     facts = run_facts(mpath, hero, facts_path)
     print(f"facts: {os.path.relpath(facts_path, PROJECT)} ({len(facts):,} chars)", flush=True)
-    sheets, board, missing = LV.hero_sheets(R)
+    sheets, board, missing = P.hero_sheets(R)
     sheets = label_profiles(trim_enemy_cards(trim_sheets(sheets)))
     if missing:
         print("no hero sheet for: " + ", ".join(missing), flush=True)
@@ -506,7 +508,7 @@ def main():
         print(f"  request {n}: {s} s" + (f", error {err}" if err else "")
               + (f", tools {', '.join(kinds)}" if kinds else ""), flush=True)
 
-    res = CL.tool_loop(body, lambda b: LV.call_api(key, b, a.timeout), CT.run_tool, max_tool_rounds=a.tool_rounds,
+    res = CL.tool_loop(body, lambda b: model_api.call_api(key, b, a.timeout), CT.run_tool, max_tool_rounds=a.tool_rounds,
                        tail_ttl=a.cache_ttl, on_round=progress)
     secs = time.perf_counter() - t
     out = a.out or rel(f"data/reviews/{mid}_{slug}_review.md")

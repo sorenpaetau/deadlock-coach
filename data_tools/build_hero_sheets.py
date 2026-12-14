@@ -16,11 +16,12 @@ Standard library only.
 """
 import argparse, math, os, re, sys
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(PROJECT, "calc"))
-import deadlock_calc as dc  # noqa: E402
-sys.path.insert(0, PROJECT)
+from calc import deadlock_calc as dc  # noqa: E402
+from game.errors import exits_on_input_error  # noqa: E402
 from ontology.structured import query as Q  # noqa: E402
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
@@ -663,6 +664,7 @@ def rank_of(vals, hk, higher=True):
     return better + 1
 
 
+@exits_on_input_error
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=dc.DEFAULT_DATA)

@@ -19,11 +19,12 @@ import os
 import re
 import sys
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from game.errors import InputError  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-for _p in (PROJECT, os.path.join(PROJECT, "calc")):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
 
 STRUCTURED = os.path.join(PROJECT, "ontology", "structured")
 ITEMS_MD = os.path.join(PROJECT, "out", "items.md")
@@ -111,7 +112,7 @@ def query():
 def calc():
     global _CALC
     if _CALC is None:
-        import deadlock_calc as c
+        from calc import deadlock_calc as c
         _CALC = c
     return _CALC
 
@@ -223,14 +224,16 @@ def _num(inp, key, default=None, allow_list=False):
 
 
 def _captured(fn, *a, errors=None, **kw):
-    """Run fn with stdout / stderr captured; SystemExit (the calculator's way of saying 'unknown name') becomes a
-    ToolError with its message, rewritten by `errors` into this tool's terms."""
+    """Run fn with stdout / stderr captured; an InputError (the calculator's way of saying 'unknown name') or a
+    SystemExit from its argument checks becomes a ToolError with its message, rewritten by `errors` into this tool's
+    terms."""
     out, err = io.StringIO(), io.StringIO()
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             r = fn(*a, **kw)
-    except SystemExit as e:
-        msg = e.code if isinstance(e.code, str) else (err.getvalue().strip().splitlines() or ["exited"])[-1]
+    except (SystemExit, InputError) as e:
+        code = e.code if isinstance(e, SystemExit) else str(e)
+        msg = code if isinstance(code, str) else (err.getvalue().strip().splitlines() or ["exited"])[-1]
         raise ToolError(errors(msg) if errors else msg)
     return out.getvalue(), r
 
@@ -436,8 +439,8 @@ def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=(), pic
         try:
             with contextlib.redirect_stdout(out):
                 return fn(n)
-        except SystemExit as e:
-            raise ToolError(_calc_error(e.code if isinstance(e.code, str) else f"unknown {what} '{n}'"))
+        except InputError as e:
+            raise ToolError(_calc_error(str(e)))
     hk = find(D.find_hero, hero, "hero")
     keys = [find(D.find_item, n, "item") for n in items]
     keys, notes = D.collapse_components(list(dict.fromkeys(keys)))
@@ -593,7 +596,7 @@ def _upgrade_path(name, owned):
     try:
         k = D.find_item(name)
         own = [D.find_item(n) for n in owned]
-    except SystemExit as e:
+    except InputError as e:
         raise ToolError(str(e).replace("Try --list-items", "give item names as in the shop"))
     it = D.shop[k]
     direct = [x for x in (it.get("Components") or []) if x in D.shop]
@@ -713,7 +716,7 @@ def _answers_at_shop(text, budget, owned):
     D = c.Data(c.DEFAULT_DATA)
     try:
         own = [D.find_item(n) for n in owned]
-    except SystemExit as e:
+    except InputError as e:
         raise ToolError(str(e).replace("Try --list-items", "give item names as in the shop"))
     names = sorted(((k, D.shop[k]["Name"]) for k in D.shop), key=lambda x: -len(x[1]))
     head, body, dmg = [], [], []

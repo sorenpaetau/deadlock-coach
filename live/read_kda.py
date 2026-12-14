@@ -32,6 +32,8 @@ import sys
 import numpy as np
 from PIL import Image
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROTO_DIR = os.path.join(HERE, 'glyphs_kda')
 CELL_X0 = {'left': 899, 'right': 1875}
@@ -201,15 +203,14 @@ def read_kda(img, team, p, dy, protos=None):
 
 # ---------------------------------------------------------------- prototypes from frames with known K/D/A
 def truth_kda(record_path, assets):
-    sys.path.insert(0, HERE)
-    import score_reader as SR
+    from live import score_reader as SR
     return SR.Record(record_path, assets)
 
 
 def labelled_cells(record, readings_dir, screens_dir):
     """Yield (img, team, p, dy, (k, d, a), file) with None for a number the record does not pin down at the
     frame's clock (K, D exact unless they change within +-8 s; A only when a stats sample bracket is flat)."""
-    import score_reader as SR
+    from live import score_reader as SR
     R = record
     rds = [json.load(open(f, encoding='utf-8')) for f in sorted(glob.glob(os.path.join(readings_dir, 'tab_*.json')))]
     rds = [d for d in rds if d.get('kind') == 'tab']

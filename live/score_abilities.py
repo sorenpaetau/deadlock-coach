@@ -16,14 +16,14 @@ import sys
 import numpy as np
 from PIL import Image
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-import read_abilities as RA      # noqa: E402
-import score_reader as SR        # noqa: E402
-import score_shop as SS          # noqa: E402
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
+from live import read_abilities as RA  # noqa: E402
+from live import score_reader as SR    # noqa: E402
+from live import score_shop as SS      # noqa: E402
+from game.errors import exits_on_input_error  # noqa: E402
 from game import catalog  # noqa: E402
 
 
@@ -50,6 +50,7 @@ def truth(player, ids, t, slack=3):
     return res
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('record')

@@ -14,8 +14,9 @@ library only.
 import argparse, glob, json, math, os, re, sys
 from collections import Counter, defaultdict
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 from game import record as REC  # noqa: E402
@@ -1064,7 +1065,6 @@ is_bar = lambda i: "barrier" in DESC.get(i, "").lower() or any(k in (ITEMS.get(i
 def prop_val(i, k):
     try: return float(str(((ITEMS.get(i, {}).get("properties") or {}).get(k) or {}).get("value")).rstrip("m%s"))
     except (TypeError, ValueError): return 0.0
-sys.path.insert(0, ROOT)
 from ontology.structured import query as Q  # noqa: E402
 Q.load(A.structured)
 EFF = Q.effects_table()

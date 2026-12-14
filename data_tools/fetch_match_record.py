@@ -14,7 +14,7 @@ import json
 import os
 import sys
 
-if __name__ == "__main__" and not __package__:      # run by path: the repo root, for the game package
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
     sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from game import record as REC  # noqa: E402
 

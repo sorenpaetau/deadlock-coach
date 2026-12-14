@@ -30,12 +30,13 @@ import os
 import sys
 from collections import Counter, defaultdict
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT not in sys.path:
-    sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 from game import record as REC  # noqa: E402
+from game.errors import InputError, exits_on_input_error  # noqa: E402
 
 
 load = REC.load
@@ -136,16 +137,17 @@ def column_truth(readings, R):
         heroes = [GT.get((side, i)) for i in range(6)]
         teams = {R.by_hero[h]['team'] for h in heroes if h in R.by_hero}
         if len(teams) != 1:
-            sys.exit(f'column ground truth: {side} side mixes teams: {heroes}')
+            raise InputError(f'column ground truth: {side} side mixes teams: {heroes}')
         team = teams.pop()
         rec = sorted([p for p in R.players if p['team'] == team], key=lambda p: lane_order.get(p['assigned_lane'], 9))
         recl = [p['assigned_lane'] for p in rec]
         got = [R.by_hero[h]['assigned_lane'] if h in R.by_hero else None for h in heroes]
         if sorted(h for h in heroes if h) != sorted(R.hero[p['player_slot']] for p in rec) or got != recl:
-            sys.exit(f'column ground truth fails the record check on the {side} team: {heroes} lanes {got} vs {recl}')
+            raise InputError(f'column ground truth fails the record check on the {side} team: {heroes} lanes {got} vs {recl}')
     return GT
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('record')

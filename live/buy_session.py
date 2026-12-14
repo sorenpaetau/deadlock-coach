@@ -22,15 +22,18 @@ import os
 import sys
 import time
 
+if __name__ == '__main__' and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from game.errors import InputError, exits_on_input_error  # noqa: E402
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
 
 
 def read_all(frames_dir, readings, icons, reread=False):
-    import read_frame as RF
-    import read_scoreboard as SB
-    import read_digits as DG
+    from live import read_frame as RF
+    from live import read_scoreboard as SB
+    from live import read_digits as DG
     refs = None
     shop_dir = os.path.join(readings, 'shop')
     os.makedirs(shop_dir, exist_ok=True)
@@ -55,6 +58,7 @@ def read_all(frames_dir, readings, icons, reread=False):
     return n, time.perf_counter() - t0
 
 
+@exits_on_input_error
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('frames')
@@ -76,8 +80,8 @@ def main():
     os.makedirs(readings, exist_ok=True)
     n, s = read_all(frames, readings, a.icons, a.reread)
     print(f'read {n} new frame(s) in {s:.0f} s into {readings}')
-    import coach_live as CL
-    import buy_memory as BMM
+    from live import coach_live as CL
+    from live import buy_memory as BMM
     CL.BUY_OPINION = a.buy_opinion
     shops = sorted(glob.glob(os.path.join(frames, 'shop_*.png')))
     if not shops:
@@ -120,7 +124,7 @@ def main():
             try:
                 CL.print_buy_request(args)
                 ok = None
-            except SystemExit as e:      # e.g. the local player not known yet at this moment
+            except (SystemExit, InputError) as e:      # e.g. the local player not known yet at this moment
                 ok = str(e)
             finally:
                 sys.stdout = old
