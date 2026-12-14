@@ -509,6 +509,14 @@
           }
         ]
       }
+    ],
+    "ranges": [
+      {
+        "field": "TetherBreakRange",
+        "label": "tether breaks beyond",
+        "m": 35.0,
+        "src": "json/ability-data.json#ability_artist_tether.TetherBreakRange"
+      }
     ]
   },
   {
@@ -3356,6 +3364,20 @@
           }
         ]
       }
+    ],
+    "ranges": [
+      {
+        "field": "AllyRadius",
+        "label": "allies within",
+        "m": 4.0,
+        "src": "json/ability-data.json#ability_bookworm_knightcharge.AllyRadius"
+      },
+      {
+        "field": "MaxAmpDistance",
+        "label": "amp maximum at a charge distance of",
+        "m": 250.0,
+        "src": "json/ability-data.json#ability_bookworm_knightcharge.MaxAmpDistance"
+      }
     ]
   },
   {
@@ -3544,6 +3566,14 @@
             "value": 10
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "ExpireDistance",
+        "label": "piece expires when Graves is farther than",
+        "m": 80.0,
+        "src": "json/ability-data.json#ability_chessmaster_throwbishop.ExpireDistance"
       }
     ]
   },
@@ -3955,6 +3985,14 @@
         ],
         "src": "json/ability-cards.json#hero_chessmaster.4.Info1",
         "unit": "s"
+      }
+    ],
+    "ranges": [
+      {
+        "field": "ExpireDistance",
+        "label": "piece expires when Graves is farther than",
+        "m": 80.0,
+        "src": "json/ability-data.json#ability_chessmaster_queen.ExpireDistance"
       }
     ]
   },
@@ -4594,6 +4632,14 @@
             "value": 8
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "DistanceToMaxTime",
+        "label": "maximum at a swap distance of",
+        "m": 30.0,
+        "src": "json/ability-data.json#citadel_ability_chrono_swap.DistanceToMaxTime"
       }
     ]
   },
@@ -5871,6 +5917,14 @@
         "unit": "m",
         "type": "distance"
       }
+    ],
+    "ranges": [
+      {
+        "field": "RangeForBonusDamage",
+        "label": "bonus damage within",
+        "m": 8.0,
+        "src": "json/ability-data.json#drifter_blood_blast.RangeForBonusDamage"
+      }
     ]
   },
   {
@@ -6065,6 +6119,14 @@
         "unit": "m",
         "type": "range"
       }
+    ],
+    "ranges": [
+      {
+        "field": "IsolationRange",
+        "label": "isolated = no other enemy hero within",
+        "m": 20.0,
+        "src": "json/ability-data.json#ability_drifter_hunger.IsolationRange"
+      }
     ]
   },
   {
@@ -6182,6 +6244,14 @@
             "value": 9.25
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "DrifterNearbyRangeCheck",
+        "label": "Drifter within",
+        "m": 40.0,
+        "src": "json/ability-data.json#drifter_darkness.DrifterNearbyRangeCheck"
       }
     ]
   },
@@ -6458,6 +6528,14 @@
         "unit": "s",
         "type": "duration"
       }
+    ],
+    "ranges": [
+      {
+        "field": "AllyDistance",
+        "label": "allies within",
+        "m": 13.0,
+        "src": "json/ability-data.json#citadel_ability_void_sphere.AllyDistance"
+      }
     ]
   },
   {
@@ -6577,6 +6655,14 @@
         "src": "json/ability-cards.json#hero_dynamo.3.Info1",
         "unit": "m",
         "type": "distance"
+      }
+    ],
+    "ranges": [
+      {
+        "field": "ShareWithFriendsRadius",
+        "label": "allies within",
+        "m": 8.0,
+        "src": "json/ability-data.json#citadel_ability_nikuman.ShareWithFriendsRadius"
       }
     ]
   },
@@ -7157,6 +7243,14 @@
         ],
         "src": "json/ability-cards.json#hero_familiar.3.Info2",
         "unit": "s"
+      }
+    ],
+    "ranges": [
+      {
+        "field": "AuraRadius",
+        "label": "aura radius",
+        "m": 10.0,
+        "src": "json/ability-data.json#ability_familiar_helpinghands.AuraRadius"
       }
     ]
   },
@@ -8175,6 +8269,20 @@
             "value": 9
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "HealRadius",
+        "label": "allies within",
+        "m": 6.0,
+        "tiers": [
+          {
+            "tier": 3,
+            "m": 9
+          }
+        ],
+        "src": "json/ability-data.json#citadel_ability_mobile_resupply.HealRadius"
       }
     ]
   },
@@ -10498,6 +10606,20 @@
           }
         ]
       }
+    ],
+    "ranges": [
+      {
+        "field": "SpottedRadius",
+        "label": "revealed by enemies within",
+        "m": 18.0,
+        "src": "json/ability-data.json#ability_smoke_bomb.SpottedRadius"
+      },
+      {
+        "field": "FullInvisDistance",
+        "label": "fully invisible beyond",
+        "m": 50.0,
+        "src": "json/ability-data.json#ability_smoke_bomb.FullInvisDistance"
+      }
     ]
   },
   {
@@ -11499,6 +11621,14 @@
             "value": 2
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "FlameAuraRadius",
+        "label": "aura radius",
+        "m": 4.5,
+        "src": "json/ability-data.json#ability_flame_dash.FlameAuraRadius"
       }
     ]
   },
@@ -13779,6 +13909,20 @@
           }
         ]
       }
+    ],
+    "ranges": [
+      {
+        "field": "LeashRadius",
+        "label": "stays within",
+        "m": 20.0,
+        "tiers": [
+          {
+            "tier": 2,
+            "m": 25
+          }
+        ],
+        "src": "json/ability-data.json#ability_magician_cloneturret.LeashRadius"
+      }
     ]
   },
   {
@@ -14471,6 +14615,14 @@
             "value": 0.5
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "ProcMaxRange",
+        "label": "proc within",
+        "m": 40.0,
+        "src": "json/ability-data.json#mirage_sand_phantom.ProcMaxRange"
       }
     ]
   },
@@ -15663,6 +15815,14 @@
           }
         ]
       }
+    ],
+    "ranges": [
+      {
+        "field": "AuraRadius",
+        "label": "aura radius",
+        "m": 8.0,
+        "src": "json/ability-data.json#ability_necro_gravestone.AuraRadius"
+      }
     ]
   },
   {
@@ -16679,6 +16839,14 @@
             "value": 10
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "TetherRadius",
+        "label": "tether radius",
+        "m": 6.0,
+        "src": "json/ability-data.json#ability_immobilize_trap.TetherRadius"
       }
     ]
   },
@@ -17728,6 +17896,14 @@
           }
         ]
       }
+    ],
+    "ranges": [
+      {
+        "field": "NearbyHeroKillDistance",
+        "label": "hero kill counts within",
+        "m": 10.0,
+        "src": "json/ability-data.json#ability_punkgoat_goatflip.NearbyHeroKillDistance"
+      }
     ]
   },
   {
@@ -17966,6 +18142,15 @@
             "value": 1.3
           }
         ]
+      }
+    ],
+    "ranges": [
+      {
+        "field": "RopeSnapDistance",
+        "label": "chain snaps beyond",
+        "m": 45.0,
+        "after": "or after 0.5s out of line of sight",
+        "src": "json/ability-data.json#ability_punkgoat_tether.RopeSnapDistance"
       }
     ]
   },
@@ -22783,6 +22968,14 @@
         "unit": "m",
         "type": "distance"
       }
+    ],
+    "ranges": [
+      {
+        "field": "EscapeRange",
+        "label": "escape range: the effect ends if the target gets farther than",
+        "m": 20.0,
+        "src": "json/ability-data.json#ability_warden_lock_down.EscapeRange"
+      }
     ]
   },
   {
@@ -25099,7 +25292,15 @@
       "text": "Throw a vacuum grenade, pulling all enemies into a small area and applying Slowing Hex. Alt Cast to Target Unit Directly.",
       "tag": "text",
       "src": "localizations/english.json#upgrade_aoe_root_active"
-    }
+    },
+    "ranges": [
+      {
+        "field": "TetherRadius",
+        "label": "tether radius",
+        "m": 1.0,
+        "src": "json/item-data.json#upgrade_aoe_root.TetherRadius"
+      }
+    ]
   },
   {
     "id": "item:armor_piercer",
@@ -25467,7 +25668,21 @@
       "text": "Become Stealthed. Whenever you take damage while Stealthed you get briefly revealed.",
       "tag": "text",
       "src": "localizations/english.json#upgrade_cloaking_device_active_desc"
-    }
+    },
+    "ranges": [
+      {
+        "field": "SpottedRadius",
+        "label": "revealed by enemies within",
+        "m": 20.0,
+        "src": "json/item-data.json#upgrade_cloaking_device_active.SpottedRadius"
+      },
+      {
+        "field": "FullInvisDistance",
+        "label": "fully invisible beyond",
+        "m": 30.0,
+        "src": "json/item-data.json#upgrade_cloaking_device_active.FullInvisDistance"
+      }
+    ]
   },
   {
     "id": "item:point_blank",
@@ -25483,7 +25698,15 @@
       "melee_resist_pct": 30
     },
     "src": "json/item-data.json#upgrade_close_quarter_combat + json/item-cards.json#upgrade_close_quarter_combat",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "CloseRangeBonusDamageRange",
+        "label": "close range = target within",
+        "m": 15.0,
+        "src": "json/item-data.json#upgrade_close_quarter_combat.CloseRangeBonusDamageRange"
+      }
+    ]
   },
   {
     "id": "item:close_quarters",
@@ -25498,7 +25721,15 @@
       "melee_resist_pct": 20
     },
     "src": "json/item-data.json#upgrade_close_range + json/item-cards.json#upgrade_close_range",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "CloseRangeBonusDamageRange",
+        "label": "close range = target within",
+        "m": 15.0,
+        "src": "json/item-data.json#upgrade_close_range.CloseRangeBonusDamageRange"
+      }
+    ]
   },
   {
     "id": "item:cold_front",
@@ -25708,7 +25939,15 @@
       "text": "Apply Spirit Resist, Debuff Resist and an aura on a friendly target that deals damage to enemies proportional to their max health.",
       "tag": "text",
       "src": "localizations/english.json#upgrade_discord_desc"
-    }
+    },
+    "ranges": [
+      {
+        "field": "AuraRadius",
+        "label": "aura radius",
+        "m": 10.0,
+        "src": "json/item-data.json#upgrade_discord.AuraRadius"
+      }
+    ]
   },
   {
     "id": "item:divine_barrier",
@@ -25766,7 +26005,15 @@
       "text": "Provides move speed and fire rate to you and nearby allies. Minions get double value.",
       "tag": "text",
       "src": "localizations/english.json#upgrade_dps_aura_active_desc"
-    }
+    },
+    "ranges": [
+      {
+        "field": "ActiveRadius",
+        "label": "allies within",
+        "m": 35.0,
+        "src": "json/item-data.json#upgrade_dps_aura.ActiveRadius"
+      }
+    ]
   },
   {
     "id": "item:spellslinger",
@@ -26195,7 +26442,15 @@
       "text": "Heal yourself and nearby allies.",
       "tag": "text",
       "src": "localizations/english.json#upgrade_health_nova_desc"
-    }
+    },
+    "ranges": [
+      {
+        "field": "AuraRadius",
+        "label": "aura radius",
+        "m": 18.0,
+        "src": "json/item-data.json#upgrade_health_nova.AuraRadius"
+      }
+    ]
   },
   {
     "id": "item:spirit_lifesteal",
@@ -26445,7 +26700,15 @@
       "sprint_speed_mps": 0.75
     },
     "src": "json/item-data.json#upgrade_long_range + json/item-cards.json#upgrade_long_range",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "LongRangeBonusWeaponPowerMinRange",
+        "label": "long range = target farther than",
+        "m": 15.0,
+        "src": "json/item-data.json#upgrade_long_range.LongRangeBonusWeaponPowerMinRange"
+      }
+    ]
   },
   {
     "id": "item:mystic_burst",
@@ -27070,7 +27333,15 @@
       "move_speed_mps": -0.7
     },
     "src": "json/item-data.json#upgrade_sharpshooter + json/item-cards.json#upgrade_sharpshooter",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "LongRangeBonusWeaponPowerMinRange",
+        "label": "long range = target farther than",
+        "m": 15.0,
+        "src": "json/item-data.json#upgrade_sharpshooter.LongRangeBonusWeaponPowerMinRange"
+      }
+    ]
   },
   {
     "id": "item:siphon_bullets",
@@ -27365,7 +27636,15 @@
       "melee_resist_pct": 22
     },
     "src": "json/item-data.json#upgrade_tech_damage_pulse + json/item-cards.json#upgrade_tech_damage_pulse",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "DamagePulseRadius",
+        "label": "pulse hits enemies within",
+        "m": 9.0,
+        "src": "json/item-data.json#upgrade_tech_damage_pulse.DamagePulseRadius"
+      }
+    ]
   },
   {
     "id": "item:spirit_shredder",
@@ -27579,7 +27858,15 @@
       "spirit_power": 6
     },
     "src": "json/item-data.json#upgrade_veil_walker + json/item-cards.json#upgrade_veil_walker",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "SpottedRadius",
+        "label": "revealed by enemies within",
+        "m": 20.0,
+        "src": "json/item-data.json#upgrade_veil_walker.SpottedRadius"
+      }
+    ]
   },
   {
     "id": "item:reactive_barrier",
@@ -27630,7 +27917,21 @@
       "bonus_health": 50
     },
     "src": "json/item-data.json#upgrade_weapon_backstabber + json/item-cards.json#upgrade_weapon_backstabber",
-    "tag": "file"
+    "tag": "file",
+    "ranges": [
+      {
+        "field": "ProcRadius",
+        "label": "proc hits enemies within",
+        "m": 8.0,
+        "src": "json/item-data.json#upgrade_weapon_backstabber.ProcRadius"
+      },
+      {
+        "field": "DebuffRadius",
+        "label": "debuff reaches enemies within",
+        "m": 25.0,
+        "src": "json/item-data.json#upgrade_weapon_backstabber.DebuffRadius"
+      }
+    ]
   },
   {
     "id": "item:weapon_shielding",

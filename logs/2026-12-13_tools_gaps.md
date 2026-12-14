@@ -145,3 +145,57 @@ Actions and outcomes only. Python 3.13, stdlib, `-X utf8`. Scratch scripts in th
   - Headhunter on Baba +110%.
   - Victor Aura of Suffering doubles with any SP item (small base, real coefficient).
   - Not changed: modelling choices to review, listed in the report.
+
+## Round 2 (after data/reviews/154070738_context_gaps_test2.md and 153174882_context_gaps_test2.md)
+
+Before/after: the failing calls re-run through `coach.tools.run_tool` against the committed tree (ac83caa, a
+`git archive` copy with `data/` linked in) and the working tree, by a scratch script (gap_calls2.py, 13 calls).
+
+1. **Distance conditions.** Scanned ability-data and item-data for range / radius / distance fields of hero abilities
+   and shop items (regex over field names; 50 hits, read by hand). Kept the ones that gate an effect, dropped
+   geometry (ground-aura spacing, sub-metre hit shapes, 999 "no limit", cast range). `build.py`:
+   `CONDITION_RANGES` (field -> label, words of a row condition it belongs to), `range_conditions()` (base value,
+   tiers through `upgrade_ops`: Medicinal Specter T3 9 m, Spectral Assistant T2 25 m). Stored on the entity
+   (`ranges`, with source) and appended to each of its rows whose condition names it, unless the condition already
+   says the distance ("within 15m"). Reveal radii only on things that grant invisibility (Bloodscent's
+   SpottedRadius 15 has no stated meaning: left out). Found on 33 entities; rows changed: Bloodscent x4 (20 m),
+   Chain Gang x3 (45 m / 0.5 s out of sight), Eternal Night x2 (40 m), Rend, Quantum Entanglement (13 m), Flame Dash
+   (4.5 m), Djinn's Mark (40 m), Rallying Charge (250 m to max), Binding Word x2 (20 m escape), Shadow Weave x3,
+   Stalker x3 (25 m debuff). Cards (`_compact_card`, `_card`) print a `distances` line with citation.
+   The hero sheet already listed "Isolation Range 20 m" under Numbers; the compact card and lookup did not.
+2. **Conditional resist.** `compute()` collects resist lines counted as a share (text "x 0.80", or resting on an
+   assumption): `R["conditional_resist"]`, printed as "conditional: Spirit Shielding spirit resist 15% counted as
+   12.0 points = ... [fight_s, triggers]" in the report, in both compare forms ("now, ..."), and per candidate.
+   Found: Spirit Shielding, Weapon Shielding (x0.80), Bullet / Spirit Resilience (x0.30 below 50%), Colossus
+   (x0.70), Ethereal Shift (x0.50), Fury Trance (x0.65), Warp Stone (x0.60), Escalating Resilience (stacks), Scourge,
+   Spirit Snatch (assumption-based). Percent rows in compare now change in points, not "+73.3%".
+3. **Heals from actives.** A "heal" contribution from an item whose Activation is not Passive goes to
+   `R["fight_heal_active"]` (new row "heal from actives in a fight, if pressed"), not into EHP in a fight. Items:
+   Dispel Magic 250, Healing Nova, Rescue Beam, Restorative Locket. Passive heals (Lifestrike, Headhunter...) stay in.
+4. **Melee.** `MeleeResistPercent` moved from "no number" to a channel `melee_resist` (Point Blank 30, Juggernaut
+   25, Torment Pulse 22, Close Quarters 20, Rebuttal 18). Melee EHP = health / ((1 - bullet)(1 - melee))
+   [damage_and_stacking.md, wiki]; several melee sources stack like resists [inferred]. The damage mix uses it.
+   Rebuttal against a 39% melee mix: before +85 EHP-mix, after +311 (melee EHP +736).
+5. **Builds.** `ability_numbers` takes `holder_items`, `holder_souls` / `holder_level`, `holder_hero`, `holder_imbue`:
+   Spirit Power (per ability, with imbues), duration, cooldown reduction and range from `deadlock_calc.compute`;
+   prints the build and the values used; an imbue item without target is named "NOT COUNTED on this ability".
+   `what_answers` (hero) takes `ability_tiers`, `hero_items`, `hero_souls` / `hero_level`, `spirit_power`: hits and
+   the Spellbreaker threshold come from `ability_numbers` at that build (one routine), with a line saying how SP
+   and tiers were found.
+6. **Length.** Compact defaults with `detail` for the long form: calculator compare (`--compact`, one row per
+   candidate, "also" = top three other changes, assumptions once), `what_answers` hero (one line per effect,
+   answers grouped by verb with how known, top 4 resist per damage type), `interaction` (effects with the same
+   answers merged, no citations, a by-rule line dropped where a stronger line of the same item and verb exists,
+   wiki pre-lines dropped when a block repeats them). `hero_items` adds each item's effects on you with item answers.
+7. **Opinion ids.** The leaks were thread and comment ids outside the bracket pattern ("rd-1yfzvob)", "rd-1yemlsy
+   commenter", "[reddit-vs-celeste c:pcdck77]", "Reddit user [c:...] (all rd-...)") plus the header note of the
+   mid/late pages (different wording). Fixed in `_strip_ids`; all 70 sections of the 10 pages scanned: no
+   `rd-`, `yt-`, `c:<id>`, `reddit-` left. Every handle-like name printed is in playbook/sources*.md as a video
+   or guide creator; no Reddit username found in the playbook pages.
+Sizes, before -> after (chars): calculator 6 candidates 8,970 -> 3,946; 5 candidates 8,099 -> 4,133 and 8,868 ->
+4,351; what_answers Bebop 8,766 -> 6,390; Shiv 6,212 -> 5,370; interaction Unstoppable/Death Slam 3,565 -> 1,505;
+Metal Skin/Fixation 1,548 -> 1,144.
+Checks: unittest (4 modules, 65 tests): all pass except eval.test_match_facts.test_deaths_in_context, which tests
+the record side's wording mid-edit (not touched). Selfcheck failures 0, structured cross-check 0 differ, 145/145
+damage lines. Rebuild deterministic. Both dry runs exit 0. Effects page and hero sheets regenerated (7 sheets
+changed: distance conditions).

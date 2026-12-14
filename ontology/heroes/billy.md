@@ -127,16 +127,16 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **movement silence** · Chain Gang (ultimate): duration: while chained, until the yank, base, tether intact [text english.json#ability_punkgoat_tether_desc]
+- **movement silence** · Chain Gang (ultimate): duration: while chained, until the yank, base, tether intact (chain snaps beyond 45 m or after 0.5s out of line of sight) [text english.json#ability_punkgoat_tether_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **pull** · Chain Gang (ultimate): 0.8s (not extended by duration items), base, delayed, broken by losing line of sight [text english.json#ability_punkgoat_tether_desc +1]
+- **pull** · Chain Gang (ultimate): 0.8s (not extended by duration items), base, delayed, broken by losing line of sight (chain snaps beyond 45 m or after 0.5s out of line of sight) [text english.json#ability_punkgoat_tether_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-- **slow** · Chain Gang (ultimate): 35%, duration: while chained, until the yank, base, maximum when straining chain [text english.json#ability_punkgoat_tether_desc +1]
+- **slow** · Chain Gang (ultimate): 35%, duration: while chained, until the yank, base, maximum when straining chain (chain snaps beyond 45 m or after 0.5s out of line of sight) [text english.json#ability_punkgoat_tether_desc +1]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
   - confirmed · Enduring Speed reduces (passive) — enemy movement penalties

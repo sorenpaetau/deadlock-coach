@@ -94,7 +94,7 @@ class ToolLoopTests(unittest.TestCase):
         self.assertIn("+ Improved Spirit", calc_text)
         self.assertIn("+ Spirit Resilience", calc_text)
         self.assertIn("target: Drifter", calc_text)
-        self.assertIn("assumptions used (default, low..high)", calc_text)
+        self.assertIn("assumptions behind the rows (default, low..high", calc_text)
         self.assertIn("no number for:", calc_text)
         # real ontology numbers: timers.md's worked example (2.44 s, 1.83 s after 25% debuff resist)
         self.assertIn("Stun Duration: 2.44s", ab_text)
@@ -228,7 +228,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("ABILITY TIERS NOT GIVEN", cal)
         self.assertIn("IMBUE TARGET NOT GIVEN", cal)
         self.assertIn("immune to bullets for the whole 5 s fight", cal)
-        self.assertIn("EHP vs this damage mix", cal)
+        self.assertIn("EHP mix fight", cal)
         self.assertNotIn("58,489", cal)
         ok = run("calculator", {"hero": "Celeste", "souls": 18500, "items": ["Mystic Expansion"],
                                 "imbue": ["Mystic Expansion:Radiant Daggers"], "ability_tiers": [3, 0, 2, 3]})
@@ -238,6 +238,36 @@ class ToolTests(unittest.TestCase):
         self.assertIn("RESULT CUT", cut["content"])
         self.assertIn("candidates", cut["content"])
         self.assertIn("Heroes: ", CT.run_tool("calculator", {"hero": "Seveen"})["content"])
+
+    def test_gap_report_calls_round2(self):
+        """The tool calls that went wrong in data/reviews/*_context_gaps_test2.md (2026-12-13)."""
+        def run(name, inp):
+            r = CT.run_tool(name, inp)
+            self.assertFalse(r["is_error"], r["content"])
+            return r["content"]
+        # a distance condition is on the effect (Bloodscent's isolation range)
+        self.assertIn("no other enemy hero within 20 m", run("lookup", {"name": "Bloodscent"}))
+        # no Reddit thread or comment ids in the opinion view
+        op = run("opinion", {"page": "enemy_comp", "section": "dying to one hero"})
+        self.assertNotRegex(op, r"\brd-|\bc:[a-z0-9]{5,}|reddit-[a-z]")
+        # compare: one row per candidate; conditional resist explained; an active's heal is not EHP; melee resist counted
+        cal = run("calculator", {"hero": "Celeste", "souls": 18400, "items": ["Spirit Shielding"],
+                                 "candidates": ["Dispel Magic", "Rebuttal", "Spirit Resilience"],
+                                 "damage_mix": {"bullet": 48, "spirit": 12, "melee": 39}, "ability_tiers": [1, 1, 1, 0]})
+        self.assertIn("now, conditional: Spirit Shielding spirit resist 15%", cal)
+        self.assertIn("heal from its active, if pressed: 250 HP (not in EHP)", cal)
+        self.assertIn("melee resist % (after bullet resist) 0.0 -> 18.0", cal)
+        self.assertLess(len(cal), 5000)
+        # an enemy's Spirit Power from its items; thresholds at the build's tiers
+        sb = run("ability_numbers", {"name": "Sticky Bomb", "tier": 2, "holder_items": ["Extra Spirit"],
+                                     "holder_souls": 20000})
+        self.assertIn("used: Spirit Power", sb)
+        wa = run("what_answers", {"hero": "Bebop", "ability_tiers": [0, 2, 0, 0], "spirit_power": 10})
+        self.assertIn("Sticky Bomb 185 at T2 clears it", wa)
+        self.assertLess(len(wa), 7000)
+        self.assertIn("Cold Front · slow", run("what_answers", {"hero": "Shiv", "hero_items": ["Cold Front"]}))
+        self.assertLess(len(run("interaction", {"answer": "Unstoppable", "source": "Death Slam"})), 2000)
+        self.assertIn("[text", run("interaction", {"answer": "Unstoppable", "source": "Death Slam", "detail": True}))
 
     def test_definitions_are_deterministic(self):
         self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))

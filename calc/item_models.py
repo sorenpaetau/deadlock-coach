@@ -20,7 +20,7 @@ for _c in ("weapon_pct fire_rate_pct clip_pct clip_flat reload_pct bullet_resist
            "spirit_amp cdr ult_cdr item_cdr duration_pct range_pct radius_pct bonus_charges charge_delay_red "
            "cdr_charged sp_charged imbue_cdr imbue_duration imbue_range imbue_radius imbue_sp debuff_resist "
            "melee_pct heavy_melee_pct out_dmg_pct heal_amp falloff_range_pct bullet_ignore enemy_out_dmg "
-           "enemy_spirit_out enemy_fire_slow bullet_deflect bullet_immune all_immune hp_drain").split():
+           "enemy_spirit_out enemy_fire_slow bullet_deflect bullet_immune all_immune hp_drain melee_resist").split():
     PHASE[_c] = 2
 for _c in ("gun_extra spirit_extra barrier heal other_targets extra_casts imbue_extra_casts "
            "charged_extra_casts info spell_absorb").split():
@@ -54,12 +54,14 @@ INNATE = {
     "InnateStatusResistancePercent": "debuff_resist", "BonusMeleeDamagePercent": "melee_pct",
     "HealAmpCastPercent": "heal_amp", "OutgoingDamagePenaltyPercent": "out_dmg_pct",
     "BonusAttackRangePercent": "falloff_range_pct",
+    # Melee resist: a second layer after bullet resist [file: damage_and_stacking.md; wiki: Damage Resistance]
+    "MeleeResistPercent": "melee_resist",
 }
 # Unconditional Innate keys that are real but have no number in this calculator -> category
 INNATE_NV = {
     "OutOfCombatHealthRegen": "oof", "BonusSprintSpeed": "move", "BonusMoveSpeed": "move", "Stamina": "move",
     "StaminaCooldownReduction": "move", "SlideScale": "move", "GravityScale": "move", "AirControlPercent": "move",
-    "AirMoveIncreasePercent": "move", "SlowResistancePercent": "move", "MeleeResistPercent": "melee",
+    "AirMoveIncreasePercent": "move", "SlowResistancePercent": "move",
     "MeleeDistanceScale": "melee", "ParryCooldownReduction": "melee", "ReduceFootstepSound": "vision",
     "NonPlayerBonusWeaponPower": "npc", "NonPlayerBulletResist": "npc", "BonusBulletSpeedPercent": "aim",
     "BonusZoomPercent": "aim",

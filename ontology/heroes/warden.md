@@ -138,7 +138,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **root** · Binding Word (slot 3): 1.75s, base, T2 2.5s, target fails to escape [text english.json#ability_warden_lock_down_desc +3]
+- **root** · Binding Word (slot 3): 1.75s, base, T2 2.5s, target fails to escape (escape range: the effect ends if the target gets farther than 20 m) [text english.json#ability_warden_lock_down_desc +3]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -146,7 +146,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **silence** · Binding Word (slot 3): duration: until the target escapes or is rooted, T3, until escape or immobilization [text english.json#ability_warden_lock_down_t3_desc]
+- **silence** · Binding Word (slot 3): duration: until the target escapes or is rooted, T3, until escape or immobilization (escape range: the effect ends if the target gets farther than 20 m) [text english.json#ability_warden_lock_down_t3_desc]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)

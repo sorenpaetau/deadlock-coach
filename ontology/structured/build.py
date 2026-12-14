@@ -109,6 +109,78 @@ INSTANT_NOTE = "instant"
 SLOTS = {"Armor": "vitality", "Tech": "spirit", "Weapon": "weapon"}
 
 
+# Distances that decide whether an effect applies (isolation, "allies within", close/long range, leash,
+# reveal). Field -> (label, words in a row's condition that this distance belongs to). Found by scanning
+# ability-data and item-data for range/radius/distance fields of shop items and hero abilities
+# (2026-12-13, logs/2026-12-13_tools_gaps.md); pure geometry (ground-aura spacing, hit radii, cast range)
+# is left out.
+CONDITION_RANGES = {
+    "IsolationRange": ("isolated = no other enemy hero within", r"isolat"),
+    "SpottedRadius": ("revealed by enemies within", r"invis|stealth|spotted|reveal|smoke|shadow"),
+    "FullInvisDistance": ("fully invisible beyond", r"invis|stealth|smoke|shadow"),
+    "TetherBreakRange": ("tether breaks beyond", r"tether|break|bound|leash"),
+    "AllyRadius": ("allies within", r"all(y|ies)"),
+    "MaxAmpDistance": ("amp maximum at a charge distance of", r"amp|distance|charge"),
+    "ExpireDistance": ("piece expires when Graves is farther than", r"expire|piece|distance"),
+    "AuraRadius": ("aura radius", r"aura|within|around|nearby|enem|all(y|ies)"),
+    "FlameAuraRadius": ("aura radius", r"aura|within|around|nearby|enem|fire|flame"),
+    "TetherRadius": ("tether radius", r"tether|bound|leash|web"),
+    "LeashRadius": ("stays within", r"leash|follow"),
+    "NearbyHeroKillDistance": ("hero kill counts within", r"kill|death"),
+    "RopeSnapDistance": ("chain snaps beyond", r"tether|snap|break|strain|line of sight"),
+    "RopeSnapNoLOSDuration": None,      # seconds, printed with RopeSnapDistance below
+    "EscapeRange": ("escape range: the effect ends if the target gets farther than", r"escape|range|leave|bound"),
+    "DistanceToMaxTime": ("maximum at a swap distance of", r"distance|swap|time"),
+    "MinRange": None,
+    "HealRadius": ("allies within", r"heal|all(y|ies)"),
+    "ShareWithFriendsRadius": ("allies within", r"all(y|ies)|share|friend"),
+    "AllyDistance": ("allies within", r"all(y|ies)|nearby|bring"),
+    "RangeForBonusDamage": ("bonus damage within", r"close|range|bonus"),
+    "DrifterNearbyRangeCheck": ("Drifter within", r"drifter|nearby|reveal"),
+    "ProcMaxRange": ("proc within", r"proc|range|within"),
+    "CloseRangeBonusDamageRange": ("close range = target within", r"close|range|within"),
+    "LongRangeBonusWeaponPowerMinRange": ("long range = target farther than", r"long|range|far"),
+    "ActiveRadius": ("allies within", r"all(y|ies)|aura|within"),
+    "DamagePulseRadius": ("pulse hits enemies within", r"pulse|enem|within|around"),
+    "ProcRadius": ("proc hits enemies within", r"proc|within|enem"),
+    "DebuffRadius": ("debuff reaches enemies within", r"debuff|within|enem"),
+}
+
+
+def range_conditions(raw, card_ups=()):
+    """[{field, label, m, tiers}] for the distance conditions in one ability's or item's data [file]."""
+    def metres(v):
+        v = v["Value"] if isinstance(v, dict) else v
+        try:
+            return float(str(v).removesuffix("m"))
+        except ValueError:
+            return None
+    out = []
+    for field, spec in CONDITION_RANGES.items():
+        if not spec or field not in raw:
+            continue
+        m = metres(raw[field])
+        if m is None or m < 1 or m >= 999:      # sub-metre hit shapes and "no limit" sentinels
+            continue
+        row = {"field": field, "label": spec[0], "m": m}
+        if field == "RopeSnapDistance" and raw.get("RopeSnapNoLOSDuration") is not None:
+            row["after"] = f"or after {metres(raw['RopeSnapNoLOSDuration']):g}s out of line of sight"
+        # Upgrades add or multiply as their entry says (upgrade_ops): Medicinal Specter T3 is +3 m.
+        tiers = [{"tier": i + 1, "m": round(upgrade_ops.value_at(raw[field], card_ups, field, i + 1)[0], 3)}
+                 for i, u in enumerate(card_ups or []) if isinstance(u, dict) and field in u]
+        if tiers:
+            row["tiers"] = tiers
+        out.append(row)
+    return out
+
+
+def range_text(rows):
+    def one(r):
+        t = "".join(f", T{x['tier']} {x['m']:g} m" for x in r.get("tiers", []))
+        return f"{r['label']} {r['m']:g} m{t}" + (f" {r['after']}" if r.get("after") else "")
+    return "; ".join(one(r) for r in rows)
+
+
 def slug(text):
     return re.sub("[^a-z0-9]+", "_", text.lower()).strip("_")
 
@@ -738,6 +810,36 @@ def build(data):
 
     reviewed("ability", ability_effects, abilities, cards)
     reviewed("item", item_effects, shop, shop_cards)
+    # Distance conditions: on the entity, and on each of its rows whose condition names what the distance gates
+    # (Bloodscent's "isolated target" gets "no other enemy hero within 20 m").
+    raw_of = {}
+    for hk in heroes:
+        for slot in "1234":
+            card = (cards.get(hk) or {}).get(slot)
+            if isinstance(card, dict) and card.get("Key") in abilities:
+                raw_of[card["Key"]] = (abilities[card["Key"]], card.get("Upgrades") or [])
+    for eid, e in entities.items():
+        ref = refs.get(eid, {})
+        key = (ref.get("@data") or ref.get("@item") or "#").split("#")[1]
+        raw, ups = raw_of.get(key) or (shop.get(key), [])
+        rows = range_conditions(raw or {}, ups)
+        dsrc = ref.get("@data") or ref.get("@item") or ""
+        for x in rows:
+            x["src"] = f"{dsrc}.{x['field']}"
+        # A reveal radius means stealth only on something that grants invisibility (Bloodscent's is unexplained).
+        stealth = any(r["s"] == eid and r["o"] == "effect:invisibility" for r in relations)
+        rows = [x for x in rows if stealth or x["field"] not in ("SpottedRadius", "FullInvisDistance")]
+        if not rows:
+            continue
+        e["ranges"] = rows
+        for r in relations:
+            if r["s"] != eid or r["p"] in ("has_ability", "scales_with", "upgrades_into"):
+                continue
+            cond = r["q"].get("condition", "")
+            hit = [x for x in rows if cond and re.search(CONDITION_RANGES[x["field"]][1], cond, re.I)
+                   and not re.search(rf"\b{x['m']:g} ?m\b", cond)]      # "within 15m" already says it
+            if hit:
+                r["q"]["condition"] = cond + " (" + range_text(hit) + ")"
     # Ability damage lines not already carried by a reviewed row of the same field (Siphon Life's DPS is a
     # periodic_damage row; Ground Strike's Stomp Damage had no row at all before 2026-12-13).
     covered = {(r["s"], r["q"].get("field")) for r in relations if r["p"] == "applies" and r["q"].get("field")}

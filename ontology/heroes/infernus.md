@@ -138,7 +138,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage** · Napalm (slot 1): 40 (+0.6/SP) spirit damage, base [file ability-cards.json#hero_inferno.1.Info1]
-- **periodic damage** · Flame Dash (slot 2): 30 (+0.7/SP) spirit DPS, duration: per second while exposed, base, T2 50 spirit DPS, in flame trail [text english.json#ability_flame_dash_desc +2]
+- **periodic damage** · Flame Dash (slot 2): 30 (+0.7/SP) spirit DPS, duration: per second while exposed, base, T2 50 spirit DPS, in flame trail (aura radius 4.5 m) [text english.json#ability_flame_dash_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active) — including the short lingering burn
 - **damage over time** · Afterburn (slot 3): 14 (+0.66/SP) spirit DPS, 3s (not extended by duration items), base, T1 30 spirit DPS, weapon buildup, abilities refresh and weapon hits extend [text english.json#ability_afterburn_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)

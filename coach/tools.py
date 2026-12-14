@@ -46,7 +46,9 @@ KIND = {
     "calculator": ("[kind: GAME FACTS + ARITHMETIC. Every item and ability number comes from the game files (build 6913) "
                    "through calc/deadlock_calc.py. A number marked [name=value] rests on a FIGHT ASSUMPTION (fight "
                    "length, headshot rate...; compare rows show the change at the low..high end); '*NAME' marks an "
-                   "UNSETTLED RULE (no file value, no wiki statement); [wiki] marks a rule from deadlock.wiki. 'no "
+                   "UNSETTLED RULE (no file value, no wiki statement); [wiki] marks a rule from deadlock.wiki. A "
+                   "'conditional:' line is resist counted as a share of the fight (while shielded, below 50% HP) "
+                   "with the share it assumes. Heals from actives are reported apart, not in EHP. 'no "
                    "number for:' lists what this item does that the calculator cannot value (movement, crowd control, "
                    "help to teammates, removing enemy effects...). The numbers cannot see positioning, teammates or "
                    "who is diving whom.]"),
@@ -62,10 +64,13 @@ KIND = {
                      "names this effect; 'confirmed (wiki)' = a general rule plus a wiki row naming this pair; 'by "
                      "rule' = only a general rule covers it (likely, unproven); 'inferred' = linked through a stat; "
                      "'not removed (wiki)' / 'gets through (wiki)' = a named exception. Read the conditions on each "
-                     "line (active vs passive, 'activate before it lands', cannot activate while stunned). For a "
+                     "line (active vs passive, 'activate before it lands', cannot activate while stunned); for a hero "
+                     "the default is one line per effect and 'detail' gives each answer's conditions. Distances "
+                     "that gate an effect (isolation range, 'allies within') are in its condition [file]. For a "
                      "hero, the last section lists the damage its kit deals by type (base kit, no items) and the "
                      "resist, immunity, damage-cut procs and barriers against each type, ranked by size, with what "
-                     "was left out.]"),
+                     "was left out; with the enemy's tiers and items (or Spirit Power) the hits and proc thresholds "
+                     "are at that build, and its items' effects on you are listed.]"),
     "interaction": ("[kind: GAME FACTS about one pair, with the same answer modes as what_answers (confirmed / "
                     "confirmed (wiki) / by rule / inferred / activation blocked / unknown). Damage the source deals "
                     "is listed as its own effect, so a resist or a damage-cut proc shows up against it; a threshold "
@@ -80,12 +85,12 @@ KIND = {
 
 RESULT_CAP = 12000      # characters per tool result (a cut result says so, and how to get the rest)
 CUT_HINT = {
-    "calculator": "fewer 'candidates' per call (one to three), or leave out 'full_report'",
+    "calculator": "fewer 'candidates' per call, or leave out 'detail' / 'full_report'",
     "opinion": "'find' with more words, or a 'section' with more of its heading",
-    "what_answers": "'effect' (one effect) instead of 'hero', or 'interaction' for one pair",
+    "what_answers": "leave out 'detail', or 'effect' (one effect) instead of 'hero', or 'interaction' for one pair",
     "lookup": "'kind' to pick one card, or ability_numbers for one ability",
     "ability_numbers": "fewer list entries",
-    "interaction": "a narrower 'source'",
+    "interaction": "leave out 'detail', or a narrower 'source'",
 }
 
 
@@ -286,9 +291,11 @@ def t_calculator(inp):
         if bad:
             raise ToolError(f"unknown assumption(s) {bad}; known: {', '.join(c.ASSUMPTIONS)}")
         argv += ["--assume", *[f"{k}={float(v):g}" for k, v in sorted(assume.items())]]
+    detail = bool(inp.get("detail")) or bool(inp.get("full_report"))
+    if cands and not detail:
+        argv.append("--compact")
     text, _ = _captured(c.main, argv, errors=_calc_error)
-    full = bool(inp.get("full_report")) or not cands
-    if not full:
+    if cands and detail and not inp.get("full_report"):
         lines = text.splitlines()
         keep = [ln for ln in lines if ln.startswith(("target:", "note:"))]
         head = next((ln for ln in lines if " | souls " in ln), None)
@@ -335,6 +342,39 @@ ABILITY_KEYS = (("spirit_power", "spirit", False), ("tier", "tier", False), ("du
                 ("target_bullet_resist_pct", "target_bullet_resist_pct", True))
 
 
+def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=()):
+    """The calculator's own numbers for a build: (R, D, hero key, souls, level). Items are collapsed (an upgrade
+    consumes its component), conditional items averaged with the default fight assumptions."""
+    c = calc()
+    D = c.Data(c.DEFAULT_DATA)
+
+    def find(fn, n, what):
+        out = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(out):
+                return fn(n)
+        except SystemExit as e:
+            raise ToolError(_calc_error(e.code if isinstance(e.code, str) else f"unknown {what} '{n}'"))
+    hk = find(D.find_hero, hero, "hero")
+    keys = [find(D.find_item, n, "item") for n in items]
+    keys, notes = D.collapse_components(list(dict.fromkeys(keys)))
+    _holder_build.notes = notes
+    if souls is not None and level is not None:
+        raise ToolError("give the holder's souls or level, not both")
+    if level is not None:
+        souls = D.souls_for_level(int(level))
+    elif souls is None:
+        souls = sum(D.shop[k]["Cost"] for k in keys)
+    im = {}
+    for x in imbue or []:
+        k, slot = find(lambda t: c.parse_imbue(D, hk, t), x, "imbue target")
+        if slot is not None:
+            im[k] = slot
+    R = c.compute(D, hk, keys, D.boons_from_souls(souls), tuple(tiers or (0, 0, 0, 0)), imbue=im)
+    lvl = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
+    return R, D, hk, keys, souls, lvl, im
+
+
 def t_ability_numbers(inp):
     q = query()
     name = _str(inp, "name", True)
@@ -345,8 +385,60 @@ def t_ability_numbers(inp):
             kw[arg] = v
     if "tier" in kw and kw["tier"] not in (0, 1, 2, 3):
         raise ToolError("'tier' is the number of upgrades owned, 0-3")
+    items = _list(inp, "holder_items")
+    hsouls, hlevel = _num(inp, "holder_souls"), _num(inp, "holder_level")
+    hhero = _str(inp, "holder_hero")
+    head = ""
+    if items or hsouls is not None or hlevel is not None or hhero:
+        # the holder's Spirit Power (and ability duration / cooldown / range bonuses) from its build, through the
+        # calculator's own rules, unless given
+        try:
+            sid = q._find(name, "ability", "item")
+        except (ValueError, KeyError) as e:
+            raise ToolError(str(e).strip("'\""))
+        slot = q.slots.get(sid)
+        owner = q._name(slot["s"]) if slot else None
+        hero = hhero or owner
+        if not hero:
+            raise ToolError("for an item, give 'holder_hero' with 'holder_items' (whose build it is)")
+        tiers = [0, 0, 0, 0]
+        if slot and "tier" in kw:
+            tiers[slot["q"]["slot"] - 1] = int(kw["tier"])
+        R, D, hk, keys, souls, lvl, im = _holder_build(hero, items, hsouls, hlevel, tiers, _list(inp, "holder_imbue"))
+        a = next((x for x in R["abilities"] if slot and str(x["slot"]) == str(slot["q"]["slot"])), None)
+        sp = a["sp_eff"] if a else R["spirit_power"]
+        used = []
+        if "spirit" in kw:
+            used.append(f"Spirit Power {kw['spirit']:g} as given (the build gives {sp:.1f})")
+        else:
+            kw["spirit"] = round(sp, 2)
+            used.append(f"Spirit Power {sp:.1f}")
+        if a:
+            if a["duration"] and "duration_pct" not in kw and a["duration"][0]:
+                d = (a["duration"][1] / a["duration"][0] - 1) * 100
+                if abs(d) > 1e-6:
+                    kw["duration_pct"] = round(d, 3)
+                    used.append(f"ability duration +{d:.1f}%")
+            if a["cdr"] and "cdr_pct" not in kw:
+                kw["cdr_pct"] = round(a["cdr"] * 100, 3)
+                used.append(f"cooldown reduction {a['cdr'] * 100:.1f}%")
+            if a["cast_range"] and "range_pct" not in kw and a["cast_range"][0]:
+                r = (a["cast_range"][1] / a["cast_range"][0] - 1) * 100
+                if abs(r) > 1e-6:
+                    kw["range_pct"] = round(r, 3)
+                    used.append(f"range +{r:.1f}%")
+        imb = [D.shop[k]["Name"] for k, sl in im.items() if slot and sl == slot["q"]["slot"]]
+        unimb = [D.shop[k]["Name"] for k in keys if D.shop[k].get("IsImbue") and k not in im]
+        head = (f"holder build [file, through calc/deadlock_calc.py]: {D.heroes[hk]['Name']}, souls {souls:,} -> level "
+                f"{lvl}, items {', '.join(D.shop[k]['Name'] for k in keys) or 'none'}"
+                + (f", imbued on this ability: {', '.join(imb)}" if imb else "")
+                + f" -> used: {'; '.join(used)}. Conditional items averaged over a 10 s fight [assumption]."
+                + (f" NOT COUNTED on this ability: {', '.join(unimb)} (imbue item with no target given: "
+                   f"'holder_imbue', e.g. '{unimb[0]}:{q._name(sid)}')" if unimb else "")
+                + ("" if "tier" in kw else " Tier not given: 0 assumed.")
+                + "".join(f" Note: {n}." for n in _holder_build.notes) + "\n")
     try:
-        return q.ability_numbers_text(name, **kw)
+        return head + q.ability_numbers_text(name, **kw)
     except (ValueError, KeyError) as e:
         raise ToolError(str(e).strip("'\""))
 
@@ -406,9 +498,33 @@ def t_what_answers(inp):
     if bool(hero) == bool(effect):
         raise ToolError("give exactly one of 'hero' (every effect of that hero's kit) or 'effect' (one effect, "
                         "optionally with 'source' = the ability or item applying it)")
+    items = _list(inp, "hero_items")
+    souls, level, sp = _num(inp, "hero_souls"), _num(inp, "hero_level"), _num(inp, "spirit_power")
+    tiers = inp.get("ability_tiers")
+    if tiers is not None and not (isinstance(tiers, list) and len(tiers) == 4 and
+                                  all(isinstance(t, int) and 0 <= t <= 3 for t in tiers)):
+        raise ToolError("'ability_tiers' must be four integers 0-3, abilities 1-4 in order")
+    if effect and (items or souls is not None or level is not None or tiers or sp is not None):
+        raise ToolError("'hero_items', 'hero_souls', 'hero_level', 'ability_tiers' and 'spirit_power' go with 'hero'")
     try:
         if hero:
-            return q.answers_for_hero(hero)
+            build = None
+            if items or souls is not None or level is not None or tiers or sp is not None:
+                said = []
+                if sp is None and (items or souls is not None or level is not None):
+                    R, D, hk, keys, s_, lvl, _ = _holder_build(hero, items, souls, level, tiers)
+                    sp = R["spirit_power"]
+                    said.append(f"from the build: souls {s_:,} -> level {lvl}, items "
+                                f"{', '.join(D.shop[k]['Name'] for k in keys) or 'none'}, through the calculator; "
+                                f"imbues not counted")
+                elif sp is not None:
+                    said.append("given")
+                else:
+                    sp = 0.0
+                    said.append("not given: 0 assumed")
+                said.append("tiers given" if tiers else "tiers not given: 0 assumed")
+                build = {"tiers": tiers or [0, 0, 0, 0], "spirit": round(sp, 1), "said": "; ".join(said)}
+            return q.answers_for_hero(hero, compact=not inp.get("detail"), build=build, items=items)
         return q.answers_for_effect(effect, source=source)
     except (ValueError, KeyError) as e:
         raise ToolError(str(e).strip("'\""))
@@ -419,7 +535,7 @@ def t_interaction(inp):
     ans = _str(inp, "answer", True)
     src = _str(inp, "source", True)
     try:
-        return q.interaction(ans, src)
+        return q.interaction(ans, src, compact=not inp.get("detail"))
     except (ValueError, KeyError) as e:
         raise ToolError(str(e).strip("'\""))
 
@@ -443,6 +559,12 @@ def _strip_ids(text):
     """Drop internal source ids ([yt-...], [rd-... c:...], [lane-guide-paz]) a model cannot use; the counts and
     names in 'Who says it' stay."""
     text = _SRC_TAG.sub("", text)
+    # bare ids outside brackets: comment ids, thread ids, video ids, and slug-named threads ("reddit-x-y commenter")
+    text = re.sub(r"\[\s*(?:c:|reddit-)[^\]]*\]", "", text)
+    text = re.sub(r"\b(?:rd-[a-z0-9]+|reddit(?:-[a-z0-9]+)+)\s+commenter", "Reddit commenter", text)
+    text = re.sub(r"\(\s*all\s+(?:rd|yt)-[^)]*\)", "", text)
+    text = re.sub(r",?\s*\bc:[a-z0-9]{6,}\b", "", text)
+    text = re.sub(r"\b(?:rd-[a-z0-9]{5,}|yt-[A-Za-z0-9_-]{6,})\b,?", "", text)
     text = re.sub(r"\(\s*(?:OP)?\s*,?\s*\)", "", text)
     text = re.sub(r",\s*\)", ")", text)
     text = re.sub(r"[ \t]+([,.;:])", r"\1", text)
@@ -453,9 +575,9 @@ SECTION_FULL = 9000     # characters: a longer opinion section comes back in sho
 
 
 def t_opinion(inp):
-    text = _strip_ids(_opinion(inp))
     # the page header's note on source-tag formats describes ids this view drops
-    return re.sub(r"Opinion layer\. Paraphrased from .*?older tags\)\.\s*", "", text, flags=re.S)
+    text = re.sub(r"Opinion layer\. Paraphrased from .*?older tags[^)]*\)\.\s*", "", _opinion(inp), flags=re.S)
+    return _strip_ids(text)
 
 
 def _opinion(inp):
@@ -538,16 +660,25 @@ TOOLS = [
           "target_spirit_resist_pct": dict(PCT, description="the target's spirit resist %: adds each spirit damage "
                                                             "line's value against that target"),
           "target_bullet_resist_pct": dict(PCT, description="the target's bullet resist % (bullet damage lines)"),
-          "item_cdr_pct": dict(PCT, description="item cooldown reduction % (items only)")},
+          "item_cdr_pct": dict(PCT, description="item cooldown reduction % (items only)"),
+          "holder_items": {"type": "array", "items": {"type": "string"},
+                           "description": "the holder's items (e.g. an enemy's build at a time from the record): its "
+                                          "Spirit Power, ability duration, cooldown reduction and range are worked "
+                                          "out with the calculator's rules and printed; a value you give wins"},
+          "holder_souls": {"type": "integer", "description": "the holder's souls (net worth - 600), for its boons"},
+          "holder_level": {"type": "integer", "description": "the holder's level instead of souls"},
+          "holder_hero": {"type": "string", "description": "whose build it is, for an item (an ability names its hero)"},
+          "holder_imbue": {"type": "array", "items": {"type": "string"},
+                           "description": "the holder's imbues, 'Item:slot' or 'Item:Ability name'"}},
           "required": ["name"], "additionalProperties": False}},
      t_ability_numbers),
     ({"name": "calculator",
       "description": (
           "The build calculator (game files, build 6913). Give a hero, total souls earned and owned items; with "
-          "'candidates' it adds each candidate in turn and prints what changes: gun DPS, ability cooldowns, "
-          "durations, uptime and damage, item damage, max HP, resists, effective HP, per 1,000 souls, the "
-          "investment threshold it crosses, the fight assumptions each number rests on with the change at their "
-          "low and high end, and a 'no number for' line for what the item does that has no number. With a "
+          "'candidates' it adds each candidate in turn: one row per candidate with the change in effective HP in a "
+          "fight (vs bullet, spirit, melee and the given damage mix) and fight damage, then a line of the other "
+          "numbers it moves, the fight assumptions it rests on and a 'no number for' list of what it does that "
+          "has no number; 'detail' gives every changed number with its low..high range. With a "
           "'target_hero' (plus its souls and items) damage is against that enemy's resists and HP. Call it when a "
           "buy decision depends on how much an item actually adds for this hero and build; skip it when the "
           "answer does not turn on a number. Without candidates it prints the full report of the current build."),
@@ -579,7 +710,10 @@ TOOLS = [
           "assume": {"type": "object", "additionalProperties": {"type": "number"},
                      "description": "override fight assumptions, e.g. {\"fight_s\": 20, \"hs_rate\": 0.4}; the "
                                     "report lists the names in use"},
-          "full_report": {"type": "boolean", "description": "with candidates, also print the full current-build report (longer)"}},
+          "detail": {"type": "boolean", "description": "with candidates: the long form (every changed number per "
+                                                       "candidate with its low..high range and each effect's line) "
+                                                       "instead of one row per candidate"},
+          "full_report": {"type": "boolean", "description": "with candidates: the long form plus the full current-build report (longest)"}},
           "required": ["hero"], "additionalProperties": False}},
      t_calculator),
     ({"name": "interaction",
@@ -590,7 +724,9 @@ TOOLS = [
           "unknown) and its conditions. Use it to check a specific counter before recommending it."),
       "input_schema": {"type": "object", "properties": {
           "answer": {"type": "string", "description": "the proposed answer or modifier, e.g. 'Dispel Magic'"},
-          "source": {"type": "string", "description": "the ability or item it acts on, e.g. 'Static Charge'"}},
+          "source": {"type": "string", "description": "the ability or item it acts on, e.g. 'Static Charge'"},
+          "detail": {"type": "boolean", "description": "every answer line per effect with its citation (default: "
+                                                       "effects with the same answers together, no citations)"}},
           "required": ["answer", "source"], "additionalProperties": False}},
      t_interaction),
     ({"name": "lookup",
@@ -627,7 +763,20 @@ TOOLS = [
       "input_schema": {"type": "object", "properties": {
           "hero": {"type": "string", "description": "an enemy hero, e.g. 'Haze'"},
           "effect": {"type": "string", "description": "an effect name, e.g. 'stun'"},
-          "source": {"type": "string", "description": "with 'effect': the ability or item applying it, e.g. 'Static Charge'"}},
+          "source": {"type": "string", "description": "with 'effect': the ability or item applying it, e.g. 'Static Charge'"},
+          "hero_items": {"type": "array", "items": {"type": "string"},
+                         "description": "with 'hero': the enemy's items. Adds what those items do to you with their "
+                                        "answers, and works out its Spirit Power (calculator rules) for the damage "
+                                        "hits and proc thresholds"},
+          "hero_souls": {"type": "integer", "description": "with 'hero_items': the enemy's souls (net worth - 600)"},
+          "hero_level": {"type": "integer", "description": "with 'hero_items': the enemy's level instead of souls"},
+          "ability_tiers": {"type": "array", "items": {"type": "integer"},
+                            "description": "with 'hero': the enemy's ability tiers [1-4]; hits and thresholds at "
+                                           "those tiers (not given: 0)"},
+          "spirit_power": {"type": "number", "description": "with 'hero': the enemy's Spirit Power, if known (wins "
+                                                            "over the one worked out from 'hero_items')"},
+          "detail": {"type": "boolean", "description": "with 'hero': every answer on its own line with conditions "
+                                                       "and holder costs (default: one line per effect)"}},
           "additionalProperties": False}},
      t_what_answers),
 ]

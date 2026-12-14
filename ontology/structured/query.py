@@ -323,6 +323,8 @@ def _card(eid, *, routine=True):
     """Full card with citations. routine=False hides range/duration/cooldown scaling lines."""
     e = entities[eid]
     yield f"{_label(eid)} · {_stats(eid)} {_cite(e)}"
+    if e.get("ranges"):
+        yield f"  distances: {_range_text(e['ranges'])} " + _cite({"tag": "file", "src": " + ".join(r["src"] for r in e["ranges"])})
     for r in relations + rules:
         if r["s"] == eid and r["p"] != "has_ability":
             if not routine and r["p"] == "scales_with" and r["o"] in ROUTINE:
@@ -379,9 +381,19 @@ def _compact_card(eid):
         stats = _head_timing(e) if "timing" in e else ", ".join(
             ("cd " if k == "cooldown_s" else "channel ") + f"{p[k]:g}s" for k in head)
         yield f"{tag} {e['name']}" + (f" ({stats})" if stats else "") + said
+    if e.get("ranges"):
+        yield "  distances (file): " + _range_text(e["ranges"])
     for r in relations + rules:
         if r["s"] == eid and (r["o"].startswith("effect:") if "o" in r else True) and r["tag"] != "wiki":
             yield "  " + _compact(r)
+
+
+def _range_text(rows):
+    """ "isolated = no other enemy hero within 20 m": the distance conditions build.py found for an entity."""
+    def one(r):
+        t = "".join(f", T{x['tier']} {x['m']:g} m" for x in r.get("tiers", []))
+        return f"{r['label']} {r['m']:g} m{t}" + (f" {r['after']}" if r.get("after") else "")
+    return "; ".join(one(r) for r in rows)
 
 
 def _kit(hid):
@@ -808,13 +820,62 @@ def answers_for_hero_rows(name):
     return out
 
 
-def answers_for_hero(name):
+SHORT_MODE = {"confirmed": "confirmed", "confirmed (wiki)": "wiki", "by rule": "by rule", "inferred": "inferred"}
+
+
+def _short_answers(group):
+    """One line of answers for one fact: 'removes: Dispel Magic (wiki, active), Divine Barrier (by rule, active);
+    blocks: ...; debuff resist shortens it (8 items)'."""
+    by_pred = {}
+    resist = 0
+    for row in group:
+        if row["how"] == NO_SHOP:
+            return NO_SHOP
+        if row["group"] == "debuff_resist":
+            resist += 1
+            continue
+        mode = SHORT_MODE.get(row["how"], row["how"])
+        bits = [mode] + ([row["part"]] if row["part"] else [])
+        if row["chance_pct"] is not None:
+            bits.append(f"{row['chance_pct']:g}% chance")
+        by_pred.setdefault(row["predicate"].replace("_", " "), []).append(f"{row['answer']} ({', '.join(bits)})")
+    out = [f"{p}: " + ", ".join(dict.fromkeys(xs)) for p, xs in by_pred.items()]
+    if resist:
+        out.append(f"debuff resist shortens it ({resist} items)")
+    return "; ".join(out)
+
+
+def answers_for_hero(name, compact=False, build=None, items=()):
     """Text over answers_for_hero_rows: a head line per effect (`Hero n / Ability · compact effect`), then
     one line per item answer with its mode, the debuff-resist items on one line, or "no shop answer". An answer
     block identical to an earlier one says so instead of repeating. Then the damage section (damage_section):
-    what damage the kit deals, by type, and the ranked shop answers to each type."""
+    what damage the kit deals, by type, and the ranked shop answers to each type.
+
+    compact=True: one line per effect (its answers by verb, with how each is known; conditions are in the long
+    form). build = {"tiers": [t1..t4], "spirit": SP, "said": how they were found}: damage hits and proc
+    thresholds at that build instead of T0 / 0 Spirit Power. items = the enemy's item names: their damage and
+    effects on you, with answers, are added."""
     rows = answers_for_hero_rows(name)
     hid = _find(name, "hero")
+    if compact:
+        out = [f"{_name(hid)}: answers per effect of the kit that works against you (shop items; one line each: "
+               f"verb, item (how it is known). Conditions and holder costs: 'detail')"]
+        groups = {}
+        for row in rows:
+            groups.setdefault(row["fact_n"], []).append(row)
+        seen = {}
+        for n in sorted(groups):
+            g = groups[n]
+            head = f"{g[0]['ability_label'].split(' / ', 1)[-1]} · {g[0]['fact']}"
+            line = _short_answers(g)
+            if line in seen and len(line) > 40:
+                line = f"same as {seen[line]}"
+            else:
+                seen.setdefault(line, head.split(" · ")[0] + " " + g[0]["fact_effect"])
+            out.append(f"{head} → {line}")
+        out += item_threat_lines(items)
+        out += damage_section(hid, top=4, build=build)
+        return "\n".join(out)
     out = [f"{_name(hid)}: answers per effect that works against enemies (items only)"]
     groups, seen = {}, {}
     for row in rows:
@@ -829,8 +890,39 @@ def answers_for_hero(name):
         else:
             seen.setdefault(lines, head.split(" · ", 1)[0] + " " + group[0]["fact_effect"])
             out += ["  " + line for line in lines]
-    out += damage_section(hid)
+    out += item_threat_lines(items, detail=True)
+    out += damage_section(hid, build=build)
     return "\n".join(out)
+
+
+def item_threat_lines(items, detail=False):
+    """The effects the enemy's items put on you, each with its answers (one line each), and their damage by type."""
+    if not items:
+        return []
+    out = ["Effects of the enemy's items on you (game files; damage from items is also in the record by source):"]
+    for name in items:
+        iid = _find(name, "item")
+        # what lands on you: enemy-target rows, and the holder's damage amps (its own move speed is not on you)
+        facts = [r for r in applications if r["s"] == iid and _threat(r)
+                 and (r["q"]["target"] == "enemy" or r["o"] == "effect:outgoing_damage_amp")]
+        if not facts:
+            continue
+        for fact in facts:
+            shown = [(m, r, note) for m, r, note in _answers(fact["o"], iid) if entities[r["s"]]["type"] == "item"]
+            if fact["o"][7:] in DAMAGE_KEYS:
+                types = _damage_types(fact["o"][7:], [fact])
+                ans = (f"{'/'.join(types)} damage: the answers to that type below" if types else
+                       "damage of a type the files do not name for this line")
+            elif not shown:
+                ans = NO_SHOP
+            elif detail:
+                ans = "; ".join(f"{m} · {_name(r['s'])} {r['p'].replace('_', ' ')}" + (f" — {note}" if note else "")
+                                for m, r, note in shown[:8])
+            else:
+                ans = "; ".join(dict.fromkeys(f"{_name(r['s'])} {r['p'].replace('_', ' ')} ({SHORT_MODE.get(m, m)})"
+                                              for m, r, note in shown[:6]))
+            out.append(f"  {_name(iid)} · {_compact(fact)} → {ans}")
+    return out if len(out) > 1 else []
 
 
 DAMAGE_TOP = 6          # resist items shown per damage type; the rest are named on one "left out" line
@@ -959,14 +1051,19 @@ def damage_answer_lines(kind, hits=(), top=DAMAGE_TOP, barriers=True):
         extra = ""
         if x.get("threshold") and hits:
             parts = []
-            for label, base, k in hits:
+            built = any(len(h) > 3 for h in hits)
+            for h in hits:
+                label, base, k = h[:3]
+                tier = f" at T{h[3]}" if len(h) > 3 else ""
                 if base >= x["threshold"]:
-                    parts.append(f"{label} {base:g} clears it")
+                    parts.append(f"{label} {base:.0f}{tier} clears it")
                 elif k:
                     parts.append(f"{label} needs {((x['threshold'] - base) / k):.0f}+ Spirit Power")
                 else:
-                    parts.append(f"{label} {base:g} never does")
-            extra = f" — over {x['threshold']:g} (the listed hit alone, at T0): " + "; ".join(parts)
+                    parts.append(f"{label} {base:.0f}{tier} does not")
+            extra = (f" — over {x['threshold']:g} (largest listed hit, this build): " if built else
+                     f" — over {x['threshold']:g} (the listed hit alone, at T0 card value; give the build for its "
+                     f"tiers and Spirit Power): ") + "; ".join(parts)
         out.append(f"{x['how']} · {x['item']} ({_item_tag(x['item_id'])}) {x['magnitude']:g}{x['unit']} off "
                    f"{_short_cond(x['condition'], 60)}{extra}")
     if rows["barrier"] and barriers:
@@ -1000,12 +1097,37 @@ def _kit_damage(hid):
     return out
 
 
-def damage_section(hid):
+def _build_hits(hid, build):
+    """{ability name: [(label, value)]}: each damage line's hit at the build's tier and Spirit Power, through
+    ability_numbers (the same routine the tool prints)."""
+    out = {}
+    tiers = list(build.get("tiers") or [0, 0, 0, 0])
+    for aid in _kit(hid):
+        t = tiers[slots[aid]["q"]["slot"] - 1] if slots[aid]["q"]["slot"] <= len(tiers) else 0
+        try:
+            res = ability_numbers(f"{_name(hid)}/{_name(aid)}", spirit=build.get("spirit") or 0.0, tier=t)
+        except (KeyError, ValueError):
+            continue
+        for row in res["effects"]:
+            m = row.get("magnitude") or {}
+            unit = str(m.get("unit", ""))
+            if row.get("damage_line") and m.get("value") is not None and "per" not in unit and "DPS" not in unit \
+                    and "%" not in unit:
+                out.setdefault(_name(aid), []).append((row.get("condition") or "hit", m["value"], t))
+    return out
+
+
+def damage_section(hid, top=DAMAGE_TOP, build=None):
     """Lines: per damage type the kit deals (card damage lines, base kit with no items), its sources and the
-    ranked shop answers (damage_answer_lines); the gun is always listed as bullet damage."""
+    ranked shop answers (damage_answer_lines); the gun is always listed as bullet damage. With a build
+    ({"tiers", "spirit", "said"}), the hits and proc thresholds are at that build."""
     kit = _kit_damage(hid)
     out = [f"Damage the kit deals (game files; base kit, no items: what this enemy actually deals in a match is in "
            f"the match record), and the shop answers to each damage type, ranked by size:"]
+    bh = _build_hits(hid, build) if build else None
+    if build:
+        out.append(f"  build used for the hits and thresholds: tiers {','.join(str(t) for t in build.get('tiers') or [0] * 4)}, "
+                   f"Spirit Power {build.get('spirit') or 0:g} ({build.get('said') or 'given'})")
     for kind in ("spirit", "bullet", "melee"):
         srcs = kit.get(kind, [])
         if kind == "bullet":
@@ -1016,10 +1138,12 @@ def damage_section(hid):
             head = f"{kind}: " + "; ".join(f"{a} {t}" for a, t, _ in srcs)
         out.append("  " + head)
         hits = [h for _, _, h in srcs if h]
-        out += ["    " + line for line in damage_answer_lines(kind, hits, barriers=False)]
+        if bh is not None:
+            hits = [(a, max(v for _, v, _ in bh[a]), 0, bh[a][0][2]) for a in dict.fromkeys(h[0] for h in hits) if a in bh]
+        out += ["    " + line for line in damage_answer_lines(kind, hits, top=top, barriers=False)]
         if kind == "spirit":
             out.append("    not an answer: Metal Skin and Plated Armor stop bullets only [wiki 12]")
-    out.append("  any type: " + barrier_line(damage_answer_rows("spirit")["barrier"]))
+    out.append("  any type: " + barrier_line(damage_answer_rows("spirit")["barrier"][:top + 3]))
     out.append("  (every answer above: game files for the item's number; 'inferred' = linked through a stat. Full "
                "lists: what_answers with effect 'spirit damage' / 'bullet damage'.)")
     return out
@@ -1155,8 +1279,24 @@ def _item_modifiers(tool, iid):
             yield f"no effect · {_label(r['s'])} {_describe(r)}: ability cooldown reduction does not change item cooldowns [wiki]"
 
 
-def interaction(answer, source):
-    """Check one proposed response, named ability link or upgrade, in context."""
+def _compact_match(line):
+    """An answer line without its citations and wiki-confirmation counts."""
+    line = re.sub(r" · wiki: [^—\[]*", " ", line)
+    line = re.sub(r" \[(?:text|file|wiki|inferred)[^\]]*\]", "", line)
+    line = line.replace(" (size: none: on or off)", "").replace(" (size: a timer, no size)", "")
+    line = line.replace(" (duration: instant)", "")
+    return re.sub(r"\s{2,}", " ", line).strip()
+
+
+def _match_key(line):
+    m = re.match(r"^[^·]+· (.+?) (applies|blocks|removes|reduces|grants|does not block|ignores)\b", line)
+    return m.group(1) + " " + m.group(2) if m else line
+
+
+def interaction(answer, source, compact=False):
+    """Check one proposed response, named ability link or upgrade, in context. compact=True: effects with the
+    same answers are listed together, answer lines lose their citations, and a general-rule line is dropped where
+    a stronger line of the same item and verb already answers that effect."""
     tool = _find(answer, "ability", "item")
     sid = _find(source, "ability", "item")
     pair = {tool, sid}
@@ -1202,6 +1342,37 @@ def interaction(answer, source):
                 blocks[-1][0].append(head)
             else:
                 blocks.append(([head], matches))
+    if compact and blocks:
+        merged = []
+        for heads, matches in blocks:
+            short, keys = [], set()
+            for m in matches:
+                k = _match_key(m)
+                if k in keys:
+                    continue
+                keys.add(k)
+                short.append(_compact_match(m))
+            effs = []
+            for h in heads:
+                pre, _, rest = h.partition(" applies ")
+                tier = re.search(r" (T\d)$", pre)
+                effs.append(_compact_match((tier.group(1) + " " if tier else "") + rest if rest else h))
+            same = next((m for m in merged if m[1] == short), None)
+            if same:
+                same[0].extend(effs)
+            else:
+                merged.append((effs, short))
+        body = " ".join(" ".join(x) for _, x in merged)
+        lines = [ln for ln in lines if not (ln.startswith("wiki · ") and
+                                            any(part.strip() and part.strip()[:40] in body for part in
+                                                _compact_match(ln).split(" — ")[1:2]))]
+        lines = [_compact_match(ln) for ln in lines]
+        lines.insert(0, f"{_label(tool)} vs {_label(sid)} (short form: effects with the same answers together, no "
+                        f"citations; 'detail' for every line with its source)")
+        for effs, short in merged:
+            lines.append("- " + " | ".join(effs))
+            lines.extend("    " + m for m in short)
+        return "\n".join(lines)
     for heads, matches in blocks:
         lines.append(heads[0])
         lines.extend("  also: " + h.split(" applies spirit damage on enemy ", 1)[-1] for h in heads[1:])

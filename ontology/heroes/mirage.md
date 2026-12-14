@@ -152,7 +152,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **slow** · Djinn's Mark (slot 3): 48%, 0.8s, T1, fading on proc [text english.json#mirage_sand_phantom_t1_desc +2]
+- **slow** · Djinn's Mark (slot 3): 48%, 0.8s, T1, fading on proc (proc within 40 m) [text english.json#mirage_sand_phantom_t1_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
   - confirmed · Enduring Speed reduces (passive) — enemy movement penalties

@@ -144,7 +144,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **teleport** · Quantum Entanglement (slot 2): ally, base, alt cast brings nearby allies along [text english.json#citadel_ability_void_sphere_desc]
+- **teleport** · Quantum Entanglement (slot 2): ally, base, alt cast brings nearby allies along (allies within 13 m) [text english.json#citadel_ability_void_sphere_desc]
 - **untargetable** · Quantum Entanglement (slot 2): self, base, teleporting [text english.json#citadel_ability_void_sphere_desc]
 - **healing** · Rejuvenating Aurora (slot 3): ally+self, 30 (+0.4/SP) HP/s, 5s, base, T2 6s, nearby [text english.json#citadel_ability_nikuman_desc +3]
   - inferred · Crippling Headshot applies (passive) — headshot

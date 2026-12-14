@@ -112,7 +112,7 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **silence** · Rend (slot 1): 2s, T3, close range [text english.json#drifter_blood_blast_t3_desc +1]
+- **silence** · Rend (slot 1): 2s, T3, close range (bonus damage within 8 m) [text english.json#drifter_blood_blast_t3_desc +1]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -143,13 +143,13 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **reveal** · Eternal Night (ultimate): 3s, base, to Drifter [text english.json#drifter_darkness_desc +1]
+- **reveal** · Eternal Night (ultimate): 3s, base, to Drifter (Drifter within 40 m) [text english.json#drifter_darkness_desc +1]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **vision reduction** · Eternal Night (ultimate): 15 m, 6.5s, base, T3 9.25s, nearby enemy heroes; vision limited to this distance [text english.json#drifter_darkness_desc +3]
+- **vision reduction** · Eternal Night (ultimate): 15 m, 6.5s, base, T3 9.25s, nearby enemy heroes; vision limited to this distance (Drifter within 40 m) [text english.json#drifter_darkness_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -157,17 +157,17 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **healing** · Bloodscent (slot 3): self, 24%, T2, missing health on isolated hero death [text english.json#ability_drifter_hunger_t2_desc +2]
+- **healing** · Bloodscent (slot 3): self, 24%, T2, missing health on isolated hero death (isolated = no other enemy hero within 20 m) [text english.json#ability_drifter_hunger_t2_desc +2]
   - inferred · Crippling Headshot applies (passive) — headshot
   - inferred · Decay applies (active) — on target
   - inferred · Healbane applies (passive) — spirit damage
   - inferred · Inhibitor applies (passive) — bullet buildup
   - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
   - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
-- **move speed** · Bloodscent (slot 3): self, 3 m/s, T1, around an isolated enemy hero [text english.json#ability_drifter_hunger_t1_desc +1]
-- **outgoing damage amp** · Bloodscent (slot 3): self, 15%, base, T3 27%, isolated target per passive card [text english.json#ability_drifter_hunger_passive_desc +2]
+- **move speed** · Bloodscent (slot 3): self, 3 m/s, T1, around an isolated enemy hero (isolated = no other enemy hero within 20 m) [text english.json#ability_drifter_hunger_t1_desc +1]
+- **outgoing damage amp** · Bloodscent (slot 3): self, 15%, base, T3 27%, isolated target per passive card (isolated = no other enemy hero within 20 m) [text english.json#ability_drifter_hunger_passive_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **weapon damage** · Bloodscent (slot 3): self, 3% weapon damage, base, permanent, per isolated hero death nearby [text english.json#ability_drifter_hunger_passive_desc +2]
+- **weapon damage** · Bloodscent (slot 3): self, 3% weapon damage, base, permanent, per isolated hero death nearby (isolated = no other enemy hero within 20 m) [text english.json#ability_drifter_hunger_passive_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel

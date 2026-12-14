@@ -751,7 +751,8 @@ def abilities(D, hkey, sp, boons, tiers, target_factor, T=10):
 CHANNELS_LIST = ("bullet_resist", "spirit_resist", "bullet_shred", "spirit_shred", "cdr", "ult_cdr", "duration_pct",
                  "range_pct", "radius_pct", "debuff_resist", "cdr_charged", "sp_charged", "charge_delay_red",
                  "bonus_charges", "enemy_fire_slow", "bullet_lifesteal", "spirit_lifesteal", "extra_casts",
-                 "charged_extra_casts", "spirit_amp", "out_dmg_pct", "enemy_out_dmg", "enemy_spirit_out", "item_cdr")
+                 "charged_extra_casts", "spirit_amp", "out_dmg_pct", "enemy_out_dmg", "enemy_spirit_out", "item_cdr",
+                 "melee_resist")
 IMBUE_CH = ("imbue_cdr", "imbue_duration", "imbue_range", "imbue_radius", "imbue_sp", "imbue_extra_casts")
 
 
@@ -1032,6 +1033,10 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     sr_src = [(h.get("TechResist", 0) or 0) / 100,
               (boons * ls.get("TechResist", 0) + sp * ss.get("TechResist", 0)) / 100] + [v / 100 for v in lists["spirit_resist"]]
     br, sr = stack_resists(br_src), stack_resists(sr_src)
+    # Melee resist is a second layer after bullet resist [file: damage_and_stacking.md; wiki: Damage Resistance];
+    # several melee resist sources stack like other resists [inferred].
+    mr = stack_resists([v / 100 for v in lists["melee_resist"]])
+    mr_total = 1 - (1 - br) * (1 - mr)
     R["max_health"] = hp
     R["debuff_resist"] = combine(lists["debuff_resist"], DEBUFF_RESIST_STACKING)   # heroes have no base debuff resist [file]
     if len(lists["debuff_resist"]) > 1:
@@ -1045,6 +1050,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     def ls_tot(vals):
         return combine(vals, LIFESTEAL_STACKING) * 100
     R.update(bullet_resist=br, spirit_resist=sr, ehp_bullet=ehp(br), ehp_spirit=ehp(sr),
+             melee_resist=mr, melee_resist_total=mr_total, ehp_melee=ehp(mr_total),
              regen=(h.get("BaseHealthRegen", 0) or 0) + tot.get("regen", 0.0) + sp * ss.get("BaseHealthRegen", 0),
              bullet_lifesteal=ls_tot(lists["bullet_lifesteal"]) * h.get("HeroBulletLifestealEffectiveness", 1.0),
              spirit_lifesteal=ls_tot(lists["spirit_lifesteal"]) * h.get("HeroSpiritLifestealEffectiveness", 1.0),
@@ -1054,7 +1060,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     run_models(3, sp, R)
     heal_amp = 1 + tot.get("heal_amp", 0.0) / 100
     gun_x, spirit_x, other_x = [], [], 0.0
-    barrier_f = heal_f = absorb = 0.0
+    barrier_f = heal_f = absorb = heal_active = 0.0
     for e in effects:
         if e["ch"] == "gun_extra":
             lab, dps, typ = e["val"]
@@ -1069,7 +1075,13 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         elif e["ch"] == "barrier":
             barrier_f += e["val"]
         elif e["ch"] == "heal":
-            heal_f += e["val"] * heal_amp
+            # A heal from an item's active needs the button pressed (and often a trigger): it is reported on its
+            # own, not folded into effective health as if it were resist (Dispel Magic's 250 read as "+358 EHP vs
+            # bullet", 2026-12-13). Passive heals (lifesteal-like procs) stay in.
+            if D.shop[e["key"]].get("Activation", "Passive") != "Passive":
+                heal_active += e["val"] * heal_amp
+            else:
+                heal_f += e["val"] * heal_amp
         elif e["ch"] == "spell_absorb":
             absorb += e["val"]
     R["gun_extra"], R["spirit_extra"] = gun_x, spirit_x
@@ -1080,6 +1092,19 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     R["fight_damage"] = R["gun_fight_dps_total"] * T + R["item_fight_damage"] + R["ability_fight_damage"]
     R["other_targets_damage"] = other_x
     R["fight_barrier"], R["fight_heal"] = barrier_f, heal_f
+    R["fight_heal_active"] = heal_active
+    # Resist counted as a share of the fight because it holds only while something is true (a barrier is up,
+    # health is low, an active is running): what is counted, at full strength, and the share assumed.
+    cond = []
+    for e in effects:
+        if e["ch"] in ("bullet_resist", "spirit_resist", "melee_resist") and isinstance(e["val"], (int, float)):
+            m = re.findall(r"\bx (\d+(?:\.\d+)?)", e["text"])
+            share = float(m[-1]) if m and float(m[-1]) <= 1 else None
+            active = False     # the item's activation does not say which line is the active (Heroic Aura's aura is passive)
+            if (share is not None and share < 1 - 1e-9) or e["uses"]:
+                cond.append({"item": e["item"], "ch": e["ch"], "full": e["val"] / share if share else None,
+                             "share": share, "val": e["val"], "text": e["text"], "uses": e["uses"], "active": active})
+    R["conditional_resist"] = cond
     # fight EHP: max HP + heals + barriers - health drain, through resists, bullet immunity / deflect and the
     # enemy debuffs you apply (their damage / fire rate down)
     drain = tot.get("hp_drain", 0.0) * T
@@ -1102,9 +1127,10 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         return (base / (1 - r) + b) * extra_mult + add
     R["ehp_bullet_fight"] = ehp_fight(br, 1 / (1 - immune_b) / (1 - deflect) * (1 + slow) / (1 - e_out))
     R["ehp_spirit_fight"] = ehp_fight(sr, 1 / (1 - immune_s) / (1 - e_out) / (1 - e_sp), absorb)
+    R["ehp_melee_fight"] = ehp_fight(mr_total, 1 / (1 - immune_b) / (1 - e_out))
     # Effective HP against a given mix of damage taken (shares of bullet / spirit / melee, e.g. from the match record):
     # health lasts until the mixed damage, through each type's resist, uses it up: 1 / sum(share / EHP_type).
-    # Melee is counted with bullet resist [wiki: bullet resist also reduces melee]; melee resist items are not counted.
+    # Melee goes through bullet resist and then melee resist [wiki: bullet resist also reduces melee].
     R["damage_mix"] = None
     if damage_mix:
         # "other" (pure damage, unknown source in the record) has no resist the calculator knows: left out, and said
@@ -1112,11 +1138,11 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         shares = {t: damage_mix.get(t, 0.0) / tot_m for t in ("bullet", "spirit", "melee")}
         R["damage_mix"] = shares
         R["damage_mix_other"] = damage_mix.get("other", 0.0) / (tot_m + damage_mix.get("other", 0.0))
-        def mixed(eb, es):
-            inv = (shares["bullet"] + shares["melee"]) / eb + shares["spirit"] / es
+        def mixed(eb, es, em):
+            inv = shares["bullet"] / eb + shares["spirit"] / es + shares["melee"] / em
             return 1 / inv if inv > 0 else float("inf")
-        R["ehp_mix"] = mixed(R["ehp_bullet"], R["ehp_spirit"])
-        R["ehp_mix_fight"] = mixed(R["ehp_bullet_fight"], R["ehp_spirit_fight"])
+        R["ehp_mix"] = mixed(R["ehp_bullet"], R["ehp_spirit"], R["ehp_melee"])
+        R["ehp_mix_fight"] = mixed(R["ehp_bullet_fight"], R["ehp_spirit_fight"], R["ehp_melee_fight"])
     R["effects"] = effects
     R["rules"] = rules
     R["listed"] = nv_listed
@@ -1140,6 +1166,19 @@ def immune_words(R):
         if v > 1e-9:
             out.append(f"immune to {what} for the whole {T:g} s fight" if v >= T - 1e-9 else f"immune to {what} {v:.1f} of {T:g} s")
     return "; ".join(out) + f" [fight_s={T:g}]"
+
+
+def conditional_lines(R):
+    """'spirit resist 12.0% counts Spirit Shielding 15% while shielded x 0.80 [assumed]': resist that holds
+    only part of the fight, so the reader does not take it as always on."""
+    out = []
+    for c in R.get("conditional_resist", []):
+        what = c["ch"].replace("_", " ")
+        full = f" {c['full']:g}%" if c["full"] is not None else ""
+        why = f"[{', '.join(c['uses'])}]" if c["uses"] else "[share from its duration and cooldown]"
+        out.append(f"conditional: {c['item']} {what}{full} counted as {c['val']:.1f} points = {c['text']} {why}"
+                   + ("; an active: only if pressed" if c["active"] else ""))
+    return out
 
 
 def f(x, nd=1):
@@ -1247,15 +1286,20 @@ def print_report(D, R, item_keys, souls, tiers):
     print(f"  max health {f(R['max_health'], 0)}   regen {f(R['regen'], 1)}/s   bullet resist {R['bullet_resist']*100:.1f}%   "
           f"spirit resist {R['spirit_resist']*100:.1f}%   debuff resist {R['debuff_resist']*100:.0f}%"
           + (f"   barrier {f(R['barrier'], 0)}" if R["barrier"] else ""))
-    print(f"  effective HP   vs bullet {f(R['ehp_bullet'], 0)}   vs spirit {f(R['ehp_spirit'], 0)}")
+    print(f"  effective HP   vs bullet {f(R['ehp_bullet'], 0)}   vs spirit {f(R['ehp_spirit'], 0)}   vs melee "
+          f"{f(R['ehp_melee'], 0)} (bullet resist, then melee resist {R['melee_resist'] * 100:.0f}%)")
+    for line in conditional_lines(R):
+        print("  " + line)
     if R.get("damage_mix"):
         mx = ", ".join(f"{t} {R['damage_mix'][t] * 100:.0f}%" for t in ("bullet", "spirit", "melee"))
         print(f"  vs the given damage mix ({mx}): {f(R['ehp_mix'], 0)}; in a fight {f(R['ehp_mix_fight'], 0)} "
-              f"(melee counted with bullet resist [wiki]; melee resist not counted"
+              f"(melee through bullet resist, then melee resist {R['melee_resist'] * 100:.0f}% [wiki]"
               + (f"; the {R['damage_mix_other'] * 100:.0f}% 'other' share left out" if R.get("damage_mix_other") else "")
               + ")")
     print(f"  in a fight     vs bullet {f(R['ehp_bullet_fight'], 0)}   vs spirit {f(R['ehp_spirit_fight'], 0)}  (+ barriers "
-          f"{f(R['fight_barrier'], 0)}, heals {f(R['fight_heal'], 0)}, deflect, enemy debuffs) [fight_s={A['fight_s']:g}]")
+          f"{f(R['fight_barrier'], 0)}, passive heals {f(R['fight_heal'], 0)}, deflect, enemy debuffs) [fight_s={A['fight_s']:g}]")
+    if R["fight_heal_active"]:
+        print(f"  heals from actives, if pressed: {f(R['fight_heal_active'], 0)} HP in a fight (not in the EHP numbers)")
     if R["bullet_immune_s"] or R["all_immune_s"]:
         print(f"  immunity       " + immune_words(R) + " (not in the EHP numbers: the enemy waits or switches target)")
     if R["bullet_lifesteal"] or R["spirit_lifesteal"]:
@@ -1289,8 +1333,11 @@ METRICS = [("bullet", "bullet damage", 2), ("headshot_bullet", "headshot bullet"
            ("spirit_power", "spirit power", 1), ("item_fight_damage", "item damage in a fight vs target", 0),
            ("ability_fight_damage", "ability damage in a fight vs target", 0), ("fight_damage", "fight total vs target", 0),
            ("max_health", "max health", 0), ("bullet_resist", "bullet resist %", 1), ("spirit_resist", "spirit resist %", 1),
-           ("ehp_bullet", "EHP vs bullet", 0), ("ehp_spirit", "EHP vs spirit", 0),
+           ("melee_resist", "melee resist % (after bullet resist)", 1),
+           ("ehp_bullet", "EHP vs bullet", 0), ("ehp_spirit", "EHP vs spirit", 0), ("ehp_melee", "EHP vs melee", 0),
            ("ehp_bullet_fight", "EHP vs bullet in a fight", 0), ("ehp_spirit_fight", "EHP vs spirit in a fight", 0),
+           ("ehp_melee_fight", "EHP vs melee in a fight", 0),
+           ("fight_heal_active", "heal from actives in a fight, if pressed", 0),
            ("bullet_immune_s", "seconds immune to bullets in a fight", 1), ("all_immune_s", "seconds immune to all damage in a fight", 1),
            ("regen", "regen /s", 1), ("bullet_lifesteal", "bullet lifesteal %", 0), ("spirit_lifesteal", "spirit lifesteal %", 0),
            ("debuff_resist", "debuff resist %", 0), ("heavy_melee", "heavy melee", 0)]
@@ -1341,12 +1388,118 @@ HEADLINE = ("gun DPS in a fight vs target", "fight total vs target", "EHP vs bul
             "EHP vs this damage mix in a fight")
 
 
+def target_words(kw):
+    """What 'vs target' means in this run."""
+    if kw.get("target_br") or kw.get("target_sr") or kw.get("target_hp"):
+        return (f"'vs target' = against bullet resist {kw.get('target_br') or 0:.1f}%, spirit resist "
+                f"{kw.get('target_sr') or 0:.1f}%" + (f", max HP {kw['target_hp']:,.0f}" if kw.get("target_hp") else ""))
+    return "'vs target' = no target given: an enemy with 0% resist and the default max HP [assumption]"
+
+
+def _candidate(D, item_keys, cname):
+    """(key, new item list, souls paid, replaced components) or (key, reason it is not a candidate)."""
+    ck = D.find_item(cname)
+    if ck in item_keys:
+        return ck, "already owned"
+    owned_up = [k for k in item_keys if k in D.builds_into.get(ck, ())]
+    if owned_up:
+        return ck, f"already part of {D.shop[owned_up[0]]['Name']}"
+    comps = [c for c in item_keys if ck in D.builds_into.get(c, ())]
+    return ck, ([k for k in item_keys if k not in comps] + [ck], D.shop[ck]["Cost"] - sum(D.shop[c]["Cost"] for c in comps), comps)
+
+
+COMPACT_COLS = (("EHP vs this damage mix in a fight", "EHP mix fight"), ("EHP vs bullet in a fight", "EHP bullet fight"),
+                ("EHP vs spirit in a fight", "EHP spirit fight"), ("EHP vs melee in a fight", "EHP melee fight"),
+                ("fight total vs target", "fight dmg vs target"), ("gun DPS in a fight vs target", "gun DPS fight"))
+
+
+def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
+    """One row per candidate: the change in the headline numbers, then one line of what else changed and what
+    the numbers rest on. The assumptions are listed once at the end."""
+    base = compute(D, hkey, item_keys, boons, tiers, **kw)
+    A0 = base["A"]
+    old = {n: v for n, v, _ in metric_rows(base)}
+    nd = {n: d for n, _, d in metric_rows(base)}
+    print(f"\nCOMPARE for {base['hero']} at {boons} boons (souls held fixed) | current items: "
+          + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none"))
+    print("  " + target_words(kw))
+    print("  now: " + "; ".join(f"{short} {f(old[n], 0)}" for n, short in COMPACT_COLS if n in old)
+          + f"; bullet resist {base['bullet_resist'] * 100:.1f}%, spirit resist {base['spirit_resist'] * 100:.1f}%, "
+            f"melee resist {base['melee_resist'] * 100:.0f}% (after bullet)")
+    for line in conditional_lines(base):
+        print("  now, " + line)
+    results, used_all = [], set()
+    for cname in cands:
+        ck, res = _candidate(D, item_keys, cname)
+        if isinstance(res, str):
+            results.append((ck, res, None, None, None)); continue
+        new_items, cost, comps = res
+        R = compute(D, hkey, new_items, boons, tiers, **kw)
+        new = {n: v for n, v, _ in metric_rows(R)}
+        used = {n for e in R["effects"] if e["key"] == ck for n in e["uses"] if n not in NO_RANGE and n in ASSUMPTIONS}
+        if any("damage in a fight" in n and abs(v - old.get(n, v)) > 1e-9 for n, v in new.items()):
+            used.add("ability_hit_rate")
+        used_all |= used
+        results.append((ck, (cost, comps), R, new, sorted(used)))
+    cols = [(n, short) for n, short in COMPACT_COLS
+            if any(r[3] and abs(r[3].get(n, 0) - old.get(n, 0)) > 1e-9 for r in results)]
+    print("  " + f"{'candidate':26} {'you pay':>7} " + " ".join(f"{short:>17}" for _, short in cols))
+    for ck, res, R, new, used in results:
+        name = D.shop[ck]["Name"]
+        if R is None:
+            print(f"  + {name}: {res}"); continue
+        cost, comps = res
+        cells = []
+        for n, _ in cols:
+            v0, v1 = old.get(n, 0), new.get(n, 0)
+            d = v1 - v0
+            cells.append(f"{'+' if d > 0 else ''}{f(d, 0)}" + (f" ({d / v0 * 100:+.0f}%)" if v0 and abs(d) > 1e-9 else "")
+                         if abs(d) > 1e-9 else "-")
+        print(f"  + {name[:24]:24} {cost:>7,} " + " ".join(f"{c:>17}" for c in cells)
+              + (f"  (replaces {', '.join(D.shop[c]['Name'] for c in comps)})" if comps else ""))
+        # the other numbers it moves, largest first (percent rows in points)
+        shown = {n for n, _ in cols}
+        other = []
+        for n, v1 in new.items():
+            v0 = old.get(n, 0)
+            if n in shown or n.startswith("EHP vs") or abs(v1 - v0) < 1e-9 or n.endswith(" vs target") and n[:-10] in new \
+                    and abs(new[n[:-10]] - old.get(n[:-10], 0)) > 1e-9:
+                continue
+            size = abs(v1 - v0) / abs(v0) if v0 and "%" not in n else abs(v1 - v0) / 100 if "%" in n else 1.0
+            other.append((size, f"{n} {f(v0, nd.get(n, 1))} -> {f(v1, nd.get(n, 1))}"))
+        other.sort(key=lambda x: -x[0])
+        bits = [t for _, t in other[:3]] + ([f"+{len(other) - 3} more"] if len(other) > 3 else [])
+        imm = ""
+        if abs(R["bullet_immune_s"] - base["bullet_immune_s"]) > 1e-9 or abs(R["all_immune_s"] - base["all_immune_s"]) > 1e-9:
+            imm = immune_words(R) + " (not in EHP)"
+        notes = [x for x in (("also: " + "; ".join(bits)) if bits else "", imm,
+                             ("rests on: " + ", ".join(used)) if used else "",
+                             ("no number for: " + "; ".join(cannot_value(D, ck))) if cannot_value(D, ck) else "",
+                             ("unsettled rules: " + ", ".join(sorted(R["rules"] - base["rules"]))) if R["rules"] - base["rules"] else "")
+                 if x]
+        for line in conditional_lines(R):
+            if line not in conditional_lines(base):
+                notes.append(line.replace("conditional: ", "conditional, "))
+        if R["fight_heal_active"] - base["fight_heal_active"] > 1e-9:
+            notes.append(f"heal from its active, if pressed: {f(R['fight_heal_active'] - base['fight_heal_active'], 0)} HP "
+                         f"(not in EHP)")
+        for x in notes:
+            print(f"      {x}")
+    if used_all:
+        print("  assumptions behind the rows (default, low..high; change with assume): " + ", ".join(
+            f"{n}={A0[n]:g} ({ASSUMPTIONS[n][1]:g}..{ASSUMPTIONS[n][2]:g})" for n in sorted(used_all)))
+    print("  detail: per-number rows, the low..high range per row and each effect's own line are in the long form")
+
+
 def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
     base = compute(D, hkey, item_keys, boons, tiers, **kw)
     A0 = base["A"]
     base_rows = metric_rows(base)
     print(f"\nCOMPARE for {base['hero']} at {boons} boons (boons held fixed: you spend souls you already have)")
     print("  current items: " + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none"))
+    print("  " + target_words(kw))
+    for line in conditional_lines(base):
+        print("  now, " + line)
     for cname in cands:
         ck = D.find_item(cname)
         it = D.shop[ck]
@@ -1398,7 +1551,7 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
             if twin and twin in old and abs(v0 - old[twin]) < 1e-9 and abs(v1 - new.get(twin, old[twin])) < 1e-9:
                 continue
             per = (v1 - v0) / cost * 1000 if cost > 0 else float("nan")
-            pc = f"{(v1 - v0) / v0 * 100:+.1f}%" if v0 else ""
+            pc = f"{(v1 - v0) / v0 * 100:+.1f}%" if v0 and "%" not in name else ""     # a % row changes in points
             rng = ""
             if used and name in lo and name in blo:
                 dl, dh = lo[name] - blo[name], hi[name] - bhi[name]
@@ -1732,6 +1885,7 @@ def main(argv=None):
                     "'Duration Extender:2' or 'Mystic Expansion:Radiant Daggers'")
     ap.add_argument("--damage-mix", default=None, help="damage you take, by type, e.g. bullet=54,spirit=40,melee=6 "
                     "(any scale): adds effective HP against that mix")
+    ap.add_argument("--compact", action="store_true", help="with --compare: one row per candidate, no full report")
     ap.add_argument("--assume", nargs="*", default=[], help="override assumptions, name=value (see --assumptions)")
     ap.add_argument("--assumptions", action="store_true", help="list the assumption table and exit")
     ap.add_argument("--range", type=float, dest="dist", help="distance in metres for gun falloff (sets close_share)")
@@ -1851,6 +2005,11 @@ def main(argv=None):
     kw = dict(dist=a.dist, target_br=t_br, target_sr=t_sr, barrier=a.barrier, target_crit=t_cr, A=A, imbue=imbue,
               target_hp=t_hp, target_dr=t_dr, damage_mix=mix)
     R = compute(D, hk, keys, boons, tiers, **kw)
+    if a.compare and a.compact:
+        level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
+        print(f"{R['hero']} | souls {souls:,} -> level {level}, {boons} boons | ability tiers {','.join(map(str, tiers))}")
+        print_compare_compact(D, hk, keys, boons, tiers, a.compare, kw)
+        return
     print_report(D, R, keys, souls, tiers)
     if a.compare:
         print_compare(D, hk, keys, boons, tiers, a.compare, kw)

@@ -18295,7 +18295,7 @@
       "target": "enemy",
       "at_tier": 0,
       "duration_note": "while chained, until the yank",
-      "condition": "tether intact",
+      "condition": "tether intact (chain snaps beyond 45 m or after 0.5s out of line of sight)",
       "magnitude_note": "none: on or off"
     },
     "tag": "text",
@@ -18312,7 +18312,7 @@
       "magnitude": 35,
       "unit": "%",
       "field": "MoveSpeedSlowMaxPct",
-      "condition": "maximum when straining chain"
+      "condition": "maximum when straining chain (chain snaps beyond 45 m or after 0.5s out of line of sight)"
     },
     "tag": "text",
     "src": "localizations/english.json#ability_punkgoat_tether_desc + json/ability-data.json#ability_punkgoat_tether.MoveSpeedSlowMaxPct"
@@ -18327,7 +18327,7 @@
       "duration_s": 0.8,
       "duration_field": "PullDuration",
       "duration_scales": false,
-      "condition": "delayed, broken by losing line of sight",
+      "condition": "delayed, broken by losing line of sight (chain snaps beyond 45 m or after 0.5s out of line of sight)",
       "magnitude_note": "distance not recorded"
     },
     "tag": "text",
@@ -19000,7 +19000,7 @@
       "at_tier": 3,
       "duration_s": 2,
       "duration_field": "DebuffDuration",
-      "condition": "close range",
+      "condition": "close range (bonus damage within 8 m)",
       "magnitude_note": "none: on or off"
     },
     "tag": "text",
@@ -19097,7 +19097,7 @@
           "magnitude": 27.0
         }
       ],
-      "condition": "isolated target per passive card"
+      "condition": "isolated target per passive card (isolated = no other enemy hero within 20 m)"
     },
     "tag": "text",
     "src": "localizations/english.json#ability_drifter_hunger_passive_desc + json/ability-data.json#ability_drifter_hunger.AmpDamagePercent + json/ability-cards.json#hero_drifter.3.Upgrades.2"
@@ -19112,7 +19112,7 @@
       "magnitude": 24,
       "unit": "%",
       "field": "HealOnKillPct",
-      "condition": "missing health on isolated hero death",
+      "condition": "missing health on isolated hero death (isolated = no other enemy hero within 20 m)",
       "duration_note": "instant"
     },
     "tag": "text",
@@ -19128,7 +19128,7 @@
       "magnitude": 3,
       "unit": "m/s",
       "field": "BonusMoveSpeed",
-      "condition": "around an isolated enemy hero"
+      "condition": "around an isolated enemy hero (isolated = no other enemy hero within 20 m)"
     },
     "tag": "text",
     "src": "localizations/english.json#ability_drifter_hunger_t1_desc + json/ability-cards.json#hero_drifter.3.Upgrades.0.BonusMoveSpeed"
@@ -19144,7 +19144,7 @@
       "magnitude": 3,
       "unit": "% weapon damage",
       "field": "WeaponDmgPerIsolationKill",
-      "condition": "permanent, per isolated hero death nearby"
+      "condition": "permanent, per isolated hero death nearby (isolated = no other enemy hero within 20 m)"
     },
     "tag": "text",
     "src": "localizations/english.json#ability_drifter_hunger_passive_desc + json/ability-cards.json#hero_drifter.3.Info2 + json/ability-data.json#ability_drifter_hunger.WeaponDmgPerIsolationKill"
@@ -19168,7 +19168,7 @@
           "duration_s": 9.25
         }
       ],
-      "condition": "nearby enemy heroes; vision limited to this distance"
+      "condition": "nearby enemy heroes; vision limited to this distance (Drifter within 40 m)"
     },
     "tag": "text",
     "src": "localizations/english.json#drifter_darkness_desc + json/ability-data.json#drifter_darkness.SmallVisionDistance + json/ability-data.json#drifter_darkness.AbilityDuration + json/ability-cards.json#hero_drifter.4.Upgrades.2"
@@ -19183,7 +19183,7 @@
       "duration_s": 3,
       "duration_field": "RevealDuration",
       "duration_scales": true,
-      "condition": "to Drifter",
+      "condition": "to Drifter (Drifter within 40 m)",
       "magnitude_note": "none: on or off"
     },
     "tag": "text",
@@ -19258,7 +19258,7 @@
       "target": "ally",
       "at_tier": 0,
       "duration_note": "instant",
-      "condition": "alt cast brings nearby allies along",
+      "condition": "alt cast brings nearby allies along (allies within 13 m)",
       "magnitude_note": "an event, no size"
     },
     "tag": "text",
@@ -20398,7 +20398,7 @@
           "magnitude": 50.0
         }
       ],
-      "condition": "in flame trail",
+      "condition": "in flame trail (aura radius 4.5 m)",
       "duration_note": "per second while exposed"
     },
     "tag": "text",
@@ -22035,7 +22035,7 @@
       "field": "MovementSpeedSlow",
       "duration_s": 0.8,
       "duration_field": "SlowDuration",
-      "condition": "fading on proc"
+      "condition": "fading on proc (proc within 40 m)"
     },
     "tag": "text",
     "src": "localizations/english.json#mirage_sand_phantom_t1_desc + json/ability-cards.json#hero_mirage.3.Upgrades.0.MovementSpeedSlow + json/ability-cards.json#hero_mirage.3.Upgrades.0.SlowDuration"
@@ -22997,7 +22997,7 @@
           "magnitude": 275
         }
       ],
-      "condition": "increases with distance traveled",
+      "condition": "increases with distance traveled (amp maximum at a charge distance of 250 m)",
       "duration_note": "instant"
     },
     "tag": "text",
@@ -26789,7 +26789,7 @@
           "duration_s": 2.5
         }
       ],
-      "condition": "target fails to escape",
+      "condition": "target fails to escape (escape range: the effect ends if the target gets farther than 20 m)",
       "magnitude_note": "none: on or off"
     },
     "tag": "text",
@@ -26820,7 +26820,7 @@
       "target": "enemy",
       "at_tier": 3,
       "duration_note": "until the target escapes or is rooted",
-      "condition": "until escape or immobilization",
+      "condition": "until escape or immobilization (escape range: the effect ends if the target gets farther than 20 m)",
       "magnitude_note": "none: on or off"
     },
     "tag": "text",
@@ -29075,7 +29075,7 @@
     "q": {
       "target": "enemy",
       "part": "passive",
-      "condition": "weapon damage within 8m",
+      "condition": "weapon damage within 8m (debuff reaches enemies within 25 m)",
       "duration_s": 5,
       "duration_field": "DebuffDuration",
       "magnitude": 17,
@@ -29092,7 +29092,7 @@
     "q": {
       "target": "enemy",
       "part": "passive",
-      "condition": "weapon damage within 8m, through walls",
+      "condition": "weapon damage within 8m, through walls (debuff reaches enemies within 25 m)",
       "duration_s": 5,
       "duration_field": "DebuffDuration",
       "magnitude_note": "none: on or off"
@@ -29338,7 +29338,7 @@
     "q": {
       "target": "enemy",
       "part": "passive",
-      "condition": "weapon damage within 8m",
+      "condition": "weapon damage within 8m (debuff reaches enemies within 25 m)",
       "duration_s": 5,
       "duration_field": "DebuffDuration",
       "magnitude": 6,
@@ -29944,7 +29944,7 @@
     "q": {
       "target": "self",
       "part": "active",
-      "condition": "damage briefly reveals, attack or ability ends stealth",
+      "condition": "damage briefly reveals, attack or ability ends stealth (revealed by enemies within 20 m; fully invisible beyond 30 m)",
       "duration_s": 13,
       "duration_field": "AbilityDuration"
     },
@@ -29958,7 +29958,7 @@
     "q": {
       "target": "self",
       "part": "active",
-      "condition": "ambush after breaking stealth with attack or ability",
+      "condition": "ambush after breaking stealth with attack or ability (revealed by enemies within 20 m; fully invisible beyond 30 m)",
       "duration_s": 5,
       "duration_field": "AmbushDuration",
       "magnitude": 50,
@@ -30681,7 +30681,7 @@
     "q": {
       "target": "self",
       "part": "active",
-      "condition": "ambush after breaking stealth with attack or ability",
+      "condition": "ambush after breaking stealth with attack or ability (revealed by enemies within 20 m; fully invisible beyond 30 m)",
       "duration_s": 5,
       "duration_field": "AmbushDuration",
       "magnitude": 25,

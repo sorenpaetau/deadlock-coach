@@ -154,7 +154,7 @@ On self and allies:
 - **fire rate** · Plot Armor (slot 2): ally, 14 (+0.16/SP) %, T1, while barrier holds [text english.json#ability_bookworm_knightbarrier_t1_desc +2]
 - **outgoing damage amp** · Plot Armor (slot 2): ally, 25 (+0.3/SP) %, base, weapon damage while barrier holds [text english.json#ability_bookworm_knightbarrier_desc +1]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **healing** · Rallying Charge (ultimate): ally, 125 (+1.6/SP) HP, base, T1 275 HP, increases with distance traveled [text english.json#ability_bookworm_knightcharge_desc +2]
+- **healing** · Rallying Charge (ultimate): ally, 125 (+1.6/SP) HP, base, T1 275 HP, increases with distance traveled (amp maximum at a charge distance of 250 m) [text english.json#ability_bookworm_knightcharge_desc +2]
   - inferred · Crippling Headshot applies (passive) — headshot
   - inferred · Decay applies (active) — on target
   - inferred · Healbane applies (passive) — spirit damage
