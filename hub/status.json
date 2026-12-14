@@ -1,21 +1,17 @@
 {
-  "updated": "2026-12-14 02:40",
-  "note": "Focus: buy suggestions at the shop, from the loaded build in its order, enemy purchases and the state of the game. No model is connected; subagents play the coach on saved shop moments.",
-  "running": [
-    "Regenerating the buy requests for the three matches captured on 2026-12-13/14 (Venator, Seven, Bebop)",
-    "Next in line: fresh coaches rerun the Venator moments and test the Seven and Bebop moments"
-  ],
+  "updated": "2026-12-14 evening",
+  "note": "The coach is a model doing a human reasoning step: the method (coach/briefs/live_buy.md, playbook/BUYING.md), the context (one record of the moment, rendered as switchable sections) and tools to check itself. No model is connected yet; stand-in agents play the coach.",
+  "running": [],
   "next": [
-    "Fetch and score the Seven and Bebop match records (deadlock-api allows 3 new lookups an hour)",
-    "Killer of a death that was never opened with Tab: needs a frame captured while dead",
-    "Silence against a channel already under way: not established, wiki or sandbox",
-    "Reader at other screen resolutions (works at 3440x1440 only)",
-    "A post-match opinion section in the playbook (review is on the back burner)"
+    "One real model call on a saved shop moment (needs the owner's API key)",
+    "Read timing from the screen: Mid Boss, Walkers, enemy ultimates where shown",
+    "Post-match review moved onto the same sections",
+    "Late-game stat mismatch on match 154141192 (expected-failure test, calc/README.md)",
+    "Reader at other screen resolutions (works at 3440x1440 only)"
   ],
   "needs_you": [
-    "Decide: let capture save a frame when you die, without a key press",
-    "Say which Venator buys you were unsure about or regretted (match of 2026-12-13, about 23:30)",
-    "Decide: connect a real model so suggestions appear while you play",
+    "Read the four trial answers in data/buy_tests/trial_2026-12-14/answers.md: is this the coach you want?",
+    "Read playbook/BUYING.md, at least chapter 1 and one fork",
     "Repo name: a commercial Overwolf app is already called Deadlock Coach; rename before posting to the subreddit"
   ],
   "open_questions": [
@@ -41,20 +37,14 @@
     }
   ],
   "settled_today": [
-    "Buy moment: the shop frame now reaches the coach (build in order, owned marks, souls, slots, ability levels, alive or dead, death panels, enemy items with ages, soul gap)",
-    "Reader works out which hero you are from the screen and splits several matches in one capture",
-    "Reader scored on an unseen match (Venator): 15 confident wrong item reads from one cause, fixed",
-    "Soul gap: two reads a test called wrong were right (objective bounties arrive in lumps); a plausibility rule was added anyway",
-    "Calculator: abilities that scale with weapon damage or melee; items that deny (silence, stun, damage cut) get a line saying what they deny against the named enemy",
-    "Damage tally across every death panel read; items that share a component are marked",
-    "Opinion block is out of the buy request by default; the opinion tool stays",
-    "Buy request size: about 180k characters down to 49-72k",
-    "Research on existing MOBA coaching tools: logs/2026-12-13_moba_tools_research.md",
-    "Round 4: fight timeline for the whole match, teammates purchase times, non-hero damage, enemy shred in the calculator, immunity not ranked on effective health, review request about 15% smaller",
-    "Calculator checked against measured stats in 3 match records; weapon damage adds, spending bonus is a step, and three more rules settled from the record",
-    "Coach tests by subagent (no API key needed): three runs on two matches, each ending in a context-gap list that drove the fixes below",
-    "Match facts: team picture over time, the minute before each death with positions, kill matrix, unspent souls, aimed vs prevented damage, builds as tool arguments; position tracks aligned and checked",
-    "Tools: answers to damage as well as debuffs, distance conditions, conditional resist stated, melee in effective health, enemy builds into the numbers, compact output",
-    "Screen reader: same-game memory on disk, covered and dimmed cells known, K/D/A and names fixed; scored against two match records with no confident wrong read"
+    "Three audits (approach, code health, calculator and tools) in audit/, each with a status table",
+    "Dead day-one code deleted; one game catalogue (game/); shared rules have one home",
+    "playbook/BUYING.md: one book on how to decide a buy, from eleven named creators, disagreements as forks",
+    "coach/briefs/live_buy.md: six questions to think with; forks or one question when something cannot be seen",
+    "coach/snapshot.py: one record of the moment, from the screen or from a match record",
+    "coach/sections.py: context as named sections, switchable with --with / --without; request about 6.7k tokens",
+    "Five tools bound to the moment (build, ability, lookup, counters, opinion); fight guesses off by default (calc/scenario.py)",
+    "eval/make_buy_cases.py: any match record becomes buy cases; 49 from five matches",
+    "Trial on four real shop moments; the bugs it exposed are fixed (ult tier read, stale reads shown with age, build crash)"
   ]
 }
