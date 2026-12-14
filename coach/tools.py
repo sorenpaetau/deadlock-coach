@@ -3,7 +3,8 @@
 Five tools, each a few arguments, each over functions that return rows or dicts (calc/shop.py, the structured
 ontology, the opinion pages), rendered here in one short form with an optional `detail`:
 
-    build      my build at the shop: stat panel, effective health, spending steps; candidates added one at a time
+    build      my build at the shop: stat panel, effective health, spending steps; candidates added one at a time,
+               or with `together` as one purchase
     ability    one ability's (or item's) numbers for a holder, each step with its footing; what +N Spirit Power does
     lookup     the fact card and shop text of a hero, item, ability, effect or gun; what an item costs me now
     counters   what answers a hero, an ability or an effect, priced for me; or how one answer meets one source
@@ -354,7 +355,10 @@ def t_build(inp, ctx=None):
         who = (f"{me['hero']} as in this moment: level {me['level']}, {me['boons']} boons, tiers "
                f"{calc().tier_text(me['tiers'])}, the {len(me['keys'])} items held")
     out = head + [S.render_state(st, who=who, steps=not ctx.get("me"))]
-    if cands:
+    if inp.get("together") and cands:
+        out.append("The candidates below are bought together, in the order given, as one purchase.")
+        out.append(S.render_package(S.package(D, st, cands, sell=sell, free_slots=free), detail=bool(inp.get("detail"))))
+    elif cands:
         sh = S.shared_components(D, st, cands)
         if sh:
             out.append(sh)
@@ -1073,12 +1077,15 @@ TOOLS = [
       "description": (
           "My build as the game's stat panel shows it: Spirit Power, weapon damage, health, resists, the gun, "
           "effective health per damage type, souls to my next spending step. With 'candidates', each one added "
-          "alone: what I pay, what it changes, which step it completes, what it cannot be given a number for. "
+          "alone: what I pay, what it changes, which step it completes, what it cannot be given a number for; with "
+          "'together', the candidates bought as one purchase (total price, slots, the panel after, steps crossed). "
           "Lines that hold only sometimes are listed, not counted. 'scenario' turns on the fight model (assumed "
           "fight length, hit rates), labelled as such."),
       "input_schema": {"type": "object", "properties": {
           "me": BUILD,
           "candidates": {"type": "array", "items": {"type": "string"}, "description": "items to try, each alone"},
+          "together": {"type": "boolean", "description": "true: buy the candidates together as one purchase (total "
+                                                         "price, slots, the panel after, steps crossed)"},
           "sell": {"type": "string", "description": "the owned item I would sell for a slot (with free_slots 0)"},
           "free_slots": {"type": "integer", "description": "empty item slots now"},
           "enemy": ENEMY,
@@ -1201,6 +1208,22 @@ def _fill_build(snap, given, keys):
     return out, side, sorted(k for k in out if k not in given and k != "hero")
 
 
+def _read_age(snap, hero, keys):
+    """' (items as of 5:10, 7 min ago)' when the enemy build filled in rests on a read older than a minute."""
+    if "items" not in keys and "souls" not in keys and "tiers" not in keys:
+        return ""
+    row = next((r for r in snap.get("enemies") or [] if r["hero"] == hero), None)
+    if row is None:
+        return ""
+    from coach.sections import as_of_text
+    now = (snap.get("at") or {}).get("clock_s")
+    items = as_of_text(now, row.get("items_age_s")) if "items" in keys else ""
+    board = as_of_text(now, (snap.get("at") or {}).get("board_age_s")) if {"souls", "tiers"} & set(keys) else ""
+    if items and board and items != board:
+        return f" (items {items}; souls and tiers {board})"
+    return f" ({items or board})" if items or board else ""
+
+
 def fill(name, inp, snap):
     """-> (input with this moment's defaults, ctx): ctx says what was taken from the moment."""
     inp, ctx, took = dict(inp), {}, []
@@ -1223,7 +1246,7 @@ def fill(name, inp, snap):
             e, side, keys = _fill_build(snap, inp["enemy"], ENEMY_KEYS)
             inp["enemy"] = e
             if keys:
-                took.append(f"{e['hero']}'s " + ", ".join(keys))
+                took.append(f"{e['hero']}'s " + ", ".join(keys) + _read_age(snap, e["hero"], keys))
         if inp.get("free_slots") is None and (me.get("slots") or {}).get("free") is not None:
             inp["free_slots"] = me["slots"]["free"]
             took.append("free_slots")
@@ -1248,7 +1271,7 @@ def fill(name, inp, snap):
                     e, _, keys = _fill_build(snap, dict(inp.get("enemy") or {}, hero=tgt), ENEMY_KEYS)
                     inp["enemy"] = e
                     if keys:
-                        took.append(f"{e['hero']}'s " + ", ".join(keys))
+                        took.append(f"{e['hero']}'s " + ", ".join(keys) + _read_age(snap, e["hero"], keys))
     elif name == "lookup":
         if inp.get("owned") is None and me.get("items") is not None:
             inp["owned"] = list(me["items"])
@@ -1266,7 +1289,8 @@ def fill(name, inp, snap):
             inp["holder"] = b
             ctx["holder"] = bool(keys)
             if keys:
-                took.append(f"holder {b['hero']}'s " + ", ".join(keys))
+                took.append(f"holder {b['hero']}'s " + ", ".join(keys)
+                            + (_read_age(snap, b["hero"], keys) if side == "enemy" else ""))
     ctx["took"] = took
     return inp, ctx
 

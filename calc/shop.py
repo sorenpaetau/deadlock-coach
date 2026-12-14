@@ -206,6 +206,83 @@ def candidate(D, st, name, sell=None, free_slots=None, enemy=None):
     return out
 
 
+def package(D, st, names, sell=None, free_slots=None):
+    """Several items bought together, in the order given, as one purchase: the total price for this inventory (a
+    later item that upgrades an earlier one, or a component they share, priced as the shop would), slots needed
+    against slots free, the stat panel after, and the spending steps crossed. Same arithmetic as candidate()."""
+    items, pay, rows = list(st["items"]), 0, []
+    for n in names:
+        ck, res = C._candidate(D, items, n)
+        if isinstance(res, str):
+            rows.append({"name": D.shop[ck]["Name"], "skip": res})
+            continue
+        items, p, comps = res
+        pay += p
+        rows.append({"name": D.shop[ck]["Name"], "pay": p, "consumes": [D.shop[c]["Name"] for c in comps],
+                     "slot": not comps, "key": ck})     # an upgrade takes its component's slot
+    out = {"rows": rows, "pay": pay, "price": sum(D.shop[r["key"]]["Cost"] for r in rows if r.get("key"))}
+    need = sum(1 for r in rows if r.get("slot"))
+    free = st.get("free_slots") if free_slots is None else free_slots
+    out.update(slots_needed=need, free=free)
+    if sell:
+        sk = D.find_item(sell) if isinstance(sell, str) else sell
+        if sk in items:
+            back = int(D.shop[sk]["Cost"] * C.SELL_RATIO)
+            items = [k for k in items if k != sk]
+            out["sell"] = {"name": D.shop[sk]["Name"], "back": back}
+            if free is not None:
+                free += 1
+        else:
+            out["sell"] = {"name": D.shop[sk]["Name"], "missing": True}
+    out["fits"] = None if free is None else need <= free
+    R0 = st["R"]
+    R1 = C.compute(D, st["hk"], items, st["boons"], st["tiers"], **st["kw"])
+    p0, p1 = panel(R0), panel(R1)
+    out["panel"] = {k: (p0[k], p1[k]) for k in p0 if abs(p1[k] - p0[k]) > 1e-9}
+    out["steps"] = [(cat, R0["spent"][cat], R1["spent"][cat], R0["investment"][cat], R1["investment"][cat])
+                    for cat in ("Weapon", "Vitality", "Spirit") if R1["investment"][cat] != R0["investment"][cat]]
+    out["mix"] = (R0["ehp_mix"], R1["ehp_mix"]) if R0.get("ehp_mix") else None
+    out["abilities"] = _ability_changes(R0, R1)
+    out["items_after"] = [D.shop[k]["Name"] for k in items]
+    return out
+
+
+def render_package(p, detail=False):
+    names = [r["name"] for r in p["rows"] if not r.get("skip")]
+    out = [f"= together: {' + '.join(names) or 'nothing'}: list prices {p['price']:,}, you pay {p['pay']:,} "
+           f"with what you hold"]
+    for r in p["rows"]:
+        if r.get("skip"):
+            out.append(f"  {r['name']}: left out ({r['skip']})")
+        else:
+            out.append(f"  {r['name']}: you pay {r['pay']:,}" + (f" (consumes {', '.join(r['consumes'])})"
+                                                                  if r["consumes"] else "")
+                       + ("; needs a slot" if r["slot"] else "; no new slot"))
+    s = p.get("sell")
+    if s and s.get("missing"):
+        out.append(f"  sell: {s['name']} is not in the build")
+    elif s:
+        out.append(f"  selling {s['name']} returns {s['back']:,}: net {p['pay'] - s['back']:,}; the changes below "
+                   f"are net of it")
+    if p["free"] is None:
+        out.append(f"  slots: needs {p['slots_needed']} (free slots not given)")
+    else:
+        out.append(f"  slots: needs {p['slots_needed']}, {p['free']} free"
+                   + ("" if p["fits"] else ": DOES NOT FIT, something must be sold first"))
+    ch = [f"{label} {_n(p['panel'][k][0], nd)} -> {_n(p['panel'][k][1], nd)}" for k, label, nd in PANEL_WORDS
+          if k in p["panel"]]
+    out.append("  changes: " + (", ".join(ch) if ch else "none on the panel"))
+    for cat, s0, s1, b0, b1 in p["steps"]:
+        out.append(f"  crosses a {cat} step: spent {s0:,} -> {s1:,}, bonus +{b0:g} -> +{b1:g}{_unit(cat)}")
+    if not p["steps"]:
+        out.append("  crosses no spending step")
+    if p.get("mix"):
+        out.append(f"  EHP vs your damage mix {_n(p['mix'][0])} -> {_n(p['mix'][1])}")
+    for nm, what, a, b in p["abilities"][: None if detail else 3]:
+        out.append(f"  {nm} {what} {_n(a, 2)} -> {_n(b, 2)}")
+    return "\n".join(out)
+
+
 def _ability_changes(R0, R1):
     """Abilities whose cooldown, duration or biggest hit the item changes: (name, what, before, after)."""
     out = []
@@ -271,8 +348,26 @@ def render_candidate(c, detail=False):
 
 
 def shared_components(D, st, names):
-    """Candidates that upgrade the same owned component: only one of them gets the discount."""
-    return C.shared_component_words(D, st["items"], names)
+    """Candidates that upgrade the same owned component: only one of them gets the discount. Text, one line per
+    shared component, or "" (2026-12-14: this returned shared_component_words' dict, which broke any caller that
+    printed or joined it as soon as two candidates shared a component)."""
+    by = {}
+    for n in names:
+        ck, res = C._candidate(D, st["items"], n)
+        if isinstance(res, str):
+            continue
+        for comp in res[2]:
+            if ck not in by.setdefault(comp, []):
+                by[comp].append(ck)
+    lines = []
+    for comp, ks in by.items():
+        if len(ks) > 1:
+            two = len(ks) == 2
+            lines.append(f"{', '.join(D.shop[k]['Name'] for k in ks[:-1])} and {D.shop[ks[-1]]['Name']} "
+                         f"{'both' if two else 'all'} upgrade your {D.shop[comp]['Name']}: buy one and the "
+                         f"{'other costs its' if two else 'others cost their'} full list price "
+                         f"({', '.join(D.shop[k]['Name'] + ' ' + format(D.shop[k]['Cost'], ',') for k in ks)}) [file]")
+    return "\n".join(lines)
 
 
 # ------------------------------------------------------------------------------------------------ steps

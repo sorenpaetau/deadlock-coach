@@ -8,6 +8,7 @@ ontology/structured/query.py), so the tool results checked here are real calcula
 tests assert values and structure (a number, which rows, which footing), not wording.
 """
 import copy
+import glob
 import json
 import os
 import sys
@@ -192,11 +193,11 @@ class ToolInterfaceTests(unittest.TestCase):
         defs = CT.definitions()
         self.assertEqual([d["name"] for d in defs], ["ability", "build", "counters", "lookup", "opinion"])
         args = {d["name"]: sorted(d["input_schema"]["properties"]) for d in defs}
-        self.assertEqual(args["build"], sorted(["me", "candidates", "sell", "free_slots", "enemy", "damage_mix",
-                                                "scenario", "detail"]))
+        self.assertEqual(args["build"], sorted(["me", "candidates", "together", "sell", "free_slots", "enemy",
+                                                "damage_mix", "scenario", "detail"]))
         self.assertEqual(args["counters"], sorted(["target", "enemy", "by", "budget", "owned", "detail"]))
         self.assertEqual(args["lookup"], ["detail", "name", "owned"])
-        self.assertLessEqual(sum(len(v) for v in args.values()), 26)
+        self.assertLessEqual(sum(len(v) for v in args.values()), 27)
         self.assertFalse(hasattr(CT, "ALIASES"))
         # one build shape for 'me', 'enemy' and an ability's holder
         b = next(d for d in defs if d["name"] == "build")["input_schema"]["properties"]
@@ -341,6 +342,38 @@ class StatPanelTests(unittest.TestCase):
         self.assertEqual(sold["sell"]["net_pay"], 6400 - sold["sell"]["back"])
         self.assertNotEqual(sold["panel"]["weapon_pct"], sil["panel"]["weapon_pct"])
 
+    def test_candidates_sharing_a_component(self):
+        """2026-12-14 trial: Fortitude and Colossus both upgrade the owned Extra Health; the shared-component note
+        came back as a dict and `build` raised a TypeError on any call that listed both."""
+        sh = self.S.shared_components(self.D, self.st, ["Fortitude", "Silencer", "Colossus"])
+        self.assertIsInstance(sh, str)
+        self.assertIn("Fortitude and Colossus both upgrade your Extra Health", sh)
+        self.assertEqual(self.S.shared_components(self.D, self.st, ["Silencer", "Spellbreaker"]), "")
+        r = CT.run_tool("build", {"me": VENATOR, "candidates": ["Fortitude", "Silencer", "Fury Trance", "Inhibitor",
+                                                                "Colossus", "Counterspell"], "free_slots": 1})
+        self.assertFalse(r["is_error"], r["content"])
+        self.assertEqual(r["content"].count("\n+ "), 6)
+
+    def test_together_one_purchase(self):
+        """`together`: the candidates as one purchase: total price for this inventory, slots, panel, steps."""
+        p = self.S.package(self.D, self.st, ["Fortitude", "Silencer"], free_slots=1)
+        self.assertEqual((p["price"], p["pay"]), (3200 + 6400, 2400 + 6400))
+        self.assertEqual((p["slots_needed"], p["fits"]), (1, True))
+        self.assertEqual(sorted(x[0] for x in p["steps"]), ["Vitality", "Weapon"])
+        one = [self.S.candidate(self.D, self.st, n) for n in ("Fortitude", "Silencer")]
+        for k in ("max_health", "weapon_pct"):       # the pair's panel: each item's own change, both applied
+            self.assertGreater(p["panel"][k][1], max(c["panel"].get(k, (0, 0))[1] for c in one) - 1e-9)
+        # a later item that upgrades an earlier one in the same purchase takes its slot and pays the difference
+        q = self.S.package(self.D, self.st, ["Extra Regen", "Fortitude", "Colossus"], free_slots=0)
+        self.assertEqual(q["rows"][2]["pay"], 6400)                 # Extra Health went into Fortitude
+        self.assertEqual((q["slots_needed"], q["fits"]), (2, False))
+        r = CT.run_tool("build", {"me": VENATOR, "candidates": ["Fortitude", "Silencer"], "together": True,
+                                  "free_slots": 1})
+        self.assertFalse(r["is_error"], r["content"])
+        self.assertIn("= together: Fortitude + Silencer: list prices 9,600, you pay 8,800", r["content"])
+        self.assertIn("slots: needs 1, 1 free", r["content"])
+        self.assertNotIn("\n+ ", r["content"])
+
     def test_threshold_at_real_states(self):
         """Spellbreaker's 175 against Seven's hits at both of his states (Enchanter's Emblem holds above 65%
         health): Storm Cloud's strike 168.9 below, 177.5 above. The old line judged it at an averaged Spirit Power."""
@@ -405,12 +438,13 @@ class BoundToolTests(unittest.TestCase):
         with open(os.path.join(SNAP, sorted(f for f in os.listdir(SNAP) if f.endswith(".json"))[0]),
                   encoding="utf-8") as f:
             cls.snap = json.load(f)
-        cls.defs, cls.run = CT.bind(cls.snap)
+        cls.defs, run = CT.bind(cls.snap)
+        cls.runner = staticmethod(run)       # not `cls.run`: that replaced TestCase.run, so no test here ran
         cls.me = cls.snap["me"]
         cls.enemy = next(e for e in cls.snap["enemies"] if e.get("items"))
 
     def call(self, name, inp):
-        r = self.run(name, inp)
+        r = self.runner(name, inp)
         self.assertFalse(r["is_error"], r["content"])
         return r["content"]
 
@@ -446,13 +480,54 @@ class BoundToolTests(unittest.TestCase):
         ab = self.call("ability", {"name": self.enemy_ability()})
         self.assertIn(f"holder: {self.enemy['hero']}", ab)
         self.assertIn("items of this moment", ab)
-        by = self.call("counters", {"target": "stun", "by": "Unstoppable"})     # 'by': no budget or owned added
+        by = self.call("counters", {"target": self.enemy_ability(), "by": "Unstoppable"})   # no budget or owned added
         self.assertNotIn("from this moment", by)
+
+    def test_age_of_the_enemy_build_it_filled(self):
+        snap = copy.deepcopy(self.snap)
+        snap["at"]["clock_s"] = 1000
+        e = next(x for x in snap["enemies"] if x["hero"] == self.enemy["hero"])
+        e["items_age_s"], snap["at"]["board_age_s"] = 420, 420
+        _, run = CT.bind(snap)
+        out = run("build", {"candidates": ["Spellbreaker"], "enemy": self.enemy["hero"]})["content"]
+        self.assertIn(f"{self.enemy['hero']}'s items, souls, tiers (as of 9:40, 7 min ago)", out)
+        out = run("counters", {"target": self.enemy["hero"]})["content"]
+        self.assertIn("(as of 9:40, 7 min ago)", out)
+        e["items_age_s"], snap["at"]["board_age_s"] = 20, 20
+        _, run = CT.bind(snap)
+        self.assertNotIn("min ago", run("build", {"enemy": self.enemy["hero"]})["content"])
 
     def enemy_ability(self):
         from ontology.structured import query as Q
         Q.load(os.path.join(ROOT, "ontology", "structured"))
         return Q.hero_card_rows(self.enemy["hero"])["abilities"][0]["name"]
+
+
+# The 14 saved shop moments of the 2026-12-14 trial (data/ is not tracked: skipped on a fresh clone).
+MOMENTS = sorted(glob.glob(os.path.join(ROOT, "data", "buy_tests", "sections_v3", "*", "*.snapshot.json"))
+                 or glob.glob(os.path.join(ROOT, "data", "buy_tests", "sections_v2", "*", "*.snapshot.json")))
+
+
+@needs_game
+@unittest.skipUnless(MOMENTS, "needs the saved shop moments under data/buy_tests/sections_v2 or _v3")
+class SavedMomentToolTests(unittest.TestCase):
+    """`build` bound to each saved moment, with several candidates at once (it raised a TypeError on one of them)."""
+
+    def test_build_with_three_candidates_at_every_moment(self):
+        from coach import sections as S
+        self.assertEqual(len(MOMENTS), 14)
+        for p in MOMENTS:
+            with open(p, encoding="utf-8") as f:
+                snap = json.load(f)
+            text = S.SECTIONS["items.candidates"]["fn"](S.Ctx(snap)) or ""
+            names = [ln[2:].split(" (")[0] for ln in text.splitlines() if ln.startswith("- ")][:3]
+            _, run = CT.bind(snap)
+            for inp in ({"candidates": names}, {"candidates": names, "together": True},
+                        {"candidates": names, "enemy": snap["enemies"][0]["hero"]}):
+                with self.subTest(moment=os.path.basename(p), inp=inp):
+                    self.assertEqual(len(names), 3)
+                    r = run("build", inp)
+                    self.assertFalse(r["is_error"], r["content"])
 
 
 @needs_game
