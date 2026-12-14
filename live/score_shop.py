@@ -48,7 +48,7 @@ def clock_offset(tab_readings):
         c = (d.get('clock') or {}).get('value')
         if d.get('kind') == 'tab' and c and d.get('captured'):
             mm, ss = c.split(':')
-            offs.append(secs(d['captured']) - (int(mm) * 60 + int(ss)))
+            offs.append(cap(d) - (int(mm) * 60 + int(ss)))
     offs.sort()
     if not offs:
         return None, []
@@ -57,8 +57,13 @@ def clock_offset(tab_readings):
     return med, good
 
 
+def cap(d):
+    # file write time (kept by read_frame when it agrees with the name) orders captures across midnight
+    return d['captured_epoch'] if d.get('captured_epoch') is not None else secs(d['captured'])
+
+
 def game_time(d, off):
-    return secs(d['captured']) - off
+    return cap(d) - off
 
 
 class Truth(SR.Record):
@@ -108,6 +113,7 @@ def main():
     if off is None:
         sys.exit('no Tab reading with a clock: shop frames cannot be placed in game time')
     shops = [SR.load(f) for f in sorted(glob.glob(os.path.join(A.shop_readings, 'shop_*.json')))]
+    shops.sort(key=lambda d: (d.get('captured_epoch') or 0, d.get('seq') or 0, d.get('file') or ''))   # capture order, also across midnight
     build_items = None
     if A.build:
         b = json.load(open(A.build, encoding='utf-8'))['hero_build']

@@ -137,6 +137,11 @@ def fmt_sec(s):
     return f'{sign}{s // 60}:{s % 60:02d}'
 
 
+def cap_of(q):
+    """Capture time of a reading that keeps its order across midnight (file time when read_frame kept it)."""
+    return q['captured_epoch'] if q.get('captured_epoch') is not None else cap_of(q)
+
+
 def cap_sec(c):
     h, m, s = map(int, c.split(':'))
     return h * 3600 + m * 60 + s
@@ -285,7 +290,7 @@ def load(path):
     d = json.load(open(path, encoding='utf-8'))
     d['_path'] = os.path.abspath(path)
     if CLOCK_AT is not None and d.get('kind') == 'tab' and d.get('captured'):
-        t = CLOCK_AT(d['captured'])
+        t = CLOCK_AT(d)
         if t is not None:
             c = d.get('clock') or {}
             d['clock'] = {'value': f'{int(t) // 60}:{int(t) % 60:02d}', 'frame_value': c.get('value'),
@@ -310,7 +315,7 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
                 tabs.append(q)
         if cur['_path'] not in {q['_path'] for q in tabs}:
             tabs.append(cur)
-        tabs.sort(key=lambda q: cap_sec(q['captured']))
+        tabs.sort(key=lambda q: cap_of(q))
         last, lastq = None, None
         for q in tabs:                                # carry the last read id over readings with none
             mid = val(q.get('match_id'))
@@ -320,7 +325,7 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
                 # "gap change +55k" over "658:45")
                 c0, c1 = clock_sec(val(lastq.get('clock'))), clock_sec(val(q.get('clock')))
                 if (c0 is not None and c1 is not None and c1 < c0 - 300) or \
-                        cap_sec(q['captured']) - cap_sec(lastq['captured']) > 3600:
+                        cap_of(q) - cap_of(lastq) > 3600:
                     last = None
             q['_mid'] = mid if mid else last
             q['_mid_carried'] = not mid
@@ -334,15 +339,15 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
                 notes.append(f'match id not read in this snapshot; taken as {me["_mid"]} from the reading before it')
             n = 0
             for q in tabs:
-                if q['_path'] != cur['_path'] and q['_mid'] and cap_sec(q['captured']) < cap_sec(cur['captured']) \
+                if q['_path'] != cur['_path'] and q['_mid'] and cap_of(q) < cap_of(cur) \
                         and edits(q['_mid'], me['_mid']) <= MATCH_EDITS:
                     got.setdefault(q['_path'], q)
                     n += 1
             notes.append(f'history: {n} earlier readings of match {me["_mid"]} (ids within {MATCH_EDITS} OCR '
                          f'character errors)')
     out = [q for q in got.values() if q['_path'] != cur['_path'] and q.get('captured')
-           and cap_sec(q['captured']) < cap_sec(cur['captured'])]
-    return sorted(out, key=lambda q: cap_sec(q['captured']))
+           and cap_of(q) < cap_of(cur)]
+    return sorted(out, key=lambda q: cap_of(q))
 
 
 # ------------------------------------------------------------------ core
@@ -603,7 +608,7 @@ def damage_section(D, d, earlier, enemies_on_board):
                 break
         if first:
             P['first_seen'] = {'clock': val(first['clock']), 'file': os.path.basename(first['_path']),
-                               'captured_before_s': cap_sec(d['captured']) - cap_sec(first['captured'])}
+                               'captured_before_s': cap_of(d) - cap_of(first)}
         return P
     for q in reversed(earlier):
         if q.get('incoming_damage'):
@@ -614,7 +619,7 @@ def damage_section(D, d, earlier, enemies_on_board):
                 Q['_reading'] = q
                 Q['source_file'] = os.path.basename(q['_path'])
                 Q['clock'] = val(q['clock'])
-                Q['captured_before_s'] = cap_sec(d['captured']) - cap_sec(q['captured'])
+                Q['captured_before_s'] = cap_of(d) - cap_of(q)
                 return Q
     return None
 
@@ -740,7 +745,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
     if pv:
         pts, pa, psa, pb, psb = gap_of(pv, D, mine, theirs)
         c0, c1 = clock_sec(val(pv['clock'])), clock_sec(val(d['clock']))
-        dcap = cap_sec(d['captured']) - cap_sec(pv['captured'])
+        dcap = cap_of(d) - cap_of(pv)
         dclock = (c1 - c0) if c0 is not None and c1 is not None else None
         clock_ok = dclock is not None and abs(dclock - dcap) <= CLOCK_SLACK
         if dclock is not None and not clock_ok:

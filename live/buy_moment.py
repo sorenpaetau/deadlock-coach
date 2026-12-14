@@ -266,6 +266,7 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     souls = ((rd.get('hud') or {}).get('souls_in_hand') or {}).get('value')
     inv, unread, empty, locked, ncells = hud_items(rd)
     out.append(f"Shop open at game time about {mmss(clock_s)} ({clock_note}). Frame {rd.get('file')}.")
+    out.append(BMM.local_line(st, (st.get('buy') or {}).get('hero_override')))
     if s.get('state') == 'dimmed':
         out.append("The shop is dimmed by a dialog (e.g. choosing an ability to imbue); owned marks not read.")
     if s.get('popups'):
@@ -469,7 +470,7 @@ def clock_from_tab(shop_rd, tab_rd):
     c = MS.clock_s((tab_rd.get('clock') or {}).get('value'))
     if c is None:
         return None, None
-    gap = MS.secs(shop_rd['captured']) - MS.secs(tab_rd['captured'])
+    gap = MS.cap_abs(shop_rd) - MS.cap_abs(tab_rd)
     if gap < -43200:
         gap += 86400
     return c + gap, gap
@@ -487,7 +488,7 @@ def clock_from_history(hist, captured_s, last=10):
         c = MS.clock_s((d.get('clock') or {}).get('value'))
         if d.get('kind') != 'tab' or c is None or not d.get('captured'):
             continue
-        cs = MS.secs(d['captured'])
+        cs = MS.cap_abs(d)
         if cs <= captured_s:
             offs.append((cs, cs - c))
     if not offs:
@@ -497,7 +498,9 @@ def clock_from_history(hist, captured_s, last=10):
     return captured_s - offs[len(offs) // 2], len(offs)
 
 
-def latest_tab(hist, captured_s):
+def latest_tab(hist, captured_s, hero=None):
+    """The last Tab reading captured at or before captured_s with a clock read (and, given the local hero, with
+    that hero read on the board: a frame half covered by a banner can lose the names)."""
     best = None
     for f in glob.glob(os.path.join(hist, 'tab_*.json')):
         try:
@@ -506,7 +509,10 @@ def latest_tab(hist, captured_s):
             continue
         if d.get('kind') != 'tab' or not (d.get('clock') or {}).get('value') or not d.get('captured'):
             continue
-        cs = MS.secs(d['captured'])
+        cs = MS.cap_abs(d)
+        if hero and not any(((p.get('hero') or {}).get('value') or '').lower() == hero.lower()
+                            for p in d.get('players') or []):
+            continue
         if cs <= captured_s and (best is None or cs > best[0]):
             best = (cs, f, d)
     return best

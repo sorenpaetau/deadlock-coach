@@ -103,17 +103,19 @@ def frame_clocks(readings):
     def secs(hms):
         h, m, s = (int(x) for x in hms.split(':'))
         return h * 3600 + m * 60 + s
+    def capd(d):          # file write time orders captures across midnight (read_frame keeps it)
+        return d['captured_epoch'] if d.get('captured_epoch') is not None else secs(d['captured'])
     raw = []
     for d in readings:
         c = (d.get('clock') or {}).get('value')
         if c:
             mm, ss = c.split(':')
-            raw.append((int(mm) * 60 + int(ss), secs(d['captured'])))
+            raw.append((int(mm) * 60 + int(ss), capd(d)))
     offs = sorted(cap - t for t, cap in raw)
     off = offs[len(offs) // 2] if offs else 0
     out = {}
     for d in readings:
-        cap = secs(d['captured'])
+        cap = capd(d)
         c = (d.get('clock') or {}).get('value')
         t = None
         if c:
@@ -174,6 +176,7 @@ def main():
     A = ap.parse_args()
     R = Record(A.record, A.assets)
     readings = [load(f) for f in sorted(glob.glob(os.path.join(A.readings, 'tab_*.json')))]
+    readings.sort(key=lambda d: (d.get('captured_epoch') or 0, d.get('seq') or 0, d.get('file') or ''))   # capture order, also across midnight
     readings = [d for d in readings if d.get('kind') == 'tab']
     T = frame_clocks(readings)
 

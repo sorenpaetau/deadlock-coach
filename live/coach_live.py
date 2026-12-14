@@ -773,12 +773,12 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
     import buy_moment as BM
     import buy_memory as BMM
     import state_read as SR
-    cap = MS_secs(rec.get("captured"))
+    cap = MS_cap(rec)
     tab = None
     if last_tab and os.path.exists(last_tab):
         tab = (None, last_tab, json.load(open(last_tab, encoding="utf-8")))
     elif history and cap is not None:
-        tab = BM.latest_tab(history, cap)
+        tab = BM.latest_tab(history, cap, hero)
     if tab and not BMM.B(st)["clock_offs"] and history:
         # no Tab frame folded into this memory yet (a fresh offline run): take the offsets from the history folder
         for f in glob.glob(os.path.join(history, "tab_*.json")):
@@ -786,13 +786,13 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
                 BMM.note_clock(st, json.load(open(f, encoding="utf-8")))
             except (OSError, ValueError):
                 pass
-    clock, n = BMM.game_time(st, rec.get("captured"))
+    clock, n = BMM.game_time(st, rec)
     D = game_data()
     R, state, notes = None, None, []
     clock_note = (f"no clock on the shop screen: capture time minus the median (capture - clock) of the last {n} "
                   f"Tab read(s)" if clock is not None else "no Tab read yet in this match: game time unknown")
     if tab:
-        SR.CLOCK_AT = (lambda c: BMM.game_time(st, c)[0])
+        SR.CLOCK_AT = (lambda d: BMM.game_time(st, d)[0])
         try:
             R, D = SR.build(tab[1], hero, [], history)
             state = SR.render(R, D)
@@ -800,7 +800,7 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
             SR.CLOCK_AT = None
         # the Tab read's own slots and souls-in-hand lines are older than the shop's HUD: leave them to buy_moment
         state = "\n".join(ln for ln in state.splitlines() if not re.match(r"\s+(Slots|Souls in hand)\b", ln))
-        tab_t, _ = BMM.game_time(st, tab[2].get("captured"))
+        tab_t, _ = BMM.game_time(st, tab[2])
         ago = f"{int(clock - tab_t)} s" if clock is not None and tab_t is not None else "an unknown time"
         tab_note = (f"The state_read block below is the last Tab read ({tab[2].get('file')}, game time {BM.mmss(tab_t)}, "
                     f"{ago} before this shop frame). This shop read is newer for your own souls, items and slots; "
@@ -821,6 +821,11 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
             "The player is at the shop now. Write the message now.")
     return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo,
                   "inv": inv, "build": build}
+
+
+def MS_cap(rec):
+    import match_state as MS
+    return MS.cap_abs(rec) if rec and rec.get("captured") else None
 
 
 def MS_secs(hms):
@@ -849,12 +854,12 @@ def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=Tr
         except (OSError, ValueError):
             continue
         if d.get("captured"):
-            ev.append((MS.secs(d["captured"]), os.path.basename(f), "tab", d))
+            ev.append((MS.cap_abs(d), d.get("seq", 0), "tab", d))
     refs = None
     for f in sorted(glob.glob(os.path.join(folder, "shop_*.png"))):
-        if upto and frame.endswith(".png") and os.path.basename(f) > os.path.basename(frame):
-            continue
         rp = os.path.join(shop_readings, os.path.basename(f)[:-4] + ".json")
+        if not os.path.exists(rp) and time.time() - os.path.getmtime(f) < 3:
+            continue                     # still being written by the capture
         if os.path.exists(rp):
             rec = json.load(open(rp, encoding="utf-8"))
         else:
@@ -866,22 +871,50 @@ def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=Tr
             rec = RF.read_frame(f, icons, *refs)
             write_json_atomic(rp, rec)
         if rec.get("captured"):
-            ev.append((MS.secs(rec["captured"]), os.path.basename(f), "shop", rec))
+            ev.append((MS.cap_abs(rec), rec.get("seq", 0), "shop", rec))
+    if any(e[3].get("captured_epoch") is None for e in ev):
+        # readings from an older reader without the file time: order them all by the name's time of day
+        ev = [(MS.secs(e[3]["captured"]), e[1], e[2], {k: v for k, v in e[3].items() if k != "captured_epoch"})
+              for e in ev]
     ev.sort(key=lambda e: (e[0], e[1]))
     st = MS.new_state()
-    stop = MS.secs(json.load(open(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json"),
-                                  encoding="utf-8"))["captured"]) if upto and frame.endswith(".png") and \
+    stop = MS.cap_abs(json.load(open(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json"),
+                                  encoding="utf-8"))) if upto and frame.endswith(".png") and \
         os.path.exists(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json")) else None
+    import buy_memory as BMM
+    pending = []                       # Tab readings of this match folded before the local player was known
     for cap, name, kind, d in ev:
         if stop is not None and cap > stop:
             break
         if kind == "tab":
             if d.get("kind") != "tab":
                 continue
+            before = st
             st, aug = MS.update(st, d, comps)
-            fold_tab_memory(st, aug, hero)
+            if st is not before and before.get("frames"):
+                pending = []           # a new match started: its own memory
+            local_known(st, aug, hero, pending)
         elif d.get("kind") == "shop" and (d.get("shop") or {}).get("state"):
             yield d, st
+
+
+def local_known(st, aug, hero, pending):
+    """Detect the local player from this Tab reading; fold it into the buy memory as that hero (the --hero
+    override wins). Readings seen before the player was known are kept in `pending` and folded once it is."""
+    import buy_memory as BMM
+    b = BMM.B(st)
+    seen = BMM.detect_local(st, aug)
+    use = hero or seen
+    b["hero_override"] = hero
+    b["hero_used"] = use
+    if use is None:
+        BMM.note_clock(st, aug)
+        pending.append(aug)
+        return
+    for q in pending:
+        fold_tab_memory(st, q, use)
+    pending.clear()
+    fold_tab_memory(st, aug, use)
 
 
 def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
@@ -889,9 +922,13 @@ def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
     shop frame of the same match captured before it."""
     out = None
     tab_dir = history
+    import buy_memory as BMM
     for rec, st in offline_memory(frame, hero, history, shop_readings, icons):
-        last = BM_latest_tab_path(tab_dir, rec)
-        out = buy_request_parts(rec, st, hero, history, last)
+        use = BMM.B(st).get("hero_used") or hero
+        if not use:
+            continue                   # local player not known yet at this shop moment
+        last = BM_latest_tab_path(tab_dir, rec, use)
+        out = buy_request_parts(rec, st, use, history, last)
         if rec.get("file") == os.path.basename(frame):
             break
     if out is None or os.path.basename(frame) not in out[1]["block"]:
@@ -899,10 +936,10 @@ def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
     return out
 
 
-def BM_latest_tab_path(history, rec):
+def BM_latest_tab_path(history, rec, hero=None):
     import buy_moment as BM
-    cap = MS_secs(rec.get("captured"))
-    t = BM.latest_tab(history, cap) if cap is not None else None
+    cap = MS_cap(rec)
+    t = BM.latest_tab(history, cap, hero) if cap is not None else None
     return t[1] if t else None
 
 
@@ -974,6 +1011,8 @@ class Coach:
         self.T = DG.load_templates()
         self.cache = {}
         self.last_tab = None
+        self.pending = []
+        self.hero = a.hero
         print(f"reader loaded in {time.perf_counter() - t:.1f} s", flush=True)
 
     # ---- publishing
@@ -1025,20 +1064,26 @@ class Coach:
         try:
             st, rec = self.MS.update(self.MS.load(self.state_path), rec, self.components)
             if st is not None:
-                fold_tab_memory(st, rec, self.a.hero)
+                local_known(st, rec, self.a.hero, self.pending)
+                self.hero = (st.get("buy") or {}).get("hero_used") or self.a.hero
                 self.MS.save(self.state_path, st)
             for fl in (rec.get("memory") or {}).get("flags") or []:
                 print(f"{name}: memory: {fl}", flush=True)
         except Exception as e:                          # the memory must never stop the coach
             print(f"{name}: match memory skipped: {type(e).__name__}: {e}", flush=True)
         write_json_atomic(rpath, rec)
-        self.last_tab = rpath
+        if not self.hero or any(((p.get("hero") or {}).get("value") or "").lower() == self.hero.lower()
+                                for p in rec.get("players") or []):
+            self.last_tab = rpath          # a frame that lost the names (banner) is not the state for the next shop
         mid = self.resolve_match((rec.get("match_id") or {}).get("carried") or (rec.get("match_id") or {}).get("value"))
         base.update(clock=clock, match_id=mid)
         # 2. state read
         t1 = time.perf_counter()
         try:
-            R, D = self.SR.build(rpath, self.a.hero, [], self.a.history)
+            if not self.hero:
+                print(f"{name}: local player not settled yet from the screen (give --hero to set it)", flush=True)
+                return
+            R, D = self.SR.build(rpath, self.hero, [], self.a.history)
             state = self.SR.render(R, D)
         except SystemExit as e:
             self.publish(dict(base, status="error", error=f"state read failed: {e}", timings=T), False)
@@ -1153,7 +1198,9 @@ class Coach:
         t1 = time.perf_counter()
         st = self.MS.load(self.state_path) or self.MS.new_state()
         try:
-            text, info = buy_request_parts(rec, st, self.a.hero, self.a.history, self.last_tab)
+            if not self.hero:
+                raise SystemExit("local player not settled yet from the screen (give --hero to set it)")
+            text, info = buy_request_parts(rec, st, self.hero, self.a.history, self.last_tab)
         except SystemExit as e:
             self.publish(dict(base, kind="buy", status="error", error=f"buy moment failed: {e}", timings=T), False)
             print(f"{name}: buy moment failed: {e}", flush=True)
@@ -1229,7 +1276,9 @@ class Coach:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--hero", required=True, help="the local player's hero (the board does not mark you)")
+    ap.add_argument("--hero", default=None,
+                    help="the local player's hero; default: read from the screen (own HUD items and upgrade panel "
+                         "against the board columns), this overrides it")
     ap.add_argument("--screens", default=rel("data/screens"), help="folder capture_tab.ps1 writes to")
     ap.add_argument("--model", default=DEFAULT_MODEL, help=f"one of {', '.join(MODELS)} (default {DEFAULT_MODEL})")
     ap.add_argument("--dry-run", action="store_true", help="everything except the model call")

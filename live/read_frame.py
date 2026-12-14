@@ -161,6 +161,26 @@ def padlock_score(img, x, y):
     return round(best, 3)
 
 
+def souls_doubt(c, w, v):
+    """Why the souls-in-hand read `v` (OCR word `w` in crop `c`) is not to be trusted, or None.
+    1. Ink (bright or the red the figure turns) starts 12+ px left of the OCR word: a leading digit was dropped.
+    2. A second OCR pass on the inverted brightest channel gives a different, cleanly grouped figure."""
+    a = np.asarray(c.convert('RGB')).astype(np.int16)
+    y0, y1 = max(0, int(w['y'])), int(w['y'] + w['h'])
+    band = a[y0:y1]
+    ink = ((band.max(-1) > 200) | ((band[..., 0] > 190) & (band[..., 1] < 120))).sum(0)
+    cols = np.where(ink >= 2)[0]
+    cols = cols[cols < w['x'] + w['w']]
+    if len(cols) and cols.min() < w['x'] - 12:
+        return f"ink starts {w['x'] - cols.min():.0f} px left of the OCR word (a digit lost)"
+    inv = Image.fromarray(np.clip(255 - a.max(-1), 0, 255).astype(np.uint8)).convert('RGB')
+    for ln in OCR.ocr(inv, scale=2, words=True):
+        for u in ln['words']:
+            if re.fullmatch(GROUPED, u['text']) and u['h'] > 24 and num(u['text']) != v:
+                return f"second OCR pass reads {u['text']}"
+    return None
+
+
 def read_hud(img, items):
     out = {}
     gy = hud_grid_y(img, items)
@@ -178,7 +198,7 @@ def read_hud(img, items):
             # lost leading digit) were the two wrong reads on 45 shop frames, both without a proper grouping
             m = re.fullmatch(GROUPED, w['text'])
             if m and w['h'] > best_h and w['h'] > 24:
-                best_h, v = w['h'], num(w['text'])
+                best_h, v, bw = w['h'], num(w['text']), w
     if v is None:
         # fallback; a 1-2 digit result here was always junk (e.g. '46' for 1,698 on a snowy background)
         def p_fb(t):
@@ -188,6 +208,12 @@ def read_hud(img, items):
         v, r2 = ocr_try(crop(img, (148, gy - 105, 420, gy - 25)), p_fb)
         raw += ' || ' + r2
     out['souls_in_hand'] = {'value': v, 'raw': raw, 'method': 'program:ocr'}
+    if v is not None and best_h:
+        why = souls_doubt(crop(img, (148, gy - 105, 420, gy - 25)), bw, v)
+        if why:
+            # a confident wrong souls figure is worse than none: on 3 matches the two wrong reads that passed the
+            # grouping test were a lost leading digit ('991' for 1,991; '24' for 324) and the '$' read as a 1
+            out['souls_in_hand'] = {'value': None, 'raw': raw, 'method': 'program:ocr', 'disputed': v, 'why': why}
     lv, raw = ocr_try(crop(img, (35, gy - 85, 105, gy - 10)), lambda t: num(t) if num(t) and num(t) <= 40 else None)
     out['level'] = {'value': lv, 'raw': raw, 'method': 'program:ocr'}
     slots = []
@@ -403,6 +429,21 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
         raise ValueError(f'{name}: expected tab_HHMMSS_n.png or shop_HHMMSS_n.png (capture time is read from the name)')
     hhmmss = m.group(1)
     rec['captured'] = f'{hhmmss[:2]}:{hhmmss[2:4]}:{hhmmss[4:6]}'
+    # capture order across midnight: tab_235959 sorts after tab_000011 by name. The file's write time (with its
+    # date) is kept when it agrees with the name's time of day, and the capture script's sequence number too.
+    seq = re.match(r'(?:tab|shop)_\d{6}_(\d+)', name)
+    if seq:
+        rec['seq'] = int(seq.group(1))
+    try:
+        mt = os.path.getmtime(path)
+        lt = time.localtime(mt)
+        tod = lt.tm_hour * 3600 + lt.tm_min * 60 + lt.tm_sec
+        named = int(hhmmss[:2]) * 3600 + int(hhmmss[2:4]) * 60 + int(hhmmss[4:6])
+        diff = (tod - named + 43200) % 86400 - 43200          # signed, wrapped: write time minus name time
+        if abs(diff) <= 120:
+            rec['captured_epoch'] = int(mt) - diff       # whole seconds, like the name
+    except OSError:
+        pass
     if img.width != 3440:
         # 1440 high but another width (16:9 2560x1440, 32:9): the centred board may read, but the clock, team
         # souls, kills, HUD and death panel are cropped at fixed 3440-wide positions and come out wrong

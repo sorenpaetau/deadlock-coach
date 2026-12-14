@@ -228,3 +228,105 @@ loaded build's title".
   (the 22nd is now cached), 0 false marks, 5 owned-not-marked, HUD 115/0/7, souls 20/20 in bracket.
 - Dry run: `coach_live.py --dry-run --replay` (2 Tab + 1 shop frame of m2) and `--buy-request ... --print-request`
   (JSON parses) work.
+
+# Round 3 (2026-12-14): the unseen match (data/screens/match3, read-only; outputs in data/screens/match3_out/)
+
+## Capture across midnight
+- Folder at start: 136 frames (64 shop, 72 tab), names tab/shop_HHMMSS_NNN. NNN (capture sequence) and the file
+  write time follow capture order: 001 at 23:32:08 ... 055 at 23:59:49, 056 at 00:00:11 ... Sorting by name puts
+  the 00xxxx frames first.
+- Fix at the source: read_frame stores `seq` (NNN) and `captured_epoch` (file write time, only when it agrees with
+  the name's time of day within 120 s, wrapped). match_state.cap_abs(rd) = epoch if present, else name time;
+  used by match_state (new-match gap, capture deltas), state_read (cap_of: earlier readings, deltas), buy_memory
+  (clock offsets, game_time takes the reading), buy_moment (latest Tab, clock history), coach_live
+  (offline_memory sort; it falls back to name time for the whole folder when any reading lacks the epoch, so old
+  and new readings never mix), score_reader / score_shop / score_abilities (sort + clock offsets).
+- Removed coach_live's "skip shop frames whose name sorts after the target" filter (name order is wrong across
+  midnight); the stop is by capture time.
+- Live capture safety: frames written less than 3 s ago are skipped (picked up on the next run); buy_session has
+  `--readonly` (refuses readings/out inside FRAMES_DIR).
+
+## Who is the local player
+- buy_memory.detect_local: per Tab frame, Jaccard of the own HUD items vs each column's confident items (>= 0.6,
+  next column >= 0.3 lower); the own upgrade panel must not contradict that column's board tiers (if it does,
+  the player is spectating that teammate, counted as 'against'). Settled after 2 agreeing frames with no vote for
+  another hero; panel tiers alone settle only after 3 frames with no HUD vote. `--hero` is an override; the block
+  says when the two disagree. Tab readings before settling are folded once the player is known.
+- Match 3a: Venator (votes Venator 25, Dynamo 4, Solomon 1; against Shiv 14, Dynamo 6, Bebop 3, Solomon 3: the
+  HUD while dead shows the spectated teammate, which is what the coordinator's peek saw: Shiv's/Bebop's items).
+  Settled at 4:52 game time. Match 3b: Seven (4 of 4 votes, settled 4:53).
+- The coordinator's peek of the own HUD (Boundless Spirit, Echo Shard, Enchanter's Emblem, ...) was Bebop's item
+  set: the player was dead and spectating. The tier check rejects it.
+
+## How many matches in the folder
+- Two. 3a: seq 001-117, 23:32-00:15 (game 0:25-44:16), match id 154141192, Venator. 3b: seq 118 onward (pregame
+  frames from 00:19, Tab from 00:21), match id 154153943, Seven, still being captured while this ran. Split by
+  the existing rule (clock back to under 3:00 after over 5:00, roster change); buy_session prints each.
+- Match id read: 3a 51 of 62 board frames, all the same value, none conflicting; 3b 10 of 14. The two frames the
+  coordinator peeked at (52, 64) are among the 11 unread ones.
+
+## Hero names
+- Read by exact OCR text on 709 of 724 cells of 3a, word templates 7, portrait guesses 8 (all in four frames
+  half covered by a banner: 071, 072, 107, 112; the guesses there are wrong (Baba, Vindicta, Silver) and labelled
+  as guesses; the memory's roster, settled by exact reads, is what the blocks use). 3b: 108 of 108 exact.
+- New word images (live/glyphs_names, ink of the name strip cut from exact-text frames, UI font only): Abrams,
+  Billy, Mina, Pocket, Seven, Silver, Venator (4-42 strips each). `read_names.py build` into a scratch folder, then
+  only the 7 missing heroes copied in; the 18 existing images untouched.
+
+## Broke on this match, fixed at the source
+1. Midnight ordering (above).
+2. Local player (above). coach_live and buy_session no longer require --hero.
+3. Souls in hand, confident wrong reads: '11,663' for 1,663 (the '$' read as a 1, red figure) and '24' for 324
+   (lost leading digit). Looking back, m1 had the same fault: '991' for 1,991 on two frames, which score_shop
+   counted as inside the (wide) net-worth bracket. read_frame.souls_doubt: (1) ink of the figure starting 12+ px
+   left of the OCR word = a digit lost; (2) a second OCR pass on the inverted brightest channel giving a
+   different cleanly grouped figure. Either -> value None with 'disputed' and the reason. Over all three matches
+   it disputes 10 reads (shop and Tab HUD): m1 46 (for 1,698), 991 x2; m2 269 (lost digit), 1 (for 7,058), 1196
+   (second pass 11,196); m3 3498/3408, 999, 11663, 24. No read that agreed with the record was lost on m2
+   (souls 20/20 in bracket, unchanged); m1 souls now 20 read / 19 in bracket / 3 unread (was 22/21/1: the two
+   removed were the 991s).
+4. A Tab frame half covered by a banner lost the names (Venator not on the board) and the buy request for the
+   next shop frame failed. buy_moment.latest_tab(hist, t, hero) skips Tab readings without the local hero; the
+   live Coach only takes a Tab frame as last_tab when the hero is on it.
+5. Build: same layout family as before but a different build: 7 categories (4 optional), 41 tiles, the view is
+   scrolled so one header row is cut off on most frames. Settled from 35 open-shop reads.
+
+## Build check against deadlock-api (2 requests, UA deadlock-ontology-hobby/0.1)
+- First request was wasted: a bug in my one-off script sent the search without the title. Second: builds search
+  by hero_id=65 and the loaded build's title (read on 24 of 35 open-shop frames) -> 80 results, 30 build ids; the
+  newest version (220, published 2026-12-12, before the match) of the matching id has 7 categories and 41 items in
+  exactly the order the screen settled, 7/7 categories, 41/41 positions. Saved as
+  data/matches/build_versions/search_m3a.json; the block's author notes now come from it ("same categories and item
+  order as the screen read"). Category 2 has an empty name in the build itself (the block says "name not read";
+  true but could say "no name"). OCR reads one header's "/" as "I"; not fixed.
+
+## Record
+- `data_tools/fetch_match_record.py MATCH_ID [--out] [--tries 3]` (new, stdlib, polite: Retry-After capped at
+  60 s, 404 = not there yet, gives up). 154141192: 404 "Failed to fetch match salts" at about 00:31 and 00:40
+  (match ended about 00:16). Scoring commands ready for when it is there:
+  python -X utf8 -I data_tools/fetch_match_record.py 154141192
+  python -X utf8 -I live/score_reader.py data/matches/154141192.json data/screens/match3_out/readings --hero Venator
+  python -X utf8 -I live/score_shop.py data/matches/154141192.json data/screens/match3_out/readings/shop data/screens/match3_out/readings --hero Venator --build data/matches/build_versions/search_m3a.json
+  python -X utf8 -I live/score_abilities.py data/matches/154141192.json data/screens/match3 data/screens/match3_out/readings --hero Venator
+  (score_shop's --build expects one hero_build object: pick version 220 out of search_m3a.json first.)
+
+## Plausibility on 3a (no record)
+- Memory flags: none (no K/D/A going down, no slot contradictions, no roster change mid-match).
+- HUD items on open-shop frames: no item flickers out and back; one frame (5:20) read 0 items while owning one.
+- Build tiles per open-shop read: 6 to 40 (partial frames while the shop opens or scrolls); settled 41, all
+  confirmed by the build file.
+- Items gone: Close Quarters into Point Blank (upgrade), Restorative Shot sold (12 of 12 slots filled).
+- Souls: the 4 disputed reads above; nothing else out of line between neighbouring frames.
+
+## Test moments (data/buy_tests/match3/, answers.md there, from later screen reads)
+- shop_233943_013 8:00 early; shop_234822_035 16:38 7,165 souls; shop_235220_043 20:37 after the first death,
+  Tab 2 min old; shop_000200_061 30:16 after death no. 5, Tab 4 s old; shop_000608_079 34:25 7,866 souls;
+  shop_001559_117 44:16 Tab 4 min old, slots full. Requests 108-139k characters.
+
+## Checks after round 3
+- unittest 78 OK. score_reader m1 and m2 identical to round 2 (items 0 confident wrong; K/D/A 0 wrong; souls
+  279/0/9 and 505/0/11). score_abilities identical (m1 1148/0/32, 83/0/11; m2 2093/0/44, 159/0/14) once the file
+  time is kept in whole seconds (a first version kept a fraction, which shifted 3 cells into "in flux").
+  score_shop m1 owned marks unchanged (0 false), HUD 131/0/8, souls as above; m2 unchanged (HUD 115/0/7, souls
+  20/20). Dry runs: m2 replay and --buy-request --print-request work; m3 replay without --hero settles Venator
+  from one Tab frame and builds the buy request.

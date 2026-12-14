@@ -54,18 +54,18 @@ def note_clock(st, rd):
     c = MS.clock_s((rd.get('clock') or {}).get('value'))
     if rd.get('kind') != 'tab' or c is None or not rd.get('captured'):
         return
-    cap = MS.secs(rd['captured'])
+    cap = MS.cap_abs(rd)
     offs = B(st)['clock_offs']
     if not any(o[0] == cap for o in offs):
         offs.append([cap, cap - c])
         offs.sort()
 
 
-def game_time(st, captured, last=10):
-    """(game time in s, number of Tab reads used) of a capture time 'HH:MM:SS', or (None, 0)."""
-    if not captured:
+def game_time(st, rd, last=10):
+    """(game time in s, number of Tab reads used) of a reading (or a capture time 'HH:MM:SS'), or (None, 0)."""
+    if not rd:
         return None, 0
-    cap = MS.secs(captured)
+    cap = MS.cap_abs(rd) if isinstance(rd, dict) else MS.secs(rd)
     offs = [o for c, o in B(st)['clock_offs'] if c <= cap][-last:]
     if not offs:
         return None, 0
@@ -127,7 +127,7 @@ def fold_tab(st, rd, hero, D=None):
         return
     note_clock(st, rd)
     b = B(st)
-    t, _ = game_time(st, rd.get('captured'))
+    t, _ = game_time(st, rd)
     me = own_column(rd, hero)
     # ability tiers: own panel (exact, unlock status) and the board bars of everyone
     ap = rd.get('ability_panel')
@@ -341,3 +341,97 @@ def render_lists(st, now_t, team, heroes, prev=None):
 
 def lists_snapshot(st):
     return {h: {'items': L.get('items'), 't': L.get('t')} for h, L in B(st)['lists'].items() if 'items' in L}
+
+
+# ---------------------------------------------------------------- who is the local player
+# The board does not mark the local player. Two things on a Tab frame are the player's own: the upgrade panel
+# (always, even while spectating) and the HUD item grid (unless the player is dead and spectating a teammate).
+# A column is the player when the HUD's confident items match that column's items (Jaccard >= 0.6, the next
+# column at least 0.3 lower) and the column's board tiers do not contradict the panel; settled after 2 frames
+# agree and none disagrees (one frame when the panel's tiers are found in that column only). Before any items
+# are owned, the panel tiers alone vote when exactly one column has the same non-zero tiers (weak, 3 frames).
+LOCAL_J, LOCAL_MARGIN = 0.6, 0.3
+
+
+def _conf_items(p):
+    it = p.get('items') or {}
+    low = set(x for x in it.get('low_confidence') or [] if x)
+    return set(x for x in it.get('value') or [] if x and x != '?hidden' and x not in low)
+
+
+def detect_local(st, rd):
+    """Vote for the local player's column from one Tab reading; returns the settled hero or None."""
+    L = B(st).setdefault('local', {'votes': {}, 'weak': {}, 'against': {}, 'hero': None, 'evidence': None})
+    if rd.get('kind') != 'tab' or not rd.get('players'):
+        return L['hero']
+    hud = set(((rd.get('hud') or {}).get('items') or {}).get('value') or [])
+    ap = rd.get('ability_panel') or {}
+    pt = ap.get('tiers')
+    pt = [0 if (u is False) else t for t, u in zip(pt, ap.get('unlocked') or [None] * 4)] if pt else None
+    t, _ = game_time(st, rd)
+    scores = []
+    for p in rd['players']:
+        h = (p.get('hero') or {}).get('value')
+        if not h:
+            continue
+        its = _conf_items(p)
+        j = len(hud & its) / len(hud | its) if hud and its else 0.0
+        bt = (p.get('ability_tiers') or {}).get('value')
+        tier_ok = None if not pt or not bt or None in pt or None in bt else (list(bt) == list(pt))
+        scores.append((j, h, tier_ok, len(hud & its), len(hud | its)))
+    scores.sort(reverse=True)
+    ev = None
+    if hud and scores and scores[0][0] >= LOCAL_J and (len(scores) < 2 or scores[0][0] - scores[1][0] >= LOCAL_MARGIN):
+        j, h, tok, a, b = scores[0]
+        if tok is False:
+            # the HUD matches a column whose tiers are not the panel's: spectating that teammate
+            L['against'][h] = L['against'].get(h, 0) + 1
+        else:
+            same_tiers = sum(1 for x in scores if x[2])
+            # HUD match plus the panel's tiers found in this column only: one frame is enough
+            L['votes'][h] = L['votes'].get(h, 0) + (2 if tok and same_tiers == 1 else 1)
+            ev = (f"HUD items matched the {h} column {a}/{b} (Jaccard {j:.2f}, next best {scores[1][0]:.2f} "
+                  f"{scores[1][1]})" if len(scores) > 1 else f"HUD items matched the {h} column")
+            if tok:
+                ev += ("; its board tiers equal the own upgrade panel" +
+                       (" and no other column's do" if same_tiers == 1 else ""))
+    elif pt and any(pt) and None not in pt:
+        same = [h for j, h, tok, a, b in scores if tok]
+        if len(same) == 1:
+            L['weak'][same[0]] = L['weak'].get(same[0], 0) + 1
+            ev = f"only the {same[0]} column's board tiers equal the own upgrade panel ({pt})"
+    if ev:
+        L.setdefault('log', []).append(f"{mmss(t)} {rd.get('file')}: {ev}")
+        L['log'] = L['log'][-20:]
+    # settle
+    if L['hero'] is None:
+        strong = sorted(L['votes'].items(), key=lambda kv: -kv[1])
+        if strong and strong[0][1] >= 2 and (len(strong) == 1 or strong[1][1] == 0):
+            L['hero'], L['how'] = strong[0][0], 'HUD items + panel'
+        else:
+            weak = sorted(L['weak'].items(), key=lambda kv: -kv[1])
+            if not strong and weak and weak[0][1] >= 3 and len(weak) == 1:
+                L['hero'], L['how'] = weak[0][0], 'panel tiers only'
+        if L['hero']:
+            L['settled_at'] = {'t': t, 'file': rd.get('file')}
+            L['evidence'] = (L.get('log') or [])[-3:]
+    elif L['votes'] and max(L['votes'], key=L['votes'].get) != L['hero'] and \
+            max(L['votes'].values()) > 2 * L['votes'].get(L['hero'], 0):
+        L['conflict'] = f"later frames point at {max(L['votes'], key=L['votes'].get)} ({L['votes']})"
+    return L['hero']
+
+
+def local_line(st, override=None):
+    L = B(st).get('local') or {}
+    h = L.get('hero')
+    if not h and not override:
+        return "Local player: not settled yet (no frame where the HUD items or the upgrade panel single out a column)."
+    s = (f"Local player: {h} (read from the screen: {L.get('how')}, settled at {mmss((L.get('settled_at') or {}).get('t'))}; "
+         f"votes {L.get('votes')})" if h else "Local player: not settled from the screen")
+    if override and h and override.lower() != h.lower():
+        s += f". The --hero given ({override}) DISAGREES with the screen; using {override} as given."
+    elif override and not h:
+        s += f"; using the --hero given ({override})."
+    if L.get('conflict'):
+        s += f" Conflict: {L['conflict']}."
+    return s + '.'

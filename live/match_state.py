@@ -92,6 +92,12 @@ def new_state():
 
 
 # ---------------------------------------------------------------- same match?
+def cap_abs(rd):
+    """Capture time in seconds that keeps its order across midnight: the reading's 'captured_epoch' (file write
+    time, set by read_frame when it agrees with the file name), else the name's time of day."""
+    return rd.get('captured_epoch') if rd.get('captured_epoch') is not None else secs(rd['captured'])
+
+
 def same_match(st, rd, components=None):
     """(same, reason). A new match: captures more than an hour apart; the clock back to near zero; three or more
     settled heroes contradicted by exact name reads; or a different match id (2 preprocessings agreeing, more
@@ -99,7 +105,7 @@ def same_match(st, rd, components=None):
     (clock standing still) or a covered board is the same match."""
     if not st or not st['frames']:
         return False, 'no state yet'
-    cap = secs(rd['captured'])
+    cap = cap_abs(rd)
     gap = cap - st['last_capture_s']
     if gap < -43200:
         gap += 86400                     # past midnight
@@ -146,7 +152,7 @@ def update(st, rd, components=None):
         if st and st['frames']:
             flags.append(f'new match: {why}')
         st = new_state()
-    cap = secs(rd['captured'])
+    cap = cap_abs(rd)
     c = clock_s((rd.get('clock') or {}).get('value'))
     # clock sanity against capture time (a misread like 27:45 -> 23:45)
     clock_used, clock_note = c, 'read'

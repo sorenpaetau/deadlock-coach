@@ -59,6 +59,7 @@ def main():
     R = SR.Record(a.record, a.assets)
     ids = ability_ids(a.assets)
     tabs = [SR.load(f) for f in sorted(glob.glob(os.path.join(a.readings, 'tab_*.json')))]
+    tabs.sort(key=lambda d: (d.get('captured_epoch') or 0, d.get('seq') or 0, d.get('file') or ''))   # capture order, also across midnight
     tabs = [d for d in tabs if d.get('kind') == 'tab' and d.get('layout', 'normal') == 'normal']
     off, _ = SS.clock_offset(tabs)
     c = {'board': [0, 0, 0, 0], 'panel': [0, 0, 0, 0], 'unlock': [0, 0, 0]}   # right, wrong, unread, flux

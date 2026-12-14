@@ -15,14 +15,19 @@ powershell -ExecutionPolicy Bypass -File live\capture_tab.ps1
 
 # 2. the coach: watches data\screens for new tab_*.png from now on
 $env:ANTHROPIC_API_KEY = "..."      # type your own key; this lasts only for this window, nothing stores it
-& $PY live\coach_live.py --hero Celeste
+& $PY live\coach_live.py                # --hero Celeste overrides the hero read from the screen
 
 # 3. the hub: open http://127.0.0.1:8765/#/live (Live tab)
 & $PY hub\server.py                 # add --lan to open it from a laptop on the same network
 ```
 
 Run the game in borderless windowed at 3440x1440 (the only resolution the reader is measured on).
-`--hero` is required: nothing on the scoreboard says which column is you.
+The board does not mark your column, so the local player is worked out from the screen: the HUD's item grid
+matched against each column's items, checked against the own upgrade panel's tiers (while you are dead the HUD
+shows a spectated teammate, whose column then fails the tier check). It settles after two agreeing Tab frames
+(one if the panel's tiers are found in that column only) and prints its evidence; `--hero` overrides it and the
+buy block says when the two disagree. Frames are ordered by capture time with the date (the file's write time),
+not by name, so a session that crosses midnight stays in order.
 
 Options: `--model claude-sonnet-5-5` (default), `claude-haiku-5-5` (fastest, cheapest), `claude-opus-5-5`,
 `claude-fable-5-2`; `--think` allows adaptive thinking (slower, more tokens); `--dry-run` does everything but
@@ -105,7 +110,7 @@ built), so the token counts, latency and the parsing of a real answer are unveri
 - Anything not on the scoreboard at the moment of the press: ult timers, objectives and their timers, the
   minimap, the lane, who is diving whom, teammates' positions.
 - Sold items and items the game hides (`?` cells); damage behind "Show More" on the death panel.
-- Which column is you (given by `--hero`); while you are dead the HUD shows a spectated teammate, so souls in
+- Which column is you is inferred (above), not shown; while you are dead the HUD shows a spectated teammate, so souls in
   hand and slots are "not read" then.
 - Values the reader flags (covered cells, misread clock, implausible souls or K/D/A) are passed on as flags and
   the prompt tells the model not to build on them.
