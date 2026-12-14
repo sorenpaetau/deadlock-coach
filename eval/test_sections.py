@@ -4,6 +4,7 @@ off-by-default section appears with --with, the request is deterministic. Needs 
 
     python -X utf8 -m unittest eval.test_sections
 """
+import copy
 import glob
 import json
 import os
@@ -130,6 +131,100 @@ class Sections(unittest.TestCase):
 
     def test_brief_body_only(self):
         self.assertNotIn("Status:", RQ.brief("live_buy"))
+
+
+class AgesAndCounts(unittest.TestCase):
+    """2026-12-14 trial: old reads were shown as current, and one request said K/D/A 5/0/0 beside 'Deaths: 1'."""
+
+    def situation(self, snap):
+        return S.SECTIONS["state.situation"]["fn"](S.Ctx(snap))
+
+    def test_old_reads_carry_their_age(self):
+        snap = copy.deepcopy(load("venator_shop_alive.json"))
+        snap["at"].update(clock_s=1000, board_clock_s=580, board_age_s=420)
+        for e in snap["enemies"]:
+            e["items_age_s"] = 420
+        snap["enemies"][0]["items_age_s"] = 480
+        text = self.situation(snap)
+        self.assertIn("Score (as of 9:40, 7 min ago):", text)
+        self.assertIn("Rich (as of 9:40, 7 min ago):", text)
+        self.assertIn("Enemies bring (kits and items; items as of 8:40-9:40, up to 8 min ago):", text)
+        self.assertIn("net worth", text.split("You: ")[1].split("\n")[0])
+        self.assertIn("(as of 9:40, 7 min ago)", text.split("You: ")[1].split("\n")[0])
+        snap["at"].update(board_clock_s=980, board_age_s=20)
+        for e in snap["enemies"]:
+            e["items_age_s"] = 20
+        for a in snap["allies"]:
+            a["items_age_s"] = 20
+        self.assertNotIn("min ago", self.situation(snap))
+
+    def test_death_summary_names_the_deaths_it_covers(self):
+        line = next(x for x in self.situation(load("bebop_shop_dead.json")).splitlines()
+                    if x.startswith("What has killed you"))
+        self.assertIn("deaths 3, 5, 8, 11, 12 of your 13", line)
+        self.assertIn("death 13 since has no panel", line)
+        self.assertLess(line.index("death 13 since"), line.index("Vindicta"))    # said before who is killing you
+
+    def test_kda_never_contradicts_the_death_count(self):
+        snap = copy.deepcopy(load("venator_shop_alive.json"))
+        snap["me"]["kda"] = [5, 4, 0]                     # the board read before the 5th death
+        line = next(x for x in self.situation(snap).splitlines() if x.startswith("You: "))
+        self.assertIn("K/D/A 5/4/0 and net worth", line)
+        self.assertIn("you have died since: 5 deaths now", line)
+
+    def test_ability_columns_read_at_different_times(self):
+        snap = copy.deepcopy(load("venator_shop_alive.json"))
+        snap["at"]["clock_s"] = 1000
+        for a, age in zip(snap["me"]["abilities"], (30, 30, 30, 400)):
+            a["age_s"] = age
+        line = next(x for x in self.situation(snap).splitlines() if x.startswith("Your abilities"))
+        self.assertIn("Ira Domini T3 (as of 10:00, 7 min ago)", line)
+        self.assertNotIn("Gutshot T3 (", line)
+
+    def test_brief_says_where_to_start(self):
+        req = RQ.build("live_buy", S.Ctx(load("venator_shop_alive.json")))
+        self.assertIn("start from state.situation, plan.build and items.candidates and treat the rest as reference",
+                      req["system"])
+        self.assertLess(req["system"].index("rules.economy"), req["system"].index("<rules.economy"))
+        self.assertEqual(req["sections"][0], "rules.economy")         # the order stays by cache tier
+
+
+class OwnPanelReader(unittest.TestCase):
+    """live/read_abilities.own_panel on a drawn panel: a column under a tooltip is not read (2026-12-14: an opaque
+    green tooltip over Bebop's ultimate passed for three bought pills, and the memory kept T3 all match)."""
+    BOUGHT, OPEN, PALE, WHITE = (45, 104, 67), (35, 35, 30), (169, 255, 177), (250, 252, 255)
+
+    def panel(self, cols):
+        import numpy as np
+        from live import read_abilities as RA
+        a = np.zeros((1440, 3440, 3), np.uint8)
+        a[:, :] = RA.PANEL_BG
+        for x, col in zip(RA.PANEL_X, cols):
+            for y, c in zip(RA.PANEL_Y, col):
+                if c is not None:
+                    a[y - 10:y + 11, x - 60:x + 10] = c
+        return a, RA
+
+    def test_tiers_and_a_covered_column(self):
+        B, O, P = self.BOUGHT, self.OPEN, self.PALE
+        a, RA = self.panel([(B, B, O), (B, P, O), (O, O, O), (B, B, B)])
+        r = RA.own_panel(a)
+        self.assertEqual((r["tiers"], r["unlocked"]), ([2, 1, 0, 3], [True, True, True, True]))
+        a[1150:1280, RA.PANEL_X[3] - 70:RA.PANEL_X[3] + 200] = (35, 106, 77)      # a green tooltip over column 4
+        r = RA.own_panel(a)
+        self.assertEqual((r["tiers"][3], r["unlocked"][3]), (None, None))
+        self.assertEqual(r["tiers"][:3], [2, 1, 0])
+
+    def test_unlock_block_is_locked(self):
+        B, O, W = self.BOUGHT, self.OPEN, self.WHITE
+        a, RA = self.panel([(B, O, O), (B, O, O), (O, O, O), (None, None, None)])
+        x = RA.PANEL_X[3]
+        a[1165:1270, x - 60:x + 10] = W                                         # one white UNLOCK block
+        r = RA.own_panel(a)
+        self.assertEqual((r["tiers"][3], r["unlocked"][3]), (0, False))
+        a, RA = self.panel([(B, O, O), (B, O, O), (O, O, O), (W, O, O)])         # the next pill drawn white
+        r = RA.own_panel(a)
+        self.assertEqual((r["tiers"][3], r["unlocked"][3], r["next_affordable"][3]), (0, True, True))
 
 
 class Rules(unittest.TestCase):

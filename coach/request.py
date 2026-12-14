@@ -16,6 +16,8 @@ PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIND_SAYS = {"fact": "game fact", "moment": "this moment", "measured": "measured count", "opinion": "opinion",
              "method": "method"}
 CLOSE = "Write the answer now."
+# What decides a buy; the "what each block is" paragraph tells the reader to start here (the order stays by cache).
+START_FROM = ("state.situation", "plan.build", "items.candidates")
 
 
 def brief(name):
@@ -46,7 +48,11 @@ def build(mode, ctx, with_=(), without=()):
         blocks.append({"name": n, "kind": sec["kind"], "cache": sec["cache"], "chars": len(got[sec["cache"]][-1])})
     shown = [b["name"] for b in blocks]
     says = "\n".join(f"- {n} ({KIND_SAYS[S.SECTIONS[n]['kind']]}): {S.SECTIONS[n]['says']}." for n in shown)
-    head = brief(S.MODES[mode]["brief"]) + "\n\nThe blocks below, in order:\n" + says
+    start = [n for n in START_FROM if n in shown]
+    lead = (f" They are ordered for caching (what stays the same comes first), not by importance: start from "
+            f"{', '.join(start[:-1]) + ' and ' + start[-1] if len(start) > 1 else start[0]} and treat the rest as "
+            f"reference." if start else "")
+    head = brief(S.MODES[mode]["brief"]) + "\n\nThe blocks below, in order." + lead + "\n" + says
     system = "\n\n".join([head] + got["session"])
     turn = "\n\n".join(got["turn"] + [CLOSE])
     return {"mode": mode, "sections": shown, "system": system, "match": "\n\n".join(got["match"]), "turn": turn,

@@ -175,6 +175,26 @@ def matchups(ctx):
 
 # ---------------------------------------------------------------- turn: this moment
 COVER_MAX = 4      # names shown per class; the rest as "+N more"
+STALE_S = 60       # a summary line resting on a read older than this says how old it is
+
+
+def as_of_text(now, age_s):
+    """'as of 5:10, 7 min ago' for a read older than STALE_S seconds, else ''. `age_s`: one age or several (the
+    oldest is named, with the newest when they differ by a minute or more)."""
+    ages = [a for a in (age_s if isinstance(age_s, (list, tuple)) else [age_s]) if a is not None]
+    if now is None or not ages or max(ages) <= STALE_S:
+        return ""
+    old, new = max(ages), min(ages)
+    ago = lambda a: f"{round(a / 60)} min ago" if a >= 90 else f"{a} s ago"
+    if old - new >= 60:
+        return f"as of {mmss(now - old)}-{mmss(now - new)}, up to {ago(old)}"
+    return f"as of {mmss(now - old)}, {ago(old)}"
+
+
+def as_of(now, age_s):
+    """' (as of 5:10, 7 min ago)' or ''."""
+    t = as_of_text(now, age_s)
+    return f" ({t})" if t else ""
 
 
 def coverage_line(cov):
@@ -213,9 +233,11 @@ def situation(ctx):
         when += f" The scoreboard figures (score, souls, items, tiers) are from the board read at " \
                 f"{mmss(at['board_clock_s'])}, {at['board_age_s']} s before."
     L.append(when)
+    now = at.get("clock_s")
+    board_age = as_of(now, at.get("board_age_s"))
     if sc.get("gap") is not None:
         lean = sc["lean"] + ("" if sc.get("lean_settled", True) else ", within rounding of the line")
-        g = f"Score: souls {k(sc['souls'][0])} vs {k(sc['souls'][1])}, gap {sc['gap']:+,} ({sc['gap_pct']:+.1f}% " \
+        g = f"Score{board_age}: souls {k(sc['souls'][0])} vs {k(sc['souls'][1])}, gap {sc['gap']:+,} ({sc['gap_pct']:+.1f}% " \
             f"of theirs" + ("" if sc["gap_range"][0] == sc["gap_range"][1] else
                             f"; the screen rounds, so {sc['gap_range'][0]:+,} to {sc['gap_range'][1]:+,}") + f"): {lean}"
         if sc.get("gap_was") is not None:
@@ -226,9 +248,15 @@ def situation(ctx):
         L.append("Score: the soul gap on the last board is not reliable (two readings disagree)"
                  + (f"; last agreed {la['gap']:+,}, {la['age_s']} s earlier." if la else "."))
     slots = me["slots"]
+    d = s["deaths"]
+    kd = f"K/D/A {kda(me['kda'])}, net worth {k(me['net_worth'])}{board_age}"
+    if me.get("kda") and d.get("count") is not None and d["count"] > me["kda"][1]:
+        # the shop frame proves a death the older board read does not have: say so, never two counts unexplained
+        kd = (f"K/D/A {kda(me['kda'])} and net worth {k(me['net_worth'])} on the board read at "
+              f"{mmss(at.get('board_clock_s'))}; you have died since: {d['count']} death"
+              f"{'s' if d['count'] > 1 else ''} now")
     you = (f"You: {me['hero']} level {k(me['level'])}, {k(me['souls_in_hand'])} souls in hand, "
-           f"{k(slots['free'])} of {k(slots['usable'])} slots free; K/D/A {kda(me['kda'])}, net worth "
-           f"{k(me['net_worth'])}")
+           f"{k(slots['free'])} of {k(slots['usable'])} slots free; {kd}")
     if me.get("income_per_min"):
         you += f"; income about {me['income_per_min']:,.0f} a minute over the last {me['income_span_s'] // 60} min"
     L.append(you + ".")
@@ -236,9 +264,15 @@ def situation(ctx):
              + (f"; {me['items_unread']} more cell(s) not read" if me["items_unread"] else "") + ".")
     ab = [f"{a['name']} " + ("not read" if a["tier"] is None else "locked" if a["tier"] < 0 else f"T{a['tier']}")
           for a in me["abilities"]]
-    if ab:
-        L.append("Your abilities: " + ", ".join(ab) + (f" (read {me['abilities_age_s']} s before now)"
-                                                         if me.get("abilities_age_s") else "") + ".")
+    ages = {a.get("age_s") for a in me["abilities"] if a["tier"] is not None}
+    if ab and len(ages) > 1 and any(x is not None and x > STALE_S for x in ages):
+        # columns read at different times: each says its own age
+        ab = [x + (as_of(now, a.get("age_s")) if a["tier"] is not None else "") for x, a in zip(ab, me["abilities"])]
+        L.append("Your abilities: " + ", ".join(ab) + ".")
+    elif ab:
+        age = me.get("abilities_age_s")
+        L.append("Your abilities: " + ", ".join(ab) + (as_of(now, age) if age and age > STALE_S else
+                                                       f" (read {age} s before now)" if age else "") + ".")
     if me["alive"]:
         L.append("Alive." if at["kind"] == "shop" else "Alive on this frame.")
     else:
@@ -251,7 +285,6 @@ def situation(ctx):
     if steps:
         L.append("Your spending steps: " + "; ".join(steps) + ".")
     t = s.get("damage_taken")
-    d = s["deaths"]
     if t:
         by = sorted(t["by_enemy"].items(), key=lambda kv: -sum(kv[1].values()))
         enemy = "; ".join(f"{h} {sum(v.values()):,} (" + ", ".join(f"{ty} {n:,}" for ty, n in
@@ -264,9 +297,19 @@ def situation(ctx):
                      f"your {k(d['count'])} deaths, match record to {mmss(t['window']['to_s'])}; typed by "
                      f"{t['typed_by']}): {enemy}. Typed mix {mix}. Killing blows: {kb or 'none'}.")
         else:
-            L.append(f"What has killed you ({t['panels']} of your {k(d['count'])} deaths have a damage panel; "
-                     f"{t['hidden']:,} of {t['total']:,} damage in them was behind 'Show More'): {enemy}. "
-                     f"Typed mix {mix}. Killing blows: {kb or 'not read'}.")
+            read = [p for p in d.get("panels") or [] if p.get("rows") is not None]
+            nos = [p["no"] for p in read]
+            later = [n for n in d.get("without_panel") or [] if nos and n > max(nos)]
+            last = max((p["read_at_s"] for p in read if p.get("read_at_s") is not None), default=None)
+            age = None if last is None or now is None else now - last
+            cover = (f"death{'s' if len(nos) > 1 else ''} {', '.join(map(str, nos))} of your {k(d['count'])}, "
+                     f"panel{'s' if len(nos) > 1 else ''} read {', '.join(mmss(p['read_at_s']) for p in read)}"
+                     + (f", the last {round(age / 60)} min ago" if age is not None and age > STALE_S else "")
+                     + (f"; death{'s' if len(later) > 1 else ''} {', '.join(map(str, later))} since "
+                        f"{'have' if len(later) > 1 else 'has'} no panel, so who killed you then is not known"
+                        if later else ""))
+            L.append(f"What has killed you ({cover}; {t['hidden']:,} of {t['total']:,} damage in the panels was "
+                     f"behind 'Show More'): {enemy}. Typed mix {mix}. Killing blows: {kb or 'not read'}.")
     elif d.get("count"):
         L.append(f"Deaths: {d['count']}; no damage panel read, so what killed you is not known.")
     es = s.get("enemies") or []
@@ -274,16 +317,20 @@ def situation(ctx):
         fed = [f"{e['hero']} {k(e['souls'])}" for e in es if e.get("rich") == "fed"]
         poor = [f"{e['hero']} {k(e['souls'])}" for e in es if e.get("rich") == "poor"]
         med = sc.get("lobby_median_souls")
-        L.append(f"Rich: {names(fed)}; poor: {names(poor)} (more than {SNAP.FED_PCT:g}% off the lobby median "
-                 f"{k(None if med is None else round(med))}).")
+        L.append(f"Rich{board_age}: {names(fed)}; poor: {names(poor)} (more than {SNAP.FED_PCT:g}% off the lobby "
+                 f"median {k(None if med is None else round(med))}).")
     cov = s["coverage"]
     mine = {j: list(v) for j, v in cov["mine"].items()}           # yours first, then teammates'
     for j, v in cov["allies"].items():
         mine.setdefault(j, []).extend(v)
-    L.append("Your side brings (your kit and items, teammates' items): " + coverage_line(mine) + ".")
+    ta = as_of_text(now, [a.get("items_age_s") for a in s.get("allies") or []])
+    L.append("Your side brings (your kit and items, teammates' items" + (f"; theirs {ta}" if ta else "") + "): "
+             + coverage_line(mine) + ".")
     sp = cov["enemy_spend"]
     tot = sum(sp.values())
-    L.append("Enemies bring (kits and items): " + coverage_line(cov["enemies"])
+    te = as_of_text(now, [e.get("items_age_s") for e in es])
+    L.append("Enemies bring (kits and items" + (f"; items {te}" if te else "") + "): "
+             + coverage_line(cov["enemies"])
              + (". Their item spend: " + ", ".join(f"{x} {v:,} ({100 * v // tot}%)" for x, v in
                                                    sorted(sp.items(), key=lambda x: -x[1])) if tot else "") + ".")
     st = s["stakes"]
