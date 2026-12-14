@@ -14,7 +14,7 @@ Usage (from the project folder):
   python calc/deadlock_calc.py --selfcheck          # all heroes and items load; DPS vs file values
   python calc/deadlock_calc.py --list-heroes | --list-items
 """
-import argparse, json, math, os, re, sys
+import argparse, math, os, re, sys
 
 # =====================================================================================================
 # ASSUMPTIONS. Every rule here is [inferred], [unknown] or [wiki] (see formulas.md and its Sandbox test
@@ -238,12 +238,14 @@ NO_RANGE = {"imbue_slot"}
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
-DEFAULT_DATA = os.path.join(PROJECT, "data", "deadlock-data", "data")
-DEFAULT_API = os.path.join(PROJECT, "data", "api_assets")
+if PROJECT not in sys.path:
+    sys.path.insert(0, PROJECT)
+from game import catalog          # noqa: E402
+DEFAULT_DATA = catalog.GAME_DATA
+DEFAULT_API = catalog.API_ASSETS
 DEFAULT_SHEETS = os.path.join(PROJECT, "out", "heroes")
 
 SLOT_NAME = {"Weapon": "Weapon", "Armor": "Vitality", "Tech": "Spirit"}
-SKIP_HEROES = {"TargetDummy", "Generic Person"}
 
 # Item stat keys (in the card's "Innate" block) that feed the computed numbers. [file] keys, labels from
 # localization: BaseAttackDamagePercent = "Weapon Damage %", TechPower = "Spirit Power", etc.
@@ -274,11 +276,6 @@ CONDITIONAL_FLAGS = {"ConditionallyApplied", "ConditionallyEnemyApplied"}
 
 
 # ----------------------------------------------------------------------------------------- data
-def load_json(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
-
-
 def num(v):
     """Numeric value of a prop value ('1.75m' -> 1.75); None if not numeric."""
     if isinstance(v, bool):
@@ -308,41 +305,25 @@ def info_blocks(card):
 
 
 class Data:
+    """The calculator's view of the game catalogue (game/catalog.py). The top-level dicts are copies, so a caller
+    that adds an entry (data_tools/build_hero_sheets.py's probe items) does not change the shared catalogue."""
     def __init__(self, data_dir, api_dir=None):
         self.data_dir = data_dir
-        j = lambda p: load_json(os.path.join(data_dir, p))
-        self.L = j("localizations/english.json")
-        self.heroes_raw = j("json/hero-data.json")
-        self.items_raw = j("json/item-data.json")
-        self.icards = j("json/item-cards.json")
-        self.acards = j("json/ability-cards.json")
-        self.invest = j("json/item-investment-data.json")["ItemInvestments"]
-        self.souls_rows = j("json/soul-unlock-data.json")
+        cat = catalog.get(data_dir, api_dir)
+        self.L = cat.L
+        self.heroes_raw = cat.heroes_raw
+        self.items_raw = cat.items_raw
+        self.icards = dict(cat.icards)
+        self.acards = cat.acards
+        self.invest = cat.invest
+        self.souls_rows = cat.souls_rows
         self.api_heroes = None
-        if api_dir and os.path.exists(os.path.join(api_dir, "heroes.json")):
-            self.api_heroes = {h["class_name"]: h for h in load_json(os.path.join(api_dir, "heroes.json"))}
-        # playable heroes: same filter as ontology/build_corpus.py (45 at build 6913)
-        self.heroes = {k: h for k, h in self.heroes_raw.items()
-                       if h.get("IsSelectable") and not h.get("IsDisabled") and h.get("Name") not in SKIP_HEROES}
-        # shop items: same filter as build_corpus.py (156 at build 6913)
-        self.shop = {k: v for k, v in self.items_raw.items()
-                     if isinstance(v, dict) and v.get("Cost") and v.get("Name")
-                     and not v.get("IsDisabled") and not v.get("StreetBrawl")}
-        self.item_by_name = {v["Name"].lower(): k for k, v in self.shop.items()}
-        # upgrades: component -> items it builds into, directly or through a chain [file: Components]
-        direct = {}
-        for k, v in self.shop.items():
-            for c in v.get("Components") or []:
-                direct.setdefault(c, set()).add(k)
-        self.builds_into = {}
-        for c in direct:
-            seen, todo = set(), list(direct[c])
-            while todo:
-                u = todo.pop()
-                if u not in seen:
-                    seen.add(u)
-                    todo.extend(direct.get(u, ()))
-            self.builds_into[c] = seen
+        if api_dir and cat.has_api("heroes.json"):
+            self.api_heroes = cat.api_heroes_by_class
+        self.heroes = dict(cat.heroes)                 # playable heroes (45 at build 6913)
+        self.shop = dict(cat.shop)                     # normal-mode shop items (156 at build 6913)
+        self.item_by_name = dict(cat.item_by_name)
+        self.builds_into = dict(cat.builds_into)       # component -> items it builds into, any depth
 
     def collapse_components(self, keys):
         """Buying an upgrade consumes its component(s). Drop every listed item that a listed item
@@ -2557,7 +2538,7 @@ def tooltip_checks(D):
     if not ok:
         fails.append("tooltip Mystic Shot")
     # ability damage vs the separate ability-data.json values (base and spirit coefficient), all heroes, T0
-    ad = load_json(os.path.join(D.data_dir, "json", "ability-data.json"))
+    ad = catalog.get(D.data_dir).ability_data
     seen = agree = 0
     bad = []
     for hk2 in D.heroes:

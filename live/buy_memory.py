@@ -26,6 +26,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import match_state as MS          # noqa: E402
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 
 FLEX_CELLS = ((0, 5), (1, 4), (1, 5))
 BASE_SLOTS, FLEX_SLOTS = 9, 3
@@ -235,10 +238,8 @@ def panel_summary(rd, D, me):
 
 # ---------------------------------------------------------------- render pieces (facts only)
 def ability_names(hero):
-    p = os.path.join(ROOT, 'data', 'api_assets')
     try:
-        heroes = json.load(open(os.path.join(p, 'heroes.json'), encoding='utf-8'))
-        items = json.load(open(os.path.join(p, 'items.json'), encoding='utf-8'))
+        heroes, items = catalog.get().api_heroes, catalog.get().api_items
     except OSError:
         return [f'ability {i}' for i in range(1, 5)]
     by_class = {i['class_name']: i['name'] for i in items if i.get('type') == 'ability'}

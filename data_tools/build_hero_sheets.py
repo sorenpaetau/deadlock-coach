@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.join(PROJECT, "calc"))
 import deadlock_calc as dc  # noqa: E402
 sys.path.insert(0, PROJECT)
 from ontology.structured import query as Q  # noqa: E402
+from game import catalog  # noqa: E402
 
 MECH = os.path.join(PROJECT, "ontology", "mechanics")
 
@@ -672,7 +673,7 @@ def main(argv=None):
     os.makedirs(a.out, exist_ok=True)
     D = dc.Data(a.data)
     add_probes(D)
-    vtxt = open(os.path.join(a.data, "version.txt"), encoding="utf-8").read()
+    vtxt = catalog.get(a.data).version_text
     build = re.search(r"ClientVersion=(\d+)", vtxt).group(1)
     vdate = re.search(r"VersionDate=(.*)", vtxt).group(1).strip()
     chans = load_mechanics()

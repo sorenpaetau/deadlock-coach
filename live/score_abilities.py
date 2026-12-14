@@ -22,11 +22,14 @@ sys.path.insert(0, HERE)
 import read_abilities as RA      # noqa: E402
 import score_reader as SR        # noqa: E402
 import score_shop as SS          # noqa: E402
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 
 
 def ability_ids(assets):
-    heroes = json.load(open(os.path.join(assets, 'heroes.json'), encoding='utf-8'))
-    items = json.load(open(os.path.join(assets, 'items.json'), encoding='utf-8'))
+    cat = catalog.get(api_dir=assets)
+    heroes, items = cat.api_heroes, cat.api_items
     by_class = {i['class_name']: i for i in items if i.get('type') == 'ability'}
     out = {}
     for h in heroes:

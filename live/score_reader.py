@@ -31,6 +31,9 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 
 
 def load(p):
@@ -48,11 +51,10 @@ class Record:
         raw = load(path)
         self.M = raw['match_info']
         self.match_id = str(self.M['match_id'])
-        H = {int(h['id']): h['name'] for h in load(os.path.join(assets, 'heroes.json'))}
-        self.ITEMS = {int(i['id']): i for i in load(os.path.join(assets, 'items.json'))}
-        by_class = {i['class_name']: i for i in self.ITEMS.values()}
-        self.COMP = {iid: [int(by_class[c]['id']) for c in (i.get('component_items') or []) if c in by_class]
-                     for iid, i in self.ITEMS.items()}
+        cat = catalog.get(api_dir=assets)
+        H = cat.hero_names_by_id
+        self.ITEMS = cat.items_by_id
+        self.COMP = cat.components_by_id
         self.players = sorted(self.M['players'], key=lambda p: (p['team'], p['player_slot']))
         self.hero = {p['player_slot']: H.get(p['hero_id'], f"hero{p['hero_id']}") for p in self.players}
         self.by_hero = {self.hero[p['player_slot']]: p for p in self.players}

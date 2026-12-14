@@ -25,6 +25,12 @@ import glob
 import json
 import os
 import re
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 
 VERSION = 1
 NEW_MATCH_GAP_S = 3600          # captures more than an hour apart: a new session
@@ -307,13 +313,10 @@ def update(st, rd, components=None):
 
 def components_from_assets(assets_dir):
     """{item name: [component names]} from data/api_assets/items.json, or {} when absent."""
-    p = os.path.join(assets_dir, 'items.json')
-    if not os.path.exists(p):
+    cat = catalog.get(api_dir=assets_dir)
+    if not cat.has_api('items.json'):
         return {}
-    items = json.load(open(p, encoding='utf-8'))
-    by_class = {i['class_name']: i['name'] for i in items}
-    return {i['name']: [by_class[c] for c in (i.get('component_items') or []) if c in by_class]
-            for i in items if i.get('type') == 'upgrade'}
+    return cat.component_names
 
 
 def main():

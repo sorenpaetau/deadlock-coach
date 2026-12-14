@@ -33,6 +33,9 @@ sys.path.insert(0, HERE)
 import match_state as MS          # noqa: E402
 import read_shop as RS            # noqa: E402
 import buy_memory as BMM          # noqa: E402
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 
 SAME_PLACE = 15          # px: a tile read at the same place in two frames
 SWITCH_MIN_TILES = 6     # a build switch needs at least this many lattice tiles in the frame ...
@@ -207,9 +210,8 @@ def find_build_file(title, hero_id, items_on_screen, id_to_name):
 
 
 def id_names():
-    p = os.path.join(ROOT, 'data', 'api_assets', 'items.json')
     try:
-        return {i['id']: i['name'] for i in json.load(open(p, encoding='utf-8')) if i.get('name')}
+        return {i['id']: i['name'] for i in catalog.get().api_items if i.get('name')}
     except (OSError, ValueError):
         return {}
 

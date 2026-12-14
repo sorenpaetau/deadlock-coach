@@ -41,8 +41,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import deadlock_calc as C          # noqa: E402
+from game import catalog           # noqa: E402
 
-ASSETS = os.path.join(ROOT, "data", "api_assets")
+ASSETS = catalog.API_ASSETS
 STEP_TIER = {1: 0, 3: 1, 7: 2, 15: 3}
 LAG_S, PICKUP_LAG_S = 60, 30
 # permanent pickup type prefix -> calculator pickup key (deadlock_calc.PICKUP_CHANNELS)
@@ -65,15 +66,14 @@ def load(path):
 
 
 class Assets:
+    """deadlock-api's ids for the record, from the game catalogue (game/catalog.py)."""
     def __init__(self, folder=ASSETS):
-        self.heroes = {int(h["id"]): h for h in load(os.path.join(folder, "heroes.json"))}
-        self.items = {int(i["id"]): i for i in load(os.path.join(folder, "items.json"))}
-        self.by_class = {i["class_name"]: i for i in self.items.values()}
-        self.comp = {iid: [int(self.by_class[c]["id"]) for c in (i.get("component_items") or []) if c in self.by_class]
-                     for iid, i in self.items.items()}
-
-    def is_shop(self, iid):
-        return self.items.get(iid, {}).get("type") == "upgrade"
+        cat = catalog.get(api_dir=folder)
+        self.heroes = cat.heroes_by_id
+        self.items = cat.items_by_id
+        self.by_class = cat.items_by_class
+        self.comp = cat.components_by_id
+        self.is_shop = cat.is_shop
 
     def slots(self, hero_id):
         its = self.heroes.get(hero_id, {}).get("items") or {}
@@ -219,8 +219,10 @@ def hero_ability_keys(D, hcls):
     if hcls in _HAB:
         return _HAB[hcls]
     if "ability_data" not in _HAB:
-        path = os.path.join(C.DEFAULT_DATA, "json", "ability-data.json")
-        _HAB["ability_data"] = load(path) if os.path.exists(path) else {}
+        try:
+            _HAB["ability_data"] = catalog.get(C.DEFAULT_DATA).ability_data
+        except FileNotFoundError:
+            _HAB["ability_data"] = {}
     ad, out = _HAB["ability_data"], {}
     for ab in (D.heroes[hcls].get("BoundAbilities") or {}).values():
         txt = json.dumps(ad.get(ab.get("Key"), {}))

@@ -21,6 +21,11 @@ import time
 import numpy as np
 from PIL import Image
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
+
 # ---- geometry, in 3440x1440 pixels, x measured from the screen centre (1720) ----
 REF_H = 1440.0
 REF_CX = 1720.0
@@ -124,10 +129,10 @@ def zn(v):
 
 def load_active_flags(icons_dir, items):
     """is_active_item from data/api_assets/items.json (beside data/icons); absent file = all passive."""
-    p = os.path.join(os.path.dirname(os.path.abspath(icons_dir)), 'api_assets', 'items.json')
-    if not os.path.exists(p):
+    cat = catalog.get(api_dir=os.path.join(os.path.dirname(os.path.abspath(icons_dir)), 'api_assets'))
+    if not cat.has_api('items.json'):
         return False
-    act = {str(i['id']): bool(i.get('is_active_item')) for i in json.load(open(p, encoding='utf-8'))}
+    act = {str(i['id']): bool(i.get('is_active_item')) for i in cat.api_items}
     for it in items:
         it['active'] = act.get(str(it['id']), False)
     return True

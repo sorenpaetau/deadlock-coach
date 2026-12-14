@@ -36,6 +36,10 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 
 PANEL = (1340, 30, 2840, 1300)
 TEAL = np.array([92, 168, 184])
@@ -393,10 +397,7 @@ def read(img, item_names, item_slot, a=None):
 
 def item_slots(icons_or_assets=None):
     """{item name: slot} from data/api_assets/items.json (the shop data dump from deadlock-api)."""
-    import json
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    p = os.path.join(root, 'data', 'api_assets', 'items.json')
-    items = json.load(open(p, encoding='utf-8'))
+    items = catalog.get().api_items
     return {i['name']: i.get('item_slot_type') for i in items if i.get('type') == 'upgrade' and i.get('shopable')}
 
 

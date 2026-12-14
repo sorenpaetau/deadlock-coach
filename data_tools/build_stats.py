@@ -12,6 +12,9 @@ import hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.requ
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 CACHE = os.path.join(ROOT, "data", "api_cache")
 STATS = os.path.join(ROOT, "stats")
 API = "https://api.deadlock-api.com"
@@ -125,8 +128,8 @@ RANK_LINE = ("Rank filter: ranked normal-mode matches whose average badge (both 
 
 # ---- assets -------------------------------------------------------------------------------------------
 def load_assets():
-    heroes = json.load(open(os.path.join(ROOT, "data", "api_assets", "heroes.json"), encoding="utf-8"))
-    items = json.load(open(os.path.join(ROOT, "data", "api_assets", "items.json"), encoding="utf-8"))
+    cat = catalog.get()
+    heroes, items = cat.api_heroes, cat.api_items
     heroes = {h["id"]: h for h in heroes if h.get("player_selectable") and not h.get("disabled")}
     byid = {i["id"]: i for i in items}
     bycls = {i["class_name"]: i for i in items}

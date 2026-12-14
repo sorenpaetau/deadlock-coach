@@ -15,6 +15,8 @@ import argparse, glob, json, math, os, re, sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("match")
 ap.add_argument("--hero", required=True)
@@ -31,12 +33,12 @@ def load(p):
 
 raw = load(A.match)
 M = raw["match_info"]
-HEROES = {int(h["id"]): h for h in load(os.path.join(A.assets, "heroes.json"))}
-HERO = {i: h["name"] for i, h in HEROES.items()}
-ITEMS = {int(i["id"]): i for i in load(os.path.join(A.assets, "items.json"))}
-BY_CLASS = {i["class_name"]: i for i in ITEMS.values()}
-COMP = {iid: [int(BY_CLASS[c]["id"]) for c in (i.get("component_items") or []) if c in BY_CLASS]
-        for iid, i in ITEMS.items()}
+CAT = catalog.get(api_dir=A.assets)
+HEROES = CAT.heroes_by_id
+HERO = CAT.hero_names_by_id
+ITEMS = CAT.items_by_id
+BY_CLASS = CAT.items_by_class
+COMP = CAT.components_by_id
 SHOP_NAME_TO_ID = {i["name"]: iid for iid, i in ITEMS.items() if i["type"] == "upgrade"}
 START_SOULS = 600      # economy_and_slots.md: thresholds count souls earned after the 600 starting souls
 

@@ -10,8 +10,10 @@ UA = "deadlock-ontology-hobby/0.1"
 ITEM_FIELDS = [("shop", "shop_image"), ("image", "image")]
 HERO_FIELDS = [("sm", "icon_image_small"), ("vert", "top_bar_vertical_image"), ("card", "icon_hero_card")]
 
-items_json = json.load(open(P("data", "api_assets", "items.json"), encoding="utf-8"))
-heroes_json = json.load(open(P("data", "api_assets", "heroes.json"), encoding="utf-8"))
+sys.path.insert(0, ROOT)
+from game import catalog  # noqa: E402
+items_json = catalog.get().api_items
+heroes_json = catalog.get().api_heroes
 
 # hosts allowed = hosts that appear in the two json files' image fields
 allowed = set()

@@ -43,6 +43,7 @@ for _p in (PROJECT, os.path.join(PROJECT, "live")):
 import coach_live as LV                 # noqa: E402  (prompt pieces, hero block, API call, prices)
 from coach import loop as CL            # noqa: E402
 from coach import tools as CT           # noqa: E402
+from game import catalog                # noqa: E402
 
 API = "https://api.deadlock-api.com"
 UA = "deadlock-ontology-hobby/0.1"
@@ -100,8 +101,7 @@ def fetch_match(mid, path, steam=False):
 
 
 def load_assets():
-    with open(rel("data/api_assets/heroes.json"), encoding="utf-8") as f:
-        return {int(h["id"]): h["name"] for h in json.load(f)}
+    return catalog.get().hero_names_by_id
 
 
 def roster(match, hero):
@@ -222,10 +222,9 @@ def custom_stat(match, name):
 def match_scope(match, hero=None):
     """(hero names in the match, every hero name, shop items the focus hero bought, shop items the other team
     bought; without a hero: none, everyone's)."""
-    with open(rel("data/api_assets/heroes.json"), encoding="utf-8") as f:
-        allh = {h["name"] for h in json.load(f)}
-    with open(rel("data/api_assets/items.json"), encoding="utf-8") as f:
-        items = {int(i["id"]): i["name"] for i in json.load(f) if i.get("type") == "upgrade"}
+    cat = catalog.get()
+    allh = {h["name"] for h in cat.api_heroes}
+    items = {int(i["id"]): i["name"] for i in cat.api_items if i.get("type") == "upgrade"}
     names = load_assets()
     M = match["match_info"]
     heroes = {names.get(p["hero_id"], "") for p in M["players"]}

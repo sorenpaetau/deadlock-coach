@@ -4,11 +4,15 @@ from collections import Counter
 import json
 from pathlib import Path
 import re
+import sys
 
 if __package__:
     from . import ability_effects, item_effects, audit, upgrade_ops
 else:
+    # run by path (test_interactions.py does): the repo root, for the game package
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     import ability_effects, item_effects, audit, upgrade_ops
+from game import catalog  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "data/deadlock-data/data"
@@ -692,7 +696,7 @@ def check_units(rows, loc):
 
 def build(data):
     def load(name):
-        return json.loads((data / (name + ".json")).read_text(encoding="utf-8"))
+        return catalog.read_game_json(data, name + ".json", cache=False)
 
     heroes, abilities, cards, items, shop_cards, loc = map(load, [
         "json/hero-data", "json/ability-data", "json/ability-cards",
@@ -947,7 +951,7 @@ def main():
     args = parser.parse_args()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    version = re.search(r"ClientVersion=(\d+)", (args.data / "version.txt").read_text()).group(1)
+    version = catalog.Catalog(args.data).version
     entities, relations, rules, mentions = build(args.data)
     for name, rows in [("entities", entities), ("relations", relations), ("rules", rules)]:
         (out / (name + ".json")).write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n",
