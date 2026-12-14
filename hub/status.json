@@ -1,17 +1,22 @@
 {
-  "updated": "2026-12-13 late evening",
-  "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
-  "running": [],
+  "updated": "2026-12-14 02:40",
+  "note": "Focus: buy suggestions at the shop, from the loaded build in its order, enemy purchases and the state of the game. No model is connected; subagents play the coach on saved shop moments.",
+  "running": [
+    "Regenerating the buy requests for the three matches captured on 2026-12-13/14 (Venator, Seven, Bebop)",
+    "Next in line: fresh coaches rerun the Venator moments and test the Seven and Bebop moments"
+  ],
   "next": [
-    "Coach test on a match and hero the context has never been tuned on (all tests so far are two Celeste matches)",
-    "Reader at other resolutions (only 3440x1440 works today)",
-    "A proper post-match section in playbook/situations.md (the review currently reuses the live block with phrase swaps)",
-    "Fetch sources for states with no sourced principle"
+    "Fetch and score the Seven and Bebop match records (deadlock-api allows 3 new lookups an hour)",
+    "Killer of a death that was never opened with Tab: needs a frame captured while dead",
+    "Silence against a channel already under way: not established, wiki or sandbox",
+    "Reader at other screen resolutions (works at 3440x1440 only)",
+    "A post-match opinion section in the playbook (review is on the back burner)"
   ],
   "needs_you": [
-    "Read the two test reviews in data/reviews/ (..._review_test2.md) and say where they are wrong",
-    "Sandbox tests still open: timers.md section 5 (debuff resist stacking, upgrade spirit scaling, unmarked durations) and formulas.md S8, S10, S12-S15; S1 and S5 are settled by match records",
-    "A licence for the repo"
+    "Decide: let capture save a frame when you die, without a key press",
+    "Say which Venator buys you were unsure about or regretted (match of 2026-12-13, about 23:30)",
+    "Decide: connect a real model so suggestions appear while you play",
+    "Repo name: a commercial Overwolf app is already called Deadlock Coach; rename before posting to the subreddit"
   ],
   "open_questions": [
     {
@@ -36,17 +41,20 @@
     }
   ],
   "settled_today": [
+    "Buy moment: the shop frame now reaches the coach (build in order, owned marks, souls, slots, ability levels, alive or dead, death panels, enemy items with ages, soul gap)",
+    "Reader works out which hero you are from the screen and splits several matches in one capture",
+    "Reader scored on an unseen match (Venator): 15 confident wrong item reads from one cause, fixed",
+    "Soul gap: two reads a test called wrong were right (objective bounties arrive in lumps); a plausibility rule was added anyway",
+    "Calculator: abilities that scale with weapon damage or melee; items that deny (silence, stun, damage cut) get a line saying what they deny against the named enemy",
+    "Damage tally across every death panel read; items that share a component are marked",
+    "Opinion block is out of the buy request by default; the opinion tool stays",
+    "Buy request size: about 180k characters down to 49-72k",
+    "Research on existing MOBA coaching tools: logs/2026-12-13_moba_tools_research.md",
     "Round 4: fight timeline for the whole match, teammates purchase times, non-hero damage, enemy shred in the calculator, immunity not ranked on effective health, review request about 15% smaller",
     "Calculator checked against measured stats in 3 match records; weapon damage adds, spending bonus is a step, and three more rules settled from the record",
     "Coach tests by subagent (no API key needed): three runs on two matches, each ending in a context-gap list that drove the fixes below",
     "Match facts: team picture over time, the minute before each death with positions, kill matrix, unspent souls, aimed vs prevented damage, builds as tool arguments; position tracks aligned and checked",
     "Tools: answers to damage as well as debuffs, distance conditions, conditional resist stated, melee in effective health, enemy builds into the numbers, compact output",
-    "Screen reader: same-game memory on disk, covered and dimmed cells known, K/D/A and names fixed; scored against two match records with no confident wrong read",
-    "Ontology: upgrade tiers, spirit scaling, which timers items change, ability_numbers(); then fixed against Codex audit (all 24 of its tests pass)",
-    "Calculator: every item line modelled or named, assumptions printed, abilities respond to the build",
-    "How modifiers combine: mostly settled from the wiki (wiki_lookups.md section 13)",
-    "Opinion layer: audited, source counts split into named creators and Reddit, live summary rebuilt, coach brief shortened",
-    "Match-data tools: audited and fixed (data_tools/REDTEAM.md)",
-    "Coach is trusted like a smart person: short brief, labelled information, no claim checker (AGENTS.md)"
+    "Screen reader: same-game memory on disk, covered and dimmed cells known, K/D/A and names fixed; scored against two match records with no confident wrong read"
   ]
 }
