@@ -23,7 +23,8 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 116 | |
 
 Growth per boon (level-up) [file]: +0.25 bullet damage, +67 health, +1.1 spirit power; burst DPS +1.11, sustained DPS +0.63 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): RoundsPerSecond +0.008 per SP, FireRate +0.21 per SP, DPS +0.13872 per SP, SustainedDPS +0.050727 per SP
+Spirit power also feeds the gun [file] (`SpiritScaling`): RoundsPerSecond +0.008 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): FireRate +0.21 per SP, DPS +0.13872 per SP, SustainedDPS +0.050727 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -102,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +6.0 (+1.2%) | +108.7 (+10.6%) | +50.3 (+10.0%) | +0.0 (+0.0%) |
 | late | +6.8 (+1.1%) | +108.7 (+9.1%) | +59.6 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 67%, 3 abilities with counted damage).
 
@@ -185,7 +186,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 108.7 to the mid rotation (+10.6%; rule: >= 5%)
 - spirit power (gun): +10 SP adds 6.0 to 10 s of gun fire at mid (SpiritScaling in hero-data)
 - ability duration: Last Stand lasts 6 s (rule: duration >= 6 s)
-- high base health: 765 HP, 12th of 45 (rule: top third)
+- high base health: level 1, no items, 765 HP, 12th of 45 (rule: top third); health per boon +67, 2nd of 45; at 30 boons, no items, 2,775 HP, 2nd of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

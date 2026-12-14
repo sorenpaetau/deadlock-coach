@@ -57,7 +57,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Crackshot
 - What it does [text]: Headshots deal bonus Damage and applies a Fading Move Speed penalty. This effect can only occur when off cooldown. Cooldown is reduced by 50% on NPC hits. Crackshot ignores range damage fall-off and does not apply to objectives.
-- Base damage [file]: Damage 55 (+0.9 x SP) (card prop not typed as damage)
+- Base damage [file]: Damage 55 bullet (+0.9 x SP); Damage 55 (+0.9 x SP) (card prop not typed as damage)
 - Numbers [file]: cooldown 20 s; range: none on the card
 - Spirit scaling [file]: Damage +0.9 x SP
 - Other card stats [file]: Fading Move Speed 40%; Debuff Duration 2s
@@ -88,7 +88,8 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Powder Keg (cd 18 s): Impact Damage 49.2 (40 + 0.525 x SP) + Damage Per Second 16.4/s x 3 s (card stat Burn Duration 3 s) = **98**
 - [2] Bounce Pad (cd 31 s): Stomp Damage 66.5 (60 + 0.372 x SP) = **67**
-- [3] Crackshot (cd 20 s): Damage 120.3 (104.5 + 0.9 x SP) [card prop not typed as damage; calculator skips it, added here] = **120**
+- [3] Crackshot (cd 20 s): Damage 120.3 bullet (104.5 + 0.9 x SP) = **120**
+  - not counted: Damage 120.3: a second hit row; only the largest hit is counted (can't tell if both land)
 - [4] Spirit Lasso (cd 130 s): Damage 176.4 (160 + 0.93 x SP) = **176**
 - Gun: 44.7 sustained DPS x 10 s = **447**
 
@@ -100,9 +101,10 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +32.5 (+7.0%) | +44.7 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +37.5 (+6.2%) | +62.7 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
+Caution, not counted in full: Crackshot (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -129,6 +131,7 @@ On enemies:
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **bullet damage** · Crackshot (slot 3): 55 (+0.9/SP) bullet damage, base, T2 104.5 bullet damage [file ability-cards.json#hero_astro.3.Info1]
 - **bullet resist shred** · Crackshot (slot 3): 6%, 5s, T2, headshot [text english.json#ability_crackshot_t2_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -174,9 +177,11 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 32.5 to the mid rotation (+7.0%; rule: >= 5%)
 - ability duration: Bounce Pad lasts 22 s (rule: duration >= 6 s)
 - charges: Powder Keg has 2 charge(s), +charges at T2 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 740 HP, 16th of 45 (middle third); health per boon +45, 19th of 45; at 30 boons, no items, 2,090 HP, 20th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
+- Crackshot: Damage 120.3: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

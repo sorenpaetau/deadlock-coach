@@ -23,7 +23,7 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 125 | |
 
 Growth per boon (level-up) [file]: +0.27 bullet damage, +45 health, +1.1 spirit power; burst DPS +2.14, sustained DPS +1.28 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): TechResist +0.12178 per SP, BulletResist +0.12178 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): spirit resist % +0.12178 per SP, bullet resist % +0.12178 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -38,20 +38,20 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Consecrating Grenade
 - What it does [text]: Fire a grenade that bounces before exploding, dealing Weapon Damage and setting enemies on fire. Burning targets deal Pure Damage to enemies in the area and suffer from reduced healing.
-- Base damage [file]: Damage (weapon-scaled); Damage Per Second (weapon-scaled)
+- Base damage [file]: Damage 35 bullet (+1 x bonus weapon damage %); Damage Per Second 10/s pure (+1 x bonus weapon damage %) [On Hit]
 - Numbers [file]: cooldown 25 s; range Radius 4.5 m, Burn Radius 4.5 m
 - Spirit scaling [file]: none on the card
-- Other card stats [file]: Damage 35; Incoming Healing -30%; Damage Per Second 10; Burn Duration 3.5s
+- Other card stats [file]: Incoming Healing -30%; Burn Duration 3.5s
 - T1: file: AbilityCooldown -5 -> 20 [file]
 - T2: +1.5m Radius & +1s Burn Duration [text]; file: Radius +1.5 -> 6, BurnRadius +1.5 -> 6, BurnDuration +1 -> 4.5 [file]
 - T3: -20% Incoming Healing and allow Charges [text]; file: HealAmpReceivePenaltyPercent -20 -> -50, HealAmpRegenPenaltyPercent -20, AbilityCharges +1 [file]
 
 ### Ability 2: Gutshot
 - What it does [text]: Fire a blast with your shotgun, dealing Weapon Damage and pushing enemies back. Enemies near a wall receive Stun and take Bullet Damage.
-- Base damage [file]: Damage (weapon-scaled); Bonus Damage (weapon-scaled)
+- Base damage [file]: Damage 60 bullet (+0.7 x bonus weapon damage %); Bonus Damage 30 bullet (+0.8 x bonus weapon damage %) [On Wall Hit]
 - Numbers [file]: cooldown 20 s; range Cast Range 10 m, Wall Stun Range 7 m
 - Spirit scaling [file]: none on the card
-- Other card stats [file]: Damage 60; Bonus Damage 30; Stun Duration 0.6s
+- Other card stats [file]: Stun Duration 0.6s
 - T1: file: Damage +25 -> 85 [file]
 - T2: -10s Ability Cooldown and +0.4s Stun Duration [text]; file: AbilityCooldown -10 -> 10, StunDuration +0.4 -> 1 [file]
 - T3: On Wall Stun: Your next heavy melee is blessed [text]; file: BuffDuration +5 [file]
@@ -68,10 +68,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ultimate: Ira Domini
 - What it does [text]: Load your crossbow with 3 stakes, dealing massively increased Weapon Damage. The final stake is blessed, dealing bonus Pure Damage and executing low-health enemies.
-- Base damage [file]: Bonus Damage 95 [While Blessed]; Damage (weapon-scaled); Bonus Damage (weapon-scaled)
+- Base damage [file]: Damage 120 bullet (+1.5 x bonus weapon damage %); Bonus Damage 95 (+1 x bonus weapon damage %) [While Blessed]
 - Numbers [file]: cooldown 160 s; range: none on the card; duration 15 s
 - Spirit scaling [file]: none on the card
-- Other card stats [file]: Damage 120; Execute Threshold 8%
+- Other card stats [file]: Execute Threshold 8%
 - T1: While Active: Gain 1.2 m/s Move Speed [text]; file: BonusMoveSpeed +1.2 [file]
 - T2: -15s Ability Cooldown and +65 Bonus Damage [text]; file: BonusDamage +65 -> 160, AbilityCooldown -15 -> 145 [file]
 - T3: All Stakes are Blessed [text]; file: AllStakesBlessed +1 [file]
@@ -82,42 +82,38 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 469 | 97 | 17% | 97 | 17% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 584 | 119 | 17% | 119 | 17% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 764 | 153 | 17% | 153 | 17% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 469 | 411 | 47% | 291 | 38% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 584 | 617 | 51% | 399 | 41% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 764 | 802 | 51% | 534 | 41% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Consecrating Grenade (cd 20 s): 0 counted
-  - not counted: Damage: scales with weapon damage, calculator does not model it
-  - not counted: Damage Per Second: scales with weapon damage, calculator does not model it
-- [2] Gutshot (cd 10 s): 0 counted
-  - not counted: Damage: scales with weapon damage, calculator does not model it
-  - not counted: Bonus Damage: scales with weapon damage, calculator does not model it
+- [1] Consecrating Grenade (cd 20 s): Damage 35 bullet (35 + 1 x bonus weapon damage %) + Damage Per Second 35.6/s x 4.5 s (card stat Burn Duration 4.5 s) = **195**
+- [2] Gutshot (cd 10 s): Damage 85 bullet (85 + 0.7 x bonus weapon damage %) = **85**
+  - not counted: Bonus Damage 30: a second hit row; only the largest hit is counted (can't tell if both land)
 - [3] Hex-Lined Snap Trap (cd 17 s): Damage 118.7 (80 + 2.2 x SP) = **119**
-- [4] Ira Domini (cd 145 s): 0 counted
-  - not counted: Damage: scales with weapon damage, calculator does not model it
-  - not counted: Bonus Damage: scales with weapon damage, calculator does not model it
-  - not counted: Bonus Damage: also scales with weapon_damage, not applied
+- [4] Ira Domini (cd 145 s): Bonus Damage 217.6 (217.6 + 1 x bonus weapon damage %) = **218**
+  - not counted: Damage 120: a second hit row; only the largest hit is counted (can't tell if both land)
 - Gun: 58.4 sustained DPS x 10 s = **584**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +22 (+22.7%) | +46.9 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +22 (+18.5%) | +58.4 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +22 (+14.4%) | +76.4 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +22 (+5.3%) | +46.9 (+10.0%) | +66.8 (+16.2%) |
+| mid | +0.0 (+0.0%) | +22 (+3.6%) | +58.4 (+10.0%) | +72 (+11.7%) |
+| late | +0.0 (+0.0%) | +22 (+2.7%) | +76.4 (+10.0%) | +72 (+9.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 17%, 1 abilities with counted damage).
-Caution, not counted in full: Consecrating Grenade, Gutshot, Ira Domini (reasons listed above). The rotation and gun totals are a floor.
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
+Caution, not counted in full: Gutshot, Ira Domini (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **bullet damage** · Consecrating Grenade (slot 1): 35 bullet damage, base [file ability-cards.json#hero_priest.1.Info1]
 - **healing reduction** · Consecrating Grenade (slot 1): 30%, 3.5s, base, T2 4.5s, T3 50%, burning target [text english.json#ability_priest_flashbang_desc +4]
   - confirmed · Leech reduces (innate) — enemy-applied only
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -128,6 +124,8 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **periodic damage** · Consecrating Grenade (slot 1): 10 pure DPS, duration: per second while exposed, base, enemies near burning target [text english.json#ability_priest_flashbang_desc +1]
   - no shop answer
+- **bullet damage** · Gutshot (slot 2): 60 bullet damage, base, T1 85 bullet damage [file ability-cards.json#hero_priest.2.Info1]
+- **bullet damage** · Gutshot (slot 2): 30 bullet damage, base, Bonus Damage [file ability-cards.json#hero_priest.2.Info1]
 - **knockback** · Gutshot (slot 2): base [text english.json#ability_priest_knockback_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -159,6 +157,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage** · Hex-Lined Snap Trap (slot 3): 80 (+2.2/SP) spirit damage, base [file ability-cards.json#hero_priest.3.Info1]
+- **bullet damage** · Ira Domini (ultimate): 120 bullet damage, base [file ability-cards.json#hero_priest.4.Info1]
 - **execute** · Ira Domini (ultimate): 8% health, base, the final, blessed stake executes heroes below this health share; T3 blesses every stake [text english.json#ability_priest_weaponswap_desc +1]
   - no shop answer
 - **spirit damage** · Ira Domini (ultimate): 95 spirit damage, base, T2 160 spirit damage, Bonus Damage [file ability-cards.json#hero_priest.4.Info1]
@@ -173,22 +172,16 @@ Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 
 Each line: the lean, the rule (see README), and the number that triggered it.
 
-- spirit power: +10 SP adds 22 to the mid rotation (+18.5%; rule: >= 5%)
-- weapon damage: gun is 83% of the mid damage profile; +10% weapon damage adds 58.4 per 10 s (rule: gun share >= 50%)
+- range (ability): Gutshot cast range is 10 m (rule: damaging ability with cast range <= 12 m)
 - ability duration: Ira Domini lasts 15 s (rule: duration >= 6 s)
 - charges: Consecrating Grenade has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
 - charges: Hex-Lined Snap Trap has 2 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
-- high base health: 775 HP, 10th of 45 (rule: top third)
+- high base health: level 1, no items, 775 HP, 10th of 45 (rule: top third); health per boon +45, 19th of 45; at 30 boons, no items, 2,125 HP, 17th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
-- Consecrating Grenade: Damage: scales with weapon damage, calculator does not model it
-- Consecrating Grenade: Damage Per Second: scales with weapon damage, calculator does not model it
-- Gutshot: Damage: scales with weapon damage, calculator does not model it
-- Gutshot: Bonus Damage: scales with weapon damage, calculator does not model it
-- Ira Domini: Damage: scales with weapon damage, calculator does not model it
-- Ira Domini: Bonus Damage: scales with weapon damage, calculator does not model it
-- Ira Domini: Bonus Damage: also scales with weapon_damage, not applied
+- Gutshot: Bonus Damage 30: a second hit row; only the largest hit is counted (can't tell if both land)
+- Ira Domini: Damage 120: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ira Domini: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +140.2 (+10.3%) | +58.4 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +140.2 (+9.5%) | +75.6 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 70%, 4 abilities with counted damage).
 
@@ -196,7 +196,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 140.2 to the mid rotation (+10.3%; rule: >= 5%)
 - staying uninterrupted: Burrow channels 5 s (rule: channel >= 2 s)
 - staying uninterrupted: Combo channels 2.4 s (rule: channel >= 2 s)
-- high base health: 880 HP, 1st of 45 (rule: top third)
+- high base health: level 1, no items, 880 HP, 1st of 45 (rule: top third); health per boon +68, 1st of 45; at 30 boons, no items, 2,920 HP, 1st of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

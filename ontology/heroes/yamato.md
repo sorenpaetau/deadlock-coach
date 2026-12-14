@@ -23,7 +23,8 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 55, heavy 128 | |
 
 Growth per boon (level-up) [file]: +0.162 bullet damage, +47 health, +1.1 spirit power; burst DPS +1.93, sustained DPS +1.30 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): ClipSize +0.15 per SP, SustainedDPS +0.17915 per SP
+Spirit power also feeds the gun [file] (`SpiritScaling`): ClipSize +0.15 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): SustainedDPS +0.17915 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -48,7 +49,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 2: Flying Slash
 - What it does [text]: Throw a grappling hook to reel yourself towards an enemy, dealingMelee Damage and slowing the target when you arrive.
-- Base damage [file]: none on the card
+- Base damage [file]: Damage 0.0 melee (+1.2 x light melee)
 - Numbers [file]: cooldown 36 s; range Cast Range 23 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Move Speed 40%; Slow Duration 2.5s
@@ -82,14 +83,13 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 547 | 218 | 28% | 218 | 28% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 696 | 241 | 26% | 241 | 26% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 921 | 464 | 34% | 464 | 34% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 547 | 297 | 35% | 297 | 35% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 696 | 337 | 33% | 337 | 33% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 921 | 587 | 39% | 587 | 39% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Power Slash (cd 8 s): Full Charge Damage 179.5 (145 + 1.96 x SP) = **179**
-- [2] Flying Slash (cd 18 s): 0 counted
-  - not counted: no damage number on the card
+- [2] Flying Slash (cd 18 s): Damage 96.3 melee (0.0 + 1.2 x light melee) = **96**
 - [3] Crimson Slash (cd 16 s): Damage 61.5 (55 + 0.37 x SP) = **62**
 - [4] Shadow Transformation (cd 130 s): 0 counted
   - not counted: no damage number on the card
@@ -99,13 +99,13 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +23.5 (+4.3%) | +23.3 (+10.7%) | +54.7 (+10.0%) | +0.0 (+0.0%) |
-| mid | +12.4 (+1.8%) | +23.3 (+9.7%) | +69.6 (+10.0%) | +0.0 (+0.0%) |
-| late | +13.2 (+1.4%) | +34.6 (+7.5%) | +92.1 (+10.0%) | +0.0 (+0.0%) |
+| start | +23.5 (+4.3%) | +23.3 (+7.8%) | +54.7 (+10.0%) | +0.0 (+0.0%) |
+| mid | +12.4 (+1.8%) | +23.3 (+6.9%) | +69.6 (+10.0%) | +0.0 (+0.0%) |
+| late | +13.2 (+1.4%) | +34.6 (+5.9%) | +92.1 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 33%, 3 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -124,6 +124,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage** · Power Slash (slot 1): 145 (+1.96/SP) spirit damage, base, T3 295 spirit damage, Full Charge Damage [file ability-cards.json#hero_yamato.1.Info1]
+- **melee damage** · Flying Slash (slot 2): 0 melee damage, base [file ability-cards.json#hero_yamato.2.Info1]
 - **slow** · Flying Slash (slot 2): 40%, 2.5s, base, on arrival [text english.json#citadel_ability_flying_strike_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -186,10 +187,11 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - on-hit / build-up effects: 11.9 hits per second (rule: >= 8)
 - per-shot damage (headshots): 27.6 damage per shot (rule: >= 15)
 - close range: 5 pellet(s) per shot, full damage only to 20 m (rule: pellets > 1 or falloff starts <= 15 m)
-- spirit power: +10 SP adds 23.3 to the mid rotation (+9.7%; rule: >= 5%)
+- spirit power: +10 SP adds 23.3 to the mid rotation (+6.9%; rule: >= 5%)
 - spirit power (gun): +10 SP adds 12.4 to 10 s of gun fire at mid (SpiritScaling in hero-data)
-- weapon damage: gun is 74% of the mid damage profile; +10% weapon damage adds 69.6 per 10 s (rule: gun share >= 50%)
+- weapon damage: gun is 67% of the mid damage profile; +10% weapon damage adds 69.6 per 10 s (rule: gun share >= 50%)
 - charges: Flying Slash has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +47, 14th of 45; at 30 boons, no items, 2,105 HP, 18th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

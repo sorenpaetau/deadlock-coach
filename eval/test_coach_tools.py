@@ -463,6 +463,89 @@ class SheetToolAgreementTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+class CalculatorRound6Tests(unittest.TestCase):
+    """Match 3 (Venator, 2026-12-14): the calculator's low end, threshold items against the enemy's real hits,
+    slots, weapon-scaled ability damage."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(ROOT, "calc"))
+        import deadlock_calc as C
+        cls.C = C
+        cls.D = C.Data(C.DEFAULT_DATA)
+
+    def test_low_end_never_above_headline(self):
+        """For every shop item bought onto a mid-game build, the worse-end gain never beats the headline gain
+        (Colossus printed 'low end +3,361' under a headline of +2,457)."""
+        C, D = self.C, self.D
+        hk = D.find_hero("Venator")
+        items = [D.find_item(n) for n in ("Titanic Magazine", "Headshot Booster", "Extra Charge", "Battle Vest")]
+        boons, tiers = D.boons_from_souls(22500), (3, 2, 2, 1)
+        kw = {}
+        base = C.compute(D, hk, items, boons, tiers, **kw)
+        bad, checked = [], 0
+        for ck, it in D.shop.items():
+            res = C._candidate(D, items, it["Name"])[1]
+            if isinstance(res, str):
+                continue
+            an = C.analyze_candidate(D, hk, items, boons, tiers, kw, base, ck, res)
+            for n, lo in an["low"].items():
+                g = an["gains"].get(n, 0)
+                checked += 1
+                if (g >= 0 and lo > g + 1e-6) or (g < 0 and lo < g - 1e-6):
+                    bad.append((it["Name"], n, round(g), round(lo)))
+        self.assertGreater(checked, 100)
+        self.assertEqual(bad, [])
+
+    def test_weapon_scaled_grenade(self):
+        """Venator's grenade scales with bonus weapon damage: 35 + 1 x bonus weapon damage %."""
+        C, D = self.C, self.D
+        hk = D.find_hero("Venator")
+        R = C.compute(D, hk, [D.find_item("Titanic Magazine")], 0, (0, 0, 0, 0), no_invest=True)
+        g = next(a for a in R["abilities"] if a["slot"] == "1")
+        row = next(d for d in g["damage"] if d["key"] == "Damage")
+        self.assertEqual(row["dtype"], "bullet")
+        wp = R["weapon_pct"]
+        self.assertAlmostEqual(row["value"], 35 + wp, places=3)
+        self.assertGreater(wp, 0)
+
+    def test_spellbreaker_reads_enemy_hits(self):
+        out = CT.run_tool("calculator", {"hero": "Venator", "level": 27, "items": ["Titanic Magazine"],
+                                         "ability_tiers": [3, 2, 2, 1], "target_hero": "Seven",
+                                         "target_tiers": [0, 0, 0, 3], "candidates": ["Spellbreaker"], "brief": True})["content"]
+        self.assertIn("Seven", out.split("Spellbreaker", 1)[1])
+        self.assertNotIn("enemy_spirit_hit=300", out)
+        out = CT.run_tool("calculator", {"hero": "Venator", "level": 27, "items": ["Titanic Magazine"],
+                                         "candidates": ["Spellbreaker"], "brief": True, "ability_tiers": [1, 1, 1, 0]})["content"]
+        self.assertIn("DEFAULT", out)
+
+    def test_channel_line(self):
+        out = CT.run_tool("what_answers", {"hero": "Seven", "ability_tiers": [0, 0, 0, 3], "budget": 6400})["content"]
+        line = next(l for l in out.splitlines() if l.startswith("CHANNEL Storm Cloud"))
+        self.assertIn("14 s at T3", line)
+        self.assertIn("line of sight", line)
+        self.assertIn("Cursed Relic", line)
+        self.assertIn("Silence Wave does not", line)
+
+    def test_health_rank_says_what_it_ranks(self):
+        text = CT._read(os.path.join(ROOT, "ontology", "heroes", "venator.md"))
+        line = next(l for l in text.splitlines() if "base health" in l and "of 45" in l and "level 1" in l)
+        self.assertIn("health per boon", line)
+        self.assertIn("at 30 boons", line)
+
+    def test_free_slots(self):
+        args = {"hero": "Venator", "level": 27, "items": ["Titanic Magazine", "Extra Health"],
+                "ability_tiers": [3, 2, 2, 1], "candidates": ["Colossus", "Silencer"], "brief": True, "free_slots": 0}
+        out = CT.run_tool("calculator", args)["content"]
+        col = next(l for l in out.splitlines() if l.startswith("- Colossus"))
+        sil = next(l for l in out.splitlines() if l.startswith("- Silencer"))
+        self.assertIn("takes its component's slot", col)
+        self.assertIn("NO FREE SLOT", sil)
+        out = CT.run_tool("calculator", dict(args, sell="Titanic Magazine"))["content"]
+        sil = next(l for l in out.splitlines() if l.startswith("- Silencer"))
+        self.assertIn("net of selling Titanic Magazine", sil)
+
+
 class RecordCheckTests(unittest.TestCase):
     """The calculator's stat panel against the three local match records (calc/record_check.py)."""
 

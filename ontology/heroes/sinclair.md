@@ -23,7 +23,7 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 116 | |
 
 Growth per boon (level-up) [file]: +0.578 bullet damage, +40 health, +1.3 spirit power; burst DPS +1.57, sustained DPS +1.10 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): MaxMoveSpeed +0.0138 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): MaxMoveSpeed +0.0138 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +22.2 (+12.3%) | +50.4 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +22.2 (+6.2%) | +65.9 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
 Caution, not counted in full: Vexing Bolt (reasons listed above). The rotation and gun totals are a floor.
@@ -158,6 +158,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 22.2 to the mid rotation (+12.3%; rule: >= 5%)
 - weapon damage: gun is 74% of the mid damage profile; +10% weapon damage adds 50.4 per 10 s (rule: gun share >= 50%)
 - ability duration: Spectral Assistant lasts 6 s (rule: duration >= 6 s)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +40, 28th of 45; at 30 boons, no items, 1,895 HP, 29th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

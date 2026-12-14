@@ -356,7 +356,7 @@ class InteractionTests(unittest.TestCase):
         json.dumps(hero)
         self.assertTrue(all({"fact", "fact_n", "ability_id", "group"} <= set(r) for r in hero))
         text = query.answers_for_hero("Seven").split("\nDamage the kit deals")[0]
-        heads = [ln for ln in text.splitlines()[1:] if not ln.startswith(" ")]
+        heads = [ln for ln in text.splitlines()[1:] if not ln.startswith((" ", "CHANNEL "))]
         self.assertEqual(len(heads), len({r["fact_n"] for r in hero}))
 
     # Gap 6: hero graphs hold their answers; node kinds, item slots, effect sides, rule tiers.
@@ -447,6 +447,40 @@ class InteractionTests(unittest.TestCase):
         self.assertIn("stun → enemy 0.9s [T3 2s]", card)
         self.assertIn("95 (+0.6/SP) spirit DPS", card)  # unit says spirit since 2026-12-13 (card type tech_damage)
 
+    # 2026-12-14 (match 3, Venator): weapon- and melee-scaled damage lines. Both sides apply + k x bonus weapon
+    # damage % and + k x melee damage; check they agree at a non-zero weapon bonus and melee value, every tier.
+    @unittest.skipUnless(build.DATA.is_dir(), "local game dump required for the calculator")
+    def test_weapon_and_melee_scaling_agree_with_calculator(self):
+        import importlib.util
+        path = build.HERE.parents[1] / "calc" / "deadlock_calc.py"
+        spec = importlib.util.spec_from_file_location("deadlock_calc_for_test2", path)
+        calc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(calc)
+        D = calc.Data(str(build.DATA))
+        mods = {c: [] for c in calc.CHANNELS_LIST}
+        mods["imbue"] = {}
+        mods["_ctx"] = {"weapon_pct": 37.0, "light_melee": 90.0, "heavy_melee": 210.0, "bullet_factor": 1.0}
+        compared, wrong = 0, []
+        for aid, e in query.entities.items():
+            if e["type"] != "ability":
+                continue
+            hkey, slot = e["src"].split("#")[1].split(".")[:2]
+            for tier in range(4):
+                c = calc.ability_numbers(D, hkey, slot, tier, 30, 0, mods, 10, 1.0, 0.0, set())
+                if not c or not any(r["scaled"] for r in c["damage"]):
+                    continue
+                ours = query.ability_numbers(aid, spirit=30, tier=tier, weapon_pct=37.0, light_melee=90.0,
+                                             heavy_melee=210.0)
+                damage = {r["key"]: r for r in c["damage"]}
+                for row in ours["effects"]:
+                    r = damage.get(row.get("field"))
+                    if r and r["scaled"] and row.get("magnitude", {}).get("value") is not None:
+                        compared += 1
+                        if abs(row["magnitude"]["value"] - r["value"]) > 0.01 * max(1.0, abs(r["value"])):
+                            wrong.append((aid, tier, row["field"], row["magnitude"]["value"], round(r["value"], 3)))
+        self.assertGreater(compared, 40)
+        self.assertEqual(wrong, [])
+
     # After the Codex audit (2026-12-13): the structured numbers and the calculator read the same card fields
     # and must give the same value for every ability, tier 0-3, at 0 / 22 / 80 Spirit Power, no items. Checks
     # damage rows (by card field), item-marked durations, and cooldowns. Upgrade operations (add, multiply, x0
@@ -471,7 +505,10 @@ class InteractionTests(unittest.TestCase):
                     c = calc.ability_numbers(D, hkey, slot, tier, sp, 0, mods, 10, 1.0, 0.0, set())
                     if not c:
                         continue
-                    ours = query.ability_numbers(aid, spirit=sp, tier=tier)
+                    h = D.heroes[hkey]   # melee-scaled lines: the hero's own melee at 0 boons, as the calculator
+                    ours = query.ability_numbers(aid, spirit=sp, tier=tier, weapon_pct=0.0,
+                                                 light_melee=h.get("LightMeleeDamage", 0) or 0,
+                                                 heavy_melee=h.get("HeavyMeleeDamage", 0) or 0)
                     # Every damage line the calculator counts is a damage relation too (2026-12-13: Ground
                     # Strike's Stomp Damage had none, so what_answers never saw Lash's spirit damage).
                     have = {row.get("field") for row in ours["effects"]}

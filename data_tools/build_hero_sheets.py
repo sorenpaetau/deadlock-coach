@@ -47,6 +47,8 @@ COUNT_RE = re.compile(r"Per(Bullet|Stack|Meter|Chain|Rocket|Bite|Projectile|Kill
 COUNT_TITLE_RE = re.compile(r"bullet hit|per ", re.I)
 
 # Section 5 rules. Each is (name, test description); the tests are in lean_rules() below.
+health_growth, health_late = {}, {}   # per hero: max health per boon, max health at 30 boons (filled in main)
+STAT_WORDS = {"TechResist": "spirit resist %", "BulletResist": "bullet resist %", "MaxHealth": "max health"}
 THIRD = 15                 # "top third" / "bottom third" of 45
 
 
@@ -255,7 +257,8 @@ def rotation(D, hk, R, tiers):
             rows.append(e)
             continue
         for w in a["weapon_scaled"]:
-            e["skipped"].append(f"{w}: scales with weapon damage, calculator does not model it")
+            e["skipped"].append(f"{w}: scales with base weapon damage [wiki: Weapon Damage], unit not in the files: "
+                                f"not modelled")
         hits, dots = [], []
         for d in dmg:
             title = prop_title(card, d["key"])
@@ -280,7 +283,12 @@ def rotation(D, hk, R, tiers):
         if hits:
             h = max(hits, key=lambda d: d["value"])
             ut = " [card prop not typed as damage; calculator skips it, added here]" if h.get("untyped") else ""
-            e["parts"].append((f"{h['name']} {fmt(h['value'])} ({fmt(h['base'])} + {g(h['k'])} x SP){ut}",
+            sc = h.get("scaled") or {}
+            terms = ([f"{g(h['k'])} x SP"] if h.get("k") or not sc else []) + \
+                [f"{g(k)} x bonus weapon damage %" for t_, k in sc.items() if t_ in dc.WEAPON_SCALES] + \
+                [f"{g(k)} x {'light' if t_ == 'melee' else 'heavy'} melee" for t_, k in sc.items() if t_ in dc.MELEE_SCALES]
+            kind = f" {h['dtype']}" if h.get("dtype") not in (None, "spirit") else ""
+            e["parts"].append((f"{h['name']} {fmt(h['value'])}{kind} ({fmt(h['base'])} + {' + '.join(terms)}){ut}",
                                h["value"]))
             for d in hits:
                 if d is not h:
@@ -480,14 +488,20 @@ def ability_block(D, hk, slot, card, base_R):
     a = next(x for x in base_R["abilities"] if x["slot"] == slot)
     for d in a["damage"]:
         t = prop_title(card, d["key"])
+        sc = d.get("scaled") or {}
         nums.append(f"{d['name']} {fmt(d['base'])}" + (f"/s" if d["per_second"] else "")
-                    + (f" (+{g(d['k'])} x SP)" if d["k"] else "") + (f" [{t.strip(':')}]" if t else ""))
+                    + (f" {d['dtype']}" if d.get("dtype") and d["dtype"] != "spirit" else "")
+                    + (f" (+{g(d['k'])} x SP)" if d["k"] else "")
+                    + "".join(f" (+{g(k)} x bonus weapon damage %)" for t_, k in sc.items() if t_ in dc.WEAPON_SCALES)
+                    + "".join(f" (+{g(k)} x {'light' if t_ == 'melee' else 'heavy'} melee)" for t_, k in sc.items()
+                              if t_ in dc.MELEE_SCALES)
+                    + (f" [{t.strip(':')}]" if t else ""))
     for d in untyped_damage(card, 0, 0):
         t = prop_title(card, d["key"])
         nums.append(f"{d['name']} {fmt(d['base'])}" + (f" (+{g(d['k'])} x SP)" if d["k"] else "")
                     + (f" [{t.strip(':')}]" if t else "") + " (card prop not typed as damage)")
     for w in a["weapon_scaled"]:
-        nums.append(f"{w} (weapon-scaled)")
+        nums.append(f"{w} (scales with base weapon damage: not modelled)")
     gb = gun_boosts(card)
     if gb:
         nums.append("boosts own gun: " + ", ".join(gb))
@@ -612,8 +626,9 @@ def damage_section(D, hk, pts, label, share, damaging):
         out.append(f"| {name} | {pc(p['gun_sp'], p['gun'])} | {pc(p['rot_sp'], p['rot'])} | "
                    f"{pc(p['gun_wp'], p['gun'])} | {pc(p['rot_wp'], p['rot'])} |")
     out.append("")
-    out.append("The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above "
-               "even where the tooltip says it scales.")
+    out.append("Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled "
+               "rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic "
+               "Carbine's base-weapon scaling is not modelled.")
     out.append("")
     rule = {"spirit": f"rotation share at mid >= {LABEL_SPIRIT*100:.0f}%",
             "gun": f"rotation share at mid <= {LABEL_GUN*100:.0f}%",
@@ -667,6 +682,8 @@ def main(argv=None):
     base = {hk: dc.compute(D, hk, [], 0) for hk in heroes}
     one = {hk: dc.compute(D, hk, [], 1) for hk in heroes}
     vals = {m[0]: {hk: base[hk][m[0]] for hk in heroes} for m in METRICS}
+    health_growth.update({hk: (D.heroes[hk].get("LevelScaling") or {}).get("MaxHealth", 0) or 0 for hk in heroes})
+    health_late.update({hk: dc.compute(D, hk, [], 30)["max_health"] for hk in heroes})
     for k, _, _ in HERO_METRICS:
         vals[k] = {hk: D.heroes[hk].get(k, 0) or 0 for hk in heroes}
     pts = {hk: [(n, profile_point(D, hk, s, t)) for n, s, t in MATCH_POINTS] for hk in heroes}
@@ -727,8 +744,14 @@ def main(argv=None):
                  f"+{g(ls.get('TechPower', 0))} spirit power; burst DPS +{fmt(R1['burst_dps'] - R0['burst_dps'], 2)}, "
                  f"sustained DPS +{fmt(R1['sustained_dps'] - R0['sustained_dps'], 2)} per boon (calculator).")
         if ss:
-            o.append("Spirit power also feeds the gun [file] (`SpiritScaling`): " +
-                     ", ".join(f"{k} +{g(v)} per SP" for k, v in ss.items()))
+            gunk = {k: v for k, v in ss.items() if k in ("BulletDamage", "RoundsPerSecond", "ClipSize")}
+            rest = {k: v for k, v in ss.items() if k not in gunk}
+            if gunk:
+                o.append("Spirit power also feeds the gun [file] (`SpiritScaling`): " +
+                         ", ".join(f"{k} +{g(v)} per SP" for k, v in gunk.items()))
+            if rest:
+                o.append("Spirit power also raises other hero stats [file] (`SpiritScaling`): " +
+                         ", ".join(f"{STAT_WORDS.get(k, k)} +{g(v)} per SP" for k, v in rest.items()))
         o.append("")
         o.append("| point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |")
         o.append("|---|---|---|---|---|---|---|---|")
@@ -930,10 +953,20 @@ def lean_rules(D, hk, h, R0, mid, ult_cd, nonult_cd, falloff, vals, cards, chan_
             out.append(f"staying uninterrupted: {c.get('ability')} channels {t} s (rule: channel >= 2 s)")
     # L12 health
     hr = rank_of(vals["max_health"], hk)
+    # what the rank is of, said in the line (2026-12-14: a build author's "low hp" read against "10th of 45" could
+    # not tell whether base, growth or late health was meant): base at level 1, growth per boon, and at 30 boons
+    growth = (f"; health per boon +{g(health_growth[hk])}, {ordinal(rank_of(health_growth, hk))} of 45; at 30 "
+              f"boons, no items, {fmt(health_late[hk], 0)} HP, {ordinal(rank_of(health_late, hk))} of 45 "
+              f"(health only: no resist, no items)")
     if hr > 45 - THIRD:
-        out.append(f"low base health: {fmt(R0['max_health'], 0)} HP, {ordinal(hr)} of 45 (rule: bottom third)")
+        out.append(f"low base health: level 1, no items, {fmt(R0['max_health'], 0)} HP, {ordinal(hr)} of 45 "
+                   f"(rule: bottom third){growth}")
     elif hr <= THIRD:
-        out.append(f"high base health: {fmt(R0['max_health'], 0)} HP, {ordinal(hr)} of 45 (rule: top third)")
+        out.append(f"high base health: level 1, no items, {fmt(R0['max_health'], 0)} HP, {ordinal(hr)} of 45 "
+                   f"(rule: top third){growth}")
+    else:
+        out.append(f"health: level 1, no items, {fmt(R0['max_health'], 0)} HP, {ordinal(hr)} of 45 (middle "
+                   f"third){growth}")
     # L13 lifesteal effectiveness quirks
     for k in ("HeroBulletLifestealEffectiveness", "HeroSpiritLifestealEffectiveness"):
         if h.get(k) not in (None, 1, 1.0):

@@ -39,10 +39,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Scrap Grenade
 - What it does [text]: Throw a grenade of scrap that detonates multiple times, dealing Bullet Damage and applying Slow. The grenade can be meleed to knock it away.
-- Base damage [file]: Detonation Damage (weapon-scaled)
+- Base damage [file]: Detonation Damage 60 bullet (+0.6 x bonus weapon damage %)
 - Numbers [file]: cooldown 26 s; range: none on the card
 - Spirit scaling [file]: Move Speed +0.08 x SP
-- Other card stats [file]: Detonation Damage 60; Move Speed 20%; Detonations 3; Detonation Radius 8m; Slow Duration 4s; Big Detonation Move Speed 40%; Slow Duration 4s
+- Other card stats [file]: Move Speed 20%; Detonations 3; Detonation Radius 8m; Slow Duration 4s; Big Detonation Move Speed 40%; Slow Duration 4s
 - T1: file: AbilityCooldown -8 -> 18 [file]
 - T2: file: DamagePerShrapnel +60 -> 120 [file]
 - T3: Add an additional final Bigger Detonation [text]; file: Detonations +1 -> 4, BigExplosionDamage , BigExplosionRadius , BigExplosionSlowPercent  (spirit scale +0.12) [file]
@@ -69,10 +69,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ultimate: Rule, Ratannia!
 - What it does [text]: Charge up and summon the banner of Ratannia, granting all nearby allies increased Move Speed, immunity from slows, and reduced incoming damage while near the banner.
-- Base damage [file]: Damage (weapon-scaled)
+- Base damage [file]: Damage 200 bullet (+1.2 x bonus weapon damage %) [Banner Slam]
 - Numbers [file]: cooldown 180 s; range: none on the card; duration 10 s
 - Spirit scaling [file]: none on the card
-- Other card stats [file]: Move Speed 5m; Damage Reduction 15%; Radius 20m; Damage 200; Move Speed 40%; Flag Duration 12s; Radius 20m
+- Other card stats [file]: Move Speed 5m; Damage Reduction 15%; Radius 20m; Move Speed 40%; Flag Duration 12s; Radius 20m
 - T1: +2m Move Speed -25s Cooldown [text]; file: BonusMoveSpeed +2 -> 7, AbilityCooldown -25 -> 155 [file]
 - T2: +5s Flag Duration +8m Radius [text]; file: FlagDuration +5 -> 17, Radius +8 -> 28 [file]
 - T3: +150 Damage and +10% Damage Reduction [text]; file: Damage +150 -> 350, AllyDamageReduction +10 -> 25 [file]
@@ -83,39 +83,39 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 446 | 0 | 0% | 0 | 0% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 534 | 0 | 0% | 0 | 0% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 671 | 0 | 0% | 0 | 0% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 446 | 260 | 37% | 60 | 12% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 534 | 320 | 37% | 120 | 18% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 671 | 475 | 41% | 275 | 29% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Scrap Grenade (cd 18 s): 0 counted
-  - not counted: Detonation Damage: scales with weapon damage, calculator does not model it
+- [1] Scrap Grenade (cd 18 s): Detonation Damage 120 bullet (120 + 0.6 x bonus weapon damage %) = **120**
 - [2] Rat Swarm (cd 24 s): 0 counted
   - not counted: Damage per Bite 9.4 (= 8 + 0.08 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [3] Royal Pestments (cd 14 s): 0 counted
   - not counted: no damage number on the card
-- [4] Rule, Ratannia! (cd 155 s): 0 counted
-  - not counted: Damage: scales with weapon damage, calculator does not model it
+- [4] Rule, Ratannia! (cd 155 s): Damage 200 bullet (200 + 1.2 x bonus weapon damage %) = **200**
 - Gun: 53.4 sustained DPS x 10 s = **534**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +0.0 | +44.6 (+10.0%) | +0.0 |
-| mid | +0.0 (+0.0%) | +0.0 | +53.4 (+10.0%) | +0.0 |
-| late | +0.0 (+0.0%) | +0.0 | +67.1 (+10.0%) | +0.0 |
+| start | +0.0 (+0.0%) | +0.0 (+0.0%) | +44.6 (+10.0%) | +18 (+6.9%) |
+| mid | +0.0 (+0.0%) | +0.0 (+0.0%) | +53.4 (+10.0%) | +18 (+5.6%) |
+| late | +0.0 (+0.0%) | +0.0 (+0.0%) | +67.1 (+10.0%) | +22 (+4.6%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 0%, 0 abilities with counted damage).
-Caution, not counted in full: Scrap Grenade, Rat Swarm, Rule, Ratannia! (reasons listed above). The rotation and gun totals are a floor.
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 37%, 2 abilities with counted damage).
+Caution, not counted in full: Rat Swarm (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **bullet damage** · Scrap Grenade (slot 1): 60 bullet damage, base, T2 120 bullet damage, Detonation Damage [file ability-cards.json#hero_ratking.1.Info1]
+- **bullet damage** · Scrap Grenade (slot 1): 275 bullet damage, T3, Big Detonation Damage [file ability-cards.json#hero_ratking.1.Info2]
 - **slow** · Scrap Grenade (slot 1): 40%, 4s, base, T3 40%, final detonation [text english.json#ability_ratking_scrap_grenade_big_explosion_desc +3]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -153,6 +153,7 @@ On enemies:
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **ability trigger** · Rule, Ratannia! (ultimate): base, rats from the banner slam hit enemies [text english.json#ability_ratking_standard_bearer_slam_desc]
+- **bullet damage** · Rule, Ratannia! (ultimate): 200 bullet damage, base, T3 350 bullet damage [file ability-cards.json#hero_ratking.4.Info2]
 - **knockup** · Rule, Ratannia! (ultimate): 1.2s (not extended by duration items), base, banner slam [text english.json#ability_ratking_standard_bearer_slam_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -187,20 +188,18 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - on-hit / build-up effects: 10 hits per second (rule: >= 8)
 - close range: 2 pellet(s) per shot, full damage only to 20 m (rule: pellets > 1 or falloff starts <= 15 m)
 - range (ability): Rat Swarm reaches 50 m (rule: cast range >= 30 m)
-- weapon damage: gun is 100% of the mid damage profile; +10% weapon damage adds 53.4 per 10 s (rule: gun share >= 50%)
+- weapon damage: gun is 63% of the mid damage profile; +10% weapon damage adds 53.4 per 10 s (rule: gun share >= 50%)
 - ability duration: Rat Swarm lasts 6 s (rule: duration >= 6 s)
 - ability duration: Royal Pestments lasts 6 s (rule: duration >= 6 s)
 - ability duration: Rule, Ratannia! lasts 10 s (rule: duration >= 6 s)
 - charges: Rat Swarm has 1 charge(s), +charges at T1 (rule: >= 2 charges or an upgrade adds charges)
-- high base health: 760 HP, 13th of 45 (rule: top third)
+- high base health: level 1, no items, 760 HP, 13th of 45 (rule: top third); health per boon +52, 9th of 45; at 30 boons, no items, 2,320 HP, 9th of 45 (health only: no resist, no items)
 - lifesteal: HeroBulletLifestealEffectiveness = 0.75 (rule: not 1.0)
 - lifesteal: HeroSpiritLifestealEffectiveness = 0.75 (rule: not 1.0)
 
 ## 6. Not known from the files
 
-- Scrap Grenade: Detonation Damage: scales with weapon damage, calculator does not model it
 - Rat Swarm: Damage per Bite 9.4 (= 8 + 0.08 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
-- Rule, Ratannia!: Damage: scales with weapon damage, calculator does not model it
 - Rule, Ratannia!: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

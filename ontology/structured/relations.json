@@ -32260,6 +32260,35 @@
     "src": "json/ability-cards.json#hero_astro.2.Info1"
   },
   {
+    "s": "ability:holliday_crackshot",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 55,
+      "unit": "bullet damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.9
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 104.5
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_astro.3.Info1"
+  },
+  {
     "s": "ability:holliday_spirit_lasso",
     "p": "applies",
     "o": "effect:spirit_damage",
@@ -32468,6 +32497,30 @@
   {
     "s": "ability:bebop_exploding_uppercut",
     "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0.01,
+      "unit": "melee damage",
+      "field": "UppercutDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 1.0
+        }
+      ],
+      "condition": "Uppercut Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bebop.1.Info1"
+  },
+  {
+    "s": "ability:bebop_exploding_uppercut",
+    "p": "applies",
     "o": "effect:spirit_damage",
     "q": {
       "target": "enemy",
@@ -32517,6 +32570,29 @@
     },
     "tag": "file",
     "src": "json/ability-cards.json#hero_bebop.2.Info1"
+  },
+  {
+    "s": "ability:bebop_grapple_arm",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 0.7
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bebop.3.Info1"
   },
   {
     "s": "ability:bebop_hyper_beam",
@@ -32676,11 +32752,24 @@
       "unit": "spirit damage",
       "field": "MaxBonusBulletDamage",
       "damage_line": true,
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 5,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "weapon_power",
+              "coefficient": 150.0
+            }
+          ]
+        }
+      ],
       "scaling": [
         {
           "of": "magnitude",
           "stat": "weapon_power",
-          "coefficient": 110
+          "coefficient": 110.0
         }
       ],
       "condition": "Max Damage",
@@ -32704,7 +32793,7 @@
         {
           "of": "magnitude",
           "stat": "weapon_power",
-          "coefficient": 10
+          "coefficient": 10.0
         }
       ],
       "condition": "Min Damage",
@@ -32840,6 +32929,30 @@
         {
           "tier": 3,
           "magnitude": 190
+        }
+      ],
+      "condition": "Explosion Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_deadpack.2.Info1"
+  },
+  {
+    "s": "ability:deadman_danny_chimera_mk1",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 70,
+      "unit": "bullet damage",
+      "field": "ExplosionBulletDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 1.4
         }
       ],
       "condition": "Explosion Damage",
@@ -33127,6 +33240,59 @@
         }
       ],
       "condition": "Bonus Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_drifter.1.Info1"
+  },
+  {
+    "s": "ability:drifter_rend",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "Damage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 0,
+          "scaling": []
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 1.2
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_drifter.1.Info1"
+  },
+  {
+    "s": "ability:drifter_rend",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "DamageHeavyMelee",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "heavy_melee",
+          "coefficient": 0.55
+        }
+      ],
       "duration_note": "instant"
     },
     "tag": "file",
@@ -34506,6 +34672,36 @@
     "src": "json/ability-cards.json#hero_nano.1.Info1"
   },
   {
+    "s": "ability:calico_leaping_slash",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 10.0,
+      "unit": "melee damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 110.0
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 0.8
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_nano.2.Info1"
+  },
+  {
     "s": "ability:calico_return_to_shadows",
     "p": "applies",
     "o": "effect:spirit_damage",
@@ -34610,6 +34806,30 @@
     "src": "json/ability-cards.json#hero_necro.4.Info2"
   },
   {
+    "s": "ability:graves_borrowed_decree",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "bullet damage",
+      "field": "SummonMeleeDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.5
+        }
+      ],
+      "condition": "Melee Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_necro.4.Info2"
+  },
+  {
     "s": "ability:grey_talon_spirit_snare",
     "p": "applies",
     "o": "effect:spirit_damage",
@@ -34655,6 +34875,82 @@
     "src": "json/ability-cards.json#hero_orion.4.Info1"
   },
   {
+    "s": "ability:venator_consecrating_grenade",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "bullet damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 1.0
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_priest.1.Info1"
+  },
+  {
+    "s": "ability:venator_gutshot",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "bullet damage",
+      "field": "Damage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 85
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 0.7
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_priest.2.Info1"
+  },
+  {
+    "s": "ability:venator_gutshot",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 30,
+      "unit": "bullet damage",
+      "field": "BonusDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 0.8
+        }
+      ],
+      "condition": "Bonus Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_priest.2.Info1"
+  },
+  {
     "s": "ability:venator_hex_lined_snap_trap",
     "p": "applies",
     "o": "effect:spirit_damage",
@@ -34680,6 +34976,29 @@
   {
     "s": "ability:venator_ira_domini",
     "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 120,
+      "unit": "bullet damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 1.5
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_priest.4.Info1"
+  },
+  {
+    "s": "ability:venator_ira_domini",
+    "p": "applies",
     "o": "effect:spirit_damage",
     "q": {
       "target": "enemy",
@@ -34699,7 +35018,7 @@
         {
           "of": "magnitude",
           "stat": "weapon_damage",
-          "coefficient": 1
+          "coefficient": 1.0
         }
       ],
       "condition": "Bonus Damage",
@@ -34707,6 +35026,60 @@
     },
     "tag": "file",
     "src": "json/ability-cards.json#hero_priest.4.Info1"
+  },
+  {
+    "s": "ability:billy_bashdown",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "MeleeDamage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 0,
+          "scaling": []
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 0.9
+        }
+      ],
+      "condition": "Melee Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.1.Info1"
+  },
+  {
+    "s": "ability:billy_bashdown",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "HeavyMeleeDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "heavy_melee",
+          "coefficient": 0.5
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.1.Info1"
   },
   {
     "s": "ability:billy_bashdown",
@@ -34799,6 +35172,89 @@
     },
     "tag": "file",
     "src": "json/ability-cards.json#hero_punkgoat.4.Damage"
+  },
+  {
+    "s": "ability:rat_king_scrap_grenade",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "bullet damage",
+      "field": "DamagePerShrapnel",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 120
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 0.6
+        }
+      ],
+      "condition": "Detonation Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_ratking.1.Info1"
+  },
+  {
+    "s": "ability:rat_king_scrap_grenade",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "magnitude": 275,
+      "unit": "bullet damage",
+      "field": "BigExplosionDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 1.0
+        }
+      ],
+      "condition": "Big Detonation Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_ratking.1.Info2"
+  },
+  {
+    "s": "ability:rat_king_rule_ratannia",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 200,
+      "unit": "bullet damage",
+      "field": "Damage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 350
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage_increase",
+          "coefficient": 1.2
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_ratking.4.Info2"
   },
   {
     "s": "ability:shiv_serrated_knives",
@@ -35471,6 +35927,63 @@
     "src": "json/ability-cards.json#hero_viscous.1.Info1"
   },
   {
+    "s": "ability:viscous_puddle_punch",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 20.0,
+      "unit": "melee damage",
+      "field": "Damage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 40.0
+        },
+        {
+          "tier": 3,
+          "magnitude": 0,
+          "scaling": []
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 0.6
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viscous.3.Info1"
+  },
+  {
+    "s": "ability:viscous_puddle_punch",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "magnitude": 40,
+      "unit": "melee damage",
+      "field": "DamageHeavyMelee",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "heavy_melee",
+          "coefficient": 0.6
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viscous.3.Info1"
+  },
+  {
     "s": "ability:viscous_goo_ball",
     "p": "applies",
     "o": "effect:spirit_damage",
@@ -35485,7 +35998,7 @@
         {
           "of": "magnitude",
           "stat": "spirit",
-          "coefficient": 1
+          "coefficient": 1.0
         }
       ],
       "tiers": [
@@ -35632,6 +36145,29 @@
     "q": {
       "target": "enemy",
       "at_tier": 0,
+      "magnitude": 0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 0.9
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.2.Info1"
+  },
+  {
+    "s": "ability:silver_boot_kick",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
       "magnitude": 25,
       "unit": "spirit damage",
       "field": "BonusDamage",
@@ -35640,7 +36176,7 @@
         {
           "of": "magnitude",
           "stat": "spirit",
-          "coefficient": 2
+          "coefficient": 2.0
         }
       ],
       "tiers": [
@@ -35685,6 +36221,35 @@
     "q": {
       "target": "enemy",
       "at_tier": 0,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "Damage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 30
+        }
+      ],
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 1.5
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.1.Info1"
+  },
+  {
+    "s": "ability:silver_transformed_go_for_the_throat",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
       "magnitude": 6,
       "unit": "% of the target's missing health",
       "field": "MissingHealthDamagePercentage",
@@ -35700,6 +36265,29 @@
     },
     "tag": "file",
     "src": "json/ability-cards.json#hero_werewolf_transformed.1.Info1"
+  },
+  {
+    "s": "ability:silver_transformed_mauling_leap",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 1.5
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.2.Info1"
   },
   {
     "s": "ability:silver_transformed_tail_whack",
@@ -35868,6 +36456,29 @@
     },
     "tag": "file",
     "src": "json/ability-cards.json#hero_yamato.1.Info1"
+  },
+  {
+    "s": "ability:yamato_flying_slash",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0,
+      "unit": "melee damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "melee",
+          "coefficient": 1.2
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_yamato.2.Info1"
   },
   {
     "s": "ability:yamato_crimson_slash",

@@ -52,17 +52,17 @@ Gun DPS and health ranks are at level 1 with no items. 'Not counted' lists abili
 | [Abrams](abrams.md) | 31st (32.1) | 13th (760) | hybrid | 46% | - |
 | [Apollo](apollo.md) | 22nd (35.2) | 25th (730) | hybrid | 53% | Flawless Advance, Itani Lo Sahn |
 | [Baba](baba.md) | 45th (19.2) | 16th (740) | spirit | 71% | Threadsap, Granny Long Legs |
-| [Bebop](bebop.md) | 8th (43.3) | 2nd (830) | spirit | 85% | - |
-| [Billy](billy.md) | 19th (36.1) | 10th (775) | hybrid | 47% | - |
-| [Calico](calico.md) | 10th (40.3) | 30th (695) | gun | 34% | - |
+| [Bebop](bebop.md) | 8th (43.3) | 2nd (830) | spirit | 85% | Exploding Uppercut |
+| [Billy](billy.md) | 19th (36.1) | 10th (775) | hybrid | 48% | Bashdown |
+| [Calico](calico.md) | 10th (40.3) | 30th (695) | hybrid | 40% | - |
 | [Celeste](celeste.md) | 42nd (22.6) | 42nd (655) | hybrid | 52% | Light Eater, Shining Wonder |
-| [Deadman Danny](deadman-danny.md) | 27th (32.6) | 30th (695) | hybrid | 51% | Strix Salvo, Chimera Mk1, Jettison Fuel, Close The Deal |
-| [Drifter](drifter.md) | 28th (32.4) | 26th (715) | gun | 19% | - |
+| [Deadman Danny](deadman-danny.md) | 27th (32.6) | 30th (695) | hybrid | 54% | Strix Salvo, Chimera Mk1, Close The Deal |
+| [Drifter](drifter.md) | 28th (32.4) | 26th (715) | gun | 19% | Rend |
 | [Dynamo](dynamo.md) | 24th (34.5) | 2nd (830) | hybrid | 43% | - |
-| [Graves](graves.md) | 43rd (21.1) | 30th (695) | hybrid | 57% | Jar of Dead |
+| [Graves](graves.md) | 43rd (21.1) | 30th (695) | hybrid | 57% | Jar of Dead, Borrowed Decree |
 | [Grey Talon](grey-talon.md) | 25th (33.1) | 16th (740) | hybrid | 49% | Rain of Arrows |
 | [Haze](haze.md) | 40th (26.4) | 30th (695) | gun | 17% | Fixation, Bullet Dance |
-| [Holliday](holliday.md) | 41st (24.1) | 16th (740) | hybrid | 51% | - |
+| [Holliday](holliday.md) | 41st (24.1) | 16th (740) | hybrid | 51% | Crackshot |
 | [Infernus](infernus.md) | 34th (30.4) | 6th (785) | hybrid | 56% | Afterburn |
 | [Ivy](ivy.md) | 32nd (31.4) | 26th (715) | hybrid | 53% | Kudzu Connection |
 | [Kelvin](kelvin.md) | 9th (41.6) | 2nd (830) | hybrid | 47% | - |
@@ -76,21 +76,21 @@ Gun DPS and health ranks are at level 1 with no items. 'Not counted' lists abili
 | [Paige](paige.md) | 2nd (49.0) | 43rd (650) | hybrid | 45% | Plot Armor |
 | [Paradox](paradox.md) | 21st (35.9) | 30th (695) | gun | 29% | Kinetic Carbine |
 | [Pocket](pocket.md) | 13th (39.9) | 16th (740) | hybrid | 53% | Barrage |
-| [Rat King](rat-king.md) | 17th (37.7) | 13th (760) | gun | 0% | Scrap Grenade, Rat Swarm, Rule, Ratannia! |
+| [Rat King](rat-king.md) | 17th (37.7) | 13th (760) | gun | 37% | Rat Swarm |
 | [Rem](rem.md) | 11th (40.2) | 43rd (650) | gun | 32% | Lil Helpers |
 | [Seven](seven.md) | 6th (44.5) | 30th (695) | spirit | 74% | Power Surge |
 | [Shiv](shiv.md) | 20th (36.0) | 6th (785) | gun | 38% | Serrated Knives |
-| [Silver](silver.md) | 33rd (30.4) | 6th (785) | gun | 24% | Slam Fire, Lycan Curse |
-| [Silver (Transformed)](silver-transformed.md) | 1st (50) | 6th (785) | gun | 13% | Lycan Curse |
+| [Silver](silver.md) | 33rd (30.4) | 6th (785) | gun | 25% | Slam Fire, Boot Kick, Lycan Curse |
+| [Silver (Transformed)](silver-transformed.md) | 1st (50) | 6th (785) | gun | 33% | Lycan Curse |
 | [Sinclair](sinclair.md) | 26th (32.8) | 30th (695) | gun | 26% | Vexing Bolt |
 | [Solomon](solomon.md) | 35th (29.7) | 16th (740) | hybrid | 44% | Setup Bishop |
 | [The Doorman](the-doorman.md) | 39th (26.8) | 26th (715) | hybrid | 54% | Call Bell, Luggage Cart, Hotel Guest |
-| [Venator](venator.md) | 15th (37.9) | 10th (775) | gun | 17% | Consecrating Grenade, Gutshot, Ira Domini |
+| [Venator](venator.md) | 15th (37.9) | 10th (775) | hybrid | 51% | Gutshot, Ira Domini |
 | [Victor](victor.md) | 5th (46.1) | 13th (760) | spirit | 67% | Shocking Reanimation |
 | [Vindicta](vindicta.md) | 30th (32.1) | 26th (715) | gun | 32% | Flight, Crow Familiar, Assassinate |
 | [Violet](violet.md) | 18th (37.6) | 41st (675) | hybrid | 51% | Living Ink, Flow State |
-| [Viscous](viscous.md) | 29th (32.1) | 16th (740) | gun | 39% | Splatter |
+| [Viscous](viscous.md) | 29th (32.1) | 16th (740) | hybrid | 45% | Splatter |
 | [Vyper](vyper.md) | 3rd (48.1) | 16th (740) | hybrid | 44% | Screwjab Dagger, Lethal Venom, Petrifying Bola |
 | [Warden](warden.md) | 12th (40.0) | 12th (765) | spirit | 67% | - |
 | [Wraith](wraith.md) | 16th (37.9) | 30th (695) | gun | 38% | Card Trick, Full Auto |
-| [Yamato](yamato.md) | 7th (44.3) | 30th (695) | gun | 26% | - |
+| [Yamato](yamato.md) | 7th (44.3) | 30th (695) | gun | 33% | - |

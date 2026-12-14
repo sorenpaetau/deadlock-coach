@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +10.9 (+7.5%) | +31.1 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +10.9 (+6.7%) | +41.3 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 32%, 2 abilities with counted damage).
 Caution, not counted in full: Rake, Love Bites (reasons listed above). The rotation and gun totals are a floor.
@@ -166,7 +166,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - range (ability): Rake cast range is 10 m (rule: damaging ability with cast range <= 12 m)
 - spirit power: +10 SP adds 10.9 to the mid rotation (+7.5%; rule: >= 5%)
 - weapon damage: gun is 68% of the mid damage profile; +10% weapon damage adds 31.1 per 10 s (rule: gun share >= 50%)
-- low base health: 630 HP, 45th of 45 (rule: bottom third)
+- low base health: level 1, no items, 630 HP, 45th of 45 (rule: bottom third); health per boon +29, 45th of 45; at 30 boons, no items, 1,500 HP, 45th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

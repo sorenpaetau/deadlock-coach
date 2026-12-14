@@ -37,10 +37,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Exploding Uppercut
 - What it does [text]: Deal Melee Damage to nearby enemies and apply Knock Back. When they land, they deal Spirit Damage and apply Reduced Fire Rate to other nearby enemies. Exploding Uppercut can be used on allies.
-- Base damage [file]: Area Damage 75 (+0.6 x SP) [On Landing]
+- Base damage [file]: Uppercut Damage 0.0 melee (+1 x light melee); Area Damage 75 (+0.6 x SP) [On Landing]
 - Numbers [file]: cooldown 22 s; range Landing Radius 14 m
 - Spirit scaling [file]: Area Damage +0.6 x SP; Fire Rate +-0.186 x SP
-- Other card stats [file]: Uppercut Damage 0.01; Duration 0.5s; Fire Rate -14%
+- Other card stats [file]: Duration 0.5s; Fire Rate -14%
 - T1: file: AbilityCooldown -11 -> 11 [file]
 - T2: On Hero Hit: Gain fast spin-up time, 2x weapon range and +30% weapon damage for 9s [text]; file: UppercutBuffOnHit +9, BuffBaseWeaponPct +30 [file]
 - T3: On Hero Hit: Set Grapple Arm cooldown to 0 and restores +18% of your missing health [text]; file: RestoreHookCooldown +1, MissingHPHeal +18 [file]
@@ -57,7 +57,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Grapple Arm
 - What it does [text]: Launch out a mechanical hand that Pulls the first character it hits, reeling them in. Grapple Arm can be used on allies.
-- Base damage [file]: none on the card
+- Base damage [file]: Damage 0.0 melee (+0.7 x light melee)
 - Numbers [file]: cooldown 23 s; range Cast Range 30 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Cast Range 30m
@@ -81,15 +81,15 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 504 | 1,970 | 80% | 176 | 26% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 595 | 3,404 | 85% | 282 | 32% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 737 | 3,823 | 84% | 314 | 30% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 504 | 2,021 | 80% | 228 | 31% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 595 | 3,468 | 85% | 346 | 37% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 737 | 3,916 | 84% | 407 | 36% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Exploding Uppercut (cd 11 s): Area Damage 85.6 (75 + 0.6 x SP) = **86**
+- [1] Exploding Uppercut (cd 11 s): Uppercut Damage 88.3 melee (0.0 + 1 x light melee) = **88**
+  - not counted: Area Damage 85.6: a second hit row; only the largest hit is counted (can't tell if both land)
 - [2] Sticky Bomb (cd 10 s): Damage 196.4 (170 + 1.5 x SP) = **196**
-- [3] Grapple Arm (cd 23 s): 0 counted
-  - not counted: no damage number on the card
+- [3] Grapple Arm (cd 23 s): Damage 61.8 melee (0.0 + 0.7 x light melee) = **62**
 - [4] Hyper Beam (cd 100 s): Damage Per Second 312.2/s x 10 s (channel time 11 s, capped at the 10 s window) = **3,122**
 - Gun: 59.5 sustained DPS x 10 s = **595**
 
@@ -97,13 +97,14 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +272.1 (+13.8%) | +50.4 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +272.1 (+8.0%) | +59.5 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +272.1 (+7.1%) | +73.7 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +272.1 (+13.5%) | +50.4 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +269.4 (+7.8%) | +59.5 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +266.1 (+6.8%) | +73.7 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 85%, 3 abilities with counted damage).
+**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 85%, 4 abilities with counted damage).
+Caution, not counted in full: Exploding Uppercut (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -120,6 +121,7 @@ On enemies:
 - **knockback** · Exploding Uppercut (slot 1): 0.5s (not extended by duration items), base [text english.json#citadel_ability_uppercut_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **melee damage** · Exploding Uppercut (slot 1): 0.01 melee damage, base, Uppercut Damage [file ability-cards.json#hero_bebop.1.Info1]
 - **spirit damage** · Exploding Uppercut (slot 1): 75 (+0.6/SP) spirit damage, base, Area Damage [file ability-cards.json#hero_bebop.1.Info2]
 - **attached bomb** · Sticky Bomb (slot 2): 3.5s (not extended by duration items), base, explodes at the end for spirit damage around it [text english.json#citadel_ability_sticky_bomb_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active) — the bomb drops to the ground; whether it still explodes there is not stated
@@ -129,6 +131,7 @@ On enemies:
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage** · Sticky Bomb (slot 2): 85 (+1.5/SP) spirit damage, base, T2 170 spirit damage [file ability-cards.json#hero_bebop.2.Info1]
+- **melee damage** · Grapple Arm (slot 3): 0 melee damage, base [file ability-cards.json#hero_bebop.3.Info1]
 - **movement silence** · Grapple Arm (slot 3): 0.5s (not extended by duration items), base [file ability-data.json#citadel_ability_hook.TargetModifier.RestrictionModifier +1]
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -195,12 +198,13 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - gun range: full damage to 20 m, 6th of 45 (rule: top third)
 - range (ability): Sticky Bomb cast range is 6 m (rule: damaging ability with cast range <= 12 m)
 - range (ability): Grapple Arm reaches 30 m (rule: cast range >= 30 m)
-- spirit power: +10 SP adds 272.1 to the mid rotation (+8.0%; rule: >= 5%)
+- spirit power: +10 SP adds 269.4 to the mid rotation (+7.8%; rule: >= 5%)
 - staying uninterrupted: Hyper Beam channels 11 s (rule: channel >= 2 s)
-- high base health: 830 HP, 2nd of 45 (rule: top third)
+- high base health: level 1, no items, 830 HP, 2nd of 45 (rule: top third); health per boon +55, 5th of 45; at 30 boons, no items, 2,480 HP, 5th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
+- Exploding Uppercut: Area Damage 85.6: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

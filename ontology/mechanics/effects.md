@@ -56,7 +56,7 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Vision reduction | debuff | [1](#vision-reduction) |  | 3 |
 | Weapon damage reduction | debuff | [2](#weapon-damage-reduction) |  | 4 |
 | Ability trigger | damage or event | [1](#ability-trigger) |  | no |
-| Bullet damage | damage or event | [5](#bullet-damage) |  | 23 |
+| Bullet damage | damage or event | [15](#bullet-damage) |  | 23 |
 | Bullet on hit | damage or event |  | [2](#bullet-on-hit-self-and-allies) | 1 |
 | Chain lightning | damage or event | [2](#chain-lightning) |  | no |
 | Charge restore | damage or event |  | [2](#charge-restore-self-and-allies) | no |
@@ -68,9 +68,9 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Healing | damage or event |  | [60](#healing-self-and-allies) | 3 |
 | Health swap | damage or event | [1](#health-swap) |  | no |
 | Interrupt | damage or event | [2](#interrupt) |  | 2 |
-| Melee damage | damage or event | [1](#melee-damage) |  | 11 |
+| Melee damage | damage or event | [12](#melee-damage) |  | 11 |
 | Periodic damage | damage or event | [17](#periodic-damage) | [1](#periodic-damage-self-and-allies) | 1 |
-| Spirit damage | damage or event | [145](#spirit-damage) |  | 26 |
+| Spirit damage | damage or event | [147](#spirit-damage) |  | 26 |
 | Stamina loss | damage or event | [2](#stamina-loss) |  | no |
 | Teleport | damage or event |  | [2](#teleport-self-and-allies) | no |
 | Ultimate copy | damage or event |  | [1](#ultimate-copy-self-and-allies) | no |
@@ -1361,15 +1361,25 @@ No recorded answer.
 
 Bullet (weapon) damage dealt. Kind: damage or event.
 
-Applied by (5, all on enemies):
+Applied by (15, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Armor Piercer (item) |  |  | base | 60% chance for a bullet to be unavoidable, pierce and ignore bullet resistance | text | english.json#upgrade_aprounds_desc +1 |
+| Deadman Danny · Chimera Mk1 | 70 bullet damage |  | base | Explosion Damage | file | ability-cards.json#hero_deadpack.2.Info1 |
+| Graves · Borrowed Decree | 40 bullet damage |  | base | Melee Damage | file | ability-cards.json#hero_necro.4.Info2 |
 | Haze · Bullet Dance | 7 bonus damage | 3.5s | base | added to weapon fire against nearby enemies | text | english.json#ability_bullet_flurry_desc +3 |
+| Holliday · Crackshot | 55 bullet damage |  | base |  | file | ability-cards.json#hero_astro.3.Info1 |
+| Rat King · Rule, Ratannia! | 200 bullet damage |  | base |  | file | ability-cards.json#hero_ratking.4.Info2 |
+| Rat King · Scrap Grenade | 60 bullet damage |  | base | Detonation Damage | file | ability-cards.json#hero_ratking.1.Info1 |
+| Rat King · Scrap Grenade | 275 bullet damage |  | T3 | Big Detonation Damage | file | ability-cards.json#hero_ratking.1.Info2 |
 | Ricochet (item) | 65% original damage |  | base | up to 2 nearby targets within 13m, applies bullet procs | text | english.json#upgrade_ricochet_desc +1 |
 | Silver · Slam Fire | 2.5% of the target's current health |  | base | Current Health as Damage | file | ability-cards.json#hero_werewolf.1.Info1 |
 | Silver · Slam Fire | 7% of the target's current health |  | T3 | Bonus Current Health as Damage | file | ability-cards.json#hero_werewolf.1.Info1 |
+| Venator · Consecrating Grenade | 35 bullet damage |  | base |  | file | ability-cards.json#hero_priest.1.Info1 |
+| Venator · Gutshot | 60 bullet damage |  | base |  | file | ability-cards.json#hero_priest.2.Info1 |
+| Venator · Gutshot | 30 bullet damage |  | base | Bonus Damage | file | ability-cards.json#hero_priest.2.Info1 |
+| Venator · Ira Domini | 120 bullet damage |  | base |  | file | ability-cards.json#hero_priest.4.Info1 |
 
 Answered by:
 
@@ -1466,11 +1476,22 @@ Answered by:
 
 Melee damage dealt. Kind: damage or event.
 
-Applied by (1, all on enemies):
+Applied by (12, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
+| Bebop · Exploding Uppercut | 0.01 melee damage |  | base | Uppercut Damage | file | ability-cards.json#hero_bebop.1.Info1 |
+| Bebop · Grapple Arm | 0 melee damage |  | base |  | file | ability-cards.json#hero_bebop.3.Info1 |
+| Billy · Bashdown | 0 melee damage |  | base | Melee Damage | file | ability-cards.json#hero_punkgoat.1.Info1 |
+| Billy · Bashdown | 0 melee damage |  | T3 |  | file | ability-cards.json#hero_punkgoat.1.Info1 |
+| Calico · Leaping Slash | 10 melee damage |  | base | Impact Damage | file | ability-cards.json#hero_nano.2.Info1 |
+| Drifter · Rend | 0 melee damage |  | base |  | file | ability-cards.json#hero_drifter.1.Info1 |
+| Drifter · Rend | 0 melee damage |  | T3 |  | file | ability-cards.json#hero_drifter.1.Info1 |
+| Silver (Transformed) · Go For The Throat | 0 melee damage |  | base |  | file | ability-cards.json#hero_werewolf_transformed.1.Info1 |
 | Silver (Transformed) · Go For The Throat | 6% of the target's missing health |  | base | Missing Health Damage | file | ability-cards.json#hero_werewolf_transformed.1.Info1 |
+| Viscous · Puddle Punch | 20 melee damage |  | base |  | file | ability-cards.json#hero_viscous.3.Info1 |
+| Viscous · Puddle Punch | 40 melee damage |  | T3 |  | file | ability-cards.json#hero_viscous.3.Info1 |
+| Yamato · Flying Slash | 0 melee damage |  | base |  | file | ability-cards.json#hero_yamato.2.Info1 |
 
 Answered by:
 
@@ -1524,7 +1545,7 @@ Answered by:
 
 Spirit (ability) damage dealt. Kind: damage or event.
 
-Applied by (145, all on enemies):
+Applied by (147, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
@@ -1627,8 +1648,10 @@ Applied by (145, all on enemies):
 | Shiv · Killing Blow | 200 spirit damage |  | base |  | file | ability-cards.json#hero_shiv.4.Info1 |
 | Shiv · Serrated Knives | 4% of the target's current health |  | base | Current Health Damage | file | ability-cards.json#hero_shiv.1.Info2 |
 | Shiv · Slice and Dice | 75 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_shiv.2.Info1 |
+| Silver · Boot Kick | 0 spirit damage |  | base |  | file | ability-cards.json#hero_werewolf.2.Info1 |
 | Silver · Boot Kick | 25 spirit damage |  | base | Bonus Damage | file | ability-cards.json#hero_werewolf.2.Info2 |
 | Silver · Entangling Bola | 40 spirit damage |  | base |  | file | ability-cards.json#hero_werewolf.3.Info1 |
+| Silver (Transformed) · Mauling Leap | 0 spirit damage |  | base |  | file | ability-cards.json#hero_werewolf_transformed.2.Info1 |
 | Silver (Transformed) · Tail Whack | 45 spirit damage |  | base |  | file | ability-cards.json#hero_werewolf_transformed.3.Info1 |
 | Sinclair · Spectral Assistant | 15 spirit damage |  | base |  | file | ability-cards.json#hero_magician.2.Info1 |
 | Sinclair · Vexing Bolt | 120 spirit damage |  | base | Max Damage | file | ability-cards.json#hero_magician.1.Info1 |

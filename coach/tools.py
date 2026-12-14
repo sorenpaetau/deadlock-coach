@@ -77,6 +77,9 @@ KIND = {
                 "tools, never from this page. Source ids are left out.]"),
 }
 
+KIND_SHOP = ("[kind: GAME FACTS about counters, shop form. 'confirmed' = the game text names the effect; '(wiki)' = "
+             "a wiki row names the pair; 'by rule' = a general rule only (likely, unproven); 'inferred' = linked "
+             "through a stat. Conditions per effect: drop 'budget'.]")
 KIND_BRIEF = ("[kind: GAME FACTS + ARITHMETIC (game files, calc/deadlock_calc.py), brief form. IF [...] = rests on "
               "a fight assumption; *unsettled = a rule with no file or wiki value; 'not valued' = no number for "
               "it. Cannot see positioning, teammates or tempo. Long form: 'detail'.]")
@@ -253,6 +256,16 @@ def t_calculator(inp):
     cands = _list(inp, "candidates")
     if cands:
         argv += ["--compare", *cands]
+    fs = inp.get("free_slots")
+    if fs is not None:
+        if not (isinstance(fs, int) and 0 <= fs <= 16):
+            raise ToolError("'free_slots' is the number of empty item slots, an integer 0-16 (0 = full)")
+        argv += ["--free-slots", str(fs)]
+    sell = _str(inp, "sell")
+    if sell:
+        if fs is None:
+            raise ToolError("'sell' goes with 'free_slots': give free_slots (0 when the slots are full)")
+        argv += ["--sell", sell]
     tiers = _own_tiers(inp)
     if tiers is not None:
         argv += ["--tiers", ",".join("L" if t < 0 else str(t) for t in tiers)]
@@ -279,8 +292,13 @@ def t_calculator(inp):
         ti = _list(inp, "target_items")
         if ti:
             argv += ["--target-items", *ti]
-    elif inp.get("target_items") or inp.get("target_souls") is not None:
-        raise ToolError("'target_items' / 'target_souls' need 'target_hero'")
+        tt = inp.get("target_tiers")
+        if tt is not None:
+            if not (isinstance(tt, list) and len(tt) == 4 and all(isinstance(t, int) and 0 <= t <= 3 for t in tt)):
+                raise ToolError("'target_tiers' is four integers 0-3, the target's abilities 1-4, e.g. [2, 1, 1, 3]")
+            argv += ["--target-tiers", ",".join(map(str, tt))]
+    elif inp.get("target_items") or inp.get("target_souls") is not None or inp.get("target_tiers") is not None:
+        raise ToolError("'target_items' / 'target_souls' / 'target_tiers' need 'target_hero'")
     att = inp.get("attacker_items")
     if att is not None:
         if not isinstance(att, list) or any(not isinstance(x, str) for x in att):
@@ -387,7 +405,9 @@ ABILITY_KEYS = (("spirit_power", "spirit", False), ("tier", "tier", False), ("du
                 ("bonus_charges", "bonus_charges", False), ("charge_delay_pct", "charge_delay_pct", True),
                 ("target_debuff_resist_pct", "target_resist_pct", True), ("item_cdr_pct", "item_cdr_pct", True),
                 ("target_spirit_resist_pct", "target_spirit_resist_pct", True),
-                ("target_bullet_resist_pct", "target_bullet_resist_pct", True))
+                ("target_bullet_resist_pct", "target_bullet_resist_pct", True),
+                ("weapon_damage_pct", "weapon_pct", False), ("light_melee", "light_melee", False),
+                ("heavy_melee", "heavy_melee", False))
 
 
 def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=(), pickups=None):
@@ -469,6 +489,16 @@ def t_ability_numbers(inp):
         else:
             kw["spirit"] = round(sp, 2)
             used.append(f"Spirit Power {sp:.1f} = {parts}")
+        if "weapon_pct" not in kw:
+            kw["weapon_pct"] = round(R["weapon_pct"], 2)
+            used.append(f"bonus weapon damage {R['weapon_pct']:.0f}% (items + Weapon investment, conditional items "
+                        f"averaged [assumption]; the stat panel shows {R['panel']['weapon_pct']:.0f}%)")
+        if "boons" not in kw:
+            kw["boons"] = R["boons"]
+        for k_, lab in (("light_melee", "light melee"), ("heavy_melee", "heavy melee")):
+            if k_ not in kw:
+                kw[k_] = round(R[k_], 1)
+        used.append(f"melee {R['light_melee']:.0f} light / {R['heavy_melee']:.0f} heavy; {R['boons']} boons")
         if a:
             if a["duration"] and "duration_pct" not in kw and a["duration"][0]:
                 d = (a["duration"][1] / a["duration"][0] - 1) * 100
@@ -692,11 +722,11 @@ def _answers_at_shop(text, budget, owned):
                                                           f"list price {D.shop[k]['Cost']:,})" if comps else "")
                + f": {eff}")
         (now if budget is None or pay <= budget else later).append(row)
-    out = head[:2]
-    out.append(f"AT THE SHOP: answers by what you pay now (budget {f'{budget:,.0f}' if budget is not None else 'not given'}; "
-               f"owned: {', '.join(D.shop[k]['Name'] for k in own) or 'none given'}). An upgrade pays the difference "
-               f"[record: net worth across upgrade purchases in the local match records]. 'by rule' / 'inferred' "
-               f"answers are likely, not proven; the per-effect lines with conditions: drop 'budget'.")
+    out = [head[0].split(":")[0] + ": answers to its kit and items (shop items)"] if head else []
+    out.append(f"AT THE SHOP (budget {f'{budget:,.0f}' if budget is not None else 'not given'}; "
+               f"owned: {', '.join(D.shop[k]['Name'] for k in own) or 'none given'}); an upgrade pays the difference "
+               f"[record].")
+    out += [ln for ln in head if ln.startswith("CHANNEL")]
     if have:
         out.append("  you already own: " + " | ".join(have))
     if now:
@@ -906,6 +936,12 @@ TOOLS = [
           "name": {"type": "string", "description": "ability or item name, e.g. 'Static Charge', 'Sleep Dagger', 'Cold Front'"},
           "spirit_power": {"type": "number", "description": "the holder's Spirit Power (default 0)"},
           "tier": {"type": "integer", "description": "ability upgrades the holder owns, 0-3 (not given: 0, said)"},
+          "weapon_damage_pct": {"type": "number", "description": "the holder's bonus weapon damage % (stat panel "
+                                                                "'weapon damage +N%'), for weapon-scaled damage "
+                                                                "(Venator's Grenade, Rat King's Scrap Grenade...); "
+                                                                "worked out from holder_items when not given"},
+          "light_melee": {"type": "number", "description": "the holder's light melee damage, for melee-scaled lines"},
+          "heavy_melee": {"type": "number", "description": "the holder's heavy melee damage"},
           "locked": {"type": "boolean", "description": "the ability is not unlocked yet for the holder"},
           "duration_pct": dict(PCT, description="holder's ability duration bonus %, e.g. 22 for Duration Extender"),
           "cdr_pct": dict(PCT, description="holder's ability cooldown reduction %"),
@@ -973,6 +1009,17 @@ TOOLS = [
                                         "adds effective HP against that mix ('other' is left out and said so)"},
           "target_hero": {"type": "string", "description": "the enemy to measure damage against"},
           "target_souls": {"type": "integer", "description": "the enemy's souls (default: same as yours)"},
+          "free_slots": {"type": "integer",
+                         "description": "empty item slots now (the shop block prints it). 0 = full: each new-item "
+                                        "row then says something must be sold; upgrades of an owned component need "
+                                        "no slot"},
+          "sell": {"type": "string",
+                   "description": "with free_slots 0: the owned item you would sell; rows are shown net of that "
+                                  "sale (its numbers gone, half its price back)"},
+          "target_tiers": {"type": "array", "items": {"type": "integer"},
+                           "description": "the target's ability tiers 1-4 (as the shop block or what_answers has "
+                                          "them): threshold items such as Spellbreaker are valued on that enemy's "
+                                          "own hits. Not given: T0, said, with the T3 hits shown"},
           "target_items": {"type": "array", "items": {"type": "string"}, "description": (
               "the enemy's items. Unless 'attacker_items' is given, their resist shred is also applied to YOUR "
               "resists (the target is assumed to be who hits you; the result says so)")},
@@ -1078,7 +1125,8 @@ SCHEMA_KEYS = {d["name"]: list(d["input_schema"]["properties"]) for d, _ in TOOL
 ALIASES = {"ability_numbers": {"target_resist_pct": "target_debuff_resist_pct", "spirit": "spirit_power",
                                 "ability": "name", "item": "name", "tiers": "tier"},
            "calculator": {"tiers": "ability_tiers", "target": "target_hero", "enemy": "target_hero",
-                          "enemy_items": "target_items", "imbues": "imbue", "mix": "damage_mix"},
+                          "enemy_items": "target_items", "imbues": "imbue", "mix": "damage_mix",
+                          "enemy_tiers": "target_tiers"},
            "interaction": {"target": "source", "ability": "source", "against": "source", "item": "answer",
                            "counter": "answer"},
            "what_answers": {"items": "hero_items", "tiers": "ability_tiers", "souls": "hero_souls",
@@ -1126,7 +1174,8 @@ def run_tool(name, inp, cap=RESULT_CAP):
     except Exception as e:                                   # a bug in the underlying code: report, do not crash
         return {"content": f"error from {name} (internal, {type(e).__name__}): {e}. Try other arguments or answer "
                            "without this tool.", "is_error": True}
-    kind = KIND_BRIEF if name == "calculator" and inp.get("brief") else KIND[name]
+    kind = KIND_BRIEF if name == "calculator" and inp.get("brief") else \
+        KIND_SHOP if name == "what_answers" and (inp.get("budget") is not None or inp.get("owned_items")) else KIND[name]
     text = f"{kind}\n" + (f"(argument {', '.join(mapped)})\n" if mapped else "") + text.strip()
     if len(text) > cap:
         cut = text[:cap].rsplit("\n", 1)[0].rstrip()

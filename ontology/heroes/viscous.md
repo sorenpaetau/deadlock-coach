@@ -59,10 +59,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Puddle Punch
 - What it does [text]: Materialize a fist in the world that punches everyone in the area, applying Knock Up. Punching an enemy deals Melee Damage and applies Slow. Enemies can Parry this attack. You and your allies have increased Air Control.
-- Base damage [file]: none on the card
+- Base damage [file]: Damage 20 melee (+0.6 x light melee)
 - Numbers [file]: cooldown 24 s; range Cast Range 40 m, Radius 4 m; charges 1, 1.7 s between charges
 - Spirit scaling [file]: none on the card
-- Other card stats [file]: Damage 20; Move Speed 24%; Duration 0.6s; Slow Duration 3s
+- Other card stats [file]: Move Speed 24%; Duration 0.6s; Slow Duration 3s
 - T1: +1 Charge and +20 Damage [text]; file: AbilityCharges +1 -> 2, Damage +20 -> 40 [file]
 - T2: +1.5m Radius and +60% Lifesteal [text]; file: Radius +1.5 -> 5.5, LifeStealPercentOnHit +60 [file]
 - T3: -14s Cooldown and now deals Heavy Melee Damage [text]; file: AbilityCooldown -14 -> 10, UseHeavyMelee +1, DamageHeavyMelee , Damage  [file]
@@ -83,17 +83,16 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 9.1 | 400 | 225 | 36% | 106 | 21% |
-| mid | 10,100 | 16 | 2,2,2,2 | 20.8 | 501 | 315 | 39% | 115 | 19% |
-| late | 32,100 | 30 | 3,3,3,2 | 39 | 659 | 381 | 37% | 162 | 20% |
+| start | 3,200 | 7 | 1,1,1,1 | 9.1 | 400 | 310 | 44% | 191 | 32% |
+| mid | 10,100 | 16 | 2,2,2,2 | 20.8 | 501 | 408 | 45% | 208 | 29% |
+| late | 32,100 | 30 | 3,3,3,2 | 39 | 659 | 543 | 45% | 324 | 33% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Splatter (cd 12 s): Damage 114.6 (100 + 0.7 x SP) = **115**
   - not counted: Bounces 2: bounces; only one hit on one target is counted
 - [2] The Cube (cd 42 s): 0 counted
   - not counted: no damage number on the card
-- [3] Puddle Punch (cd 24 s): 0 counted
-  - not counted: no damage number on the card
+- [3] Puddle Punch (cd 24 s): Damage 93.0 melee (40 + 0.6 x light melee) = **93**
 - [4] Goo Ball (cd 125 s): Damage 200.8 (180 + 1 x SP) = **201**
 - Gun: 50.1 sustained DPS x 10 s = **501**
 
@@ -101,13 +100,13 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +17 (+7.5%) | +40.0 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +17 (+5.4%) | +50.1 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +26 (+6.8%) | +65.9 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +17 (+5.5%) | +40.0 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +17 (+4.2%) | +50.1 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +26 (+4.8%) | +65.9 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 39%, 2 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 45%, 3 abilities with counted damage).
 Caution, not counted in full: Splatter (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -130,6 +129,8 @@ On enemies:
 - **knockup** · Puddle Punch (slot 3): 0.6s (not extended by duration items), base, can be parried [text english.json#viscous_telepunch_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **melee damage** · Puddle Punch (slot 3): 20 melee damage, base, T1 40 melee damage, T3 0 melee damage [file ability-cards.json#hero_viscous.3.Info1]
+- **melee damage** · Puddle Punch (slot 3): 40 melee damage, T3 [file ability-cards.json#hero_viscous.3.Info1]
 - **slow** · Puddle Punch (slot 3): 24%, 3s, base, can be parried [text english.json#viscous_telepunch_desc +3]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -172,10 +173,10 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 - gun range: full damage to 20 m, 6th of 45 (rule: top third)
 - range (ability): Puddle Punch reaches 40 m (rule: cast range >= 30 m)
-- spirit power: +10 SP adds 17 to the mid rotation (+5.4%; rule: >= 5%)
-- weapon damage: gun is 61% of the mid damage profile; +10% weapon damage adds 50.1 per 10 s (rule: gun share >= 50%)
+- weapon damage: gun is 55% of the mid damage profile; +10% weapon damage adds 50.1 per 10 s (rule: gun share >= 50%)
 - ability duration: Goo Ball lasts 11 s (rule: duration >= 6 s)
 - charges: Puddle Punch has 1 charge(s), +charges at T1 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 740 HP, 16th of 45 (middle third); health per boon +47, 14th of 45; at 30 boons, no items, 2,150 HP, 13th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

@@ -23,7 +23,8 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 116 | |
 
 Growth per boon (level-up) [file]: +0.893 bullet damage, +40 health, +1.6 spirit power; burst DPS +1.70, sustained DPS +1.38 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): MaxMoveSpeed +0.0084 per SP, BulletDamage +0.08 per SP, DPS +0.13334 per SP, SustainedDPS +0.10837 per SP
+Spirit power also feeds the gun [file] (`SpiritScaling`): BulletDamage +0.08 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): MaxMoveSpeed +0.0084 per SP, DPS +0.13334 per SP, SustainedDPS +0.10837 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -101,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +10.8 (+2.0%) | +19.4 (+3.7%) | +55.2 (+10.0%) | +0.0 (+0.0%) |
 | late | +10.8 (+1.5%) | +29.4 (+4.8%) | +74.6 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 49%, 3 abilities with counted damage).
 Caution, not counted in full: Rain of Arrows (reasons listed above). The rotation and gun totals are a floor.
@@ -194,6 +195,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - weapon damage: gun is 51% of the mid damage profile; +10% weapon damage adds 55.2 per 10 s (rule: gun share >= 50%)
 - charges: Charged Shot has 1 charge(s), +charges at T1 (rule: >= 2 charges or an upgrade adds charges)
 - staying uninterrupted: Guided Owl channels 20 s (rule: channel >= 2 s)
+- health: level 1, no items, 740 HP, 16th of 45 (middle third); health per boon +40, 28th of 45; at 30 boons, no items, 1,940 HP, 27th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

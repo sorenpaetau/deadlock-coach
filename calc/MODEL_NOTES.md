@@ -26,15 +26,15 @@ Modelling choices that apply to many items:
 ## Weapon
 
 ### Close Quarters (T1, 800)
+- stats: Melee Resist 20%
 - +20% weapon damage within 15 m, x 0.50 (close_share) (assumes close_share)
-- no number: melee defence (Melee Resist 20)
 
 ### Extended Magazine (T1, 800)
 - stats: Max Ammo 30%, Weapon Damage 8%
 
 ### Headshot Booster (T1, 800)
 - stats: Bonus Health 30
-- +45 on a headshot (x1.65 crit) x 2 per fight (hs_rate 0.25) (assumes fight_s, hs_rate)
+- +45 on a headshot (x1.65 crit) x 1.5575 per fight (hs_rate 0.25) (assumes fight_s, hs_rate)
 
 ### High-Velocity Rounds (T1, 800)
 - stats: Weapon Damage 8%
@@ -49,7 +49,7 @@ Modelling choices that apply to many items:
 
 ### Restorative Shot (T1, 800)
 - stats: Weapon Damage 6%
-- heal 50 per proc x 2 (assumes fight_s)
+- heal 50 per proc x 2.2 (assumes fight_s)
 - no number: damage or resist vs NPCs only (Healing From NPCs / Orbs)
 
 ### Active Reload (T2, 1,600)
@@ -84,7 +84,7 @@ Modelling choices that apply to many items:
 
 ### Mystic Shot (T2, 1,600)
 - stats: Spirit Power 7
-- +55 spirit on a bullet every 8s, x 2 per fight (assumes fight_s)
+- +55 spirit on a bullet every 8s, x 1.7 per fight (assumes fight_s)
 
 ### Opening Rounds (T2, 1,600)
 - stats: Weapon Damage 8%, Spirit Power 7
@@ -170,13 +170,13 @@ Modelling choices that apply to many items:
 
 ### Express Shot (T3, 3,200)
 - stats: Weapon Damage 8%
-- two shots with +165% weapon damage each, x 2 per fight (assumes fight_s; rule EXPRESS_SHOT)
+- two shots with +165% weapon damage each, x 1.7 per fight (assumes fight_s; rule EXPRESS_SHOT)
 - no number: aim (bullet speed, zoom) (Bullet Velocity 60; alt-fire version and bullet speed)
 
 ### Headhunter (T3, 3,200)
 - stats: Weapon Damage 5%, Bonus Health 50
-- +155 on a headshot (x1.65 crit) x 2 per fight (hs_rate 0.25) (assumes fight_s, hs_rate)
-- heal 5.2% max HP per proc x 2 (assumes fight_s, hs_rate)
+- +155 on a headshot (x1.65 crit) x 1.6575 per fight (hs_rate 0.25) (assumes fight_s, hs_rate)
+- heal 5.2% max HP per proc x 1.6575 (assumes fight_s, hs_rate)
 - no number: movement (Move Speed, Move Speed Duration)
 
 ### Heroic Aura (T3, 3,200)
@@ -198,9 +198,8 @@ Modelling choices that apply to many items:
 - no number: movement (Sprint Speed 0.75m)
 
 ### Point Blank (T3, 3,200)
-- stats: Bonus Health 75
+- stats: Bonus Health 75, Melee Resist 30%
 - +50% weapon damage within 15 m, x 0.50 (close_share) (assumes close_share)
-- no number: melee defence (Melee Resist 30)
 - no number: crowd control (Move Speed, Slow Duration)
 
 ### Shadow Weave (T3, 3,200)
@@ -283,7 +282,7 @@ Modelling choices that apply to many items:
 
 ### Silencer (T4, 6,400)
 - stats: Spirit Resist 12%
-- target spirit damage -25%, x 1.00 (assumes debuff_uptime)
+- build-up needs 97 hits (10.2s of firing at 9.5/s): never fills in a 10s fight (assumes fight_s; rule BUILDUP_RULE)
 - no number: crowd control (build-up silence 2.5 s)
 
 ### Spellslinger (T4, 6,400)
@@ -326,9 +325,9 @@ Modelling choices that apply to many items:
 - melee heal 100 x 1 melee hits (assumes fight_s, melee_hits)
 
 ### Rebuttal (T1, 800)
-- stats: Bonus Health 75
+- stats: Melee Resist 18%, Bonus Health 75
 - +30% damage for 6s after a parry, x 0.30 (parries) (assumes fight_s, parries)
-- no number: melee defence (Parry Cooldown 1.25; Melee Resist 18)
+- no number: melee defence (Parry Cooldown 1.25)
 - no number: depends on damage the enemy deals (heal and damage return equal to the parried hit)
 
 ### Sprint Boots (T1, 800)
@@ -534,10 +533,9 @@ Modelling choices that apply to many items:
 - no number: enemy healing reduced (Incoming Healing)
 
 ### Juggernaut (T4, 6,400)
-- stats: Health Regen 15
+- stats: Melee Resist 25%, Health Regen 15
 - enemies shooting you: fire rate -40%, x 1.00 (assumes debuff_uptime)
 - no number: movement (Slow Resist 50; Move Speed 2.5m)
-- no number: melee defence (Melee Resist 25)
 
 ### Leech (T4, 6,400)
 - stats: Spirit Lifesteal 30%, Bullet Lifesteal 30%, Bonus Health 180, Weapon Damage 12%, Spirit Power 12
@@ -555,11 +553,11 @@ Modelling choices that apply to many items:
 
 ### Siphon Bullets (T4, 6,400)
 - stats: Weapon Damage 15%, Bullet Resist 10%
-- steals 2.5% of target max HP (2,500) per hit, 9 steals; half counted (average over the fight) (assumes fight_s)
+- steals 2.5% of target max HP (2,500) per hit, 8.84 steals; half counted (average over the fight) (assumes fight_s)
 
 ### Spellbreaker (T4, 6,400)
 - stats: Spirit Resist 18%, Debuff Resist 25%, Bonus Health 90
-- blocks 65% of a 300 spirit hit x 2 (enemy_spirit_hit, big_spirit_hits) (assumes big_spirit_hits, enemy_spirit_hit, fight_s)
+- blocks 65% of a 300 spirit hit x 1.6 (enemy_spirit_hit DEFAULT, no enemy given: give target_hero and its tiers; big_spirit_hits) (assumes big_spirit_hits, enemy_spirit_hit, fight_s)
 
 ### Unstoppable (T4, 6,400)
 - stats: Debuff Resist 25%, Bonus Health 125
@@ -592,7 +590,7 @@ Modelling choices that apply to many items:
 - no number: souls / economy (Soul Value per Minute, Channel Duration, Starting Gold, Bonus Buffs Per Gold)
 
 ### Mystic Burst (T1, 800)
-- +40 on an ability hit over 80 x 1 (assumes fight_s)
+- +40 on an ability hit over 80 x 1.1 (cleared by: Sleep Dagger 102; not: Fixation 0) (assumes fight_s)
 
 ### Mystic Expansion (T1, 800)
 - imbued ability range +20% -> on ability 1 [imbue_slot default; set with --imbue]
@@ -613,7 +611,7 @@ Modelling choices that apply to many items:
 - 46 spirit damage x 1 melee hits (assumes fight_s, melee_hits)
 
 ### Arcane Surge (T2, 1,600)
-- +20 SP on the cast after a dash-jump: 1 of 2 casts (assumes dash_jumps, fight_s)
+- +20 SP on the cast after a dash-jump: 1 of 2.0 casts (assumes dash_jumps, fight_s)
 - duration bonus, same share (assumes dash_jumps, fight_s)
 - range bonus, same share (assumes dash_jumps, fight_s)
 - radius bonus, same share (assumes dash_jumps, fight_s)
@@ -722,13 +720,12 @@ Modelling choices that apply to many items:
 
 ### Tankbuster (T3, 3,200)
 - stats: Bonus Health 50
-- 40 + 7.5% of current HP (0.60 x 2,500) on an ability hit over 165, x 0; ignores spirit resist (no ability hits that hard) (assumes target_hp_frac)
+- 40 + 7.5% of current HP (0.60 x 2,500) on an ability hit over 165, x 0; ignores spirit resist (cleared by: none; not: Sleep Dagger 129, Fixation 0) (assumes target_hp_frac)
 
 ### Torment Pulse (T3, 3,200)
-- stats: Bonus Health 100
+- stats: Bonus Health 100, Melee Resist 22%
 - 32 every 1.4s to enemies within 9 m, x 0.50 (in_aura) (assumes fight_s, in_aura)
 - second pulse target (nearby_enemies) (assumes fight_s, in_aura, nearby_enemies)
-- no number: melee defence (Melee Resist 22)
 
 ### Arctic Blast (T4, 6,400)
 - stats: Spirit Resist 10%
@@ -778,7 +775,7 @@ Modelling choices that apply to many items:
 ### Mercurial Magnum (T4, 6,400)
 - stats: Max Ammo 20%, Spirit Power 7
 - +22% fire rate for one clip (2.6s) per cast, x 0.26 (assumes fight_s)
-- +70 on the imbued cast x 1 (assumes fight_s)
+- +70 on the imbued cast x 1.1 (assumes fight_s)
 - bullets +43.6% of base bullet damage as spirit for that clip, x 0.25 (assumes fight_s)
 - no number: timing details (reloads on the imbued cast)
 

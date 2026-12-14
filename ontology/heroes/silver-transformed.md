@@ -39,7 +39,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Go For The Throat
 - What it does [text]: Deal Melee Damage to all enemies in front of you, receiving a Heal for a portion of the damage dealt. The damage is increased the lower health they have.
-- Base damage [file]: none on the card
+- Base damage [file]: Damage 0.0 melee (+1.5 x light melee)
 - Numbers [file]: cooldown 6.5 s; range Cast Range 7.5 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Missing Health Damage 6%; Unknown(LifeStealPercentOnHit) 40
@@ -49,7 +49,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 2: Mauling Leap
 - What it does [text]: Leap forward, mauling the first enemy hit for Melee Damage. They suffer from reduced Bullet Resist and take Spirit Damage over time.
-- Base damage [file]: Damage Per Second 15/s (+0.15 x SP) [On Hit]
+- Base damage [file]: Damage 0.0 (+1.5 x light melee); Damage Per Second 15/s (+0.15 x SP) [On Hit]
 - Numbers [file]: cooldown 16 s; range Cast Range 18.1 m; channel 0.55 s
 - Spirit scaling [file]: Damage Per Second +0.15 x SP
 - Other card stats [file]: Bullet Resist -8%; Debuff Duration 6s
@@ -83,14 +83,13 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 614 | 96 | 14% | 96 | 14% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 760 | 112 | 13% | 112 | 13% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 987 | 136 | 12% | 136 | 12% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 614 | 309 | 33% | 309 | 33% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 760 | 367 | 33% | 367 | 33% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 987 | 458 | 32% | 458 | 32% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Go For The Throat (cd 6.5 s): 0 counted
-  - not counted: no damage number on the card
-- [2] Mauling Leap (cd 7 s): Damage Per Second 27.6/s x 0.55 s (channel time 0.55 s) = **15**
+- [1] Go For The Throat (cd 6.5 s): Damage 142.9 melee (30 + 1.5 x light melee) = **143**
+- [2] Mauling Leap (cd 7 s): Damage 112.9 (0.0 + 1.5 x light melee) + Damage Per Second 27.6/s x 0.55 s (channel time 0.55 s) = **128**
 - [3] Tail Whack (cd 18 s): Damage 96.4 (70 + 1.5 x SP) = **96**
 - [4] Lycan Curse (cd 60 s): 0 counted
   - not counted: boosts the hero's own gun (Fire Rate 60): not modelled by the calculator
@@ -100,13 +99,13 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +15.8 (+16.5%) | +61.4 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +15.8 (+14.2%) | +76.0 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +15.8 (+11.6%) | +98.7 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +15.8 (+5.1%) | +61.4 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +15.8 (+4.3%) | +76.0 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +15.8 (+3.5%) | +98.7 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 13%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 33%, 3 abilities with counted damage).
 Caution, not counted in full: Lycan Curse (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -114,6 +113,7 @@ Caution, not counted in full: Lycan Curse (reasons listed above). The rotation a
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **melee damage** · Go For The Throat (slot 1): 0 melee damage, base, T1 30 melee damage [file ability-cards.json#hero_werewolf_transformed.1.Info1]
 - **melee damage** · Go For The Throat (slot 1): 6% of the target's missing health, base, T3 10% of the target's missing health, Missing Health Damage [file ability-cards.json#hero_werewolf_transformed.1.Info1]
 - **bullet resist shred** · Mauling Leap (slot 2): 8%, 6s, base, T3 20% [text english.json#ability_werewolf_maulingleap_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -129,6 +129,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Mauling Leap (slot 2): 0 spirit damage, base [file ability-cards.json#hero_werewolf_transformed.2.Info1]
 - **disarm** · Tail Whack (slot 3): 2s, base, T3 3.5s [text english.json#ability_werewolf_cripplingslash_desc +2]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -180,10 +181,10 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - ammo: clip 0 rounds, empties in 0.00 s of fire (rule: clip <= 12 or empties in <= 2.5 s)
 - per-shot damage (headshots): 25 damage per shot (rule: >= 15)
 - gun range: full damage to 20 m, 6th of 45 (rule: top third)
-- spirit power: +10 SP adds 15.8 to the mid rotation (+14.2%; rule: >= 5%)
-- weapon damage: gun is 87% of the mid damage profile; +10% weapon damage adds 76.0 per 10 s (rule: gun share >= 50%)
+- range (ability): Go For The Throat cast range is 7.5 m (rule: damaging ability with cast range <= 12 m)
+- weapon damage: gun is 67% of the mid damage profile; +10% weapon damage adds 76.0 per 10 s (rule: gun share >= 50%)
 - ability duration: Lycan Curse lasts 15 s (rule: duration >= 6 s)
-- high base health: 785 HP, 6th of 45 (rule: top third)
+- high base health: level 1, no items, 785 HP, 6th of 45 (rule: top third); health per boon +33, 40th of 45; at 30 boons, no items, 1,775 HP, 36th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

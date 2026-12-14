@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +69.5 (+10.3%) | +60.5 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +71.8 (+8.4%) | +82.7 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 53%, 4 abilities with counted damage).
 Caution, not counted in full: Flawless Advance, Itani Lo Sahn (reasons listed above). The rotation and gun totals are a floor.
@@ -201,6 +201,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - range (ability): Riposte reaches 35 m (rule: cast range >= 30 m)
 - spirit power: +10 SP adds 69.5 to the mid rotation (+10.3%; rule: >= 5%)
 - ability duration: Flawless Advance lasts 8 s (rule: duration >= 6 s)
+- health: level 1, no items, 730 HP, 25th of 45 (middle third); health per boon +47, 14th of 45; at 30 boons, no items, 2,140 HP, 15th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

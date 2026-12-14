@@ -323,3 +323,40 @@ Before/after of the complained-about calls: scratchpad script `r5/calls.py` run 
 - Checks: 4 unittest modules 78 OK; selfcheck failures 0, structured cross-check 0 differ; record_check unchanged
   (unexplained 12 / 12 / 14); both review dry runs and the live dry run exit 0; build.py rebuild leaves the
   structured JSON unchanged; hero sheets regenerate identically.
+
+## Round 6 (2026-12-14): match 3 (Venator, data/buy_tests/match3/gaps.md)
+
+- Scan of every scale entry in ability-cards.json (45 heroes). Non-spirit, non-timer types: weapon_damage_increase
+  and weapon_damage (Venator grenade / Gutshot / Ira Domini, Deadman Danny Chimera and Jettison Fuel, Rat King
+  Scrap Grenade and Rule Ratannia, Haze Fixation T3), weapon_power (Paradox Kinetic Carbine), melee / heavy_melee
+  (Bebop, Drifter, Calico, Viscous, Billy, Silver, Silver transformed, Yamato), healing (19 lifesteal / heal-%
+  lines), power_increase (per boon). ability-data only: damage, parry_cd.
+- calc/deadlock_calc.py: weapon-scaled lines = base + k x bonus weapon damage % (items + Weapon investment,
+  conditional items averaged), rule WEAPON_SCALED_ABILITY; melee-scaled = base + k x light/heavy melee, rule
+  MELEE_SCALED_ABILITY. Damage rows carry dtype (spirit / bullet / melee / pure); bullet and melee rows use the
+  target's bullet resist; gun buffs typed as bullet damage (Lash Grapple, Haze Bullet Dance, Grey Talon Rain
+  of Arrows) are not hits. weapon_power and healing: "NOT MODELLED ... this number is without it" on the row.
+- ontology/structured/build.py: damage rows for every damage card type, with other_scaling per tier; ability
+  entities carry `behaviour` (channel bits and ability-data channel time). Rebuild: 487 entities, 2138
+  relations; second rebuild identical.
+- query.ability_numbers: new kwargs weapon_pct, light_melee, heavy_melee, boons (backwards compatible); tools fill
+  them from a holder build. Test: calculator and query agree on every weapon/melee-scaled line, every tier.
+- Undervaluation at a mid build (10,100 souls, tiers 2,2,2,2, 4 generic items), ability damage per fight
+  before -> after: Silver transformed 122 -> 629 (fight total +37%), Rat King 18 -> 391 (+34%), Venator 483 ->
+  734 (+15%), Viscous 382 -> 568 (+13%), Holliday 367 -> 502 (+10%), Deadman Danny 609 -> 726 (+8%), Calico
+  +6%, Yamato +5%, Bebop +4%. Hero sheet labels: Calico, Venator, Viscous gun -> hybrid.
+- Spellbreaker: valued on the target's own spirit hits (calculator at its souls, items, tiers) when target_hero
+  is given; target_tiers added (not given: T0 assumed and the T3 hits shown). No target: "enemy_spirit_hit
+  DEFAULT". Silencer: debuff counted from when the bullet build-up fills, once per fight (10 s immunity).
+- Low end: the gain at both ends of the assumption ranges, the worse one, never above the headline (Colossus'
+  low end used fight_s=5, where its active covers more). Test over every shop item.
+- Slots: free_slots and sell (calculator CLI --free-slots / --sell, tool args). Upgrades: "takes its
+  component's slot"; new items with 0 free: "NO FREE SLOT", and with sell: the headline net of the sale.
+- what_answers: one CHANNEL line per channelled ability (>= 2 s or unknown length): channel time at the tier,
+  line of sight from the tooltip, Cursed Relic [text], stun items [inferred], Silence Wave does not [text].
+  Shop form header shortened (Seven, 4.7k -> 4.2k chars with the new line).
+- Hero sheets: SpiritScaling line split (gun stats vs resists); health line says level 1 base, per boon and at
+  30 boons with ranks (Venator: 10th base, 19th per boon, 17th at 30 boons).
+- calc/MODEL_NOTES.md regenerated (--item-notes); calc/README.md weapon-scaling paragraph updated.
+- Checks: 4 unittest modules 85 OK; selfcheck failures 0, cross-check 0 differ; record_check identical to HEAD
+  (unexplained 22 / 12 / 22 over the 4 records now present); both review dry runs and the live dry run exit 0.

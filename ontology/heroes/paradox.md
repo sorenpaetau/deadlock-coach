@@ -57,7 +57,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Kinetic Carbine
 - What it does [text]: Charge up a powerful shot of time energy, dealing Spirit Damage and applying a Time-Stop to enemies hit. The damage dealt increases with Weapon Damage. Move speed is increased while charging. While in the air and charging, [ads] to timeslow your movement.
-- Base damage [file]: Max Damage 5; Min Damage 5; Max Damage (weapon-scaled); Min Damage (weapon-scaled)
+- Base damage [file]: Max Damage 5; Min Damage 5; Max Damage (scales with base weapon damage: not modelled); Min Damage (scales with base weapon damage: not modelled)
 - Numbers [file]: cooldown 28 s; range: none on the card
 - Spirit scaling [file]: Bonus Speed +0.13 x SP
 - Other card stats [file]: Max Time-Stop 0.4s; Bonus Speed 25%; Charge Hold Duration 3.5s; HeadShot Bonus 14%
@@ -90,8 +90,8 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Kinetic Carbine (cd 16 s): 0 counted
   - not counted: HeadShot Bonus 14%: damage as a percent of something else, not modelled
-  - not counted: Max Damage: scales with weapon damage, calculator does not model it
-  - not counted: Min Damage: scales with weapon damage, calculator does not model it
+  - not counted: Max Damage: scales with base weapon damage [wiki: Weapon Damage], unit not in the files: not modelled
+  - not counted: Min Damage: scales with base weapon damage [wiki: Weapon Damage], unit not in the files: not modelled
   - not counted: Max Damage: also scales with weapon_power, not applied
   - not counted: Min Damage: also scales with weapon_power, not applied
 - [4] Paradoxical Swap (cd 65 s): Swap Damage 169.4 (150 + 1.1 x SP) = **169**
@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +19 (+8.0%) | +58.1 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +19 (+7.1%) | +77.5 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 29%, 2 abilities with counted damage).
 Caution, not counted in full: Kinetic Carbine (reasons listed above). The rotation and gun totals are a floor.
@@ -153,7 +153,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
-- **spirit damage** · Kinetic Carbine (slot 3): 5 spirit damage, base, Max Damage [file ability-cards.json#hero_chrono.3.Info1]
+- **spirit damage** · Kinetic Carbine (slot 3): 5 spirit damage, base, T3 5 spirit damage, Max Damage [file ability-cards.json#hero_chrono.3.Info1]
 - **spirit damage** · Kinetic Carbine (slot 3): 5 spirit damage, base, Min Damage [file ability-cards.json#hero_chrono.3.Info1]
 - **time stop** · Kinetic Carbine (slot 3): 0.4s, base, T1 0.8s, maximum on charged shot [text english.json#citadel_ability_chrono_kinetic_carbine_desc +2]
   - gets through (wiki) · Metal Skin does_not_block — spirit damage, not bullets
@@ -184,12 +184,13 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 19 to the mid rotation (+8.0%; rule: >= 5%)
 - weapon damage: gun is 71% of the mid damage profile; +10% weapon damage adds 58.1 per 10 s (rule: gun share >= 50%)
 - charges: Time Wall has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +48, 12th of 45; at 30 boons, no items, 2,135 HP, 16th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
 - Kinetic Carbine: HeadShot Bonus 14%: damage as a percent of something else, not modelled
-- Kinetic Carbine: Max Damage: scales with weapon damage, calculator does not model it
-- Kinetic Carbine: Min Damage: scales with weapon damage, calculator does not model it
+- Kinetic Carbine: Max Damage: scales with base weapon damage [wiki: Weapon Damage], unit not in the files: not modelled
+- Kinetic Carbine: Min Damage: scales with base weapon damage [wiki: Weapon Damage], unit not in the files: not modelled
 - Kinetic Carbine: Max Damage: also scales with weapon_power, not applied
 - Kinetic Carbine: Min Damage: also scales with weapon_power, not applied
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +30.5 (+3.8%) | +38.6 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +45.5 (+5.1%) | +48.5 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 67%, 2 abilities with counted damage).
 
@@ -201,6 +201,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - gun range: full damage to 20 m, 6th of 45 (rule: top third)
 - charges: Healing Needles has 1 charge(s), +charges at T1 (rule: >= 2 charges or an upgrade adds charges)
 - staying uninterrupted: Lurking Terrors channels 7.0 s (rule: channel >= 2 s)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +34, 39th of 45; at 30 boons, no items, 1,715 HP, 40th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

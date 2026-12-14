@@ -23,7 +23,7 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 116 | |
 
 Growth per boon (level-up) [file]: +0.431 bullet damage, +47 health, +1.1 spirit power; burst DPS +1.39, sustained DPS +0.90 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): TechResist +0.02 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): spirit resist % +0.02 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +26.3 (+3.2%) | +33.7 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +26.7 (+3.0%) | +46.3 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 71%, 4 abilities with counted damage).
 Caution, not counted in full: Threadsap, Granny Long Legs (reasons listed above). The rotation and gun totals are a floor.
@@ -206,6 +206,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - ability duration: Granny Long Legs lasts 10 s (rule: duration >= 6 s)
 - charges: Threadsap has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
 - staying uninterrupted: Feed The Birds channels 6.5 s (rule: channel >= 2 s)
+- health: level 1, no items, 740 HP, 16th of 45 (middle third); health per boon +47, 14th of 45; at 30 boons, no items, 2,150 HP, 13th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

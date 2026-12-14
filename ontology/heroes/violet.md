@@ -101,7 +101,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +71.2 (+14.3%) | +48.7 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +75.2 (+12.1%) | +58.5 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
 Caution, not counted in full: Living Ink, Flow State (reasons listed above). The rotation and gun totals are a floor.
@@ -197,7 +197,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - ability duration: Abstract Landscape lasts 6 s (rule: duration >= 6 s)
 - charges: Living Ink has 2 charge(s) (rule: >= 2 charges or an upgrade adds charges)
 - staying uninterrupted: Still Life channels 2.6 s (rule: channel >= 2 s)
-- low base health: 675 HP, 41st of 45 (rule: bottom third)
+- low base health: level 1, no items, 675 HP, 41st of 45 (rule: bottom third); health per boon +36, 35th of 45; at 30 boons, no items, 1,755 HP, 38th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

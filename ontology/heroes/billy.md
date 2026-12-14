@@ -37,7 +37,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Bashdown
 - What it does [text]: Slam your bat into the ground, Pulling enemies down and dealing Melee Damage. The slam creates a shockwave that deals Spirit Damage and applies Knock Up.
-- Base damage [file]: Damage 35 (+1.1 x SP)
+- Base damage [file]: Melee Damage 0.0 melee (+0.9 x light melee); Damage 35 (+1.1 x SP)
 - Numbers [file]: cooldown 35 s; range Cast Range 4 m, WaveEndRadius 8 m; channel 0.3 s; charges 1, 8 s between charges
 - Spirit scaling [file]: Damage +1.1 x SP
 - Other card stats [file]: Duration 0.4s
@@ -80,12 +80,13 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 412 | 369 | 47% | 98 | 19% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 478 | 430 | 47% | 128 | 21% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 580 | 526 | 48% | 174 | 23% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 412 | 380 | 48% | 110 | 21% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 478 | 444 | 48% | 141 | 23% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 580 | 568 | 49% | 216 | 27% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Bashdown (cd 25 s): Damage 54.4 (35 + 1.1 x SP) = **54**
+- [1] Bashdown (cd 25 s): Melee Damage 67.8 melee (0.0 + 0.9 x light melee) = **68**
+  - not counted: Damage 54.4: a second hit row; only the largest hit is counted (can't tell if both land)
 - [2] Rising Ram (cd 32 s): Damage 73.4 (40 + 1.9 x SP) = **73**
 - [3] Blasted (cd 25 s): 0 counted
   - not counted: no damage number on the card
@@ -96,13 +97,14 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +62.2 (+16.9%) | +41.2 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +62.2 (+14.4%) | +47.8 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +62.2 (+11.8%) | +58.0 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +51.2 (+13.5%) | +41.2 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +51.2 (+11.5%) | +47.8 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +51.2 (+9.0%) | +58.0 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 47%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 48%, 3 abilities with counted damage).
+Caution, not counted in full: Bashdown (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -112,6 +114,8 @@ On enemies:
 - **knockup** · Bashdown (slot 1): 0.4s (not extended by duration items), base, shockwave [text english.json#ability_punkgoat_ult_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **melee damage** · Bashdown (slot 1): 0 melee damage, base, T3 0 melee damage, Melee Damage [file ability-cards.json#hero_punkgoat.1.Info1]
+- **melee damage** · Bashdown (slot 1): 0 melee damage, T3 [file ability-cards.json#hero_punkgoat.1.Info1]
 - **pull** · Bashdown (slot 1): 0.75s (not extended by duration items), base, slam pulls down [text english.json#ability_punkgoat_ult_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -168,14 +172,15 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - on-hit / build-up effects: 11.8 hits per second (rule: >= 8)
 - close range: 1 pellet(s) per shot, full damage only to 14 m (rule: pellets > 1 or falloff starts <= 15 m)
 - range (ability): Bashdown cast range is 4 m (rule: damaging ability with cast range <= 12 m)
-- spirit power: +10 SP adds 62.2 to the mid rotation (+14.4%; rule: >= 5%)
-- weapon damage: gun is 53% of the mid damage profile; +10% weapon damage adds 47.8 per 10 s (rule: gun share >= 50%)
+- spirit power: +10 SP adds 51.2 to the mid rotation (+11.5%; rule: >= 5%)
+- weapon damage: gun is 52% of the mid damage profile; +10% weapon damage adds 47.8 per 10 s (rule: gun share >= 50%)
 - ability duration: Blasted lasts 8 s (rule: duration >= 6 s)
 - charges: Bashdown has 1 charge(s), +charges at T2 (rule: >= 2 charges or an upgrade adds charges)
-- high base health: 775 HP, 10th of 45 (rule: top third)
+- high base health: level 1, no items, 775 HP, 10th of 45 (rule: top third); health per boon +55, 5th of 45; at 30 boons, no items, 2,425 HP, 7th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
+- Bashdown: Damage 54.4: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

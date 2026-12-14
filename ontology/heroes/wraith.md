@@ -23,7 +23,7 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 116 | |
 
 Growth per boon (level-up) [file]: +0.14 bullet damage, +37 health, +1.1 spirit power; burst DPS +1.48, sustained DPS +0.94 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): SprintSpeed +0.05 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): SprintSpeed +0.05 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +19.5 (+6.1%) | +53.0 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +19.5 (+5.6%) | +66.2 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 38%, 2 abilities with counted damage).
 Caution, not counted in full: Card Trick, Full Auto (reasons listed above). The rotation and gun totals are a floor.
@@ -214,6 +214,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 19.5 to the mid rotation (+6.1%; rule: >= 5%)
 - weapon damage: gun is 62% of the mid damage profile; +10% weapon damage adds 53.0 per 10 s (rule: gun share >= 50%)
 - charges: Card Trick has 2 charge(s), +charges at T1 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +37, 32nd of 45; at 30 boons, no items, 1,805 HP, 34th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

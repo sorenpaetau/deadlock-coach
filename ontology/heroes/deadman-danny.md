@@ -47,20 +47,20 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 2: Chimera Mk1
 - What it does [text]: Hold [mantle] to fly, building up heat. When max heat is reached, your jetpack will begin to overheat. Overheating: After a short delay, dive to the ground. Upon impact, create an explosion that deals damage and launches you and nearby enemies.
-- Base damage [file]: Explosion Damage 70 (+1.5 x SP); Explosion Damage (weapon-scaled)
+- Base damage [file]: Explosion Damage 70 (+1.5 x SP); Explosion Damage 70 bullet (+1.4 x bonus weapon damage %)
 - Numbers [file]: cooldown 21 s; range Radius 6.5 m; channel 5 s
 - Spirit scaling [file]: Explosion Damage +1.5 x SP
-- Other card stats [file]: Cooldown 21s; Explosion Damage 70; Self Stun 1.3s; Self Damage 10% Max Health
+- Other card stats [file]: Cooldown 21s; Self Stun 1.3s; Self Damage 10% Max Health
 - T1: Heat vents faster while grounded [text]; file: HeatDrainRate -4 [file]
 - T2: On Hero Hit: Heal and take no self damage [text]; file: HealOnHit  (spirit scale +1.7), SelfDamageReductionOnPlayerHitPercent +100 [file]
 - T3: On Hero Hit: -50% Cooldown and +120 Spirit Damage [text]; file: ExplosionDamage +120 -> 190, OverheatLockoutDurationReductionOnPlayerHitPercent +50 [file]
 
 ### Ability 3: Jettison Fuel
 - What it does [text]: Spray fuel dealing Weapon DPS and shredding Bullet Resist, building up to a huge backblast that deals Spirit Damage and knocks you backwards. Vents the jetpack when dealing damage.
-- Base damage [file]: Burst Damage 35 (+0.95 x SP); Damage Per Second (weapon-scaled)
+- Base damage [file]: Damage Per Second 30/s bullet (+0.8 x bonus weapon damage %); Burst Damage 35 (+0.95 x SP)
 - Numbers [file]: cooldown 22 s; range: none on the card; duration 2 s
 - Spirit scaling [file]: Burst Damage +0.95 x SP
-- Other card stats [file]: Damage Per Second 30; Bullet Resist -15%; Debuff Duration 7s
+- Other card stats [file]: Bullet Resist -15%; Debuff Duration 7s
 - T1: file: AbilityCooldown -8 -> 14 [file]
 - T2: +60 Burst Damage On Backblast Hit: +18% Fire Rate for 7s [text]; file: ScorchDamage +60 -> 95, BonusFireRate +18, BuffDuration +7 [file]
 - T3: -10% Bullet Resist Shred On Backblast Hit: Apply a Mark [text]; file: BulletResistReduction -10 -> -25, BurstMarkStacks +1 [file]
@@ -81,17 +81,16 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 390 | 344 | 47% | 177 | 31% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 473 | 494 | 51% | 316 | 40% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 602 | 693 | 53% | 500 | 45% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 390 | 404 | 51% | 237 | 38% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 473 | 554 | 54% | 376 | 44% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 602 | 753 | 56% | 560 | 48% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Strix Salvo (cd 14 s): Marked Damage 107.8 (90 + 1.012 x SP) = **108**
   - not counted: Damage 67.9: a second hit row; only the largest hit is counted (can't tell if both land)
 - [2] Chimera Mk1 (cd 13.8 s): Explosion Damage 96.4 (70 + 1.5 x SP) = **96**
-  - not counted: Explosion Damage: scales with weapon damage, calculator does not model it
-- [3] Jettison Fuel (cd 14 s): Burst Damage 111.7 (95 + 0.95 x SP) = **112**
-  - not counted: Damage Per Second: scales with weapon damage, calculator does not model it
+  - not counted: Explosion Damage 70: a second hit row; only the largest hit is counted (can't tell if both land)
+- [3] Jettison Fuel (cd 14 s): Burst Damage 111.7 (95 + 0.95 x SP) + Damage Per Second 30/s x 2 s (Duration header 2 s) = **172**
 - [4] Close The Deal (cd 100 s): Damage 177.6 (160 + 1 x SP) = **178**
   - not counted: Falling Damage 4.6 (= 3 + 0.09 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Gun: 47.3 sustained DPS x 10 s = **473**
@@ -100,14 +99,14 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +44.6 (+13.0%) | +39.0 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +44.6 (+9.0%) | +47.3 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +47.8 (+6.9%) | +60.2 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +44.6 (+11.0%) | +39.0 (+10.0%) | +18.4 (+4.6%) |
+| mid | +0.0 (+0.0%) | +44.6 (+8.1%) | +47.3 (+10.0%) | +16 (+2.9%) |
+| late | +0.0 (+0.0%) | +47.8 (+6.4%) | +60.2 (+10.0%) | +16 (+2.1%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
-Caution, not counted in full: Strix Salvo, Chimera Mk1, Jettison Fuel, Close The Deal (reasons listed above). The rotation and gun totals are a floor.
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 54%, 4 abilities with counted damage).
+Caution, not counted in full: Strix Salvo, Chimera Mk1, Close The Deal (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -127,6 +126,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage** · Strix Salvo (slot 1): 27 (+0.62/SP) spirit damage, base, T2 57 spirit damage, T3 57 spirit damage [file ability-cards.json#hero_deadpack.1.Info1]
 - **spirit damage** · Strix Salvo (slot 1): 45 (+1.012/SP) spirit damage, base, T2 90 spirit damage, T3 90 spirit damage, Marked Damage [file ability-cards.json#hero_deadpack.1.Info1]
+- **bullet damage** · Chimera Mk1 (slot 2): 70 bullet damage, base, Explosion Damage [file ability-cards.json#hero_deadpack.2.Info1]
 - **knockup** · Chimera Mk1 (slot 2): 0.9s (not extended by duration items), base, dive impact [text english.json#ability_deadpack_rocketeer_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -177,14 +177,14 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 - per-shot damage (headshots): 15.6 damage per shot (rule: >= 15)
 - range (ability): Strix Salvo reaches 35 m (rule: cast range >= 30 m)
-- spirit power: +10 SP adds 44.6 to the mid rotation (+9.0%; rule: >= 5%)
+- spirit power: +10 SP adds 44.6 to the mid rotation (+8.1%; rule: >= 5%)
 - staying uninterrupted: Chimera Mk1 channels 5.0 s (rule: channel >= 2 s)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +41, 26th of 45; at 30 boons, no items, 1,925 HP, 28th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
 - Strix Salvo: Damage 67.9: a second hit row; only the largest hit is counted (can't tell if both land)
-- Chimera Mk1: Explosion Damage: scales with weapon damage, calculator does not model it
-- Jettison Fuel: Damage Per Second: scales with weapon damage, calculator does not model it
+- Chimera Mk1: Explosion Damage 70: a second hit row; only the largest hit is counted (can't tell if both land)
 - Close The Deal: Falling Damage 4.6 (= 3 + 0.09 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Strix Salvo: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

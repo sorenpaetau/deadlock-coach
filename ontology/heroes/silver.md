@@ -46,7 +46,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - T3: If you hit all shots, deal +7% current health as damage [text]; file: StackDuration +3, MaxStacks +3, BonusCurrentHealthDamagePercentage +7 [file]
 
 ### Ability 2: Boot Kick
-- Base damage [file]: Bonus Damage 25 (+2 x SP)
+- Base damage [file]: Damage 0.0 (+0.9 x light melee); Bonus Damage 25 (+2 x SP)
 - Numbers [file]: cooldown 21 s; range Cast Range 10.6 m; channel 0.35 s
 - Spirit scaling [file]: Bonus Damage +2 x SP
 - Other card stats [file]: Mark Duration 3s
@@ -80,14 +80,15 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 353 | 93 | 21% | 93 | 21% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 417 | 128 | 24% | 128 | 24% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 353 | 107 | 23% | 107 | 23% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 417 | 136 | 25% | 136 | 25% |
 | late | 32,100 | 30 | 3,3,3,2 | 33 | 515 | 264 | 34% | 264 | 34% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Slam Fire (cd 15 s): 0 counted
   - not counted: boosts the hero's own gun (Fire Rate 300): not modelled by the calculator
-- [2] Boot Kick (cd 15 s): Bonus Damage 60.2 (25 + 2 x SP) = **60**
+- [2] Boot Kick (cd 15 s): Damage 67.8 (0.0 + 0.9 x light melee) = **68**
+  - not counted: Bonus Damage 60.2: a second hit row; only the largest hit is counted (can't tell if both land)
 - [3] Entangling Bola (cd 15 s): Damage 68.2 (40 + 1.6 x SP) = **68**
 - [4] Lycan Curse (cd 60 s): 0 counted
   - not counted: boosts the hero's own gun (Fire Rate 60): not modelled by the calculator
@@ -97,14 +98,14 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +36 (+38.8%) | +35.3 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +36 (+28.0%) | +41.7 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +21.4 (+20.0%) | +35.3 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +28.4 (+20.9%) | +41.7 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +36 (+13.6%) | +51.5 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 24%, 2 abilities with counted damage).
-Caution, not counted in full: Slam Fire, Lycan Curse (reasons listed above). The rotation and gun totals are a floor.
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 25%, 2 abilities with counted damage).
+Caution, not counted in full: Slam Fire, Boot Kick, Lycan Curse (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -120,6 +121,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Boot Kick (slot 2): 0 spirit damage, base [file ability-cards.json#hero_werewolf.2.Info1]
 - **spirit damage** · Boot Kick (slot 2): 25 (+2/SP) spirit damage, base, T3 105 spirit damage, Bonus Damage [file ability-cards.json#hero_werewolf.2.Info2]
 - **movement silence** · Entangling Bola (slot 3): 1.5s, base, T3 2.25s [text english.json#ability_werewolf_netshot_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -182,14 +184,15 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - per-shot damage (headshots): 37.1 damage per shot (rule: >= 15)
 - close range: 7 pellet(s) per shot, full damage only to 17 m (rule: pellets > 1 or falloff starts <= 15 m)
 - range (ability): Boot Kick cast range is 10.6 m (rule: damaging ability with cast range <= 12 m)
-- spirit power: +10 SP adds 36 to the mid rotation (+28.0%; rule: >= 5%)
-- weapon damage: gun is 76% of the mid damage profile; +10% weapon damage adds 41.7 per 10 s (rule: gun share >= 50%)
+- spirit power: +10 SP adds 28.4 to the mid rotation (+20.9%; rule: >= 5%)
+- weapon damage: gun is 75% of the mid damage profile; +10% weapon damage adds 41.7 per 10 s (rule: gun share >= 50%)
 - ability duration: Lycan Curse lasts 15 s (rule: duration >= 6 s)
-- high base health: 785 HP, 6th of 45 (rule: top third)
+- high base health: level 1, no items, 785 HP, 6th of 45 (rule: top third); health per boon +33, 40th of 45; at 30 boons, no items, 1,775 HP, 36th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
 - Slam Fire: boosts the hero's own gun (Fire Rate 300): not modelled by the calculator
+- Boot Kick: Bonus Damage 60.2: a second hit row; only the largest hit is counted (can't tell if both land)
 - Lycan Curse: boosts the hero's own gun (Fire Rate 60): not modelled by the calculator
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

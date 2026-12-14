@@ -650,9 +650,25 @@ def _(c):
 @model("upgrade_spellbreaker")
 def _(c):
     n = min(c.procs(c.block_cd("SpiritDamageReductionProc")), c.a("big_spirit_hits"))
-    hit = max(c.a("enemy_spirit_hit"), c.v("DamageThreshold"))
+    thr = c.v("DamageThreshold")
     r = c.v("SpiritDamageReductionProc")
-    c.add("spell_absorb", r / 100 * hit * n, f"blocks {r:g}% of a {hit:g} spirit hit x {n:g} (enemy_spirit_hit, big_spirit_hits)")
+    eh = c.env.get("enemy_hits")
+    if eh:
+        # the target's own hits at its build and tiers (calculator), not the default hit size
+        over = [(nm, v) for nm, v in eh["hits"] if v > thr]
+        under = ", ".join(f"{nm} {v:.0f}" for nm, v in eh["hits"] if v <= thr)
+        if over:
+            nm, hit = max(over, key=lambda x: x[1])
+            c.add("spell_absorb", r / 100 * hit * n,
+                  f"blocks {r:g}% of {eh['hero']}'s {nm} {hit:.0f} (over {thr:g}) x {n:g} (big_spirit_hits)"
+                  + (f"; under {thr:g}: {under}" if under else "") + f" [{eh['said']}]")
+        else:
+            c.add("info", 0, f"no hit of {eh['hero']} clears {thr:g} at its build: "
+                                       f"{under or 'no single spirit hit'} [{eh['said']}]; only its passive resist counts")
+        return
+    hit = max(c.a("enemy_spirit_hit"), thr)
+    c.add("spell_absorb", r / 100 * hit * n, f"blocks {r:g}% of a {hit:g} spirit hit x {n:g} (enemy_spirit_hit "
+                                             f"DEFAULT, no enemy given: give target_hero and its tiers; big_spirit_hits)")
 
 
 @model("upgrade_unstoppable")
@@ -1550,8 +1566,15 @@ def _(c):
 
 @model("upgrade_proc_silence")
 def _(c):
-    u = c.a("debuff_uptime")
-    c.add("enemy_spirit_out", -c.v("TechDamageReduction") * u, f"target spirit damage {c.v('TechDamageReduction'):g}%, x {u:.2f}")
+    # the -25% spirit debuff lasts DebuffDuration after the bullet build-up fills; the target is then immune to
+    # build-up for ImmunityDuration after the silence, so one debuff per fight [text: upgrade_proc_silence_desc]
+    _, shots, t = _buildup_uptime(c)
+    T, d = c.T(), c.v("DebuffDuration")
+    u = min(max(0.0, T - t), d) / T if T else 0.0
+    c.add("enemy_spirit_out", -c.v("TechDamageReduction") * u,
+          f"target spirit damage {c.v('TechDamageReduction'):g}% for {d:g}s once the build-up fills ({shots} hits, "
+          f"{t:.1f}s of firing with every bullet hitting), x {u:.2f} of a {T:g}s fight (fight_s)",
+          peak=-c.v("TechDamageReduction"))
     c.nv("cc", "SilenceDuration", "ImmunityDuration", "BuildUpPerShot", "BuildUpDuration", note="build-up silence 2.5 s")
     c.read("DebuffDuration")
 

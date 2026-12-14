@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +32 (+12.7%) | +54.0 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +32 (+8.0%) | +66.1 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 32%, 2 abilities with counted damage).
 Caution, not counted in full: Lil Helpers (reasons listed above). The rotation and gun totals are a floor.
@@ -222,7 +222,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 32 to the mid rotation (+12.7%; rule: >= 5%)
 - weapon damage: gun is 68% of the mid damage profile; +10% weapon damage adds 54.0 per 10 s (rule: gun share >= 50%)
 - charges: Pillow Toss has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
-- low base health: 650 HP, 43rd of 45 (rule: bottom third)
+- low base health: level 1, no items, 650 HP, 43rd of 45 (rule: bottom third); health per boon +30, 43rd of 45; at 30 boons, no items, 1,550 HP, 44th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

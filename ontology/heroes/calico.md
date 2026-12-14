@@ -47,10 +47,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 2: Leaping Slash
 - What it does [text]: Dash forward before slashing all enemies in a circle, dealing Melee Damage. If the ability hits at least one hero, Heal a small amount of health.
-- Base damage [file]: none on the card
+- Base damage [file]: Impact Damage 10 melee (+0.8 x light melee)
 - Numbers [file]: cooldown 13 s; range Cast Range 9 m, Slash Radius 4 m
 - Spirit scaling [file]: Heal Amount +1.4 x SP
-- Other card stats [file]: Impact Damage 10; Heal Amount 40
+- Other card stats [file]: Heal Amount 40
 - T1: file: HealAmount +25 -> 65 [file]
 - T2: Heroes killed within 3s grant +200 souls [text]; file: BonusGoldOnKill +200, BountyDuration +3 [file]
 - T3: +100 Damage & On Hero Hit: 60% Cooldown Refund [text]; file: CooldownRefundPercent +60, ImpactDamage +100 -> 110 [file]
@@ -81,14 +81,13 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 469 | 205 | 30% | 50 | 10% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 555 | 292 | 34% | 56 | 9% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 688 | 311 | 31% | 66 | 9% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 469 | 274 | 37% | 119 | 20% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 555 | 373 | 40% | 137 | 20% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 688 | 510 | 43% | 265 | 28% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Gloom Bombs (cd 11 s): Damage 56.3 (45 + 0.644 x SP) = **56**
-- [2] Leaping Slash (cd 13 s): 0 counted
-  - not counted: no damage number on the card
+- [2] Leaping Slash (cd 13 s): Impact Damage 80.6 melee (10 + 0.8 x light melee) = **81**
 - [3] Ava (cd 30 s): 0 counted
   - not counted: no damage number on the card
 - [4] Return to Shadows (cd 95 s): Damage 235.7 (225 + 0.609336 x SP) = **236**
@@ -98,13 +97,13 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +12.5 (+6.1%) | +46.9 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +12.5 (+4.3%) | +55.5 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +12.5 (+4.0%) | +68.8 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +12.5 (+4.6%) | +46.9 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +12.5 (+3.4%) | +55.5 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +12.5 (+2.5%) | +68.8 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
-**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 34%, 2 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 40%, 3 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -119,6 +118,7 @@ On enemies:
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage** · Gloom Bombs (slot 1): 45 (+0.644/SP) spirit damage, base [file ability-cards.json#hero_nano.1.Info1]
+- **melee damage** · Leaping Slash (slot 2): 10 melee damage, base, T3 110 melee damage, Impact Damage [file ability-cards.json#hero_nano.2.Info1]
 - **spirit damage** · Return to Shadows (ultimate): 150 (+0.609336/SP) spirit damage, base, T2 225 spirit damage [file ability-cards.json#hero_nano.4.Info1]
 
 On self and allies:
@@ -162,8 +162,10 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - on-hit / build-up effects: 42.9 hits per second (rule: >= 8)
 - per-shot damage (headshots): 17.2 damage per shot (rule: >= 15)
 - close range: 9 pellet(s) per shot, full damage only to 20 m (rule: pellets > 1 or falloff starts <= 15 m)
-- weapon damage: gun is 66% of the mid damage profile; +10% weapon damage adds 55.5 per 10 s (rule: gun share >= 50%)
+- range (ability): Leaping Slash cast range is 9 m (rule: damaging ability with cast range <= 12 m)
+- weapon damage: gun is 60% of the mid damage profile; +10% weapon damage adds 55.5 per 10 s (rule: gun share >= 50%)
 - staying uninterrupted: Return to Shadows channels 3 s (rule: channel >= 2 s)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +39, 30th of 45; at 30 boons, no items, 1,865 HP, 31st of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

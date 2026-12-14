@@ -390,6 +390,14 @@
       "tag": "text",
       "src": "localizations/english.json#ability_artist_tether_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_artist_tether.BehaviourBits",
+      "channel_s": 2.6
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -533,6 +541,16 @@
       "text": "Create a circular display of ink that blocks vision and grants allies Spirit.",
       "tag": "text",
       "src": "localizations/english.json#ability_artist_bamboogrove_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "RefundFullCooldownOnChannelInterrupt"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_artist_bamboogrove.BehaviourBits",
+      "channel_s": 0.6
     },
     "upgrades": [
       {
@@ -1991,6 +2009,17 @@
       "tag": "text",
       "src": "localizations/english.json#ability_baba_hexing_brew_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "CooldownOnChannelEnd",
+        "HoldsAtMaxChannel"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_baba_hexing_brew.BehaviourBits",
+      "channel_s": 1.0
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2156,6 +2185,15 @@
       "text": "Cover targets in front of you with bread, adding a stacking slow .",
       "tag": "text",
       "src": "localizations/english.json#ability_baba_ultimate_2_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled",
+        "CooldownOnChannelEnd"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_baba_ultimate_2.BehaviourBits",
+      "channel_s": 6.5
     },
     "upgrades": [
       {
@@ -2638,6 +2676,14 @@
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_bebop_laser_beam_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_bebop_laser_beam.BehaviourBits",
+      "channel_s": 11
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -2959,6 +3005,13 @@
       "tag": "text",
       "src": "localizations/english.json#ability_bookworm_knightbarrier_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_bookworm_knightbarrier.BehaviourBits"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -3240,6 +3293,16 @@
       "text": "Release a wave of spectral knights and steeds that charge across the entire city, healing allies and dealing spirit damage to enemies.",
       "tag": "text",
       "src": "localizations/english.json#ability_bookworm_knightcharge_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "RefundHalfCooldownOnChannelInterrupt"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_bookworm_knightcharge.BehaviourBits",
+      "channel_s": 0.7
     },
     "upgrades": [
       {
@@ -4670,6 +4733,13 @@
       "tag": "text",
       "src": "localizations/english.json#ability_deadpack_chargeblast_desc"
     },
+    "behaviour": {
+      "bits": [
+        "RefundHalfCooldownOnChannelInterrupt"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_deadpack_chargeblast.BehaviourBits"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -4817,6 +4887,15 @@
       "text": "Hold [Mantle] to fly, building up heat. When max heat is reached, your jetpack will begin to overheat.",
       "tag": "text",
       "src": "localizations/english.json#ability_deadpack_rocketeer_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_deadpack_rocketeer.BehaviourBits",
+      "channel_s": 5.0
     },
     "upgrades": [
       {
@@ -5651,6 +5730,15 @@
       "text": "Send the target's physical body to be a guest at the Baroness Hotel.",
       "tag": "text",
       "src": "localizations/english.json#ability_doorman_hotel_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_doorman_hotel.BehaviourBits",
+      "channel_s": 1
     },
     "upgrades": [
       {
@@ -6553,6 +6641,14 @@
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_nikuman_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_nikuman.BehaviourBits",
+      "channel_s": 5
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -6681,6 +6777,14 @@
       "text": "Create a singularity in your hands, dealing spirit damage over time, applying stun, and pulling in nearby enemies.",
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_self_vacuum_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_self_vacuum.BehaviourBits",
+      "channel_s": 2.75
     },
     "upgrades": [
       {
@@ -6966,6 +7070,14 @@
       "text": "Jump to an ally and nap alongside them. Both you and the ally receive a burst heal based on missing health followed by lingering regeneration.",
       "tag": "text",
       "src": "localizations/english.json#ability_familiar_attach_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "CooldownOnChannelEnd"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_familiar_attach.BehaviourBits"
     },
     "upgrades": [
       {
@@ -7272,6 +7384,17 @@
       "tag": "text",
       "src": "localizations/english.json#ability_familiar_ability01_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "CooldownOnChannelEnd",
+        "RefundHalfCooldownOnChannelInterrupt"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_familiar_ability01.BehaviourBits",
+      "channel_s": 1.9
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7572,6 +7695,14 @@
       "tag": "text",
       "src": "localizations/english.json#ability_fencer_riposte_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_fencer_riposte.BehaviourBits",
+      "channel_s": 0.8
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -7854,6 +7985,16 @@
       "text": "Charge up and perform a long range slash. Struck enemies cannot take action or heal and are stuck in slow motion.",
       "tag": "text",
       "src": "localizations/english.json#ability_fencer_ultimate_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "CooldownOnChannelEnd"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_fencer_ultimate.BehaviourBits",
+      "channel_s": 9999
     },
     "upgrades": [
       {
@@ -8743,6 +8884,15 @@
       "tag": "text",
       "src": "localizations/english.json#ability_frank_selfzap_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_frank_selfzap.BehaviourBits",
+      "channel_s": 0.35
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9020,6 +9170,15 @@
       "tag": "text",
       "src": "localizations/english.json#ability_frank_revive_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled",
+        "NotSilencable"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_frank_revive.BehaviourBits",
+      "channel_s": 3
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -9288,6 +9447,13 @@
       "text": "Create a tether that drains enemy health over time and heals you. Target must be in line of sight and within max range to drain.",
       "tag": "text",
       "src": "localizations/english.json#ability_life_drain_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_life_drain.BehaviourBits"
     },
     "upgrades": [
       {
@@ -10164,6 +10330,14 @@
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_storm_cloud_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_storm_cloud.BehaviourBits",
+      "channel_s": 7
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -10999,6 +11173,14 @@
       "text": "Leap into the air and fly. While in flight your weapon deals bonus spirit damage and your items have increased range.",
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_hornet_leap_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_hornet_leap.BehaviourBits",
+      "channel_s": 0.2
     },
     "upgrades": [
       {
@@ -12615,6 +12797,14 @@
       "tag": "text",
       "src": "localizations/english.json#ability_burrow_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_burrow.BehaviourBits",
+      "channel_s": 5
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -12894,6 +13084,14 @@
       "text": "Hold the target in place, stunning them and dealing damage during the channel.",
       "tag": "text",
       "src": "localizations/english.json#ability_ult_combo_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_ult_combo.BehaviourBits",
+      "channel_s": 2.4
     },
     "upgrades": [
       {
@@ -13473,6 +13671,14 @@
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_lash_ultimate_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_lash_ultimate.BehaviourBits",
+      "channel_s": 2.3
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -13637,6 +13843,14 @@
       "text": "Fire a bolt of magic that deals Damage, increasing as it travels. If you have an Assistant, they also cast Vexing Bolt at reduced damage.",
       "tag": "text",
       "src": "localizations/english.json#ability_magician_magicbolt_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled",
+        "CooldownOnChannelEnd"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_magician_magicbolt.BehaviourBits"
     },
     "upgrades": [
       {
@@ -15008,6 +15222,14 @@
       "tag": "text",
       "src": "localizations/english.json#ability_nano_catform_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_nano_catform.BehaviourBits"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -15127,6 +15349,15 @@
       "text": "Instantly turn to shadows, becoming untargetable, gaining bonus move speed, and dealing spirit damage.",
       "tag": "text",
       "src": "localizations/english.json#ability_nano_shadow_pulse_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_nano_shadow_pulse.BehaviourBits",
+      "channel_s": 3
     },
     "upgrades": [
       {
@@ -15652,6 +15883,17 @@
       "text": "Innate: Abilities can summon Ghouls that shamble toward the enemy base, dealing melee damage.",
       "tag": "text",
       "src": "localizations/english.json#ability_necro_gravestone_desc_1"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "CooldownOnChannelEnd",
+        "RefundFullCooldownOnChannelInterrupt"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_necro_gravestone.BehaviourBits",
+      "channel_s": 0.66
     },
     "upgrades": [
       {
@@ -16262,6 +16504,14 @@
       "tag": "text",
       "src": "localizations/english.json#ability_nurse_fear_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_nurse_fear.BehaviourBits",
+      "channel_s": 7.0
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -16443,6 +16693,14 @@
       "text": "Charge up a powerful shot that pierces through enemies. Hold [Ability1] or [Attack] to hold the shot.",
       "tag": "text",
       "src": "localizations/english.json#ability_charged_shot_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_charged_shot.BehaviourBits",
+      "channel_s": 9999
     },
     "upgrades": [
       {
@@ -16865,6 +17123,14 @@
       "text": "After 1.5s cast time, launch a spirit owl that you control and which explodes on impact, damaging and stunning enemies.",
       "tag": "text",
       "src": "localizations/english.json#ability_guided_arrow_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_guided_arrow.BehaviourBits",
+      "channel_s": 20
     },
     "upgrades": [
       {
@@ -17474,6 +17740,14 @@
       "tag": "text",
       "src": "localizations/english.json#ability_priest_weaponswap_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "RefundHalfCooldownOnChannelInterrupt"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_priest_weaponswap.BehaviourBits"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -17588,6 +17862,17 @@
       "text": "Slam your bat into the ground, pulling enemies down and dealing melee damage. The slam creates a shockwave that deals spirit damage and applies knockup.",
       "tag": "text",
       "src": "localizations/english.json#ability_punkgoat_ult_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "CooldownOnChannelEnd",
+        "HoldsAtMaxChannel"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_punkgoat_ult.BehaviourBits",
+      "channel_s": 0.3
     },
     "upgrades": [
       {
@@ -17921,6 +18206,13 @@
       "text": "Passive: Melee hits restore ammo and inflict wrecked on the victim for 7s. Active: Bullets are amplified against wrecked enemies.",
       "tag": "text",
       "src": "localizations/english.json#ability_punkgoat_blasted_desc + localizations/english.json#ability_punkgoat_blastedactive_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CooldownOnChannelEnd"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_punkgoat_blasted.BehaviourBits"
     },
     "upgrades": [
       {
@@ -18592,6 +18884,13 @@
       "tag": "text",
       "src": "localizations/english.json#ability_ratking_standard_bearer_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_ratking_standard_bearer.BehaviourBits"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -18750,6 +19049,14 @@
       "text": "Throw a knife that bleeds an enemy. Each additional hit adds a stack and refreshes the bleed duration, causing the bleed to increase per stack.",
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_shiv_dagger_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_shiv_dagger.BehaviourBits",
+      "channel_s": 0.2
     },
     "upgrades": [
       {
@@ -19273,6 +19580,14 @@
       "tag": "text",
       "src": "localizations/english.json#synth_barrage_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#synth_barrage.BehaviourBits",
+      "channel_s": 2
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -19533,6 +19848,14 @@
       "text": "Escape into your suitcase. When the duration ends, deal spirit damage to nearby enemies.",
       "tag": "text",
       "src": "localizations/english.json#synth_pulse_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#synth_pulse.BehaviourBits",
+      "channel_s": 1.5
     },
     "upgrades": [
       {
@@ -20862,6 +21185,16 @@
       "tag": "text",
       "src": "localizations/english.json#ability_unicorn_dazzlingorb_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled",
+        "CooldownOnChannelEnd"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_unicorn_dazzlingorb.BehaviourBits",
+      "channel_s": 9999
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -21105,6 +21438,14 @@
       "text": "Briefly disperse, becoming untargetable and flying to a target location. Can be recast within a brief window.",
       "tag": "text",
       "src": "localizations/english.json#ability_vampirebat_batblink_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_vampirebat_batblink.BehaviourBits"
     },
     "upgrades": [
       {
@@ -21369,6 +21710,13 @@
       "text": "Active: Unleash a cloud of bats that seek out targets, each dealing spirit damage and applying Silence.",
       "tag": "text",
       "src": "localizations/english.json#ability_vampirebat_batswarm_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_vampirebat_batswarm.BehaviourBits"
     },
     "upgrades": [
       {
@@ -22405,6 +22753,13 @@
       "tag": "text",
       "src": "localizations/english.json#viscous_goo_bowling_ball_desc"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#viscous_goo_bowling_ball.BehaviourBits"
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -23278,6 +23633,15 @@
       "tag": "text",
       "src": "localizations/english.json#ability_werewolf_kickflip_desc_1"
     },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_werewolf_kickflip.BehaviourBits",
+      "channel_s": 0.35
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -23751,6 +24115,15 @@
       "text": "Leap forward, mauling the first enemy hit for melee damage. They suffer from reduced bullet resist and take spirit damage over time.",
       "tag": "text",
       "src": "localizations/english.json#ability_werewolf_maulingleap_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#ability_werewolf_maulingleap.BehaviourBits",
+      "channel_s": 0.55
     },
     "upgrades": [
       {
@@ -24474,6 +24847,14 @@
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_psychic_lift_desc"
     },
+    "behaviour": {
+      "bits": [
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_psychic_lift.BehaviourBits",
+      "channel_s": 1.25
+    },
     "upgrades": [
       {
         "tier": 1,
@@ -25062,6 +25443,15 @@
       "text": "Become infused with Yamato's shadow soul. After an initial invincible transformation your abilities are refreshed and are 60% faster.",
       "tag": "text",
       "src": "localizations/english.json#citadel_ability_infinity_slash_desc"
+    },
+    "behaviour": {
+      "bits": [
+        "CannotCancelDuringChannel",
+        "Channelled"
+      ],
+      "tag": "file",
+      "src": "json/ability-data.json#citadel_ability_infinity_slash.BehaviourBits",
+      "channel_s": 1.5
     },
     "upgrades": [
       {
@@ -29073,7 +29463,7 @@
     "props": {
       "kind": "event"
     },
-    "src": "json/ability-cards.json#hero_werewolf_transformed.1.Info1",
+    "src": "json/ability-cards.json#hero_bebop.1.Info1",
     "tag": "inferred"
   },
   {

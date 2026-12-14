@@ -23,7 +23,7 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 42, heavy 120 | |
 
 Growth per boon (level-up) [file]: +0.641 bullet damage, +33 health, +1.1 spirit power; burst DPS +1.28, sustained DPS +0.94 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): HeavyMeleeDamage +0.45 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): HeavyMeleeDamage +0.45 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +51 (+9.9%) | +64.2 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +51 (+6.0%) | +77.4 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 45%, 3 abilities with counted damage).
 Caution, not counted in full: Plot Armor (reasons listed above). The rotation and gun totals are a floor.
@@ -179,7 +179,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - weapon damage: gun is 55% of the mid damage profile; +10% weapon damage adds 64.2 per 10 s (rule: gun share >= 50%)
 - ability duration: Rallying Charge lasts 13 s (rule: duration >= 6 s)
 - charges: Bookwyrm has 1 charge(s), +charges at T2 (rule: >= 2 charges or an upgrade adds charges)
-- low base health: 650 HP, 43rd of 45 (rule: bottom third)
+- low base health: level 1, no items, 650 HP, 43rd of 45 (rule: bottom third); health per boon +33, 40th of 45; at 30 boons, no items, 1,640 HP, 42nd of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +6.5 (+3.9%) | +38.5 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +12.5 (+6.3%) | +46.9 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 30%, 2 abilities with counted damage).
 
@@ -190,6 +190,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - gun range: full damage to 20 m, 6th of 45 (rule: top third)
 - weapon damage: gun is 70% of the mid damage profile; +10% weapon damage adds 38.5 per 10 s (rule: gun share >= 50%)
 - charges: Fire Scarabs has 2 charge(s), +charges at T2 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +47, 14th of 45; at 30 boons, no items, 2,105 HP, 18th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

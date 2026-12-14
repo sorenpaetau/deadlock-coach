@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +47 (+9.2%) | +57.3 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +55 (+8.7%) | +71.1 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 47%, 2 abilities with counted damage).
 
@@ -209,7 +209,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - weapon damage: gun is 53% of the mid damage profile; +10% weapon damage adds 57.3 per 10 s (rule: gun share >= 50%)
 - ability duration: Ice Path lasts 8 s (rule: duration >= 6 s)
 - charges: Frost Grenade has 2 charge(s) (rule: >= 2 charges or an upgrade adds charges)
-- high base health: 830 HP, 2nd of 45 (rule: top third)
+- high base health: level 1, no items, 830 HP, 2nd of 45 (rule: top third); health per boon +63, 4th of 45; at 30 boons, no items, 2,720 HP, 4th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 

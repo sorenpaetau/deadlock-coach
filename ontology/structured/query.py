@@ -873,6 +873,7 @@ def answers_for_hero(name, compact=False, build=None, items=()):
             else:
                 seen.setdefault(line, head.split(" · ")[0] + " " + g[0]["fact_effect"])
             out.append(f"{head} → {line}")
+        out += channel_lines(hid, (build or {}).get("tiers"))
         out += item_threat_lines(items)
         out += damage_section_short(hid, build=build)
         return "\n".join(out)
@@ -890,9 +891,59 @@ def answers_for_hero(name, compact=False, build=None, items=()):
         else:
             seen.setdefault(lines, head.split(" · ", 1)[0] + " " + group[0]["fact_effect"])
             out += ["  " + line for line in lines]
+    out += channel_lines(hid, (build or {}).get("tiers"))
     out += item_threat_lines(items, detail=True)
     out += damage_section(hid, build=build)
     return "\n".join(out)
+
+
+def channel_lines(hid, tiers=None):
+    """One line per channelled ability of the kit (channel of 2 s or more, or of unknown length): its channel
+    time at the build's tier [file], whether its damage needs line of sight [text], and the shop items that
+    interrupt it [text] or might [inferred]. What ends a channel is mostly not in the files: said, not guessed."""
+    out = []
+    interrupt = sorted({_name(r["s"]) for r in applications if r["o"] == "effect:interrupt" and r["s"].startswith("item:")
+                        and r["q"].get("target") == "enemy"})
+    stuns = sorted({_name(r["s"]) for r in applications if r["o"] == "effect:stun" and r["s"].startswith("item:")
+                    and r["q"].get("target") == "enemy"})
+    no_int = sorted({_name(r["s"]) for r in applications if r["o"] == "effect:silence" and r["s"].startswith("item:")
+                     and "not interrupt" in str(r["q"].get("condition") or "")})
+    for aid in sorted(_kit(hid), key=lambda a: slots[a]["q"]["slot"]):
+        e = entities[aid]
+        bits = (e.get("behaviour") or {}).get("bits") or []
+        if "Channelled" not in bits:
+            continue
+        slot = slots[aid]["q"]["slot"]
+        t = (list(tiers) + [0, 0, 0, 0])[slot - 1] if tiers else 0
+        ch = e["props"].get("channel_s", (e.get("behaviour") or {}).get("channel_s"))
+        if ch is not None:
+            for up in e.get("upgrades") or []:
+                if up["tier"] <= t:
+                    ch += sum(c.get("delta") or 0 for c in up["changes"] if c.get("field") == "AbilityChannelTime")
+        if ch is not None and ch < 2:
+            continue
+        where = "ult" if slot == 4 else f"ability {slot}"
+        held = ch is not None and ch >= 9999
+        bits_t = ("held until released" if held else f"{ch:g} s" + (f" at T{t}" if t else "")) if ch is not None \
+            else "length not in the files"
+        summ = (e.get("summary") or {}).get("text") or ""
+        los = " Its damage needs line of sight [text]." if re.search(r"line[- ]of[- ]sight", summ, re.I) else ""
+        unstop = [up["tier"] for up in e.get("upgrades") or [] if "unstoppable" in (up.get("text") or "").lower()]
+        extra = []
+        if "NotSilencable" in bits:
+            extra.append("silence does not stop it [file]")
+        if "RefundFullCooldownOnChannelInterrupt" in bits:
+            extra.append("an interrupt refunds its full cooldown [file]")
+        if "RefundHalfCooldownOnChannelInterrupt" in bits:
+            extra.append("an interrupt refunds half its cooldown [file]")
+        if unstop:
+            extra.append(f"T{unstop[0]} makes the caster Unstoppable [text]: interrupts stop working from then")
+        out.append(f"CHANNEL {e['name']} ({where}): channelled, {bits_t} [file].{los} Interrupts it: "
+                   f"{', '.join(interrupt) or 'none named'} [text]; stun items {', '.join(stuns)} likely do "
+                   f"[inferred: what ends a channel is not in the files]"
+                   + (f"; {', '.join(no_int)} does not [text]" if no_int else "")
+                   + (". " + "; ".join(extra) if extra else "") + ".")
+    return out
 
 
 def item_threat_lines(items, detail=False):
@@ -1655,9 +1706,20 @@ def _resist_exempt(source_id, effect_id):
     return None
 
 
+WEAPON_STATS = ("weapon_damage_increase", "weapon_damage")
+OTHER_STAT_WORDS = {"weapon_damage_increase": "bonus weapon damage %", "weapon_damage": "bonus weapon damage %",
+                    "weapon_power": "base weapon damage (Kinetic Carbine [wiki])", "melee": "light melee damage",
+                    "heavy_melee": "heavy melee damage", "power_increase": "boons"}
+OTHER_STAT_ARG = {"weapon_damage_increase": "the holder's weapon damage % or build",
+                  "weapon_damage": "the holder's weapon damage % or build",
+                  "melee": "the holder's light melee or build", "heavy_melee": "the holder's heavy melee or build",
+                  "power_increase": "the holder's boons or build"}
+
+
 def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, range_pct=0.0, radius_pct=None,
                     bonus_charges=0, charge_delay_pct=0.0, target_resist_pct=0.0, item_cdr_pct=0.0,
-                    target_spirit_resist_pct=0.0, target_bullet_resist_pct=0.0):
+                    target_spirit_resist_pct=0.0, target_bullet_resist_pct=0.0, weapon_pct=None, light_melee=None,
+                    heavy_melee=None, boons=None):
     """An ability's or item's numbers for one state, each with the steps used.
 
     State: spirit (Spirit Power), tier (ability upgrades owned: 0 base, 1-3, bought in order), duration_pct /
@@ -1674,6 +1736,13 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
     radius x (1 + total) [inferred]; target's debuff resist: duration x (1 - resist) [wiki], except where a wiki
     exception says it is not shortened (Static Charge's delay, Knockdown's stun). Ability Duration also lengthens
     item effect durations [wiki], except fixed-total heals (Healing Rite, Healing Nova, Rescue Beam).
+
+    weapon_pct (the holder's bonus weapon damage in % points: items + Weapon investment, the stat panel's
+    'weapon damage +N%'), light_melee / heavy_melee (the holder's melee damage): a damage line whose Scale type is
+    weapon_damage_increase / weapon_damage gets + k x weapon_pct, melee / heavy_melee + k x that melee damage
+    [inferred: the base + k x stat form of Spirit scaling; the scale type is the game's Weapon Damage % modifier
+    (english.json MODIFIER_VALUE_WEAPON_DAMAGE_INCREASE); bonus only, not base [wiki: Weapon Damage]]. Not given:
+    the line says so and the number is without it. weapon_power (Kinetic Carbine) is not modelled.
 
     Returns {"ability", "kind", "state", "properties", "effects", "uptime"}. Every number is a dict with value,
     unit, steps (list of {step, value, tag}) and notes. Tags: file / wiki / inferred / unknown."""
@@ -1695,7 +1764,9 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                 else STEP_TAGS["combine"]
             combine_steps[key] = dict(step="sources " + " and ".join(f"{v:g}%" for v in sources)
                                       + f" combine as 1 - (1-a)(1-b)... = {total:.4g}%", value=None, tag=tag)
-    state = dict(spirit=spirit, tier=tier, duration_pct=duration_pct, cdr_pct=cdr_pct, range_pct=range_pct,
+    state = dict(spirit=spirit, tier=tier, weapon_pct=weapon_pct, light_melee=light_melee, heavy_melee=heavy_melee,
+                 boons=boons,
+                 duration_pct=duration_pct, cdr_pct=cdr_pct, range_pct=range_pct,
                  radius_pct=radius_pct, bonus_charges=bonus_charges, charge_delay_pct=charge_delay_pct,
                  target_resist_pct=target_resist_pct, item_cdr_pct=item_cdr_pct,
                  target_spirit_resist_pct=target_spirit_resist_pct, target_bullet_resist_pct=target_bullet_resist_pct)
@@ -1736,8 +1807,25 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                 value += s["coefficient"] * spirit
                 steps.append(dict(step=f"+ {s['coefficient']:g} x {spirit:g} Spirit Power", value=round(value, 3),
                                   tag=STEP_TAGS["spirit"]))
+            elif s["stat"] in WEAPON_STATS and weapon_pct is not None:
+                value += s["coefficient"] * weapon_pct
+                steps.append(dict(step=f"+ {s['coefficient']:g} x {weapon_pct:g} bonus weapon damage %",
+                                  value=round(value, 3), tag="inferred"))
+            elif s["stat"] == "power_increase" and boons is not None:
+                value += s["coefficient"] * boons
+                steps.append(dict(step=f"+ {s['coefficient']:g} x {boons:g} boons", value=round(value, 3), tag="file"))
+            elif s["stat"] in ("melee", "heavy_melee") and \
+                    (light_melee if s["stat"] == "melee" else heavy_melee) is not None:
+                m = light_melee if s["stat"] == "melee" else heavy_melee
+                value += s["coefficient"] * m
+                steps.append(dict(step=f"+ {s['coefficient']:g} x {m:g} {s['stat'].replace('_', ' ')} damage",
+                                  value=round(value, 3), tag="inferred"))
             elif s["stat"] != "spirit":
-                steps.append(dict(step=f"scales with {s['stat']} x {s['coefficient']:g}: stat not in this state",
+                what = OTHER_STAT_WORDS.get(s["stat"], s["stat"])
+                steps.append(dict(step=f"NOT INCLUDED: scales with {what} x {s['coefficient']:g}"
+                                       + (f" (give {OTHER_STAT_ARG[s['stat']]})" if s["stat"] in OTHER_STAT_ARG
+                                          else ": not modelled, formula not in the files")
+                                       + "; the number is without it",
                                   value=value, tag="unknown"))
         return value
 
@@ -1812,7 +1900,8 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                 notes.append(f"plus {q['per_boon']:g} per boon (power increase) — not in this state [file]")
             unit = str(q.get("unit", ""))
             dtype = next((t for t in ("spirit", "bullet") if r["o"][7:] in DAMAGE_KEYS and t in unit.lower()
-                          and "%" not in unit), None)
+                          and "%" not in unit), None) or ("bullet" if r["o"] == "effect:melee_damage"
+                                                          and "%" not in unit else None)
             num = dict(value=round(value, 3), unit=q.get("unit", ""), steps=steps, notes=notes)
             if dtype and totals[dtype + "_resist"]:
                 if q.get("ignores_resist"):

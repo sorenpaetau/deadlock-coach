@@ -66,10 +66,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - T3: +1 Max Steal Targets All Summons now apply Essence Theft [text]; file: SkullBuildUp +0.15, ZombieMeleeBuildUp +0.15, ZombieExplosionBuildUp +1, MaxStolenTargets +1 -> 4 [file]
 
 ### Ultimate: Borrowed Decree
-- Base damage [file]: Damage 115 (+1.27 x SP)
+- Base damage [file]: Damage 115 (+1.27 x SP); Melee Damage 40 bullet (+0.5 x SP)
 - Numbers [file]: cooldown 140 s; range Cast Range 20 m; duration 16 s; channel 0.66 s
 - Spirit scaling [file]: Damage +1.27 x SP; Melee Damage +0.5 x SP; Duration +0.04 x SP
-- Other card stats [file]: Move Speed 64%; Summon Health 180; Melee Damage 40; Summon Lifetime 20s; Slow Duration 1.25s; Explosion Radius 6.5m; Time to Summon 4s
+- Other card stats [file]: Move Speed 64%; Summon Health 180; Summon Lifetime 20s; Slow Duration 1.25s; Explosion Radius 6.5m; Time to Summon 4s
 - T1: +25% Ghoul Speed -15s Cooldown [text]; file: AbilityCooldown -15 -> 125, MoveSpeedPercent +25 [file]
 - T2: +10s Duration [text]; file: AbilityDuration +10 -> 26 [file]
 - T3: On Death: Deal +5% Current Health as Damage -0.3s Time To Spawn [text]; file: CurrentHealthDamagePercentage +5, SummonFrequency -0.3 -> 3.7 [file]
@@ -91,6 +91,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [3] Essence Theft (no cooldown): 0 counted
   - not counted: no damage number on the card
 - [4] Borrowed Decree (cd 125 s): Damage 137.4 (115 + 1.27 x SP) = **137**
+  - not counted: Melee Damage 48.8: a second hit row; only the largest hit is counted (can't tell if both land)
 - Gun: 26.0 sustained DPS x 10 s = **260**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -101,10 +102,10 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +0.0 (+0.0%) | +28.7 (+8.3%) | +26.0 (+10.0%) | +0.0 (+0.0%) |
 | late | +0.0 (+0.0%) | +28.7 (+7.4%) | +30.4 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 57%, 2 abilities with counted damage).
-Caution, not counted in full: Jar of Dead (reasons listed above). The rotation and gun totals are a floor.
+Caution, not counted in full: Jar of Dead, Borrowed Decree (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -146,6 +147,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **bullet damage** · Borrowed Decree (ultimate): 40 (+0.5/SP) bullet damage, base, Melee Damage [file ability-cards.json#hero_necro.4.Info2]
 - **slow** · Borrowed Decree (ultimate): 64%, 1.25s, base, innate ghoul explosion [text english.json#ability_necro_gravestone_desc_1 +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -180,10 +182,12 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 28.7 to the mid rotation (+8.3%; rule: >= 5%)
 - ability duration: Borrowed Decree lasts 16 s (rule: duration >= 6 s)
 - charges: Jar of Dead has 4 charge(s) (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +37, 32nd of 45; at 30 boons, no items, 1,805 HP, 34th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
 - Jar of Dead: Damage 20.4: passive (no cooldown), not part of a rotation
+- Borrowed Decree: Melee Damage 48.8: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

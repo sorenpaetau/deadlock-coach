@@ -386,6 +386,18 @@ def card_fields(card):
     return out
 
 
+# Card display types that are a hit of damage, and the damage type each is [file: ability-cards.json Props Type].
+DAMAGE_CARD_TYPES = {"tech_damage": "spirit", "bullet_damage": "bullet", "melee_damage": "melee"}
+# Scale types that change an ability's damage other than Spirit Power, boons and timers [file: Scale.Type]:
+# weapon_damage_increase / weapon_damage = the game's Weapon Damage % modifier, melee / heavy_melee = the hero's
+# melee damage, weapon_power = Kinetic Carbine's base-weapon-damage scaling [wiki].
+# ability-data BehaviourBits about channels and interrupts, kept on the ability entity (prefix 'Behavior' dropped)
+CHANNEL_BITS = ("Channelled", "CannotCancelDuringChannel", "NotSilencable", "CooldownOnChannelEnd",
+                "RefundHalfCooldownOnChannelInterrupt", "RefundFullCooldownOnChannelInterrupt", "HoldsAtMaxChannel")
+GUN_BUFF_KEY = re.compile(r"(Bonus)?(Weapon|Bullet)Damage(Bonus)?")
+OTHER_DAMAGE_SCALES = ("weapon_damage_increase", "weapon_damage", "weapon_power", "melee", "heavy_melee")
+
+
 def damage_rows(hk, slot, card, loc):
     """Every damage line of an ability card: field, label, unit, at_tier (first tier where it is non-zero), base and
     Spirit coefficient at that tier, later tiers (cumulative, upgrade_ops), per-boon coefficient, block."""
@@ -407,17 +419,27 @@ def damage_rows(hk, slot, card, loc):
         return re.sub(r"\{(\w+)\}", fill, template)
 
     for field, (prop, block) in fields.items():
-        if field in TIMER_FIELDS or prop.get("Type") != "tech_damage" or field.endswith("Percent") \
+        dtype = DAMAGE_CARD_TYPES.get(prop.get("Type"))
+        if field in TIMER_FIELDS or not dtype or field.endswith("Percent") \
                 or (loc.get(field + "_postfix") or "").strip() == "%" or NOT_A_HIT.search(field):
             continue
+        if dtype == "bullet" and GUN_BUFF_KEY.fullmatch(field) and not any(
+                s.get("Type") in OTHER_DAMAGE_SCALES and upgrade_ops.number(s.get("Value"))
+                for s in upgrade_ops.scales(prop)):
+            continue   # a bonus on the hero's own bullets (Lash Grapple, Haze Bullet Dance), not an ability hit
         value = upgrade_ops.number(prop.get("Value"))
-        coeffs = {"spirit": sum(upgrade_ops.number(s.get("Value")) or 0 for s in upgrade_ops.scales(prop)
-                                if s.get("Type") == "spirit")}
+        keep = ("spirit",) + OTHER_DAMAGE_SCALES
+        coeffs = {t: 0.0 for t in keep}
+        for sc in upgrade_ops.scales(prop):
+            if sc.get("Type") in keep:
+                coeffs[sc["Type"]] += upgrade_ops.number(sc.get("Value")) or 0
         per_boon = sum(upgrade_ops.number(s.get("Value")) or 0 for s in upgrade_ops.scales(prop)
                        if s.get("Type") == "power_increase")
-        other = [(s.get("Type"), upgrade_ops.number(s.get("Value"))) for s in upgrade_ops.scales(prop)
-                 if s.get("Type") not in ("spirit", "power_increase") and upgrade_ops.number(s.get("Value"))]
-        states = [(value, coeffs["spirit"])]
+
+        def key(v, c):
+            return (round(v or 0, 4), round(c.get("spirit", 0), 6),
+                    tuple((t, round(c.get(t, 0), 6)) for t in OTHER_DAMAGE_SCALES if c.get(t)))
+        states = [key(value, coeffs)]
         mult = {}
         for i, up in enumerate(ups):
             if field in up and isinstance(up[field], dict) and up[field].get("Multiply"):
@@ -425,26 +447,33 @@ def damage_rows(hk, slot, card, loc):
             if field in up:
                 entry = up[field]
                 if isinstance(entry, dict):
-                    entry = {**entry, "Scale": [s for s in upgrade_ops.scales(entry) if s.get("Type") == "spirit"]}
+                    entry = {**entry, "Scale": [s for s in upgrade_ops.scales(entry) if s.get("Type") in keep]}
                 value, coeffs = upgrade_ops.apply(value, coeffs, entry)
-            states.append((round(value, 4), round(coeffs.get("spirit", 0), 6)))
-        first = next((t for t, (v, k) in enumerate(states) if v or k), None)
+            states.append(key(value, coeffs))
+        first = next((t for t, (v, k, o) in enumerate(states) if v or k or o), None)
         if first is None:
             continue
         upper = field.upper()
         per_s = upper.endswith("DPS") or "PerSecond" in field
-        unit = ("spirit DPS" if per_s else "spirit damage per m fallen" if "PerMeter" in field
-                else "spirit damage per bullet" if "PerBullet" in field else "spirit damage per stack"
-                if "PerStack" in field else "spirit damage")
+        unit = (f"{dtype} DPS" if per_s else f"{dtype} damage per m fallen" if "PerMeter" in field
+                else f"{dtype} damage per bullet" if "PerBullet" in field else f"{dtype} damage per stack"
+                if "PerStack" in field else f"{dtype} damage")
         label = (loc.get(field + "_label") or prop.get("Name") or field).strip()
-        row = {"field": field, "label": label, "unit": unit, "at_tier": first, "base": states[first][0],
-               "coefficient": states[first][1], "per_second": per_s, "block": block, "tiers": []}
+        row = {"field": field, "label": label, "unit": unit, "dtype": dtype, "at_tier": first,
+               "base": states[first][0], "coefficient": states[first][1], "per_second": per_s, "block": block,
+               "tiers": []}
         for t in range(first + 1, len(states)):
             if states[t] != states[t - 1]:
                 row["tiers"].append({"tier": t, "base": states[t][0], "coefficient": states[t][1],
+                                     **({"other_scaling": list(states[t][2])} if states[t][2] != states[t - 1][2]
+                                        else {}),
                                      **({"multiply": mult[t]} if t in mult else {})})
         if per_boon:
             row["per_boon"] = per_boon
+        other = list(states[first][2]) + [(s.get("Type"), upgrade_ops.number(s.get("Value")))
+                                          for s in upgrade_ops.scales(prop)
+                                          if s.get("Type") not in ("spirit", "power_increase") + OTHER_DAMAGE_SCALES
+                                          + TIMER_SCALES and upgrade_ops.number(s.get("Value"))]
         if other:
             row["other_scaling"] = other
         if (hk, slot, field) in DAMAGE_CONDITIONS:
@@ -706,6 +735,17 @@ def build(data):
             text = summary([k for k in desc if k] or [key + "_desc"], loc, abilities.get(key, {}))
             if text:
                 entities[aid]["summary"] = text
+            bits = [b[len("Behavior"):] for b in (abilities.get(key, {}).get("BehaviourBits") or [])
+                    if b[len("Behavior"):] in CHANNEL_BITS]
+            if bits:
+                # channel / interrupt behaviour as the files mark it (what an interrupt does is not in the files)
+                entities[aid]["behaviour"] = {"bits": sorted(bits), "tag": "file",
+                                              "src": "json/ability-data.json#" + key + ".BehaviourBits"}
+                ct = (abilities.get(key, {}).get("AbilityChannelTime") or {})
+                ct = ct.get("Value") if isinstance(ct, dict) else ct
+                if isinstance(ct, (int, float)) and ct > 0:
+                    # ability-data's channel time, also where the card hides the header (9999 = held)
+                    entities[aid]["behaviour"]["channel_s"] = ct
             entities[aid]["upgrades"] = upgrade_rows(card, loc, src)
             entities[aid]["timing"] = timing_rows(card, abilities.get(key, {}), src, loc)
             link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
@@ -852,12 +892,19 @@ def build(data):
             if d["coefficient"]:
                 q["scaling"] = [{"of": "magnitude", "stat": "spirit", "coefficient": d["coefficient"]}]
             if d["tiers"]:
-                q["tiers"] = [{"tier": t["tier"], "magnitude": t["base"],
+                tl, prev_k, prev_o = [], d["coefficient"], [x for x in d.get("other_scaling", [])
+                                                            if x[0] in OTHER_DAMAGE_SCALES]
+                for t in d["tiers"]:
+                    o = t.get("other_scaling", prev_o)
+                    changed = t["coefficient"] != prev_k or o != prev_o
+                    sc = ([{"of": "magnitude", "stat": "spirit", "coefficient": t["coefficient"]}]
+                          if t["coefficient"] else []) + [{"of": "magnitude", "stat": st, "coefficient": k}
+                                                          for st, k in o]
+                    tl.append({"tier": t["tier"], "magnitude": t["base"],
                                **({"multiply": t["multiply"]} if "multiply" in t else {}),
-                               **({"scaling": [{"of": "magnitude", "stat": "spirit", "coefficient": t["coefficient"]}]}
-                                  if t["coefficient"] != (d["tiers"][i - 1]["coefficient"] if i else d["coefficient"])
-                                  else {})}
-                              for i, t in enumerate(d["tiers"])]
+                               **({"scaling": sc} if changed else {})})
+                    prev_k, prev_o = t["coefficient"], o
+                q["tiers"] = tl
             if d.get("per_boon"):
                 q["per_boon"] = d["per_boon"]
             for stat, k in d.get("other_scaling", []):
@@ -869,7 +916,7 @@ def build(data):
                 q["condition"] = ": ".join(parts)
             if d["per_second"]:
                 q["duration_note"] = "per second while it lasts"
-            link(aid, "applies", "effect:spirit_damage", f"{src}.{d['block']}", "file", **q)
+            link(aid, "applies", f"effect:{d['dtype']}_damage", f"{src}.{d['block']}", "file", **q)
         for d in health_damage_rows(card, loc):
             if (aid, d["field"]) in covered:
                 continue

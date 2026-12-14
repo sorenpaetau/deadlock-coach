@@ -141,8 +141,13 @@ panel + conditional average + imbue), not the record's `tech_power`, which never
   help to teammates, removing or blocking enemy effects (Dispel, Unstoppable, Spell parry), damage that
   depends on what the enemy does (Return Fire, Witchmail, Rebuttal's return), Cheat Death. Each item's line
   says which of these it has.
-- Weapon-scaled ability damage (Fixation, Chimera...): scales on bonus weapon damage only [wiki], the
-  per-ability formula is not in the files. Per-second ability damage with no duration on the card (Lightning
+- Weapon-scaled ability damage (Venator's grenade, Gutshot and ultimate, Rat King, Deadman Danny, Haze's
+  Fixation): counted as base + k x bonus weapon damage % (items + Weapon investment, conditional items averaged),
+  the same form as Spirit Power; unsettled rule `WEAPON_SCALED_ABILITY` (the wiki says these scale on bonus
+  weapon damage only; the files give k, not the formula). Melee-scaled lines (Bebop, Drifter, Calico, Viscous,
+  Billy, Silver, Yamato): base + k x the hero's light or heavy melee, rule `MELEE_SCALED_ABILITY`. Not modelled,
+  and said on the row: Kinetic Carbine's base-weapon scaling (`weapon_power`) and healing-scaled lines.
+  Per-second ability damage with no duration on the card (Lightning
   Ball): printed, not in the fight total (time on target unknown).
 - Shooting and casting compete for time; the fight total adds them anyway and says so.
 - Enhanced and Corrupted item variants.

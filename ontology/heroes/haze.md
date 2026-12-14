@@ -23,7 +23,8 @@ No items, level 1 (0 boons). Rank is among the 45 heroes, 1st = highest (for rel
 | melee | light 50, heavy 116 | |
 
 Growth per boon (level-up) [file]: +0.143 bullet damage, +35 health, +0.5 spirit power; burst DPS +1.36, sustained DPS +0.72 per boon (calculator).
-Spirit power also feeds the gun [file] (`SpiritScaling`): ClipSize +0.5 per SP, SustainedDPS +0.2471 per SP
+Spirit power also feeds the gun [file] (`SpiritScaling`): ClipSize +0.5 per SP
+Spirit power also raises other hero stats [file] (`SpiritScaling`): SustainedDPS +0.2471 per SP
 
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
@@ -58,10 +59,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Fixation
 - What it does [text]: Shooting a target increases your bullet damage on that target. Gain one stack per bullet hit, three if the hit is a headshot.
-- Base damage [file]: boosts own gun: Weapon Damage 0.2
+- Base damage [file]: Weapon Damage 0.2 bullet; boosts own gun: Weapon Damage 0.2
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card; duration 6 s
 - Spirit scaling [file]: none on the card
-- Other card stats [file]: Weapon Damage 0.2/stack; Max Stacks 40
+- Other card stats [file]: Max Stacks 40
 - T1: 40 Spirit damage and 12% slow for 2s to target every 20 stacks [text]; file: ProcDamage  (spirit scale +0.8), ProcDamageStackCount +20, SlowPercent +12, SlowDuration +2 [file]
 - T2: +40 Max Stacks and +5s Duration [text]; file: AbilityDuration +5 -> 11, MaxStacks +40 -> 80 [file]
 - T3: +0.11/ per Stack Scales with Weapon Damage [text]; file: DamageBonusFixedPerStack  [file]
@@ -92,6 +93,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Fixation (no cooldown): 0 counted
   - not counted: boosts the hero's own gun (Weapon Damage 0.2): not modelled by the calculator
+  - not counted: Weapon Damage 0.2: per hit/stack/metre, the count is not in the files
   - not counted: Spirit Damage 46.4: passive (no cooldown), not part of a rotation
 - [4] Bullet Dance (cd 165 s): 0 counted
   - not counted: boosts the hero's own gun (Fire Rate 25, Bullet Damage 7): not modelled by the calculator
@@ -105,7 +107,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | mid | +27.8 (+6.8%) | +22 (+26.6%) | +40.6 (+10.0%) | +0.0 (+0.0%) |
 | late | +30.4 (+5.6%) | +22 (+22.4%) | +54.2 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 17%, 1 abilities with counted damage).
 Caution, not counted in full: Fixation, Bullet Dance (reasons listed above). The rotation and gun totals are a floor.
@@ -197,10 +199,12 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - ability duration: Smoke Bomb lasts 8 s (rule: duration >= 6 s)
 - ability duration: Fixation lasts 6 s (rule: duration >= 6 s)
 - charges: Smoke Bomb has 1 charge(s), +charges at T2 (rule: >= 2 charges or an upgrade adds charges)
+- health: level 1, no items, 695 HP, 30th of 45 (middle third); health per boon +35, 37th of 45; at 30 boons, no items, 1,745 HP, 39th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
 - Fixation: boosts the hero's own gun (Weapon Damage 0.2): not modelled by the calculator
+- Fixation: Weapon Damage 0.2: per hit/stack/metre, the count is not in the files
 - Fixation: Spirit Damage 46.4: passive (no cooldown), not part of a rotation
 - Bullet Dance: boosts the hero's own gun (Fire Rate 25, Bullet Damage 7): not modelled by the calculator
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

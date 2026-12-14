@@ -37,7 +37,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Rend
 - What it does [text]: Swipe at enemies in a cone ahead of you, dealing Spirit Damage. If the enemy is in close range, deal bonus Melee Damage.
-- Base damage [file]: Damage 40 (+1.4 x SP)
+- Base damage [file]: Damage 40 (+1.4 x SP); Damage 0.0 melee (+1.2 x light melee) [On Close Range]
 - Numbers [file]: cooldown 16 s; range Cast Range 16 m, Close Range 8 m
 - Spirit scaling [file]: Damage +1.4 x SP
 - T1: file: BonusDamage +40 -> 80 [file]
@@ -82,10 +82,11 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 |---|---|---|---|---|---|---|---|---|---|
 | start | 3,200 | 7 | 1,1,1,1 | 7.7 | 380 | 91 | 19% | 91 | 19% |
 | mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 452 | 105 | 19% | 105 | 19% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 564 | 126 | 18% | 126 | 18% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 564 | 127 | 18% | 127 | 18% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Rend (cd 8 s): Damage 104.6 (80 + 1.4 x SP) = **105**
+  - not counted: Damage 92.1: a second hit row; only the largest hit is counted (can't tell if both land)
 - [2] Stalker's Mark (cd 16 s): 0 counted
   - not counted: Current Health per second 2%: damage as a percent of something else, not modelled
   - not counted: no damage number on the card
@@ -101,17 +102,20 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 |---|---|---|---|---|
 | start | +0.0 (+0.0%) | +14 (+15.4%) | +38.0 (+10.0%) | +0.0 (+0.0%) |
 | mid | +0.0 (+0.0%) | +14 (+13.4%) | +45.2 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +14 (+11.1%) | +56.4 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +13.5 (+10.6%) | +56.4 (+10.0%) | +0.0 (+0.0%) |
 
-The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
+Weapon damage also raises weapon-scaled ability damage (+k per 1% bonus weapon damage; unsettled rule WEAPON_SCALED_ABILITY in calc/deadlock_calc.py), so the rotation columns include it; Kinetic Carbine's base-weapon scaling is not modelled.
 
 **Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 19%, 1 abilities with counted damage).
+Caution, not counted in full: Rend (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **melee damage** · Rend (slot 1): 0 melee damage, base, T3 0 melee damage [file ability-cards.json#hero_drifter.1.Info1]
+- **melee damage** · Rend (slot 1): 0 melee damage, T3 [file ability-cards.json#hero_drifter.1.Info1]
 - **silence** · Rend (slot 1): 2s, T3, close range (bonus damage within 8 m) [text english.json#drifter_blood_blast_t3_desc +1]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -183,9 +187,11 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - spirit power: +10 SP adds 14 to the mid rotation (+13.4%; rule: >= 5%)
 - weapon damage: gun is 81% of the mid damage profile; +10% weapon damage adds 45.2 per 10 s (rule: gun share >= 50%)
 - ability duration: Eternal Night lasts 6.5 s (rule: duration >= 6 s)
+- health: level 1, no items, 715 HP, 26th of 45 (middle third); health per boon +43, 23rd of 45; at 30 boons, no items, 2,005 HP, 24th of 45 (health only: no resist, no items)
 
 ## 6. Not known from the files
 
+- Rend: Damage 92.1: a second hit row; only the largest hit is counted (can't tell if both land)
 - Stalker's Mark: Current Health per second 2%: damage as a percent of something else, not modelled
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

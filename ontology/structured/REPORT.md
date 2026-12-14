@@ -1,12 +1,12 @@
 # Interaction audit · build 6913
 
-487 entities (ability × 180, effect × 106, hero × 45, item × 156), 2115 relations and 28 general rules.
+487 entities (ability × 180, effect × 106, hero × 45, item × 156), 2138 relations and 28 general rules.
 
 [Interaction questions](#interaction-questions) · [Review decisions](README.md#review-decisions) · [Six reference cards](#six-reference-cards)
 
 | Relation | file | text | inferred | wiki | Total |
 |---|---:|---:|---:|---:|---:|
-| applies | 220 | 678 | 6 | 10 | 914 |
+| applies | 243 | 678 | 6 | 10 | 937 |
 | blocks | 0 | 17 | 1 | 2 | 20 |
 | does_not_block | 0 | 0 | 0 | 5 | 5 |
 | has_ability | 180 | 0 | 0 | 0 | 180 |
@@ -18,7 +18,7 @@
 | stacks_with | 0 | 0 | 0 | 1 | 1 |
 | triggered_by | 0 | 0 | 0 | 2 | 2 |
 | upgrades_into | 63 | 0 | 0 | 0 | 63 |
-| Total | 1375 | 709 | 7 | 24 | 2115 |
+| Total | 1398 | 709 | 7 | 24 | 2138 |
 
 Rules carry 133 wiki confirmations and 33 wiki exceptions (`wiki_facts.json`); they are not counted as relations.
 
