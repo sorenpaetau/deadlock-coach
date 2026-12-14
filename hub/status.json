@@ -1,19 +1,16 @@
 {
-  "updated": "2026-12-13 20:55",
+  "updated": "2026-12-13 21:40",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
-  "running": [
-    "Calculator: stop applying items to timers the game marks as non-scaling, plus a with-items cross-check (Opus)",
-    "Capture running for a second normal match (data/screens/match2)"
-  ],
+  "running": [],
   "next": [
-    "Read the second match: reader accuracy on a match it was not fitted to, then a review from the record",
-    "Give the coach the calculator and ontology lookups as tools it can call",
+    "First real run of the coach: post-match review of match 154070738 or 153174882 (needs your API key)",
     "Fetch sources for states with no sourced principle (enemy shred, enemy anti-heal, gun-heavy while behind, when you are the fed one)",
-    "One number routine shared by the calculator and the ontology"
+    "One number routine shared by the calculator and the ontology",
+    "A general shape for multi-stage effects (countdown then payoff, charge-up then hit)"
   ],
   "needs_you": [
-    "Three sandbox tests (ontology/mechanics/timers.md section 5): do two debuff-resist sources add or multiply; does an upgrade add to or replace the spirit coefficient; do weapon damage from items and investment add or multiply",
-    "Try the live coach with your own API key (the model call has never run)",
+    "Set ANTHROPIC_API_KEY yourself, then: python -X utf8 coach/review.py 154070738 --hero Celeste (the model call has never run)",
+    "Three sandbox tests (ontology/mechanics/timers.md section 5)",
     "Read the rebuilt live summary at the top of playbook/situations.md and say what reads wrong",
     "A licence for the repo"
   ],
@@ -44,6 +41,8 @@
     }
   ],
   "settled_today": [
+    "Coach has tools (calculator, ability numbers, lookups, answers, interactions, opinion pages) and a one-command post-match review; tested offline only",
+    "Screen reader checked on a second match against its record: one wrong item, covered cells flagged",
     "Ontology: upgrade tiers, spirit scaling, which timers items change, ability_numbers(); then fixed against Codex audit (all 24 of its tests pass)",
     "Calculator: every item line modelled or named, assumptions printed, abilities respond to the build",
     "How modifiers combine: mostly settled from the wiki (wiki_lookups.md section 13)",
