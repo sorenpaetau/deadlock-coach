@@ -1,14 +1,24 @@
-"""Tools the coach model can call: thin wrappers over the calculator, the structured ontology and the opinion pages.
+"""Tools the coach model can call to check its reasoning, the way a player checks a tooltip or counts souls.
 
-Each tool is (definition for the Messages API, function). `run_tool(name, input)` never raises: a bad name, a
-wrong argument or an unknown hero comes back as {"content": "error: ...", "is_error": True} so the model can read
-it and try again. Every result starts with a `[kind: ...]` line saying what sort of statement it is (game fact from
-the files, wiki rule, our inference, a fight assumption, or opinion), because that label is how the model weighs it.
+Five tools, each a few arguments, each over functions that return rows or dicts (calc/shop.py, the structured
+ontology, the opinion pages), rendered here in one short form with an optional `detail`:
 
-    python coach/tools.py --list                       # tool names and one line each
-    python coach/tools.py calculator '{"hero": "Celeste", "souls": 20000, "items": ["Extra Spirit"],
-                                       "candidates": ["Improved Spirit"], "target_hero": "Haze"}'
-    python coach/tools.py --item-index                 # the slim item list (name, slot, tier, cost, one line)
+    build      my build at the shop: stat panel, effective health, spending steps; candidates added one at a time
+    ability    one ability's (or item's) numbers for a holder, each step with its footing; what +N Spirit Power does
+    lookup     the fact card and shop text of a hero, item, ability, effect or gun; what an item costs me now
+    counters   what answers a hero, an ability or an effect, priced for me; or how one answer meets one source
+    opinion    what creators and Reddit say (playbook/situations, playbook/BUYING.md): opinion, labelled as such
+
+One way to describe a build everywhere: {"hero", "level" or "souls", "items", "tiers", "imbue", "pickups"}. `me`
+is always the player asking; `enemy` is always the other side. A result starts with its kind and one footing legend.
+`run_tool(name, input)` never raises: a bad name or argument comes back as {"content": "error: ...", "is_error":
+True}, naming the valid arguments. The old tool names (calculator, ability_numbers, what_answers, interaction) still
+work for now, mapped onto these with one deprecation line.
+
+    python coach/tools.py --list
+    python coach/tools.py build '{"me": {"hero": "Celeste", "souls": 20000, "items": ["Extra Spirit"]},
+                                  "candidates": ["Improved Spirit"], "enemy": {"hero": "Haze"}}'
+    python coach/tools.py --item-index
 
 Standard library only. Under `python -I`, add `-X utf8` on Windows (the cards print arrows).
 """
@@ -27,11 +37,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 
 STRUCTURED = os.path.join(PROJECT, "ontology", "structured")
-ITEMS_MD = os.path.join(PROJECT, "out", "items.md")
 SITUATIONS = os.path.join(PROJECT, "playbook", "situations")
-# The group pages (economy.md, map_ahead_behind.md, mid_late_and_role.md are stubs that link to these).
+BUYING = os.path.join(PROJECT, "playbook", "BUYING.md")
+# The group pages (economy.md, map_ahead_behind.md, mid_late_and_role.md are stubs that link to these), and the book.
 OPINION_PAGES = {
     "any_state": "true in every state: buying philosophy, counter-buying in general, how stats stack, selling, fights and spikes, farming, team play",
+    "buying": "playbook/BUYING.md, how to decide a buy, synthesised from eleven creators: chapters 1-12 by number or title",
     "early_game": "lane clock (0-10 min), end of lane, early even / behind / ahead, lane partner away, first shop trips",
     "economy_ahead_items": "ahead in souls (incl. you are the fed one), one fed enemy, unspent souls, full slots, item timing",
     "economy_behind_even": "behind in souls; roughly even",
@@ -43,61 +54,34 @@ OPINION_PAGES = {
     "mid_late_role": "you are the carry, a tempo hero, a support, a tank; team composition",
 }
 
+LEGEND = ("footing: [file] game files (stats, tooltip text) and arithmetic on them · [record] checked against match "
+          "records · [wiki] deadlock.wiki · [inferred] our reading or rule, not confirmed · [unknown] not established")
 KIND = {
-    "calculator": ("[kind: GAME FACTS + ARITHMETIC. Every item and ability number comes from the game files (build 6913) "
-                   "through calc/deadlock_calc.py. A number marked [name=value] rests on a FIGHT ASSUMPTION (fight "
-                   "length, headshot rate...; compare rows show the change at the low..high end); '*NAME' marks an "
-                   "UNSETTLED RULE (no file value, no wiki statement); [wiki] marks a rule from deadlock.wiki. A "
-                   "'conditional:' line is resist counted as a share of the fight (while shielded, below 50% HP) "
-                   "with the share it assumes. Heals from actives are reported apart, not in EHP. 'no "
-                   "number for:' lists what this item does that the calculator cannot value (movement, crowd control, "
-                   "help to teammates, removing enemy effects...). The numbers cannot see positioning, teammates or "
-                   "who is diving whom.]"),
-    "ability_numbers": ("[kind: GAME FACTS with their derivation. Each step is tagged: [file] = game files, [wiki] = a "
-                        "rule stated on deadlock.wiki, [inferred] = our combination rule, not stated anywhere, "
-                        "[unknown] = not established. Damage lines are per hit (or per second / per metre as the "
-                        "unit says), before the target's resist unless a 'vs this target' step is shown. Uptime "
-                        "assumes recasting on cooldown.]"),
-    "lookup": ("[kind: GAME FACTS from the structured ontology (ontology/structured). Tags: [file] = game data, "
-               "[text] = in-game tooltip text, [wiki] = deadlock.wiki row, [inferred] = our reading of a stat or "
-               "text. `Tn` = needs that ability upgrade tier.]"),
-    "what_answers": ("[kind: GAME FACTS about counters. How each answer is known: 'confirmed' = the game text "
-                     "names this effect; 'confirmed (wiki)' = a general rule plus a wiki row naming the pair; 'by "
-                     "rule' = only a general rule covers it (likely, unproven); 'inferred' = linked through a stat; "
-                     "'not removed (wiki)' / 'gets through (wiki)' = a named exception. Conditions (active, "
-                     "'activate before it lands', distances) are in each line or under 'detail'. For a hero: its "
-                     "kit's effects, then its abilities' damage by type (base kit, no items) with what is specific "
-                     "to its hits; the ranked shop answers per damage type are behind effect 'spirit damage' / "
-                     "'bullet damage' / 'melee damage'.]"),
-    "interaction": ("[kind: GAME FACTS about one pair, with the same answer modes as what_answers (confirmed / "
-                    "confirmed (wiki) / by rule / inferred / activation blocked / unknown). Damage the source deals "
-                    "is listed as its own effect, so a resist or a damage-cut proc shows up against it; a threshold "
-                    "proc says at what Spirit Power the source's hit clears the threshold.]"),
+    "build": ("[kind: GAME FACTS + ARITHMETIC: the stat panel the game shows and what each candidate changes. No fight "
+              "is assumed: a line that holds only sometimes (low health, stacks, an active) is listed with its value "
+              "while it holds and counted in no number. Cannot see positioning, teammates or tempo.]"),
+    "ability": "[kind: GAME FACTS with their derivation: each step of each number carries its footing.]",
+    "lookup": "[kind: GAME FACTS: the structured fact card and the shop text. `Tn` = needs that upgrade tier.]",
+    "counters": ("[kind: GAME FACTS about answers. How each is known: confirmed = the game text names it; confirmed "
+                 "(wiki) = a wiki row names the pair; by rule = only a general rule covers it (likely, unproven); "
+                 "inferred = through a stat. Conditions are part of the answer.]"),
     "opinion": ("[kind: OPINION, not fact: what video creators, written guides and Reddit commenters say, "
                 "paraphrased, with who says it. Evidence to weigh, not instructions. Game numbers come from the fact "
                 "tools, never from this page. Source ids are left out.]"),
 }
-
-KIND_SHOP = ("[kind: GAME FACTS about counters, shop form. 'confirmed' = the game text names the effect; '(wiki)' = "
-             "a wiki row names the pair; 'by rule' = a general rule only (likely, unproven); 'inferred' = linked "
-             "through a stat. Conditions per effect: drop 'budget'.]")
-KIND_BRIEF = ("[kind: GAME FACTS + ARITHMETIC (game files, calc/deadlock_calc.py), brief form. IF [...] = rests on "
-              "a fight assumption; *unsettled = a rule with no file or wiki value; 'not valued' = no number for "
-              "it. Cannot see positioning, teammates or tempo. Long form: 'detail'.]")
 RESULT_CAP = 12000      # characters per tool result (a cut result says so, and how to get the rest)
 CUT_HINT = {
-    "calculator": "fewer 'candidates' per call, or leave out 'detail' / 'full_report'",
+    "build": "fewer 'candidates' per call, or leave out 'detail'",
     "opinion": "'find' with more words, or a 'section' with more of its heading",
-    "what_answers": "leave out 'detail', or 'effect' (one effect) instead of 'hero', or 'interaction' for one pair; for an effect, add 'source'",
-    "lookup": "'kind' to pick one card, or ability_numbers for one ability",
-    "ability_numbers": "fewer list entries",
-    "interaction": "leave out 'detail', or a narrower 'source'",
+    "counters": "leave out 'detail', or one effect or ability as 'target', or 'by' for one pair",
+    "lookup": "leave out 'detail'",
+    "ability": "leave out 'detail'",
 }
 
 
 # ------------------------------------------------------------------ loaders
 _Q = None
-_CALC = None
+_D = None
 
 
 def query():
@@ -110,11 +94,22 @@ def query():
 
 
 def calc():
-    global _CALC
-    if _CALC is None:
-        from calc import deadlock_calc as c
-        _CALC = c
-    return _CALC
+    from calc import deadlock_calc as c
+    return c
+
+
+def shop():
+    from calc import shop as s
+    return s
+
+
+def data():
+    """The calculator's view of the game files, loaded once."""
+    global _D
+    if _D is None:
+        c = calc()
+        _D = c.Data(c.DEFAULT_DATA)
+    return _D
 
 
 def _read(path):
@@ -122,33 +117,12 @@ def _read(path):
         return f.read()
 
 
-# ------------------------------------------------------------------ the item list, full or as an index
+# ------------------------------------------------------------------ the item list, from the catalogue
 def _items_md_entries():
-    """out/items.md -> [{name, slot, tier, cost, act, desc, stats, into, lines}] in file order."""
-    out, sec, cur = [], None, None
-    for ln in _read(ITEMS_MD).splitlines():
-        m = re.match(r"## (\w+) T(\d) \(([\d,]+) souls\)", ln)
-        if m:
-            sec, cur = m.groups(), None
-            continue
-        m = re.match(r"### (.+?) — (.+)$", ln)
-        if m and sec:
-            cur = {"name": m.group(1), "act": m.group(2), "slot": sec[0], "tier": sec[1], "cost": sec[2],
-                   "desc": "", "stats": [], "into": "", "lines": [ln]}
-            out.append(cur)
-            continue
-        if cur is None or not ln.strip():
-            continue
-        cur["lines"].append(ln)
-        if ln.startswith("Upgrades into:"):
-            cur["into"] = ln.split(":", 1)[1].strip()
-        elif re.match(r"(Upgrades from|Enhanced|Corrupted)", ln):
-            pass
-        elif re.match(r"(Innate|Passive|Active|Stats|Toggle)[^:]*: ", ln):
-            cur["stats"].append(ln.strip())
-        elif not cur["desc"]:
-            cur["desc"] = ln.strip()
-    return out
+    """Every shop item's text from the game files (game/item_text.py): [{name, slot, tier, cost, act, desc, stats,
+    into, lines}] in page order. The name is kept for callers; out/items.md is only the same text for people."""
+    from game import catalog, item_text
+    return item_text.entries(catalog.get())
 
 
 def _clip(s, n):
@@ -159,7 +133,7 @@ def _clip(s, n):
 def item_index(desc_chars=120):
     """One line per shop item: name | slot tier cost | activation | first sentence (clipped) | base stats | into.
     Enhanced / Corrupted lines and the full description are left to the lookup tool."""
-    head = ("Every normal-mode shop item, one line each (from out/items.md, game build 6913): name | slot, tier, cost | "
+    head = ("Every normal-mode shop item, one line each (from the game files, build 6913): name | slot, tier, cost | "
             "activation | what it does (clipped) | base stats | what it upgrades into. Enhanced and Corrupted variants, "
             "the full text and the structured effects are one `lookup` call away.")
     lines = [head]
@@ -176,14 +150,12 @@ def item_index(desc_chars=120):
 
 
 def items_md_entry(name):
-    n = name.lower().strip()
-    for e in _items_md_entries():
-        if e["name"].lower() == n:
-            return f"{e['slot']} T{e['tier']} ({e['cost']} souls)\n" + "\n".join(e["lines"])
-    return None
+    from game import catalog, item_text
+    e = item_text.entry(catalog.get(), name)
+    return f"{e['slot']} T{e['tier']} ({e['cost']} souls)\n" + "\n".join(e["lines"]) if e else None
 
 
-# ------------------------------------------------------------------ helpers
+# ------------------------------------------------------------------ argument helpers
 class ToolError(Exception):
     pass
 
@@ -223,597 +195,634 @@ def _num(inp, key, default=None, allow_list=False):
     return v
 
 
-def _captured(fn, *a, errors=None, **kw):
-    """Run fn with stdout / stderr captured; an InputError (the calculator's way of saying 'unknown name') or a
-    SystemExit from its argument checks becomes a ToolError with its message, rewritten by `errors` into this tool's
-    terms."""
-    out, err = io.StringIO(), io.StringIO()
-    try:
-        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
-            r = fn(*a, **kw)
-    except (SystemExit, InputError) as e:
-        code = e.code if isinstance(e, SystemExit) else str(e)
-        msg = code if isinstance(code, str) else (err.getvalue().strip().splitlines() or ["exited"])[-1]
-        raise ToolError(errors(msg) if errors else msg)
-    return out.getvalue(), r
-
-
-# ------------------------------------------------------------------ the tools
-DETAIL_MAX = 2   # candidates per long-form result; the rest come back in the brief form (10k characters for 3)
-
-
-def t_calculator(inp):
-    cands = inp.get("candidates")
-    if inp.get("detail") and not inp.get("full_report") and isinstance(cands, list) and len(cands) > DETAIL_MAX:
-        # split: the long form for the first two, the brief form for the rest, said at the top
-        long_ = _calculator(dict(inp, candidates=cands[:DETAIL_MAX]))
-        rest = _calculator(dict(inp, candidates=cands[DETAIL_MAX:], detail=False, brief=True))
-        rest = "\n".join(ln for ln in rest.splitlines() if ln.startswith("- "))
-        return (f"LONG FORM FOR {', '.join(cands[:DETAIL_MAX])} ONLY (the long form takes {DETAIL_MAX} candidates "
-                f"per call; ask again with the others for theirs). The others, brief form:\n{rest}\n\n{long_}")
-    return _calculator(inp)
-
-
-def _calculator(inp):
-    c = calc()
-    hero = _str(inp, "hero", True)
-    argv = [hero]
-    souls = _num(inp, "souls")
-    level = _num(inp, "level")
-    if souls is not None and level is not None:
-        raise ToolError("give 'souls' or 'level', not both")
-    if souls is not None:
-        argv += ["--souls", str(int(souls))]
-    if level is not None:
-        if not (isinstance(level, int) and 1 <= level <= 36):
-            raise ToolError("'level' is the hero level, an integer 1-36")
-        argv += ["--level", str(level)]
-    items = _list(inp, "items")
-    if items:
-        argv += ["--items", *items]
-    cands = _list(inp, "candidates")
-    if cands:
-        argv += ["--compare", *cands]
-    fs = inp.get("free_slots")
-    if fs is not None:
-        if not (isinstance(fs, int) and 0 <= fs <= 16):
-            raise ToolError("'free_slots' is the number of empty item slots, an integer 0-16 (0 = full)")
-        argv += ["--free-slots", str(fs)]
-    sell = _str(inp, "sell")
-    if sell:
-        if fs is None:
-            raise ToolError("'sell' goes with 'free_slots': give free_slots (0 when the slots are full)")
-        argv += ["--sell", sell]
-    tiers = _own_tiers(inp)
-    if tiers is not None:
-        argv += ["--tiers", ",".join("L" if t < 0 else str(t) for t in tiers)]
-    imbue = _list(inp, "imbue")
-    if imbue:
-        argv += ["--imbue", *imbue]
-    mix = inp.get("damage_mix")
-    if mix is not None:
-        if not isinstance(mix, dict) or not mix or any(k not in ("bullet", "spirit", "melee", "other") or
-                                                       isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0
-                                                       for k, v in mix.items()):
-            raise ToolError("'damage_mix' is an object of shares of damage taken, keys bullet / spirit / melee "
-                            "(/ other), e.g. {\"bullet\": 54, \"spirit\": 40, \"melee\": 6}; any scale")
-        argv += ["--damage-mix", ",".join(f"{k}={float(v):g}" for k, v in mix.items())]
-    pk = _pickups(inp, "pickups")
-    if pk:
-        argv += ["--pickups", ",".join(f"{k}={v:g}" for k, v in pk.items())]
-    th = _str(inp, "target_hero")
-    if th:
-        argv += ["--target", th]
-        ts = _num(inp, "target_souls")
-        if ts is not None:
-            argv += ["--target-souls", str(int(ts))]
-        ti = _list(inp, "target_items")
-        if ti:
-            argv += ["--target-items", *ti]
-        tt = inp.get("target_tiers")
-        if tt is not None:
-            if not (isinstance(tt, list) and len(tt) == 4 and all(isinstance(t, int) and 0 <= t <= 3 for t in tt)):
-                raise ToolError("'target_tiers' is four integers 0-3, the target's abilities 1-4, e.g. [2, 1, 1, 3]")
-            argv += ["--target-tiers", ",".join(map(str, tt))]
-    elif inp.get("target_items") or inp.get("target_souls") is not None or inp.get("target_tiers") is not None:
-        raise ToolError("'target_items' / 'target_souls' / 'target_tiers' need 'target_hero'")
-    att = inp.get("attacker_items")
-    if att is not None:
-        if not isinstance(att, list) or any(not isinstance(x, str) for x in att):
-            raise ToolError("'attacker_items' is a list of item names (the items of the enemies hitting you); [] = none")
-        argv += ["--attacker-items", *att]
-    es = inp.get("enemy_shred")
-    if es is not None:
-        if not isinstance(es, dict) or any(k not in ("bullet", "spirit") or isinstance(v, bool) or
-                                           not isinstance(v, (int, float)) or v < 0 for k, v in es.items()):
-            raise ToolError("'enemy_shred' is an object of resist shred on you in percent, keys bullet / spirit, e.g. "
-                            "{\"spirit\": 14} (hero abilities' shred such as Slice and Dice goes here)")
-        if es:
-            argv += ["--enemy-shred", ",".join(f"{k}={float(v):g}" for k, v in es.items())]
-    assume = inp.get("assume") or {}
-    if not isinstance(assume, dict):
-        raise ToolError("'assume' must be an object of name: number")
-    if assume:
-        bad = [k for k in assume if k not in c.ASSUMPTIONS]
-        if bad:
-            raise ToolError(f"unknown assumption(s) {bad}; known: {', '.join(c.ASSUMPTIONS)}")
-        argv += ["--assume", *[f"{k}={float(v):g}" for k, v in sorted(assume.items())]]
-    detail = bool(inp.get("detail")) or bool(inp.get("full_report"))
-    if cands and inp.get("brief") and not detail:
-        argv.append("--brief")
-    elif cands and not detail:
-        argv.append("--compact")
-    text, _ = _captured(c.main, argv, errors=_calc_error)
-    if cands and detail and not inp.get("full_report"):
-        lines = text.splitlines()
-        keep = [ln for ln in lines if ln.startswith(("target:", "note:"))]
-        head = next((ln for ln in lines if " | souls " in ln), None)
-        if head:
-            keep.append(head)
-        i = next((n for n, ln in enumerate(lines) if ln.startswith("COMPARE for")), None)
-        keep += _tight_compare(lines[i:]) if i is not None else lines
-        text = "\n".join(keep)
-    if inp.get("brief"):
-        return text.strip()
-    return f"calculator {' '.join(json.dumps(a) if ' ' in a else a for a in argv)}\n{text.strip()}"
-
-
-def _own_tiers(inp):
-    """'ability_tiers' [t1..t4] (0-3; -1 or null = not unlocked) and 'locked_abilities' [slots] -> a list or None."""
-    tiers = inp.get("ability_tiers")
-    locked = inp.get("locked_abilities") or []
-    if not (isinstance(locked, list) and all(isinstance(x, int) and 1 <= x <= 4 for x in locked)):
-        raise ToolError("'locked_abilities' is a list of ability slots 1-4 not unlocked yet, e.g. [4]")
-    if tiers is not None:
-        if not (isinstance(tiers, list) and len(tiers) == 4 and all(
-                t is None or (isinstance(t, int) and not isinstance(t, bool) and -1 <= t <= 3) for t in tiers)):
-            raise ToolError("'ability_tiers' must be four values for abilities 1-4 in order: 0-3 upgrades, or -1 / "
-                            "null for an ability not unlocked yet, e.g. [1, 0, 1, -1]")
-        tiers = [-1 if t is None else t for t in tiers]
-    elif locked:
-        tiers = [0, 0, 0, 0]
-    if tiers is not None:
-        tiers = [-1 if i + 1 in locked else t for i, t in enumerate(tiers)]
-    return tiers
-
-
-def _pickups(inp, key):
-    """{pickup key: number} from an object argument, checked against the calculator's accepted keys."""
+def _obj(inp, key, keys, what):
     v = inp.get(key)
     if v is None:
-        return {}
-    ok = list(calc().PICKUP_CHANNELS) + ["move_speed", "clip_pct"]
-    if not isinstance(v, dict) or any(k not in ok or isinstance(x, bool) or not isinstance(x, (int, float))
-                                      for k, x in v.items()):
-        raise ToolError(f"'{key}' is an object of permanent pickup totals, keys {', '.join(ok)}, e.g. "
-                        "{\"health\": 40, \"spirit_power\": 5} (match facts list them under 'Permanent pickups')")
-    return {k: float(x) for k, x in v.items()}
+        return None
+    if not isinstance(v, dict):
+        raise ToolError(f"'{key}' must be an object: {what}")
+    bad = [k for k in v if k not in keys]
+    if bad:
+        raise ToolError(f"'{key}' takes {', '.join(keys)}; not {', '.join(bad)}")
+    return v
 
 
-def _calc_error(msg):
-    """The calculator's command-line messages, said in this tool's terms."""
-    c = calc()
-    if "Try --list-heroes" in msg:
-        D = c.Data(c.DEFAULT_DATA)
-        return msg.replace("Try --list-heroes.", "Heroes: " + ", ".join(sorted(h["Name"] for h in D.heroes.values())) + ".")
-    if "Try --list-items" in msg:
-        return msg.replace("Try --list-items.", "Give the shop name; the item list in the prompt has every name.")
-    if "Try --assumptions" in msg:
-        return msg.replace("Try --assumptions.", "Known: " + ", ".join(c.ASSUMPTIONS) + ".")
-    return (msg.replace("--tiers", "'ability_tiers'").replace("--imbue", "'imbue'").replace("--damage-mix", "'damage_mix'")
-            .replace("pickups take", "'pickups' takes"))
+def _game(fn, *a):
+    """A calculator lookup (find_hero, find_item, parse_imbue) with its 'unknown name' error as a ToolError."""
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            return fn(*a)
+    except (InputError, SystemExit) as e:
+        msg = str(e.code if isinstance(e, SystemExit) else e)
+        raise ToolError(msg.replace("Try --list-items", "give item names as in the shop")
+                        .replace("Try --list-heroes", "give a hero name"))
 
 
-def _tight_compare(lines):
-    """The COMPARE section without the rows a reader cannot use: a per-ability damage row and its 'vs target' twin
-    when only one changes the same way, and the long 'Assumptions in use' / 'Rules in use' footers (kept short)."""
-    out = []
-    for ln in lines:
-        if ln.startswith("Assumptions in use:"):
-            out.append("Assumptions: defaults as listed by each row's [name=value]; change with 'assume'.")
-            continue
-        if ln.startswith("Rules in use:"):
-            continue
-        out.append(ln)
-    return out
+BUILD_KEYS = ("hero", "level", "souls", "items", "tiers", "imbue", "pickups")
+ENEMY_KEYS = ("hero", "level", "souls", "items", "tiers", "shred")
+BUILD_WHAT = ("{\"hero\", \"level\" or \"souls\", \"items\": [...], \"tiers\": [t1, t2, t3, t4] (-1 = not unlocked), "
+              "\"imbue\": [\"Item:slot or ability\"], \"pickups\": {\"health\": 40, ...}}")
 
 
-ABILITY_KEYS = (("spirit_power", "spirit", False), ("tier", "tier", False), ("duration_pct", "duration_pct", True),
-                ("cdr_pct", "cdr_pct", True), ("range_pct", "range_pct", True), ("radius_pct", "radius_pct", True),
-                ("bonus_charges", "bonus_charges", False), ("charge_delay_pct", "charge_delay_pct", True),
-                ("target_debuff_resist_pct", "target_resist_pct", True), ("item_cdr_pct", "item_cdr_pct", True),
-                ("target_spirit_resist_pct", "target_spirit_resist_pct", True),
-                ("target_bullet_resist_pct", "target_bullet_resist_pct", True),
-                ("weapon_damage_pct", "weapon_pct", False), ("light_melee", "light_melee", False),
-                ("heavy_melee", "heavy_melee", False))
+def _tiers(v, who):
+    if v is None:
+        return None
+    if not (isinstance(v, list) and len(v) == 4 and all(t is None or (isinstance(t, int) and -1 <= t <= 3) for t in v)):
+        raise ToolError(f"{who} 'tiers' must be four values 0-3 (-1 or null = not unlocked), abilities 1-4 in order")
+    return tuple(-1 if t is None else t for t in v)
 
 
-def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=(), pickups=None):
-    """The calculator's own numbers for a build: (R, D, hero key, souls, level). Items are collapsed (an upgrade
-    consumes its component), conditional items averaged with the default fight assumptions."""
-    c = calc()
-    D = c.Data(c.DEFAULT_DATA)
-
-    def find(fn, n, what):
-        out = io.StringIO()
-        try:
-            with contextlib.redirect_stdout(out):
-                return fn(n)
-        except InputError as e:
-            raise ToolError(_calc_error(str(e)))
-    hk = find(D.find_hero, hero, "hero")
-    keys = [find(D.find_item, n, "item") for n in items]
-    keys, notes = D.collapse_components(list(dict.fromkeys(keys)))
-    _holder_build.notes = notes
-    if souls is not None and level is not None:
-        raise ToolError("give the holder's souls or level, not both")
+def _parse_build(b, who, keys=BUILD_KEYS):
+    """A build object -> dict(hk, keys, souls, level, boons, tiers, tiers_given, imbue, pickups)."""
+    if not isinstance(b, dict):
+        raise ToolError(f"'{who}' must be an object: {BUILD_WHAT}")
+    bad = [k for k in b if k not in keys]
+    if bad:
+        raise ToolError(f"'{who}' takes {', '.join(keys)}; not {', '.join(bad)}")
+    D, c = data(), calc()
+    hero = _str(b, "hero", True)
+    try:
+        hk = _game(D.find_hero, hero)
+    except ToolError as e:
+        raise ToolError(f"{e} Heroes: " + ", ".join(sorted(h["Name"] for h in D.heroes.values())))
+    items = _list(b, "items")
+    keys_ = []
+    for n in items:
+        k = _game(D.find_item, n)
+        if k not in keys_:
+            keys_.append(k)
+    keys_, notes = D.collapse_components(keys_)
+    level, souls = _num(b, "level"), _num(b, "souls")
+    if level is not None and souls is not None:
+        raise ToolError(f"'{who}': give level or souls, not both")
     if level is not None:
         souls = D.souls_for_level(int(level))
     elif souls is None:
-        souls = sum(D.shop[k]["Cost"] for k in keys)
+        souls = sum(D.shop[k]["Cost"] for k in keys_)
+    lvl = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
+    tiers = _tiers(b.get("tiers"), who)
     im = {}
-    for x in imbue or []:
-        k, slot = find(lambda t: c.parse_imbue(D, hk, t), x, "imbue target")
+    for x in _list(b, "imbue"):
+        k, slot = _game(c.parse_imbue, D, hk, x)
         if slot is not None:
             im[k] = slot
-    R = c.compute(D, hk, keys, D.boons_from_souls(souls), tuple(tiers or (0, 0, 0, 0)), imbue=im,
-                  pickups=pickups or None)
-    lvl = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
-    return R, D, hk, keys, souls, lvl, im
+    pk = b.get("pickups")
+    if pk is not None:
+        if not isinstance(pk, dict) or not all(isinstance(v, (int, float)) for v in pk.values()):
+            raise ToolError(f"'{who}' pickups: an object of numbers, keys {', '.join(c.PICKUP_CHANNELS)}")
+        bad = [x for x in pk if x not in c.PICKUP_CHANNELS]
+        if bad:
+            raise ToolError(f"'{who}' pickups: unknown {', '.join(bad)}; keys {', '.join(c.PICKUP_CHANNELS)}")
+    return {"hk": hk, "keys": keys_, "souls": souls, "level": lvl, "boons": D.boons_from_souls(souls),
+            "tiers": tiers or (0, 0, 0, 0), "tiers_given": tiers is not None, "imbue": im, "pickups": pk or None,
+            "notes": notes, "hero": D.heroes[hk]["Name"]}
 
 
-def t_ability_numbers(inp):
+def _enemy(e):
+    """An enemy build object -> (parsed build, shop.enemy_state)."""
+    p = _parse_build(e, "enemy", ENEMY_KEYS)
+    D = data()
+    es = shop().enemy_state(D, p["hk"], p["keys"], p["souls"], p["tiers"] if p["tiers_given"] else None)
+    return p, es
+
+
+def _pay(own, name):
+    """(souls paid, consumed components) or (None, reason) for buying `name` holding `own` [record]."""
+    D = data()
+    res = calc()._candidate(D, own, name)[1]
+    if isinstance(res, str):
+        return None, res
+    return res[1], res[2]
+
+
+# ------------------------------------------------------------------ build
+def t_build(inp):
+    D, S = data(), shop()
+    me = _parse_build(inp.get("me"), "me")
+    cands = _list(inp, "candidates")
+    for n in cands:
+        _game(D.find_item, n)
+    sell = _str(inp, "sell")
+    free = _num(inp, "free_slots")
+    if sell and free is None:
+        raise ToolError("'sell' goes with 'free_slots' (0 when the slots are full)")
+    mix = _obj(inp, "damage_mix", ("bullet", "spirit", "melee", "other"), "{\"bullet\": 54, \"spirit\": 40, ...}")
+    if mix is not None and (not all(isinstance(v, (int, float)) for v in mix.values()) or sum(mix.values()) <= 0):
+        raise ToolError("'damage_mix' shares are numbers that add up to more than 0")
+    head = []
+    for n in me["notes"]:
+        head.append(f"note: {n}")
+    if not me["tiers_given"]:
+        head.append("note: ability tiers not given: 0,0,0,0 assumed (ability numbers read as T0)")
+    for k in me["keys"]:
+        if D.shop[k].get("IsImbue") and k not in me["imbue"]:
+            head.append(f"note: imbue target not given for {D.shop[k]['Name']}: ability 1 assumed ('imbue': "
+                        f"['{D.shop[k]['Name']}:<slot or ability>'])")
+    enemy = es = None
+    kw = {"imbue": me["imbue"], "pickups": me["pickups"], "damage_mix": mix}
+    if inp.get("enemy") is not None:
+        ep, es = _enemy(inp["enemy"])
+        enemy = ep
+        shred_fig = inp["enemy"].get("shred") or {}
+        sh = calc().shred_of(D, ep["hk"], ep["keys"], ep["boons"], A={} if inp.get("scenario") else None)
+        sources = {t: [x[1] for x in sh[t]] for t in ("bullet", "spirit")}
+        for t, v in shred_fig.items():
+            if t not in ("bullet", "spirit") or not isinstance(v, (int, float)):
+                raise ToolError("enemy 'shred' takes {\"bullet\": %, \"spirit\": %}")
+            sources[t].append(v)
+        kw.update(enemy_shred=sources, target_br=es["R"]["bullet_resist"] * 100,
+                  target_sr=es["R"]["spirit_resist"] * 100, target_dr=es["R"]["debuff_resist"] * 100,
+                  target_hp=es["R"]["max_health"])
+        named = ", ".join(f"{n} {t} {v:g}%" for t in ("bullet", "spirit") for n, v, _ in sh[t])
+        head.append(f"enemy: {_enemy_line(es)}. Its items' resist shred applied to yours (it is taken to be who "
+                    f"hits you): {named or 'none'}" + (f"; plus given {shred_fig}" if shred_fig else "") + " [file]")
+    if inp.get("scenario"):
+        return "\n".join(head + [_scenario_build(inp, me, cands, kw, free, sell, es)])
+    st = S.state(D, me["hk"], me["keys"], me["boons"], me["tiers"], souls=me["souls"], level=me["level"],
+                 free_slots=free, **{k: v for k, v in kw.items() if v is not None})
+    out = head + [S.render_state(st)]
+    if cands:
+        out.append(S.render_steps(S.next_steps(D, st, cands)))
+        sh = S.shared_components(D, st, cands)
+        if sh:
+            out.append(sh)
+        out.append("Each candidate below is added alone to the build above: alternatives, not a sum.")
+        for n in cands:
+            out.append(S.render_candidate(S.candidate(D, st, n, sell=sell, free_slots=free, enemy=es),
+                                          detail=bool(inp.get("detail"))))
+    return "\n".join(out)
+
+
+def _enemy_line(es):
+    R = es["R"]
+    sts = es["states"]
+    sp = f"Spirit Power {sts[0][1]:.1f}" + "".join(f", {v:.1f} {lab}" for lab, v in sts[1:])
+    if len(sts) > 1:
+        sp = f"Spirit Power {sts[0][1]:.1f} {sts[0][0]}" + "".join(f", {v:.1f} {lab}" for lab, v in sts[1:])
+    return (f"{es['hero']} at {es['souls'] or 0:,} souls ({es['said']}): {sp}, max health {R['max_health']:,.0f}, "
+            f"bullet resist {R['bullet_resist'] * 100:.1f}%, spirit resist {R['spirit_resist'] * 100:.1f}% "
+            f"[stat panel: its conditional item lines not counted]")
+
+
+def _scenario_build(inp, me, cands, kw, free, sell, es):
+    """The fight model (calc/scenario.py): one row per candidate, every number with the assumption it rests on."""
+    c = calc()
+    from calc import scenario as SC
+    D = data()
+    over = inp["scenario"] if isinstance(inp["scenario"], dict) else {}
+    bad = [k for k in over if k not in c.ASSUMPTIONS]
+    if bad:
+        raise ToolError(f"unknown scenario assumption {', '.join(bad)}; known: {', '.join(c.ASSUMPTIONS)}")
+    A = {k: float(v) for k, v in over.items()}
+    kw = dict({k: v for k, v in kw.items() if v is not None}, A=A)
+    if es:
+        kw["enemy_hits"] = shop().enemy_hits_for_compute(es)
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        print(SC.header(dict({n: v[0] for n, v in c.ASSUMPTIONS.items()}, **A)))
+        if cands:
+            SC.print_compare_brief(D, me["hk"], me["keys"], me["boons"], me["tiers"], cands, kw,
+                                   {"free": free, "sell": D.find_item(sell) if sell else None})
+        else:
+            R = c.compute(D, me["hk"], me["keys"], me["boons"], me["tiers"], **kw)
+            SC.print_report(D, R, me["keys"], me["souls"], me["tiers"])
+    return out.getvalue().strip()
+
+
+# ------------------------------------------------------------------ ability
+HOLDER_STATS = (("spirit_power", "spirit", False), ("weapon_pct", "weapon_pct", False),
+                ("light_melee", "light_melee", False), ("heavy_melee", "heavy_melee", False),
+                ("duration_pct", "duration_pct", True), ("cdr_pct", "cdr_pct", True), ("range_pct", "range_pct", True),
+                ("radius_pct", "radius_pct", True), ("bonus_charges", "bonus_charges", False),
+                ("charge_delay_pct", "charge_delay_pct", True), ("item_cdr_pct", "item_cdr_pct", True))
+HOLDER_KEYS = BUILD_KEYS + tuple(k for k, _, _ in HOLDER_STATS)
+
+
+def t_ability(inp):
     q = query()
     name = _str(inp, "name", True)
-    kw = {}
-    for key, arg, lst in ABILITY_KEYS:
-        v = _num(inp, key, allow_list=lst)
-        if v is not None:
-            kw[arg] = v
-    if "tier" in kw and kw["tier"] not in (0, 1, 2, 3):
-        raise ToolError("'tier' is the number of upgrades owned, 0-3")
-    items = _list(inp, "holder_items")
-    hsouls, hlevel = _num(inp, "holder_souls"), _num(inp, "holder_level")
-    hhero = _str(inp, "holder_hero")
-    head = ""
-    if items or hsouls is not None or hlevel is not None or hhero:
-        # the holder's Spirit Power (and ability duration / cooldown / range bonuses) from its build, through the
-        # calculator's own rules, unless given
-        try:
-            sid = q._find(name, "ability", "item")
-        except (ValueError, KeyError) as e:
-            raise ToolError(str(e).strip("'\""))
-        slot = q.slots.get(sid)
-        owner = q._name(slot["s"]) if slot else None
-        hero = hhero or owner
-        if not hero:
-            raise ToolError("for an item, give 'holder_hero' with 'holder_items' (whose build it is)")
-        tiers = [0, 0, 0, 0]
-        if slot and "tier" in kw:
-            tiers[slot["q"]["slot"] - 1] = int(kw["tier"])
-        R, D, hk, keys, souls, lvl, im = _holder_build(hero, items, hsouls, hlevel, tiers, _list(inp, "holder_imbue"),
-                                                       _pickups(inp, "holder_pickups"))
-        a = next((x for x in R["abilities"] if slot and str(x["slot"]) == str(slot["q"]["slot"])), None)
-        sp = a["sp_eff"] if a else R["spirit_power"]
-        panel, fight = R["panel"]["spirit_power"], R["spirit_power"]
-        parts = f"stat panel {panel:.1f}"
-        if abs(fight - panel) > 0.05:
-            parts += f" + conditional items averaged {fight - panel:+.1f} [assumption]"
-        if abs(sp - fight) > 0.05:
-            parts += f" + imbued on this ability {sp - fight:+.1f} [file]"
-        used = []
-        if "spirit" in kw:
-            used.append(f"Spirit Power {kw['spirit']:g} as given (the build gives {sp:.1f} = {parts})")
-        else:
-            kw["spirit"] = round(sp, 2)
-            used.append(f"Spirit Power {sp:.1f} = {parts}")
-        if "weapon_pct" not in kw:
-            kw["weapon_pct"] = round(R["weapon_pct"], 2)
-            used.append(f"bonus weapon damage {R['weapon_pct']:.0f}% (items + Weapon investment, conditional items "
-                        f"averaged [assumption]; the stat panel shows {R['panel']['weapon_pct']:.0f}%)")
-        if "boons" not in kw:
-            kw["boons"] = R["boons"]
-        for k_, lab in (("light_melee", "light melee"), ("heavy_melee", "heavy melee")):
-            if k_ not in kw:
-                kw[k_] = round(R[k_], 1)
-        used.append(f"melee {R['light_melee']:.0f} light / {R['heavy_melee']:.0f} heavy; {R['boons']} boons")
-        if a:
-            if a["duration"] and "duration_pct" not in kw and a["duration"][0]:
-                d = (a["duration"][1] / a["duration"][0] - 1) * 100
-                if abs(d) > 1e-6:
-                    kw["duration_pct"] = round(d, 3)
-                    used.append(f"ability duration +{d:.1f}%")
-            if a["cdr"] and "cdr_pct" not in kw:
-                kw["cdr_pct"] = round(a["cdr"] * 100, 3)
-                used.append(f"cooldown reduction {a['cdr'] * 100:.1f}%")
-            if a["cast_range"] and "range_pct" not in kw and a["cast_range"][0]:
-                r = (a["cast_range"][1] / a["cast_range"][0] - 1) * 100
-                if abs(r) > 1e-6:
-                    kw["range_pct"] = round(r, 3)
-                    used.append(f"range +{r:.1f}%")
-        imb = [D.shop[k]["Name"] for k, sl in im.items() if slot and sl == slot["q"]["slot"]]
-        unimb = [D.shop[k]["Name"] for k in keys if D.shop[k].get("IsImbue") and k not in im]
-        head = (f"holder build [file, through calc/deadlock_calc.py]: {D.heroes[hk]['Name']}, souls {souls:,} -> level "
-                f"{lvl}, items {', '.join(D.shop[k]['Name'] for k in keys) or 'none'}"
-                + (f", imbued on this ability: {', '.join(imb)}" if imb else "")
-                + f" -> used: {'; '.join(used)}. Conditional items averaged over a 10 s fight [assumption]. The stat "
-                  f"panel is what a match record's tech_power measures (it never includes imbues, which apply to one "
-                  f"ability; for this ability use the total). A record sample can read lower than this panel when "
-                  f"items were bought in the last ~60 s (their investment step shows later [record: "
-                  f"calc/record_check.py]) or when owned items are counted that were bought after the sample: check "
-                  f"the purchase times against the record's time."
-                + (f" NOT COUNTED on this ability: {', '.join(unimb)} (imbue item with no target given: "
-                   f"'holder_imbue', e.g. '{unimb[0]}:{q._name(sid)}')" if unimb else "")
-                + ("" if "tier" in kw else " Tier not given: 0 assumed.")
-                + "".join(f" Note: {n}." for n in _holder_build.notes) + "\n")
-    if inp.get("locked"):
-        return (f"NOT UNLOCKED: {name} is not learned yet (given as 'locked'): it has no numbers in a fight now. "
-                f"Leave out 'locked' for what it does once unlocked.")
-    if "tier" not in kw and not head:
-        head = "Tier not given: 0 assumed (no upgrades); give 'tier' for the holder's real numbers.\n"
     try:
-        return head + q.ability_numbers_text(name, **kw)
+        sid = q._find(name, "ability", "item")
     except (ValueError, KeyError) as e:
         raise ToolError(str(e).strip("'\""))
+    tier = _num(inp, "tier")
+    if tier is not None and tier not in (0, 1, 2, 3):
+        raise ToolError("'tier' is the number of upgrades the holder owns, 0-3")
+    holder = inp.get("holder") or {}
+    if not isinstance(holder, dict):
+        raise ToolError("'holder' must be an object: a build " + BUILD_WHAT + " and/or stats " +
+                        ", ".join(k for k, _, _ in HOLDER_STATS))
+    bad = [k for k in holder if k not in HOLDER_KEYS]
+    if bad:
+        raise ToolError(f"'holder' takes {', '.join(HOLDER_KEYS)}; not {', '.join(bad)}")
+    kw = {}
+    for key, arg, lst in HOLDER_STATS:
+        v = _num(holder, key, allow_list=lst)
+        if v is not None:
+            kw[arg] = v
+    if tier is not None:
+        kw["tier"] = int(tier)
+    tr = _obj(inp, "target_resist", ("spirit", "bullet", "debuff"), "{\"spirit\": %, \"bullet\": %, \"debuff\": %}")
+    for k, arg in (("spirit", "target_spirit_resist_pct"), ("bullet", "target_bullet_resist_pct"),
+                   ("debuff", "target_resist_pct")):
+        if tr and tr.get(k) is not None:
+            kw[arg] = _num(tr, k, allow_list=True)
+    head = []
+    slot = q.slots.get(sid)
+    if any(k in holder for k in BUILD_KEYS):
+        head.append(_holder_state(q, sid, slot, holder, kw))
+    elif "tier" not in kw:
+        head.append("tier not given: 0 assumed (no upgrades)")
+    add = _obj(inp, "add", ("spirit_power", "weapon_pct"), "{\"spirit_power\": N, \"weapon_pct\": N}")
+    try:
+        text = q.ability_numbers_text(name, **kw)
+        if add:
+            text += "\n" + _added(q, name, kw, add)
+    except (ValueError, KeyError) as e:
+        raise ToolError(str(e).strip("'\""))
+    if not inp.get("detail"):
+        text = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("uptime "))
+    return "\n".join(head + [text])
 
 
+def _holder_state(q, sid, slot, holder, kw):
+    """Fill the holder's Spirit Power, weapon %, melee and timer bonuses from its build (the stat panel, plus imbues on
+    this ability); say what was used and which conditional Spirit Power lines are not in it."""
+    D, c = data(), calc()
+    owner = q._name(slot["s"]) if slot else None
+    b = dict(holder)
+    b.setdefault("hero", owner)
+    if not b.get("hero"):
+        raise ToolError("for an item, give the holder's 'hero' (whose build it is)")
+    p = _parse_build({k: v for k, v in b.items() if k in BUILD_KEYS}, "holder")
+    tiers = list(p["tiers"])
+    if slot and "tier" in kw:
+        tiers[slot["q"]["slot"] - 1] = kw["tier"]
+    elif slot and p["tiers_given"]:
+        kw["tier"] = max(0, tiers[slot["q"]["slot"] - 1])
+    R = c.compute(D, p["hk"], p["keys"], p["boons"], tuple(tiers), imbue=p["imbue"], pickups=p["pickups"])
+    a = next((x for x in R["abilities"] if slot and str(x["slot"]) == str(slot["q"]["slot"])), None)
+    sp = a["sp_eff"] if a else R["spirit_power"]
+    used = []
+    if "spirit" in kw:
+        used.append(f"Spirit Power {kw['spirit']:g} as given (the build's is {sp:.1f})")
+    else:
+        kw["spirit"] = round(sp, 2)
+        used.append(f"Spirit Power {sp:.1f} (stat panel {R['spirit_power']:.1f} [record]"
+                    + (f" + imbued on this ability {sp - R['spirit_power']:+.1f} [file]" if abs(sp - R['spirit_power']) > 0.05 else "") + ")")
+    if "weapon_pct" not in kw:
+        kw["weapon_pct"] = round(R["weapon_pct"], 2)
+        used.append(f"bonus weapon damage {R['weapon_pct']:.0f}% [record]")
+    kw.setdefault("boons", R["boons"])
+    kw.setdefault("light_melee", round(R["light_melee"], 1))
+    kw.setdefault("heavy_melee", round(R["heavy_melee"], 1))
+    if a:
+        if a["duration"] and "duration_pct" not in kw and a["duration"][0]:
+            d = (a["duration"][1] / a["duration"][0] - 1) * 100
+            if abs(d) > 1e-6:
+                kw["duration_pct"] = round(d, 3)
+                used.append(f"ability duration +{d:.1f}%")
+        if a["cdr"] and "cdr_pct" not in kw:
+            kw["cdr_pct"] = round(a["cdr"] * 100, 3)
+            used.append(f"cooldown reduction {a['cdr'] * 100:.1f}%")
+        if a["cast_range"] and "range_pct" not in kw and a["cast_range"][0]:
+            r = (a["cast_range"][1] / a["cast_range"][0] - 1) * 100
+            if abs(r) > 1e-6:
+                kw["range_pct"] = round(r, 3)
+                used.append(f"range +{r:.1f}%")
+    cond = [x for x in R["conditions"] if x["ch"] in ("sp", "sp_pct")]
+    unimb = [D.shop[k]["Name"] for k in p["keys"] if D.shop[k].get("IsImbue") and k not in p["imbue"]]
+    return (f"holder: {p['hero']}, level {p['level']}, items {', '.join(D.shop[k]['Name'] for k in p['keys']) or 'none'}"
+            f" -> {'; '.join(used)}" + ("" if "tier" in kw else "; tier not given: 0 assumed")
+            + (". NOT in it, holds only while: " + "; ".join(f"{x['item']} +{x['on']:g} {x['when']}" for x in cond)
+               + " (use 'add' for that state)" if cond else "")
+            + (f". Imbue with no target, not counted here: {', '.join(unimb)}" if unimb else ""))
+
+
+def _added(q, name, kw, add):
+    """What +N Spirit Power / bonus weapon damage does to each number: before -> after (same steps)."""
+    base = q.ability_numbers(name, **kw)
+    kw2 = dict(kw)
+    bits = []
+    if add.get("spirit_power"):
+        kw2["spirit"] = (kw.get("spirit") or 0) + add["spirit_power"]
+        bits.append(f"+{add['spirit_power']:g} Spirit Power")
+    if add.get("weapon_pct"):
+        kw2["weapon_pct"] = (kw.get("weapon_pct") or 0) + add["weapon_pct"]
+        bits.append(f"+{add['weapon_pct']:g}% weapon damage")
+    new = q.ability_numbers(name, **kw2)
+    rows = []
+    for p0, p1 in zip(base["properties"], new["properties"]):
+        if p0.get("value") is not None and p1.get("value") != p0.get("value"):
+            rows.append(f"{p0['label']} {p0['value']:g} -> {p1['value']:g}")
+    for r0, r1 in zip(base["effects"], new["effects"]):
+        for key in ("magnitude", "duration"):
+            v0, v1 = (r0.get(key) or {}).get("value"), (r1.get(key) or {}).get("value")
+            if v0 is not None and v1 is not None and abs(v1 - v0) > 1e-9:
+                rows.append(f"{r0['effect']}{' (' + r0['condition'] + ')' if r0.get('condition') else ''} {key} "
+                            f"{v0:g} -> {v1:g}")
+    return (f"with {' and '.join(bits)} [same steps]: " + ("; ".join(rows) if rows else "no number moves"))
+
+
+# ------------------------------------------------------------------ lookup
 def t_lookup(inp):
     q = query()
     name = _str(inp, "name", True)
-    kind = _str(inp, "kind") or "auto"
-    tries = {"hero": [q.hero_card], "item": [q.item_card], "ability": [q.ability], "effect": [q.effect],
-             "auto": [q.hero_card, q.item_card, q.ability, q.effect]}.get(kind)
-    if tries is None:
-        raise ToolError("'kind' must be hero, item, ability or effect")
-    errors = []
-    gun = _weapon(name) if kind in ("auto", "hero") else None
+    detail = bool(inp.get("detail"))
+    gun = _weapon(name)
     if gun:
         return gun
-    for fn in tries:
+    errors = []
+    for fn in (q.hero_card, q.item_card, q.ability, q.effect):
         try:
-            text = fn(name)
+            text = fn(name, compact=not detail) if fn in (q.hero_card, q.item_card) else fn(name)
         except (ValueError, KeyError) as e:
             errors.append(str(e).strip("'\""))
             continue
         if fn is q.item_card:
             md = items_md_entry(name) or items_md_entry(text.split(" · ", 1)[0])
             if md:
-                text += "\n\nShop text (out/items.md; 'Enhanced' / 'Corrupted' lines are changes on top of the base):\n" + md
-            text += "\n\n" + _upgrade_path(name, _list(inp, "owned_items"))
-        elif inp.get("owned_items") and fn is q.hero_card:
-            text += "\n('owned_items' is for an item lookup; ignored here)"
+                text += "\n\nShop text [file] ('Enhanced' / 'Corrupted' lines are changes on top of the base):\n" + md
+            text += "\n\n" + _upgrade_path(name, _list(inp, "owned"))
+        elif inp.get("owned"):
+            text += "\n('owned' prices an item; ignored here)"
         return text
-    raise ToolError(f"Unknown item, hero, ability, effect or hero weapon '{name}'. Give a shop item, a hero, one "
-                    f"of a hero's abilities or guns (e.g. 'Busted Flush'), or an effect such as 'stun'; facts not in "
-                    f"the game files are unknown.")
+    raise ToolError(f"unknown item, hero, ability, effect or hero gun '{name}'. Give a shop item, a hero, one of a "
+                    f"hero's abilities or guns (e.g. 'Busted Flush'), or an effect such as 'stun'.")
 
 
 def _upgrade_path(name, owned):
-    """What an item builds from and into, and what you pay for it given what you own [file: Components; an upgrade
-    pays the difference over the owned component, record: calc/record_check.py --upgrades]."""
-    c = calc()
-    D = c.Data(c.DEFAULT_DATA)
-    try:
-        k = D.find_item(name)
-        own = [D.find_item(n) for n in owned]
-    except InputError as e:
-        raise ToolError(str(e).replace("Try --list-items", "give item names as in the shop"))
+    """Price, slot and sale; what the item builds from and into; what I pay given what I own [file: Components;
+    an upgrade pays the difference over every owned component at any depth, record: calc/record_check.py]."""
+    D, c = data(), calc()
+    k = _game(D.find_item, name)
+    own = [_game(D.find_item, n) for n in owned]
     it = D.shop[k]
     direct = [x for x in (it.get("Components") or []) if x in D.shop]
     chain = [x for x in D.shop if k in D.builds_into.get(x, ()) and x not in direct and x != k]
-    frm = direct
     into = sorted((x for x in D.builds_into.get(k, ()) if x in D.shop), key=lambda x: D.shop[x]["Cost"])
-    lines = [f"Upgrade path [file: Components; an upgrade pays the difference over an owned component, record]:"]
-    lines.append(f"  builds from: " + (", ".join(f"{D.shop[x]['Name']} ({D.shop[x]['Cost']:,})" for x in frm) or "nothing (a base item)")
-                 + (f"; which builds from {', '.join(D.shop[x]['Name'] + ' (' + format(D.shop[x]['Cost'], ',') + ')' for x in chain)}"
-                    if chain else ""))
-    lines.append(f"  builds into: " + (", ".join(f"{D.shop[x]['Name']} ({D.shop[x]['Cost']:,})" for x in into) or "nothing"))
-    # siblings: other upgrades of the same component; the component is consumed by whichever is bought first
+    nm = lambda x: f"{D.shop[x]['Name']} ({D.shop[x]['Cost']:,})"  # noqa: E731
+    lines = [f"Price: {it['Cost']:,} list; {c.SLOT_NAME.get(it['Slot'], it['Slot'])} slot; selling returns "
+             f"{int(it['Cost'] * c.SELL_RATIO):,} ({c.SELL_RATIO:.0%}) [file]",
+             "  builds from: " + (", ".join(nm(x) for x in direct) or "nothing (a base item)")
+             + (f"; which builds from {', '.join(nm(x) for x in chain)}" if chain else ""),
+             "  builds into: " + (", ".join(nm(x) for x in into) or "nothing")]
     for comp in direct:
         sib = sorted((x for x in D.builds_into.get(comp, ()) if x in D.shop and x != k), key=lambda x: D.shop[x]["Cost"])
         if sib:
-            lines.append(f"  same family: {', '.join(D.shop[x]['Name'] for x in sib)} also build{'s' if len(sib) == 1 else ''} from "
-                         f"{D.shop[comp]['Name']}: buying one consumes it, so the other costs its full list price "
-                         f"[file: Components]")
-    if owned:
-        res = c._candidate(D, own, it["Name"])[1]
-        if isinstance(res, str):
-            lines.append(f"  given your items: {it['Name']} {res}")
-            for x in into:
-                r2 = c._candidate(D, own, D.shop[x]["Name"])[1]
-                if not isinstance(r2, str):
-                    lines.append(f"  {D.shop[x]['Name']} from here: you pay {r2[1]:,}")
-        else:
-            lines.append(f"  given your items ({', '.join(D.shop[x]['Name'] for x in own) or 'none'}): you pay "
-                         f"{res[1]:,} for {it['Name']}" + (f" (list {it['Cost']:,} less your "
-                         f"{', '.join(D.shop[x]['Name'] for x in res[2])}; it is consumed and its slot freed)" if res[2]
-                         else " (list price: you own none of its components)"))
-            for x in into:
-                r2 = c._candidate(D, own + [k] if k not in own else own, D.shop[x]["Name"])[1]
-                if not isinstance(r2, str):
-                    lines.append(f"  then {D.shop[x]['Name']}: {r2[1]:,} more")
+            lines.append(f"  same family: {', '.join(D.shop[x]['Name'] for x in sib)} also build{'s' if len(sib) == 1 else ''} "
+                         f"from {D.shop[comp]['Name']}: buying one consumes it, so the other costs its full price")
+    if not owned:
+        lines.append("  give 'owned' (my items) for what I would pay")
+        return "\n".join(lines)
+    pay, comps = _pay(own, it["Name"])
+    if pay is None:
+        lines.append(f"  given my items: {it['Name']} {comps}")
+        base = own
     else:
-        lines.append("  give 'owned_items' (your items) for what you would pay")
+        lines.append(f"  given my items: I pay {pay:,}" + (f" (list {it['Cost']:,} less my "
+                     f"{', '.join(D.shop[x]['Name'] for x in comps)}, consumed; its slot is freed)" if comps
+                     else " (list price: I own none of its components)") + " [record]")
+        base = own + [k]
+    for x in into:
+        p2, _ = _pay(base, D.shop[x]["Name"])
+        if p2 is not None:
+            lines.append(f"  then {D.shop[x]['Name']}: {p2:,} more")
     return "\n".join(lines)
 
 
 def _weapon(name):
     """A hero's gun by its display name (the match record's raw names use them: Shiv's gun is 'Busted Flush')
     [file: hero-data.json Weapon.NameKey -> english.json]."""
-    c = calc()
-    D = c.Data(c.DEFAULT_DATA)
+    D, c = data(), calc()
     n = name.lower().strip()
     for hk, h in D.heroes.items():
         key = (h.get("Weapon") or {}).get("NameKey")
         if key and D.L.get(key, "").lower() == n:
             R = c.compute(D, hk, [], 0, no_invest=True)
-            return (f"{D.L[key]} is {h['Name']}'s gun [file hero-data.json#{hk}.Weapon.NameKey + english.json#{key}]. "
-                    f"Its damage is bullet (weapon) damage: bullet resist reduces it, Metal Skin blocks it.\n"
-                    f"Base gun, level 1, no items [file, through calc/deadlock_calc.py]: {R['bullet']:.2f} per bullet"
+            return (f"{D.L[key]} is {h['Name']}'s gun [file hero-data.json#{hk}.Weapon.NameKey]. Its damage is bullet "
+                    f"(weapon) damage: bullet resist reduces it, Metal Skin blocks it.\n"
+                    f"Base gun, level 1, no items [file]: {R['bullet']:.2f} per bullet"
                     + (f" x {R['pellets']} pellets" if R["pellets"] > 1 else "")
                     + f", {R['rps']:.2f} shots/s, clip {R['clip']:.0f}, reload {R['reload']:.2f}s, sustained "
-                    f"{R['sustained_dps']:.1f} DPS. For a build, call calculator with hero '{h['Name']}'.")
+                    f"{R['sustained_dps']:.1f} DPS. For a build: the build tool with this hero.")
     return None
 
 
-def t_what_answers(inp):
+# ------------------------------------------------------------------ counters
+MINOR = re.compile(r"\bslow\b")
+
+
+def t_counters(inp):
     q = query()
-    hero = _str(inp, "hero")
-    effect = _str(inp, "effect")
-    source = _str(inp, "source")
-    if bool(hero) == bool(effect):
-        raise ToolError("give exactly one of 'hero' (every effect of that hero's kit) or 'effect' (one effect, "
-                        "optionally with 'source' = the ability or item applying it)")
-    items = _list(inp, "hero_items")
-    souls, level, sp = _num(inp, "hero_souls"), _num(inp, "hero_level"), _num(inp, "spirit_power")
-    tiers = inp.get("ability_tiers")
-    if tiers is not None and not (isinstance(tiers, list) and len(tiers) == 4 and
-                                  all(isinstance(t, int) and 0 <= t <= 3 for t in tiers)):
-        raise ToolError("'ability_tiers' must be four integers 0-3, abilities 1-4 in order")
+    target = _str(inp, "target", True)
+    by = _str(inp, "by")
+    detail = bool(inp.get("detail"))
     budget = _num(inp, "budget")
-    owned = _list(inp, "owned_items")
-    if effect and (budget is not None or owned):
-        raise ToolError("'budget' and 'owned_items' go with 'hero'")
-    if effect and (items or souls is not None or level is not None or tiers or sp is not None):
-        raise ToolError("'hero_items', 'hero_souls', 'hero_level', 'ability_tiers' and 'spirit_power' go with 'hero'")
+    owned = _list(inp, "owned")
+    own = [_game(data().find_item, n) for n in owned]
+    if by:
+        if inp.get("enemy") is not None or budget is not None:
+            raise ToolError("'by' checks one answer against one source: 'enemy' and 'budget' do not apply")
+        try:
+            return q.interaction(by, target, compact=not detail)
+        except (ValueError, KeyError) as e:
+            raise ToolError(str(e).strip("'\""))
+    kind = _kind(q, target)
+    if kind != "hero" and inp.get("enemy") is not None:
+        raise ToolError("'enemy' (a build) goes with a hero as 'target'")
     try:
-        if hero:
-            build = None
-            if items or souls is not None or level is not None or tiers or sp is not None:
-                said = []
-                if sp is None and (items or souls is not None or level is not None):
-                    R, D, hk, keys, s_, lvl, _ = _holder_build(hero, items, souls, level, tiers)
-                    sp = R["spirit_power"]
-                    said.append(f"from the build: souls {s_:,} -> level {lvl}, items "
-                                f"{', '.join(D.shop[k]['Name'] for k in keys) or 'none'}, through the calculator; "
-                                f"imbues not counted")
-                elif sp is not None:
-                    said.append("given")
-                else:
-                    sp = 0.0
-                    said.append("not given: 0 assumed")
-                said.append("tiers given" if tiers else "tiers not given: 0 assumed")
-                build = {"tiers": tiers or [0, 0, 0, 0], "spirit": round(sp, 1), "said": "; ".join(said)}
-            text = q.answers_for_hero(hero, compact=not inp.get("detail"), build=build, items=items)
-            if budget is not None or owned:
-                return _answers_at_shop(text, budget, owned)
-            return text
-        kind = re.sub(r"\s+", " ", effect.lower().strip()).replace("weapon", "bullet").replace("gun", "bullet")
-        kind = kind[:-len(" damage")] if kind.endswith(" damage") else kind
-        if kind in ("bullet", "spirit", "melee") and not source and not inp.get("detail"):
-            # the damage types: the ranked shop list (the row list is long and unranked; 'detail' gives it)
-            return q.damage_type_text(kind)
-        return q.answers_for_effect(effect, source=source)
+        if kind == "hero":
+            return _hero_counters(q, target, inp.get("enemy"), budget, own, detail)
+        if kind == "damage":
+            return _damage_counters(q, target, budget, own, detail)
+        if kind == "effect":
+            rows = [r for r in q.answers_for_effect_rows(target) if detail or r["answer_kind"] == "item"]
+            return _rows_text(rows, f"shop items that answer {target}" + ("" if detail else
+                              " (heroes' own abilities too: 'detail')"), budget, own, detail)
+        return _source_counters(q, target, budget, own, detail)
     except (ValueError, KeyError) as e:
         raise ToolError(str(e).strip("'\""))
 
 
-def _answers_at_shop(text, budget, owned):
-    """The buy-time view of answers_for_hero: every item named as an answer, with what you pay given what you own
-    (an upgrade pays the difference [record]), the ones you can pay for now first, each with the effects it
-    answers and how it is known; owned answers; the rest on one line. The damage section is kept as it is."""
-    c = calc()
-    D = c.Data(c.DEFAULT_DATA)
+def _kind(q, name):
+    n = re.sub(r"\s+", " ", name.lower().strip()).replace("weapon", "bullet").replace("gun", "bullet")
+    if n.removesuffix(" damage") in ("bullet", "spirit", "melee"):
+        return "damage"
+    for kind in ("hero", "ability", "item", "effect"):
+        try:
+            q._find(name, kind)
+            return kind
+        except (ValueError, KeyError):
+            continue
+    raise ToolError(f"unknown hero, ability, item or effect '{name}'")
+
+
+def _price(own, row_answer_id, cache={}):
+    """'pay N' / 'owned' / '' for an item answer, given my items [record]."""
+    D = data()
+    if not row_answer_id or not row_answer_id.startswith("item:"):
+        return None
     try:
-        own = [D.find_item(n) for n in owned]
-    except InputError as e:
-        raise ToolError(str(e).replace("Try --list-items", "give item names as in the shop"))
-    names = sorted(((k, D.shop[k]["Name"]) for k in D.shop), key=lambda x: -len(x[1]))
-    head, body, dmg = [], [], []
-    lines = text.splitlines()
-    i = next((n for n, ln in enumerate(lines) if ln.startswith("Damage the kit")), len(lines))
-    for ln in lines[:i]:
-        (body if " → " in ln else head).append(ln)
-    dmg = lines[i:]
-    found = {}
-    for ln in body:
-        what, _, ans = ln.partition(" → ")
-        what = what.split(" — ")[0].strip()
-        for k, nm in names:
-            for m in re.finditer(r"(?<![\w'])" + re.escape(nm) + r" \(([^)]*)\)", ans):
-                how = m.group(1).split(",")[0]
-                found.setdefault(k, {}).setdefault(what, how)
-            if re.search(r"(?<![\w'])" + re.escape(nm) + r"(?![\w'])", ans) and k not in found:
-                found.setdefault(k, {}).setdefault(what, "see line")
-    now, later, have, minor = [], [], [], {}
-    for k, effs in found.items():
-        res = c._candidate(D, own, D.shop[k]["Name"])[1]
-        # a slow is minor next to damage and hard crowd control: its answers go on one short line at the end
-        major = {w: h for w, h in effs.items() if not _minor_effect(w)}
-        for w, h in effs.items():
-            if _minor_effect(w):
-                pay = "owned" if isinstance(res, str) else f"{res[1]:,}"
-                minor.setdefault(w, []).append(f"{D.shop[k]['Name']} {pay}" + (f" ({h})" if h != "confirmed" else ""))
-        if not major:
+        k = D.find_item(query()._name(row_answer_id))
+    except InputError:
+        return None
+    if k in own:
+        return ("owned", 0)
+    pay, comps = _pay(own, D.shop[k]["Name"])
+    if pay is None:
+        return ("owned", 0)
+    return (f"pay {pay:,}" + (f" (upgrades my {', '.join(D.shop[x]['Name'] for x in comps)})" if comps else ""), pay)
+
+
+def _rows_text(rows, title, budget, own, detail, minor_ok=True):
+    """Answer rows -> one line per answer: verb, answer (how known, part, condition), price for me."""
+    out = [title + ":"]
+    later = []
+    for r in rows:
+        if r["how"] == query().NO_SHOP:
+            out.append("  no shop answer")
             continue
-        eff = "; ".join(f"{w} ({h})" for w, h in list(major.items())[:3]) + (f"; +{len(major) - 3} more" if len(major) > 3 else "")
-        if isinstance(res, str):
-            have.append(f"{D.shop[k]['Name']} ({res}): {eff}")
+        pr = _price(own, r["answer_id"]) if (budget is not None or own) else None
+        if pr and budget is not None and pr[0] != "owned" and pr[1] > budget:
+            later.append(r["answer"])
             continue
-        _, pay, comps = res
-        row = (pay, f"{D.shop[k]['Name']} pay {pay:,}" + (f" (upgrades your {', '.join(D.shop[x]['Name'] for x in comps)}; "
-                                                          f"list price {D.shop[k]['Cost']:,})" if comps else "")
-               + f": {eff}")
-        (now if budget is None or pay <= budget else later).append(row)
-    out = [head[0].split(":")[0] + ": answers to its kit and items (shop items)"] if head else []
-    out.append(f"AT THE SHOP (budget {f'{budget:,.0f}' if budget is not None else 'not given'}; "
-               f"owned: {', '.join(D.shop[k]['Name'] for k in own) or 'none given'}); an upgrade pays the difference "
-               f"[record].")
-    # what defines the threat first: the damage its abilities deal, its channels and what breaks them; then the
-    # answers to that damage; then answers to its other effects; minor effects (slows) last and short
-    # (2026-12-14: the line-of-sight line sat under price-ranked answers to a slow)
-    out.append("THREAT, what deals the damage:")
-    out += ["  " + ln for ln in dmg]
-    out += [ln for ln in head if ln.startswith("CHANNEL")]
-    q = query()
-    for kind, tag in (("spirit", "  spirit:"), ("bullet", "  gun:")):
-        if not any(ln.startswith(tag) for ln in dmg):
-            continue
-        rows = []
-        for ln in q.damage_type_text(kind).splitlines():
-            st = ln.strip().split(" — also shreds")[0]
-            k = next((k for k, nm in names if st.startswith(nm + " ")), None)
-            if not k or any(k == r[0] for r in rows):
-                continue
-            res = c._candidate(D, own, D.shop[k]["Name"])[1]
-            if isinstance(res, str):
-                rows.append((k, f"{st} [{res}]"))
-            elif budget is None or res[1] <= budget:
-                rows.append((k, f"{st} [pay {res[1]:,}" + (f", upgrades your {D.shop[res[2][0]]['Name']}" if res[2] else "") + "]"))
-        if rows:
-            out.append(f"{kind} damage answers in budget or owned (ranked by size; conditions as written): "
-                       + " | ".join(r for _, r in rows[:5]))
-    out.append("Answers to its effects (stuns, silences, item effects), affordable now, cheapest first:"
-               if now else "Answers to its effects: none affordable now")
-    out += ["  " + r for _, r in sorted(now)]
-    if have:
-        out.append("  you already own: " + " | ".join(have))
+        bits = [r["how"]] + ([r["part"]] if r["part"] else [])
+        if r.get("chance_pct") is not None:
+            bits.append(f"{r['chance_pct']:g}% chance")
+        if r.get("tier"):
+            bits.append(f"needs T{r['tier']}")
+        line = f"  {r['predicate'].replace('_', ' ')}: {r['answer']} ({', '.join(bits)})"
+        if pr:
+            line += f" [{pr[0]}]"
+        if detail or r.get("condition"):
+            cond = r.get("condition") or ""
+            if cond:
+                line += f" — {cond if detail else _clip(cond, 90)}"
+        if detail and r.get("note"):
+            line += f"; {r['note']}"
+        out.append(line)
     if later:
-        out.append("  not affordable yet: " + ", ".join(r.split(":")[0].replace(" pay", "") for _, r in sorted(later)))
-    for w, its in minor.items():
-        out.append(f"Minor ({w}: a slow, not damage): " + ", ".join(sorted(its)[:6])
-                   + (f", +{len(its) - 6} more" if len(its) > 6 else "") + " (price; how known if not confirmed)")
+        out.append(f"  over budget ({budget:,.0f}): " + ", ".join(dict.fromkeys(later)))
     return "\n".join(out)
 
 
-def _minor_effect(what):
-    """An effect line that is a movement slow ('Lightning Ball · T2 slow'): minor next to damage and hard crowd
-    control. Fire-rate slows are not movement slows and stay."""
-    return bool(re.search(r"\bslow\b", what)) and "fire rate" not in what
+def _hero_counters(q, hero, enemy, budget, own, detail):
+    D, S = data(), shop()
+    rows = q.answers_for_hero_rows(hero)
+    hname = rows[0]["hero"] if rows else hero
+    es = None
+    if enemy is not None:
+        e = dict(enemy)
+        e.setdefault("hero", hname)
+        if q._name(q._find(e["hero"], "hero")) != hname:
+            raise ToolError(f"'enemy' is a build of {e['hero']}, not of the target {hname}")
+        _, es = _enemy(e)
+    out = []
+    if es:
+        out.append("enemy build: " + _enemy_line(es))
+    # per fact of the kit, its answers
+    facts = {}
+    for r in rows:
+        facts.setdefault(r["fact_n"], []).append(r)
+    minor = {}
+    out.append(f"{hname}: what its kit does to me, and the shop answers to each [answers' footing in brackets]"
+               + (f"; priced for my items, budget {budget:,.0f}" if budget is not None else
+                  "; priced for my items" if own else ""))
+    for n, group in facts.items():
+        r0 = group[0]
+        head = f"{r0['ability']} · {r0['fact']}"
+        if MINOR.search(r0["fact_effect"]) and "fire rate" not in r0["fact_effect"] and not detail:
+            minor.setdefault(r0["ability"], []).extend(x["answer"] for x in group if x["answer"])
+            continue
+        shown = [x for x in group if x["group"] != "debuff_resist"]
+        resist = [x for x in group if x["group"] == "debuff_resist"]
+        if detail or budget is not None or own:
+            out.append(_rows_text(shown, head, budget, own, detail) if shown else head + ": debuff resist only")
+        else:
+            out.append(f"{head} → {q._short_answers(shown) if shown else 'no shop answer'}")
+        if resist:
+            out.append(f"  debuff resist shortens it ({len(resist)} items)")
+    for ab, names in minor.items():
+        out.append(f"{ab} · slow → " + ", ".join(dict.fromkeys(names)) if names else f"{ab} · slow → no shop answer")
+    # damage: what the kit deals by type, the threshold items at the enemy's real states
+    hid = q._find(hero, "hero")
+    kit = q._kit_damage(hid)
+    out.append("Damage its abilities deal [file; base kit]:")
+    for kind in ("spirit", "bullet", "melee"):
+        if kit.get(kind):
+            out.append(f"  {kind}: " + "; ".join(f"{a} {t}" for a, t, _ in kit[kind]))
+            out.append("    " + _damage_top(q, kind, budget, own))
+    if es is None:
+        es = S.enemy_state(D, D.find_hero(hname), (), 0, None)     # no build given: T0, no items, said so
+    for item in _threshold_items(q):
+        for t in S.thresholds(D, item, es):
+            out.append("  " + S.threshold_text(t))
+    return "\n".join(out)
 
 
-def t_interaction(inp):
-    q = query()
-    ans = _str(inp, "answer", True)
-    src = _str(inp, "source", True)
-    try:
-        return q.interaction(ans, src, compact=not inp.get("detail"))
-    except (ValueError, KeyError) as e:
-        raise ToolError(str(e).strip("'\""))
+def _threshold_items(q):
+    return list(dict.fromkeys(q._name(r["s"]) for r in q.defenses if r["s"].startswith("item:") and r["q"].get("threshold")))
+
+
+def _damage_top(q, kind, budget, own, top=3):
+    rows = q.damage_answer_rows(kind)
+    bits = []
+    if rows["immune"] and kind != "melee":
+        bits.append("immune: " + ", ".join(x["item"] for x in rows["immune"][:top]))
+    if rows["resist"]:
+        res = []
+        for x in rows["resist"]:
+            pr = _price(own, x["item_id"]) if (budget is not None or own) else None
+            if pr and budget is not None and pr[0] != "owned" and pr[1] > budget:
+                continue
+            size = x["innate"] + max([c[0] for c in x["conditional"]] or [0])
+            res.append(f"{x['item']} {size:g}%" + (f" [{pr[0]}]" if pr else ""))
+            if len(res) == top:
+                break
+        if res:
+            bits.append("resist: " + ", ".join(res))
+    return "top answers: " + ("; ".join(bits) or "none in budget") + f" (all of them: counters target '{kind} damage')"
+
+
+def _damage_counters(q, target, budget, own, detail):
+    kind = re.sub(r"\s+", " ", target.lower().strip()).replace("weapon", "bullet").replace("gun", "bullet")
+    kind = kind.removesuffix(" damage")
+    rows = q.damage_answer_rows(kind)
+    out = [f"answers to {kind} damage (shop items, ranked by size; conditions as written):"]
+    for group, label in (("immune", "immune"), ("resist", "resist"), ("proc", "cuts a hit"), ("barrier", "barrier"),
+                         ("enemy", "on the enemy")):
+        xs = rows[group]
+        if group == "immune" and kind == "melee":
+            continue
+        for x in xs[: None if detail else 6]:
+            pr = _price(own, x["item_id"]) if (budget is not None or own) else None
+            if pr and budget is not None and pr[0] != "owned" and pr[1] > budget:
+                continue
+            if group == "resist":
+                size = f"{x['innate']:g}%" + "".join(f" +{m:g}% {_clip(c, 40)}" for m, c in x["conditional"])
+            else:
+                size = (f"{x['magnitude']:g}{x.get('unit') or ''}" if x.get("magnitude") else "")
+            cond = "" if group == "resist" else (x.get("condition") or "")
+            out.append(f"  {label}: {x['item']} {size}".rstrip() + (f" — {_clip(cond, 80)}" if cond else "")
+                       + (f" [{pr[0]}]" if pr else "") + f" ({x['how']})")
+    return "\n".join(out)
+
+
+def _source_counters(q, name, budget, own, detail):
+    sid = q._find(name, "ability", "item")
+    effs = list(dict.fromkeys(r["o"] for r in q.applications if r["s"] == sid and r["q"]["target"] == "enemy"
+                              and not r["q"].get("damage_line")))
+    if not effs:
+        return f"{q._label(sid)} applies no recorded effect to an enemy; its damage: counters target 'spirit damage' etc."
+    return "\n".join(_rows_text([r for r in q.answers_for_effect_rows(e, sid) if detail or r["answer_kind"] == "item"],
+                                f"{q._label(sid)} · {q._name(e).lower()}", budget, own, detail) for e in effs)
+def _page_path(page):
+    return BUYING if page == "buying" else os.path.join(SITUATIONS, page + ".md")
 
 
 def _page_parts(page):
-    text = _read(os.path.join(SITUATIONS, page + ".md"))
+    text = _read(_page_path(page))
     first = re.search(r"^## ", text, re.M)
     header = text[:first.start()].strip() if first else text.strip()
     sections = []
@@ -903,10 +912,16 @@ def _opinion(inp):
     page = _str(inp, "page", True)
     if page not in OPINION_PAGES:
         raise ToolError(f"unknown page '{page}'; pages: " + "; ".join(f"{k} ({v})" for k, v in OPINION_PAGES.items()))
+    section = inp.get("section")
+    if isinstance(section, int) and not isinstance(section, bool):
+        section = str(section)
+    inp = dict(inp, section=section)
     section = _str(inp, "section")
     find = _str(inp, "find")
     header, sections = _page_parts(page)
-    src = f"playbook/situations/{page}.md"
+    src = os.path.relpath(_page_path(page), PROJECT).replace(os.sep, "/")
+    if page == "buying":
+        return _buying(src, header, sections, section, find)
     head = f"{_title(header)}\n{OPINION_LEGEND}"
     if section:
         ql = section.lower().strip()
@@ -963,221 +978,213 @@ def _opinion(inp):
             f"words)\n\n{hdr}\n\n" + "\n".join(toc))
 
 
+
+
+def _buying(src, header, sections, section, find):
+    """playbook/BUYING.md: a chapter by number or by words of its title, paragraphs containing words, or the
+    contents. The book is opinion (eleven named creators); its numbers come from the fact pages."""
+    head = (f"{src}: how to decide a buy, synthesised from eleven named creators. Opinion: a name in brackets is the "
+            f"person who says it, not agreement; when this book and the fact tools disagree, the facts win.")
+    if section:
+        ql = section.lower().strip().rstrip(".")
+        hits = [s for s in sections if s[0].split(".", 1)[0] == ql] or \
+               [s for s in sections if all(w in s[0].lower() for w in re.findall(r"[a-z0-9]+", ql))]
+        if not hits:
+            raise ToolError(f"no chapter matching '{section}' in {src}; chapters: " + "; ".join(s[0] for s in sections))
+        return f"{head}\n\n{_strip_ids(hits[0][1])}"
+    if find:
+        words = [w.lower() for w in find.split()]
+        paras = []
+        for sname, body, _ in sections:
+            for para in re.split(r"\n\s*\n", body):
+                if all(w in para.lower() for w in words):
+                    paras.append(f"(chapter: {sname})\n{para.strip()}")
+        if not paras:
+            raise ToolError(f"no paragraph of {src} contains all of {words}; try fewer words or a chapter")
+        more = f"\n\n{len(paras) - 4} more paragraphs contain these words" if len(paras) > 4 else ""
+        return f"{head}\n\n" + "\n\n".join(_strip_ids(p) for p in paras[:4]) + more
+    return (f"{head}\nContents (call again with 'section': a chapter number or words of its title, or 'find'):\n"
+            + "\n".join(f"  {s[0]}" for s in sections))
+
+
 # ------------------------------------------------------------------ definitions (sorted by name: deterministic)
-PCT = {"anyOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}}]}
+BUILD = {"type": "object", "description": "a build: " + BUILD_WHAT, "properties": {
+    "hero": {"type": "string"},
+    "level": {"type": "integer", "description": "hero level 1-36 (or souls)"},
+    "souls": {"type": "integer", "description": "souls for level: net worth minus the 600 every hero starts with"},
+    "items": {"type": "array", "items": {"type": "string"}},
+    "tiers": {"type": "array", "items": {"type": ["integer", "null"]},
+              "description": "ability upgrade tiers 0-3, abilities 1-4; -1 = not unlocked"},
+    "imbue": {"type": "array", "items": {"type": "string"}, "description": "'Item:slot' or 'Item:Ability name'"},
+    "pickups": {"type": "object", "additionalProperties": {"type": "number"},
+                "description": "permanent map pickups, e.g. {\"health\": 40, \"spirit_power\": 5}"}},
+    "required": ["hero"], "additionalProperties": False}
+ENEMY = {"type": "object", "description": "an enemy build: hero, level or souls, items, tiers; optional shred "
+                                          "{\"spirit\": %} for its abilities' resist shred on me", "properties": {
+    **{k: v for k, v in BUILD["properties"].items() if k in ("hero", "level", "souls", "items", "tiers")},
+    "shred": {"type": "object", "additionalProperties": {"type": "number"}}},
+    "additionalProperties": False}
+HOLDER = {"type": "object", "description": (
+    "whose ability: a build (" + BUILD_WHAT + "), from which Spirit Power, weapon damage and timer bonuses are worked "
+    "out; or the stats directly: spirit_power, weapon_pct, duration_pct, cdr_pct, range_pct, bonus_charges..."),
+    "properties": {**BUILD["properties"], **{k: {"type": "number"} for k, _, lst in HOLDER_STATS if not lst},
+                   **{k: {"anyOf": [{"type": "number"}, {"type": "array", "items": {"type": "number"}}]}
+                      for k, _, lst in HOLDER_STATS if lst}},
+    "additionalProperties": False}
+DETAIL = {"type": "boolean", "description": "the long form"}
 
 TOOLS = [
-    ({"name": "ability_numbers",
+    ({"name": "ability",
       "description": (
-          "An ability's (or an item's) real numbers for one build state: cooldown, duration, range, charges, every "
-          "effect's size and duration (including each damage line, and executes with their health threshold), and "
-          "uptime, each with the steps that produced it and how each step is known "
-          "(game file, wiki rule, our inference). Use it when the answer turns on a timer or a number of one ability "
-          "(how long a stun lasts on you after debuff resist, how much a duration item extends an enemy's slow, "
-          "whether cooldown reduction makes an ability's uptime matter). Percentages are totals for the holder; "
-          "give a list to combine several sources. Pass the holder's state, not yours, when asking about an enemy."),
+          "One ability's (or item's) numbers for its holder: damage per hit, cooldown, duration, range, charges, "
+          "each with the steps that produced it and their footing. For the tooltip question: how hard does this "
+          "hit me, how long am I stunned, what does +N Spirit Power do to my ability ('add')."),
       "input_schema": {"type": "object", "properties": {
-          "name": {"type": "string", "description": "ability or item name, e.g. 'Static Charge', 'Sleep Dagger', 'Cold Front'"},
-          "spirit_power": {"type": "number", "description": "the holder's Spirit Power (default 0)"},
-          "tier": {"type": "integer", "description": "ability upgrades the holder owns, 0-3 (not given: 0, said)"},
-          "weapon_damage_pct": {"type": "number", "description": "the holder's bonus weapon damage % (stat panel "
-                                                                "'weapon damage +N%'), for weapon-scaled damage "
-                                                                "(Venator's Grenade, Rat King's Scrap Grenade...); "
-                                                                "worked out from holder_items when not given"},
-          "light_melee": {"type": "number", "description": "the holder's light melee damage, for melee-scaled lines"},
-          "heavy_melee": {"type": "number", "description": "the holder's heavy melee damage"},
-          "locked": {"type": "boolean", "description": "the ability is not unlocked yet for the holder"},
-          "duration_pct": dict(PCT, description="holder's ability duration bonus %, e.g. 22 for Duration Extender"),
-          "cdr_pct": dict(PCT, description="holder's ability cooldown reduction %"),
-          "range_pct": dict(PCT, description="holder's ability range bonus %"),
-          "radius_pct": dict(PCT, description="holder's ability radius bonus % (defaults to range_pct)"),
-          "bonus_charges": {"type": "integer", "description": "extra charges (Extra Charge on a charged ability)"},
-          "charge_delay_pct": dict(PCT, description="faster time between charges %"),
-          "target_debuff_resist_pct": dict(PCT, description="the target's debuff resist % (shortens debuff durations)"),
-          "target_spirit_resist_pct": dict(PCT, description="the target's spirit resist %: adds each spirit damage "
-                                                            "line's value against that target"),
-          "target_bullet_resist_pct": dict(PCT, description="the target's bullet resist % (bullet damage lines)"),
-          "item_cdr_pct": dict(PCT, description="item cooldown reduction % (items only)"),
-          "holder_items": {"type": "array", "items": {"type": "string"},
-                           "description": "the holder's items (e.g. an enemy's build at a time from the record): its "
-                                          "Spirit Power, ability duration, cooldown reduction and range are worked "
-                                          "out with the calculator's rules and printed; a value you give wins"},
-          "holder_souls": {"type": "integer", "description": "the holder's souls (net worth - 600), for its boons"},
-          "holder_level": {"type": "integer", "description": "the holder's level instead of souls"},
-          "holder_hero": {"type": "string", "description": "whose build it is, for an item (an ability names its hero)"},
-          "holder_imbue": {"type": "array", "items": {"type": "string"},
-                           "description": "the holder's imbues, 'Item:slot' or 'Item:Ability name'"},
-          "holder_pickups": {"type": "object", "additionalProperties": {"type": "number"},
-                             "description": "the holder's permanent map pickups so far (match facts 'Permanent "
-                                            "pickups'), e.g. {\"spirit_power\": 5, \"health\": 40}"}},
+          "name": {"type": "string", "description": "e.g. 'Static Charge', 'Seven/Storm Cloud', 'Sleep Dagger'"},
+          "tier": {"type": "integer", "description": "upgrades the holder owns on it, 0-3"},
+          "holder": HOLDER,
+          "target_resist": {"type": "object", "description": "the target's resists %: spirit, bullet, debuff",
+                            "properties": {k: {"type": "number"} for k in ("spirit", "bullet", "debuff")},
+                            "additionalProperties": False},
+          "add": {"type": "object", "description": "show each number again with this much more: spirit_power, weapon_pct",
+                  "properties": {"spirit_power": {"type": "number"}, "weapon_pct": {"type": "number"}},
+                  "additionalProperties": False},
+          "detail": DETAIL},
           "required": ["name"], "additionalProperties": False}},
-     t_ability_numbers),
-    ({"name": "calculator",
+     t_ability),
+    ({"name": "build",
       "description": (
-          "The build calculator (game files, build 6913). Give a hero, total souls earned and owned items; with "
-          "'candidates' it adds each candidate in turn: one row per candidate with the change in effective HP in a "
-          "fight (vs bullet, spirit, melee and the given damage mix) and fight damage, then a line of the other "
-          "numbers it moves, the fight assumptions it rests on and a 'no number for' list of what it does that "
-          "has no number; 'detail' gives every changed number with its low..high range. With a "
-          "'target_hero' (plus its souls and items) damage is against that enemy's resists and HP. Call it when a "
-          "buy decision depends on how much an item actually adds for this hero and build; skip it when the "
-          "answer does not turn on a number. Without candidates it prints the full report of the current build."),
+          "My build as the game's stat panel shows it: Spirit Power, weapon damage, health, resists, the gun, "
+          "effective health per damage type, souls to my next spending step. With 'candidates', each one added "
+          "alone: what I pay, what it changes, which step it completes, what it cannot be given a number for. "
+          "Lines that hold only sometimes are listed, not counted. 'scenario' turns on the fight model (assumed "
+          "fight length, hit rates), labelled as such."),
       "input_schema": {"type": "object", "properties": {
-          "hero": {"type": "string", "description": "the hero whose build this is, e.g. 'Celeste'"},
-          "souls": {"type": "integer", "description": (
-              "the hero's souls for level purposes: net worth as the match record gives it minus the 600 every hero "
-              "starts with (the record's level matches the game's soul thresholds on that number). Sets level and "
-              "boons through the game's soul-unlock table; the result prints the level used. Default: cost of the "
-              "items. Give this or 'level'.")},
-          "level": {"type": "integer", "description": "hero level 1-36 instead of souls (level 1 = 0 boons)"},
-          "items": {"type": "array", "items": {"type": "string"}, "description": "items owned now, by shop name"},
-          "pickups": {"type": "object", "additionalProperties": {"type": "number"},
-                      "description": "permanent map pickups taken so far (match facts 'Permanent pickups'), keys "
-                                     "health, spirit_power, weapon_pct, fire_rate_pct, cdr, range_pct, bullet_resist, "
-                                     "spirit_resist, e.g. {\"health\": 40, \"spirit_power\": 5}"},
-          "candidates": {"type": "array", "items": {"type": "string"},
-                         "description": "items to compare, each added alone to the current build"},
-          "ability_tiers": {"type": "array", "items": {"type": ["integer", "null"]},
-                            "description": "upgrade tiers of your abilities 1-4, e.g. [1, 2, 0, 1]; -1 (or null) = "
-                                           "not unlocked yet, e.g. [1, 0, 1, -1] before the ultimate. Not given: "
-                                           "all 0 and all unlocked is assumed and the result says so"},
-          "locked_abilities": {"type": "array", "items": {"type": "integer"},
-                               "description": "ability slots 1-4 not unlocked yet (same as -1 in ability_tiers)"},
-          "imbue": {"type": "array", "items": {"type": "string"},
-                    "description": "imbued items as 'Item:slot' or 'Item:Ability name', e.g. 'Mystic Expansion:3' "
-                                   "or 'Mystic Expansion:Radiant Daggers'. An owned imbue item with no target is "
-                                   "put on ability 1 and the result says so loudly"},
-          "damage_mix": {"type": "object", "additionalProperties": {"type": "number"},
-                         "description": "shares of the damage you take by type, e.g. {\"bullet\": 54, \"spirit\": 40, "
-                                        "\"melee\": 6, \"other\": 0} (any scale; from the match record's window): "
-                                        "adds effective HP against that mix ('other' is left out and said so)"},
-          "target_hero": {"type": "string", "description": "the enemy to measure damage against"},
-          "target_souls": {"type": "integer", "description": "the enemy's souls (default: same as yours)"},
-          "free_slots": {"type": "integer",
-                         "description": "empty item slots now (the shop block prints it). 0 = full: each new-item "
-                                        "row then says something must be sold; upgrades of an owned component need "
-                                        "no slot"},
-          "sell": {"type": "string",
-                   "description": "with free_slots 0: the owned item you would sell; rows are shown net of that "
-                                  "sale (its numbers gone, half its price back)"},
-          "target_tiers": {"type": "array", "items": {"type": "integer"},
-                           "description": "the target's ability tiers 1-4 (as the shop block or what_answers has "
-                                          "them): threshold items such as Spellbreaker are valued on that enemy's "
-                                          "own hits. Not given: T0, said, with the T3 hits shown"},
-          "target_items": {"type": "array", "items": {"type": "string"}, "description": (
-              "the enemy's items. Unless 'attacker_items' is given, their resist shred is also applied to YOUR "
-              "resists (the target is assumed to be who hits you; the result says so)")},
-          "attacker_items": {"type": "array", "items": {"type": "string"}, "description": (
-              "items of the enemies hitting you (pooled): their resist shred (Mystic Vulnerability, Hollow Point...) "
-              "lowers your resists before effective HP. [] = none. Not given and no target_items: no enemy shred "
-              "is assumed and the result says so")},
-          "enemy_shred": {"type": "object", "additionalProperties": {"type": "number"}, "description": (
-              "resist shred on you in percent, keys bullet / spirit, e.g. {\"spirit\": 14}: for hero abilities' "
-              "shred (Slice and Dice) or a known total; added to the attacker items' shred")},
-          "assume": {"type": "object", "additionalProperties": {"type": "number"},
-                     "description": "override fight assumptions, e.g. {\"fight_s\": 20, \"hs_rate\": 0.4}; the "
-                                    "report lists the names in use"},
-          "brief": {"type": "boolean", "description": "with candidates: one line per candidate (cost, the two "
-                                                     "largest gains, what each rests on, what is not valued): the "
-                                                     "form for a live buy at the shop, about 300 characters a "
-                                                     "candidate"},
-          "detail": {"type": "boolean", "description": "with candidates: the long form (every changed number per "
-                                                       "candidate with its low..high range and each effect's line) "
-                                                       "instead of one row per candidate"},
-          "full_report": {"type": "boolean", "description": "with candidates: the long form plus the full current-build report (longest)"}},
-          "required": ["hero"], "additionalProperties": False}},
-     t_calculator),
-    ({"name": "interaction",
+          "me": BUILD,
+          "candidates": {"type": "array", "items": {"type": "string"}, "description": "items to try, each alone"},
+          "sell": {"type": "string", "description": "the owned item I would sell for a slot (with free_slots 0)"},
+          "free_slots": {"type": "integer", "description": "empty item slots now"},
+          "enemy": ENEMY,
+          "damage_mix": {"type": "object", "description": "shares of the damage I take, e.g. {\"bullet\": 54, "
+                                                          "\"spirit\": 40, \"melee\": 6}",
+                         "properties": {k: {"type": "number"} for k in ("bullet", "spirit", "melee", "other")},
+                         "additionalProperties": False},
+          "scenario": {"anyOf": [{"type": "boolean"}, {"type": "object", "additionalProperties": {"type": "number"}}],
+                       "description": "true, or assumption overrides such as {\"fight_s\": 20}: the fight model"},
+          "detail": DETAIL},
+          "required": ["me"], "additionalProperties": False}},
+     t_build),
+    ({"name": "counters",
       "description": (
-          "How one item or ability interacts with one specific ability or item: does Dispel Magic remove Static "
-          "Charge, does Metal Skin block Fixation, does Duration Extender lengthen it. Prints each effect of the "
-          "source with the answer's mode (confirmed / confirmed (wiki) / by rule / inferred / activation blocked / "
-          "unknown) and its conditions. Use it to check a specific counter before recommending it."),
+          "What answers a threat: a hero (its kit, and with 'enemy' its build), an ability or item, an effect "
+          "('stun', 'healing') or a damage type ('spirit damage'); which items block, remove or reduce it, how "
+          "each is known, and what I pay given 'owned' and 'budget'. With 'by': does that one answer work on the "
+          "target, and under what condition."),
       "input_schema": {"type": "object", "properties": {
-          "answer": {"type": "string", "description": "the proposed answer or modifier, e.g. 'Dispel Magic'"},
-          "source": {"type": "string", "description": "the ability or item it acts on, e.g. 'Static Charge'"},
-          "detail": {"type": "boolean", "description": "every answer line per effect with its citation (default: "
-                                                       "effects with the same answers together, no citations)"}},
-          "required": ["answer", "source"], "additionalProperties": False}},
-     t_interaction),
+          "target": {"type": "string", "description": "a hero, ability, item, effect or 'bullet / spirit / melee damage'"},
+          "enemy": ENEMY,
+          "by": {"type": "string", "description": "one proposed answer, e.g. 'Dispel Magic'"},
+          "budget": {"type": "integer", "description": "souls in hand"},
+          "owned": {"type": "array", "items": {"type": "string"}, "description": "my items"},
+          "detail": DETAIL},
+          "required": ["target"], "additionalProperties": False}},
+     t_counters),
     ({"name": "lookup",
       "description": (
-          "The full fact card of a hero, item, ability or effect from the structured ontology (game files, tooltip "
-          "text, wiki rows), with citations. Items also get their shop text including Enhanced / Corrupted lines "
-          "and what they upgrade into. Use it when the prompt's compact card or item line is not enough, e.g. an "
-          "enemy ability's upgrade tiers or what an item's active does exactly."),
+          "The fact card of a hero, item, ability, effect or hero gun, with citations. An item also gets its shop "
+          "text, price, slot, what selling returns, what it builds from and into, and with 'owned' what I pay."),
       "input_schema": {"type": "object", "properties": {
-          "name": {"type": "string", "description": "a hero, item, ability or effect name, e.g. 'Haze', 'Metal Skin', 'Sleep Dagger', 'sleep'"},
-          "kind": {"type": "string", "enum": ["hero", "item", "ability", "effect"],
-                   "description": "what the name is; leave out to try each"},
-          "owned_items": {"type": "array", "items": {"type": "string"},
-                          "description": "with an item: your items, for what you pay for it now (an upgrade pays "
-                                         "the difference over an owned component) and for what it builds into"}},
+          "name": {"type": "string"},
+          "owned": {"type": "array", "items": {"type": "string"}, "description": "my items"},
+          "detail": DETAIL},
           "required": ["name"], "additionalProperties": False}},
      t_lookup),
     ({"name": "opinion",
       "description": (
-          "Open an opinion page: what video creators, written guides and Reddit commenters say to do in a game "
-          "state, with their reasons, who says it and who disagrees. Opinion, not fact. Call with just 'page' for "
-          "its contents, with 'section' for one state, or 'find' for the principles containing some words. Use it "
-          "when the prompt's short opinion block does not cover the state you are looking at, or to see the "
-          "opposing view. Pages: " + "; ".join(f"{k} ({v})" for k, v in OPINION_PAGES.items())),
+          "What video creators, written guides and Reddit commenters say: opinion, not fact, with who says it. "
+          "'buying' is the book on how to decide a buy (chapters 1-12); the other pages are game states. Just "
+          "'page' for the contents, 'section' for one state or chapter, 'find' for passages with some words. "
+          "Pages: " + "; ".join(f"{k} ({v})" for k, v in OPINION_PAGES.items())),
       "input_schema": {"type": "object", "properties": {
           "page": {"type": "string", "enum": sorted(OPINION_PAGES)},
-          "section": {"type": "string", "description": "words from a section heading, e.g. 'Enemy leans gun'"},
-          "find": {"type": "string", "description": "words every returned principle must contain, e.g. 'Metal Skin'"}},
+          "section": {"type": ["string", "integer"], "description": "a heading's words, or a chapter number"},
+          "find": {"type": "string", "description": "words every returned passage must contain"}},
           "required": ["page"], "additionalProperties": False}},
      t_opinion),
-    ({"name": "what_answers",
-      "description": (
-          "What answers an enemy: give 'hero' for every effect of that hero's kit that works against you with the "
-          "shop items that block, remove or reduce each one; or 'effect' (stun, sleep, slow, healing reduction, "
-          "bullet resist shred...) with an optional 'source' ability or item, which adds the source's exceptions "
-          "(ultimates, no-cleanse flags). Each answer carries how it is known and its conditions."),
-      "input_schema": {"type": "object", "properties": {
-          "hero": {"type": "string", "description": "an enemy hero, e.g. 'Haze'"},
-          "effect": {"type": "string", "description": "an effect name, e.g. 'stun'"},
-          "source": {"type": "string", "description": "with 'effect': the ability or item applying it, e.g. 'Static Charge'"},
-          "hero_items": {"type": "array", "items": {"type": "string"},
-                         "description": "with 'hero': the enemy's items. Adds what those items do to you with their "
-                                        "answers, and works out its Spirit Power (calculator rules) for the damage "
-                                        "hits and proc thresholds"},
-          "hero_souls": {"type": "integer", "description": "with 'hero_items': the enemy's souls (net worth - 600)"},
-          "hero_level": {"type": "integer", "description": "with 'hero_items': the enemy's level instead of souls"},
-          "ability_tiers": {"type": "array", "items": {"type": "integer"},
-                            "description": "with 'hero': the enemy's ability tiers [1-4]; hits and thresholds at "
-                                           "those tiers (not given: 0)"},
-          "spirit_power": {"type": "number", "description": "with 'hero': the enemy's Spirit Power, if known (wins "
-                                                            "over the one worked out from 'hero_items')"},
-          "budget": {"type": "integer", "description": "with 'hero': souls in hand. The answers you can pay for now "
-                                                        "(counting upgrades of 'owned_items') come first with the "
-                                                        "price; the rest is one line"},
-          "owned_items": {"type": "array", "items": {"type": "string"},
-                          "description": "with 'hero': YOUR items, so an upgrade answer shows the difference you pay"},
-          "detail": {"type": "boolean", "description": "with 'hero': every answer on its own line with conditions "
-                                                       "and holder costs (default: one line per effect); with "
-                                                       "effect 'spirit damage' / 'bullet damage' / 'melee damage': "
-                                                       "every row with its citation, heroes' own abilities included "
-                                                       "(default: the shop answers ranked by size)"}},
-          "additionalProperties": False}},
-     t_what_answers),
 ]
 TOOLS.sort(key=lambda t: t[0]["name"])
 FUNCS = {d["name"]: f for d, f in TOOLS}
 SCHEMA_KEYS = {d["name"]: list(d["input_schema"]["properties"]) for d, _ in TOOLS}
-# names a model reaches for that mean an argument under another name: accepted, mapped
-ALIASES = {"ability_numbers": {"target_resist_pct": "target_debuff_resist_pct", "spirit": "spirit_power",
-                                "ability": "name", "item": "name", "tiers": "tier"},
-           "calculator": {"tiers": "ability_tiers", "target": "target_hero", "enemy": "target_hero",
-                          "enemy_items": "target_items", "imbues": "imbue", "mix": "damage_mix",
-                          "enemy_tiers": "target_tiers"},
-           "interaction": {"target": "source", "ability": "source", "against": "source", "item": "answer",
-                           "counter": "answer"},
-           "what_answers": {"items": "hero_items", "tiers": "ability_tiers", "souls": "hero_souls",
-                            "level": "hero_level", "enemy": "hero", "souls_in_hand": "budget",
-                            "my_items": "owned_items", "own_items": "owned_items"},
-           "lookup": {"type": "kind", "my_items": "owned_items", "items": "owned_items"},
-           "opinion": {"heading": "section", "query": "find", "search": "find"}}
+
+
+# ------------------------------------------------------------------ the old names (until the live request moves)
+def _drop(inp, keys):
+    return {k: inp[k] for k in keys if inp.get(k) is not None}
+
+
+def w_calculator(inp):
+    me = {"hero": inp.get("hero"), **_drop(inp, ("souls", "level", "items", "imbue", "pickups"))}
+    tiers = inp.get("ability_tiers")
+    if tiers is not None or inp.get("locked_abilities"):
+        tiers = list(tiers or [0, 0, 0, 0])
+        for s in inp.get("locked_abilities") or []:
+            tiers[int(s) - 1] = -1
+        me["tiers"] = tiers
+    new = {"me": me, **_drop(inp, ("candidates", "sell", "free_slots", "damage_mix", "detail"))}
+    if inp.get("target_hero"):
+        new["enemy"] = {"hero": inp["target_hero"], **{a: inp[b] for b, a in (("target_souls", "souls"),
+                        ("target_items", "items"), ("target_tiers", "tiers"), ("enemy_shred", "shred"))
+                        if inp.get(b) is not None}}
+    if inp.get("assume"):
+        new["scenario"] = inp["assume"]
+    return "build", new
+
+
+def w_ability_numbers(inp):
+    holder = {a: inp[b] for b, a in (("holder_items", "items"), ("holder_souls", "souls"), ("holder_level", "level"),
+                                     ("holder_hero", "hero"), ("holder_imbue", "imbue"), ("holder_pickups", "pickups"))
+              if inp.get(b) is not None}
+    holder.update({k: inp[k] for k, _, _ in HOLDER_STATS if inp.get(k) is not None})
+    new = {"name": inp.get("name"), **_drop(inp, ("tier",))}
+    if holder:
+        new["holder"] = holder
+    tr = {a: inp[b] for b, a in (("target_spirit_resist_pct", "spirit"), ("target_bullet_resist_pct", "bullet"),
+                                 ("target_debuff_resist_pct", "debuff")) if inp.get(b) is not None}
+    if tr:
+        new["target_resist"] = tr
+    return "ability", new
+
+
+def w_what_answers(inp):
+    target = inp.get("hero") or inp.get("effect")
+    if inp.get("effect") and inp.get("source"):
+        target = inp["source"]
+    new = {"target": target, **_drop(inp, ("budget", "detail"))}
+    if inp.get("owned_items"):
+        new["owned"] = inp["owned_items"]
+    enemy = {a: inp[b] for b, a in (("hero_items", "items"), ("hero_souls", "souls"), ("hero_level", "level"),
+                                    ("ability_tiers", "tiers")) if inp.get(b) is not None}
+    if enemy and inp.get("hero"):
+        new["enemy"] = enemy
+    return "counters", new
+
+
+def w_interaction(inp):
+    return "counters", {"target": inp.get("source"), "by": inp.get("answer"), **_drop(inp, ("detail",))}
+
+
+OLD = {"calculator": (w_calculator, ("hero", "souls", "level", "items", "pickups", "candidates", "ability_tiers",
+                                     "locked_abilities", "imbue", "damage_mix", "target_hero", "target_souls",
+                                     "free_slots", "sell", "target_tiers", "target_items", "attacker_items",
+                                     "enemy_shred", "assume", "brief", "detail", "full_report")),
+       "ability_numbers": (w_ability_numbers, ("name", "tier", "locked", "holder_items", "holder_souls", "holder_level",
+                                               "holder_hero", "holder_imbue", "holder_pickups",
+                                               "target_debuff_resist_pct", "target_spirit_resist_pct",
+                                               "target_bullet_resist_pct") + tuple(k for k, _, _ in HOLDER_STATS)),
+       "what_answers": (w_what_answers, ("hero", "effect", "source", "hero_items", "hero_souls", "hero_level",
+                                         "ability_tiers", "spirit_power", "budget", "owned_items", "detail")),
+       "interaction": (w_interaction, ("answer", "source", "detail"))}
+OLD_LOOKUP = {"owned_items": "owned", "kind": None}      # lookup's old arguments
 
 
 def definitions():
@@ -1187,26 +1194,32 @@ def definitions():
 
 def run_tool(name, inp, cap=RESULT_CAP):
     """-> {"content": str, "is_error": bool}. Never raises."""
+    if not isinstance(inp, dict):
+        return {"content": "error: the tool input must be a JSON object", "is_error": True}
+    note = ""
+    if name in OLD:
+        fn, keys = OLD[name]
+        bad = [k for k in inp if k not in keys]
+        if bad:
+            return {"content": f"error from {name}: unknown argument(s) {', '.join(bad)}; this tool takes: "
+                               f"{', '.join(keys)}", "is_error": True}
+        if name == "ability_numbers" and inp.get("locked"):
+            return {"content": f"NOT UNLOCKED: {inp.get('name')} is not learned yet: it has no numbers now.",
+                    "is_error": False}
+        old, (name, inp) = name, fn(inp)
+        note = f"(deprecated tool name '{old}': answered by '{name}' with {json.dumps(inp, ensure_ascii=False)})\n"
+    elif name == "lookup" and any(k in inp for k in OLD_LOOKUP):
+        inp = dict(inp)
+        for k, v in OLD_LOOKUP.items():
+            if k in inp:
+                x = inp.pop(k)
+                if v:
+                    inp[v] = x
+        note = f"(deprecated lookup arguments {', '.join(k for k in OLD_LOOKUP)}: read as 'owned')\n"
     fn = FUNCS.get(name)
     if fn is None:
         return {"content": f"error: no tool named '{name}'. Tools: {', '.join(FUNCS)}", "is_error": True}
-    if not isinstance(inp, dict):
-        return {"content": "error: the tool input must be a JSON object", "is_error": True}
     known = SCHEMA_KEYS[name]
-    inp = dict(inp)
-    mapped = []
-    aliases = dict(ALIASES.get(name, {}))
-    for k in list(inp):
-        if k not in known and k not in aliases:
-            # a missing or extra '_pct' ('target_spirit_resist' for 'target_spirit_resist_pct')
-            for cand in (k + "_pct", k[:-4] if k.endswith("_pct") else None, k.replace("_percent", "_pct")):
-                if cand and cand != k and cand in known:
-                    aliases[k] = cand
-                    break
-    for alias, right in aliases.items():
-        if alias in inp and right not in inp:
-            inp[right] = inp.pop(alias)
-            mapped.append(f"'{alias}' read as '{right}'")
     bad = [k for k in inp if k not in known]
     if bad:
         return {"content": f"error from {name}: unknown argument(s) {', '.join(bad)}; this tool takes: "
@@ -1218,9 +1231,8 @@ def run_tool(name, inp, cap=RESULT_CAP):
     except Exception as e:                                   # a bug in the underlying code: report, do not crash
         return {"content": f"error from {name} (internal, {type(e).__name__}): {e}. Try other arguments or answer "
                            "without this tool.", "is_error": True}
-    kind = KIND_BRIEF if name == "calculator" and inp.get("brief") else \
-        KIND_SHOP if name == "what_answers" and (inp.get("budget") is not None or inp.get("owned_items")) else KIND[name]
-    text = f"{kind}\n" + (f"(argument {', '.join(mapped)})\n" if mapped else "") + text.strip()
+    head = KIND[name] + ("" if name == "opinion" else "\n" + LEGEND)
+    text = f"{head}\n{note}{text.strip()}"
     if len(text) > cap:
         cut = text[:cap].rsplit("\n", 1)[0].rstrip()
         text = (cut + f"\n[RESULT CUT: {len(text) - len(cut):,} of {len(text):,} characters not shown. For the rest: "

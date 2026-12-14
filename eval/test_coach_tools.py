@@ -4,7 +4,8 @@
 
 No network and no API key: `call` is a fake that returns Messages-API-shaped responses from a script and records
 every request it was sent. The tools are the real ones (coach/tools.py over calc/deadlock_calc.py and
-ontology/structured/query.py), so the tool results checked here are real calculator and ontology output.
+ontology/structured/query.py), so the tool results checked here are real calculator and ontology output. The
+tests assert values and structure (a number, which rows, which footing), not wording.
 """
 import copy
 import json
@@ -76,12 +77,13 @@ class ToolLoopTests(unittest.TestCase):
     def test_two_real_tools_then_answer(self):
         fake = FakeModel([
             response([{"type": "thinking", "thinking": "", "signature": "sig-1"},
-                      tool_use("t1", "calculator", {"hero": "Celeste", "souls": 20000,
-                                                    "items": ["Extra Spirit", "Mystic Burst"],
-                                                    "candidates": ["Improved Spirit", "Spirit Resilience"],
-                                                    "target_hero": "Drifter"}),
-                      tool_use("t2", "ability_numbers", {"name": "Static Charge", "tier": 3, "duration_pct": 22,
-                                                         "target_debuff_resist_pct": 25})], "tool_use"),
+                      tool_use("t1", "build", {"me": {"hero": "Celeste", "souls": 20000,
+                                                      "items": ["Extra Spirit", "Mystic Burst"]},
+                                               "candidates": ["Improved Spirit", "Spirit Resilience"],
+                                               "enemy": {"hero": "Drifter"}}),
+                      tool_use("t2", "ability", {"name": "Static Charge", "tier": 3,
+                                                 "holder": {"duration_pct": 22}, "target_resist": {"debuff": 25}})],
+                     "tool_use"),
             response([{"type": "text", "text": "**Read**: x\n**Buy**: Improved Spirit\n**Play**: y\n**Can't see**: z"}],
                      "end_turn"),
         ])
@@ -90,7 +92,7 @@ class ToolLoopTests(unittest.TestCase):
         self.assertEqual(res["requests"], 2)
         self.assertEqual(res["tool_rounds"], 1)
         self.assertIn("Improved Spirit", res["text"])
-        self.assertEqual([c["name"] for c in res["calls"]], ["calculator", "ability_numbers"])
+        self.assertEqual([c["name"] for c in res["calls"]], ["build", "ability"])
         self.assertFalse(any(c["is_error"] for c in res["calls"]))
         second = fake.requests[1]
         # the assistant turn goes back unchanged, thinking block and signature included
@@ -98,13 +100,12 @@ class ToolLoopTests(unittest.TestCase):
         results = second["messages"][2]["content"]
         self.assertEqual([b["tool_use_id"] for b in results if b["type"] == "tool_result"], ["t1", "t2"])
         calc_text, ab_text = results[0]["content"], results[1]["content"]
-        # real calculator output: labelled, the compare section, the assumptions it rests on
+        # real calculator output: labelled once, one block per candidate, the enemy read
         self.assertTrue(calc_text.startswith("[kind: GAME FACTS + ARITHMETIC"))
-        self.assertIn("+ Improved Spirit", calc_text)
-        self.assertIn("+ Spirit Resilience", calc_text)
-        self.assertIn("target: Drifter", calc_text)
-        self.assertIn("assumptions behind the rows (default, low..high", calc_text)
-        self.assertIn("no number for:", calc_text)
+        self.assertEqual(calc_text.count("footing: "), 1)
+        self.assertEqual([ln.split(":")[0] for ln in calc_text.splitlines() if ln.startswith("+ ")],
+                         ["+ Improved Spirit", "+ Spirit Resilience"])
+        self.assertTrue(any(ln.startswith("enemy: Drifter") for ln in calc_text.splitlines()))
         # real ontology numbers: timers.md's worked example (2.44 s, 1.83 s after 25% debuff resist)
         self.assertIn("Stun Duration: 2.44s", ab_text)
         self.assertIn("= 1.83 [wiki]", ab_text)
@@ -116,22 +117,22 @@ class ToolLoopTests(unittest.TestCase):
     @needs_game
     def test_tool_error_goes_back_to_the_model(self):
         fake = FakeModel([
-            response([tool_use("t1", "calculator", {"hero": "Celestee", "items": ["Extra Spirit"]}),
-                      tool_use("t2", "lookup", {"name": "Nonexistent Item", "kind": "item"}),
+            response([tool_use("t1", "build", {"me": {"hero": "Celestee", "items": ["Extra Spirit"]}}),
+                      tool_use("t2", "lookup", {"name": "Nonexistent Item"}),
                       tool_use("t3", "no_such_tool", {})], "tool_use"),
-            response([tool_use("t4", "calculator", {"hero": "Celeste", "items": ["Extra Spirit"],
-                                                    "candidates": ["Improved Spirit"]})], "tool_use"),
+            response([tool_use("t4", "build", {"me": {"hero": "Celeste", "items": ["Extra Spirit"]},
+                                               "candidates": ["Improved Spirit"]})], "tool_use"),
             response([{"type": "text", "text": "answer"}], "end_turn"),
         ])
         res = CL.tool_loop(base_body(), fake, CT.run_tool, max_tool_rounds=3)
         self.assertEqual(res["status"], "ok")
         self.assertEqual(res["text"], "answer")
         errs = [c for c in res["calls"] if c["is_error"]]
-        self.assertEqual([c["name"] for c in errs], ["calculator", "lookup", "no_such_tool"])
+        self.assertEqual([c["name"] for c in errs], ["build", "lookup", "no_such_tool"])
         sent = fake.requests[1]["messages"][2]["content"]
         self.assertTrue(all(b.get("is_error") for b in sent))
         self.assertIn("Unknown hero 'Celestee'", sent[0]["content"])
-        self.assertIn("Unknown item", sent[1]["content"])
+        self.assertIn("unknown item", sent[1]["content"])
         self.assertIn("no tool named", sent[2]["content"])
         self.assertFalse(res["calls"][-1]["is_error"])          # the retry with the right name worked
 
@@ -174,257 +175,407 @@ class ToolLoopTests(unittest.TestCase):
 
 
 @needs_game
-class ToolTests(unittest.TestCase):
-    def test_every_tool_labels_its_kind(self):
-        cases = {
-            "calculator": {"hero": "Haze", "souls": 20000, "items": ["Swift Striker"], "candidates": ["Toxic Bullets"]},
-            "ability_numbers": {"name": "Sleep Dagger", "tier": 2},
-            "lookup": {"name": "Metal Skin"},
-            "what_answers": {"effect": "stun", "source": "Static Charge"},
-            "interaction": {"answer": "Dispel Magic", "source": "Static Charge"},
-            "opinion": {"page": "enemy_comp", "find": "Spellbreaker"},
-        }
+
+
+def run(name, inp):
+    """One tool call through the coach's tool runner; fails on a tool error."""
+    r = CT.run_tool(name, inp)
+    if r["is_error"]:
+        raise AssertionError(r["content"])
+    return r["content"]
+
+
+class ToolInterfaceTests(unittest.TestCase):
+    """Five tools, few arguments, one legend per result, errors that name the valid arguments, the old names as
+    thin wrappers."""
+
+    def test_five_tools_and_their_arguments(self):
+        defs = CT.definitions()
+        self.assertEqual([d["name"] for d in defs], ["ability", "build", "counters", "lookup", "opinion"])
+        args = {d["name"]: sorted(d["input_schema"]["properties"]) for d in defs}
+        self.assertEqual(args["build"], sorted(["me", "candidates", "sell", "free_slots", "enemy", "damage_mix",
+                                                "scenario", "detail"]))
+        self.assertEqual(args["counters"], sorted(["target", "enemy", "by", "budget", "owned", "detail"]))
+        self.assertEqual(args["lookup"], ["detail", "name", "owned"])
+        self.assertLessEqual(sum(len(v) for v in args.values()), 26)
+        self.assertFalse(hasattr(CT, "ALIASES"))
+        # one build shape for 'me', 'enemy' and an ability's holder
+        b = next(d for d in defs if d["name"] == "build")["input_schema"]["properties"]
+        self.assertEqual(set(b["enemy"]["properties"]) - {"shred"}, set(b["me"]["properties"]) - {"imbue", "pickups"})
+
+    @needs_game
+    def test_every_result_has_kind_and_one_legend(self):
+        cases = {"build": {"me": {"hero": "Haze", "souls": 20000, "items": ["Swift Striker"]},
+                           "candidates": ["Toxic Bullets"]},
+                 "ability": {"name": "Sleep Dagger", "tier": 2},
+                 "lookup": {"name": "Metal Skin"},
+                 "counters": {"target": "stun"},
+                 "opinion": {"page": "enemy_comp", "find": "Spellbreaker"}}
         self.assertEqual(sorted(cases), sorted(CT.FUNCS))
         for name, inp in cases.items():
-            r = CT.run_tool(name, inp)
-            self.assertFalse(r["is_error"], (name, r["content"][:300]))
-            self.assertTrue(r["content"].startswith("[kind: "), name)
-        op = CT.run_tool("opinion", cases["opinion"])["content"]
-        self.assertIn("OPINION, not fact", op)
-        self.assertIn("How to read:", op)      # a one-line legend instead of the page's long header
+            text = run(name, inp)
+            self.assertTrue(text.startswith("[kind: "), name)
+            self.assertEqual(text.count("footing: [file]"), 0 if name == "opinion" else 1, name)
+        self.assertIn("OPINION, not fact", run("opinion", cases["opinion"]))
 
-    def test_bad_inputs_are_readable_errors(self):
-        for name, inp in [("calculator", {}), ("calculator", {"hero": "Haze", "ability_tiers": [5]}),
-                          ("ability_numbers", {"name": "Static Charge", "tier": "three"}),
-                          ("what_answers", {"hero": "Haze", "effect": "stun"}), ("opinion", {"page": "nope"}),
-                          ("lookup", "not an object")]:
-            r = CT.run_tool(name, inp)
-            self.assertTrue(r["is_error"], name)
-            self.assertTrue(r["content"].startswith("error"), r["content"])
-
-    # 2026-12-13 gap report 154070738 (logs/2026-12-13_tools_gaps.md): the calls that went wrong.
-    def test_gap_report_calls(self):
-        def run(name, inp):
-            r = CT.run_tool(name, inp)
-            self.assertFalse(r["is_error"], r["content"])
-            return r["content"]
-        # an unknown argument is refused with the accepted list; a common alias is mapped and said so
-        r = CT.run_tool("ability_numbers", {"name": "Static Charge", "nonsense": 1})
+    @needs_game
+    def test_bad_inputs_are_errors_naming_the_valid_arguments(self):
+        r = CT.run_tool("ability", {"name": "Static Charge", "nonsense": 1})
         self.assertTrue(r["is_error"])
-        self.assertIn("target_debuff_resist_pct", r["content"])
-        self.assertIn("read as 'target_debuff_resist_pct'", run("ability_numbers", {"name": "Static Charge", "target_resist_pct": 25}))
-        # ability damage, against the target's resist; uptime never over 100%
-        gs = run("ability_numbers", {"name": "Ground Strike", "tier": 3, "spirit_power": 120, "target_spirit_resist_pct": 30})
-        self.assertIn("Stomp Damage", gs)
-        self.assertIn("target spirit resist", gs)
-        rd = run("ability_numbers", {"name": "Radiant Daggers", "tier": 3, "cdr_pct": 60})
-        self.assertNotIn("273%", rd)
+        self.assertIn("name, tier, holder, target_resist, add, detail", r["content"])
+        for name, inp in [("build", {}), ("build", {"me": {"hero": "Haze", "tiers": [5]}}),
+                          ("build", {"me": {"hero": "Haze", "level": 10, "souls": 100}}),
+                          ("build", {"me": {"hero": "Seveen"}}),
+                          ("ability", {"name": "Static Charge", "tier": "three"}),
+                          ("ability", {"name": "Static Charge", "holder": {"spirit": 5}}),
+                          ("counters", {"target": "Haze", "by": "Metal Skin", "budget": 10}),
+                          ("opinion", {"page": "nope"}), ("lookup", "not an object"),
+                          ("build", {"me": {"hero": "Bebop", "pickups": {"armor": 1}}})]:
+            r = CT.run_tool(name, inp)
+            self.assertTrue(r["is_error"], (name, inp))
+            self.assertTrue(r["content"].startswith("error"), r["content"])
+        self.assertIn("Heroes: ", CT.run_tool("build", {"me": {"hero": "Seveen"}})["content"])
+
+    @needs_game
+    def test_old_names_map_onto_the_new_tools(self):
+        cases = [("calculator", {"hero": "Celeste", "items": ["Extra Spirit"], "candidates": ["Improved Spirit"],
+                                 "brief": True}, "build"),
+                 ("ability_numbers", {"name": "Static Charge", "tier": 3, "target_debuff_resist_pct": 25}, "ability"),
+                 ("what_answers", {"hero": "Haze", "budget": 3000}, "counters"),
+                 ("interaction", {"answer": "Metal Skin", "source": "Fixation"}, "counters"),
+                 ("lookup", {"name": "Rapid Recharge", "owned_items": ["Extra Charge"]}, "lookup")]
+        for old, inp, new in cases:
+            text = run(old, inp)
+            notes = [ln for ln in text.splitlines() if ln.startswith("(deprecated")]
+            self.assertEqual(len(notes), 1, old)
+            self.assertTrue(text.startswith(CT.KIND[new]), old)
+        self.assertIn("I pay 2,400", run("lookup", {"name": "Rapid Recharge", "owned_items": ["Extra Charge"]}))
+        r = CT.run_tool("calculator", {"hero": "Celeste", "nonsense": 1})
+        self.assertTrue(r["is_error"])
+        self.assertIn("this tool takes: hero, souls", r["content"])
+
+    @needs_game
+    def test_long_result_is_cut_and_says_how(self):
+        cut = CT.run_tool("counters", {"target": "Seven", "detail": True}, cap=500)
+        self.assertIn("RESULT CUT", cut["content"])
+        self.assertIn("'detail'", cut["content"])
+
+    def test_definitions_are_deterministic(self):
+        self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))
+
+
+# Match 3, round 5 (data/buy_tests/match3_round5/shop_000608_079.txt): Venator against Seven.
+VENATOR = {"hero": "Venator", "level": 30, "tiers": [3, 3, 1, 3],
+           "items": ["Restorative Shot", "Extra Health", "Titanic Magazine", "Fleetfoot", "Berserker", "Spellslinger",
+                     "Close Quarters", "Swift Striker", "Battle Vest", "Spirit Resilience", "Rapid Recharge"]}
+SEVEN = {"hero": "Seven", "souls": 42400, "tiers": [3, 2, 3, 3],
+         "items": ["Opening Rounds", "Cultist Sacrifice", "Battle Vest", "Enchanter's Emblem", "Healbane",
+                   "Spirit Lifesteal", "Mystic Expansion", "Superior Duration", "Rapid Recharge",
+                   "Escalating Exposure", "Boundless Spirit", "Spirit Burn"]}
+
+
+@needs_game
+class StatPanelTests(unittest.TestCase):
+    """The default path: what the game's stat panel shows, no fight assumed (calc/shop.py over compute)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from calc import deadlock_calc as C, shop as S
+        cls.C, cls.S = C, S
+        cls.D = D = C.Data(C.DEFAULT_DATA)
+        cls.hk = D.find_hero("Venator")
+        cls.keys = [D.find_item(n) for n in VENATOR["items"]]
+        cls.st = S.state(D, cls.hk, cls.keys, D.boons_from_souls(D.souls_for_level(30)), (3, 3, 1, 3))
+        cls.R = cls.st["R"]
+        cls.enemy = S.enemy_state(D, D.find_hero("Seven"), SEVEN["items"], 42400, (3, 2, 3, 3))
+
+    def test_panel_values_and_no_fight(self):
+        R = self.R
+        self.assertIsNone(R["A"])
+        self.assertFalse(R["scenario"])
+        self.assertAlmostEqual(R["spirit_power"], 50.9, places=1)
+        self.assertAlmostEqual(R["weapon_pct"], 112, places=0)
+        self.assertAlmostEqual(R["max_health"], 3080, places=0)
+
+    def test_gun_headline_is_the_panel(self):
+        """Berserker's stacks, Close Quarters' range and Battle Vest's health gate are conditions, not in the gun."""
+        conds = {(c["item"], c["ch"]): c for c in self.R["conditions"]}
+        for item in ("Berserker", "Close Quarters", "Battle Vest"):
+            c = conds[(item, "weapon_pct")]
+            self.assertFalse(c["counted"], item)
+            self.assertGreater(c["on"], 0)
+        on = self.C.compute(self.D, self.hk, self.st["items"], self.st["boons"], (3, 3, 1, 3), on={"hp_above_65"})
+        self.assertAlmostEqual(on["weapon_pct"] - self.R["weapon_pct"], conds[("Battle Vest", "weapon_pct")]["on"],
+                               places=3)
+        self.assertGreater(on["sustained_dps"], self.R["sustained_dps"])
+
+    def test_effective_health_against_a_damage_type(self):
+        rows = {r["type"]: r for r in self.S.ehp_rows(self.R)}
+        for t in ("bullet", "spirit", "melee"):
+            self.assertAlmostEqual(rows[t]["ehp"], rows[t]["hp"] / (1 - rows[t]["resist"] / 100), places=3)
+
+    def test_health_gated_resist_over_the_health_bar(self):
+        """Spirit Resilience's +15% below 50% health: each half of the bar through its own resist; with Seven's 8%
+        spirit shred, audit check: 1,540 / 0.737 + 1,540 / 0.638 = 4,503."""
+        R = self.C.compute(self.D, self.hk, self.st["items"], self.st["boons"], (3, 3, 1, 3),
+                           enemy_shred={"bullet": [], "spirit": [8]})
+        hb = R["ehp_health_bar"]["spirit"]
+        hp = R["max_health"]
+        self.assertAlmostEqual(hb["ehp"], 0.5 * hp / (1 - hb["above"]) + 0.5 * hp / (1 - hb["below"]), places=3)
+        self.assertAlmostEqual(hb["ehp"], 4503, delta=3)
+
+    def test_bebop_health_bar_exact(self):
+        """Audit check 15: Bebop, 12,800 souls, Bullet Resilience + Extra Health, 10% bullet shred: exact 3,706
+        (the old weighted line printed 3,589; no bonus at all 3,450)."""
+        D, S = self.D, self.S
+        st = S.state(D, D.find_hero("Bebop"), [D.find_item("Bullet Resilience"), D.find_item("Extra Health")],
+                     D.boons_from_souls(12800), enemy_shred={"bullet": [10], "spirit": []})
+        self.assertAlmostEqual(st["R"]["max_health"], 2460, places=0)
+        self.assertAlmostEqual(st["R"]["ehp_health_bar"]["bullet"]["ehp"], 3706, delta=1)
+        self.assertAlmostEqual(next(r for r in S.ehp_rows(st["R"]) if r["type"] == "bullet")["ehp"], 3450, delta=1)
+
+    def test_spending_steps_and_what_completes_them(self):
+        steps = self.st["steps"]
+        self.assertEqual(steps["Vitality"]["to_next"], 800)
+        self.assertEqual(steps["Weapon"]["to_next"], 6400)
+        rows = {r["category"]: r for r in self.S.next_steps(self.D, self.st, ["Colossus", "Silencer", "Spellbreaker"])}
+        self.assertEqual(rows["Weapon"]["completes"], ["Silencer"])
+        self.assertEqual(rows["Vitality"]["completes"], ["Colossus", "Spellbreaker"])
+
+    def test_candidate_price_slot_and_sale(self):
+        c = self.S.candidate(self.D, self.st, "Colossus", free_slots=1)
+        self.assertEqual((c["price"], c["pay"], c["consumes"], c["sale_return"]), (6400, 5600, ["Extra Health"], 3200))
+        self.assertEqual(c["step"]["bonus"], (38.0, 50.0))
+        sil = self.S.candidate(self.D, self.st, "Silencer", free_slots=0)
+        self.assertTrue(sil["slot"].startswith("NO FREE SLOT"))
+        sold = self.S.candidate(self.D, self.st, "Silencer", sell="Titanic Magazine", free_slots=0)
+        self.assertEqual(sold["sell"]["name"], "Titanic Magazine")
+        self.assertEqual(sold["sell"]["net_pay"], 6400 - sold["sell"]["back"])
+        self.assertNotEqual(sold["panel"]["weapon_pct"], sil["panel"]["weapon_pct"])
+
+    def test_threshold_at_real_states(self):
+        """Spellbreaker's 175 against Seven's hits at both of his states (Enchanter's Emblem holds above 65%
+        health): Storm Cloud's strike 168.9 below, 177.5 above. The old line judged it at an averaged Spirit Power."""
+        self.assertEqual([round(v, 1) for _, v in self.enemy["states"]], [187.8, 205.0])
+        ts = {t["ability"]: t for t in self.S.thresholds(self.D, "Spellbreaker", self.enemy)}
+        sc = ts["Storm Cloud"]
+        self.assertEqual(sc["threshold"], 175)
+        self.assertEqual([round(v, 1) for _, v, _ in sc["values"]], [168.9, 177.5])
+        self.assertEqual(sc["clears"], [False, True])
+        self.assertAlmostEqual(sc["sp_needed"], 200, delta=1)
+        self.assertEqual([round(v, 1) for _, v, _ in ts["Static Charge"]["values"]], [183.8, 197.4])
+        self.assertEqual(ts["Power Surge"]["clears"], [False, False])
+        out = run("build", {"me": VENATOR, "candidates": ["Spellbreaker"], "enemy": SEVEN})
+        line = next(ln for ln in out.splitlines() if "Storm Cloud Strike" in ln)
+        self.assertNotIn("confirmed", line)
+        self.assertIn("168.9", line)
+        self.assertIn("177.5", line)
+
+    def test_denies_from_the_ontology(self):
+        c = self.S.candidate(self.D, self.st, "Silencer", enemy=self.enemy)
+        self.assertTrue(c["deny"].startswith("DENIES silence"))
+        self.assertIn("Static Charge", c["deny"])
+        self.assertIn("not established", c["deny"])
+        self.assertEqual(self.S.candidate(self.D, self.st, "Colossus", enemy=self.enemy)["deny"], "")
+
+    def test_cut_and_deny_items(self):
+        import argparse
+        C, D = self.C, self.D
+        a = argparse.Namespace(target="Seven", target_items=["Mystic Burst"], target_souls=43000, target_tiers="3,2,3,3")
+        eh = C.parse_enemy_hits(D, a, 43000, None)
+        for name in ("Knockdown", "Silence Wave", "Cursed Relic", "Disarming Hex"):
+            self.assertTrue(C.deny_words(D, D.find_item(name), eh).startswith("DENIES"), name)
+        self.assertIn("disarm", C.deny_words(D, D.find_item("Disarming Hex"), eh))
+        self.assertNotIn("not established", C.deny_words(D, D.find_item("Silence Wave"), eh))
+
+    def test_default_path_does_not_import_the_fight_model(self):
+        import subprocess
+        code = ("import sys; from calc import deadlock_calc as C, shop as S; from coach import tools as T; "
+                "D = C.Data(C.DEFAULT_DATA); S.state(D, D.find_hero('Haze'), [], 10); "
+                "T.run_tool('build', {'me': {'hero': 'Haze'}}); print('calc.scenario' in sys.modules)")
+        out = subprocess.run([sys.executable, "-X", "utf8", "-c", code], cwd=ROOT, capture_output=True, text=True)
+        self.assertEqual(out.stdout.strip(), "False", out.stderr[-500:])
+
+    def test_scenario_switch_prints_its_assumptions(self):
+        out = run("build", {"me": VENATOR, "candidates": ["Colossus"], "scenario": {"fight_s": 20}})
+        self.assertIn("SCENARIO ON", out)
+        self.assertIn("fight_s", out)
+        r = CT.run_tool("build", {"me": VENATOR, "scenario": {"nonsense": 1}})
+        self.assertTrue(r["is_error"])
+        self.assertIn("fight_s", r["content"])
+
+
+@needs_game
+class AbilityToolTests(unittest.TestCase):
+    def test_timer_worked_example(self):
+        """ontology/mechanics/timers.md: Static Charge's stun 2.44 s with +22% duration, 1.83 s after 25% resist."""
+        out = run("ability", {"name": "Static Charge", "tier": 3, "holder": {"duration_pct": 22},
+                              "target_resist": {"debuff": 25}})
+        self.assertIn("Stun Duration: 2.44s", out)
+        self.assertIn("= 1.83 [wiki]", out)
+
+    def test_holder_build_uses_the_panel_and_names_conditions(self):
+        out = run("ability", {"name": "Seven/Storm Cloud", "holder": dict(SEVEN), "add": {"spirit_power": 17.2}})
+        head = next(ln for ln in out.splitlines() if ln.startswith("holder: "))
+        self.assertIn("Spirit Power 187.8", head)
+        self.assertIn("Enchanter's Emblem +", head)
+        strike = next(ln for ln in out.splitlines() if "Strike Damage" in ln and "magnitude" in ln)
+        self.assertIn("168.895", strike)
+        added = next(ln for ln in out.splitlines() if ln.startswith("with +17.2 Spirit Power"))
+        self.assertIn("-> 177.495", added)
+
+    def test_spirit_scaled_hit_has_tagged_steps(self):
+        from ontology.structured import query as Q
+        Q.load(os.path.join(ROOT, "ontology", "structured"))
+        a = Q.ability_numbers("Ground Strike", tier=3, spirit=120, target_spirit_resist_pct=30)
+        stomp = next(e for e in a["effects"] if e.get("condition") and "Stomp" in e["condition"])
+        self.assertIsNotNone(stomp["magnitude"].get("vs_target"))
+        self.assertTrue(all(s["tag"] for s in stomp["magnitude"]["steps"]))
+
+    def test_weapon_scaling_and_uptime_capped(self):
+        self.assertIn("per 1% bonus weapon damage", run("ability", {"name": "Gutshot", "holder": {"weapon_pct": 26}}))
+        rd = run("ability", {"name": "Radiant Daggers", "tier": 3, "holder": {"cdr_pct": 60}, "detail": True})
         self.assertTrue(all(int(p) <= 100 for p in __import__("re").findall(r"= (\d+)% of the time", rd)))
-        # executes are effects
-        self.assertIn("execute", run("ability_numbers", {"name": "Killing Blow", "tier": 3}))
-        # spirit-damage answers for Lash; Spellbreaker's proc against Ground Strike
-        la = run("what_answers", {"hero": "Lash"})
-        self.assertIn("Spirit Resilience", la)
-        self.assertIn("what_answers effect 'spirit damage'", la)
-        self.assertIn("Spirit Power", run("interaction", {"answer": "Spellbreaker", "source": "Ground Strike"}))
-        # a hero's gun by its display name
+        self.assertIn("execute", run("ability", {"name": "Killing Blow", "tier": 3}))
+
+    def test_imbue_and_pickups(self):
+        out = run("ability", {"name": "Sticky Bomb", "tier": 1,
+                              "holder": {"level": 21, "items": ["Trophy Collector", "Enchanter's Emblem", "Healbane",
+                                                                "Improved Spirit", "Enduring Speed", "Surge of Power",
+                                                                "Tankbuster", "Mystic Regeneration"],
+                                         "imbue": ["Surge of Power:Sticky Bomb"], "pickups": {"spirit_power": 2}}})
+        head = next(ln for ln in out.splitlines() if ln.startswith("holder: "))
+        self.assertIn("[record] + imbued on this ability +28.0", head)
+
+
+@needs_game
+class LookupToolTests(unittest.TestCase):
+    def test_item_text_from_the_catalogue(self):
+        out = run("lookup", {"name": "Indomitable"})
+        self.assertIn("The next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed", out)
+        self.assertIn("selling returns 3,200", out)
+        from game import catalog
+        cat = catalog.get()
+        key = next(k for k, v in cat.shop.items() if v.get("Name") == "Indomitable")
+        self.assertIn("automatically cleansed", cat.item_text(key))
+
+    def test_price_given_what_i_own(self):
+        out = run("lookup", {"name": "Rapid Recharge", "owned": ["Extra Charge"]})
+        self.assertIn("builds from: Extra Charge", out)
+        self.assertIn("I pay 2,400", out)
+        self.assertIn("same family: Colossus", run("lookup", {"name": "Fortitude"}))
+
+    def test_gun_and_conditions(self):
         self.assertIn("Shiv's gun", run("lookup", {"name": "Busted Flush"}))
-        # opinion: no internal source ids
+        self.assertIn("no other enemy hero within 20 m", run("lookup", {"name": "Bloodscent", "detail": True}))
+
+
+@needs_game
+class CountersToolTests(unittest.TestCase):
+    def test_one_answer_against_one_source(self):
+        self.assertIn("activation blocked", run("counters", {"target": "Static Charge", "by": "Dispel Magic"}))
+        out = run("counters", {"target": "Storm Cloud", "by": "Silencer"})
+        self.assertIn("NOT ESTABLISHED: whether a silence interrupts an ability already channelling", out)
+        self.assertIn("does not interrupt Storm Cloud", run("counters", {"target": "Storm Cloud", "by": "Silence Wave"}))
+        self.assertIn("interrupts", run("counters", {"target": "Storm Cloud", "by": "Cursed Relic"}))
+
+    def test_hero_priced_for_me(self):
+        out = run("counters", {"target": "Seven", "budget": 3000, "owned": ["Extra Health"]})
+        priced = [ln for ln in out.splitlines() if "[pay " in ln]
+        self.assertTrue(priced)
+        for ln in priced:
+            pay = int(ln.split("[pay ")[1].split("]")[0].split(" ")[0].replace(",", ""))
+            self.assertLessEqual(pay, 3000, ln)
+        self.assertTrue(any(ln.strip().startswith("over budget (3,000)") for ln in out.splitlines()))
+
+    def test_hero_thresholds_at_its_states(self):
+        out = run("counters", {"target": "Seven", "enemy": SEVEN})
+        line = next(ln for ln in out.splitlines() if "Storm Cloud Strike" in ln and "Spellbreaker" in ln)
+        self.assertIn("168.9", line)
+        self.assertIn("177.5", line)
+        self.assertIn("clears it only above 65% health", line)
+
+    def test_damage_type_ranked_and_items_only(self):
+        out = run("counters", {"target": "spirit damage"})
+        self.assertIn("Spellbreaker 65%", out)
+        self.assertNotIn("Warden", out)
+        st = run("counters", {"target": "stun"})
+        self.assertIn("Unstoppable", st)
+        self.assertNotIn("needs T3", st)
+
+
+class OpinionToolTests(unittest.TestCase):
+    def test_buying_chapters(self):
+        by_number = run("opinion", {"page": "buying", "section": 5})
+        self.assertIn("## 5. Spikes and the spending steps", by_number)
+        self.assertEqual(by_number, run("opinion", {"page": "buying", "section": "spikes"}))
+        self.assertTrue(by_number.startswith(CT.KIND["opinion"]))
+        toc = run("opinion", {"page": "buying"})
+        self.assertEqual(sum(1 for ln in toc.splitlines() if __import__("re").match(r"\s*\d+\. ", ln)), 12)
+
+    def test_situations_without_source_ids(self):
         op = run("opinion", {"page": "economy_ahead_items", "find": "spend before"})
         self.assertNotRegex(op, r"\[(yt|rd)-")
-        # calculator: loud assumptions, immunity in words, no near-infinite EHP, a damage mix, cuts say how
-        cal = run("calculator", {"hero": "Celeste", "souls": 18500, "items": ["Mystic Expansion", "Tankbuster"],
-                                 "candidates": ["Metal Skin"], "damage_mix": {"bullet": 54, "spirit": 40, "melee": 6},
-                                 "assume": {"fight_s": 5}})
-        self.assertIn("ABILITY TIERS NOT GIVEN", cal)
-        self.assertIn("IMBUE TARGET NOT GIVEN", cal)
-        self.assertIn("immune to bullets for the whole 5 s fight", cal)
-        self.assertIn("EHP mix fight", cal)
-        self.assertNotIn("58,489", cal)
-        ok = run("calculator", {"hero": "Celeste", "souls": 18500, "items": ["Mystic Expansion"],
-                                "imbue": ["Mystic Expansion:Radiant Daggers"], "ability_tiers": [3, 0, 2, 3]})
-        self.assertNotIn("IMBUE TARGET NOT GIVEN", ok)
-        self.assertIn("level ", ok)
-        cut = CT.run_tool("calculator", {"hero": "Celeste", "items": ["Extra Spirit"], "full_report": True}, cap=500)
-        self.assertIn("RESULT CUT", cut["content"])
-        self.assertIn("candidates", cut["content"])
-        self.assertIn("Heroes: ", CT.run_tool("calculator", {"hero": "Seveen"})["content"])
-
-    def test_gap_report_calls_round2(self):
-        """The tool calls that went wrong in data/reviews/*_context_gaps_test2.md (2026-12-13)."""
-        def run(name, inp):
-            r = CT.run_tool(name, inp)
-            self.assertFalse(r["is_error"], r["content"])
-            return r["content"]
-        # a distance condition is on the effect (Bloodscent's isolation range)
-        self.assertIn("no other enemy hero within 20 m", run("lookup", {"name": "Bloodscent"}))
-        # no Reddit thread or comment ids in the opinion view
-        op = run("opinion", {"page": "enemy_comp", "section": "dying to one hero"})
-        self.assertNotRegex(op, r"\brd-|\bc:[a-z0-9]{5,}|reddit-[a-z]")
-        # compare: one row per candidate; conditional resist explained; an active's heal is not EHP; melee resist counted
-        cal = run("calculator", {"hero": "Celeste", "souls": 18400, "items": ["Spirit Shielding"],
-                                 "candidates": ["Dispel Magic", "Rebuttal", "Spirit Resilience"],
-                                 "damage_mix": {"bullet": 48, "spirit": 12, "melee": 39}, "ability_tiers": [1, 1, 1, 0]})
-        self.assertIn("now, conditional: Spirit Shielding spirit resist 15%", cal)
-        self.assertIn("heal from its active, if pressed: 250 HP (not in EHP)", cal)
-        self.assertIn("melee resist % (after bullet resist) 0.0 -> 18.0", cal)
-        self.assertLess(len(cal), 5000)
-        # an enemy's Spirit Power from its items; thresholds at the build's tiers
-        sb = run("ability_numbers", {"name": "Sticky Bomb", "tier": 2, "holder_items": ["Extra Spirit"],
-                                     "holder_souls": 20000})
-        self.assertIn("used: Spirit Power", sb)
-        wa = run("what_answers", {"hero": "Bebop", "ability_tiers": [0, 2, 0, 0], "spirit_power": 10})
-        self.assertIn("Sticky Bomb 185 at T2 clears it", wa)
-        self.assertLess(len(wa), 7000)
-        self.assertIn("Cold Front · slow", run("what_answers", {"hero": "Shiv", "hero_items": ["Cold Front"]}))
-        self.assertLess(len(run("interaction", {"answer": "Unstoppable", "source": "Death Slam"})), 2000)
-        self.assertIn("[text", run("interaction", {"answer": "Unstoppable", "source": "Death Slam", "detail": True}))
-
-    def test_pickups_and_imbued_spirit_breakdown(self):
-        """Pickups are an input; ability_numbers splits an imbued ability's Spirit Power into the stat
-        panel (what a match record's tech_power measures), the conditional average and the imbue."""
-        def run(name, inp):
-            r = CT.run_tool(name, inp)
-            self.assertFalse(r["is_error"], r["content"])
-            return r["content"]
-        sb = run("ability_numbers", {"name": "Sticky Bomb", "tier": 1, "holder_level": 21,
-                                     "holder_items": ["Trophy Collector", "Enchanter's Emblem", "Healbane",
-                                                      "Improved Spirit", "Enduring Speed", "Surge of Power",
-                                                      "Tankbuster", "Mystic Regeneration"],
-                                     "holder_imbue": ["Surge of Power:Sticky Bomb"], "holder_pickups": {"spirit_power": 2}})
-        self.assertIn("Spirit Power 136.5 = stat panel 101.0 + conditional items averaged +7.5 [assumption] + "
-                      "imbued on this ability +28.0 [file]", sb)
-        cal = run("calculator", {"hero": "Bebop", "level": 21, "items": ["Healbane"], "pickups": {"health": 40}})
-        self.assertIn("permanent pickups (input): health +40", cal)
-        self.assertIn("stat panel", cal)
-        bad = CT.run_tool("calculator", {"hero": "Bebop", "level": 21, "pickups": {"armor": 1}})
-        self.assertTrue(bad["is_error"])
-        self.assertIn("'pickups' is an object", bad["content"])
-
-    def test_buy_moment_calls_round5(self):
-        """The calls the buy-moment coaches complained about (data/buy_tests/m1_gaps.md, m2_gaps.md, 2026-12-14)."""
-        def run(name, inp):
-            r = CT.run_tool(name, inp)
-            self.assertFalse(r["is_error"], r["content"])
-            return r["content"]
-        cel = ["Extra Regen", "Headshot Booster", "Mystic Expansion", "Opening Rounds"]
-        # a locked ultimate: said, and it cannot clear an item's ability-hit threshold
-        out = run("calculator", {"hero": "Celeste", "souls": 1848, "items": ["Extra Regen"],
-                                 "ability_tiers": [0, 0, 1, -1], "candidates": ["Mystic Burst"]})
-        self.assertIn("NOT UNLOCKED: Shining Wonder", out)
-        self.assertIn("cleared by: none", out)
-        out = run("calculator", {"hero": "Celeste", "souls": 1848, "items": ["Extra Regen"],
-                                 "locked_abilities": [4], "candidates": ["Mystic Burst"]})
-        self.assertIn("NOT UNLOCKED", out)
-        self.assertIn("ABILITY TIERS NOT GIVEN", run("calculator", {"hero": "Celeste", "souls": 4000,
-                                                                       "candidates": ["Extra Spirit"]}))
-        # brief: one line per candidate, short; rows are alternatives; the step and the assumptions on the line
-        inp = {"hero": "Celeste", "souls": 5717, "items": cel, "imbue": ["Mystic Expansion:Radiant Daggers"],
-               "ability_tiers": [1, 0, 1, 0], "damage_mix": {"bullet": 65, "spirit": 30, "melee": 5},
-               "candidates": ["Suppressor", "Spirit Shielding", "Spirit Lifesteal", "Battle Vest", "Rusted Barrel"],
-               "brief": True}
-        out = run("calculator", inp)
-        self.assertLess(len(out), 1800)     # budget includes the debuff line and fight damage
-        self.assertIn("do not add rows", out)
-        rows = {ln[2:].split(" 1,")[0].split(" 800")[0]: ln for ln in out.splitlines() if ln.startswith("- ")}
-        self.assertIn("debuff_uptime=1", rows["Suppressor"])
-        self.assertIn("triggers=1", rows["Spirit Shielding"])
-        self.assertIn("spending step, not the item", out)
-        self.assertIn("not valued: spirit lifesteal", out)
-        compact = run("calculator", dict(inp, brief=False))
-        self.assertIn("CONDITIONAL GAIN", compact)
-        self.assertIn("SPENDING STEP (not the item)", compact)
-        self.assertIn("not valued in these numbers: spirit lifesteal", compact)
-        out = run("calculator", {"hero": "Celeste", "souls": 14000, "items": cel, "ability_tiers": [2, 1, 1, 1],
-                                 "candidates": ["Mystic Reverb", "Juggernaut", "Reactive Barrier"], "brief": True})
-        self.assertIn("*unsettled: REVERB_TARGETS", out)
-        self.assertIn("builds from Enduring Speed", out)
-        self.assertIn("cc_taken=1", out)
-        self.assertIn("look rounded", out)
-        # shred figure alone is the whole shred
-        out = run("calculator", {"hero": "Celeste", "souls": 16000, "items": cel, "target_hero": "Shiv",
-                                 "target_items": ["Escalating Exposure"], "enemy_shred": {"spirit": 10},
-                                 "candidates": ["Spirit Resilience"]})
-        self.assertIn("target items not added", out)
-        self.assertNotIn("8% + 10%", out)
-        # what_answers at the shop: affordable first with the price, the rest on one line
-        out = run("what_answers", {"hero": "Drifter", "budget": 2317, "owned_items": cel})
-        self.assertIn("affordable now", out)
-        self.assertIn("not affordable yet:", out)
-        self.assertLess(len(out), 3500)
-        # enemy thresholds at tier 0: the max-tier result shown too
-        self.assertIn("at max tiers (T3)", run("what_answers", {"hero": "Victor"}))
-        # lookup: upgrade path and what you pay
-        out = run("lookup", {"name": "Rapid Recharge", "owned_items": ["Extra Charge"]})
-        self.assertIn("builds from: Extra Charge", out)
-        self.assertIn("you pay 2,400", out)
-        out = run("ability_numbers", {"name": "Celeste/Radiant Daggers"})
-        self.assertIn("Tier not given: 0 assumed", out)
-        self.assertIn("NOT UNLOCKED", run("ability_numbers", {"name": "Celeste/Shining Wonder", "locked": True}))
-        # Decay's damage type is said to be unstated, not 'a type the files do not name'
-        out = run("what_answers", {"hero": "Shiv", "hero_items": ["Decay"]})
-        self.assertIn("damage type not stated", out)
-
-    def test_gap_report_calls_round4(self):
-        """The tool calls that went wrong in data/reviews/*_context_gaps_test3.md (2026-12-13)."""
-        def run(name, inp):
-            r = CT.run_tool(name, inp)
-            self.assertFalse(r["is_error"], r["content"])
-            return r["content"]
-        base = {"hero": "Celeste", "souls": 16460, "items": ["Spirit Shielding"], "ability_tiers": [1, 1, 1, 0],
-                "candidates": ["Spirit Resilience", "Metal Skin"], "damage_mix": {"bullet": 40, "spirit": 52, "melee": 8}}
-        # no enemy shred given: said; given as items or a figure: applied by the settled rule (12% - 8% = 4%)
-        self.assertIn("NONE ASSUMED", run("calculator", base))
-        att = run("calculator", dict(base, attacker_items=["Mystic Vulnerability"]))
-        self.assertIn("spirit 8% -> your spirit resist 12.0% -> 4.0%", att)
-        fig = run("calculator", dict(base, enemy_shred={"spirit": 8}))
-        self.assertIn("-> 4.0%", fig)
-        # an immunity candidate is flagged on its row and not ranked on EHP
-        self.assertIn("Metal Skin", att)
-        self.assertIn("[IMMUNITY: not ranked on EHP]", att)
-        self.assertIn("immune to bullets 5.0 of 10 s", att)
-        # equal EHP columns are printed once with why
-        eq = run("calculator", {"hero": "Celeste", "souls": 18400, "items": ["Metal Skin"], "candidates": ["Fortitude"],
-                                "ability_tiers": [1, 1, 1, 0]})
-        self.assertIn("(the same: equal resist against these types)", eq)
-        # what_answers by hero: no generic bullet list, no 'left out' line; the ranked lists behind the effect query
-        sh = run("what_answers", {"hero": "Shiv"})
-        self.assertLess(len(sh), 4000)
-        self.assertNotIn("left out", sh)
-        self.assertIn("Spellbreaker", sh)
-        sd = run("what_answers", {"effect": "spirit damage"})
-        self.assertIn("Mystic Vulnerability 8% (T2) — also shreds enemies' spirit resist", sd)
-        self.assertNotIn("Warden", sd)                       # heroes' own resist is not a shop answer
-        # interaction lists the source's damage even when the answer does nothing to it
-        ds = run("interaction", {"answer": "Unstoppable", "source": "Death Slam"})
-        self.assertIn("105", ds)
-        self.assertIn("Unstoppable has no resist, immunity or damage cut against this spirit damage", ds)
-        # argument names: aliases and a missing '_pct' are read and said
-        self.assertIn("'target' read as 'source'", run("interaction", {"answer": "Metal Skin", "target": "Fixation"}))
-        self.assertIn("'target_spirit_resist' read as 'target_spirit_resist_pct'",
-                      run("ability_numbers", {"name": "Sticky Bomb", "tier": 2, "spirit_power": 100,
-                                              "target_spirit_resist": 16}))
-        # opinion: one section, near matches by title, names on every principle, no source tags of any shape
         op = run("opinion", {"page": "enemy_comp", "section": "spirit"})
         self.assertIn("section 'Enemy leans spirit'", op)
-        self.assertLess(len(op), 6000)
         self.assertNotRegex(op, r"\[[a-z0-9]+(?:-[a-z0-9]+)+[^\]]*\](?!\()")
         un = run("opinion", {"page": "economy_ahead_items", "section": "unspent souls"})
         whos = [ln for ln in un.splitlines() if ln.startswith("- **Who says it**")]
         self.assertTrue(whos)
         self.assertTrue(all("named:" in ln or "no named creator" in ln for ln in whos), whos)
-        self.assertNotIn("names: 'find'", un)
         for page in CT.OPINION_PAGES:
+            if page == "buying":
+                continue
             text = CT._strip_ids(CT._read(os.path.join(CT.SITUATIONS, page + ".md")))
             self.assertNotRegex(text, r"\[\s*(?:yt-|rd-|c:|reddit-|[a-z0-9]+-[a-z0-9-]+\s*[,\]])", page)
 
-    def test_definitions_are_deterministic(self):
-        self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))
-        self.assertEqual([d["name"] for d in CT.definitions()], sorted(CT.FUNCS))
-
 
 MATCH = os.path.join(ROOT, "data", "matches", "153174882.json")
-RECORDS = [os.path.join(ROOT, "data", "matches", f"{m}.json") for m in ("153174882", "154070738", "152801168")]
+RECORDS = [os.path.join(ROOT, "data", "matches", f"{m}.json")
+           for m in ("153174882", "154070738", "152801168", "154141192")]
+
+
+@needs_game
+@needs_assets
+@unittest.skipUnless(all(os.path.exists(p) for p in RECORDS), "match records not local (data/ is gitignored)")
+class RecordCheckTests(unittest.TestCase):
+    """The stat panel against the four local match records (calc/record_check.py)."""
+
+    @classmethod
+    def setUpClass(cls):
+        from calc import record_check as RC
+        cls.RC = RC
+        cls.D = RC.C.Data(RC.C.DEFAULT_DATA)
+        cls.AS = RC.Assets()
+        cls.rows = [r for p in RECORDS for r in RC.rows_for(cls.D, cls.AS, p)]
+        cls.tab, cls.detail = RC.summarize(cls.D, cls.AS, cls.rows)
+
+    def test_sample_count_is_computed(self):
+        self.assertEqual(len(self.rows), self.RC.sample_count(RECORDS)[0])
+
+    def test_agreement_does_not_regress(self):
+        exact = {lab: c["exact"] + c["within rounding"] for lab, c in self.tab.items()}
+        self.assertGreaterEqual(exact["spirit power"], 255)
+        self.assertGreaterEqual(exact["weapon damage %"], 195)
+        self.assertGreaterEqual(exact["max health"], 260)
+
+    def test_unexplained_within_limit(self):
+        """KNOWN OPEN (2026-12-14): with 154141192 added, Spirit Power and max health have 22 unexplained each
+        (limit 20), all in that match and mostly after 35:00; logs/2026-12-14_step4_calculator_tools.md."""
+        for lab, c in self.tab.items():
+            self.assertLessEqual(c["unexplained"], 20, f"{lab}: {c['unexplained']} unexplained of {len(self.rows)} "
+                                 f"samples (limit 20; list them with python calc/record_check.py)")
+
+    def test_bebop_imbue_case(self):
+        """Bebop, match 153174882: tech_power never includes Surge of Power's +28; at 20:00 the Spirit investment
+        step of three items bought 19-25 s earlier is not yet in the measured 79."""
+        bebop = {(r["t"]): (lab, cause, why) for lab, r, cause, why, key in self.detail
+                 if r["hero"] == "Bebop" and r["match"] == "153174882" and key == "sp"}
+        for t in (1500, 1800, 2008):
+            self.assertIn(bebop[t][1], ("exact", "within rounding", "own-state item"), (t, bebop[t]))
+        self.assertEqual(bebop[1200][1], "own-state item")
+        self.assertIn("Enchanter's Emblem", bebop[1200][2])
+        self.assertIn("investment step -37 not yet applied", bebop[1200][2])
 
 
 @unittest.skipUnless(all(os.path.exists(p) for p in RECORDS)
@@ -432,7 +583,7 @@ RECORDS = [os.path.join(ROOT, "data", "matches", f"{m}.json") for m in ("1531748
                      "match records not local (data/ is gitignored)")
 @needs_game
 class SheetToolAgreementTests(unittest.TestCase):
-    """Hero sheets (ontology/heroes/*.md) and ability_numbers state the same base and per-tier numbers for every
+    """Hero sheets (ontology/heroes/*.md) and the ability tool state the same base and per-tier numbers for every
     ability (2026-12-14: Radiant Daggers T1 read as 2 charges on the sheet, 3 in the tool; the files add +2 to 1)."""
     def test_every_upgrade_total_agrees(self):
         import re
@@ -476,130 +627,6 @@ class SheetToolAgreementTests(unittest.TestCase):
 
 
 @needs_game
-class CalculatorRound6Tests(unittest.TestCase):
-    """Match 3 (Venator, 2026-12-14): the calculator's low end, threshold items against the enemy's real hits,
-    slots, weapon-scaled ability damage."""
-
-    @classmethod
-    def setUpClass(cls):
-        from calc import deadlock_calc as C
-        cls.C = C
-        cls.D = C.Data(C.DEFAULT_DATA)
-
-    def test_low_end_never_above_headline(self):
-        """For every shop item bought onto a mid-game build, the worse-end gain never beats the headline gain
-        (Colossus printed 'low end +3,361' under a headline of +2,457)."""
-        C, D = self.C, self.D
-        hk = D.find_hero("Venator")
-        items = [D.find_item(n) for n in ("Titanic Magazine", "Headshot Booster", "Extra Charge", "Battle Vest")]
-        boons, tiers = D.boons_from_souls(22500), (3, 2, 2, 1)
-        kw = {}
-        base = C.compute(D, hk, items, boons, tiers, **kw)
-        bad, checked = [], 0
-        for ck, it in D.shop.items():
-            res = C._candidate(D, items, it["Name"])[1]
-            if isinstance(res, str):
-                continue
-            an = C.analyze_candidate(D, hk, items, boons, tiers, kw, base, ck, res)
-            for n, lo in an["low"].items():
-                g = an["gains"].get(n, 0)
-                checked += 1
-                if (g >= 0 and lo > g + 1e-6) or (g < 0 and lo < g - 1e-6):
-                    bad.append((it["Name"], n, round(g), round(lo)))
-        self.assertGreater(checked, 100)
-        self.assertEqual(bad, [])
-
-    def test_weapon_scaled_grenade(self):
-        """Venator's grenade scales with bonus weapon damage: 35 + 1 x bonus weapon damage %."""
-        C, D = self.C, self.D
-        hk = D.find_hero("Venator")
-        R = C.compute(D, hk, [D.find_item("Titanic Magazine")], 0, (0, 0, 0, 0), no_invest=True)
-        g = next(a for a in R["abilities"] if a["slot"] == "1")
-        row = next(d for d in g["damage"] if d["key"] == "Damage")
-        self.assertEqual(row["dtype"], "bullet")
-        wp = R["weapon_pct"]
-        self.assertAlmostEqual(row["value"], 35 + wp, places=3)
-        self.assertGreater(wp, 0)
-
-    def test_spellbreaker_reads_enemy_hits(self):
-        out = CT.run_tool("calculator", {"hero": "Venator", "level": 27, "items": ["Titanic Magazine"],
-                                         "ability_tiers": [3, 2, 2, 1], "target_hero": "Seven",
-                                         "target_tiers": [0, 0, 0, 3], "candidates": ["Spellbreaker"], "brief": True})["content"]
-        self.assertIn("Seven", out.split("Spellbreaker", 1)[1])
-        self.assertNotIn("enemy_spirit_hit=300", out)
-        out = CT.run_tool("calculator", {"hero": "Venator", "level": 27, "items": ["Titanic Magazine"],
-                                         "candidates": ["Spellbreaker"], "brief": True, "ability_tiers": [1, 1, 1, 0]})["content"]
-        self.assertIn("DEFAULT", out)
-
-    def test_channel_line(self):
-        out = CT.run_tool("what_answers", {"hero": "Seven", "ability_tiers": [0, 0, 0, 3], "budget": 6400})["content"]
-        line = next(l for l in out.splitlines() if l.startswith("CHANNEL Storm Cloud"))
-        self.assertIn("14 s at T3", line)
-        self.assertIn("line of sight", line)
-        self.assertIn("Cursed Relic", line)
-        self.assertIn("Silence Wave does not", line)
-
-    def test_health_rank_says_what_it_ranks(self):
-        text = CT._read(os.path.join(ROOT, "ontology", "heroes", "venator.md"))
-        line = next(l for l in text.splitlines() if "base health" in l and "of 45" in l and "level 1" in l)
-        self.assertIn("health per boon", line)
-        self.assertIn("at 30 boons", line)
-
-    def test_free_slots(self):
-        args = {"hero": "Venator", "level": 27, "items": ["Titanic Magazine", "Extra Health"],
-                "ability_tiers": [3, 2, 2, 1], "candidates": ["Colossus", "Silencer"], "brief": True, "free_slots": 0}
-        out = CT.run_tool("calculator", args)["content"]
-        col = next(l for l in out.splitlines() if l.startswith("- Colossus"))
-        sil = next(l for l in out.splitlines() if l.startswith("- Silencer"))
-        self.assertIn("takes its component's slot", col)
-        self.assertIn("NO FREE SLOT", sil)
-        out = CT.run_tool("calculator", dict(args, sell="Titanic Magazine"))["content"]
-        sil = next(l for l in out.splitlines() if l.startswith("- Silencer"))
-        self.assertIn("net of selling Titanic Magazine", sil)
-
-
-@needs_game
-@needs_assets
-@unittest.skipUnless(all(os.path.exists(p) for p in RECORDS), "match records not local (data/ is gitignored)")
-class RecordCheckTests(unittest.TestCase):
-    """The calculator's stat panel against the three local match records (calc/record_check.py)."""
-
-    @classmethod
-    def setUpClass(cls):
-        from calc import record_check as RC
-        cls.RC = RC
-        cls.D = RC.C.Data(RC.C.DEFAULT_DATA)
-        cls.AS = RC.Assets()
-        cls.rows = [r for p in RECORDS for r in RC.rows_for(cls.D, cls.AS, p)]
-        cls.tab, cls.detail = RC.summarize(cls.D, cls.AS, cls.rows)
-
-    def test_agreement_does_not_regress(self):
-        self.assertEqual(len(self.rows), self.RC.C.RECORD_CHECK_SAMPLES,
-                         "the records changed: update RECORD_CHECK_SAMPLES in calc/deadlock_calc.py (it is printed "
-                         "in every calculator report)")
-        exact = {lab: c["exact"] + c["within rounding"] for lab, c in self.tab.items()}
-        self.assertGreaterEqual(exact["spirit power"], 255)
-        self.assertGreaterEqual(exact["weapon damage %"], 195)
-        self.assertGreaterEqual(exact["max health"], 260)
-        for lab, c in self.tab.items():
-            self.assertLessEqual(c["unexplained"], 20, f"{lab}: {c['unexplained']} unexplained of {len(self.rows)} "
-                                 f"samples (limit 20; list them with python calc/record_check.py)")
-
-    def test_bebop_imbue_case(self):
-        """Bebop, match 153174882: tech_power never includes Surge of Power's +28; at 20:00 the Spirit investment
-        step of three items bought 19-25 s earlier is not yet in the measured 79."""
-        bebop = {(r["t"]): (lab, cause, why) for lab, r, cause, why, key in self.detail
-                 if r["hero"] == "Bebop" and r["match"] == "153174882" and key == "sp"}
-        for t in (1500, 1800, 2008):
-            self.assertIn(bebop[t][1], ("exact", "within rounding", "own-state item"), (t, bebop[t]))
-        self.assertEqual(bebop[1200][1], "own-state item")
-        self.assertIn("Enchanter's Emblem", bebop[1200][2])
-        self.assertIn("investment step -37 not yet applied", bebop[1200][2])
-
-
-
-
-@needs_game
 @needs_assets
 @unittest.skipUnless(os.path.exists(MATCH), "match 153174882 record not local (data/ is gitignored)")
 class ReviewRequestTests(unittest.TestCase):
@@ -619,94 +646,13 @@ class ReviewRequestTests(unittest.TestCase):
         self.assertEqual(breakpoints(body), 2)
         self.assertNotIn("tool_choice", body)
         fake = FakeModel([
-            response([tool_use("r1", "what_answers", {"hero": "Drifter"}),
+            response([tool_use("r1", "counters", {"target": "Drifter"}),
                       tool_use("r2", "opinion", {"page": "enemy_comp", "section": "Heavy healing"})], "tool_use"),
             response([{"type": "text", "text": "# Review\nfine"}], "end_turn")])
         res = CL.tool_loop(body, fake, CT.run_tool, max_tool_rounds=8, tail_ttl="5m")
         self.assertEqual(res["text"], "# Review\nfine")
         self.assertFalse(any(c["is_error"] for c in res["calls"]), res["calls"])
         self.assertEqual(breakpoints(fake.requests[1]), 3)
-
-
-def run(name, inp):
-    """One tool call through the coach's tool runner; fails on a tool error."""
-    r = CT.run_tool(name, inp)
-    if r["is_error"]:
-        raise AssertionError(r["content"])
-    return r["content"]
-
-
-@needs_game
-class CalculatorRound7Tests(unittest.TestCase):
-    """Match 3 (Venator vs Seven, data/buy_tests/match3_round3/gaps.md, 2026-12-14): items valued for what
-    they deny, silence vs channel, melee in the fight, upgrade families."""
-
-    M5 = {"hero": "Venator", "level": 30,
-          "items": ["Restorative Shot", "Extra Health", "Titanic Magazine", "Fleetfoot", "Berserker", "Spellslinger",
-                    "Close Quarters", "Swift Striker", "Battle Vest", "Spirit Resilience", "Rapid Recharge"],
-          "ability_tiers": [3, 3, 1, 3], "free_slots": 1, "target_hero": "Seven", "target_souls": 43000,
-          "target_items": ["Opening Rounds", "Cultist Sacrifice", "Battle Vest", "Enchanter's Emblem", "Healbane",
-                           "Spirit Lifesteal", "Mystic Expansion", "Superior Duration", "Rapid Recharge",
-                           "Escalating Exposure", "Boundless Spirit", "Spirit Burn"],
-          "target_tiers": [3, 2, 3, 3], "brief": True}
-
-    def rows(self, cands):
-        out = run("calculator", dict(self.M5, candidates=cands))
-        return {ln[2:].split(" ")[0]: ln for ln in out.splitlines() if ln.startswith("- ")}
-
-    def test_silencer_debuff_and_denial_against_seven(self):
-        r = self.rows(["Silencer", "Inhibitor", "Colossus"])
-        self.assertIn("DEBUFF ON SEVEN: its spirit damage -25%", r["Silencer"])
-        self.assertIn("while it is on him", r["Silencer"])
-        self.assertIn("DENIES silence", r["Silencer"])
-        self.assertIn("Static Charge", r["Silencer"])
-        self.assertIn("not established", r["Silencer"])
-        self.assertNotIn("crowd control", r["Silencer"].split("DENIES")[0])
-        self.assertIn("DEBUFF ON SEVEN: all its damage -30%", r["Inhibitor"])
-        self.assertNotIn("DEBUFF", r["Colossus"])
-
-    def test_cut_and_deny_items(self):
-        from calc import deadlock_calc as C
-        D = C.Data(C.DEFAULT_DATA)
-        import argparse
-        a = argparse.Namespace(target="Seven", target_items=["Mystic Burst"], target_souls=43000, target_tiers="3,2,3,3")
-        eh = C.parse_enemy_hits(D, a, 43000, dict((k, v[0]) for k, v in C.ASSUMPTIONS.items()))
-        for name in ("Knockdown", "Silence Wave", "Cursed Relic", "Disarming Hex"):
-            self.assertTrue(C.deny_words(D, D.find_item(name), eh).startswith("DENIES"), name)
-        self.assertIn("disarm", C.deny_words(D, D.find_item("Disarming Hex"), eh))
-        self.assertNotIn("not established", C.deny_words(D, D.find_item("Silence Wave"), eh))
-
-    def test_silence_vs_channel_interaction(self):
-        out = run("interaction", {"answer": "Silencer", "source": "Storm Cloud"})
-        self.assertIn("NOT ESTABLISHED: whether a silence interrupts an ability already channelling", out)
-        out = run("interaction", {"answer": "Silence Wave", "source": "Storm Cloud"})
-        self.assertIn("does not interrupt Storm Cloud", out)
-        out = run("interaction", {"answer": "Cursed Relic", "source": "Storm Cloud"})
-        self.assertIn("interrupts", out)
-
-    def test_melee_counted_and_family(self):
-        out = run("calculator", {"hero": "Venator", "souls": 5800, "items": ["Extra Health"],
-                                 "ability_tiers": [0, 2, 0, 0], "candidates": ["Melee Charge"], "brief": True})
-        self.assertIn("melee_hits=1", out)
-        self.assertIn("fight damage +", out)
-        out = run("calculator", {"hero": "Venator", "souls": 30000, "items": ["Extra Health"],
-                                 "ability_tiers": [1, 1, 1, 1], "candidates": ["Fortitude", "Colossus"], "brief": True})
-        self.assertEqual(out.count("SHARES your Extra Health"), 2)
-        self.assertIn("same family: Colossus", run("lookup", {"name": "Fortitude"}))
-
-    def test_what_answers_leads_with_threat(self):
-        out = run("what_answers", {"hero": "Seven", "budget": 7866, "owned_items": ["Extra Health"],
-                                   "ability_tiers": [3, 2, 3, 3]})
-        self.assertLess(out.index("THREAT"), out.index("Answers to its effects"))
-        self.assertLess(out.index("CHANNEL Storm Cloud"), out.index("Answers to its effects"))
-        minor = [ln for ln in out.splitlines() if ln.startswith("Minor (")]
-        self.assertTrue(minor)
-        self.assertNotIn("T2 slow", out.split("Minor (")[0])
-
-    def test_weapon_scaling_wording(self):
-        out = run("ability_numbers", {"name": "Gutshot", "weapon_damage_pct": 26})
-        self.assertIn("per 1% bonus weapon damage", out)
-        self.assertNotIn("x bonus weapon damage %", out)
 
 
 if __name__ == "__main__":
