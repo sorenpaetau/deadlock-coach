@@ -231,11 +231,15 @@ def panel_summary(rd, D, me):
         k = t if t in ('bullet', 'spirit', 'melee') else 'non-hero' if t == 'non-hero damage' else 'untyped'
         kinds.append({'attacker': r['attacker'] if r.get('enemy', True) and k != 'non-hero' else None,
                       'kind': k, 'amount': r['amount']})
+    detail = [{'attacker': r['attacker'] if r.get('enemy', True) else None, 'source': r.get('source'),
+               'type': r.get('type') if r.get('type') and r['type'] != 'unknown' else None,
+               'amount': r['amount'], 'killing_blow': bool(r.get('killing_blow'))}
+              for r in rows if isinstance(r.get('amount'), int)]
     return {'total': tot, 'rows_sum': rs, 'killer': killer, 'top': parts, 'attackers': att, 'rows': kinds,
-            'hidden': (tot - rs) if tot and rs <= tot else None}
+            'detail': detail, 'hidden': (tot - rs) if tot and rs <= tot else None}
 
 
-# ---------------------------------------------------------------- render pieces (facts only)
+# ---------------------------------------------------------------- facts for the snapshot (coach/snapshot.py)
 def ability_names(hero):
     try:
         heroes, items = catalog.get().api_heroes, catalog.get().api_items
@@ -248,71 +252,16 @@ def ability_names(hero):
     return [by_class.get((h.get('items') or {}).get(f'signature{k}'), f'ability {k}') for k in range(1, 5)]
 
 
-def render_abilities(st, hero, now_t, enemies):
-    b = B(st)
-    out = []
-    names = ability_names(hero)
-    o = b['own']
-    if o.get('tiers'):
-        parts = []
-        for n, tr, u in zip(names, o['tiers'], o['unlocked']):
-            if tr is None:
-                parts.append(f"{n} not read")
-            elif u is False:
-                parts.append(f"{n} LOCKED (not unlocked)")
-            else:
-                parts.append(f"{n} T{tr}")
-        vec = ['null' if tr is None else ('-1' if u is False else str(tr)) for tr, u in zip(o['tiers'], o['unlocked'])]
-        out.append(f"Your abilities [own upgrade panel on the Tab screen, last read {mmss(o.get('t'))}, "
-                   f"{age(now_t, o.get('t'))}; tiers only go up, so a later upgrade is missing until the next Tab "
-                   f"read]: " + '; '.join(parts) + '. Unspent ability points: not read.')
-        out.append(f"  As tool arguments (calculator, ability_numbers): ability_tiers: [{', '.join(vec)}] "
-                   f"(-1 = not unlocked, null = not read).")
-    else:
-        out.append("Your abilities: not read yet (the shop screen shows no tiers; the own upgrade panel is read "
-                   "from Tab frames).")
-    eb = []
-    for h in enemies:
-        e = b['board'].get(h)
-        if not e or all(x is None for x in e['tiers']):
-            eb.append(f"{h} not read")
-            continue
-        eb.append(f"{h} " + '/'.join('?' if x is None else str(x) for x in e['tiers']) + f" ({mmss(e.get('t'))})")
-    if eb:
-        out.append("Enemy ability tiers [scoreboard bars, in ability order 1/2/3/4; 0 = locked or unlocked with no "
-                   "upgrade, the board does not tell them apart]: " + '; '.join(eb) + '.')
-    return out
-
-
-def age(now_t, t):
-    if now_t is None or t is None:
-        return 'age unknown'
-    return f"{int(now_t - t)} s before this moment" if now_t >= t else 'read after this moment'
-
-
-def render_slots(st, now_t, items_now):
-    S = B(st)['slots']
-    if S.get('locked') is None:
-        return f"Slots: locked flex slots not read yet; {BASE_SLOTS} base + {FLEX_SLOTS} flex (one opens per enemy Walker destroyed) [game text]."
-    total = BASE_SLOTS + FLEX_SLOTS - S['locked']
-    filled = items_now if items_now is not None else None
-    free = (total - filled) if filled is not None else None
-    return (f"Slots: {total} usable ({BASE_SLOTS} base + {FLEX_SLOTS - S['locked']} flex open), "
-            + (f"{filled} filled, {free} free now; " if filled is not None else "filled not read; ")
-            + f"{S['locked']} flex locked (padlocks on the own HUD, settled as of {mmss(S.get('as_of'))}; a flex "
-              f"slot opens per enemy Walker destroyed [game text]).")
-
-
-def dead_now(st, rd, now_t):
-    """From the shop frame itself: (first line of the block or None, deaths at least). Dead = the 'Respawn in'
-    timer on the shop screen. The death is 'read' when the last Tab read was taken during the same death (same
-    respawn time within 5 s); otherwise the Tab death count is from before it."""
+def dead_state(st, rd, now_t):
+    """From a frame's respawn timer: None when the frame shows the player alive, else {respawn_in_s, death_read,
+    death_no, deaths_at_least, panel}. Dead = the 'Respawn in' timer on screen. The death is read when the last Tab
+    read was taken during the same death (same respawn time within 5 s; or dead on a Tab read under 30 s ago);
+    otherwise the Tab death count is from before it."""
     rs = rd.get('respawn') or {}
     if not rs.get('dead'):
-        return None, None
+        return None
     d = B(st)['deaths']
     n_s = rs.get('seconds')
-    resp = f"respawn in {n_s} s" if n_s is not None else "respawn timer on screen, seconds not read"
     lt = d.get('last_tab') or {}
     k = d.get('count')
     same = False
@@ -320,25 +269,23 @@ def dead_now(st, rd, now_t):
         if lt.get('respawn_at') is not None and n_s is not None:
             same = abs(lt['respawn_at'] - (now_t + n_s)) <= 5
         else:
-            same = now_t - lt['t'] <= 30      # dead on a Tab read under 30 s ago: the same death
+            same = now_t - lt['t'] <= 30
     if same:
-        panel = next((p for p in B(st)['panels'] if p['death_no'] == k), None)
-        return (f"You are dead now ({resp}) [shop screen]. This death was read on the Tab screen at "
-                f"{mmss(lt['t'])}: death no. {k}" + ("; its panel is below." if panel else "; no panel was read for it.")), k
-    if k is None:
-        return (f"You are dead now ({resp}) [shop screen]. This death has not been read: no panel, killer unknown; "
-                f"no death count read yet."), None
-    return (f"You are dead now ({resp}) [shop screen]. This death has not been read: no panel, killer unknown; the "
-            f"deaths count as of {mmss(d.get('as_of'))} was {k}, so it is at least {k + 1}."), k + 1
+        panel = any(p['death_no'] == k for p in B(st)['panels'])
+        return {'respawn_in_s': n_s, 'death_read': True, 'death_no': k, 'deaths_at_least': k, 'panel': panel,
+                'read_at_s': lt.get('t')}
+    return {'respawn_in_s': n_s, 'death_read': False, 'death_no': None,
+            'deaths_at_least': None if k is None else k + 1, 'panel': False, 'read_at_s': None}
 
 
-def damage_tally(st):
-    """Running tally over every death panel read this match: (lines, damage_mix or None)."""
+def tally(st):
+    """Running tally over every death panel read this match, or None: {panels, deaths, total, by_type, by_enemy
+    ({hero: {type: amount}}), hidden (behind Show More), killing_blows ({hero: n}), kb_not_read (panels with no
+    killing-blow row read)}. Types: bullet, spirit, melee, untyped, non-hero."""
     b = B(st)
     P = [p for p in b['panels'] if (p.get('summary') or {}).get('rows') is not None]
-    n = b['deaths'].get('count')
     if not P:
-        return [], None
+        return None
     by_enemy, by_kind, hidden, kills = {}, {}, 0, {}
     for p in P:
         s = p['summary']
@@ -350,81 +297,9 @@ def damage_tally(st):
         hidden += s.get('hidden') or 0
         if s.get('killer'):
             kills[s['killer']] = kills.get(s['killer'], 0) + 1
-    tot = sum(by_kind.values()) + hidden
-    pc = lambda x: f"{x:,} ({100 * x / tot:.0f}%)" if tot else f"{x:,}"
-    lines = [f"Damage tally over the {len(P)} death panel(s) read this match"
-             + (f" ({n - len(P)} of your {n} deaths have no panel: not in the tally)" if n is not None and n > len(P) else '')
-             + f" [Tab screen, Incoming Damage panels]: total {tot:,}."]
-    lines.append("  By type: " + '; '.join(f"{k} {pc(by_kind[k])}" for k in ('bullet', 'spirit', 'melee', 'untyped', 'non-hero')
-                                           if by_kind.get(k)) + (f"; hidden behind Show More {pc(hidden)}" if hidden else '') + '.')
-    lines.append("  By enemy: " + '; '.join(
-        f"{h} {sum(v.values()):,} (" + ', '.join(f"{k} {a:,}" for k, a in sorted(v.items(), key=lambda kv: -kv[1])) + ')'
-        for h, v in sorted(by_enemy.items(), key=lambda kv: -sum(kv[1].values()))) + '.')
-    nk = len(P) - sum(kills.values())
-    lines.append("  Killing blows (panels only): " + (', '.join(f"{h} {c}" for h, c in sorted(kills.items(), key=lambda kv: -kv[1])) or 'none read')
-                 + (f"; {nk} panel(s) with the killing-blow row not read" if nk else '')
-                 + (f"; {n - len(P)} death(s) with no panel: killer not read" if n is not None and n > len(P) else '') + '.')
-    typed = {k: by_kind.get(k, 0) for k in ('bullet', 'spirit', 'melee')}
-    mix = {k: round(100 * v / sum(typed.values())) for k, v in typed.items()} if sum(typed.values()) else None
-    return lines, mix
-
-
-def render_deaths(st, now_t):
-    b = B(st)
-    d = b['deaths']
-    out = []
-    n = d.get('count')
-    if n is None:
-        return ["Deaths: not read yet."]
-    times = ', '.join(f"no. {x['deaths']} by {mmss(x['first_seen'])}" for x in d['times'] if x['deaths'] > 0)
-    out.append(f"Your deaths: {n} as of the last Tab read {mmss(d.get('as_of'))} (K/D/A; first seen{': ' + times if times else ': none'}; a time "
-               f"is when the count was first seen to rise, not the death itself).")
-    if not b['panels']:
-        out.append("No death panel read yet: damage sources unknown; enemy builds are the only evidence.")
-        return out
-    out.append("Death panels read this match (one per death; total, killer, top sources by damage) [Tab screen, "
-               "Incoming Damage panel; rows behind \"Show More\" are not read]:")
-    for p in b['panels']:
-        s = p['summary']
-        hid = f", {s['hidden']:,} behind Show More" if s.get('hidden') else ''
-        out.append(f"  death no. {p['death_no']} (panel read at {mmss(p['t'])}): total "
-                   f"{s['total']:,}" if s.get('total') else f"  death no. {p['death_no']} (panel read at {mmss(p['t'])}): total not read")
-        out[-1] += (f"{hid}; killer {s['killer'] or 'not read'}; " + '; '.join(s['top']))
-    last = b['panels'][-1]['death_no']
-    if last is not None and n > last:
-        out.append(f"You have died again since the last panel read ({n} deaths now); no panel was read for "
-                   + (f'death no. {n}.' if n - last == 1 else f'deaths no. {last + 1} to {n}.'))
-    return out
-
-
-def render_lists(st, now_t, team, heroes, prev=None):
-    """One line per hero: confident items with their read time; 'not readable' when no readable read exists.
-    `prev`: {hero: {'items', 't'}} at the previous shop moment, for 'new since' (both confident reads)."""
-    b = B(st)
-    out = []
-    for h in heroes:
-        L = b['lists'].get(h)
-        if not L or 'items' not in L:
-            out.append(f"  {h}: not readable (no read of this column without covered cells yet)")
-            continue
-        line = f"  {h} [as of {mmss(L['t'])}, {age(now_t, L['t'])}]: " + (', '.join(L['items']) or 'no items')
-        if L.get('hidden'):
-            line += f" + {L['hidden']} unseen cell(s)"
-        if L.get('unsure'):
-            line += f"; unsure (low-confidence icon match, left out): {', '.join(L['unsure'])}"
-        if L.get('unreadable_since') is not None:
-            line += f"; covered on reads since {mmss(L['unreadable_since'])}"
-        if prev is not None:
-            p = prev.get(h)
-            if p is None or p.get('t') is None:
-                line += "; new since the previous shop moment: no readable list then"
-            elif p['t'] == L['t']:
-                line += "; new since the previous shop moment: no newer readable list"
-            else:
-                new = [x for x in L['items'] if x not in p['items']]
-                line += f"; new since {mmss(p['t'])}: " + (', '.join(new) if new else 'none')
-        out.append(line)
-    return out
+    return {'panels': len(P), 'deaths': b['deaths'].get('count'), 'total': sum(by_kind.values()) + hidden,
+            'by_type': by_kind, 'by_enemy': by_enemy, 'hidden': hidden, 'killing_blows': kills,
+            'kb_not_read': len(P) - sum(kills.values())}
 
 
 def lists_snapshot(st):
