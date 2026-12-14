@@ -982,7 +982,7 @@ def render(R, D):
         st = ' '.join(step_str(D, s, e['spend'][s]) for s in SLOTS)
         hid = f', {e["hidden_cells"]} unseen "?" cells' if e['hidden_cells'] else ''
         inc = ' [ITEM LIST INCOMPLETE: visible items under 40% of souls, see flags]' if e['items_incomplete'] else ''
-        W(f'  {e["hero"]} [{e["profile"] or "profile n/a"} hero] {k(e["souls"])}: spent {k(e["total_spend"])} = '
+        W(f'  {e["hero"]} [base kit, no items: {e["profile"] or "n/a"}] {k(e["souls"])}: spent {k(e["total_spend"])} = '
           f'{pct_str(e["spend"])} -> {e["lean"]}; steps {st}{hid}{inc}')
         W('    ' + ' | '.join(f'{s[0]}: {", ".join(e["items"][s]) or "-"}' for s in SLOTS))
     et = R['enemy_team']
@@ -1000,7 +1000,7 @@ def render(R, D):
     W('Enemy item effects (wording from ontology/structured and ontology/mechanics/*.md):' + ('' if effl else ' none listed'))
     L.extend(effl)
     L.extend(render_damage(R['incoming_damage']))
-    W(f'You ({loc["hero"]} [{loc["profile"] or "profile n/a"} hero], {k(loc["souls"])}): spent '
+    W(f'You ({loc["hero"]} [base kit, no items: {loc["profile"] or "n/a"}], {k(loc["souls"])}): spent '
       f'{k(sum(loc["spend"].values()))} = {pct_str(loc["spend"])} -> {loc["lean"]}'
       + (' [ITEM LIST INCOMPLETE (see flags); investment steps and calculator below are from the visible items '
          'only]' if loc.get('items_incomplete') else ''))
