@@ -76,7 +76,9 @@ Two pieces that stand on their own:
   GitHub repo and post on the game's subreddit ("use this if you want to improve; this is how it works").
   *During a game:* one snapshot in, a short state-based suggestion out. *After a game:* a review from the match
   record. Keep the repo shareable as it grows: no raw transcripts, no player names, no game art committed;
-  playbook entries paraphrase and cite their sources.
+  playbook entries paraphrase and cite their sources. Creators' handles, Reddit usernames and build titles are fine
+  to keep and cite (owner, 2026-12-14): their authors published them; what stays out is raw transcripts, game art,
+  and names or ids of ordinary players from match records.
 - **Easy wins first.** Post-match review (match id -> deadlock-api -> facts -> LLM explains) needs nothing
   installed and is the first thing the owner and friends can use; live advice comes after.
 - **Matches are an imperfect signal, not ground truth.** Top players don't always buy the best item. Score the
@@ -89,8 +91,15 @@ Two pieces that stand on their own:
   Assumption: only top-rank play matters.
 - **The test of v1** is: paste a game state, ask "what should I buy next and why", and the answer is good.
   `ontology/QUESTIONS.md` lists what the knowledge has to be able to answer.
-- The existing graph.json / claim checker stay as they are. Don't extend them until the naive version shows a need.
+- The day-one graph (`out/graph.json`, `build_graph.py`) and the claim checker (`check_claims.py`,
+  `check_playbook.py`) were removed on 2026-12-14; they live in git history (last at commit 5c91d14).
+  `ontology/structured/` is the fact layer.
 - The wiki is CC BY-NC-SA 4.0. Raw wiki pulls live in `data/wiki/` (gitignored). Pages written from it cite it.
+- **We are just gathering context** (owner, 2026-12-14). The job: take objective facts about the game, put them in a shape that is easy to process, hand a model the facts it needs plus the state of the match and tools to calculate what a player would calculate, and ask what to do now. Adding or removing a kind of context must be one small change, so the request is a list of independent, labelled sections built from one record of the moment, each switchable.
+- **The lead agent owns the codebase and keeps it clean** (owner, 2026-12-14). Audits of the approach, the code and the calculator are in `audit/`; the cleanup follows them in small steps that keep the tests passing.
+- **The calculator stays small** (owner, 2026-12-14). Lookups and stated formulas by default. Anything that assumes how a fight goes (hit rates, fight length, uptime) is off by default behind an explicit scenario switch. No new modelling to close a test coach's gap list.
+- **No gap-list loop.** A stand-in coach's complaints are evidence to weigh, not a work queue. Test when a context source is added or removed. One real model call is worth more than another round of stand-ins.
+- **Method over verdicts** (owner, 2026-12-14: "orient more towards his way of thinking, not a specific fix... like we analyze chess decisions based on the macro of the game they're trying to forward, not 'his knight is here, I move my bishop there'"). The coach is oriented around how strong players reason toward a purchase: what is my hero's strength and job, what is this game asking of me, how do I weigh these facts, how do I stop building left to right. Those methods, written per creator in `playbook/creators/` (first: Poshypop, a pro team's coach) and checked against the game files, shape the coach's brief, attributed. Specific verdicts (typical counter-buys, "buy X on Y") are still worth collecting, but as a separate, labelled lookup the coach compares against, never the driver.
 
 ## Design decisions already made (don't relitigate without asking)
 - **Judgment in the model, facts in the graph.** The LLM reasons; the ontology holds facts. Facts are never
@@ -103,8 +112,9 @@ Two pieces that stand on their own:
   questions stay in the prose pages (`ontology/mechanics/*.md`), which remain the source for those.
 - **No embeddings / RAG for the fact layer.** The whole game is ~50k tokens. Put it in context (prompt-cached).
 - **The prompt is a rendered view of the graph.** Every line traces back to a source.
-- **The LLM outputs structured claims, and a deterministic checker verifies them** (SUPPORTED / CONTRADICTED /
-  UNSUPPORTED). No LLM judge. Inferences cite fact ids; answers cite inference ids.
+- **The LLM outputs structured claims, and a deterministic checker verifies them**: shelved for the coach on
+  2026-12-13 (see "Trust the model like a smart person"); the checker and the graph it read were removed on
+  2026-12-14 and live in git history. Still: no LLM judge.
 - **Recent patch notes are NOT in the coach prompt.** The corpus is regenerated from current game files, so it's
   always current. Patch notes are kept as provenance for "what changed".
 - **Frequency / win-rate stats are not the core.** They may be a signal later, never the brain.
@@ -116,81 +126,68 @@ Two pieces that stand on their own:
 
 ## Repo layout
 ```
-AGENTS.md, CLAUDE.md, README.md
-ontology/      build_corpus.py   game files -> items.md + heroes/*.md (+ patches_recent.md, provenance only)
-               build_graph.py    game files + wiki_seed.json -> out/graph.json (triples with provenance)
-               check_claims.py   verifies structured claims vs graph + match state
-               check_playbook.py verifies facts embedded in playbook heuristics
-               wiki_seed.json    hand-seeded wiki facts (Dispel Magic removal list, partial)
-               playbook_seed.json 10 heuristics from a pro coach's video, with checkable facts
-data_tools/    fetch_matches.py  pull ranked matches from deadlock-api (stdlib only)
-               fetch_builds.py   pull each player's starting build
-               build_examples.py matches -> next-purchase training examples (jsonl)
-               analyze_builds.py how closely players follow their chosen build
-coach/         render_state.py   Overwolf-shaped snapshot -> compact text block for the LLM
-               scenario.json     mock 16-minute game state (Rat King vs spirit/stun comp)
-               rationale_prompt.md prompt template for Claude-as-labeler (structured claims)
-sources/       (moved out of git 2026-12-12) raw transcripts, threads and guides now live in data/sources/ (gitignored),
-               indexed in playbook/sources_fetched.md and playbook/sources_index.md
-out/           generated snapshot: items.md, heroes/*.md, graph.json, sample_examples.jsonl,
-               rationales.json, build_adherence.json, state_bundle.txt, sizes.txt
-data/          raw API pulls (gitignored): sample_matches.json = 25 Eternus ranked matches from 2026-12-12
+README.md, AGENTS.md, CLAUDE.md, requirements.txt (screen reader only)
+ontology/   mechanics/ (rules and formulas, hand-written, cited), structured/ (effect entities, relations, rules
+            built from the game files; build.py, query.py, tests), heroes/ (generated hero sheets),
+            build_corpus.py (writes out/), QUESTIONS.md, COMPARISON.md and REDTEAM_codex.md (earlier reviews)
+out/        items.md and heroes/*.md: the two generated inputs every prompt uses (nothing else is tracked here)
+calc/       deadlock_calc.py (the calculator, --selfcheck), item_models.py, record_check.py, MODEL_NOTES.md
+coach/      tools.py (the model's six tools), loop.py (tool loop), review.py (post-match review),
+            snapshot_prompt.md, review_prompt.md
+live/       capture_tab.ps1, read_*.py + glyphs*/ (the reader), match_state.py, buy_memory.py, buy_moment.py,
+            state_read.py, coach_live.py (live loop), buy_session.py (offline buy requests), score_*.py
+            (reader against match records), fetch_icons.py, NOTES.md (the reader's lab notebook)
+data_tools/ generators of tracked pages (build_hero_sheets, build_effects_page, build_stats, build_source_index,
+            recount_sources), fetchers (fetch_api_assets, fetch_match_record; fetch_pages, fetch_transcripts,
+            save_firecrawl_* record how the playbook sources were gathered), match_facts.py (post-match facts)
+stats/      generated behaviour pages from deadlock-api
+playbook/   opinion pages by situation, per hero, sources lists
+hub/        the local web page (server.py, app.js)
+eval/       the test modules and theorycraft/ (first rules-only runs)
+audit/      the 2026-12-14 audits: approach, code health, calculator and tools
+logs/       one log per job
+data/       gitignored: deadlock-data/, api_assets/, icons/, matches/, screens/, sources/, reviews/, buy_tests/
 ```
-All scripts are Python standard library only (3.10+). They take paths as arguments.
+Standard library only, except the screen reader (`live/read_*.py`, `ocr_win.py`: numpy, pillow, winrt; Windows
+and a 3440x1440 screen). Most scripts take default paths under the repo; run them from anywhere.
 
-## Setup on Windows (PowerShell, from this folder)
+## Setup (from the repo folder)
 ```powershell
-git clone --depth 1 https://github.com/deadlock-wiki/deadlock-data.git ..\deadlock-data   # MIT licensed
-$D = "..\deadlock-data\data"
-python ontology\build_corpus.py $D out
-python ontology\build_graph.py $D ontology\wiki_seed.json out\graph.json
-python data_tools\build_examples.py $D data\sample_matches.json out\sample_examples.jsonl
-python ontology\check_claims.py out\graph.json out\rationales.json
-python ontology\check_playbook.py out\graph.json ontology\playbook_seed.json
-python coach\render_state.py $D coach\scenario.json
+git clone --depth 1 https://github.com/deadlock-wiki/deadlock-data.git data\deadlock-data   # MIT licensed
+python data_tools\fetch_api_assets.py       # data/api_assets/ (items, heroes, modifiers)
+python live\fetch_icons.py                  # data/icons/, only for the reader and the hub's icons
+python -m unittest eval.test_coach_tools eval.test_gameplay_regressions eval.test_match_facts ontology.structured.test_interactions
+python calc\deadlock_calc.py --selfcheck
+python hub\server.py
+```
+After a game patch, rebuild in this order (each writes tracked files; review the diff):
+```powershell
+$D = "data\deadlock-data\data"
+python ontology\build_corpus.py $D out                          # out/items.md, out/heroes/
+python -m ontology.structured.build                             # ontology/structured/*.json, REPORT.md
+python data_tools\build_effects_page.py                         # ontology/mechanics/effects.md
+python data_tools\build_hero_sheets.py                          # ontology/heroes/
+python calc\deadlock_calc.py --item-notes                       # body of calc/MODEL_NOTES.md (header is hand-written)
+python data_tools\build_stats.py                                # stats/ (deadlock-api, cached)
 ```
 `deadlock-data` (github.com/deadlock-wiki/deadlock-data) is a parsed dump of the game files, updated by a bot
 after each patch. Snapshot used: game build 6913 (2026-12-11), repo commit 531e70c.
 
 ## What exists and what we measured
-**Corpus** (`build_corpus.py`): 156 normal-mode shop items (≈17k tokens) and 45 playable heroes (≈700 tokens each,
-≈31k total). A per-match prompt is all items plus the 12 heroes in the match plus a ≈1k-token state, ≈26k tokens,
-and the static part caches.
-- Internal names: item slot `Armor` = Vitality, `Tech` = Spirit. Tier 5 = Street Brawl legendaries (excluded).
-- "Enhanced" and "Corrupted" item lines are **deltas** on base stats. Corrupted = the Broker's offer: a stronger
-  item with a random per-match downside.
-- Ability text lives in `localizations/english.json` under `{ability_key}_desc*` and `_t1/_t2/_t3_desc`.
-  Tooltip-curated stats are in `ability-cards.json` / `item-cards.json`.
-
-**Graph** (`build_graph.py`): ≈3,500 triples. Predicates: has_ability, applies (effect detection from stat keys,
-partial), has_stat, cost/tier/slot, upgrades_into, grants_immunity (parsed from item text), removes,
-cannot_activate_while, plus investment bonuses (souls spent per category -> bonus).
-Every triple has `src` (`game_files@6913` or the wiki seed).
-
-**Claim checker** (`check_claims.py`): Claude-as-labeler explained 2 real top-rank purchases (Infernus → Healbane,
-Sinclair → Dispel Magic). 29 of 30 honest claims were SUPPORTED; the 1 UNSUPPORTED exposed a graph gap (no
-"Healing" effect type). 6 of 6 planted false claims were CONTRADICTED with evidence. Closed-world predicates:
-has_ability, cost, tier, slot, upgrades_into, grants_immunity. Open-world: applies, removes.
-Dispel Magic also supports a rule ("removes all non-ultimate debuffs"), so a removal can be supported by rule
-inference without being on the wiki list.
-
-**Playbook check** (`check_playbook.py`): 10 heuristics from Midnight's "How to Itemize Correctly | Eternus
-Deadlock Guide" (YouTube fg7HpLxL80A). 15 of 17 embedded numbers matched the game files exactly, e.g. the 4.8K
-investment spike: weapon 18→46, vitality 20→38. The 2 misses are graph gaps: item cooldowns aren't stored as
-has_stat, and slot counts aren't modeled. Sources also conflict on slots: the video says 9 base up to 12; a
-SteamDB guide said 12 base plus 4 flex. Flag for review.
-
-**Training data** (`build_examples.py`): 25 Eternus ranked matches → 4,568 labeled next-purchase examples
-(≈15 per player, 152 distinct items). Volume: ≈1,400 Eternus (badge ≥111) ranked matches/week and ≈6,750 at
-Ascendant+ (≥101), tracked by deadlock-api. That's ≈260k Eternus-only examples per week.
-Caveats: the items list also contains ability unlocks (non-shop ids, skipped). Inventory reconstruction assumes an
-upgrade consumes its component, and handles sold items.
-
-**Build adherence** (`analyze_builds.py`): of 300 players, 171 had a fetchable build. 158 of those 171 are close
-followers: median 100% of buys come from their build (counting components of build items), in-order score ≈0.91,
-but they buy only ≈36% of what the build lists. **Builds are menus.** So the reactive decision worth learning is
-which options a player picks given the enemies. The other 129 players had no fetchable build (Valve defaults or
-deleted builds) and need separate treatment. Builds are fetched at their *current* version.
+The model call itself has still not been run end to end (`hub/status.json`); everything below is the harness.
+- **Structured ontology** (`ontology/structured/`): 487 entities, 2,138 relations, 28 rules from game build 6913,
+  each with its source; the rebuild is deterministic and tested. `query.py` answers interaction, matchup, hero,
+  item, effect and what-answers questions. Hero sheets (46 pages) and `effects.md` are generated from it.
+- **Calculator** (`calc/`): a hero's numbers for an item list, comparisons of candidates; the self-check covers
+  every hero and item against the game files. The stat panel is checked against 324 match-record samples
+  (`record_check.py`). Its audit (`audit/2026-12-14_calculator_and_tools.md`) says what is measured and what is
+  only modelled.
+- **Coach tools** (`coach/tools.py`): calculator, ability_numbers, interaction, lookup, what_answers, opinion.
+- **Screen reader**: see "Live match data" below and `live/NOTES.md`.
+- **Buy requests**: 14 saved shop moments from three matches regenerate byte for byte (`data/buy_tests/`).
+- **Tests**: 91 in four modules, about 10 s; they skip without the gitignored data.
+- Day-one measurements (corpus sizes, the graph and claim checker, the playbook check, the training-data volume,
+  build adherence "builds are menus") are in `logs/2026-12-12_day_one_measurements.md`.
 
 ## External data sources (verified 2026-12-12)
 - **deadlock-api.com:** `/v1/matches/metadata`. Filters: min/max_average_badge, timestamps, game_mode,
@@ -266,39 +263,21 @@ deleted builds) and need separate treatment. Builds are fetched at their *curren
   ScrapeCreators Reddit). Locally, any transcript library or Reddit's JSON endpoints work. Auto-captions misspell
   names ("Hayes", "Mena", "Hangbuster"), so match each mention to a graph entity name.
 
-## Known gaps / bugs (good first tasks)
-1. Add item and ability **cooldowns** as has_stat (they live in card `Info*.Cooldown`, not Props).
-2. Add effect types **Healing** (ally heals) and **Bleed**. Effect detection is keyword-based on stat keys and
-   misses prose-only effects.
-3. Replace the hand-seeded wiki list with a parsed one (wikitext lists). Tag extraction method:
-   deterministic / wiki_list / llm.
-4. The raw game files likely mark which modifiers can't be purged (`MODIFIER_ATTRIBUTE_CANNOT_BE_PURGED` /
-   `ModNoCleanse`). The cleaned dump keeps almost none of this. Parsing the raw files would make
-   "Dispel removes X" fully deterministic.
-5. Model slots (base, flex) and resolve the 9-vs-12 conflict.
-6. Store "valid_from_build / valid_to_build" on triples and emit a per-patch diff.
-
-## Roadmap (suggested order)
-**A. Ontology as a public repo**
-- A GitHub Action that watches deadlock-data, rebuilds `out/` on each new game build, and commits a versioned
-  snapshot plus a diff report: which facts changed, and which playbook entries are now CONTRADICTED.
-  (Re-running check_playbook after a rebuild is how stale heuristics surface. No patch-note parsing is needed for
-  that.)
-- Publish graph.json (and maybe SQLite) plus an MCP server with tools like get_hero, what_removes(effect),
-  check_claims. Soren's other project, Almanac, already uses Neo4j + MCP; reuse that pattern if it helps.
-
-**B. Coach (BYO key)**
-- An Overwolf app capturing game events → JSON snapshot on `shop_open` → render_state → Claude API call
-  (system prompt = cached corpus, user = state) → structured claims → check_claims → overlay text. The user
-  supplies their own Anthropic API key, stored locally.
-- Post-match: pull the match from deadlock-api and compare the player's farming, deaths and shop time against
-  rank-matched baselines. Code computes the numbers; the LLM explains.
-
-**C. Research**
-- Run rationale_prompt.md over a few hundred examples. Keep only rationales whose inferences are all GROUNDED.
-  Measure how often Claude's pick matches the real purchase.
-- Learn from build-option choices (builds are menus), split by date, not by random example.
-- Later: LoRA fine-tune of a small open-weight model on situation → rationale + item.
+## Open work
+The structural work is in `audit/`: `2026-12-14_approach.md` section 8 (migration steps: one real model call and
+saved requests first, then one game catalogue, importable packages, cards as rows, one record of the moment,
+switchable context sections), `2026-12-14_code_health.md` section 5 (shared helpers, `match_facts.py` as functions,
+splitting `coach_live.py`), `2026-12-14_calculator_and_tools.md` section 6 (a smaller calculator, fight assumptions
+behind a scenario switch, fewer and sharper tools). Smaller known gaps:
+- The day-one gap list was about `graph.json`. Cooldowns are read by `query.py` and the calculator, healing and
+  bleed are effect types in `ontology/structured/`, slot counts are constants in `live/state_read.py`. Still open:
+  which modifiers cannot be purged (the cleaned dump keeps few flags; `ability_effects.py` marks 4 from tooltip
+  text), and per-patch validity on facts (`valid_from_build`) for a diff report.
+- The record check's unexplained count is over the test's limit (20) when a fourth record is added
+  (`RecordCheckTests` pins three).
+- Roadmap beyond the coach: publish the ontology with a per-patch rebuild and diff; a post-match review against
+  rank-matched baselines; later, learning from top-rank purchase choices. Overwolf is not planned (see its terms
+  note above).
 
 ## Working style the owner wants
 Direct, opinionated answers without hedging. Explain with analogies and step-by-step logic. Code is cheap and data

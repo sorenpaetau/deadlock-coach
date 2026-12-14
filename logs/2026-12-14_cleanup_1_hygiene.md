@@ -165,3 +165,22 @@ Windows; `.gitattributes` normalises to LF); `build_hero_sheets.py` equals `onto
 hand-written 25-line header.
 
 Baseline after this group (`after3`): identical to `base`.
+
+## 4. Docs (commit "docs")
+
+- README.md rewritten: what the project is, the fresh-clone commands (each run in the scratch clone), what needs
+  Windows / 3440x1440 / requirements.txt, one line per folder as the tree now is, a line on the glyph templates.
+- AGENTS.md: owner sections kept as they were, with these edits the lead agent relayed: the "Where this is going"
+  bullet gains the sentence on handles / usernames / build titles; the graph / claim checker bullet now says they
+  were removed on 2026-12-14 and are in git history; the four 2026-12-14 bullets (gathering context, the lead agent
+  owns the codebase, the calculator stays small, no gap-list loop) and "Method over verdicts" added verbatim at the
+  end of the v1 section; the structured-claims design bullet says shelved, then removed. Rewritten to match the
+  repo: "Repo layout", "Setup" (plus the after-a-patch rebuild order, checked in section 3), "What exists and what
+  we measured" (old text moved to `logs/2026-12-12_day_one_measurements.md`), "Known gaps" and "Roadmap" merged
+  into "Open work" pointing at audit/. Left untouched although stale, because they are the owner's words: the
+  Vision line "checks the LLM's factual claims against the ontology before showing them" and the v1 bullet
+  "it stays in the repo as a tool for auditing our own pages".
+
+## Final baseline
+`final`: identical to `base` (14 buy requests also equal the frozen `data/buy_tests/` copies; 3 review dry-run
+requests; 3 facts pages; 91 tests OK; self-check 0 failures; structured rebuild identical to the tracked files).
