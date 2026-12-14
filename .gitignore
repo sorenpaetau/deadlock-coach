@@ -1,4 +1,20 @@
+# Local data: game dump, api assets, icons, match records, screenshots, sources (never committed)
 data/
 __pycache__/
 *.pyc
 .env
+.env.*
+# Editors, OS, virtual environments
+.DS_Store
+Thumbs.db
+.venv/
+venv/
+.vscode/
+.idea/
+# Claude Code: only the shared preview configuration is tracked
+.claude/*
+!.claude/launch.json
+# out/ holds two generated inputs every prompt uses; anything else a generator writes there stays local
+out/*
+!out/items.md
+!out/heroes/

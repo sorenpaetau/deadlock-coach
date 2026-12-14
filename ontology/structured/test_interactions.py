@@ -533,6 +533,7 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(uncovered, [])
 
     # Fix 8: an alternative output folder, and determinism.
+    @unittest.skipUnless(build.DATA.is_dir(), "local game dump required to rebuild")
     def test_build_out_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
             outs = [Path(tmp, "a"), Path(tmp, "b")]

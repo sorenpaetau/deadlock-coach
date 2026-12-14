@@ -14,6 +14,8 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATCH = os.path.join(ROOT, "data", "matches", "154070738.json")
 MATCH2 = os.path.join(ROOT, "data", "matches", "153174882.json")
+ASSETS = all(os.path.exists(os.path.join(ROOT, "data", "api_assets", f)) for f in ("items.json", "heroes.json"))
+needs_assets = unittest.skipUnless(ASSETS, "needs data/api_assets/: run python data_tools/fetch_api_assets.py")
 
 
 def facts(hero, match=MATCH):
@@ -27,6 +29,7 @@ def facts(hero, match=MATCH):
             return f.read()
 
 
+@needs_assets
 @unittest.skipUnless(os.path.exists(MATCH), "match 154070738 record not local (data/ is gitignored)")
 class MatchFactsTests(unittest.TestCase):
     @classmethod
@@ -140,6 +143,7 @@ class MatchFactsTests(unittest.TestCase):
         self.assertIn("## Lash: deaths in context", t)
 
 
+@needs_assets
 @unittest.skipUnless(os.path.exists(MATCH2), "match 153174882 record not local (data/ is gitignored)")
 class MatchFacts2Tests(unittest.TestCase):
     """Match 153174882: Rem's and Drifter's position tracks are longer than the match and drift (gap report test 2)."""

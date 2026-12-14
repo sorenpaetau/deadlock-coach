@@ -125,3 +125,43 @@ the reason, and the audit's ~250 count includes those and "was / no longer" line
 done: renaming `CalculatorRound6Tests` / `CalculatorRound7Tests` (a code change, not a comment).
 
 Baseline after this group (`after2`): identical to `base`.
+
+## 3. Fresh clone (commit "fresh-clone fixes")
+
+Method: `git archive HEAD | tar -x` into the scratchpad, then the changed files copied over; data added in stages
+(none; the game dump as a junction to the local clone; the api assets).
+
+Before: no data -> `test_coach_tools` 11 failures + 3 errors (FileNotFoundError english.json; `RecordCheckTests`
+setUpClass), `test_interactions` 1 error (`test_build_out_is_deterministic` runs build.py).
+Changes:
+- `eval/test_coach_tools.py`: `needs_game` / `needs_assets` skip decorators (messages say what to clone or run) on
+  ToolTests, CalculatorRound6/7Tests, SheetToolAgreementTests, ReviewRequestTests, the two loop tests that run real
+  tools; `RecordCheckTests` also skips without the three records. `eval/test_match_facts.py`: classes also skip
+  without the api assets. `test_interactions.py`: the determinism test skips without the dump.
+- The "324 record samples" string: one constant `RECORD_CHECK_SAMPLES` in `calc/deadlock_calc.py`, used by the
+  report line (output unchanged) and asserted by `RecordCheckTests` with a message saying what to update. The
+  unexplained-limit assertion now prints the count and the sample total. The limit itself (20) is unchanged. On
+  the three pinned records: unexplained 12 / 12 / 14 (SP / weapon / HP) of 324. With the fourth local record
+  (154141192) added: 22 / 12 / 22 of 468, over the limit for SP and HP; the test does not include that record.
+- `data_tools/fetch_api_assets.py` (new): GETs `https://api.deadlock-api.com/v1/assets/{items,heroes,modifiers}`
+  (the command in `logs/2026-12-12_mechanics.md` section 4), UA `deadlock-ontology-hobby/0.1`, one second apart,
+  skips existing files, refuses a non-list body, writes via a `.part` file. Run once into the scratch clone: 782 /
+  65 / 113 entries, all three byte-identical to the local copies fetched 2026-12-12; a second run skips.
+- `requirements.txt`: numpy, pillow, the seven winrt packages (Windows-only markers), from an AST import scan of
+  every tracked .py (only `live/` readers and `fetch_transcripts.py` import non-stdlib). Not pinned; installed
+  versions in comments. `pip install --dry-run --no-index -r requirements.txt`: all satisfied.
+- `.gitignore`: `.env.*`, `.DS_Store`, `Thumbs.db`, `.venv/`, `venv/`, `.vscode/`, `.idea/`, `.claude/*` except
+  `launch.json`, `out/*` except `items.md` and `heroes/`. `git check-ignore` confirms the kept files are not ignored.
+
+After: no data -> all four modules OK (26 + 1 + 4 + 12 skipped, every skip with its reason). With the dump ->
+all OK, self-check 0 failures; `test_coach_tools` 4 skipped (records). With dump + assets -> same (the match tests
+need the owner's records). README commands run in the scratch clone: calculator example, query interaction,
+`coach/tools.py --list`, `coach/review.py 154141192 --hero Venator --dry-run` (record fetched by review.py's own
+fetch, as before).
+
+Rebuild check for the docs: `build_corpus.py` output equals `out/` apart from CRLF (it writes in text mode on
+Windows; `.gitattributes` normalises to LF); `build_hero_sheets.py` equals `ontology/heroes/`;
+`build_effects_page.py` equals `effects.md`; `deadlock_calc.py --item-notes` equals `calc/MODEL_NOTES.md` below its
+hand-written 25-line header.
+
+Baseline after this group (`after3`): identical to `base`.

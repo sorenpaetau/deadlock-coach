@@ -19,6 +19,14 @@ if ROOT not in sys.path:
 from coach import loop as CL      # noqa: E402
 from coach import tools as CT     # noqa: E402
 
+# What a fresh clone lacks (data/ is gitignored); tests that need it skip with the reason instead of failing.
+GAME_DATA = os.path.join(ROOT, "data", "deadlock-data", "data")
+API_ASSETS = [os.path.join(ROOT, "data", "api_assets", f) for f in ("items.json", "heroes.json")]
+needs_game = unittest.skipUnless(os.path.isdir(GAME_DATA), "needs the game-file dump: clone deadlock-data into "
+                                 "data/deadlock-data (README, Setup)")
+needs_assets = unittest.skipUnless(all(os.path.exists(p) for p in API_ASSETS), "needs data/api_assets/: run "
+                                   "python data_tools/fetch_api_assets.py")
+
 
 def tool_use(id_, name, inp):
     return {"type": "tool_use", "id": id_, "name": name, "input": inp}
@@ -64,6 +72,7 @@ def breakpoints(body):
 
 
 class ToolLoopTests(unittest.TestCase):
+    @needs_game
     def test_two_real_tools_then_answer(self):
         fake = FakeModel([
             response([{"type": "thinking", "thinking": "", "signature": "sig-1"},
@@ -104,6 +113,7 @@ class ToolLoopTests(unittest.TestCase):
         self.assertLessEqual(breakpoints(second), 4)
         self.assertNotIn("_tail", json.dumps(second))
 
+    @needs_game
     def test_tool_error_goes_back_to_the_model(self):
         fake = FakeModel([
             response([tool_use("t1", "calculator", {"hero": "Celestee", "items": ["Extra Spirit"]}),
@@ -163,6 +173,7 @@ class ToolLoopTests(unittest.TestCase):
         self.assertEqual(CL.tool_loop(base_body(), fake, CT.run_tool)["status"], "refused")
 
 
+@needs_game
 class ToolTests(unittest.TestCase):
     def test_every_tool_labels_its_kind(self):
         cases = {
@@ -419,6 +430,7 @@ RECORDS = [os.path.join(ROOT, "data", "matches", f"{m}.json") for m in ("1531748
 @unittest.skipUnless(all(os.path.exists(p) for p in RECORDS)
                      and os.path.exists(os.path.join(ROOT, "data", "api_assets", "items.json")),
                      "match records not local (data/ is gitignored)")
+@needs_game
 class SheetToolAgreementTests(unittest.TestCase):
     """Hero sheets (ontology/heroes/*.md) and ability_numbers state the same base and per-tier numbers for every
     ability (2026-12-14: Radiant Daggers T1 read as 2 charges on the sheet, 3 in the tool; the files add +2 to 1)."""
@@ -463,6 +475,7 @@ class SheetToolAgreementTests(unittest.TestCase):
         self.assertEqual(bad, [])
 
 
+@needs_game
 class CalculatorRound6Tests(unittest.TestCase):
     """Match 3 (Venator, 2026-12-14): the calculator's low end, threshold items against the enemy's real hits,
     slots, weapon-scaled ability damage."""
@@ -546,6 +559,9 @@ class CalculatorRound6Tests(unittest.TestCase):
         self.assertIn("net of selling Titanic Magazine", sil)
 
 
+@needs_game
+@needs_assets
+@unittest.skipUnless(all(os.path.exists(p) for p in RECORDS), "match records not local (data/ is gitignored)")
 class RecordCheckTests(unittest.TestCase):
     """The calculator's stat panel against the three local match records (calc/record_check.py)."""
 
@@ -560,13 +576,16 @@ class RecordCheckTests(unittest.TestCase):
         cls.tab, cls.detail = RC.summarize(cls.D, cls.AS, cls.rows)
 
     def test_agreement_does_not_regress(self):
-        self.assertEqual(len(self.rows), 324)
+        self.assertEqual(len(self.rows), self.RC.C.RECORD_CHECK_SAMPLES,
+                         "the records changed: update RECORD_CHECK_SAMPLES in calc/deadlock_calc.py (it is printed "
+                         "in every calculator report)")
         exact = {lab: c["exact"] + c["within rounding"] for lab, c in self.tab.items()}
         self.assertGreaterEqual(exact["spirit power"], 255)
         self.assertGreaterEqual(exact["weapon damage %"], 195)
         self.assertGreaterEqual(exact["max health"], 260)
         for lab, c in self.tab.items():
-            self.assertLessEqual(c["unexplained"], 20, lab)
+            self.assertLessEqual(c["unexplained"], 20, f"{lab}: {c['unexplained']} unexplained of {len(self.rows)} "
+                                 f"samples (limit 20; list them with python calc/record_check.py)")
 
     def test_bebop_imbue_case(self):
         """Bebop, match 153174882: tech_power never includes Surge of Power's +28; at 20:00 the Spirit investment
@@ -582,6 +601,8 @@ class RecordCheckTests(unittest.TestCase):
 
 
 
+@needs_game
+@needs_assets
 @unittest.skipUnless(os.path.exists(MATCH), "match 153174882 record not local (data/ is gitignored)")
 class ReviewRequestTests(unittest.TestCase):
     def test_review_request_and_loop_offline(self):
@@ -617,6 +638,7 @@ def run(name, inp):
     return r["content"]
 
 
+@needs_game
 class CalculatorRound7Tests(unittest.TestCase):
     """Match 3 (Venator vs Seven, data/buy_tests/match3_round3/gaps.md, 2026-12-14): items valued for what
     they deny, silence vs channel, melee in the fight, upgrade families."""

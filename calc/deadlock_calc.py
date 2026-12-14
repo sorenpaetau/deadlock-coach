@@ -89,6 +89,9 @@ SPIRIT_PERCENT_APPLIES_TO = "total"
 # 218 / 176 / 215 interpolated (calc/record_check.py --set INVESTMENT_INTERPOLATE=True). The record also shows
 # the step from a fresh purchase arriving up to ~50 s after the item's own stats (see calc/README.md).
 INVESTMENT_INTERPOLATE = False
+# Player-samples in the three match records the stat panel is checked against (calc/record_check.py; the count is
+# asserted by eval.test_coach_tools.RecordCheckTests, so this line and the check cannot drift apart silently).
+RECORD_CHECK_SAMPLES = 324
 # An upgraded item counts its own full cost toward its category (what you paid in total). [inferred]
 
 # Ability upgrade with a Scale delta (e.g. {"Value": 0, "Scale": {"Value": 0.4}}): added to the base
@@ -1488,7 +1491,7 @@ def print_report(D, R, item_keys, souls, tiers):
     pn = R["panel"]
     print(f"  stat panel   spirit power {f(pn['spirit_power'])}   weapon damage +{f(pn['weapon_pct'], 0)}%   max health "
           f"{f(pn['max_health'], 0)}   (the game's own numbers at a quiet moment, as match records measure them: no "
-          f"conditional item effects, no imbues; checked against 324 record samples, calc/record_check.py)")
+          f"conditional item effects, no imbues; checked against {RECORD_CHECK_SAMPLES} record samples, calc/record_check.py)")
     print("  (conditional item effects are averaged over a fight and included below; each one is listed under "
           "ITEM EFFECTS with its assumptions)" if R["effects"] else "")
     pel = f" x {R['pellets']} pellets" if R["pellets"] > 1 else ""

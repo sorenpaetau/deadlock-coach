@@ -1,0 +1,15 @@
+# Only the screen reader (live/read_*.py, live/ocr_win.py, live/score_abilities.py) needs packages.
+# Everything else (calc/, coach/, hub/, ontology/, data_tools/ apart from fetch_transcripts.py) is standard library.
+# Versions in the comments are the ones this was last run with (Python 3.13, Windows 11).
+numpy            # 2.5.5
+pillow           # 13.0.0
+# Windows' built-in OCR from Python (live/ocr_win.py); Windows only.
+winrt-runtime; sys_platform == "win32"                       # 4.2.1
+winrt-Windows.Foundation; sys_platform == "win32"            # 10.0.28000.3231
+winrt-Windows.Foundation.Collections; sys_platform == "win32"
+winrt-Windows.Globalization; sys_platform == "win32"
+winrt-Windows.Graphics.Imaging; sys_platform == "win32"
+winrt-Windows.Media.Ocr; sys_platform == "win32"
+winrt-Windows.Storage.Streams; sys_platform == "win32"
+# Not needed to run anything: data_tools/fetch_transcripts.py (how the playbook's video sources were gathered) also
+# imports youtube-transcript-api (1.2.6).
