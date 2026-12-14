@@ -480,14 +480,38 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     if unread:
         cannot.append(f"{len(unread)} own item cell(s) not read on this frame")
     out.append("This read cannot show: " + '; '.join(cannot) + '.')
-    out.append("Tool arguments for this moment: budget: " + (f"{souls}" if souls is not None else "null")
-               + " (souls in hand) and owned_items: [" + ', '.join(f'"{x}"' for x in inv + [
-                   t['item'] for c in s.get('categories') or [] for t in c['tiles']
-                   if t.get('owned_mark') and t['item'] not in owned and t['item'] not in held_comps])
-               + "] for `what_answers` and `lookup` (affordable answers first, with the price to pay given what is owned);"
-               + (f" level: {calc_lv} for the calculator (from the HUD, see Level above; better than deriving it from "
-                  f"the scoreboard's rounded souls); the tools do not check slots: see the Slots line" if calc_lv is not None else "")
-               + "; the calculator's `brief: true` gives one line per candidate.")
+    # tool arguments: what the tools accept and this block already knows (round 5)
+    owned_all = inv + [t['item'] for c in s.get('categories') or [] for t in c['tiles']
+                       if t.get('owned_mark') and t['item'] not in owned and t['item'] not in held_comps]
+    S = BMM.B(st)['slots']
+    free = (BMM.BASE_SLOTS + BMM.FLEX_SLOTS - S['locked'] - len(inv) - len(unread)) \
+        if S.get('locked') is not None and ncells else None
+    q = lambda xs: '[' + ', '.join(f'"{x}"' for x in xs) + ']'
+    args = [f"budget: {souls if souls is not None else 'null'} (souls in hand)",
+            f"owned_items / items: {q(owned_all)} (what_answers and lookup price upgrades from these; the calculator "
+            f"adds candidates to them)"]
+    if calc_lv is not None:
+        args.append(f"level: {calc_lv} (calculator; HUD + 1, see Level)")
+    if free is not None:
+        args.append(f"free_slots: {max(free, 0)} (calculator: with 0, new-item rows say something must be sold)")
+        if free <= 0:
+            comps_owned = {c for x in inv for c in I.comps(x)}
+            cand = sorted((x for x in inv if I.tier(x) in (1, 2) and x not in comps_owned),
+                          key=lambda x: (I.cost(x) or 0, x))
+            if cand:
+                args.append(f"sell: one of {q(cand)} (T1/T2 items you own, cheapest first; the calculator shows rows "
+                            f"net of selling it, half its price back)")
+    et = []
+    for h in enemies:
+        e = (BMM.B(st)['board'].get(h) or {})
+        tt = e.get('tiers')
+        if tt and all(isinstance(x, int) for x in tt):
+            et.append(f"{h} [{', '.join(map(str, tt))}] ({mmss(e.get('t'))})")
+    if et:
+        args.append("target_tiers per enemy (calculator with target_hero; threshold items valued on that enemy's "
+                    "hits; board bars, 0 also = locked): " + '; '.join(et))
+    out.append("Tool arguments for this moment: " + '; '.join(args) + ". The calculator's `brief: true` gives one "
+               "line per candidate.")
     return '\n'.join(out), snap, inv
 
 

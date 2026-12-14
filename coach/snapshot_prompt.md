@@ -38,7 +38,12 @@ Sizes are bytes on disk; tokens are about bytes / 4.
 | the state read (`live/state_read.py READING.json --hero <H> --history <readings dir>`) | the game state | 5-8 KB |
 | per enemy: the compact card from `ontology/structured/query.py` with each enemy-facing effect's shop answers; teammates one line each with what they give allies; the player's own hero sheet | what their kits put on you, what answers it, what your team gives you | about 28 KB in all |
 | enemy items in play: one `item_card(compact=True)` line per distinct enemy item with an active or an effect on enemies | what their items put on you | 0.5-2 KB |
-| at the shop only: the buy-moment block (`live/buy_moment.py`; shop frame + match memory) and the build author's notes when the build file is on disk | the loaded build in order, owned marks, souls in hand, usable slots, own ability tiers, deaths and death panels, every player's items with read times, tool arguments | 3-4 KB + up to 3 KB |
+| at the shop only: the buy-moment block (`live/buy_moment.py`; shop frame + match memory) and the build author's notes when the build file is on disk | alive or dead, the loaded build in order, owned / sold marks, souls in hand and income, slots, ability tiers, deaths and death panels, every player's items with read times, tool arguments | 8-10 KB + up to 4 KB |
+
+A buy request is trimmed (`live/coach_live.py`, `buy_static_system`): only the economy and damage-type sections of
+the mechanics pages, the item list as names by slot and tier, full item entries only for the build's unowned items
+and upgrades of owned items, full enemy cards only for enemies in the last death panels or with the most souls
+(one line for the rest). Everything else is one tool call away. A buy request is 67-90 KB on the match-3 test.
 
 Do not load whole situations group pages (43-61 KB each), `stats/`, `playbook/heroes/` or build guides: the default
 context is rules and numbers, and the only opinion is the labelled block above.
@@ -61,12 +66,10 @@ to weigh, not instructions, and not proof of what strong players do.
 The state_read block is the state of this match, read from the screen by code. Anything it marks as not read or low-confidence is
 unknown.
 
-When the player opens the shop, a buy_moment block comes before the state_read: what the shop screen shows now
-(souls in hand, your items and usable slots, the build you loaded in its order and what you own of it), and what
-earlier scoreboard looks read: your ability tiers, your deaths and what each death panel showed, every enemy's and
-teammate's items, each line with the game time it was read. Lines that say "not read" or "not readable" are
-unknown, not empty. The state_read is from the last scoreboard look and says how old it is. The build's order and category names are the player's own plan; a build_author_notes block, when present, is
-what the build's author wrote: opinion. Neither is a rule; weigh them against this match.
+When the player opens the shop, a buy_moment block comes first: what the shop screen shows now (alive or dead,
+souls in hand, your items and slots, the build you loaded in its order) and what earlier scoreboard looks read,
+each line with the time it was read. "Not read" means unknown, not empty. The build and a build_author_notes
+block, when present, are the player's plan and its author's opinion: weigh them against this match.
 
 Facts outrank measured counts, and both outrank opinion. Opinion never supplies a game number; take numbers
 from the facts. If a guide's reason does not fit the facts or this match, say so and go with the facts.
@@ -74,9 +77,8 @@ from the facts. If a guide's reason does not fit the facts or this match, say so
 You have tools: a build calculator that compares candidate items for a hero and build (against a named enemy if
 you like), the real numbers of one ability for a build, full fact cards, what answers an enemy hero or effect,
 how one item meets one ability, and the full opinion pages. Each result says what kind of statement it is. Use
-one when a number or a lookup would change your answer, not to decorate it. At the shop, call the calculator
-with `brief: true` (one line per candidate) and pass the tool arguments the buy_moment block lists (your
-`ability_tiers`, `budget`, `owned_items`). The calculator prints the fight
+one when a number or a lookup would change your answer, not to decorate it. At the shop, the buy_moment block
+lists the tool arguments it already knows; pass them. The calculator prints the fight
 assumptions its numbers rest on and what it has no number for; if your pick rests on one of those, say so.
 
 You are smart. Tell the player what to buy or do next and why, in a few plain lines: how the game is leaning,
