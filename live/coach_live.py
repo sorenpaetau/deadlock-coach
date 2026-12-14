@@ -659,7 +659,10 @@ class Coach:
         import read_scoreboard as SB
         import read_digits as DG
         import state_read as SR
-        self.RF, self.SR = RF, SR
+        import match_state as MS           # per-match memory: roster, match id, last good values (on disk)
+        self.RF, self.SR, self.MS = RF, SR, MS
+        self.state_path = os.path.join(self.readings_dir, "match_state.json")
+        self.components = MS.components_from_assets(os.path.join(os.path.dirname(os.path.abspath(a.icons)), "api_assets"))
         self.icons = os.path.abspath(a.icons)
         self.items, self.heroes = SB.load_refs(self.icons)
         SB.prep_ref_features(self.items)
@@ -711,8 +714,18 @@ class Coach:
             print(f"{name}: skipped ({rec.get('kind')}, clock {clock or 'not read'}) in {T['read_s']} s", flush=True)
             return
         rpath = os.path.join(self.readings_dir, name[:-4] + ".json")
+        # fold into the per-match memory (survives restarts): settled heroes, match id, values carried from earlier
+        # frames where this one could not see them (each marked with the clock it was read at)
+        try:
+            st, rec = self.MS.update(self.MS.load(self.state_path), rec, self.components)
+            if st is not None:
+                self.MS.save(self.state_path, st)
+            for fl in (rec.get("memory") or {}).get("flags") or []:
+                print(f"{name}: memory: {fl}", flush=True)
+        except Exception as e:                          # the memory must never stop the coach
+            print(f"{name}: match memory skipped: {type(e).__name__}: {e}", flush=True)
         write_json_atomic(rpath, rec)
-        mid = self.resolve_match((rec.get("match_id") or {}).get("value"))
+        mid = self.resolve_match((rec.get("match_id") or {}).get("carried") or (rec.get("match_id") or {}).get("value"))
         base.update(clock=clock, match_id=mid)
         # 2. state read
         t1 = time.perf_counter()

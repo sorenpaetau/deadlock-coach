@@ -371,3 +371,21 @@ details in `data/reviews/153174882_screen_vs_record.md`, gitignored).
   period a panel covers is not fixed (one panel reached back more than 2 minutes).
 - **Heroes:** name text 297/300 (the 3 misses were covered names), portraits alone 241/300.
 - **Clock:** 24/25 right; the wrong one is caught by capture time.
+
+## Reader fixes and per-match memory (2026-12-13)
+Details and every measurement: `logs/2026-12-13_reader_fixes.md`. Scorer: `live/score_reader.py RECORD READINGS
+--hero H [--memory]` (items, K/D/A, hero, match id, souls per frame against the record).
+- **K/D/A** `read_kda.py`: kills are bold, deaths/assists thin and dimmer; separate prototypes per weight
+  (`glyphs_kda/`), segmentation that keeps thin strokes together. Unread only when a banner or a dark world object
+  covers the row.
+- **Hero names** `read_names.py`: exact match only (raw and ink OCR passes), then word templates
+  (`glyphs_names/`, 18 heroes so far) for names OCR returns nothing for. The portrait is a guess, never settled.
+- **Match id**: four preprocessings, two must agree; misreads are stable per frame, so the memory settles the id
+  only when two frames agree.
+- **Active items** are drawn round with an ACTIVE pill: compared inside a disc above the pill.
+- **Covered cells**: long straight horizontal edges (tooltip, death panel) over a column set `items.incomplete`
+  and `overlay_y`; `list_end` says whether the panel's bottom was seen right after the last read row.
+- **Dead columns**: `dimmed` (grey portrait + red respawn number), no false positives on both matches.
+- **Memory** `match_state.py`: state file beside the readings (coach: `<readings>/match_state.json`). Settles the
+  roster and match id, carries items/K/D/A/souls from the last good read when this frame cannot see them, marked
+  with the clock they were read at. `state_read.py` uses carried values and flags each one.

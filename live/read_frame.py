@@ -27,6 +27,8 @@ from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import read_scoreboard as SB          # noqa: E402
 import read_digits as DG             # noqa: E402
+import read_kda as KDA               # noqa: E402
+import read_names as NM              # noqa: E402
 import ocr_win as OCR                # noqa: E402
 
 REF_CX = 1720.0
@@ -74,6 +76,29 @@ def ocr_try(c, parse):
 def num(txt):
     t = re.sub(r'[^0-9]', '', txt or '')
     return int(t) if t else None
+
+
+# ---------------------------------------------------------------- match id
+def read_match_id(img):
+    """'MATCH: 154070738', small light text with a drop shadow over the game world, bottom right. Windows OCR
+    misreads it in a stable way on some backgrounds (153174882 -> 133174332 by four preprocessings of the same
+    frame), so one frame never settles the id: four preprocessings are read, the value is the string at least
+    two of them give (9+ digits), and match_state.py settles the id only when two frames agree."""
+    from PIL import ImageOps
+    c = crop(img, (3200, 1395, 3440, 1420))
+    g = ImageOps.autocontrast(c.convert('L'))
+    outs = OCR.ocr_many([c, g, ImageOps.invert(g)], scale=3) + [OCR.ocr(c, scale=4)]
+    vals = []
+    for t in outs:
+        t = t.replace(' ', '')
+        m = re.search(r'(\d{6,})', t)
+        vals.append(m.group(1) if m else None)
+    from collections import Counter
+    cnt = Counter(v for v in vals if v and len(v) >= 9)
+    top = cnt.most_common(2)
+    value = top[0][0] if top and top[0][1] >= 2 and (len(top) == 1 or top[1][1] < top[0][1]) else None
+    return {'value': value, 'raw': ' | '.join(o for o in outs if o), 'reads': vals, 'agree': top[0][1] if top else 0,
+            'method': 'program:ocr (4 preprocessings, 2 must agree)'}
 
 
 # ---------------------------------------------------------------- frame kind
@@ -265,27 +290,48 @@ def read_scoreboard_text(img, dy, layout, hero_names, T):
         if kl is not None and kr is not None:
             v, raw = [kl, kr], f'{r1} / {r2}'
     out['kills'] = {'value': v, 'raw': raw, 'method': 'program:ocr'}
-    # per player: names
+    # per player: names. Player name, hero-name strip, and the hero-name strip as dark-on-white ink
     jobs, keys = [], []
     for team in ('left', 'right'):
         for p in range(SB.LAYOUTS[layout]['players']):
             x = DG.player_x(team, p, img.width, img.height) / s
             jobs.append(crop(img, (x - 24, 164 + dy, x + 102, 189 + dy), s)); keys.append((team, p, 'name'))
-            jobs.append(crop(img, (x - 24, 189 + dy, x + 102, 212 + dy), s)); keys.append((team, p, 'hero'))
+            hc = crop(img, (x - 24, 189 + dy, x + 102, 212 + dy), s)
+            jobs.append(hc); keys.append((team, p, 'hero'))
+            jobs.append(NM.ink_image(hc)); keys.append((team, p, 'hero_ink'))
     res = OCR.ocr_many(jobs, scale=3)
     players = {}
     for (team, p, f), txt in zip(keys, res):
         players.setdefault((team, p), {})[f] = txt
+    NT = NM.load_templates()
     for (team, p), d in players.items():
-        hero, sc = fuzzy(d.get('hero', ''), hero_names, 0.6)
-        d['hero_ocr'] = {'value': hero, 'raw': d.pop('hero', ''), 'ratio': sc, 'method': 'program:ocr'}
+        raw, raw_ink = d.pop('hero', ''), d.pop('hero_ink', '')
+        e1, e2 = NM.exact(raw, hero_names), NM.exact(raw_ink, hero_names)
+        hero, how, tsc = None, None, None
+        if e1 and e2 and e1 != e2:
+            how = 'conflict'                     # the two OCR passes name different heroes: unread
+        elif e1 or e2:
+            hero, how = e1 or e2, 'exact text'
+        elif NT and s == 1.0:
+            x = DG.player_x(team, p, img.width, img.height)
+            th, tsc, tmg = NM.match_template(NM.strip(img, x, dy), NT)
+            if th:
+                hero, how = th, 'name template'
+            tsc = {'score': tsc, 'margin': tmg}
+        d['hero_ocr'] = {'value': hero, 'raw': raw, 'raw_ink': raw_ink, 'how': how, 'template': tsc,
+                         'method': 'program:ocr' if how == 'exact text' else 'program:name-template'}
         d['name'] = {'value': d.get('name') or None, 'method': 'program:ocr'}
-        for f in ('souls', 'kda', 'hp'):
+        for f in ('souls', 'hp'):
             txt, score = DG.read_field(img, team, p, f, dy, T)
             val = DG.parse(f, txt)
             if score is None or score < 0.5:
                 val = None
             d[f] = {'value': val, 'raw': txt, 'score': score, 'method': 'program:glyphs'}
+        if s == 1.0:
+            d['kda'] = KDA.read_kda(img, team, p, dy)
+        else:
+            d['kda'] = {'value': None, 'raw': '', 'score': None, 'method': 'program:glyphs(kda v2)',
+                        'problem': 'not 3440x1440'}
     out['players'] = players
     return out
 
@@ -370,9 +416,7 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
         rec['warnings'] = [f'{img.width}x{img.height}: not read (fixed positions assume 3440 wide)']
         return rec
     mid = OCR.ocr(crop(img, (1450, 770, 1990, 860)), scale=2)
-    match_id = OCR.ocr(crop(img, (3200, 1395, 3440, 1420)), scale=3)
-    mm = re.search(r'(\d{6,})', match_id.replace(' ', ''))
-    rec['match_id'] = {'value': mm.group(1) if mm else None, 'raw': match_id, 'method': 'program:ocr'}
+    rec['match_id'] = read_match_id(img)
     if name.startswith('shop_'):
         if is_shop(a):
             rec['kind'] = 'shop'
@@ -393,17 +437,29 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
         players = []
         for p in sb['players']:
             d = txt['players'][(p['team'], p['index'])]
-            hero = d['hero_ocr']['value'] or p['hero']
-            hero_method = 'program:ocr(hero name text)' if d['hero_ocr']['value'] else 'program:icon(portrait)'
+            ho = d['hero_ocr']
+            hero = ho['value'] or p['hero']
+            if ho['how'] == 'exact text':
+                hero_method = 'program:ocr(hero name text)'
+            elif ho['how'] == 'name template':
+                hero_method = 'program:ocr(hero name template)'     # prefix kept: state_read trusts program:ocr*
+            else:
+                hero_method = 'program:icon(portrait)'
             its = [c for c in p['items'] if c['state'] in ('item', 'hidden')]
+            col = p.get('column') or {}
             players.append({
                 'team': p['team'], 'index': p['index'],
-                'hero': {'value': hero, 'method': hero_method, 'portrait_guess': p['hero'],
-                         'portrait_score': p['hero_score']},
+                'hero': {'value': hero, 'method': hero_method, 'how': ho['how'] or 'portrait guess',
+                         'raw': ho['raw'], 'raw_ink': ho['raw_ink'], 'template': ho['template'],
+                         'portrait_guess': p['hero'], 'portrait_score': p['hero_score']},
                 'name': d['name'], 'souls': d['souls'], 'kda': d['kda'], 'max_health': d['hp'],
                 'items': {'value': [c.get('item') if c['state'] == 'item' else '?hidden' for c in its],
                           'low_confidence': [c.get('item') for c in its if c.get('low_confidence')],
+                          'list_end': col.get('list_end'), 'covered_cells': col.get('covered_cells', 0),
+                          'panel_rows': col.get('panel_rows'),
+                          'incomplete': col.get('incomplete'), 'overlay_y': col.get('overlay_y'),
                           'method': 'program:icon'},
+                'dimmed': col.get('dimmed'),
             })
         rec['players'] = players
         rec['warnings'] = []

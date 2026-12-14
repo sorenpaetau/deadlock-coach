@@ -392,17 +392,42 @@ def gap_of(d, D, mine, theirs):
     return ts, a, sa, b, sb
 
 
+def apply_memory(players, flags):
+    """Values the per-match memory (live/match_state.py) carried into this reading. A carried value was read in an
+    earlier frame of the same match and is used only where this frame could not read it; every use is flagged
+    with the clock it was read at, so nothing carried passes as read now."""
+    for p in players:
+        h = p.get('_hero') or (p.get('hero') or {}).get('value')
+        for f in ('souls', 'kda'):
+            q = p.get(f) or {}
+            if q.get('suspect'):
+                flags.append(f'{h}: {f} read {q.get("frame_value")} set aside: {q["suspect"]}')
+            if q.get('value') is None and q.get('carried') is not None:
+                q['value'] = q['carried']
+                q['carried_note'] = f'carried from {q.get("carried_clock")}'
+                flags.append(f'{h}: {f} not read in this frame; {q["carried"]} carried from {q.get("carried_clock")}')
+        it = p.get('items') or {}
+        car = it.get('carried') or []
+        if car:
+            it['value'] = list(it.get('value') or []) + [c['item'] for c in car]
+            flags.append(f'{h}: {len(car)} item(s) not visible now, carried from earlier frames: '
+                         + ', '.join(f'{c["item"]} ({c.get("carried_clock")})' for c in car))
+        elif it.get('incomplete'):
+            flags.append(f'{h}: something is drawn over this item list (tooltip or panel); items below it may be missing')
+
+
 def resolve_heroes(d, pv, flags):
     """Hero per column: OCR'd name text; else the OCR'd name in the same column of the previous reading; else
     the portrait guess marked with '?'. Adds a flag for every non-OCR case."""
     prevmap = {}
     if pv:
         for q in pv['players']:
-            if q['hero']['method'].startswith('program:ocr'):
+            if q['hero']['method'].startswith(('program:ocr', 'memory')):
                 prevmap[(q['team'], q['index'])] = q['hero']['value']
     for p in d['players']:
         h = p['hero']
-        if h['method'].startswith('program:ocr'):
+        if h['method'].startswith(('program:ocr', 'memory')):
+            # memory(settled roster): the slot was settled by an exact name read earlier in this match
             p['_hero'] = h['value']
             continue
         ph = prevmap.get((p['team'], p['index']))
@@ -632,6 +657,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
         dups = sorted({n for n in names if names.count(n) > 1})
         if dups:
             F.append(f'{side} team shows {", ".join(dups)} in two columns (a name or portrait is misread)')
+    apply_memory(players, F)
     # visible item value far below the player's souls: cells covered (tooltip, banner) or not read. Over the 25
     # real Tab readings of the test match, the lowest share with an uncovered board was 0.55; a covered board
     # (tab_124439_028) gave 0.11-0.25.

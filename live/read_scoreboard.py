@@ -77,6 +77,7 @@ def load_refs(icons_dir):
                           'img': np.asarray(im).astype(np.float32)})
         elif r['kind'] == 'hero' and r['variant'] == 'card':
             heroes.append({'name': r['name'], 'file': os.path.join(icons_dir, r['file'])})
+    load_active_flags(icons_dir, items)
     return items, heroes
 
 
@@ -93,6 +94,21 @@ def cell_mask():
 MASK = cell_mask()
 
 
+def round_mask(r=16.0):
+    """Active items are drawn ROUND on the scoreboard: the art sits in a disc with dark corners, and an
+    "ACTIVE" pill covers the bottom from about row 26 of 36 (seen on Guardian Ward, Cold Front, Grit, Healing
+    Rite crops of both matches). The square mask cut the pill only from row 28, so two rows of dark pill and the
+    dark corners entered the comparison: pale active icons scored 0.54-0.62 against their own reference
+    (Guardian Ward 0.55, Cold Front 0.58) and came out low-confidence every frame. Active references are compared
+    inside the disc and above the pill; on the same crops the scores become 0.89-0.97 with the same top match."""
+    y, x = np.mgrid[0:CELL, 0:CELL]
+    c = (CELL - 1) / 2.0
+    return MASK & (np.hypot(x - c, y - c) <= r) & (y <= 0.72 * CELL)
+
+
+MASK_ROUND = round_mask()
+
+
 def grad(a):
     g = a.mean(axis=-1)
     gx = np.zeros_like(g); gy = np.zeros_like(g)
@@ -106,10 +122,22 @@ def zn(v):
     return v / (np.linalg.norm(v) + 1e-6)
 
 
+def load_active_flags(icons_dir, items):
+    """is_active_item from data/api_assets/items.json (beside data/icons); absent file = all passive."""
+    p = os.path.join(os.path.dirname(os.path.abspath(icons_dir)), 'api_assets', 'items.json')
+    if not os.path.exists(p):
+        return False
+    act = {str(i['id']): bool(i.get('is_active_item')) for i in json.load(open(p, encoding='utf-8'))}
+    for it in items:
+        it['active'] = act.get(str(it['id']), False)
+    return True
+
+
 def prep_ref_features(items):
     for it in items:
-        it['f_rgb'] = zn(it['img'][MASK].ravel())
-        it['f_grad'] = zn(grad(it['img'])[MASK].ravel())
+        m = MASK_ROUND if it.get('active') else MASK
+        it['f_rgb'] = zn(it['img'][m].ravel())
+        it['f_grad'] = zn(grad(it['img'])[m].ravel())
 
 
 def hue_deg(rgb):
@@ -166,6 +194,9 @@ for _i, _row in enumerate(_Q):
 Q_RING = np.zeros((CELL, CELL), bool)          # the area around the glyph, which should be dark/flat
 Q_RING[6:28, 10:26] = True
 Q_RING &= ~Q_MASK
+Q_MASK_DIL = Q_MASK.copy()
+for _d in (-2, -1, 1, 2):
+    Q_MASK_DIL |= np.roll(Q_MASK, _d, 0) | np.roll(Q_MASK, _d, 1)
 
 
 def is_hidden(cell):
@@ -195,7 +226,13 @@ def classify_cell(cell):
         return 'empty', enhanced
     # '?' tiles: dark (black, or blue when enhanced) with a white glyph
     if is_hidden(cell) > 70 and inner.mean() < 110:
-        return 'hidden', enhanced
+        # a real '?' has its bright pixels on the glyph only. In tab_204701_060 a white HUD bar across the bottom of a
+        # cell passed the glyph test (the only '?' in both normal matches, and it was wrong).
+        wm = cell.min(axis=-1) > 200
+        outside = wm[~Q_MASK_DIL].mean()
+        if outside < 0.04:
+            return 'hidden', enhanced
+        return 'item', enhanced
     return 'item', enhanced
 
 
@@ -205,17 +242,25 @@ FORCE_LAYOUT = None
 
 def match_item(big, items, slot):
     """big: (CELL+2)x(CELL+2) crop; try the 9 one-pixel shifts (a 1 px misalignment costs ~0.25 score)."""
-    if 'rgb' not in REF_MATS:
-        REF_MATS['rgb'] = np.stack([it['f_rgb'] for it in items])
-        REF_MATS['grad'] = np.stack([it['f_grad'] for it in items])
+    key = id(items)
+    if REF_MATS.get('key') != key:
+        REF_MATS.clear(); REF_MATS['key'] = key
+        for kind, m in (('sq', MASK), ('round', MASK_ROUND)):
+            idx = [i for i, it in enumerate(items) if bool(it.get('active')) == (kind == 'round')]
+            REF_MATS[kind] = (np.array(idx, int), m,
+                              np.stack([items[i]['f_rgb'] for i in idx]) if idx else None,
+                              np.stack([items[i]['f_grad'] for i in idx]) if idx else None)
     best = np.full(len(items), -9.0)
     for oy in range(3):
         for ox in range(3):
             c = big[oy:oy + CELL, ox:ox + CELL]
-            f_rgb = zn(c[MASK].ravel())
-            f_grad = zn(grad(c)[MASK].ravel())
-            sc = 0.5 * (REF_MATS['rgb'] @ f_rgb) + 0.5 * (REF_MATS['grad'] @ f_grad)
-            best = np.maximum(best, sc)
+            gc = grad(c)
+            for kind in ('sq', 'round'):
+                idx, m, R_rgb, R_grad = REF_MATS[kind]
+                if R_rgb is None:
+                    continue
+                sc = 0.5 * (R_rgb @ zn(c[m].ravel())) + 0.5 * (R_grad @ zn(gc[m].ravel()))
+                best[idx] = np.maximum(best[idx], sc)
     scores = [(float(best[i]), it) for i, it in enumerate(items)]
     scores.sort(key=lambda t: -t[0])
     if slot:
@@ -225,12 +270,34 @@ def match_item(big, items, slot):
     return scores
 
 
+def header_shift(img, s=1.0, ox=REF_CX):
+    """The 6v6 header's solid blue team-souls box (x 1605-1635) has its top edge at y 60 or y 71 on every
+    in-game frame of both test matches (76 frames): the whole board sits either at its base position or 11 px
+    lower (dead / spectating). Returns 0, 11 or None (no box: Street Brawl, covered header)."""
+    if s != 1.0:
+        return None
+    x0, x1 = int(ox + (1605 - REF_CX)), int(ox + (1635 - REF_CX))
+    col = img[30:140, x0:x1]
+    blue = ((col[..., 2] > 170) & (col[..., 0] < 150)).mean(1)
+    ys = np.where(blue > 0.8)[0]
+    if not len(ys):
+        return None
+    top = int(ys.min()) + 30
+    for base in (0, 11):
+        if top == 60 + base:
+            return base
+    return None
+
+
 def find_dy(img, s, ox):
     """Vertical offset of the board (it shifts ~11 px in some states). Pick dy that maximises edge strength
-    along the top edges of all item cells."""
+    along the top edges of all item cells. When the header box gives the board state (0 or 11), the search is
+    limited to that state -1..+2: with few items on the board (first minutes) the free search picked dy 5 or 7,
+    between the two states, which shifted every text crop and item cell (match 154070738, 0:18 and 0:22)."""
     g = img.mean(axis=-1)
     best = (-1, 0)
-    for dy in range(-6, 21):
+    hs = header_shift(img, s, ox)
+    for dy in (range(hs - 1, hs + 3) if hs is not None else range(-6, 21)):
         tot = 0.0
         for team in TEAM_X0:
             for p in range(PLAYERS_PER_TEAM):
@@ -279,6 +346,88 @@ def match_hero(img, s, ox, x_cell, heroes, cache, dy=0):
         out.append((best, h['name']))
     out.sort(reverse=True)
     return out
+
+
+PANEL_PHASE = 4        # panel bottom = ROW0_Y + dy + 46 * rows + 4 (measured on both test matches, +-2 px)
+
+
+def panel_end(g, x, dy):
+    """Where the column's frosted panel ends, as an offset from the first item row (or None).
+    The panel behind a player's items is a blurred copy of the game world: down its margins (left of the first
+    icon column, between the two icon columns, right of the second) the brightness changes by a few units per
+    row. Where the panel stops, the sharp world (or a tooltip's edge) starts. The first row where two of the
+    three margin strips jump by > 8 is the end. When the world below is as smooth as the panel, the end is not
+    found at the right place (a later break or none)."""
+    x = int(round(x))
+    strips = [g[:, x - 12:x - 4].mean(1), g[:, x + 37:x + 45].mean(1), g[:, x + 84:x + 92].mean(1)]
+    top = int(ROW0_Y + dy)
+    for y in range(top + 20, min(g.shape[0] - 3, top + 46 * 8 + 30)):
+        n = sum(1 for st in strips if abs(st[y + 1:y + 3].mean() - st[y - 2:y].mean()) > 8)
+        if n >= 2:
+            return y - top
+    return None
+
+
+def _runs(row, minlen):
+    d = np.diff(np.concatenate(([0], row.astype(np.int8), [0])))
+    st, en = np.where(d == 1)[0], np.where(d == -1)[0]
+    return [(a, b) for a, b in zip(st, en) if b - a >= minlen]
+
+
+def overlay_edges(g, dy, x0=850, x1=3000, y1=1150):
+    """Straight horizontal edges at least 280 px long below the first item row: the top, bottom or inner rules of
+    a tooltip or the death panel. The board's own panels are 108 px wide with gaps between them and their insides
+    are blurred, so no edge of the board itself runs this long; the bottom-centre HUD bar (x 1500-1800) is
+    excluded by position. On the two test matches this flagged 26 of the 27 columns that had items hidden, and
+    29 of 813 columns that were in fact complete."""
+    y0 = int(ROW0_Y + dy)
+    r = g[y0:y1, x0:x1]
+    dv = r[3:] - r[:-3]
+    out = []
+    for sign in (1, -1):
+        m = sign * dv > 10
+        for y in range(m.shape[0]):
+            for a, b in _runs(m[y], 280):
+                if not (1500 <= a + x0 <= 1530 and 1780 <= b + x0 <= 1800):
+                    out.append((y + y0 + 1, int(a + x0), int(b + x0)))
+    return out
+
+
+def column_status(cells, e):
+    """List end for one column: 'seen' (the panel ends right after the last read row), 'covered' (the panel
+    goes on for more rows than were read: the cells in between are covered), or 'not_seen' (no panel end at a
+    row boundary: a tooltip edge, or a smooth world below the panel). Changes the state of covered cells."""
+    n = sum(1 for c in cells if c['state'] in ('item', 'hidden'))
+    rows_read = (n + 1) // 2
+    k = None
+    if e is not None:
+        kk = int(round((e - PANEL_PHASE) / CELL_DY))
+        if abs(e - (PANEL_PHASE + CELL_DY * kk)) <= 3 and 0 <= kk <= GRID_ROWS:
+            k = kk
+    st = {'panel_end_offset': e, 'panel_rows': k, 'items_read': n, 'covered_cells': 0}
+    if k is not None and k == rows_read:
+        st['list_end'] = 'seen'
+    elif k is not None and k > rows_read:
+        st['list_end'] = 'covered'
+        for i, c in enumerate(cells):
+            if i >= n and i < 2 * k:
+                c['state'] = 'covered' if i < 2 * k - 1 else 'covered_or_empty'
+                st['covered_cells'] += 1 if i < 2 * k - 1 else 0
+    else:
+        st['list_end'] = 'not_seen'
+    return st
+
+
+def dimmed(img, x, dy):
+    """A dead player's column: the portrait is drawn grey with a red respawn number over it. Median saturation
+    of the portrait's non-red pixels <= 0.08 and >= 80 strongly red pixels. (Grey heroes such as Victor and
+    Graves read 0.13-0.16 alive.)"""
+    reg = img[int(25 + dy):int(95 + dy), int(x + 5):int(x + 75)]
+    mx, mn = reg.max(-1), reg.min(-1)
+    red = (reg[..., 0] > 170) & (reg[..., 1] < 90) & (reg[..., 2] < 90)
+    sat = ((mx - mn) / (mx + 1))[~red & (mx > 40)]
+    s = float(np.median(sat)) if len(sat) else 1.0
+    return bool(s <= 0.08 and red.sum() >= 80), round(s, 3), int(red.sum())
 
 
 def read(path, items, heroes, hero_cache, debug=None):
@@ -346,6 +495,19 @@ def read(path, items, heroes, hero_cache, debug=None):
                   'hero_margin': round(hero_scores[0][0] - hero_scores[1][0], 3) if len(hero_scores) > 1 else None,
                   'items': cells}
             pl['hero_low_confidence'] = bool(pl['hero_margin'] is not None and pl['hero_margin'] < 0.1)
+            if layout == 'normal' and s == 1.0:
+                if 'g' not in locals():
+                    g = img.mean(axis=-1)
+                    edges = overlay_edges(g, dy)
+                pl['column'] = column_status(cells, panel_end(g, xc, dy))
+                ys = [y for y, a, b in edges if a < xc + 82 and b > xc]
+                if ys:
+                    pl['column']['overlay_y'] = min(ys)
+                    if pl['column']['list_end'] == 'seen':
+                        pl['column']['list_end'] = 'not_seen'      # a panel end next to an overlay proves nothing
+                pl['column']['incomplete'] = bool(ys) or pl['column']['list_end'] == 'covered'
+                dm, sat, red = dimmed(img, xc, dy)
+                pl['column'].update({'dimmed': dm, 'portrait_saturation': sat, 'portrait_red_px': red})
             players.append(pl)
     return {'file': os.path.basename(path), 'size': [W, H], 'layout': layout, 'board_dy': dy,
             'seconds': round(time.perf_counter() - t0, 2), 'players': players}
