@@ -91,6 +91,17 @@ def first_owned(p, iid):
     ts = [b["game_time_s"] for b in shop_buys(p) if b["item_id"] == iid]
     return min(ts) if ts else None
 
+def gone(p, b):
+    """How a bought item left the inventory: '' (kept), 'upgraded into X m:ss' or 'sold m:ss'. The record sets
+    `sold_time_s` both when an item is sold and when an upgrade consumes it; an upgrade that lists this item as a
+    component, bought within 2 s of that time, is read as the upgrade (agrees with `flags & 1` on 361 of 362
+    sell entries checked in 6 matches, see data_tools/REDTEAM.md)."""
+    st = b.get("sold_time_s")
+    if not st:
+        return ""
+    up = [x for x in shop_buys(p) if abs(x["game_time_s"] - st) <= 2 and b["item_id"] in COMP.get(x["item_id"], [])]
+    return f"upgraded into {iname(up[0]['item_id'])} {mmss(st)}" if up else f"sold {mmss(st)}"
+
 out = []
 w = out.append
 
@@ -107,6 +118,10 @@ w(f"- Duration {mmss(DUR)}. {HN[FS]}'s team (team {FT}) **{'won' if won else 'lo
 for t in sorted(tk):
     tag = "own team" if t == FT else "enemy team"
     w(f"- Team {t} ({tag}): kills {tk[t]}, final net worth {tnw[t]:,}.")
+for p in PLAYERS:
+    if p.get("abandon_match_time_s"):
+        w(f"- {HN[p['player_slot']]} ({'own' if p['team'] == FT else 'enemy'} team) left the match at "
+          f"{mmss(p['abandon_match_time_s'])} (`abandon_match_time_s`); that team played a player short after it.")
 w("")
 
 def last_stat(p, k):
@@ -131,9 +146,12 @@ w(f"## {HN[FS]}: purchases\n")
 build = None
 bid = (raw.get("hero_build_ids") or {}).get(str(F.get("account_id")))
 build_items = set()
+build_why = ""
 if bid:
     bp = os.path.join(A.builds, f"{bid}.json")
-    if os.path.exists(bp):
+    if not os.path.exists(bp):
+        build_why = f"not fetched: no `{bid}.json` in the builds folder"
+    else:
         b = load(bp)
         # Some ids in hero_build_ids (seen: small ids like 1001, 1020) fetch a build for another hero; skip those.
         if isinstance(b, dict) and "hero_build" in b and b["hero_build"].get("hero_id") in (None, F["hero_id"]):
@@ -141,6 +159,9 @@ if bid:
             for cat in build["details"].get("mod_categories") or []:
                 for mod in cat.get("mods") or []:
                     build_items.add(mod["ability_id"])
+        else:
+            build_why = ("the saved file is a not-found response or a build for another hero (small ids such as "
+                         "1001 behave like this; likely a Valve default build)")
 # items in the build plus their components ("counting components of build items", as analyze_builds.py)
 build_with_comp = set(build_items)
 stack = list(build_items)
@@ -153,17 +174,20 @@ if build:
       f"current version, which may differ from the version used in the match). It lists {len(build_items)} "
       "shop items. `in build`: yes = listed, comp = a component of a listed item, no = neither.\n")
 elif bid:
-    w(f"The record has a starting build id, but the build could not be loaded (Valve default build or not "
-      f"fetchable). `in build` is blank.\n")
+    w(f"The record has a starting build id ({bid}), but the build was not loaded: {build_why}. "
+      "`in build` is blank.\n")
+elif not raw.get("hero_build_ids"):
+    w("This response carries no build ids for any player (`hero_build_ids` is empty). That does not mean no "
+      "build was used: for two matches checked, the bulk endpoint `/v1/matches/metadata` had a `hero_build_id` "
+      "for every player while this endpoint had none. `in build` is blank.\n")
 else:
     w("The record has no starting build id for this player. `in build` is blank.\n")
-w("| time | item | tier | cost | sold at | in build |")
+w("| time | item | tier | cost | sold or upgraded | in build |")
 w("|---|---|---|---|---|---|")
 for b in shop_buys(F):
     i = b["item_id"]
     inb = "" if not build else ("yes" if i in build_items else "comp" if i in build_with_comp else "no")
-    w(f"| {mmss(b['game_time_s'])} | {iname(i)} | T{itier(i)} | {icost(i):,} | "
-      f"{mmss(b['sold_time_s']) if b['sold_time_s'] else ''} | {inb} |")
+    w(f"| {mmss(b['game_time_s'])} | {iname(i)} | T{itier(i)} | {icost(i):,} | {gone(F, b)} | {inb} |")
 if build:
     n = len(shop_buys(F)); y = sum(1 for b in shop_buys(F) if b["item_id"] in build_with_comp)
     w(f"\n{y} of {n} purchases are in the build (counting components). "
@@ -194,7 +218,9 @@ SRC = [("lane creeps", ["gold_lane_creep", "gold_lane_creep_orbs"]),
        ("hero kills", ["gold_player", "gold_player_orbs"]),
        ("bosses/objectives", ["gold_boss", "gold_boss_orb"]),
        ("treasure", ["gold_treasure"]),
-       ("denied (lost to denies)", ["gold_denied"]),
+       # meaning not documented; over 72 players it tracks the player's own denies (r 0.79), not the lane
+       # opponents' denies (r -0.18), so it is not "souls lost to enemy denies"
+       ("`gold_denied` (meaning unclear, follows own denies)", ["gold_denied"]),
        ("lost on death", ["gold_death_loss"])]
 w(f"## {HN[FS]}: soul sources vs own-team average\n")
 w("Cumulative souls by source at each sample (`stats[]` fields; each source = the `gold_*` field plus its "
@@ -260,7 +286,9 @@ w("Granularity: each death in `death_details` has one `killer_player_slot` (a si
   "`time_to_kill_s` and positions. Who else contributed is only available from the damage matrix's lethal "
   "damage (`stat_type` 4), which is cumulative per sample interval (samples at "
   f"{', '.join(mmss(t) for t in ST)}), so 'lethal damage in window' sums every death of {HN[FS]} in that "
-  "interval. Net worth at death time is linearly interpolated between stats samples.\n")
+  "interval. Net worth at death time is linearly interpolated between stats samples; before the first sample "
+  "it is interpolated from 0 at 0:00 although players start with souls, so those values (marked `~`) are too "
+  "low.\n")
 lethal = defaultdict(lambda: [0] * len(ST))
 for dl, tg, name, ser in dm_series(4, target=FS):
     if name in GROUPS or dl not in SLOT or SLOT[dl]["team"] == FT:
@@ -289,8 +317,9 @@ for n, d in enumerate(deaths, 1):
     killer = HN.get(ks, f"non-hero (slot {ks})") if k else f"non-hero/unknown (slot {ks})"
     ttk = d.get("time_to_kill_s")
     ttk = "n/a" if ttk is None or ttk < 0 else f"{ttk:.1f}s"  # the record uses -1 when it has no value
-    w(f"| {n} | {mmss(t)} | {killer} | {ttk} | {me:,.0f} | "
-      f"{'' if kn is None else f'{kn:,.0f}'} | {'' if kn is None else f'{me - kn:+,.0f}'} | "
+    est = "~" if times and t < times[0] else ""
+    w(f"| {n} | {mmss(t)} | {killer} | {ttk} | {est}{me:,.0f} | "
+      f"{'' if kn is None else f'{est}{kn:,.0f}'} | {'' if kn is None else f'{est}{me - kn:+,.0f}'} | "
       f"{', '.join(kb) or '-'} | {lb} | {mmss(lo)}-{mmss(ST[wi])}: {con or '-'} |")
 if not deaths:
     w("| - | no deaths recorded | | | | | | | | |")
@@ -328,7 +357,7 @@ for e in ENEMIES:
     if s:
         w(f"- {HN[e['player_slot']]}: " + ", ".join(f"{k} {v:,}" for k, v in s.most_common(6)))
 w("\nDamage taken per sample interval (group sources summed):\n")
-w("| enemy | " + " | ".join(f"-{mmss(t)}" for t in ST) + " |")
+w("| enemy | " + " | ".join(f"to {mmss(t)}" for t in ST) + " |")
 w("|---|" + "---|" * len(ST))
 for e in ENEMIES:
     ser = win[e["player_slot"]]
@@ -345,7 +374,8 @@ w("")
 
 # ---------------------------------------------------------------- enemy purchase timelines
 w("## Enemy purchase timelines\n")
-w("Grouped in 5-minute windows. **Bold** = tier 3 or 4. `(sold m:ss)` where sold.\n")
+w("Grouped in 5-minute windows. **Bold** = tier 3 or 4. `(sold m:ss)` or `(upgraded into X m:ss)` where it "
+  "left the inventory.\n")
 for e in ENEMIES:
     w(f"### {HN[e['player_slot']]} (final net worth {e.get('net_worth', 0):,})\n")
     bucket = defaultdict(list)
@@ -353,7 +383,7 @@ for e in ENEMIES:
         i = b["item_id"]; t = b["game_time_s"]
         s = f"{iname(i)} {mmss(t)}"
         if itier(i) >= 3: s = f"**{s}**"
-        if b["sold_time_s"]: s += f" (sold {mmss(b['sold_time_s'])})"
+        if b["sold_time_s"]: s += f" ({gone(e, b)})"
         bucket[t // 300].append(s)
     for k in sorted(bucket):
         w(f"- {k * 5}-{k * 5 + 5} min: " + ", ".join(bucket[k]))
@@ -399,7 +429,10 @@ w("Effect sources: debuffs and crowd control on enemies in `ontology/structured/
   "`answers_for_effect_rows()`, with the strongest evidence mode over the sources (confirmed, confirmed (wiki), "
   "by rule, inferred) and '(not all sources)' when an item answers only some of them; rules that exclude "
   "ultimates are already left out for ultimate sources. 'does not block (wiki)' / 'not removed (wiki)' are "
-  f"wiki exceptions. Last column: which listed items {HN[FS]} bought, first purchase time.\n")
+  f"wiki exceptions. Last column: which listed items {HN[FS]} bought, first purchase time, and whether it was "
+  f"later sold or upgraded (the match ended at {mmss(DUR)}; an answer bought late or sold soon after was "
+  "not an answer for most of the match). Conditions on answers (e.g. Cheat Death cleanses only when it "
+  "triggers on lethal damage) are not shown here.\n")
 enemy_heroes = {HN[e["player_slot"]]: e for e in ENEMIES}
 enemy_item_first = {}
 for e in ENEMIES:
@@ -423,9 +456,12 @@ for r in Q.effects_table():
             if nm == r["source"]:
                 ans = [a for row in Q.answers_for_effect_rows(eff, nm) for a in answer(row)]
                 found[eff].append((f"{h}: {nm} item (bought {mmss(t)})", ans))
-focus_first = {}
+focus_first, focus_fate = {}, {}
 for b in shop_buys(F):
     focus_first.setdefault(iname(b["item_id"]), b["game_time_s"])
+for nm in focus_first:
+    copies = [b for b in shop_buys(F) if iname(b["item_id"]) == nm]
+    focus_fate[nm] = "" if any(not b["sold_time_s"] for b in copies) else gone(F, copies[-1])
 VERB_ORDER = ["blocks", "removes", "reduces", "shortens", "does not block", "removes (not removed, wiki)"]
 w("| effect | enemy sources | answers (shop items, evidence) | owned by " + HN[FS] + " (first bought) |")
 w("|---|---|---|---|")
@@ -460,7 +496,7 @@ for eff, srcs in found.items():
         listed.append(f"{verb}: {', '.join(cells)}")
         for i in its:
             if i in focus_first and not verb.startswith(("does not", "removes (not")):
-                entry = f"{i} ({mmss(focus_first[i])})"
+                entry = f"{i} ({mmss(focus_first[i])}" + (f", {focus_fate[i]}" if focus_fate[i] else "") + ")"
                 if entry not in owned:
                     owned.append(entry)
     w(f"| {eff} | {'; '.join(d for d, _ in seen)} | {'; '.join(listed)} | {', '.join(owned) or 'none'} |")

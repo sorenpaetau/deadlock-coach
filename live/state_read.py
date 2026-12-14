@@ -299,12 +299,21 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
         if cur['_path'] not in {q['_path'] for q in tabs}:
             tabs.append(cur)
         tabs.sort(key=lambda q: cap_sec(q['captured']))
-        last = None
+        last, lastq = None, None
         for q in tabs:                                # carry the last read id over readings with none
             mid = val(q.get('match_id'))
+            if not mid and lastq is not None:
+                # not across a match boundary: the game clock went back by > 5 min, or > 1 h between captures (a
+                # new match whose first frame had no id took the previous match's id and its readings as history:
+                # "gap change +55k" over "658:45")
+                c0, c1 = clock_sec(val(lastq.get('clock'))), clock_sec(val(q.get('clock')))
+                if (c0 is not None and c1 is not None and c1 < c0 - 300) or \
+                        cap_sec(q['captured']) - cap_sec(lastq['captured']) > 3600:
+                    last = None
             q['_mid'] = mid if mid else last
             q['_mid_carried'] = not mid
             last = q['_mid'] or last
+            lastq = q
         me = next(q for q in tabs if q['_path'] == cur['_path'])
         if me['_mid'] is None:
             notes.append('history: match id not read here or earlier; no history used')
@@ -328,6 +337,7 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
 def team_state(d, D):
     """Per-side numbers from one reading, with flags."""
     out = {'flags': []}
+    lobby = [val(p['souls']) for p in d['players'] if val(p['souls']) is not None]
     for side in ('left', 'right'):
         ps = [p for p in d['players'] if p['team'] == side]
         vals = [val(p['souls']) for p in ps]
@@ -344,6 +354,17 @@ def team_state(d, D):
             hdr_ok = False
             out['flags'].append(f'{side} team souls header {header:,} is below the sum of the players read '
                                 f'({sum(read):,}) (implausible, not used)')
+        if hdr_ok and len(read) < len(ps):
+            # not every player read: check the header against the lobby median x team size (a squashed frame
+            # gave headers of 261k and 25k with two player souls read, and a +944% "AHEAD")
+            if lobby:
+                est = statistics.median(lobby) * len(ps)
+                if not 0.4 * est <= header <= 2.5 * est:
+                    hdr_ok = False
+                    out['flags'].append(f'{side} team souls header {header:,} is far from {len(ps)} x the lobby '
+                                        f'median of the souls read ({est:,.0f}) (implausible, not used)')
+            else:
+                out['flags'].append(f'{side} team souls header {header:,} not cross-checked (no player souls read)')
         out[side] = {'header': header, 'header_ok': hdr_ok, 'player_sum': sum(read) if read else None,
                      'players_read': len(read), 'players': len(ps)}
     return out
@@ -426,6 +447,8 @@ def lean(by):
     if not tot:
         return 'no items read'
     top = max(SLOTS, key=lambda s: by[s])
+    if sum(1 for s in SLOTS if by[s] == by[top]) > 1:
+        return 'mixed'                 # a tie (800 weapon + 800 vitality was called "weapon-heavy")
     return f'{top.lower()}-heavy' if by[top] / tot * 100 >= LEAN_PCT else 'mixed'
 
 
@@ -579,7 +602,14 @@ def build(reading, hero, prevs=None, hist_dir=None):
     D = C.Data(C.DEFAULT_DATA, C.DEFAULT_API)
     d = load(reading)
     if d.get('kind') != 'tab':
-        raise SystemExit(f'{reading}: kind is {d.get("kind")!r}, not an in-game Tab frame')
+        raise SystemExit(f'{reading}: kind is {d.get("kind")!r}, not an in-game Tab frame'
+                         + (f' ({"; ".join(d["warnings"])})' if d.get('warnings') else ''))
+    if d.get('layout', 'normal') != 'normal':
+        # Street Brawl (4v4): names / souls / K/D/A are cropped at 6v6 positions and the left team's names land on
+        # the wrong item columns; team totals and thresholds assume 6 a side. A 6v6 board misdetected as Street
+        # Brawl (a darker frame) gave the local player another player's items.
+        raise SystemExit(f'{reading}: layout {d.get("layout")!r}; only the 6v6 board is supported'
+                         + (f' ({"; ".join(d["warnings"])})' if d.get('warnings') else ''))
     notes = []
     earlier = earlier_readings(d, prevs, hist_dir, notes)
     pv = earlier[-1] if earlier else None
@@ -597,6 +627,24 @@ def build(reading, hero, prevs=None, hist_dir=None):
         raise SystemExit(f'{hero} not found on the board')
     mine = me['team']
     theirs = 'right' if mine == 'left' else 'left'
+    for side in ('left', 'right'):
+        names = [p['_hero'].rstrip('?') for p in players if p['team'] == side]
+        dups = sorted({n for n in names if names.count(n) > 1})
+        if dups:
+            F.append(f'{side} team shows {", ".join(dups)} in two columns (a name or portrait is misread)')
+    # visible item value far below the player's souls: cells covered (tooltip, banner) or not read. Over the 25
+    # real Tab readings of the test match, the lowest share with an uncovered board was 0.55; a covered board
+    # (tab_124439_028) gave 0.11-0.25.
+    short_items = set()
+    for p in players:
+        s = val(p['souls'])
+        if s is not None and s >= 6000:
+            by, _, hidden, _ = spend(D, p['items']['value'])
+            vis = sum(by.values()) + 800 * hidden
+            if vis < 0.4 * s:
+                short_items.add(id(p))
+                F.append(f'{p["_hero"]}: visible items worth {k(vis)} against {k(s)} souls (under 40%): item cells '
+                         f'probably covered or not read, so this player\'s spend, lean and steps are incomplete')
 
     # ---- reader flags carried through
     for p in players:
@@ -703,9 +751,11 @@ def build(reading, hero, prevs=None, hist_dir=None):
         enemies.append({'hero': h, 'souls': val(p['souls']), 'spend': by, 'total_spend': sum(by.values()),
                         'lean': lean(by), 'profile': profile(h),
                         'steps': {s: (step_now(D, s, by[s])[0] or {}).get('GoldThreshold') for s in SLOTS},
-                        'items': names, 'hidden_cells': hidden, 'unknown_items': unknown})
+                        'items': names, 'hidden_cells': hidden, 'unknown_items': unknown,
+                        'items_incomplete': id(p) in short_items})
     R['enemies'] = enemies
-    R['enemy_team'] = {'spend': team_by, 'total': sum(team_by.values()), 'lean': lean(team_by)}
+    R['enemy_team'] = {'spend': team_by, 'total': sum(team_by.values()), 'lean': lean(team_by),
+                       'incomplete': [e['hero'] for e in enemies if e['items_incomplete']]}
     R['enemy_effects'] = team_eff
     R['enemy_hidden_cells'] = sum(e['hidden_cells'] for e in enemies)
 
@@ -728,7 +778,8 @@ def build(reading, hero, prevs=None, hist_dir=None):
             inv[ii['slot']].append({'name': n, 'tier': ii['tier'], 'cost': ii['cost'], 'low_confidence': n in lc})
     loc = {'hero': hero, 'souls': val(me['souls']), 'spend': by, 'items': names, 'inventory': inv,
            'items_read': sum(len(v) for v in inv.values()), 'unseen_cells': hidden, 'unmatched_cells': unknown,
-           'low_confidence': sorted(lc), 'profile': profile(hero), 'lean': lean(by), 'steps': {}}
+           'low_confidence': sorted(lc), 'profile': profile(hero), 'lean': lean(by), 'steps': {},
+           'items_incomplete': id(me) in short_items}
     for s in SLOTS:
         cur, nxt = step_now(D, s, by[s])
         loc['steps'][s] = {'spent': by[s], 'bonus_now': cur['Bonus'] if cur else 0,
@@ -769,6 +820,14 @@ def build(reading, hero, prevs=None, hist_dir=None):
     j = len(hi & set(x for x in my_items if x)) / max(1, len(hi | set(x for x in my_items if x))) if hi else 0
     loc['hud_is_you'] = bool(hi) and j >= 0.5
     loc['souls_in_hand'] = val(hud.get('souls_in_hand', {})) if loc['hud_is_you'] else None
+    if loc['hud_is_you']:
+        # the HUD shows your own grid: an item there but not in your board column means board cells were covered
+        # (a tooltip over the lower cells cut a 9-item list to 7 and moved the investment steps by a tier)
+        miss = sorted(hi - set(x for x in my_items if x))
+        if miss:
+            loc['items_incomplete'] = True
+            F.append(f'{hero}: the HUD shows {", ".join(miss)}, missing from your scoreboard column (cells covered?); '
+                     f'your spend, steps and calculator use the scoreboard column only')
     if hi and not loc['hud_is_you']:
         jac = lambda p: len(hi & set(p['items']['value'])) / max(1, len(hi | set(p['items']['value'])))
         best = max(players, key=jac)
@@ -896,13 +955,16 @@ def render(R, D):
     for e in R['enemies']:
         st = ' '.join(step_str(D, s, e['spend'][s]) for s in SLOTS)
         hid = f', {e["hidden_cells"]} unseen "?" cells' if e['hidden_cells'] else ''
+        inc = ' [ITEM LIST INCOMPLETE: visible items under 40% of souls, see flags]' if e['items_incomplete'] else ''
         W(f'  {e["hero"]} [{e["profile"] or "profile n/a"} hero] {k(e["souls"])}: spent {k(e["total_spend"])} = '
-          f'{pct_str(e["spend"])} -> {e["lean"]}; steps {st}{hid}')
+          f'{pct_str(e["spend"])} -> {e["lean"]}; steps {st}{hid}{inc}')
         W('    ' + ' | '.join(f'{s[0]}: {", ".join(e["items"][s]) or "-"}' for s in SLOTS))
     et = R['enemy_team']
     W(f'Enemy team: spent {k(et["total"])} = {pct_str(et["spend"])} -> {et["lean"]}'
       + (f'; {R["enemy_hidden_cells"]} unseen item cells (the game hides items you have not seen)'
-         if R['enemy_hidden_cells'] else '; 0 unseen "?" cells'))
+         if R['enemy_hidden_cells'] else '; 0 unseen "?" cells')
+      + (f'; item lists incomplete for {", ".join(et["incomplete"])}, so this split is not the team\'s build'
+         if et.get('incomplete') else ''))
     effl = []
     for cat in CAT_ORDER:
         its = R['enemy_effects'].get(cat)
@@ -913,7 +975,9 @@ def render(R, D):
     L.extend(effl)
     L.extend(render_damage(R['incoming_damage']))
     W(f'You ({loc["hero"]} [{loc["profile"] or "profile n/a"} hero], {k(loc["souls"])}): spent '
-      f'{k(sum(loc["spend"].values()))} = {pct_str(loc["spend"])} -> {loc["lean"]}')
+      f'{k(sum(loc["spend"].values()))} = {pct_str(loc["spend"])} -> {loc["lean"]}'
+      + (' [ITEM LIST INCOMPLETE (see flags); investment steps and calculator below are from the visible items '
+         'only]' if loc.get('items_incomplete') else ''))
     inv = loc['inventory']
     extra = []
     if loc['unseen_cells']:

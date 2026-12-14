@@ -355,10 +355,20 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
     a = np.asarray(img)
     rec = {'file': name, 'size': list(img.size)}
     if img.height != 1440:
-        rec['kind'] = 'thumbnail'
+        rec['kind'] = 'thumbnail'      # also any other resolution: only 3440x1440 is measured
+        rec['warnings'] = [f'{img.width}x{img.height}: not read (the reader is measured on 3440x1440 only)']
         return rec
-    hhmmss = name.split('_')[1]
+    m = re.match(r'(?:tab|shop)_(\d{6})_', name)
+    if not m:
+        raise ValueError(f'{name}: expected tab_HHMMSS_n.png or shop_HHMMSS_n.png (capture time is read from the name)')
+    hhmmss = m.group(1)
     rec['captured'] = f'{hhmmss[:2]}:{hhmmss[2:4]}:{hhmmss[4:6]}'
+    if img.width != 3440:
+        # 1440 high but another width (16:9 2560x1440, 32:9): the centred board may read, but the clock, team
+        # souls, kills, HUD and death panel are cropped at fixed 3440-wide positions and come out wrong
+        rec['kind'] = 'unsupported_size'
+        rec['warnings'] = [f'{img.width}x{img.height}: not read (fixed positions assume 3440 wide)']
+        return rec
     mid = OCR.ocr(crop(img, (1450, 770, 1990, 860)), scale=2)
     match_id = OCR.ocr(crop(img, (3200, 1395, 3440, 1420)), scale=3)
     mm = re.search(r'(\d{6,})', match_id.replace(' ', ''))
@@ -396,8 +406,23 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
                           'method': 'program:icon'},
             })
         rec['players'] = players
+        rec['warnings'] = []
+        if sb['layout'] != 'normal' and all(v['value'] is not None for v in txt['team_souls'].values()):
+            # Street Brawl has no team-souls header; both read means a 6v6 board whose header colours missed the
+            # layout check (a ~15% darker frame is enough), so the item columns are at Street Brawl positions
+            rec['warnings'].append('layout detected as streetbrawl but both 6v6 team-souls headers were read: '
+                                   'probably a 6v6 board read at the wrong column positions')
+        elif sb['layout'] != 'normal':
+            rec['warnings'].append('streetbrawl layout: hero names, souls and K/D/A are cropped at 6v6 positions, '
+                                   'so on the left team they do not line up with the item columns')
         if rec['kind'] == 'tab' and rec['clock']['value'] is None and all(not p['items']['value'] for p in players):
             rec['kind'] = 'pregame'      # lobby board: nobody owns anything and there is no clock
+        n_names = sum(1 for p in players if p['hero']['method'].startswith('program:ocr'))
+        if rec['kind'] == 'tab' and n_names < 4:
+            # every real Tab frame of the test match had >= 7 of 12 names read; 0-1 names = no board on screen
+            # (HUD only, shop, blurred, shifted window), and portrait-only guesses there are noise
+            rec['kind'] = 'unreadable'
+            rec['warnings'].append(f'only {n_names} hero names read: no readable scoreboard in this frame')
         rec['hud'] = read_hud(img, items)
         dmg = read_damage_panel(img, icons_dir)
         if dmg:
