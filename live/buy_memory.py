@@ -221,7 +221,15 @@ def panel_summary(rd, D, me):
     parts = [f"{r['attacker'] if r.get('enemy', True) else 'attacker not read'} {r['source']} {r['amount']:,}"
              + (f" {r['type']}" if r.get('type') and r['type'] != 'unknown' else '') for r in top]
     att = sorted({r['attacker'] for r in rows if r.get('enemy') and r.get('attacker')})
-    return {'total': tot, 'rows_sum': rs, 'killer': killer, 'top': parts, 'attackers': att,
+    kinds = []
+    for r in rows:
+        if not isinstance(r.get('amount'), int):
+            continue
+        t = r.get('type') or ''
+        k = t if t in ('bullet', 'spirit', 'melee') else 'non-hero' if t == 'non-hero damage' else 'untyped'
+        kinds.append({'attacker': r['attacker'] if r.get('enemy', True) and k != 'non-hero' else None,
+                      'kind': k, 'amount': r['amount']})
+    return {'total': tot, 'rows_sum': rs, 'killer': killer, 'top': parts, 'attackers': att, 'rows': kinds,
             'hidden': (tot - rs) if tot and rs <= tot else None}
 
 
@@ -322,6 +330,43 @@ def dead_now(st, rd, now_t):
                 f"no death count read yet."), None
     return (f"You are dead now ({resp}) [shop screen]. This death has not been read: no panel, killer unknown; the "
             f"deaths count as of {mmss(d.get('as_of'))} was {k}, so it is at least {k + 1}."), k + 1
+
+
+def damage_tally(st):
+    """Running tally over every death panel read this match: (lines, damage_mix or None)."""
+    b = B(st)
+    P = [p for p in b['panels'] if (p.get('summary') or {}).get('rows') is not None]
+    n = b['deaths'].get('count')
+    if not P:
+        return [], None
+    by_enemy, by_kind, hidden, kills = {}, {}, 0, {}
+    for p in P:
+        s = p['summary']
+        for r in s['rows']:
+            by_kind[r['kind']] = by_kind.get(r['kind'], 0) + r['amount']
+            if r['attacker']:
+                e = by_enemy.setdefault(r['attacker'], {})
+                e[r['kind']] = e.get(r['kind'], 0) + r['amount']
+        hidden += s.get('hidden') or 0
+        if s.get('killer'):
+            kills[s['killer']] = kills.get(s['killer'], 0) + 1
+    tot = sum(by_kind.values()) + hidden
+    pc = lambda x: f"{x:,} ({100 * x / tot:.0f}%)" if tot else f"{x:,}"
+    lines = [f"Damage tally over the {len(P)} death panel(s) read this match"
+             + (f" ({n - len(P)} of your {n} deaths have no panel: not in the tally)" if n is not None and n > len(P) else '')
+             + f" [Tab screen, Incoming Damage panels]: total {tot:,}."]
+    lines.append("  By type: " + '; '.join(f"{k} {pc(by_kind[k])}" for k in ('bullet', 'spirit', 'melee', 'untyped', 'non-hero')
+                                           if by_kind.get(k)) + (f"; hidden behind Show More {pc(hidden)}" if hidden else '') + '.')
+    lines.append("  By enemy: " + '; '.join(
+        f"{h} {sum(v.values()):,} (" + ', '.join(f"{k} {a:,}" for k, a in sorted(v.items(), key=lambda kv: -kv[1])) + ')'
+        for h, v in sorted(by_enemy.items(), key=lambda kv: -sum(kv[1].values()))) + '.')
+    nk = len(P) - sum(kills.values())
+    lines.append("  Killing blows (panels only): " + (', '.join(f"{h} {c}" for h, c in sorted(kills.items(), key=lambda kv: -kv[1])) or 'none read')
+                 + (f"; {nk} panel(s) with the killing-blow row not read" if nk else '')
+                 + (f"; {n - len(P)} death(s) with no panel: killer not read" if n is not None and n > len(P) else '') + '.')
+    typed = {k: by_kind.get(k, 0) for k in ('bullet', 'spirit', 'melee')}
+    mix = {k: round(100 * v / sum(typed.values())) for k, v in typed.items()} if sum(typed.values()) else None
+    return lines, mix
 
 
 def render_deaths(st, now_t):

@@ -312,6 +312,13 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
         out.append(dead_line)
     elif (rd.get('respawn') or {}).get('raw') is not None:
         out.append("Alive at the shop as far as the screen shows (no respawn timer) [shop screen].")
+    tab_t = None
+    if R and R.get('clock') and re.match(r'^\d+:\d\d$', str(R['clock'])):
+        mm, ss = R['clock'].split(':')
+        tab_t = int(mm) * 60 + int(ss)
+    if tab_t is not None and clock_s is not None and clock_s - tab_t > 60:
+        out.insert(1 if dead_line else 0, f"Last scoreboard read {(clock_s - tab_t) / 60:.0f} min ago ({R['clock']}): deaths, enemy "
+                             f"items and the soul gap may have changed since.")
     out.append(f"Shop open at game time about {mmss(clock_s)} ({clock_note}). Frame {rd.get('file')}.")
     out.append(BMM.local_line(st, (st.get('buy') or {}).get('hero_override')))
     if s.get('state') == 'dimmed':
@@ -369,6 +376,8 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                    "at an earlier shop read, gone without an upgrade (not counted as next); "
                    "? = tile not read this frame (last mark and when).")
         next_req, next_any = None, None
+        unowned_b = [t['item'] for c in build['categories'] for t in c['tiles']
+                     if t['item'] not in owned and t['item'] not in held_comps]
         for c in build['categories']:
             parts = []
             for t in c['tiles']:
@@ -395,6 +404,11 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                     have = [x for x in I.comps(it) if x in owned]
                     pay = cost - sum(I.cost(x) or 0 for x in have) if cost else None
                     m2 = (f"comp {', '.join(have)} held, pays {pay:,}" if have else f"{cost:,}") if cost else ''
+                    share = [y for y in unowned_b if y != it and set(I.comps(y)) & set(have)]
+                    if share:
+                        m2 += (f"; shares component {', '.join(sorted(set(have) & {c for y in share for c in I.comps(y)}))}"
+                               f" with {', '.join(share)} (buying one consumes it: the other then costs full price "
+                               f"and needs a slot)")
                     lack = [x for x in I.comps(it) if x not in owned and x not in held_comps]
                     if cost and lack and not have:
                         m2 += f" (component {', '.join(lack)} not held)"
@@ -444,6 +458,8 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     if hero:
         out.extend(BMM.render_abilities(st, hero, clock_s, enemies))
     out.extend(BMM.render_deaths(st, clock_s))
+    tally, mix = BMM.damage_tally(st)
+    out.extend(tally)
     k = (BMM.B(st)['deaths'] or {}).get('count')
     if deaths_min is not None and (k is None or deaths_min > k):
         out.append(f"Deaths now: at least {deaths_min} (the shop shows you dead; this death is after the last Tab read).")
@@ -457,9 +473,17 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     if R:
         g = R.get('gap') or {}
         sp = R.get('since_prev') or {}
-        if g.get('souls') is not None:
+        if g.get('disputed'):
+            la = g.get('last_agreed')
+            out.append(f"Soul gap: not reliable on this read (Tab read {R.get('clock')}: {g['disputed']}); "
+                       + (f"last agreed value {la['souls']:+,} at {la['clock']} ({la['age_s']:.0f} s before that read)."
+                          if la else "no earlier agreed value."))
+        elif g.get('souls') is not None:
             lo, hi = g.get('range') or (g['souls'], g['souls'])
             trend = (f"; it was {sp['gap_was']:+,} at {sp['clock']}" if sp.get('gap_was') is not None else '')
+            if sp.get('gap_change') is not None and abs(sp['gap_change']) >= 3000 and (sp.get('elapsed_s') or 999) < 90:
+                trend += (f" (a {sp['gap_change']:+,} change in {sp['elapsed_s']:.0f} s: objective and kill bounties "
+                          f"arrive at once, a Walker pays 3,675 [file, macro.md])")
             out.append(f"Soul gap at the Tab read {R.get('clock')} (us minus them): {g['souls']:+,} "
                        f"({g.get('pct_of_enemy')}% of enemy souls), honest range {lo:+,} to {hi:+,} because the "
                        f"screen rounds souls to 1k{trend}. Called {str(g.get('call')).upper()} by this reader's own "
@@ -507,6 +531,9 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
         tt = e.get('tiers')
         if tt and all(isinstance(x, int) for x in tt):
             et.append(f"{h} [{', '.join(map(str, tt))}] ({mmss(e.get('t'))})")
+    if mix:
+        args.append("damage_mix: {" + ', '.join(f'"{k}": {v}' for k, v in mix.items()) + "} (calculator EHP "
+                    "against what has hit you: typed rows of all death panels read, untyped and hidden left out)")
     if et:
         args.append("target_tiers per enemy (calculator with target_hero; threshold items valued on that enemy's "
                     "hits; board bars, 0 also = locked): " + '; '.join(et))

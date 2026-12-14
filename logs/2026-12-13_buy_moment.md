@@ -392,3 +392,47 @@ loaded build's title".
 - Match 3b record (154153943): HTTP 429, hourly quota of 3 used up; not retried.
 - Checks: unittest 79 OK; dry runs m2 (--hero) and m3 (no --hero) replay OK; --buy-request --print-request on an
   m1 dead shop frame parses and starts with the dead line.
+
+# Round 6 (2026-12-14): the soul gaps the match-3 tester flagged, damage tally, shared components, trims
+
+## The two "wrong" soul gaps (16:03 +10k, 18:44 -4k)
+- Looked at the frames: tab_235027_042 (18:44) shows 92k vs 96k on screen; every reading of 14:07-18:44 has its
+  headers equal to the sum of its six players. The reads are right.
+- The tester's truth was a straight line between the record's 15:00 and 20:00 samples. Objectives fell in between:
+  our side killed an enemy Walker at 15:59 (3,675 souls, macro.md [file]; the +5k in 18 s to 16:03), the enemy
+  killed one of ours at 18:18, we killed two more enemy objectives at 19:52 and 20:18. Lumps, not a line.
+- Off-sample check of the board: the local player's board souls vs exact net worth at a shop frame (souls in hand +
+  item costs) within 20 s: 25 of 27 pairs within 500, the other 2 within 1k / 2.6k (20 s apart)
+  (data/scratch/buy/board_vs_shop.py). Venator 16:03 board 15k vs 14,365 at 16:39 after a death that cost 154
+  (record death loss): consistent.
+- Gap score (data/scratch/buy/score_gap.py), printed range vs record team net worth: reads within 20 s of a record
+  sample 16 of 17 inside (miss 1.85k, 13 s off the sample); interpolated across an objective 23 of 66 inside;
+  interpolated with no objective between 8 of 25 inside (kill bounties are lumps too). The interpolated truth is
+  not a truth; only the near-sample number measures the reader.
+- Added anyway: header and complete player sum must agree within the rounding (500 per figure) or the gap is
+  "not reliable on this read" with the last agreed value and its age; a header off by a digit (0.5x-2x of the sum)
+  counts as not read; a team total may rise at most 6 x 3,000/min + 8,000 (one objective-sized lump) and fall at
+  most 3,000 between reads. On the three scored matches no printed gap is disputed by these bounds. The buy block
+  notes a gap change of 3k+ within 90 s as fitting an objective payout (Walker 3,675 [file]).
+
+## Unread deaths in match 3a (16:28, 20:26, 41:23)
+- 16:28: shop_234822_035 (16:39) and shop_234853_036 (17:10): respawn timer only; no kill feed line, no recap.
+- 20:26: shop_235220_043 (20:37): one kill-feed line top left, but it is a different kill (an enemy Silver on our
+  Solomon, 1,316 souls). The player's own death line had expired. No Tab frame during the death.
+- 41:23: no frame at all between 40:19 and 44:16.
+- The kill feed exists (top left, under the respawn box) and names players by their account name with a
+  portrait; reading it would need portrait matching; not built. No frame shows the killer of these three deaths.
+
+## Other changes
+- Damage tally over all panels (by type, by enemy, hidden, killing blows, deaths with no panel) in the buy block;
+  damage_mix from it in the tool-arguments line.
+- "shares component X with Y" on build tiles (Fortitude / Colossus on Extra Health).
+- First line "Last scoreboard read N min ago: ..." when the Tab read is over 60 s old.
+- Buy request cuts: rules down to Tiers and costs + Investment bonuses; no item name index; state read without
+  the souls ranking and the per-enemy item lists; own sheet without section 3; opinion block out by default
+  (`--buy-opinion` puts it back; the `opinion` tool and a one-line pointer stay).
+- buy_session skips moments it cannot build (local player not known yet) instead of stopping.
+- Sizes: match-3a requests 66.9-89.4k -> 48.7-71.7k; m1/m2 round3 71.4-89.7k -> 53.6-71.9k.
+- Records 154153943 / 154159841: HTTP 429 (hourly quota) on 4 single tries spread over the round; stopped.
+- Checks: dry runs OK; unittest 84 of 85, the failure is test_buy_moment_calls_round5 (coach/tools.py output
+  length 1,727 > 1,600), coach/tools.py is being changed by the tools side right now.

@@ -192,9 +192,10 @@ def rules_block(items="full"):
 # the test coaches. A buy request gets these sections verbatim instead, the one-line item index, and full entries
 # only for the items that bear on this moment; the tools give the rest.
 RULES_SECTIONS = [
-    ("ontology/mechanics/economy_and_slots.md", ("Tiers and costs", "Investment bonuses", "Item slots")),
-    ("ontology/mechanics/damage_and_stacking.md", ("Damage types",)),
+    ("ontology/mechanics/economy_and_slots.md", ("Tiers and costs", "Investment bonuses")),
 ]
+# round 6: the slot history (the buy block's Slots line states the rule), Damage types and the all-items name index
+# went unused in the match-3 tests; `lookup` finds any item by name.
 # round 4: the match-3 test coach used none of the healing / removal sections, the stacking rules or the item
 # descriptions in the index; those are one tool call away (`interaction`, `lookup`).
 
@@ -214,9 +215,8 @@ def rules_summary():
             if m:
                 got.append(m.group(0).strip())
         parts.append(f"=== {page} (sections: {'; '.join(heads)}) ===\n" + "\n\n".join(got))
-    parts.append(f"=== {ITEMS}, every shop item by slot and tier (name only). The full entry (stats, what it does, "
-                 f"Enhanced / Corrupted lines) is in <items_for_this_moment> for the items that bear on this moment, "
-                 f"and one `lookup` call away for the rest ===\n{grouped_item_index()}")
+    parts.append(f"=== {ITEMS}: full entries for the items that bear on this moment are in <items_for_this_moment>; "
+                 f"`lookup` gives any other item by name (stats, what it does, Enhanced / Corrupted lines) ===")
     parts.append("</rules_and_numbers>")
     return "\n\n".join(parts)
 
@@ -242,12 +242,23 @@ def short_item_index(desc_chars=80):
     return "\n".join(lines)
 
 
-def buy_static_system(tools=True):
+BUY_OPINION = False      # --buy-opinion: put the opinion block in buy requests (for with-and-without comparisons)
+
+
+def buy_static_system(tools=True, opinion=None):
+    """Cached system part of a buy request. The opinion block is out by default (AGENTS.md: the coach's default
+    context is rules and numbers; opinion is opened afterwards as a comparison); the `opinion` tool stays."""
+    opinion = BUY_OPINION if opinion is None else opinion
     addendum = LIVE_ADDENDUM.format(tools_line=TOOLS_LINE if tools else NO_TOOLS_LINE)
     parts = [template_prompt(tools), addendum, rules_summary()]
     op, which = opinion_layer()
-    parts.append(f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
-                 f'source="{SITUATIONS}, section {which}">\n{op}\n</opinion>')
+    if opinion:
+        parts.append(f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
+                     f'source="{SITUATIONS}, section {which}">\n{op}\n</opinion>')
+    else:
+        parts.append(f'<opinion>Not included in this request. The `opinion` tool returns what video guides and Reddit '
+                     f'threads say, by game state, with who says it ({SITUATIONS}): opinion, evidence to weigh, not '
+                     f'instructions.</opinion>')
     return "\n\n".join(parts), which
 
 
@@ -563,8 +574,12 @@ def hero_sheets(R, answers_on=True, full_enemies=None):
                 if answers_on:
                     full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
                 else:
-                    full.append(f"=== {h} (you), sheet without section 4 (effects you apply and the enemy shop "
-                                f"answers to them): {src} ===\n{drop_section(text, 'Effects this hero applies').strip()}")
+                    # buy requests (round 6): section 3 (damage profile, an [inferred] no-item rotation table) also
+                    # goes; the calculator gives the same numbers for the actual build
+                    full.append(f"=== {h} (you), sheet without section 3 (damage profile; the calculator has it for "
+                                f"your build) and section 4 (effects you apply and the enemy shop answers to them): "
+                                f"{src} ===\n"
+                                + drop_section(drop_section(text, 'Effects this hero applies'), 'Damage profile').strip())
             elif role == "teammate":
                 mates.append(f"- {h}: {teammate_line(q, h, text, table)}")
             elif full_enemies is not None and h not in full_enemies:
@@ -827,6 +842,7 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
         # and its own-item list is older than the shop HUD read in <buy_moment>: dropped (round 4: the coach was
         # reading two lists of its own items)
         state = "\n".join(ln for ln in state.splitlines() if not re.match(r"\s+(Slots|Souls in hand|Items \()", ln))
+        state = trim_state_for_buy(state)
         tab_t, _ = BMM.game_time(st, tab[2])
         ago = f"{int(clock - tab_t)} s" if clock is not None and tab_t is not None else "an unknown time"
         tab_note = (f"The state_read block below is the last Tab read ({tab[2].get('file')}, game time {BM.mmss(tab_t)}, "
@@ -855,6 +871,25 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
     full |= {p["hero"].rstrip("?") for p in rich}
     return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo,
                   "inv": inv, "build": build, "full_enemies": full}
+
+
+def trim_state_for_buy(state):
+    """Round 6: inside a buy request the state read drops what the buy block already has: the souls ranking (the
+    block lists each enemy's souls with the FED / POOR marks) and the per-enemy item lists under 'Enemy builds'
+    (the block lists every enemy's items with read times); spend shares and steps stay."""
+    out, skip = [], False
+    for ln in state.splitlines():
+        if ln.startswith("Souls ranking"):
+            skip = True
+            out.append("Souls ranking: left out here (each enemy's souls and FED / POOR marks are in the buy_moment block).")
+            continue
+        if skip and ln.startswith("  "):
+            continue
+        skip = False
+        if re.match(r"\s{4}W: ", ln):
+            continue                    # item list of one enemy: in the buy_moment block with its read time
+        out.append(ln)
+    return "\n".join(out)
 
 
 def MS_cap(rec):
@@ -1333,10 +1368,14 @@ def main():
                     help="where latest.json, session_<match>.jsonl and last_request.json go (the hub reads data/live)")
     ap.add_argument("--print-request", action="store_true", help="with --dry-run: print the whole request JSON")
     ap.add_argument("--poll", type=float, default=0.3, help="seconds between folder checks")
+    ap.add_argument("--buy-opinion", action="store_true",
+                    help="put the opinion block in buy requests (default: left out, the `opinion` tool stays)")
     ap.add_argument("--buy-request", metavar="SHOP_FRAME",
                     help="print the buy request for one saved shop frame (needs --history: that match's Tab readings); "
                          "with --print-request as JSON. No model call.")
     a = ap.parse_args()
+    global BUY_OPINION
+    BUY_OPINION = a.buy_opinion
     if a.model not in MODELS:
         print(f"note: {a.model} is not one of the tested ids ({', '.join(MODELS)}); sent as given", flush=True)
     a.history = os.path.abspath(a.history or a.readings)

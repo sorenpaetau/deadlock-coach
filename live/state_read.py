@@ -417,6 +417,59 @@ def gap_of(d, D, mine, theirs):
     return ts, a, sa, b, sb
 
 
+# Soul-gap plausibility (round 6). Each on-screen souls figure is rounded (to 1k at 10k and up), so a header and
+# the sum of its six players agree within ROUND_EACH per figure. Between two reads a team total can rise by at
+# most TEAM_RATE souls a minute plus one lump (objective bounties arrive at once: a Walker pays 3,675 [file],
+# plus kill bounties), and can fall only by death losses (the record's per-player death loss was under 1.3k for
+# a whole match). Bounds are generous on purpose: they catch misreads, not real swings.
+ROUND_EACH = 500
+TEAM_RATE = 6 * 3000
+TEAM_LUMP = 8000
+TEAM_DROP = 3000
+
+
+def side_agreement(ts, side):
+    """(ok, note) for one side's total: header and complete player sum must agree within the rounding."""
+    s = ts[side]
+    if s['header'] is not None and s['players_read'] == s['players'] and s['player_sum'] is not None:
+        tol = ROUND_EACH * (s['players'] + 1)
+        if not 0.5 * s['player_sum'] <= s['header'] <= 2 * s['player_sum']:
+            # a digit lost or gained (351,000 for 35,200; 10,000 for 70,900): the header is not read, not a second
+            # opinion; the complete player sum is the one source
+            return True, f"one source only (player sum; header read as {s['header']:,}, a digit lost or gained)"
+        if abs(s['header'] - s['player_sum']) > tol:
+            return False, (f"header {s['header']:,} and the sum of its players {s['player_sum']:,} differ by more "
+                           f"than the rounding ({tol:,})")
+        return True, 'header and player sum agree'
+    if s['header_ok'] or (s['players_read'] == s['players'] and s['player_sum'] is not None):
+        return True, 'one source only (' + ('header' if s['header_ok'] else 'player sum') + ')'
+    return False, 'not read'
+
+
+def gap_check(d, D, mine, theirs, pv=None, elapsed=None):
+    """(gap or None, disputed reason or None, notes) for one reading, against the previous one when given."""
+    ts, a, sa, b, sb = gap_of(d, D, mine, theirs)
+    notes, bad = [], []
+    for side, lab in ((mine, 'our'), (theirs, 'their')):
+        ok, n = side_agreement(ts, side)
+        if not ok and n != 'not read':
+            bad.append(f'{lab} side: {n}')
+        notes.append(f'{lab} side: {n}')
+    if pv is not None and elapsed is not None and elapsed > 0 and not bad:
+        _, pa, _, pb, _ = gap_of(pv, D, mine, theirs)
+        for now, was, lab in ((a, pa, 'our'), (b, pb, 'their')):
+            if now is None or was is None:
+                continue
+            up = TEAM_RATE * elapsed / 60 + TEAM_LUMP + 2 * ROUND_EACH * 2
+            if now - was > up:
+                bad.append(f'{lab} total rose {now - was:,} in {elapsed:.0f} s (more than {up:,.0f}: '
+                           f'6 x 3,000/min plus one objective-sized lump)')
+            elif was - now > TEAM_DROP + 2 * ROUND_EACH * 2:
+                bad.append(f'{lab} total fell {was - now:,} in {elapsed:.0f} s (team souls only fall by death losses)')
+    gap = (a - b) if a is not None and b is not None else None
+    return gap, ('; '.join(bad) or None), notes
+
+
 def apply_memory(players, flags):
     """Values the per-match memory (live/match_state.py) carried into this reading. A carried value was read in an
     earlier frame of the same match and is used only where this frame could not read it; every use is flagged
@@ -789,6 +842,26 @@ def build(reading, hero, prevs=None, hist_dir=None):
         R['gap']['call_settled'] = callof(lo) == callof(hi)
     else:
         R['gap'] = None
+    # plausibility: two sources must agree, and the change since the previous read must be possible
+    el = None
+    if pv:
+        c0, c1 = clock_sec(val(pv['clock'])), clock_sec(val(d['clock']))
+        dc = cap_of(d) - cap_of(pv)
+        el = (c1 - c0) if c0 is not None and c1 is not None and abs((c1 - c0) - dc) <= CLOCK_SLACK else dc
+    _, why, gnotes = gap_check(d, D, mine, theirs, pv, el)
+    if R['gap'] is not None:
+        R['gap']['sources'] = gnotes
+    if why:
+        last = None
+        for i in range(len(earlier) - 1, -1, -1):
+            q = earlier[i]
+            gq, wq, _ = gap_check(q, D, mine, theirs, earlier[i - 1] if i else None,
+                                  (cap_of(q) - cap_of(earlier[i - 1])) if i else None)
+            if gq is not None and not wq:
+                last = {'souls': gq, 'clock': val(q['clock']), 'age_s': cap_of(d) - cap_of(q)}
+                break
+        R['gap'] = {'disputed': why, 'last_agreed': last, 'read_value': R['gap']['souls'] if R['gap'] else None}
+        F.append(f'soul gap not reliable on this read: {why}')
     if pv:
         pts, pa, psa, pb, psb = gap_of(pv, D, mine, theirs)
         c0, c1 = clock_sec(val(pv['clock'])), clock_sec(val(d['clock']))
@@ -801,7 +874,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
         R['since_prev'] = {'file': os.path.basename(pv['_path']), 'clock': val(pv['clock']),
                            'elapsed_s': dclock if clock_ok else dcap,
                            'elapsed_source': 'game clock' if clock_ok else 'capture time'}
-        if pa is not None and pb is not None and R['gap']:
+        if pa is not None and pb is not None and R['gap'] and not R['gap'].get('disputed'):
             R['since_prev']['gap_was'] = pa - pb
             R['since_prev']['gap_change'] = R['gap']['souls'] - (pa - pb)
         # per-player plausibility vs previous reading
@@ -1046,7 +1119,12 @@ def render(R, D):
       f'player sums {k(ts["mine_player_sum"])} ({ts["mine_players_read"]}/6 read) vs {k(ts["theirs_player_sum"])} '
       f'({ts["theirs_players_read"]}/6 read)')
     g = R['gap']
-    if g:
+    if g and g.get('disputed'):
+        la = g.get('last_agreed')
+        W(f'  Gap: soul gap not reliable on this read ({g["disputed"]}); '
+          + (f'last agreed value {signed_k(la["souls"])} at clock {la["clock"]} ({fmt_sec(la["age_s"])} earlier)'
+             if la else 'no earlier agreed value'))
+    elif g:
         lo, hi = g['range']
         W(f'  Gap: {signed_k(g["souls"])} ({g["pct_of_enemy"]:+.1f}% of enemy souls), honest range {signed_k(lo)} to '
           f'{signed_k(hi)} ({g["range_pct"][0]:+.1f}% to {g["range_pct"][1]:+.1f}%): {g["range_note"]} -> '

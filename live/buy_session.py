@@ -66,6 +66,7 @@ def main():
     ap.add_argument('--reread', action='store_true')
     ap.add_argument('--readonly', action='store_true', help='refuse to write anything inside FRAMES_DIR (a live capture folder)')
     ap.add_argument('--tool-rounds', type=int, default=2)
+    ap.add_argument('--buy-opinion', action='store_true', help='include the opinion block (default: left out)')
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
     frames = os.path.abspath(a.frames)
@@ -77,6 +78,7 @@ def main():
     print(f'read {n} new frame(s) in {s:.0f} s into {readings}')
     import coach_live as CL
     import buy_memory as BMM
+    CL.BUY_OPINION = a.buy_opinion
     shops = sorted(glob.glob(os.path.join(frames, 'shop_*.png')))
     if not shops:
         print('no shop frames')
@@ -117,8 +119,15 @@ def main():
             sys.stdout = fh
             try:
                 CL.print_buy_request(args)
+                ok = None
+            except SystemExit as e:      # e.g. the local player not known yet at this moment
+                ok = str(e)
             finally:
                 sys.stdout = old
+        if ok:
+            os.remove(p)
+            print(f'  {w}: skipped ({ok})')
+            continue
         print(f'  wrote {p} ({os.path.getsize(p):,} bytes)')
 
 
