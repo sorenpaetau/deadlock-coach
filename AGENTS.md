@@ -65,6 +65,13 @@ Two pieces that stand on their own:
   come from layer 1. If an opinion's stated reason contradicts layer 1, the opinion is flagged on its page and the
   coach says so rather than repeating it. Source counts are reported as named creators and Reddit commenters
   separately, never as "strong players agree", and a Reddit thread counts once.
+- **Trust the model like a smart person; no rule machinery around it** (owner, 2026-12-13). The order above is
+  about how the information is labelled, not a rulebook the coach must follow step by step. The coach's
+  instructions stay short: this is how the game works (facts, marked as facts); this is what people say (opinion,
+  marked as opinion, with who said it); here are tools you can use (the calculator, ontology lookups); you are
+  smart, what should I do and why. No required claim formats, no checker gating its answer, no routing tables.
+  The work goes into how the information is structured and handed over. The structured-claims checker under
+  "Design decisions" is shelved for the coach; it stays in the repo as a tool for auditing our own pages.
 - **Where this is going** (owner, 2026-12-12): two tools on one knowledge layer, something to share in a public
   GitHub repo and post on the game's subreddit ("use this if you want to improve; this is how it works").
   *During a game:* one snapshot in, a short state-based suggestion out. *After a game:* a review from the match
