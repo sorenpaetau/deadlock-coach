@@ -1,8 +1,16 @@
 # Situations: Mid and late game, part 2: your hero's role
 
-Opinion layer. Paraphrased from strong-player videos and Reddit (see `playbook/sources.md`, Run 4 tags `yt-<id>` /
-`rd-<postid>` and older tags; Run 5 adds more `yt-` / `rd-` tags). Counts are independent authors; "(M from one
-thread)" means M of them are commenters in a single Reddit thread. Index: [situations.md](../situations.md).
+> **How to read the source lines** (recounted 2026-12-13 by `data_tools/recount_sources.py`, after
+> `playbook/REDTEAM.md`). Each "Who says it" gives two separate figures: *named creators* (video channels and
+> written guides; how many published after the change the reason depends on, 2026-11-26 or, for the Rift,
+> 2026-11-30; how many state a rank in the source header, which is unverified and often the title describing the
+> player shown) and *Reddit commenters* with the number of threads they came from. A thread counts once toward
+> independence. The grade counts named creators only: widely repeated 4+, some 2-3, single source 1, Reddit only
+> 0; Reddit comments support a grade but never raise it. A **Reason check** marks a stated reason that our fact
+> pages do not support; the principle is kept so you can see that guides say it.
+
+Opinion layer. Paraphrased from creator videos, written guides and Reddit (see `playbook/sources.md`, Run 4 tags `yt-<id>` /
+`rd-<postid>` and older tags; Run 5 adds more `yt-` / `rd-` tags). Index: [situations.md](../situations.md).
 Part 1 (mid and late game by the clock): [mid_late_clock.md](mid_late_clock.md).
 Trailing-team Rift resists were removed on 2026-11-30 (`ontology/mechanics/macro.md`): reasons that depend on them
 are marked **stale since 2026-11-30** and not counted.
@@ -24,9 +32,9 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   from the drop-off keeps the carry out of early fights; at high rank a bad matchup costs more. A late-spiking hero
   has no early spike, so its early game is about farm.
 - **Checkable facts**: trooper souls split 1.00 / 0.54 / 0.36 per player for 1 / 2 / 3 near: matches (`macro.md`).
-- **Who says it**: 8 authors (widely repeated): Paz [yt-2nnVJR_gCqM], Arcus (coach) [yt-WX-j7kwZtEk], IAmBerryBad
-  [yt-lkK2pqSEEhk], rangerns [yt-zERLgyPkGMg], Midknight [yt-zT3dcwlxufE], Ecoest [yt-QIy7P1Y4jOI], Coach Fel
-  [yt-p_vAPYoeyuA], Sensu [yt-ob6P3Dszvjw]; 6 post-patch.
+- **Who says it**: widely repeated: 8 named creators (6 after 2026-11-26, 6 state a rank): Paz [yt-2nnVJR_gCqM],
+  Arcus (coach) [yt-WX-j7kwZtEk], IAmBerryBad [yt-lkK2pqSEEhk], rangerns [yt-zERLgyPkGMg], Midknight
+  [yt-zT3dcwlxufE], Ecoest [yt-QIy7P1Y4jOI], Coach Fel [yt-p_vAPYoeyuA], Sensu [yt-ob6P3Dszvjw].
 - **Who disagrees**: none found.
 
 ### Farm to your item spike, then show up and fight
@@ -39,9 +47,10 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   fight gets a tiny split; a hyper-scaler's only job is not to fall behind (Parzelion).
 - **Checkable facts**: Unstoppable, Infuser, Escalating Exposure cost 6,400: matches (`out/items.md`). Four-way kill
   split ≈140 at ~12 min: matches (0.175 x 800, `macro.md`). "~1k souls/min target": not in our pages.
-- **Who says it**: 9 authors (widely repeated): Metro Deadlock [yt-sY0iicBlgcs], ftFades [yt-SntfDJYhb5Y], dew
-  [dew-macro], AVG [fight-or-farm-avg], IAmBerryBad [yt-lkK2pqSEEhk], Reddit user [rd-1ybro39 c:19tkq0zbveo75],
-  MikeSwift [yt--k9wju_Q_pA], Reddit user [rd-1ydnfbg c:19toblsi0b29u], Parzelion [yt-L1ExvVbMWKU]; 5 post-patch.
+- **Who says it**: widely repeated: 7 named creators (3 after 2026-11-26, 5 state a rank) + 2 Reddit commenters (2
+  threads): Metro Deadlock [yt-sY0iicBlgcs], ftFades [yt-SntfDJYhb5Y], dew [dew-macro], AVG [fight-or-farm-avg],
+  IAmBerryBad [yt-lkK2pqSEEhk], Reddit user [rd-1ybro39 c:19tkq0zbveo75], MikeSwift [yt--k9wju_Q_pA], Reddit user
+  [rd-1ydnfbg c:19toblsi0b29u], Parzelion [yt-L1ExvVbMWKU].
 - **Who disagrees**: Reddit user [rd-1y61u5z]: past ~10 min everyone should be positioned for kills; farm
   hard only right before a 6,400 item. Metro and ftFades warn against carries who keep farming past the spike.
 
@@ -55,9 +64,10 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   strong and that fight decides the game. A hard push on the far lane during a Rift pulls several enemies off it;
   their souls taken while they fight are lost to them; an Urn trip is time not farming.
 - **Checkable facts**: none.
-- **Who says it**: 8 authors (widely repeated): Paz [yt-2nnVJR_gCqM], Metro Deadlock [yt-sY0iicBlgcs], Reddit user
-  [rd-1ybro39 c:19tkaztaf9iir], rangerns [yt-zERLgyPkGMg], fatc_dl [yt-vN2POqkv0fk], Rgpenguin [yt-UcfJFweSrWo],
-  Shotty [yt-NNbrCxDiS4o], Reddit user [rd-1y4yo29 c:19teqhlvoozut]; 4 post-patch.
+- **Who says it**: widely repeated: 6 named creators (3 after 2026-11-26, 1 state a rank) + 2 Reddit commenters (2
+  threads): Paz [yt-2nnVJR_gCqM], Metro Deadlock [yt-sY0iicBlgcs], Reddit user [rd-1ybro39 c:19tkaztaf9iir],
+  rangerns [yt-zERLgyPkGMg], fatc_dl [yt-vN2POqkv0fk], Rgpenguin [yt-UcfJFweSrWo], Shotty [yt-NNbrCxDiS4o], Reddit
+  user [rd-1y4yo29 c:19teqhlvoozut].
 - **Who disagrees**: Piggy [yt-Wc1Se8e2gzU]: the team must contest the first Rift (reason **stale since
   2026-11-30**: it relied on the behind team's Rift resists).
 
@@ -69,8 +79,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   not make a Walker safe, the number who can arrive does; fewer sharers means more souls each.
 - **Checkable facts**: kill souls per participant fall with more sharers (1.25 / 0.575 / ... of base): matches. Walker
   souls 40% to nearby heroes: matches (`macro.md`).
-- **Who says it**: 3 authors (some): Tinjus [yt-fYAnjrHmCJk], fatc_dl [yt-vN2POqkv0fk], IAmBerryBad [yt-lkK2pqSEEhk];
-  1 post-patch.
+- **Who says it**: some: 3 named creators (1 after 2026-11-26, 1 state a rank): Tinjus [yt-fYAnjrHmCJk], fatc_dl
+  [yt-vN2POqkv0fk], IAmBerryBad [yt-lkK2pqSEEhk].
 - **Who disagrees**: none found.
 
 ### Never let a wave die unattended
@@ -80,7 +90,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   breakdown of fed players.
 - **Checkable facts**: bridge buff first spawns at 5:00: matches (`macro.md`). "Troopers are always the top source":
   not in our pages.
-- **Who says it**: 2 authors (some): IAmBerryBad [yt-lkK2pqSEEhk], Reddit user [rd-1y61u5z c:19t828kckp1dv]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank) + 1 Reddit commenter (1
+  thread): IAmBerryBad [yt-lkK2pqSEEhk], Reddit user [rd-1y61u5z c:19t828kckp1dv].
 - **Who disagrees**: none found.
 
 ### A snowballing carry takes every spare wave, camp and buff
@@ -89,7 +100,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
 - **Reason**: Souls are never wasted on a snowballing carry (Nik Krajnc); BasimZB has had the most success taking
   everything, and calls it a personal style.
 - **Checkable facts**: none.
-- **Who says it**: 2 authors (some): Nik Krajnc [yt-u_Sieyq31sQ], BasimZB [yt-ZuDZghmBX54]; 2 post-patch.
+- **Who says it**: some: 2 named creators (2 after 2026-11-26, 1 state a rank): Nik Krajnc [yt-u_Sieyq31sQ],
+  BasimZB [yt-ZuDZghmBX54].
 - **Who disagrees**: none found (the same Nik row says low-soul-need heroes should leave these to teammates).
 
 ### Weak early? Buy one item that lets you fight sooner
@@ -98,7 +110,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
 - **Reason**: Gun builds struggle early-mid; Trophy Collector's sprint and soul ramp carry you to late (Sensu); an early
   fighting item lets you put urgency on the game instead of waiting to scale (Parzelion).
 - **Checkable facts**: Trophy Collector stacks sprint speed and souls per minute on kills/assists: matches (`out/items.md`).
-- **Who says it**: 2 authors (some): Sensu [yt-zxJyhMbDtmE], Parzelion [yt-MQhxKCADVjE]; 2 post-patch.
+- **Who says it**: some: 2 named creators (2 after 2026-11-26, 1 state a rank): Sensu [yt-zxJyhMbDtmE], Parzelion
+  [yt-MQhxKCADVjE].
 - **Who disagrees**: fineokay [yt-zY3FIfvOQ2g]: Trophy Collector is for roamers who fight constantly early-mid, not
   for side-lane farm carries (Wraith, Geist, Pocket named): it cuts your damage to NPCs (−15%, matches `out/items.md`)
   and only pays while you fight; not strong in the current meta.
@@ -110,7 +123,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
 - **Reason**: Every utility slot on a carry is a damage item not bought, and a carry must stay alive to deal damage.
 - **Checkable facts**: Inhibitor −30% outgoing damage: matches. Crippling Headshot −16% bullet and spirit resist:
   matches (`out/items.md`).
-- **Who says it**: 2 authors (some): counter-video author [counter-video], GuyWitaMustache [counter-guywita]; 0 post-patch.
+- **Who says it**: some: 2 named creators (0 after 2026-11-26, 1 state a rank): counter-video author
+  [counter-video], GuyWitaMustache [counter-guywita].
 - **Who disagrees**: none found.
 
 ### Hyper carry: farming items first; Cultist Sacrifice on Hard camps
@@ -123,8 +137,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   first spawn at 8:00: matches. "~600 souls per camp": not in our pages (camp sizes unknown). Rgpenguin's "about 180%
   souls": differs: our page says 170% bonus souls; +30% weapon damage vs NPCs: matches; "also buildings": not in our
   pages (`out/items.md`).
-- **Who says it**: 3 authors (some): Tinjus [yt-fYAnjrHmCJk], Rgpenguin [yt-UcfJFweSrWo], Sensu [yt-ob6P3Dszvjw];
-  3 post-patch.
+- **Who says it**: some: 3 named creators (3 after 2026-11-26, 1 state a rank): Tinjus [yt-fYAnjrHmCJk], Rgpenguin
+  [yt-UcfJFweSrWo], Sensu [yt-ob6P3Dszvjw].
 - **Who disagrees**: none found.
 
 ### Losing lane: don't follow your partner into bad trades
@@ -137,7 +151,8 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   trades; trading without the defensive buff loses HP for nothing (Vezdav).
 - **Checkable facts**: his souls example (≈4.5K vs 4.9K, +1.6K from kill, wave and Guardian): not in our pages
   (match anecdote). "Rat King loses 60-70% of lanes": not in our pages.
-- **Who says it**: 2 authors (some): IAmBerryBad [yt-lkK2pqSEEhk], Vezdav [yt-10KR0H9Ef8g]; 0 post-patch.
+- **Who says it**: some: 2 named creators (0 after 2026-11-26, 2 state a rank): IAmBerryBad [yt-lkK2pqSEEhk],
+  Vezdav [yt-10KR0H9Ef8g].
 - **Who disagrees**: none found (argues against "laning does not matter").
 
 ### In fights, play behind your frontline
@@ -145,7 +160,7 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   the Shrine or objective instead of walking into a fight.
 - **Reason**: Chasing puts the carry out of position; its damage is worth more alive.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): fineokay [yt-rFwmwQkhpl8]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 0 state a rank): fineokay [yt-rFwmwQkhpl8].
 - **Who disagrees**: none found.
 
 ### Urn delivered next to an ally: the carry keeps the orbs (new in Run 5)
@@ -153,7 +168,7 @@ share threshold; one gives a souls/min benchmark (see Bare recommendations in th
   the orbs; a support lets the carry take them.
 - **Reason**: An ally who hits an orb splits its souls; orbs nobody touches go fully to the runner when they vanish.
 - **Checkable facts**: an ally who secures an orb shares it: matches (`macro.md`; the wiki says 50/50 with the runner).
-- **Who says it**: 1 author (single source): Remmy- [yt-nMzPyGWUtIc]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Remmy- [yt-nMzPyGWUtIc].
 - **Who disagrees**: Rgpenguin [yt-UcfJFweSrWo]: a hyper carry should not take the Urn at all when a Walker is open.
 
 ## You are a tempo / active hero (not the carry)
@@ -171,10 +186,10 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
 - **Checkable facts**: two players on a wave = 108% total: matches. Kill team totals 125 / 115 / 85 / 70 / 55%: matches.
   Six sharers "under half": differs: our page says 50% (`macro.md`). Killer 79% / assister 36% for two: matches
   (2.2 : 1 ratio, `macro.md` [inferred]). Harrow core ~15k: not in our pages.
-- **Who says it**: 8 authors (2 from one thread) (widely repeated): Rgpenguin [yt-Cw9C_NjaWPE, yt-UcfJFweSrWo],
-  AndrewChicken [yt-ptd5MmdqIZE], Reddit user [rd-1yazqwb c:19tir6agjqkaq], Nik Krajnc [yt-u_Sieyq31sQ], Paz
-  [lane-guide-paz], POSHYPOP [yt-kthi1t_pR28], Reddit users [rd-1ydtqyo c:19tooth3lrxhd, c:19topgei55av8];
-  6 post-patch.
+- **Who says it**: widely repeated: 5 named creators (3 after 2026-11-26, 1 state a rank) + 3 Reddit commenters (2
+  threads, up to 2 from one): Rgpenguin [yt-Cw9C_NjaWPE, yt-UcfJFweSrWo], AndrewChicken [yt-ptd5MmdqIZE], Reddit
+  user [rd-1yazqwb c:19tir6agjqkaq], Nik Krajnc [yt-u_Sieyq31sQ], Paz [lane-guide-paz], POSHYPOP [yt-kthi1t_pR28],
+  Reddit users [rd-1ydtqyo c:19tooth3lrxhd, c:19topgei55av8].
 - **Who disagrees**: Reddit user [rd-1yarj6g c:19tugazqrtcx0] (says he plays carry): if the carry cannot reach a
   crashing wave in time, a teammate should push it; the game state matters more than feeding the carry that wave.
 
@@ -184,8 +199,9 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
 - **Reason**: Tempo heroes earn through kills, assists and pushes and want to snowball and end before counter items and
   late carries arrive; an always-on kit can press any time.
 - **Checkable facts**: "falls off around 30 min": not in our pages.
-- **Who says it**: 4 authors (2 from one thread) (widely repeated): Reddit user [rd-1ydnfbg c:19tobhnd6ap8i], Reddit
-  user [rd-1ydnfbg c:19ttfqnpuyjb8], Reddit user [rd-1ybro39 c:19tkq0zbveo75], AVG [fight-or-farm-avg]; 3 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank) + 3 Reddit commenters (2
+  threads, up to 2 from one): Reddit user [rd-1ydnfbg c:19tobhnd6ap8i], Reddit user [rd-1ydnfbg c:19ttfqnpuyjb8],
+  Reddit user [rd-1ybro39 c:19tkq0zbveo75], AVG [fight-or-farm-avg].
 - **Who disagrees**: Reddit user [rd-1ydnfbg c:19tob3a55ou9t]: calls Infernus a late-game carry.
 
 ### Assassins hunt, they don't farm hard camps
@@ -193,7 +209,8 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
   targets (solo carries, supports) with the team, while the carry farms the side lane.
 - **Reason**: It clears camps badly and gains souls fastest from kills; assassins equalise through picks.
 - **Checkable facts**: none.
-- **Who says it**: 2 authors (some): Tangerine [yt-zjnLopdtpdg], Ecoest [yt-QIy7P1Y4jOI]; 2 post-patch.
+- **Who says it**: some: 2 named creators (2 after 2026-11-26, 0 state a rank): Tangerine [yt-zjnLopdtpdg], Ecoest
+  [yt-QIy7P1Y4jOI].
 - **Who disagrees**: none found.
 
 ### Gank only with a catch; skip defensive targets (new in Run 5)
@@ -203,7 +220,7 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
 - **Reason**: With no catch the target escapes; a defensive target will not die, while looking and finding nothing
   costs little.
 - **Checkable facts**: Plated Armor deflects 30% of bullets, blocks 50% of on-hit effects: matches (`out/items.md`).
-- **Who says it**: 1 author (single source): Deathy [yt-6d-6FmQcKvI]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Deathy [yt-6d-6FmQcKvI].
 - **Who disagrees**: none found.
 
 ### Pick heroes buy one offensive counter so the catch dies
@@ -213,7 +230,8 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
 - **Reason**: A pick hero must convert catches into kills; roamers are always near the important enemies.
 - **Checkable facts**: Capacitor slows, blocks stamina and silences movement: matches. Knockdown 0.5 s stun after 2 s:
   matches (`out/items.md`).
-- **Who says it**: 2 authors (some): counter-video author [counter-video], GuyWitaMustache [counter-guywita]; 0 post-patch.
+- **Who says it**: some: 2 named creators (0 after 2026-11-26, 1 state a rank): counter-video author
+  [counter-video], GuyWitaMustache [counter-guywita].
 - **Who disagrees**: HERESY [optional-items]: Knockdown only on heroes with CC to follow up.
 
 ### Ult-reliant heroes anchor a side lane
@@ -221,7 +239,7 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
   (Venator, Graves) anchor a side lane and let enemies come to them.
 - **Reason**: A hero strong only while the ult is up has impact only then, however rich.
 - **Checkable facts**: Venator ult cooldown 160 s: matches (`ontology/heroes/venator.md`).
-- **Who says it**: 1 author (single source): AVG [fight-or-farm-avg]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): AVG [fight-or-farm-avg].
 - **Who disagrees**: none found (AVG: roles shift with patches).
 
 ### Burst heroes: short trades, commit at half HP
@@ -231,7 +249,7 @@ Yamato, Shiv, Haze, Paradox, Holliday, Abrams); you need fewer souls than your c
   half-HP target falls to one burst cycle.
 - **Checkable facts**: Lash Flog 9 s cooldown: differs: our page says 26 s base, 10 s after T2 (`ontology/heroes/lash.md`).
   Flog heal 40%, 55% at T3: matches. T3 +80 damage: matches. Ground Strike ~0.5 s lock: not in our pages.
-- **Who says it**: 1 author (single source): Deathy [yt-6QUckxgfuzw]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): Deathy [yt-6QUckxgfuzw].
 - **Who disagrees**: none found (argues against opening with Ground Strike).
 
 ## You are a support
@@ -246,8 +264,8 @@ usually hold one of the smaller souls shares on your team. No threshold given.
   first time it is caught alone; supports multiply allies; shields turn into won fights on a carry who survives.
 - **Checkable facts**: "31% of time near an ally" (one coached player): not in our pages. Mina lowest base HP: matches
   (630, `ontology/heroes/mina.md`).
-- **Who says it**: 4 authors (widely repeated): Paz [yt-2nnVJR_gCqM], Coach Fel [yt-oD-pjHIWrKI], Ecoest
-  [yt-QIy7P1Y4jOI], JBWestside [yt-1b4gSpJqEzI]; 3 post-patch.
+- **Who says it**: widely repeated: 4 named creators (3 after 2026-11-26, 1 state a rank): Paz [yt-2nnVJR_gCqM],
+  Coach Fel [yt-oD-pjHIWrKI], Ecoest [yt-QIy7P1Y4jOI], JBWestside [yt-1b4gSpJqEzI].
 - **Who disagrees**: none found (Paz: the "support" label is misleading; value players can carry).
 
 ### Supports buy counters early
@@ -257,15 +275,16 @@ usually hold one of the smaller souls shares on your team. No threshold given.
 - **Reason**: Supports are in every early skirmish, and early counters land before carries own Dispel; Slowing Hex
   stops heroes who escape a lot. (JBWestside and Incon give no reason for the role split itself.)
 - **Checkable facts**: none.
-- **Who says it**: 4 authors (widely repeated): counter-video author [counter-video], GuyWitaMustache
-  [counter-guywita], JBWestside [yt-1b4gSpJqEzI], Incon [yt-Ne2dXJbxWD8]; 1 post-patch.
+- **Who says it**: widely repeated: 4 named creators (1 after 2026-11-26, 1 state a rank): counter-video author
+  [counter-video], GuyWitaMustache [counter-guywita], JBWestside [yt-1b4gSpJqEzI], Incon [yt-Ne2dXJbxWD8].
 - **Who disagrees**: none found.
 
 ### Utility supports prioritise cooldown reduction
 - **Principle**: A supportive spirit hero whose abilities carry utility prioritises cooldown reduction.
 - **Reason**: Utility cooldowns can decide team fights, and you deal damage more often.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Reddit user [rd-1y674tb c:19t8fr1ns2ude]; 1 post-patch.
+- **Who says it**: Reddit only: no named creator + 1 Reddit commenter (1 thread): Reddit user [rd-1y674tb
+  c:19t8fr1ns2ude].
 - **Who disagrees**: AShires [yt-sbHLsjvtn-A] and Dreamer [yt-QpUUlNRkZMM]: ability cooldown is weak; buy Refresher or
   shorten item actives (see "Cooldown items" in [mid_late_clock.md](mid_late_clock.md)).
 
@@ -275,7 +294,7 @@ usually hold one of the smaller souls shares on your team. No threshold given.
 - **Reason**: It is only strong when it sets up your own skill shots ("terrible win rate" otherwise).
 - **Checkable facts**: 0.5 s stun after 2 s, longer vs airborne, 35 s cd, 3,200: matches (`out/items.md`). Win rate: not
   in our pages.
-- **Who says it**: 1 author (single source): HERESY [optional-items]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): HERESY [optional-items].
 - **Who disagrees**: GuyWitaMustache [counter-guywita]: roamers/supports buy it early; Ecoest [yt-QIy7P1Y4jOI]: Knockdown
   vs fliers.
 
@@ -291,9 +310,9 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
   fragile hero from a lethal targeted ult.
 - **Checkable facts**: Mina 630 HP, lowest of 45: matches (`ontology/heroes/mina.md`). Pocket and Vindicta "squishy":
   differs: by base HP they rank 16th and 26th. The multiplication is arithmetic, not stored.
-- **Who says it**: 4 authors (widely repeated): HERESY [optional-items], Xhitoman [yt--lEyasEsFZg], counter-video
-  author [counter-video], GlutenSnake [yt-30lXEC9NgJ8] (Plated Armor "mandatory" near the front, no reason given);
-  1 post-patch.
+- **Who says it**: widely repeated: 4 named creators (1 after 2026-11-26, 2 state a rank): HERESY [optional-items],
+  Xhitoman [yt--lEyasEsFZg], counter-video author [counter-video], GlutenSnake [yt-30lXEC9NgJ8] (Plated Armor
+  "mandatory" near the front, no reason given).
 - **Who disagrees**: GuyWitaMustache [counter-guywita]: frontliners want movement and longevity (Warp Stone, Stamina
   Mastery, Heroic Aura) rather than pure resist stacking.
 
@@ -301,7 +320,7 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
 - **Principle**: In mid game a frontliner anchors lanes that need pushing and soaks ganks.
 - **Reason**: Frontliners stabilise and waste enemy time.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Ecoest [yt-QIy7P1Y4jOI]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Ecoest [yt-QIy7P1Y4jOI].
 - **Who disagrees**: none found.
 
 ### A frontliner needs real damage threat (new in Run 5)
@@ -310,7 +329,8 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
 - **Reason**: Space comes from pressure: enemies ignore a frontliner who cannot punish them, so a tank build without
   damage is just a big target.
 - **Checkable facts**: none.
-- **Who says it**: 2 authors (some): Weaverstein [yt-v3Kk16Cq1LE], Bigcat Deadlock [yt-iNCoERLWPzg]; 0 post-patch.
+- **Who says it**: some: 2 named creators (0 after 2026-11-26, 0 state a rank): Weaverstein [yt-v3Kk16Cq1LE],
+  Bigcat Deadlock [yt-iNCoERLWPzg].
 - **Who disagrees**: Vezdav [yt-10KR0H9Ef8g]: on a carry/frontline hybrid, gun items early, then most souls into
   vitality and resists after the mid game, because you already deal enough damage.
 
@@ -321,7 +341,7 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
   Rat Kings who buy it win less (stat claim, no number).
 - **Checkable facts**: Fortitude +375 HP: matches (`out/items.md`). Rat King armour barrier = 15% max HP (+10% at T3):
   matches (`ontology/heroes/rat-king.md`). Return Fire win rate: not in our pages.
-- **Who says it**: 1 author (single source): Coach Fel [yt-ymOBiB-SpvY]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): Coach Fel [yt-ymOBiB-SpvY].
 - **Who disagrees**: none found.
 
 ### Tanky hero: take dropped soul bags before turning (new in Run 5)
@@ -330,7 +350,7 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
 - **Reason**: High base health absorbs the damage while you secure the souls.
 - **Checkable facts**: Dynamo 3,800 vs Abrams 3,600 HP without health items: differs in size: our base-stat pages give
   2,750 vs 2,290 at 32,100 souls (`dynamo.md`, `abrams.md`); Dynamo above Abrams matches (830 vs 760 base).
-- **Who says it**: 1 author (single source): Teetwo [yt-qlRK8rrn55M]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Teetwo [yt-qlRK8rrn55M].
 - **Who disagrees**: none found.
 
 ### %-health and execute damage counter big-HP tanks
@@ -338,7 +358,7 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
   high-HP, shield-based tank.
 - **Reason**: Their damage scales with your large pool, and Shiv's execute ignores shields.
 - **Checkable facts**: Shiv's execute goes through shields: not in our pages.
-- **Who says it**: 1 author (single source): fatc_dl [yt-vN2POqkv0fk]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 0 state a rank): fatc_dl [yt-vN2POqkv0fk].
 - **Who disagrees**: none found.
 
 ## Your hero's kit (other role signals)
@@ -352,7 +372,8 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
 - **Checkable facts**: costs 3,200: matches. 12% spirit resist, 25 spirit power, 6 s cd, −30% on light melee: matches.
   Lifestrike 1.5x cooldown on light melee: matches (`out/items.md`). Applies to every hero hit by one melee: not in
   our pages.
-- **Who says it**: 1 author (single source): Melee Infernus [yt-GIRquG8svd8]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): Melee Infernus
+  [yt-GIRquG8svd8].
 - **Who disagrees**: none found.
 
 ### Slow hero with no escape: leave the side lane, farm jungle (new in Run 5)
@@ -360,7 +381,7 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
   8:00 farm Sinner's and camps; fight the Rift with the team, or split push if it is not winnable.
 - **Reason**: Caught alone in a side lane, such a hero just dies to a gank; AoE kits are good at the Rift.
 - **Checkable facts**: Sinner's Sacrifice and Hard camps first spawn at 8:00: matches (`macro.md`).
-- **Who says it**: 1 author (single source): Vezdav [yt-10KR0H9Ef8g]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): Vezdav [yt-10KR0H9Ef8g].
 - **Who disagrees**: none found (compare "Don't go deep blind" in the carry section: no-escape carries should not
   farm deep when enemies are unseen).
 
@@ -370,8 +391,8 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
   hero.
 - **Reason**: Even shared souls arrive faster than slow solo clears.
 - **Checkable facts**: two players on a wave get 0.54 each: matches (`macro.md`). Trophy Collector: see `out/items.md`.
-- **Who says it**: 2 authors (2 from one thread) (some): Reddit users [rd-1ydtqyo c:19toniqrswpxf, c:19tonld42low1];
-  2 post-patch.
+- **Who says it**: Reddit only: no named creator + 2 Reddit commenters (1 thread): Reddit users [rd-1ydtqyo
+  c:19toniqrswpxf, c:19tonld42low1].
 - **Who disagrees**: fineokay [yt-zY3FIfvOQ2g]: Trophy Collector only pays on roamers who fight constantly.
 
 ### Outrange the lane: let the wave rest on your side
@@ -379,7 +400,8 @@ the hero's max-health rank in `ontology/heroes/`). No threshold given.
   push hard or jump them instead.
 - **Reason**: Enemies must leave cover to farm, so range turns into damage and zoning with a long walk back for them.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Nik Krajnc [yt-u_Sieyq31sQ]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): Nik Krajnc
+  [yt-u_Sieyq31sQ].
 - **Who disagrees**: none found.
 
 ## Team composition
@@ -392,7 +414,8 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
 - **Reason**: A team with no mouse-1 scaler gets outscaled; zero tanks with only squishy backliners loses; the enemy can
   still change picks, so your own team is the reliable thing to plan around; fewer side-lane farmers each get more.
 - **Checkable facts**: none.
-- **Who says it**: 2 authors (some): Midknight [yt-zT3dcwlxufE], AVG [yt-wQCYfKbIkW4]; 1 post-patch.
+- **Who says it**: some: 2 named creators (1 after 2026-11-26, 2 state a rank): Midknight [yt-zT3dcwlxufE], AVG
+  [yt-wQCYfKbIkW4].
 - **Who disagrees**: ftFades [yt-SntfDJYhb5Y]: in solo queue avoid teammate-dependent heroes (Nurse Harrow) and pick
   high-agency ones instead.
 
@@ -402,8 +425,8 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
 - **Reason**: You only get part of each shared wave anyway, so a delivered Urn is worth more; the flex hero stays
   useful without souls.
 - **Checkable facts**: none.
-- **Who says it**: 2 authors (some): IAmBerryBad [yt-lkK2pqSEEhk], Reddit user [rd-1yazqwb c:19tir6agjqkaq];
-  1 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank) + 1 Reddit commenter (1
+  thread): IAmBerryBad [yt-lkK2pqSEEhk], Reddit user [rd-1yazqwb c:19tir6agjqkaq].
 - **Who disagrees**: none found.
 
 ### Solo queue: pick high-agency heroes
@@ -412,7 +435,7 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
 - **Reason**: A teammate-dependent hero cannot carry a lobby you are better than; a strong hero you skip may go to the
   enemy.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): ftFades [yt-SntfDJYhb5Y]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): ftFades [yt-SntfDJYhb5Y].
 - **Who disagrees**: Midknight [yt-zT3dcwlxufE]: wants a support in the ideal comp.
 
 ### Pick one plan: picks or grouped objectives
@@ -420,14 +443,14 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
   plan: set up picks, or force objectives together; split 1v1s lose on both fronts.
 - **Reason**: Doing neither leaves no control and the enemy takes Mid Boss.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): pot_dl [yt-_vn3iy98W3Q]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): pot_dl [yt-_vn3iy98W3Q].
 - **Who disagrees**: none found.
 
 ### A healer behind you: trade aggressively as frontline
 - **Principle**: With a healer (Nurse Harrow (?)) on your team, a frontliner can play far more aggressively.
 - **Reason**: The healer keeps topping you up, so trades that would be bad become fine.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Adam [yt-3dmdfiTiuKI]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): Adam [yt-3dmdfiTiuKI].
 - **Who disagrees**: none found.
 
 ### Your team is one damage type: flex heroes build the other (new in Run 5)
@@ -435,7 +458,7 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
   very tanky enemy pivot (e.g. Spirit Lash to gun, rushing Siphon Bullets). Keep a second option ready.
 - **Reason**: The enemy cannot stack one resist to beat your whole team, and you are never fully countered.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Nightlyy [yt-m2AAaMPxBAA]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Nightlyy [yt-m2AAaMPxBAA].
 - **Who disagrees**: none found.
 
 ### Bullet-resist shred pairs with gun heroes
@@ -444,7 +467,7 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
 - **Reason**: Bullet resist shred only raises weapon damage.
 - **Checkable facts**: Rat King's rats reduce bullet resist per bite: matches (`ontology/heroes/rat-king.md`). Example
   target at −19% / −40%: not in our pages.
-- **Who says it**: 1 author (single source): Piggy [yt-Wc1Se8e2gzU]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): Piggy [yt-Wc1Se8e2gzU].
 - **Who disagrees**: none found.
 
 ## Learning a hero or the game
@@ -458,8 +481,8 @@ a healer on your team, pick heroes vs team-fight heroes, bullet-shred plus gun h
   Sacrifice for the farming she must do); pick-one blocks let you adapt mid-match without scanning the shop.
 - **Checkable facts**: Monster Rounds +25% weapon damage / bullet resist vs NPCs: matches. Upgrades into Cultist
   Sacrifice, 170% bonus souls: matches (`out/items.md`). "Wraith has poor lane clear": not in our pages.
-- **Who says it**: 3 authors (3 from one thread) (some): Reddit user [rd-1uwr4g4 c:oxldfpo], Reddit user
-  [rd-1uwr4g4 c:oxmk5cy], Reddit user [rd-1uwr4g4 c:oxleaze]; 0 post-patch.
+- **Who says it**: Reddit only: no named creator + 3 Reddit commenters (1 thread): Reddit user [rd-1uwr4g4
+  c:oxldfpo], Reddit user [rd-1uwr4g4 c:oxmk5cy], Reddit user [rd-1uwr4g4 c:oxleaze].
 - **Who disagrees**: three commenters [reddit-start-building c:oxlckqm, c:oxle8e9, c:oxmdmh2]: stick to top builds for
   ~100 hours first (no reason given); one [c:oxlny9z]: make builds as early as you like, the only cost is a lower rank
   for a while.

@@ -254,7 +254,7 @@ pre-patch; one commenter states Ascendant (c:oxle8e9), others state no rank.
   (`out/items.md`). Monster Rounds upgrades into Cultist Sacrifice: matches (`economy_and_slots.md`). Cultist
   Sacrifice consumes an NPC for 170% bonus souls plus a buff: matches (`out/items.md`). "Wraith has poor lane clear":
   not in our pages.
-- **Source**: `[reddit-start-building c:oxldfpo]` (u/TesloTorpedo, 2026-07-15, rank not stated, pre-patch).
+- **Source**: `[reddit-start-building c:oxldfpo]` (Reddit user, 2026-07-15, rank not stated, pre-patch).
 
 **Counter-buying is the skill to practise, not build-making.**
 - **Claim**: Even high-Eternus players mostly use existing left-to-right builds; what they adapt is counter-buys
@@ -264,7 +264,7 @@ pre-patch; one commenter states Ascendant (c:oxle8e9), others state no rank.
   hero-specific. (Item reasons are not given here; see `counter_buying.md` v2 for those items.)
 - **Applies when**: any rank; the claim about what Eternus players do is hearsay (one named streamer).
 - **Checkable facts**: none (the item effects are checked in `counter_buying.md`).
-- **Source**: `[reddit-start-building c:oxlfeqp]` (u/switzer3, 2026-07-15, rank not stated, pre-patch).
+- **Source**: `[reddit-start-building c:oxlfeqp]` (Reddit user, 2026-07-15, rank not stated, pre-patch).
 - Fits our own measurement above ("Builds are menus", `[build-adherence]`): 158 of 171 Eternus players bought almost
   only items from their build but only ~36% of what it lists.
 
@@ -278,8 +278,8 @@ pre-patch; one commenter states Ascendant (c:oxle8e9), others state no rank.
 - **Applies when**: after you know the hero (one commenter says ~100 games on it first, `c:oxleaze`).
 - **Checkable facts**: 4.8K is the big step in all three categories: matches (`economy_and_slots.md`). Tesla Bullets
   and Toxic Bullets are both Weapon items (Tesla upgrades into Capacitor; Toxic is Weapon T3): matches.
-- **Source**: `[reddit-start-building c:oxmk5cy]` (u/Available-Lab4363, 2026-07-15, rank not stated, pre-patch);
-  `[reddit-start-building c:oxleaze]` (u/Iulico, same thread).
+- **Source**: `[reddit-start-building c:oxmk5cy]` (Reddit user, 2026-07-15, rank not stated, pre-patch);
+  `[reddit-start-building c:oxleaze]` (Reddit user, same thread).
 - **Partly answers v1 Gap** "Are there per-hero skip-weapon / skip-spirit-4.8K rules?": this commenter's view is that
   most heroes should hit the off-category spike too, eventually. No per-hero list.
 

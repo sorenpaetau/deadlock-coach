@@ -29,7 +29,7 @@ Reddit tags give comment ids, e.g. `[reddit-counter-thread c:phgw4zz]`.
 - Post id: `1x8gsjh` (https://www.reddit.com/r/DeadlockTheGame/comments/1x8gsjh/)
 - File: `sources/reddit_1x8gsjh_counter_items.json`
 - Date: 2026-10-17 (post `created_utc` 1792260065). 237 upvotes, 40 comments reported; the file holds 14 top-level comments (more were not fetched).
-- Author and credibility: post by NathanMC_, who promotes his own counter-item helper site. No rank stated. Comment authors state no ranks either.
+- Author and credibility: post by a Reddit user [rd-1x8gsjh], who promotes his own counter-item helper site. No rank stated. Comment authors state no ranks either.
 - Tag format: `c:<comment id>` points to a comment in the file, e.g. `c:phgw4zz`.
 
 ### Unmatched tags
@@ -48,11 +48,11 @@ title, description or speaker says; none is verified. "Pre-patch" = published be
 
 | tag | title (short) | author | date | claimed rank | file | used in |
 |---|---|---|---|---|---|---|
-| `reddit-start-building` | How do i actually start building? | u/Wuschelfy (thread) | 2026-07-15, pre-patch | none by OP; an Ascendant commenter | reddit_1uwr4g4.md | itemization, counter_buying |
-| `reddit-vs-celeste` | [Hero Counter Series #03] How do you actually play against Celeste? | u/tinguwOw (thread) | 2026-09-27, pre-patch | none | reddit_1wrjxdn.md | heroes/celeste, counter_buying |
-| `reddit-high-souls` | How to counter High souls players | u/sonic298 (thread) | 2026-12-03 | none (newer player) | reddit_1ybs84q.md | macro, counter_buying |
-| `reddit-macro-not-counters` | A lot of the solutions to your problems is in the Macro and not Counter-buys. | u/chuby2005 (thread) | 2026-12-06 | none by OP; commenters state Phantom/Oracle | reddit_1yemlsy.md | macro |
-| `reddit-antiheal` | what can I do vs massive heals and tankiness? | u/mad_katarina (thread) | 2026-12-08 | none | reddit_1yg2vzp.md | counter_buying |
+| `reddit-start-building` | How do i actually start building? | Reddit user (thread) | 2026-07-15, pre-patch | none by OP; an Ascendant commenter | reddit_1uwr4g4.md | itemization, counter_buying |
+| `reddit-vs-celeste` | [Hero Counter Series #03] How do you actually play against Celeste? | Reddit user (thread) | 2026-09-27, pre-patch | none | reddit_1wrjxdn.md | heroes/celeste, counter_buying |
+| `reddit-high-souls` | How to counter High souls players | Reddit user (thread) | 2026-12-03 | none (newer player) | reddit_1ybs84q.md | macro, counter_buying |
+| `reddit-macro-not-counters` | A lot of the solutions to your problems is in the Macro and not Counter-buys. | Reddit user (thread) | 2026-12-06 | none by OP; commenters state Phantom/Oracle | reddit_1yemlsy.md | macro |
+| `reddit-antiheal` | what can I do vs massive heals and tankiness? | Reddit user (thread) | 2026-12-08 | none | reddit_1yg2vzp.md | counter_buying |
 | `counter-guywita` | An Eternus Guide to Counter Buying (YouTube KX5pU9tOuwQ) | GuyWitaMustache | 2026-10-23, pre-patch | Eternus (title) | yt_KX5pU9tOuwQ.md | counter_buying, itemization |
 | `optional-items` | An Eternus' Guide to "Optional" Items (YouTube YinpOpNjpLg) | HERESY | 2026-09-11, pre-patch | Eternus (title) | yt_YinpOpNjpLg.md | itemization, counter_buying |
 | `one-counter-each` | 1 Counter For EVERY Deadlock Hero (YouTube C3yn9SdVHZ8) | AndrewChicken | 2026-11-03, pre-patch | none (aimed at beginners) | yt_C3yn9SdVHZ8.md | counter_buying |
@@ -179,32 +179,32 @@ separate authors; the author column gives the OP only.
 | `yt-eAVaSUS2hiA` | Why I'm the #1 Vindicta in Deadlock | JAW | 2026-12-05, post-patch | #1 Vindicta (from title) | yt_eAVaSUS2hiA.md | no rows (banter) |
 | `yt-zxJyhMbDtmE` | Why Gun Drifter is Running Eternus Lobbies | Sensu | 2026-12-10, post-patch | Eternus (from title) | yt_zxJyhMbDtmE.md |  |
 | `yt-fYAnjrHmCJk` | The Venator is a monster. (Educational Carry) | Tinjus | 2026-12-09, post-patch | not stated | yt_fYAnjrHmCJk.md |  |
-| `rd-1y674tb` | What is the one item you build on pretty much everyone, and why? | u/ApocalFailed | 2026-11-26, post-patch | not stated | reddit_1y674tb.md |  |
-| `rd-1y61u5z` | How to generate a soul lead through farming when others are fighting | u/AriaKitsune14 | 2026-11-26, post-patch | mentioned in thread (unverified): eternus | reddit_1y61u5z.md |  |
-| `rd-1yar2nr` | Some of the "unwritten rules" about how the game works that are goo... | u/mattoi_ | 2026-12-02, post-patch | not stated | reddit_1yar2nr.md |  |
-| `rd-1yazqwb` | What is the macro like in high elo? Influences from other MOBAS? | u/Busy-Satisfaction320 | 2026-12-02, post-patch | not stated | reddit_1yazqwb.md |  |
-| `rd-1ybro39` | People perma fight while knowing its wrong | u/Paradoxziz | 2026-12-03, post-patch | mentioned in thread (unverified): eternus | reddit_1ybro39.md |  |
-| `rd-1ybvb01` | Is this game about kills or taking objectives? | u/Bearded_Pangolin | 2026-12-03, post-patch | not stated | reddit_1ybvb01.md |  |
-| `rd-1y9vh6e` | Counterbuying, just how much should you counterbuy? | u/ConnectCat6130 | 2026-12-01, post-patch | not stated | reddit_1y9vh6e.md |  |
-| `rd-1yao0cg` | Comeback feels bad now because micro has become more important than... | u/AlocasterTV | 2026-12-02, post-patch | not stated | reddit_1yao0cg.md |  |
-| `rd-1yik0a9` | Guide: How not to show on the map | u/NoTour5424 | 2026-12-11, post-patch | not stated | reddit_1yik0a9.md |  |
-| `rd-1yhc3om` | So what the fuck is the point of item? | u/Voidlord4450 | 2026-12-10, post-patch | not stated | reddit_1yhc3om.md |  |
-| `rd-1yfw18w` | The trinity of unfun no counterplay must buy items that need nerfs | u/swaggadanz | 2026-12-08, post-patch | not stated | reddit_1yfw18w.md |  |
-| `rd-1yiudmg` | Itemization in late game | u/OriginalTyphus | 2026-12-12, post-patch | not stated | reddit_1yiudmg.md |  |
-| `rd-1yc1mxr` | When should I farm? | u/WomboShlongo | 2026-12-03, post-patch | not stated | reddit_1yc1mxr.md |  |
-| `rd-1y76i38` | What should you buy if you accidentally end up with a bunch of soul... | u/Tokiw4 | 2026-11-27, post-patch | not stated | reddit_1y76i38.md |  |
-| `rd-1y6tja5` | what the fuck do you do if you geniunely cant farm a single camp | u/Devi1505 | 2026-11-27, post-patch | not stated | reddit_1y6tja5.md |  |
-| `rd-1ybmkrq` | Best heroes to rat/push objectives | u/nyssaR | 2026-12-03, post-patch | not stated | reddit_1ybmkrq.md |  |
-| `rd-1yg3nb7` | What to do when you're doing lane on your own? | u/Clean-Elderberry8835 | 2026-12-08, post-patch | not stated | reddit_1yg3nb7.md |  |
-| `rd-1ycdcpc` | How do I stop consistently losing the laning phase without having t... | u/Fluffy-Scientist-502 | 2026-12-04, post-patch | not stated | reddit_1ycdcpc.md |  |
-| `rd-1ygt0en` | How do I reliably *practice* laning phase? | u/SpahsgonnaSpah | 2026-12-09, post-patch | not stated | reddit_1ygt0en.md |  |
-| `rd-1yh8lkf` | How do you farm? | u/Actual-Bank6187 | 2026-12-10, post-patch | not stated | reddit_1yh8lkf.md |  |
-| `rd-1ydnfbg` | Why can I not use Infernus past laning phase? | u/JamSa | 2026-12-05, post-patch | not stated | reddit_1ydnfbg.md |  |
-| `rd-1yevb15` | Does anybody else have a complete lack of macro play in their stand... | u/iseecolorsofthesky | 2026-12-07, post-patch | mentioned in thread (unverified): phantom, top 1 | reddit_1yevb15.md |  |
-| `rd-1ybl839` | How am I supposed to improve my Macro game as a new player when no... | u/KarasuTabito | 2026-12-03, post-patch | mentioned in thread (unverified): eternus | reddit_1ybl839.md |  |
-| `rd-1yhv7mh` | I have unlocked all characters for ranked! Here are some quick thou... | u/Pazzberry101 | 2026-12-10, post-patch | not stated | reddit_1yhv7mh.md |  |
-| `rd-1yfyaja` | What are you supposed to do in lane here? | u/IClubSealCubs | 2026-12-08, post-patch | mentioned in thread (unverified): ascendant, phantom | reddit_1yfyaja.md |  |
-| `rd-1y6fpdl` | Not a big deal for most of the playerbase but this change has massi... | u/steelballsafury | 2026-11-27, post-patch | mentioned in thread (unverified): eternus | reddit_1y6fpdl.md | no rows (movement tech only) |
+| `rd-1y674tb` | What is the one item you build on pretty much everyone, and why? | Reddit user | 2026-11-26, post-patch | not stated | reddit_1y674tb.md |  |
+| `rd-1y61u5z` | How to generate a soul lead through farming when others are fighting | Reddit user | 2026-11-26, post-patch | mentioned in thread (unverified): eternus | reddit_1y61u5z.md |  |
+| `rd-1yar2nr` | Some of the "unwritten rules" about how the game works that are goo... | Reddit user | 2026-12-02, post-patch | not stated | reddit_1yar2nr.md |  |
+| `rd-1yazqwb` | What is the macro like in high elo? Influences from other MOBAS? | Reddit user | 2026-12-02, post-patch | not stated | reddit_1yazqwb.md |  |
+| `rd-1ybro39` | People perma fight while knowing its wrong | Reddit user | 2026-12-03, post-patch | mentioned in thread (unverified): eternus | reddit_1ybro39.md |  |
+| `rd-1ybvb01` | Is this game about kills or taking objectives? | Reddit user | 2026-12-03, post-patch | not stated | reddit_1ybvb01.md |  |
+| `rd-1y9vh6e` | Counterbuying, just how much should you counterbuy? | Reddit user | 2026-12-01, post-patch | not stated | reddit_1y9vh6e.md |  |
+| `rd-1yao0cg` | Comeback feels bad now because micro has become more important than... | Reddit user | 2026-12-02, post-patch | not stated | reddit_1yao0cg.md |  |
+| `rd-1yik0a9` | Guide: How not to show on the map | Reddit user | 2026-12-11, post-patch | not stated | reddit_1yik0a9.md |  |
+| `rd-1yhc3om` | So what the fuck is the point of item? | Reddit user | 2026-12-10, post-patch | not stated | reddit_1yhc3om.md |  |
+| `rd-1yfw18w` | The trinity of unfun no counterplay must buy items that need nerfs | Reddit user | 2026-12-08, post-patch | not stated | reddit_1yfw18w.md |  |
+| `rd-1yiudmg` | Itemization in late game | Reddit user | 2026-12-12, post-patch | not stated | reddit_1yiudmg.md |  |
+| `rd-1yc1mxr` | When should I farm? | Reddit user | 2026-12-03, post-patch | not stated | reddit_1yc1mxr.md |  |
+| `rd-1y76i38` | What should you buy if you accidentally end up with a bunch of soul... | Reddit user | 2026-11-27, post-patch | not stated | reddit_1y76i38.md |  |
+| `rd-1y6tja5` | what the fuck do you do if you geniunely cant farm a single camp | Reddit user | 2026-11-27, post-patch | not stated | reddit_1y6tja5.md |  |
+| `rd-1ybmkrq` | Best heroes to rat/push objectives | Reddit user | 2026-12-03, post-patch | not stated | reddit_1ybmkrq.md |  |
+| `rd-1yg3nb7` | What to do when you're doing lane on your own? | Reddit user | 2026-12-08, post-patch | not stated | reddit_1yg3nb7.md |  |
+| `rd-1ycdcpc` | How do I stop consistently losing the laning phase without having t... | Reddit user | 2026-12-04, post-patch | not stated | reddit_1ycdcpc.md |  |
+| `rd-1ygt0en` | How do I reliably *practice* laning phase? | Reddit user | 2026-12-09, post-patch | not stated | reddit_1ygt0en.md |  |
+| `rd-1yh8lkf` | How do you farm? | Reddit user | 2026-12-10, post-patch | not stated | reddit_1yh8lkf.md |  |
+| `rd-1ydnfbg` | Why can I not use Infernus past laning phase? | Reddit user | 2026-12-05, post-patch | not stated | reddit_1ydnfbg.md |  |
+| `rd-1yevb15` | Does anybody else have a complete lack of macro play in their stand... | Reddit user | 2026-12-07, post-patch | mentioned in thread (unverified): phantom, top 1 | reddit_1yevb15.md |  |
+| `rd-1ybl839` | How am I supposed to improve my Macro game as a new player when no... | Reddit user | 2026-12-03, post-patch | mentioned in thread (unverified): eternus | reddit_1ybl839.md |  |
+| `rd-1yhv7mh` | I have unlocked all characters for ranked! Here are some quick thou... | Reddit user | 2026-12-10, post-patch | not stated | reddit_1yhv7mh.md |  |
+| `rd-1yfyaja` | What are you supposed to do in lane here? | Reddit user | 2026-12-08, post-patch | mentioned in thread (unverified): ascendant, phantom | reddit_1yfyaja.md |  |
+| `rd-1y6fpdl` | Not a big deal for most of the playerbase but this change has massi... | Reddit user | 2026-11-27, post-patch | mentioned in thread (unverified): eternus | reddit_1y6fpdl.md | no rows (movement tech only) |
 | `yt-zHpRmHf_3Jo` | This is why Gun Drifter is insane now. | Tinjus | 2026-12-05, post-patch | not stated | yt_zHpRmHf_3Jo.md |  |
 | `yt--15uvr9T5f0` | I Tried Hybrid Mo & Krill in Eternus... It's Meta | Adam | 2026-12-05, post-patch | Eternus (from title) | yt_-15uvr9T5f0.md |  |
 | `yt-cfkVK0JAH_0` | Reviewing the Best Pro Doorman, C9 Zeno | Chuckjoe/Joechuck | 2026-11-21, pre-patch | not stated | yt_cfkVK0JAH_0.md | counted with Joechuck as one author |

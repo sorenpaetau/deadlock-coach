@@ -527,7 +527,7 @@ sits between Sinclair and Victor); the unnamed lasso / powder keg / bounce pad s
 - **Applies when**: one enemy is far ahead.
 - **Checkable facts**: trailing bonus up to +75% on secured souls at a 20% net-worth deficit, comeback soul
   redirection and kill-bounty rules exist: matches (`macro.md`).
-- **Source**: `[reddit-high-souls c:19tkbll8cbgip, c:19tkfon5kjwps]` (u/Bikalo, 2026-12-03, no rank stated).
+- **Source**: `[reddit-high-souls c:19tkbll8cbgip, c:19tkfon5kjwps]` (Reddit user, 2026-12-03, no rank stated).
 
 **...but counter-buy as a team, because it costs the fed enemy slots.**
 - **Claim**: Counter-buy, several of you. Ignoring them and hoping to outscale won't work.
@@ -535,7 +535,7 @@ sits between Sinclair and Victor); the unnamed lasso / powder keg / bounce pad s
   slot they'd rather use on power; a few teammates doing this neutralise large parts of their game.
 - **Applies when**: same.
 - **Checkable facts**: 9 base slots + 3 flex = 12: matches the "slots are scarce" premise (`economy_and_slots.md`).
-- **Source**: `[reddit-high-souls c:19tkbjdfr359g]` (u/DiddledByDad, 2026-12-03, no rank stated).
+- **Source**: `[reddit-high-souls c:19tkbjdfr359g]` (Reddit user, 2026-12-03, no rank stated).
 
 **Pick anti-heal by how you deal damage, and stack it across the team.**
 - **Claim**: Spirit damage -> Healbane (stacks with other Healbanes, with diminishing returns, so ask teammates to buy
@@ -551,8 +551,8 @@ sits between Sinclair and Victor); the unnamed lasso / powder keg / bounce pad s
   Healbane stacking with diminishing returns: not in our pages (stacking is listed as unknown). Inhibitor proc after
   "one shot": differs (our page: "Your bullets build up to...", build-up 0.77 per shot). Siphon Bullets is a T4
   (6,400): matches "late".
-- **Source**: `[reddit-antiheal c:19ttnczuey3b4]` (u/Frixter, 2026-12-08, no rank);
-  `[reddit-antiheal c:19ttnm41kx0zk]` (u/PJsutnop); `[reddit-antiheal c:19ttrq1on8jep]` (u/Sadly_Madao).
+- **Source**: `[reddit-antiheal c:19ttnczuey3b4]` (Reddit user, 2026-12-08, no rank);
+  `[reddit-antiheal c:19ttnm41kx0zk]` (Reddit user); `[reddit-antiheal c:19ttrq1on8jep]` (Reddit user).
 - **Answers v1 Gap** on anti-heal stacking only as a player claim (Healbane-with-Healbane, diminishing); still not
   in the game files.
 
@@ -566,8 +566,8 @@ sits between Sinclair and Victor); the unnamed lasso / powder keg / bounce pad s
 - **Applies when**: enemy sustain hero.
 - **Checkable facts**: Lifestrike heals 120 + 35% of melee damage: matches (`out/items.md`). Cursed Relic disarms
   and silences: matches.
-- **Source**: `[reddit-antiheal c:19ttnm41kx0zk]` (u/PJsutnop, 2026-12-08, no rank);
-  `[reddit-antiheal c:19ttop92rputd]` (u/SergeantSkull); `[reddit-antiheal c:19ttp7nwi93cw]` (u/False_Reporter_4279).
+- **Source**: `[reddit-antiheal c:19ttnm41kx0zk]` (Reddit user, 2026-12-08, no rank);
+  `[reddit-antiheal c:19ttop92rputd]` (Reddit user); `[reddit-antiheal c:19ttp7nwi93cw]` (Reddit user).
 
 ### C. Hero by hero (ashires-counters and one-counter-each, plus reddit-vs-celeste for Celeste)
 

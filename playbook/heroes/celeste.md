@@ -170,7 +170,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - **Applies when**: laning. **Does not apply when**: see the dispute in "Where sources disagree".
 - **Checkable facts**: weak base gun and health: matches as numbers (burst DPS 32.3, 43rd of 45; health 655, 42nd).
   Curving bullets: not in our pages.
-- **Source**: [reddit-vs-celeste c:pcd3p3s] u/CertainDerision_33, 2026-09-27, rank not stated, pre-patch.
+- **Source**: [reddit-vs-celeste c:pcd3p3s] Reddit user, 2026-09-27, rank not stated, pre-patch.
 
 ### Her lane plan is 2 points in Radiant Daggers, so gun debuffs matter less there
 - **Claim**: In lane Celeste now rushes 2 points into Radiant Daggers and spams it to clear waves; Light Eater matters
@@ -179,7 +179,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - **Applies when**: laning vs Celeste. **Does not apply when**: later, when Light Eater carries her damage.
 - **Checkable facts**: Daggers T1 adds a charge and T2 cuts cooldown by 22 s and adds 70 damage: matches
   (`ontology/heroes/celeste.md`; base cooldown 33 s).
-- **Source**: [reddit-vs-celeste c:pcdkwg8] u/CertainDerision_33, 2026-09-27, pre-patch.
+- **Source**: [reddit-vs-celeste c:pcdkwg8] Reddit user, 2026-09-27, pre-patch.
 
 ### Dispel Magic late: it removes Light Eater
 - **Claim**: Dispel Magic is one of her strongest late counters.
@@ -188,7 +188,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - **Checkable facts**: Dispel purges non-ultimate negative effects already on you: matches by the text rule; Light
   Eater is a non-ultimate effect on the enemy [inferred] (`removal_and_immunity.md` lists only the rule, not Light
   Eater by name).
-- **Source**: [reddit-vs-celeste c:pcd3p3s] u/CertainDerision_33, 2026-09-27, pre-patch.
+- **Source**: [reddit-vs-celeste c:pcd3p3s] Reddit user, 2026-09-27, pre-patch.
 
 ### Anti-heal is mandatory
 - **Claim**: Bring healing reduction against Celeste; stack it.
@@ -200,8 +200,8 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
   - Light Eater gives spirit lifesteal: matches (18%, T1 +15%).
   - Radiant Regeneration heals per ability cast: matches (40 per cast, 6 s cooldown).
   - Healing Booster raises outgoing healing: matches (+20%).
-- **Source**: [reddit-vs-celeste c:pcd3p3s] u/CertainDerision_33; [reddit-vs-celeste c:pctwoky] u/boxweb;
-  [reddit-vs-celeste c:pcdck77] u/TheProphetofCthulu; all 2026-09-27, pre-patch.
+- **Source**: [reddit-vs-celeste c:pcd3p3s] Reddit user; [reddit-vs-celeste c:pctwoky] Reddit user;
+  [reddit-vs-celeste c:pcdck77] Reddit user; all 2026-09-27, pre-patch.
 
 ### Restorative Locket early
 - **Claim**: Restorative Locket is great early against her.
@@ -209,7 +209,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - **Applies when**: early, laning against her. **Does not apply when**: not stated.
 - **Checkable facts**: stacks when an enemy uses an ability near you, heals per stack and restores stamina: matches
   (16 HP per stack, max 25 stacks, up to 3 stamina, Spirit Resist 8%; Vitality T2).
-- **Source**: [reddit-vs-celeste c:pcd17hw] u/Lamazing1021, reason by [reddit-vs-celeste c:pcf5eyw] u/BaseLordBoom,
+- **Source**: [reddit-vs-celeste c:pcd17hw] Reddit user, reason by [reddit-vs-celeste c:pcf5eyw] Reddit user,
   2026-09-27, pre-patch.
 
 ### Barriers against her abilities (Spirit Shielding, Grit)
@@ -223,7 +223,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
   - Her abilities deal spirit damage: matches for Light Eater, Radiant Daggers, Shining Wonder (all "Spirit Damage" in
     their text); damage type of the Dazzling Trick explosion: not in our pages.
   - Grit: barrier 200 for 4 s, 60 s cooldown: matches (`out/items.md`).
-- **Source**: [reddit-vs-celeste c:pcd1qho] u/Which_Replacement524, 2026-09-27, pre-patch.
+- **Source**: [reddit-vs-celeste c:pcd1qho] Reddit user, 2026-09-27, pre-patch.
 
 ### Rusted Barrel early for trades
 - **Claim**: Rusted Barrel is a good early buy against her.
@@ -231,7 +231,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - **Applies when**: early trades. **Does not apply when**: disputed (see disagreements).
 - **Checkable facts**: Rusted Barrel cuts fire rate and bullet resist: matches (-32% fire rate, -8% bullet resist,
   5 s, 16 s cooldown). Celeste's own bullet resist: not in our pages.
-- **Source**: [reddit-vs-celeste c:pcd1qho], [reddit-vs-celeste c:pcd3hev] u/Which_Replacement524, 2026-09-27,
+- **Source**: [reddit-vs-celeste c:pcd1qho], [reddit-vs-celeste c:pcd3hev] Reddit user, 2026-09-27,
   pre-patch.
 
 ### Late game: spread out, pin her down, cut her damage
@@ -249,7 +249,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
   - Suppressor lowers fire rate when you deal spirit damage: matches (-28%); note it affects her gun, not her spells.
   - Arctic Blast freezes: matches (1 s freeze, 175 damage).
   - Spirit Strike lowers spirit resist on melee: matches (-6%); how it "pins her down" is not explained.
-- **Source**: [reddit-vs-celeste c:pcd1qho] u/Which_Replacement524; [reddit-vs-celeste c:pctwoky] u/boxweb;
+- **Source**: [reddit-vs-celeste c:pcd1qho] Reddit user; [reddit-vs-celeste c:pctwoky] Reddit user;
   2026-09-27, pre-patch.
 
 ### Slowing Hex against her movement
@@ -258,22 +258,22 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - **Applies when**: she relies on movement. **Does not apply when**: not stated.
 - **Checkable facts**: Slowing Hex slows, silences movement items/abilities and raises gravity: matches (16% slow,
   -26% dash distance, 3.5 s).
-- **Source**: [reddit-vs-celeste] u/tinguwOw (post), u/Which_Replacement524 [c:pcd1qho], 2026-09-27, pre-patch.
+- **Source**: [reddit-vs-celeste] Reddit user (post), Reddit user [c:pcd1qho], 2026-09-27, pre-patch.
 
 ### Immobilize her
 - **Claim**: Your immobilize is good against her.
 - **Reason**: she is a close-range hero, because she needs to land Light Eater.
 - **Applies when**: you have an immobilize. **Does not apply when**: not stated.
 - **Checkable facts**: Light Eater range 10 m: matches.
-- **Source**: [reddit-vs-celeste c:pcdck77] u/TheProphetofCthulu, 2026-09-27, pre-patch.
+- **Source**: [reddit-vs-celeste c:pcdck77] Reddit user, 2026-09-27, pre-patch.
 
 ## Where sources disagree
 
-- **Is Celeste weak in lane?** u/CertainDerision_33 [reddit-vs-celeste c:pcd3p3s] says yes, play normally. A new
+- **Is Celeste weak in lane?** Reddit user [reddit-vs-celeste c:pcd3p3s] says yes, play normally. A new
   Drifter player [reddit-vs-celeste c:phnf6gd] finds her hard: curving bullets, abilities behind cover, ranged.
-- **Rusted Barrel vs Celeste.** u/Which_Replacement524 [c:pcd1qho, c:pcd3hev] recommends it early.
-  u/CertainDerision_33 [c:pcdkwg8] says no in lane, because her lane damage is Radiant Daggers, not gun.
-- **Debuff Reducer / Indomitable / Unstoppable.** The post (u/tinguwOw) suggests them. u/SunnyJJC [c:pce6roj] says
+- **Rusted Barrel vs Celeste.** Reddit user [rd-1wrjxdn] [c:pcd1qho, c:pcd3hev] recommends it early.
+  Reddit user [rd-1wrjxdn] [c:pcdkwg8] says no in lane, because her lane damage is Radiant Daggers, not gun.
+- **Debuff Reducer / Indomitable / Unstoppable.** The post (Reddit user [rd-1wrjxdn]) suggests them. Reddit user [rd-1wrjxdn] [c:pce6roj] says
   they are pointless because she has no hard CC. (Our pages: she has a 1.75 s silence from Dazzling Trick, which
   Unstoppable and Indomitable block, and a 28% slow from the ultimate. No stun.)
 - **First max: Light Eater or Radiant Daggers?** astrui [celeste-astrui] maxes Light Eater first; the Reddit lane
@@ -288,7 +288,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - Shining Wonder bounces at max: source 16; our page 8 + 6 = 14 (`ontology/heroes/celeste.md`).
 - "Super HP pool" (PJ): Celeste's base health is 655, 42nd of 45 (`ontology/heroes/celeste.md`); only true of a
   tank build.
-- "She has no hard CC" (u/SunnyJJC): true of stuns, but she silences 1.75 s (Dazzling Trick), which counts for
+- "She has no hard CC" (Reddit user [rd-1wrjxdn]): true of stuns, but she silences 1.75 s (Dazzling Trick), which counts for
   Unstoppable/Indomitable (`ontology/heroes/celeste.md` section 4).
 
 ## Bare recommendations
@@ -302,7 +302,7 @@ Ability names used here: 1 = Light Eater, 2 = Dazzling Trick (the shield), 3 = R
 - Shove the side wave, then teleport to the fight. [celeste-pinnk]
 - Wait for the Broker's corrupted items late rather than ending early (said as a joke). [celeste-pinnk]
 - Early Grit / Reactive Barrier and Slowing Hex vs Celeste; Plated Armor or Unstoppable later if she is fed.
-  [reddit-vs-celeste post, u/tinguwOw]
+  [reddit-vs-celeste post, Reddit user]
 - Learn Mo & Krill and ult her every time. [reddit-vs-celeste c:pcdczaq]
 - Healing reduction "on the defensive" with Healbane. [reddit-vs-celeste c:pcdck77]
 

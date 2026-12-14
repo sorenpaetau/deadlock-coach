@@ -1,134 +1,203 @@
-# Situations: what strong players do in a given game state, and why
+# Situations: what video guides and Reddit threads say to do in a given game state, and why
 
 ## For a live prompt
 
-The short version for a coach during a game (the full pages are too long to load). One line each: state | idea |
-reason | independent authors (one-thread Reddit share where it dominates). Opinion, not fact: check the reason against
-the snapshot and the fact pages before using it. Counts are page counts; "≈" is a cross-page union.
+**This block is opinion, not fact.** It is what video creators, written guides and Reddit commenters say,
+paraphrased from `playbook/situations/*.md` (rebuilt 2026-12-13 after `playbook/REDTEAM.md`). Each line: the state,
+in the state read's own terms | what the sources say to do | their reason (kept only where it agrees with our fact
+pages) | the limit or the opposing view | who says it. How to read "who says it": "N creators" = named video or
+guide creators; "(P new)" = how many of them published after the patch the reason depends on (2026-11-26; for the
+Rift 2026-11-30); "(R rank)" = how many state a rank in the source, unverified; "+ M Reddit (T threads)" = anonymous
+commenters, and a thread counts once for independence. Nobody here is shown to be a top player. Game numbers come
+from the fact pages, never from this block. The read's own lines (the 5% gap, the fed mark) are the reader's
+conventions; where a line below says "sources give no threshold", none of the sources gave one.
 
-1. **Any, a wave is crashing** | catch or shove it before anything else | trooper souls vanish, camps wait, and a
-   shoved wave ties an enemy down | 20 (6 from one thread); shove-before-you-leave ≈26 across pages.
-2. **Lane, even** | clear the wave before you trade; never fight inside their wave | early troopers hit hard and decide
-   the trade | 14.
-3. **Lane lost or alone in a 2v1** | concede the Guardian, never die for it, keep catching waves | a death gives more
-   than the Guardian does, and missed waves widen the gap | 19 (≈30 across pages).
-4. **After lane, waves handled** | farm the enemy's side (camps, boxes, Sinner's) before your own | a double swing, and
-   your camps wait for later | 15 (≈26 across pages).
-5. **Holding unspent souls or a big bag** | spend before any fight, dive or rift; with a bag or the Urn skip optional
-   fights | unspent souls add no power, and unsecured souls drop for the enemy on death | 12-13 (≈24 across pages).
-6. **You are far ahead or the richest player** | your death is the most expensive on the map: no chasing, no walking
-   into missing enemies | longer respawn for the richest player hands them objectives and comeback souls | 17 (5 from
-   one thread).
-7. **Team behind, mid game** | stop forcing fights; farm waves and NPC souls, move as a group | waves are the largest
-   income, comeback souls are lost on death | 16 (≈23 across pages).
-8. **Rift up, your team behind (since 2026-11-30)** | don't take an even 6v6 there; trade it for a Walker or a pick
-   across the map | the trailing team's rift resistances were removed, so the richer team wins the fight | 20 (7 from
-   one thread; 19 post-patch).
-9. **About 20 min on, after a pick or won fight** | go straight to Mid Boss or another objective; don't chase or farm |
-   respawns are long enough (about 38 s at 20:00) and the Rejuvenator converts the lead | 17 (≈21 across pages).
-10. **Spikes and ults** | fight right after your spike or when their key ult is down; farm while you are down or theirs
-    is up | relative power peaks just after a spike; a fight swings on ult availability | 15 + 12 (≈23 / ≈21).
-11. **Enemy heals or lifesteals** | everyone buys some anti-heal, chosen by how they deal damage | each anti-heal is
-    applied by one damage type | 25 (7 from one thread).
-12. **Counter-buying** | counter what is actually killing you, weighted by who is fed; one item, 0-2 counters in all |
-    the fed player decides fights, and each counter delays your own spike | 15 (≈22 across pages).
-13. **Holding the Rejuvenator** | fix waves and take their map first; take one Shrine and leave before credits and ults
-    run out | overstaying in their base is the classic throw | 13 + 13.
-14. **Late game (25+ min)** | group, farm near the team, never die alone | respawn is about 70 s at 30:00 and longer
-    for the richest | 9.
+**What to buy, in states the read shows**
+
+1. **Enemy team line reads weapon-heavy** (sources: "three or more" / "three or four" gun heroes) | cut their
+   shooting: Rusted Barrel into Disarming Hex, Suppressor, Juggernaut when most of them shoot; against a gun diver's
+   burst, Metal Skin (5 s bullet immunity) or Plated Armor | fewer bullets is less damage and slower on-hit build-up;
+   a disarm stops their gun for 4.25 s | limits: Juggernaut against one gun hero is a luxury; Metal Skin is wrong
+   when the carry's damage is spirit on-hits | fire-rate cuts 17 creators (6 new, 4 rank) + 2 Reddit (2 threads);
+   burst answers 9 creators (3 new, 3 rank).
+2. **Enemy team line reads spirit-heavy** (sources: "four or more" / "four or five" spirit heroes) | Spirit
+   Resilience; Spellbreaker against a few big hits | resist is worth most when nearly all incoming damage is spirit;
+   Spellbreaker cuts one spirit hit over 175 by 65%, then waits 9 s, so it suits burst, not damage over time |
+   opposing: one creator buys Spirit Resilience in most games, another only into four or five nukers | 7 creators
+   (2 new, 2 rank) + 4 Reddit (3 threads); Spellbreaker 8 creators (4 new, 3 rank) + 2 Reddit (2 threads).
+3. **One enemy marked fed** (sources give no threshold: "two or three items ahead", "more than your team's
+   average") | aim your counter at him, and one item is enough; if your team already answers him, buy for your job |
+   he decides the fights; a second item against the same threat adds little | opposing: "no item beats a two- or
+   three-item lead" (Reddit) | 9 creators (3 new, 2 rank) + 4 Reddit (3 threads).
+4. **A death panel is on screen** (sources give no share that counts) | counter what actually killed you, weighted by
+   who is fed, once that threat really reaches you; otherwise keep building | souls on a counter are souls not on
+   your own power | limits: 0-2 counters in all is a rule of thumb, three creators buy more when needed | 12
+   creators (7 new, 3 rank) + 3 Reddit (3 threads).
+5. **An enemy healer kit (Abrams, Nurse Harrow, Victor, Mo & Krill, Kelvin, Mina) or a big heal item (Leech,
+   Vampiric Burst, Healing Nova, Rescue Beam).** One lifesteal item is not this state; sources give no amount | the
+   team should carry anti-heal, each buyer picking by damage type: Healbane (spirit), Toxic Bullets (gun), Decay on
+   one healer, Inhibitor late | each one is applied by its own damage type | limit: stop once the team has enough
+   (4 creators, 2 new, 2 rank); the same item from two players does not stack, except Healbane (diminishing); the
+   read does not show teammates' items, so say what you assume | 15 creators (6 new, 2 rank) + 9 Reddit (4 threads).
+6. **Gap reads BEHIND** (comeback bonus starts at 2k or 3k behind by 2 creators + 1 Reddit; full scaling at a 20%
+   deficit is a game fact) | sources split on what to buy: more damage, because boons alone fall short and kills
+   are said to pay more when behind (a comeback bounty exists; its formula is unknown) (4 creators, 3 new, 1
+   rank); control that stops a fight or a push (3 creators); after a hard-lost lane, sustain first (2 creators) | none of these is a majority; say which fits this match and why.
+7. **Gap reads AHEAD** | with your damage core done, lean toward survival (vitality, Unstoppable, Cheat Death) | your
+   death costs your team your respawn time and pays the enemy your bounty | opposing: keep buying damage and keep
+   killing (4 creators, mostly about the lane) | 7 creators (6 new, 2 rank) + 1 Reddit.
+8. **9 or more items owned** (9 base slots; up to 3 flex slots open as your team kills enemy Walkers) | sell flat or
+   tempo early items first, keep what scales; near the limit, build taller | flat bonuses shrink in relative value;
+   a sale returns half the cost (full before you leave the shop) | 8 creators (5 new, 3 rank); build taller 3
+   creators (2 new, 1 rank).
+9. **Souls in hand at or above a tier price** | buy the best item you can afford now rather than wait for a bigger
+   one; make your first T3 and T4 core items, not counters | an item in hand gives stats in the coming fight; your
+   level counts souls earned either way | limits: buying does not protect a soul bag until you spend past your
+   secured souls; in a lane you cannot win, one creator saves for one big item | 7 creators (5 new, 1 rank); first
+   T3/T4 core 3 creators (1 new, 0 rank) + 1 Reddit.
+
+**Play advice whose condition the read shows**
+
+10. **You hold more souls than the enemy team's average, clock 10:00 or later** | your death is expensive: don't
+    chase, stay grouped | the respawn penalty compares your souls with the enemy average (+6 to +22 s for 0-20%
+    richer, full from 25:00), so a rich player on a losing team pays it too | opposing: press an early lead into a
+    fast win (Reddit) | 12 creators (7 new, 4 rank) + 5 Reddit (1 thread).
+11. **Gap reads BEHIND, after the lane** | stop forcing fights; catch waves, farm camps, move with the team, show up
+    for the fight that matters | kill souls are split among the killers, waves are the steadiest income | opposing:
+    from about 19-20 min, trading deaths for the enemy carry's long respawn can pay (1 creator) | 7 creators (3 new,
+    2 rank) + 9 Reddit (7 threads).
+12. **Clock 25:00 or later** | group as six, farm near the team, never die alone | respawn is about 70 s at 30:00,
+    longer for the richer player, so one pick can cost an objective | 7 creators (3 new, 1 rank) + 2 Reddit (2
+    threads).
+
+**Map play the read cannot confirm.** The read shows no waves, lanes, Rift, Mid Boss, ults or soul bag. Use one of
+these only by naming its condition as an assumption and what would confirm it.
+
+13. **A wave about to crash, or side waves nobody catches** | catch it; shove your wave before you leave for anything
+    | uncaught trooper souls are gone; camps wait | opposing: past about 10 min some Reddit users rate kills higher;
+    a teamfight hero should leave side waves to the carry | catch 7 creators (3 new, 4 rank) + 13 Reddit (5
+    threads); shove 13 creators (7 new, 1 rank) + 4 Reddit (4 threads).
+14. **Lane lost, or alone in a 2v1** | concede the Guardian rather than die for it; keep catching waves | missed
+    waves push you further behind, and a lane that only loses its Guardian ends about even (the sources' other reason,
+    "a death gives them more than the Guardian", fails our numbers: a solo kill pays about 690-810 at 7:00-9:00, a
+    Guardian 1,375) | 14 creators (10 new, 5 rank) + 5 Reddit (3 threads).
+15. **After the lane, your team ahead or even, waves handled** | take the enemy's side of the map (their camps,
+    Sinner's, boxes) before your own | you gain what they lose, and your camps wait | limit: with a 4.8k step close,
+    farm safely first (1 creator) | 14 creators (9 new, 8 rank) + 1 Reddit.
+16. **Rift up, your team behind** | sources split. Trade it: push a far Walker or take their farm, since the trailing
+    team lost its Rift resistances on 2026-11-30 (8 creators, 5 new, 2 rank, + 12 Reddit, 3 threads, 7 from one).
+    Fight it: the trailing team still captures in 6 s against 18 s and gets up to 14 Rift troopers (5 creators, 1
+    new, 2 rank, + 1 Reddit) | the reward is 1,260 + 222 per minute after 12:00 (1,482 at 13:00); who receives it is
+    unknown.
+17. **About 20 min or later, after a pick or a won fight** | go to Mid Boss rather than chase or farm | respawns
+    (about 38 s at 20:00) are long enough to finish it | opposing: since the patch one pick is often not enough (1
+    creator) | 15 creators (11 new, 5 rank) + 2 Reddit (1 thread).
+18. **Your spike or ult is up, or theirs is down** | act now; farm while yours is down | a spike is a window that
+    closes as others reach theirs | opposing: the soul and item gap predicts fights better (1 guide + Reddit) | 8
+    creators (4 new, 4 rank) + 3 Reddit (3 threads).
+19. **Carrying a large soul bag** | skip optional fights until it converts | unsecured souls drop on death for the
+    enemy to collect | 12 creators (6 new, 4 rank) + 1 Reddit.
+
+**No sourced principle yet** for these states the read shows: the enemy has resist shred; the enemy has anti-heal
+against your healing; enemy team weapon-heavy *and* you behind (the pages treat the two apart); you are the fed
+player (beyond line 7); your own resists and EHP against the incoming damage split. No source gives a threshold for
+"behind", "far behind", "fed" or "heavy healing".
 
 ## About this page
 
 This is the **opinion layer**, organised by game states that a single scoreboard snapshot can show (souls per
-player and team, K/D/A, items, hero picks, clock, ult indicators). Each entry reads: "in state S, players who make
-videos or post on Reddit say do X, because Y". Y is checked against our fact pages (`ontology/mechanics/*.md`,
-`ontology/heroes/*.md`, `out/items.md`). These are **evidence to weigh, not instructions**. When the mechanics point
-one way and the consensus points the other, that is worth showing, not hiding.
+player and team, K/D/A, items, hero picks, clock). Each entry reads: "in state S, people who make videos or post on
+Reddit say do X, because Y". Y is checked against our fact pages (`ontology/mechanics/*.md`, `ontology/heroes/*.md`,
+`out/items.md`); where it fails, the entry carries a visible **Reason check** flag rather than being deleted. These
+are **evidence to weigh, not instructions**. When the mechanics point one way and the sources the other, the
+mechanics win, and the difference is worth showing.
 
 Built 2026-12-12 from 89 Run 4 sources plus the entries already in `macro.md`, `itemization.md` and
 `counter_buying.md` (30 earlier sources), then extended the same day with 70 Run 5 sources (45 videos, 25 Reddit
 threads; 66 had usable content). Tags: `[yt-<id>]`, `[rd-<postid>]` and older tags, all defined in
-[sources.md](sources.md) (Run 5 in section 1e). Method and counts: `logs/2026-12-12_situations.md` and
-`logs/2026-12-12_situations_run5.md`.
+[sources.md](sources.md) (Run 5 in section 1e). Method: `logs/2026-12-12_situations.md` and
+`logs/2026-12-12_situations_run5.md`. Recounted 2026-12-13 after [REDTEAM.md](REDTEAM.md): `logs/2026-12-13_playbook_fixes.md`.
 
-**Counting.** "Authors" means independent authors. One channel or one Reddit username counts once, however many
-videos or comments it has. A comment that repeats a named video is counted under that video's author. Grades:
-**widely repeated** = 4 or more authors, **some** = 2-3, **single source** = 1. "Post-patch" = authors with a
-supporting source dated on or after 2026-11-26. Rank claims are unverified ("claims Eternus"). Where two or more
-authors are commenters in one Reddit thread, the count reads "N authors (M from one thread)". Authors whose reason
-depends on the removed rift resistances are marked **stale since 2026-11-30** and are not counted.
+**Counting (since 2026-12-13).** Each "Who says it" line on the group pages gives two separate figures, written by
+`data_tools/recount_sources.py`: **named creators** (a channel or guide author counts once however many videos it
+has; of those, how many published after the change the reason depends on, 2026-11-26 or for the Rift 2026-11-30,
+and how many state a rank in the source header, unverified) and **Reddit commenters** (anonymous; with the number of
+distinct threads, since commenters in one thread answer each other and count once toward independence). Grades go
+by named creators only: **widely repeated** = 4 or more, **some** = 2-3, **single source** = 1, **Reddit only** = 0.
+Reddit comments can support a grade but never raise it. Sources whose reason depends on the removed Rift
+resistances are marked **stale since 2026-11-30** and not counted. None of these counts is evidence of skill: most
+sources state no rank, and none is verified.
 
 ## The group pages
 
-| page | states covered | principles (wide / some / single) |
+| page | states covered | principles (wide / some / single / Reddit only) |
 |---|---|---|
-| [situations/economy_behind_even.md](situations/economy_behind_even.md) | behind in souls; roughly even | 7 / 7 / 5 |
-| [situations/economy_ahead_items.md](situations/economy_ahead_items.md) | ahead (including when you are the fed one); one fed enemy; unspent souls; full slots; item timing (spike close, just bought, first T3/T4) | 23 / 6 / 8 |
-| [situations/enemy_comp.md](situations/enemy_comp.md) | enemy leans gun / spirit / mixed; damage over time; heavy healing; heavy CC; you keep dying to one hero or damage type; tanky; mobile and fliers; fragile with no escape; stealth; big ultimates; cleanses or Cheat Death; summoners; late scalers and split pushers | 42 / 17 / 19 |
-| [situations/early_game.md](situations/early_game.md) | lane clock (0-10 min); end of lane; early and even / behind / ahead; lane partner away; first shop trips | 32 / 15 / 15 |
-| [situations/mid_late_clock.md](situations/mid_late_clock.md) | mid game (about 10-25 min); late game (25+) | 9 / 3 / 19 |
-| [situations/mid_late_role.md](situations/mid_late_role.md) | you are the carry, a tempo hero, a support, a tank; team composition; learning | 8 / 14 / 19 |
-| [situations/map_ahead.md](situations/map_ahead.md) | **map advice when ahead**: after lane, mid game, the Unstable Rift (both sides), Mid Boss, holding the Rejuvenator, closing the game | 18 / 7 / 3 |
-| [situations/map_even_behind.md](situations/map_even_behind.md) | teams even; a teammate dead; behind after lane; behind mid and late (including the enemy holding the Rejuvenator) | 7 / 8 / 10 |
-| [situations/map_objectives.md](situations/map_objectives.md) | map in any state: objective soon; rift; urn and buffs; Mid Boss; ults up or down; won or lost a fight; alone in a side lane; enemies missing; lanes shoved; waves and farming; late game | 41 / 15 / 8 |
-| [situations/any_state.md](situations/any_state.md) | true in every state: buying philosophy, counter-buying in general, how stats stack, selling, fights and spikes, farming, team play | 19 / 20 / 45 |
+| [situations/economy_behind_even.md](situations/economy_behind_even.md) | behind in souls; roughly even | 6 / 6 / 6 / 1 |
+| [situations/economy_ahead_items.md](situations/economy_ahead_items.md) | ahead (including when you are the fed one); one fed enemy; unspent souls; full slots; item timing (spike close, just bought, first T3/T4) | 17 / 7 / 12 / 1 |
+| [situations/enemy_comp.md](situations/enemy_comp.md) | enemy leans gun / spirit / mixed; damage over time; heavy healing; heavy CC; you keep dying to one hero or damage type; tanky; mobile and fliers; fragile with no escape; stealth; big ultimates; cleanses or Cheat Death; summoners; late scalers and split pushers | 35 / 18 / 17 / 8 |
+| [situations/early_game.md](situations/early_game.md) | lane clock (0-10 min); end of lane; early and even / behind / ahead; lane partner away; first shop trips | 27 / 19 / 14 / 2 |
+| [situations/mid_late_clock.md](situations/mid_late_clock.md) | mid game (about 10-25 min); late game (25+) | 6 / 3 / 19 / 3 |
+| [situations/mid_late_role.md](situations/mid_late_role.md) | you are the carry, a tempo hero, a support, a tank; team composition; learning | 7 / 10 / 21 / 3 |
+| [situations/map_ahead.md](situations/map_ahead.md) | **map advice when ahead**: after lane, mid game, the Unstable Rift (both sides), Mid Boss, holding the Rejuvenator, closing the game | 15 / 8 / 4 / 1 |
+| [situations/map_even_behind.md](situations/map_even_behind.md) | teams even; a teammate dead; behind after lane; behind mid and late (including the enemy holding the Rejuvenator) | 6 / 6 / 11 / 2 |
+| [situations/map_objectives.md](situations/map_objectives.md) | map in any state: objective soon; rift; urn and buffs; Mid Boss; ults up or down; won or lost a fight; alone in a side lane; enemies missing; lanes shoved; waves and farming; late game | 36 / 14 / 14 / 0 |
+| [situations/any_state.md](situations/any_state.md) | true in every state: buying philosophy, counter-buying in general, how stats stack, selling, fights and spikes, farming, team play | 12 / 17 / 46 / 9 |
 
 `economy.md`, `map_ahead_behind.md` and `mid_late_and_role.md` are now stubs that link to their two halves (the
 pages passed about 700 lines in Run 5 and were split by state; nothing was deleted).
 
-Totals: 469 principles (206 widely repeated, 112 some, 151 single source); before Run 5: 386 (161 / 115 / 110).
-Some ideas appear on two pages from different angles, so the table below merges those.
+Totals: 469 principles (167 widely repeated, 108 some, 164 single source, 30 Reddit only). Under the old count, which let Reddit commenters set the grade, 206 were
+widely repeated; 39 of those dropped once only named creators count. Some ideas appear on two pages from different
+angles; the table below names both.
 
-## 1. The most repeated ideas
+## 1. The most repeated ideas (by named creators)
 
-"Page N" is the count on the page named. "≈ across pages" is a union of the author lists of the matching principles
-on several pages, computed by a script that parses the "Who says it" lines; it is approximate (it can miss authors
-written as "N Reddit users"), so read it as a rough size, not an exact count. Post-patch is the page figure.
+Figures are from the page linked last in the row: named creators (after the relevant change, stating a rank) + Reddit
+commenters (threads). Ordered by named creators.
 
-| # | state | principle | page N (post-patch) | ≈ across pages | one-line reason | disagreement |
-|---|---|---|---|---|---|---|
-| 1 | enemy has heavy healing or lifesteal | Everyone buys some anti-heal, chosen by how they deal damage | 25 (15), 7 from one thread | - | each anti-heal is applied by one damage type | does Healbane stack? Paz, AShires, Chuckjoe/Joechuck, Deathy: one copy; fatc_dl, fineokay, Reddit user: copies stack (our healing page supports stacking with diminishing effect). [enemy_comp](situations/enemy_comp.md) |
-| 2 | any | Never let a wave die unattended; troopers are the income | 20 (16), 6 from one thread | - | troopers are the largest reliable soul source | Reddit user: kill value outgrows waves after about 10 min; teamfight heroes should leave side waves to the carry. [map_objectives](situations/map_objectives.md) |
-| 3 | rift up, team behind | Don't count on the rift; trade it elsewhere | 20 (19), 7 from one thread | - | the trailing resistances are gone, so the richer team wins the 6v6 | HERESY, GlutenSnake, Ecoest, IAmBerryBad, Deathy, Reddit user: fight it for the souls and troopers. [map_ahead](situations/map_ahead.md), [map_objectives](situations/map_objectives.md) |
-| 4 | lane lost, or left alone in a 2v1 | Concede the Guardian rather than die for it; keep catching waves | 19 (15) economy; 12 (12) early | ≈30 | a death gives the enemy more than the Guardian does | where to stand while conceding. [economy_behind_even](situations/economy_behind_even.md), [early_game](situations/early_game.md) |
-| 5 | enemy leans gun | Cut their shooting: fire-rate cuts and disarms | 19 (7) | - | fewer bullets, less damage and slower on-hit build-up | Paz: Juggernaut against one hero is a luxury. [enemy_comp](situations/enemy_comp.md) |
-| 6 | you are far ahead | Your death is expensive: don't chase, stay grouped | 17 (12), 5 from one thread | - | the richest player has the longest respawn | Reddit user: press for a fast win. [economy_ahead_items](situations/economy_ahead_items.md) |
-| 7 | about 20 min on, ahead | Turn picks and won fights into Mid Boss | 17 (11) map_ahead; 6 mid_late_clock | ≈21 | respawns are long enough; the Rejuvenator ends games | Shyerow: since the patch one pick is often not enough. [map_ahead](situations/map_ahead.md), [mid_late_clock](situations/mid_late_clock.md) |
-| 8 | any | Shove your wave before you trade, leave, rotate or group | 17 (10) map_objectives; 14 (9) early | ≈26 | a shoved wave buys time and forces an answer | POSHYPOP, MikeSwift: hold the wave when clearly winning. [map_objectives](situations/map_objectives.md), [early_game](situations/early_game.md) |
-| 9 | team behind, mid game | Stop forcing fights; farm NPC souls safely, move as a group | 16 (12) economy; 11 (7) map | ≈23 | NPC souls carry the comeback bonus; forced fights repeat the throw | DuckFilms: late, trading deaths for their carry's long respawn can pay; Reddit user: stay if the fight is worth more than the lost objective. [economy_behind_even](situations/economy_behind_even.md), [map_even_behind](situations/map_even_behind.md) |
-| 10 | you are the carry | Split the map: the soul-hungry hero takes the solo side lane | 16 (10) | ≈18 | solo waves pay more; souls are worth most on the scaler | Reddit user: a teammate should push a wave the carry cannot reach. [map_objectives](situations/map_objectives.md), [mid_late_role](situations/mid_late_role.md) |
-| 11 | you or the enemy just spiked | Fight in the window right after a spike; farm while down | 15 (8) economy; 11 (6) map | ≈23 | relative power peaks just after a spike | Deadlock Bible, Reddit user: the soul lead, not spikes, predicts fights. [economy_ahead_items](situations/economy_ahead_items.md), [map_objectives](situations/map_objectives.md) |
-| 12 | one enemy fed, you keep dying to one hero | Counter what is actually killing you, weighted by who is fed; one item | 15 (10) enemy_comp; 13 (7) economy | ≈22 | the fed player decides fights; slots are limited | Reddit user: no single item beats a 2-3 item lead; Daniway, AVG: wait until the threat reaches you. [enemy_comp](situations/enemy_comp.md), [economy_ahead_items](situations/economy_ahead_items.md) |
-| 13 | after lane, ahead or even | Take the enemy's side of the map, not your own | 15 (10) map_ahead; 14 map_objectives; 13 economy | ≈26 | a double swing; your camps stay up | Eskay: with a 4.8K spike close, farm safely first; FiveKWatts: after a lane kill, from 6:00 they return fast. [map_ahead](situations/map_ahead.md), [map_objectives](situations/map_objectives.md) |
-| 14 | alone in a side lane while the team fights far away | Push your Walker instead of walking over | 15 (13), 4 from one thread | - | it pulls enemies off the fight or gives a free Walker | Cac2510_: leave the lone lane; they will send two or three. [map_objectives](situations/map_objectives.md) |
-| 15 | before about 20-30 min | Farm rather than chase far-away fights | 15 (11), 3 from one thread | ≈21 | kill souls split, early respawns are short | Reddit users, Rgpenguin: kills pay more. [map_objectives](situations/map_objectives.md), [any_state](situations/any_state.md) |
-| 16 | holding unspent souls or a bag | Spend before you fight; with a bag or the Urn skip optional fights | 12-13 (2-7) | ≈24 | unspent souls add no power; a bag drops on death | AShires: if the fight is happening now, join it. [economy_ahead_items](situations/economy_ahead_items.md), [map_objectives](situations/map_objectives.md) |
-| 17 | choosing what to counter | Match your defence to the damage actually coming at you | 13 (6), 4 from one thread | ≈14 | a mismatched resist is wasted souls | none. [enemy_comp](situations/enemy_comp.md), [any_state](situations/any_state.md) |
-| 18 | enemy very mobile | Slowing Hex is the default anti-mobility buy | 13 (7) | - | it locks out the movement that keeps them alive | one commenter: Slowing Bullets instead. [enemy_comp](situations/enemy_comp.md) |
-| 19 | your team holds the Rejuvenator | Take their map first; don't overstay a siege, skip the last Walker for a Shrine | 13 (5); 13 (10) | ≈16 | staggered fights under their Walker waste the credits | 3 Reddit users: use it to make a play rather than farm it out. [map_ahead](situations/map_ahead.md), [mid_late_clock](situations/mid_late_clock.md) |
-| 20 | ults up or down | Respect an ult that is up; fight when it is down | 12 (5) | ≈21 | a fight swings on ult availability | dew: one huge ult can outweigh a count; Tangerine: a big numbers gap beats the ult count. [enemy_comp](situations/enemy_comp.md), [map_objectives](situations/map_objectives.md) |
-| 21 | you just won a fight | Convert it into an objective at once; don't chase | 12 (8) map_ahead; 8 map_objectives | ≈18 | nobody contests while dead | whether to shop first (Bible: yes; pot_dl, Rgpenguin: no). [map_ahead](situations/map_ahead.md), [map_objectives](situations/map_objectives.md) |
-| 22 | any shop visit | Fit items to what your hero can actually use | 11 (5) | - | stats your kit cannot use are wasted | Reddit user: follow your playstyle instead. [any_state](situations/any_state.md) |
-| 23 | an objective you cannot win | Trade it for one on the other side | 11 (7) | - | a lost 6v6 costs the objective and the deaths | none. [map_objectives](situations/map_objectives.md) |
-| 24 | behind by a moderate gap | Don't panic: the comeback system closes moderate gaps | 11 (6), 4 from one thread | - | NPC and objective bonuses scale with the deficit | post-patch voices (BasimZB, HERESY, DuckFilms, POSHYPOP): leads stick more since 2026-11-26. [economy_behind_even](situations/economy_behind_even.md) |
-| 25 | late game, 25+ min | A death costs the game: group, never die alone | 9 (5) | - | respawn is about 70 s at 30:00, longer for the richest | none. [mid_late_clock](situations/mid_late_clock.md) |
+| # | state | principle | who says it | one-line reason | disagreement |
+|---|---|---|---|---|---|
+| 1 | enemy leans gun | Cut their shooting: fire-rate cuts and disarms | 17 (6, 4) + 2 Reddit (2) | fewer bullets, less damage and slower on-hit build-up | Paz: Juggernaut against one hero is a luxury. [enemy_comp](situations/enemy_comp.md) |
+| 2 | enemy has heavy healing | The team carries anti-heal, each buyer choosing by damage type; stop once the team has enough | 15 (6, 2) + 9 Reddit (4) | each anti-heal is applied by one damage type | does Healbane stack? Paz, AShires, Chuckjoe/Joechuck, Deathy: one copy; fatc_dl, fineokay, a Reddit user: copies stack (our healing page: Healbane from several players stacks, with diminishing effect). [enemy_comp](situations/enemy_comp.md) |
+| 3 | about 20 min on, after a pick or won fight | Turn it into Mid Boss | 15 (11, 5) + 2 Reddit (1); mid_late_clock 5 (3, 2) + 1 Reddit | respawns are long enough to finish it | Shyerow: since the patch one pick is often not enough. [mid_late_clock](situations/mid_late_clock.md), [map_ahead](situations/map_ahead.md) |
+| 4 | lane lost, or left alone in a 2v1 | Concede the Guardian rather than die for it; keep catching waves | 14 (10, 5) + 5 Reddit (3); early_game 2v1: 1 + 11 Reddit (2) | missed waves widen the gap; losing only the Guardian leaves the lane about even (the "death gives more" reason fails our numbers) | where to stand while conceding. [early_game](situations/early_game.md), [economy_behind_even](situations/economy_behind_even.md) |
+| 5 | after lane, ahead or even | Take the enemy's side of the map, not your own | 14 (9, 8) + 1 Reddit; map_objectives 14 (4, 7) | a double swing; your camps stay up | Eskay: with a 4.8K spike close, farm safely first; FiveKWatts: after a lane kill, from 6:00 they return fast. [map_objectives](situations/map_objectives.md), [map_ahead](situations/map_ahead.md) |
+| 6 | any | Shove your wave before you leave for anything | 13 (7, 1) + 4 Reddit (4) | a shoved wave buys time and forces an answer | POSHYPOP, MikeSwift: hold the wave when clearly winning. [map_objectives](situations/map_objectives.md) |
+| 7 | you are richer than the enemy average | Your death is expensive: don't chase, stay grouped | 12 (7, 4) + 5 Reddit (1) | the respawn penalty compares your souls with the enemy average, from 10:00 | a Reddit user: press for a fast win. [economy_ahead_items](situations/economy_ahead_items.md) |
+| 8 | one enemy fed, you keep dying to one hero | Counter what is actually killing you, weighted by who is fed; one item | 12 (7, 3) + 3 Reddit (3); aim at the fed enemy 9 (3, 2) + 4 Reddit (3) | the fed player decides fights; slots are limited | a Reddit user: no single item beats a 2-3 item lead; Daniway, AVG: wait until the threat reaches you; DuckFilms disagrees on weighting. [economy_ahead_items](situations/economy_ahead_items.md), [enemy_comp](situations/enemy_comp.md) |
+| 9 | holding a bag or the Urn | Skip optional fights until it converts | 12 (6, 4) + 1 Reddit; Urn 12 (5, 3) | unsecured souls drop on death | AShires: if the fight is happening now, join it. [map_objectives](situations/map_objectives.md), [economy_ahead_items](situations/economy_ahead_items.md) |
+| 10 | holding unspent souls | Spend before you fight, dive or invade | 12 (2, 6) | unspent souls give no item stats (levels count souls earned either way; spending does not secure a bag: **reason check** on the page) | AShires: if the fight is happening now, join it. [economy_ahead_items](situations/economy_ahead_items.md) |
+| 11 | ults up or down | Respect an ult that is up; fight when it is down | 12 (5, 5) | a fight swings on ult availability | dew: one huge ult can outweigh a count; Tangerine: a big numbers gap beats the ult count. [enemy_comp](situations/enemy_comp.md) |
+| 12 | you just won a fight | Convert it into an objective at once; don't chase | 12 (8, 4); map_objectives 5 (3, 2) + 4 Reddit (3) | nobody contests while dead | whether to shop first (Bible: yes; pot_dl, Rgpenguin: no). [map_objectives](situations/map_objectives.md), [map_ahead](situations/map_ahead.md) |
+| 13 | you are the carry | Split the map: the soul-hungry hero takes the solo side lane | 11 (5, 6) + 5 Reddit (4) | solo waves pay more; souls are worth most on the scaler | a Reddit user: a teammate should push a wave the carry cannot reach. [map_objectives](situations/map_objectives.md) |
+| 14 | enemy very mobile | Slowing Hex is the default anti-mobility buy | 11 (6, 1) + 2 Reddit (2) | it locks out the movement that keeps them alive | one commenter: Slowing Bullets instead. [enemy_comp](situations/enemy_comp.md) |
+| 15 | your team holds the Rejuvenator | Don't overstay a siege; skip the last Walker for a Shrine | 11 (10, 5) + 2 Reddit (1); take their map first 7 (4, 4) + 6 Reddit (3) | staggered fights under their Walker waste the credits | 3 Reddit users: use it to make a play rather than farm it out. [map_ahead](situations/map_ahead.md) |
+| 16 | choosing what to counter | Match your defence to the damage actually coming at you | 9 (6, 0) + 4 Reddit (1) | a mismatched resist is wasted souls | none found. [enemy_comp](situations/enemy_comp.md) |
+| 17 | rift up, team behind | Don't count on the rift; trade it elsewhere | 8 (5 after 2026-11-30, 2) + 12 Reddit (3, 7 from one) | the trailing resistances are gone | the trailing team still captures in 6 s against 18 s and gets up to 14 rift troopers: HERESY, GlutenSnake, Ecoest, IAmBerryBad, Deathy, a Reddit user say fight it. [map_ahead](situations/map_ahead.md) |
+| 18 | any shop visit | Fit items to what your hero can actually use | 8 (4, 3) + 3 Reddit (2) | stats your kit cannot use are wasted | a Reddit user: follow your playstyle instead. [any_state](situations/any_state.md) |
+| 19 | you or the enemy just spiked | Fight in the window right after a spike; farm while down | 8 (3, 2) + 7 Reddit (5); ult or spike up 8 (4, 4) + 3 Reddit (3) | relative power peaks just after a spike | Deadlock Bible, a Reddit user: the soul lead, not spikes, predicts fights. [map_objectives](situations/map_objectives.md), [economy_ahead_items](situations/economy_ahead_items.md) |
+| 20 | an objective you cannot win | Trade it for one on the other side | 8 (6, 4) + 3 Reddit (3) | a lost 6v6 costs the objective and the deaths | none found. [map_objectives](situations/map_objectives.md) |
+| 21 | any | Never let a wave die unattended; troopers are the income | 7 (3, 4) + 13 Reddit (5) | troopers are the largest reliable soul source | Reddit users: kill value outgrows waves after about 10 min; teamfight heroes should leave side waves to the carry. [map_objectives](situations/map_objectives.md) |
+| 22 | team behind, mid game | Stop forcing fights; farm safely, move as a group | 7 (3, 2) + 9 Reddit (7) | kill souls are split; waves are the biggest income | DuckFilms: late, trading deaths for their carry's long respawn can pay. [economy_behind_even](situations/economy_behind_even.md) |
+| 23 | alone in a side lane while the team fights far away | Push your Walker instead of walking over | 7 (5, 2) + 8 Reddit (4) | it pulls enemies off the fight or gives a free Walker | Cac2510_: leave the lone lane; they will send two or three. [map_objectives](situations/map_objectives.md) |
+| 24 | behind by a moderate gap | Don't panic: the comeback system closes moderate gaps | 7 (3, 0) + 4 Reddit (1) | NPC and objective bonuses scale with the deficit | BasimZB, HERESY, DuckFilms, POSHYPOP: leads stick more since 2026-11-26. [economy_behind_even](situations/economy_behind_even.md) |
+| 25 | late game, 25+ min | A death costs the game: group, never die alone | 7 (3, 1) + 2 Reddit (2) | respawn is about 70 s at 30:00, longer for a player richer than the enemy average | none found. [mid_late_clock](situations/mid_late_clock.md) |
+| 26 | before about 20-30 min | Farm rather than chase far-away fights | 5 (1, 2) + 10 Reddit (6) | kill souls split, early respawns are short | Reddit users, Rgpenguin: kills pay more. [map_objectives](situations/map_objectives.md) |
 
-Biggest rises in Run 5 (page counts): don't count on the rift when behind 5 -> 20, rift only when favoured 4 -> 15,
-never let a wave die 12 -> 20, match defence to damage 5 -> 13, far ahead death expensive 9 -> 17, behind stop forcing
-fights 9 -> 16, Rejuvenator "don't 6v6 under their Walker" 1 -> 9 (8 from one thread), late death costs the game
-3 -> 9. Several of these rises are mostly Reddit commenters; see "What to distrust" below.
+Rows that were in the old top 25 mainly because of Reddit commenters: "never let a wave die" (13 of 20 were Reddit),
+"behind at the rift" (12 of 20), "farm rather than chase" (10 of 15).
 
-## 2. Where strong players split
+## 2. Where the sources split
 
 1. **The Unstable Rift when behind or ahead.** Since the 2026-11-30 removal of the trailing resistances the balance
-   has moved. Skip-and-trade when behind: 20 authors, 19 post-patch (Paz, DuckFilms, POSHYPOP, Eskay, Tangerine,
-   FiveKWatts, Coach Fel, AndrewChicken, 12 Reddit users from the post-removal threads). Fight it when behind:
-   6 current (HERESY, GlutenSnake, Ecoest and IAmBerryBad on soul, capture and trooper reasons; Deathy; one Reddit
+   has moved. Skip-and-trade when behind: 8 named creators, 5 after the removal (Paz, DuckFilms, POSHYPOP, Eskay,
+   Tangerine, FiveKWatts, Coach Fel, AndrewChicken), + 12 Reddit commenters from 3 threads, 7 from one. Fight it when behind
+   (the trailing team still captures in 6 s against 18 s and gets up to 14 rift troopers): 5 named (HERESY, GlutenSnake, Ecoest and IAmBerryBad on soul, capture and trooper reasons; Deathy; one Reddit
    user); Metro Deadlock, Piggy, Tangerine and Midlock are marked stale. Ahead team: "skip the comeback rift" fell to
-   2 current authors (+5 stale); Sensu says take it when the enemy carries are missing. Its value is disputed too:
+   2 named creators (+5 stale); Sensu says take it when the enemy carries are missing. Its value is disputed too:
    "a lot of souls" (Reddit user) against "about 200 split six ways" (Reddit user); see the rift-reward finding below.
-2. **Farm or fight in the mid game.** The majority (15 on map_objectives, 8 for carries) farm until about 20 min or
-   the spike. The minority (several Reddit users, Rgpenguin) say kill bounties outgrow other income after about 10 min.
+2. **Farm or fight in the mid game.** Farm until about 20 min or the spike (5 named creators + 10
+   Reddit commenters in 6 threads on map_objectives, more for carries). Against: several Reddit users and Rgpenguin say kill bounties outgrow other income after about 10 min.
    Run 5 adds a lane form of the question: POSHYPOP, Paz, HERESY press for kills; Nightlyy and Tangerine say kills
    are a bonus and farm plus the tower are the lead.
 3. **What to buy given the lead.** Behind: damage (Midknight, pot_dl, Ecoest, Dreamer) or control (GuyWitaMustache,
@@ -138,19 +207,18 @@ fights 9 -> 16, Rejuvenator "don't 6v6 under their Walker" 1 -> 9 (8 from one th
    timing difference.
 4. **Fed enemy: hunt or avoid?** Hunt as a team (HERESY, DuckFilms, GlutenSnake, Tangerine, Paz, Renon), or avoid fair
    fights (zt0L, Dreamer, Reddit users). Midlock adds: never leave a teammate alone with him.
-5. **Do comeback mechanics still close gaps?** "Don't panic" grew to 11 (Midlock, Sensu and three post-patch Reddit
-   users joined), against post-patch voices that leads now stick (BasimZB, HERESY, DuckFilms, POSHYPOP). The patch
+5. **Do comeback mechanics still close gaps?** "Don't panic": 7 named creators + 4 Reddit commenters from one thread, against post-patch voices that leads now stick (BasimZB, HERESY, DuckFilms, POSHYPOP). The patch
    date no longer explains the whole split.
 6. **How much to counter-buy.** Most keep counters to 0-2 and prefer catch-all counters. Against: Eskay and now
    Deathy (to win a repeated duel, buy the item that wins that duel), GuyWitaMustache (several defensive items if
    needed). Timing: Daniway joins AVG (hold Dispel until the lockdown actually reaches you).
-7. **Lone side laner while the team fights.** Push the Walker (15) or leave (Cac2510_). Deathy adds a third option:
+7. **Lone side laner while the team fights.** Push the Walker (7 named + 8 Reddit in 4 threads) or leave (Cac2510_). Deathy adds a third option:
    push with the side laner, then take the Walker together.
 8. **Spikes and ults, or the soul lead?** AVG, dew, Deathy, ftFades: spikes and ults. Deadlock Bible, Reddit user:
    soul and item gap.
 9. **Anti-CC and anti-gun items.** Indomitable over Unstoppable (Reddit user, AShires, counter-video author,
    purplebunz) vs HERESY (bad on channel-ult heroes). Bullet Resilience: weak next to disarms, Metal Skin and Plated
-   (5 authors) vs always-on and best when low (fineokay) and more effective HP per soul against sustained fire
+   (5 sources) vs always-on and best when low (fineokay) and more effective HP per soul against sustained fire
    (Reddit user). Knockdown: useful vs over-bought.
 10. **Spending the Rejuvenator.** Starve them (push lanes, take their jungle, find a pick, skip the 6v6 under their
     Walker: Midknight and 8 Reddit users from one thread) vs use it to force a play now (3 Reddit users). Against an
@@ -207,24 +275,25 @@ fights 9 -> 16, Rejuvenator "don't 6v6 under their Walker" 1 -> 9 (8 from one th
 
 Read the snapshot, find the matching states (often several at once: behind + mid game + enemy leans spirit + one fed
 enemy), and treat the principles there as hypotheses with a reason attached. The reason is the part to check against
-the numbers in the snapshot and the fact pages. A principle backed by many authors but resting on a stale fact (the
-rift resistances) should lose to the mechanics, and a count made mostly of one Reddit thread is weaker than it looks.
+the numbers in the snapshot and the fact pages. A principle backed by many creators but resting on a stale fact (the
+rift resistances) should lose to the mechanics, and a count made mostly of Reddit commenters is weaker than it looks; that is why they are counted
+apart and never set the grade.
 
 ## What to distrust
 
-- Counts that are mostly one Reddit thread (marked "M from one thread"): the Rejuvenator principle (8 of 9), anti-heal
-  (7 of 25), behind at the rift (7 of 20). Reddit users in different threads cannot be matched by name on these
+- Reddit commenters are now counted apart from named creators and never set a grade, but where they are most of a
+  line, read it as thin: the Rejuvenator "don't 6v6 under their Walker" (1 named + 8 Reddit from one thread), behind
+  at the rift (12 Reddit, 7 from one thread). Reddit users in different threads cannot be matched by name on these
   pages, so the same person could count twice.
 - Several Run 5 videos are mostly banter or voice chat (Zylbrad, Jamesey, vpizz, Saiah, cosmetical, Eskay's Holliday
   video, Sensu's two, Parzelion's): their rows are thin and often have no reason. `yt-ljHGcswETEM` is a League of
   Legends video and gave nothing.
-- The "≈ across pages" unions are parsed by script and approximate.
 - Rank claims are unverified; MikeSwift's and Coach Fel's titles describe the player shown, and Deathy's rank is
   only implied by the video title.
 
 ## Bare recommendations (advice given with no reason)
 
-One line each, grouped by page. These are kept for completeness. Several also count as authors toward reasoned
+One line each, grouped by page. These are kept for completeness. Several also count as sources toward reasoned
 principles above.
 
 *Economy and slots*
@@ -272,8 +341,8 @@ principles above.
   [yt-sY0iicBlgcs]).
 - Group up after the first enemy Walker falls; two Walkers down is the classic spike (Deadlock Bible
   [bible-objectives]).
-- Vitality 4.8K by about 18 min (Midknight [itemize-video]; two reddit-start-building commenters). Our eternus-25
-  data: 248 of 300 players had it by 18 min.
+- Vitality 4.8K by about 18 min (Midknight [itemize-video]; two reddit-start-building commenters). (How often
+  players actually do this is behaviour data and belongs in `stats/`, not here.)
 - Stick to top builds for about 100 hours; play Street Brawl or bots first; read item text while queueing; search
   for "annotated" builds (reddit-start-building commenters).
 - Rescue Beam on supports; supports and roamers hold the auras and anti-heal (GuyWitaMustache [counter-guywita]).
@@ -311,14 +380,14 @@ de-duplicated across pages.
 
 *Unstable Rift reward (checked in Run 5).* The game files hold only `citadel_koth_reward_base` 1260 and
 `citadel_koth_reward_time_multiplier` 222 (`data/deadlock-data/data/json/convars.json`), with no unit for the second.
-`macro.md` reads it as 1,260 + 222 per minute of game time (about 3,924 at 12:00). Our wiki notes
+`macro.md` first read it as 1,260 + 222 per minute of game time and now (2026-12-13) reads 1,260 + 222 per
+minute after 12:00, as below. Our wiki notes
 (`ontology/mechanics/wiki_lookups.md`, section 11) record the wiki as "1,482 + 222/min, starts scaling at minute 13,
 split equally". The first pass suspected 222 per rift taken (1,482 = 1,260 + 222). The reading that fits every
 number we have is **1,260 + 222 per minute after 12:00** (the rift's first spawn, `spawn_initial_delay` 720 s):
 1,482 at 13:00 (HERESY's "first rift 1,482"; FiveKWatts and Daniway: about 240-250 each when split six ways), about
 4,150 at 25:00 (Daniway's "about 4,000 at 25 min"). Per rift taken would give about 1,900 for the third rift; per
 minute of game time would give about 6,800 at 25:00; both miss. The time origin is an inference, not in the files.
-`macro.md` is not edited here; proposed edit in `logs/2026-12-12_situations_run5.md`.
 
 *Comeback system and objectives* (`ontology/mechanics/macro.md`)
 - **Trailing team gets rift resistances** (about 30%, up to 40%, 16%, or 10% + 1%/min): IAmBerryBad, Rgpenguin,
@@ -340,7 +409,8 @@ minute of game time would give about 6,800 at 25:00; both miss. The time origin 
   (Reddit user), "under half with six" (AndrewChicken). Ours: team totals 125/115/85/70%, 50% with six.
 - Kill bounty "+200 per minute" (Tangerine), "about 175 plus scaling" (B3C). Ours: 200 + 50/min; +175 is first blood.
 - A kill worth 12.3 crates at 3 min (Reddit user). Ours gives about 14.6.
-- Solo Walker "about 3k" (Reddit user), "about 2,000" (Deathy). Ours: 1,837.5 to the solo taker; 3,675 total.
+- Solo Walker "about 3k" (Reddit user). Ours: 1,837.5 to the solo taker; 3,675 total. (Deathy's "about 2,000"
+  matches 1,837.5, as `situations/map_objectives.md` says.)
 - A crashing wave "1,100+" (Reddit user). Ours: one wave about 440-640. Denying a wave costs "about 400" (Dreamer).
   Ours: about 220-260.
 - Trooper orb split 65/35 before 8:00, all in the orb after, two sharers about 60% each (B3C). Ours: 0.5 in both
@@ -357,7 +427,8 @@ minute of game time would give about 6,800 at 25:00; both miss. The time origin 
   30 min" (Daniway). Ours: 15% / 10% and no cap. "A curse drops the Urn" (Coach Fel). Ours: melee, stun and death.
 - Unsecured soul rate "0.5% + 1.6" (Bible), "about 1%" (B3C). Ours: 0.401% + 1.28 (+0.08/min). Buying converts
   unsecured souls (AndrewChicken). Ours: secured souls are spent first.
-- Waves at 1:30 / 2:30 / 4:30 (Dreamer, Paz, Tangerine). Ours: spawn at 0:16, then every 30 s.
+- Waves at 1:30 / 2:30 / 4:30 (Dreamer, Paz, Tangerine). Ours: spawn at 0:16, then every 30 s. Probably not a
+  disagreement: the sources name when a wave reaches the lane, not when it spawns.
 - Early respawn "about 15 s" (Nik Krajnc). Ours: 8 s until 5:00.
 - Teleporters during lane (Paz). Ours: they open at 8:00.
 - Two laners sharing a wave earn less in total (HERESY). Ours: 108% shared vs 100% solo.

@@ -578,7 +578,7 @@ Sources: [dew-macro], [ashires-macro], [lane-guide-paz], [farm-danscara], [fight
 - **Applies when / does not apply when**: The real answer is not letting them get that far.
 - **Checkable facts**: comeback mechanics exist: matches (tick gold to the two poorest from 8:00, faster soul securing
   when 20% behind, favoured urn/rift for the trailing team).
-- **Source**: [reddit-high-souls c:19tkbll8cbgip, c:19tkfon5kjwps] u/Bikalo, 2026-12-03, rank not stated.
+- **Source**: [reddit-high-souls c:19tkbll8cbgip, c:19tkfon5kjwps] Reddit user, 2026-12-03, rank not stated.
 
 ### Behind against a fed enemy: counter-buy as a team
 - **Claim**: Counter-buy; several teammates each countering a part of the fed player's build forces them to avoid you
@@ -586,7 +586,7 @@ Sources: [dew-macro], [ashires-macro], [lane-guide-paz], [farm-danscara], [fight
 - **Reason**: Slots are limited, so counters cost them build space.
 - **Applies when / does not apply when**: Disputed (see "Where sources disagree").
 - **Checkable facts**: 9 base slots + 3 flex: in our pages (supports slot pressure).
-- **Source**: [reddit-high-souls c:19tkbjdfr359g] u/DiddledByDad.
+- **Source**: [reddit-high-souls c:19tkbjdfr359g] Reddit user.
 
 ### Prevent the carry's farm early
 - **Claim**: Read the enemy carry's win condition from the draft: a Haze needs farm and is squishy early, so put spirit
@@ -596,7 +596,7 @@ Sources: [dew-macro], [ashires-macro], [lane-guide-paz], [farm-danscara], [fight
 - **Applies when / does not apply when**: A commenter notes the gank plan fails against a Magic Carpet + Unstoppable
   Haze, and OP adds after 10 minutes it is too late.
 - **Checkable facts**: none.
-- **Source**: [reddit-macro-not-counters] u/chuby2005 (OP), 2026-12-06, rank not stated; c:19trtqtev4p9f.
+- **Source**: [reddit-macro-not-counters] Reddit user (OP), 2026-12-06, rank not stated; c:19trtqtev4p9f.
 
 ### Proactive beats reactive: use your own timers
 - **Claim**: Losing usually comes not from enemy plays but from not using your own short windows (10-30 s after a
@@ -605,7 +605,7 @@ Sources: [dew-macro], [ashires-macro], [lane-guide-paz], [farm-danscara], [fight
   tools that act on your timers win more than survival counters.
 - **Applies when / does not apply when**: Below about Oracle, per the commenter.
 - **Checkable facts**: none.
-- **Source**: [reddit-macro-not-counters c:19tqswwmsiuoz] u/Professional_Main522 (rank not stated).
+- **Source**: [reddit-macro-not-counters c:19tqswwmsiuoz] Reddit user (rank not stated).
 
 ### Ahead and fed: farming alone does not win; group with the lead
 - **Claim**: A hyper-farming player must eventually join the team for mid-game objectives, or the team falls behind.
@@ -624,7 +624,7 @@ Sources: [dew-macro], [ashires-macro], [lane-guide-paz], [farm-danscara], [fight
   calls.
 - **Applies when / does not apply when**: Always.
 - **Checkable facts**: none.
-- **Source**: [think-eternus-heresy]; [lane-guide-paz]; [reddit-macro-not-counters c:19trln1bncd0g] u/D0P3F1SH, mid Oracle.
+- **Source**: [think-eternus-heresy]; [lane-guide-paz]; [reddit-macro-not-counters c:19trln1bncd0g] Reddit user, mid Oracle.
 
 ## Hero-specific asides (not Apollo)
 
@@ -666,10 +666,10 @@ other writers.
 
 ## Where sources disagree
 
-- **Counter-buying vs macro when an enemy is fed.** [reddit-high-souls] u/DiddledByDad says counter-buy as a team, or
-  you lose; u/Bikalo in the same thread says nothing you buy beats a player 2-3 items ahead, so avoid and split push.
+- **Counter-buying vs macro when an enemy is fed.** [reddit-high-souls] Reddit user says counter-buy as a team, or
+  you lose; Reddit user [rd-1ybs84q] in the same thread says nothing you buy beats a player 2-3 items ahead, so avoid and split push.
   [reddit-macro-not-counters] OP says most problems are macro, not counters, and too much counter-buying delays your
-  own spikes; u/Different_Target_228 replies with a case where one 1,600-soul Healbane turned the next fight.
+  own spikes; Reddit user [rd-1yemlsy] replies with a case where one 1,600-soul Healbane turned the next fight.
 - **Chip the Guardian or build an indirect lead.** [lane-guide-paz] and [apollo-macro]: once ahead, stay in lane and
   pressure the tower (Monster Rounds, burn them out). [think-eternus-heresy]: players over-value chip tower damage;
   boxes and spikes often build the lead that takes the tower in one go.

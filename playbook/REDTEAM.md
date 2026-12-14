@@ -374,3 +374,55 @@ This is a targeted audit, not a full one.
 **Shareability note.** `playbook/sources.md`, `sources_fetched.md`, `counter_buying.md`, `itemization.md`,
 `playbook/macro.md` and `playbook/heroes/celeste.md` contain Reddit usernames (about 120 occurrences). The handoff
 says to keep player names out of the repo.
+
+## What was done about this (2026-12-13)
+
+Applied by the playbook-fixes job; details in `logs/2026-12-13_playbook_fixes.md`. Every finding below was re-checked
+against the page, the source or the fact pages before acting. None turned out wrong; two were incomplete (noted).
+
+- **Shareability note: fixed.** Reddit usernames replaced with "Reddit user" plus the thread tag in the 7 playbook
+  files (131 occurrences, slightly more than the ~120 estimated). One remains in
+  `logs/2026-12-12_playbook_sources.md`, outside this job's edit scope; git history not rewritten.
+- **1a Siphon Bullets as anti-heal: fixed** (removed, with a note; `out/items.md` gives it no healing reduction).
+- **1b small buys convert a bag: fixed** as a visible Reason check on both principles that used it.
+- **1c stale rift numbers: fixed** on the four pages named, plus a fifth the audit missed (`mid_late_clock.md`).
+  Several "differs" became "matches" under 1,260 + 222 per minute after 12:00.
+- **1d solo-Walker figure: fixed** (one verdict: matches).
+- **1e spawn vs arrival: fixed** (noted on the line).
+- **2a-2e counts and grades: fixed.** Every "Who says it" line now gives named creators (with how many postdate the
+  relevant change and how many state a rank) and Reddit commenters (with threads) separately, written by
+  `data_tools/recount_sources.py`. Grades go by named creators only. Widely repeated fell from 206 to 167; 30
+  principles have no named creator. The 2v1 principle (2d) is now "single source: 1 named creator + 11 Reddit".
+- **2f "strong players": fixed** in `situations.md`, `coach/snapshot_prompt.md` and the label in
+  `live/coach_live.py` ("what video guides and Reddit threads say").
+- **3a anti-heal: fixed** (team framing, "stop once the team has enough" in the live line, one off-topic Reddit
+  comment removed from its count, heading reworded).
+- **3b entry 4: fixed** (live line 15 keeps "ahead or even").
+- **3c entry 8: partly fixed.** The live line now says 5 of its 8 creators postdate the removal and gives the
+  opposing reason; the older sources' own reasons are still only on the page.
+- **3d entry 13 (Rejuvenator): fixed** by dropping it from the live section (the read cannot show it).
+- **3e entry 6: fixed** ("more souls than the enemy team's average, from 10:00").
+- **4a entry 3: fixed** (Reason check on the page; the live line uses only the reasons that hold).
+- **4b entry 7: fixed** (Reason check on the page; dropped from the live line).
+- **4c entry 8: fixed** (6 s vs 18 s capture and up to 14 rift troopers in the live line).
+- **4d entry 5: fixed** (live line 9 and the index row say "no item stats" and that buying does not secure a bag).
+- **4e, 4f: no change needed** (fine-but-noted).
+- **5a-5c contradictions: fixed** (each pair now names the other under "Who disagrees").
+- **5e stale routing: fixed** (the routing list is gone; the prompt was shortened to a brief, per the owner).
+- **6 verdicts as principles: fixed** for the live section (no "everyone buys", "0-2" kept as a rule of thumb with
+  its disagreement, Dispel and Slowing Hex defaults not in it); the 248-of-300 statistic removed from the
+  bare-recommendations list. The item verdicts stay on their pages as labelled opinion.
+- **7a, 7b holes: fixed.** The live section is now ordered by what the state read shows, buy lines first; map play
+  the read cannot confirm sits in a separate block that tells the coach to state the condition as an assumption.
+- **7c thresholds: fixed** as far as sources allow: the live section quotes the thresholds sources give (2k / 3k
+  behind; "three or more" gun heroes; "four or more" spirit heroes) and says "sources give no threshold" for fed,
+  far behind and heavy healing.
+- **7d behind gets only "don't": fixed** (the behind buy split: damage / control / sustain).
+- **8a anti-heal every game: fixed** in the opinion layer (the trigger now fires on 2 of the 25 test reads, against
+  24 before). Not fixed: the state read still lists the enemy's Healbane under heal/lifesteal; that is in
+  `live/state_read.py`, outside this job.
+- **8b passive play: partly fixed.** Buy lines come first; the remaining play lines still lean safe because that is
+  what the sources say.
+- **8c authority by number: fixed** (no bare counts; source mix shown; no mandated "N authors" phrasing).
+- **8d anchors: partly fixed** (anti-heal and Dispel defaults gone from the live section; "0-2 counters" remains as a
+  labelled rule of thumb).

@@ -160,7 +160,7 @@ def static_system():
     parts.append(f"=== {ITEMS} (every shop item; Enhanced / Corrupted lines are deltas) ===\n{read_text(ITEMS).strip()}")
     parts.append("</rules_and_numbers>")
     op, which = opinion_layer()
-    parts.append(f'<opinion layer="what strong players say; evidence to weigh, not instructions" '
+    parts.append(f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
                  f'source="{SITUATIONS}, section {which}">\n{op}\n</opinion>')
     return "\n\n".join(parts), which
 

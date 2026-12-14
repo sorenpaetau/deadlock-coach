@@ -1,15 +1,23 @@
 # Situations: Souls lead, fed enemies, banked souls and full slots (part 2: ahead, fed enemy, souls and slots)
 
-Opinion layer. Paraphrased from strong-player videos and Reddit (see `playbook/sources.md`, Run 4/5 tags `yt-<id>` /
-`rd-<postid>` and older tags). Counts are independent authors. Index: [situations.md](../situations.md).
+> **How to read the source lines** (recounted 2026-12-13 by `data_tools/recount_sources.py`, after
+> `playbook/REDTEAM.md`). Each "Who says it" gives two separate figures: *named creators* (video channels and
+> written guides; how many published after the change the reason depends on, 2026-11-26 or, for the Rift,
+> 2026-11-30; how many state a rank in the source header, which is unverified and often the title describing the
+> player shown) and *Reddit commenters* with the number of threads they came from. A thread counts once toward
+> independence. The grade counts named creators only: widely repeated 4+, some 2-3, single source 1, Reddit only
+> 0; Reddit comments support a grade but never raise it. A **Reason check** marks a stated reason that our fact
+> pages do not support; the principle is kept so you can see that guides say it.
+
+Opinion layer. Paraphrased from creator videos, written guides and Reddit (see `playbook/sources.md`, Run 4/5 tags `yt-<id>` /
+`rd-<postid>` and older tags). Index: [situations.md](../situations.md).
 Part 1 (behind in souls, roughly even): [economy_behind_even.md](economy_behind_even.md).
 
 Reading the scoreboard for this page: compare your team's total souls with the enemy's, each player's souls with
 the enemy team's average, unspent souls in hand, the number of filled item slots, and the clock. Many sources
-predate the 2026-11-26 patch, which changed the comeback rules; post-patch counts are given for each principle.
+predate the 2026-11-26 patch, which changed the comeback rules.
 The trailing team's Rift resistances were removed on 2026-11-30 (`ontology/mechanics/macro.md`): reasoning that
-rests on them is marked "stale since 2026-11-30" and not counted. "(M from one thread)" = M of the authors are
-commenters in one Reddit thread.
+rests on them is marked "stale since 2026-11-30" and not counted.
 
 ## Ahead in souls (including "you are the fed one")
 **How to recognise it**: your team's souls clearly above the enemy's, or your own souls above the enemy team's
@@ -32,13 +40,14 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   38 s (`macro.md`); "longer once more than 15% richer" [yt-o6LRaHE_ZUI]: differs (0-20% ramp); "+10 to +25 s for the
   richest" [yt-9SdKexOqOo8]: differs: +6 to +22 s (`macro.md`); "about 18 s to 80 s", "60-80+ s late" [rd-1yb09pb]:
   consistent with 70 s at 30:00 and the 90 s cap (`macro.md`).
-- **Who says it**: 17 authors (widely repeated, 5 from one thread): DuckFilms [yt-gwEul-FAWUk, yt-YUPVyxAro2Q],
-  Tinjus [yt-fYAnjrHmCJk, yt-zHpRmHf_3Jo], IAmBerryBad [yt-lkK2pqSEEhk], GlutenSnake [yt-YpjZEX3cLDU], Rgpenguin
-  [yt-Cw9C_NjaWPE], MOBA Joba [yt-DLZ3Lg5a--s], Adam [yt--15uvr9T5f0], fineokay [yt-rFwmwQkhpl8], Dreamer
-  [yt-yEIh0cOCwYI], FiveKWatts [yt-SaWE1oSOQwE, yt-9SdKexOqOo8] (the carry keeps the lead by not dying), Sensu
-  [yt-ob6P3Dszvjw], Daniway [yt-o6LRaHE_ZUI], Reddit user [rd-1yb09pb OP], Reddit user [rd-1yb09pb c:19tiqwny4k3sw],
-  Reddit user [rd-1yb09pb c:19tiv6f2zk404], Reddit user [rd-1yb09pb c:19tj1ocwrqfk3], Reddit user [rd-1yb09pb
-  c:19tkf1t10vdxf] (don't jump into a fight one or two hits from death); 12 post-patch.
+- **Who says it**: widely repeated: 12 named creators (7 after 2026-11-26, 4 state a rank) + 5 Reddit commenters (1
+  thread): DuckFilms [yt-gwEul-FAWUk, yt-YUPVyxAro2Q], Tinjus [yt-fYAnjrHmCJk, yt-zHpRmHf_3Jo], IAmBerryBad
+  [yt-lkK2pqSEEhk], GlutenSnake [yt-YpjZEX3cLDU], Rgpenguin [yt-Cw9C_NjaWPE], MOBA Joba [yt-DLZ3Lg5a--s], Adam
+  [yt--15uvr9T5f0], fineokay [yt-rFwmwQkhpl8], Dreamer [yt-yEIh0cOCwYI], FiveKWatts [yt-SaWE1oSOQwE,
+  yt-9SdKexOqOo8] (the carry keeps the lead by not dying), Sensu [yt-ob6P3Dszvjw], Daniway [yt-o6LRaHE_ZUI], Reddit
+  user [rd-1yb09pb OP], Reddit user [rd-1yb09pb c:19tiqwny4k3sw], Reddit user [rd-1yb09pb c:19tiv6f2zk404], Reddit
+  user [rd-1yb09pb c:19tj1ocwrqfk3], Reddit user [rd-1yb09pb c:19tkf1t10vdxf] (don't jump into a fight one or two
+  hits from death).
 - **Who disagrees**: Reddit user [rd-1yazqwb]: press an early lead into a fast win rather than play slow.
 
 ### Convert a lead by taking the enemy's farm, not by farming your own side
@@ -53,11 +62,12 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
 - **Checkable facts**: Sinner's and Strong camps first spawn at 8:00, teleporters open at 8:00: matches
   (`macro.md`); lane minion camp at 2:00 (respawn "1:30") and boxes at 3:00: matches (Weak camp 2:00 / 85 s,
   breakables 180 s, `macro.md`).
-- **Who says it**: 13 authors (widely repeated): HERESY [yt-Dd9EG1Zn1U8], ftFades [yt-SntfDJYhb5Y], Nik Krajnc
-  [yt-u_Sieyq31sQ], Reddit user [rd-1ydnfbg], Eskay [yt-mOyPbucB8NI], AVG [fight-or-farm-avg], Paz
-  [yt-2nnVJR_gCqM, lane-guide-paz], DuckFilms [yt-gwEul-FAWUk], Ecoest [yt-QIy7P1Y4jOI], Reddit user [rd-1yc1mxr],
-  Daniway [yt-o6LRaHE_ZUI], Deathy [yt-6d-6FmQcKvI] (an advantage must be spent on something), Not Pine Tree
-  [yt-6mWQhT7YkTY] (bare: lane won by 7 min, take Sinner's and camps on their side, then rotate); 11 post-patch.
+- **Who says it**: widely repeated: 11 named creators (9 after 2026-11-26, 4 state a rank) + 2 Reddit commenters (2
+  threads): HERESY [yt-Dd9EG1Zn1U8], ftFades [yt-SntfDJYhb5Y], Nik Krajnc [yt-u_Sieyq31sQ], Reddit user
+  [rd-1ydnfbg], Eskay [yt-mOyPbucB8NI], AVG [fight-or-farm-avg], Paz [yt-2nnVJR_gCqM, lane-guide-paz], DuckFilms
+  [yt-gwEul-FAWUk], Ecoest [yt-QIy7P1Y4jOI], Reddit user [rd-1yc1mxr], Daniway [yt-o6LRaHE_ZUI], Deathy
+  [yt-6d-6FmQcKvI] (an advantage must be spent on something), Not Pine Tree [yt-6mWQhT7YkTY] (bare: lane won by 7
+  min, take Sinner's and camps on their side, then rotate).
 - **Who disagrees**: Eskay [yt-mOyPbucB8NI]: if a big spike is close, farm safely on your side until it lands;
   Tinjus [yt-zHpRmHf_3Jo]: with a huge lead against pick tools, taking it slowly is fine.
 
@@ -73,12 +83,13 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
 - **Checkable facts**: "2k souls up in lane is a 10-15% lead": not checkable in our pages; 1,000-soul bag = 2,000
   swing: arithmetic, consistent (a bag is the victim's dropped unsecured souls, `macro.md`); kills "+200 per minute"
   (speaker unsure) [yt-QyTYqL7dbdI]: differs: base bounty 200 + 50/min (`macro.md`).
-- **Who says it**: 11 authors (widely repeated): MikeSwift [yt--k9wju_Q_pA], Rgpenguin [yt-Cw9C_NjaWPE,
-  yt-UcfJFweSrWo], AVG [fight-or-farm-avg], Danscara [farm-danscara], Reddit user [rd-1y61u5z], MOBA Joba
-  [yt-DLZ3Lg5a--s], Tangerine [yt-zjnLopdtpdg, yt-QyTYqL7dbdI] (the fed player groups for urn, Rift and Mid Boss),
-  Deadlock Bible [bible-teamfights] (after a won fight, spend, then push), FiveKWatts [yt-9SdKexOqOo8], Reddit user
-  [rd-1y6ckdc c:19t8kf35xd18l] (20k up: push to end instead of jungling idle), Reddit user [rd-1y4yo29
-  c:19t5ivmdrdvgh] (the richest player owes the team fights); 8 post-patch.
+- **Who says it**: widely repeated: 8 named creators (6 after 2026-11-26, 3 state a rank) + 3 Reddit commenters (3
+  threads): MikeSwift [yt--k9wju_Q_pA], Rgpenguin [yt-Cw9C_NjaWPE, yt-UcfJFweSrWo], AVG [fight-or-farm-avg],
+  Danscara [farm-danscara], Reddit user [rd-1y61u5z], MOBA Joba [yt-DLZ3Lg5a--s], Tangerine [yt-zjnLopdtpdg,
+  yt-QyTYqL7dbdI] (the fed player groups for urn, Rift and Mid Boss), Deadlock Bible [bible-teamfights] (after a
+  won fight, spend, then push), FiveKWatts [yt-9SdKexOqOo8], Reddit user [rd-1y6ckdc c:19t8kf35xd18l] (20k up: push
+  to end instead of jungling idle), Reddit user [rd-1y4yo29 c:19t5ivmdrdvgh] (the richest player owes the team
+  fights).
 - **Who disagrees**: BasimZB [yt-1pnA523Or_w]: as the carry, keep being the richest, take souls over kills;
   Danscara himself says pure farming wins more often at low MMR.
 
@@ -96,10 +107,10 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   (`macro.md`); jungle bounty -5%: not in our pages; "2.8k souls gives 3 ability points": differs: thresholds give
   4 points by 2,600 (`economy_and_slots.md`); games end around 26-30 min in high elo: not in our pages; trailing
   team earns more from NPC sources: matches (`macro.md`).
-- **Who says it**: 7 authors (widely repeated): POSHYPOP [yt-nkpDMW4bi9Y], HERESY [yt-l5wKOegakd4,
-  yt-Dd9EG1Zn1U8], BasimZB [yt-ZuDZghmBX54], Reddit user [rd-1yazqwb], Daniway [yt-o6LRaHE_ZUI], Deathy
-  [yt-6d-6FmQcKvI], Reddit user [rd-1yjaus6 c:19u0wuol9xyf5] (soul gaps matter most early, even out late);
-  6 post-patch.
+- **Who says it**: widely repeated: 5 named creators (4 after 2026-11-26, 1 state a rank) + 2 Reddit commenters (2
+  threads): POSHYPOP [yt-nkpDMW4bi9Y], HERESY [yt-l5wKOegakd4, yt-Dd9EG1Zn1U8], BasimZB [yt-ZuDZghmBX54], Reddit
+  user [rd-1yazqwb], Daniway [yt-o6LRaHE_ZUI], Deathy [yt-6d-6FmQcKvI], Reddit user [rd-1yjaus6 c:19u0wuol9xyf5]
+  (soul gaps matter most early, even out late).
 - **Who disagrees**: Tinjus [yt-zHpRmHf_3Jo]: 41-50k ahead, growing the lead slowly and not dying was right; the
   comeback-closes-gaps sources under "Behind" (part 1, mostly pre-patch).
 
@@ -116,10 +127,11 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   active +30 spirit power: matches (`out/items.md`); Glass Cannon loses 1 of max 8 stacks on death, -13% max health:
   matches (`out/items.md`); "a bounty of about 3,000": not in our pages (base 1,200 at 20:00, comeback formula
   unknown, `macro.md`).
-- **Who says it**: 8 authors (widely repeated): Midknight [yt-3vrr5wzCAbQ], DuckFilms [yt-YUPVyxAro2Q], Ecoest
-  [yt-QIy7P1Y4jOI], Tinjus [yt-zHpRmHf_3Jo], AShires [yt-sbHLsjvtn-A] (died to a burst Unstoppable or Divine
-  Barrier would have stopped), Reddit user [rd-1y76i38] (bare: pre-empt Knockdown with Dispel / Counterspell),
-  AndrewChicken [yt-d1csS3QTzFU], Zylbrad [yt-FacOeXFs3qU]; 7 post-patch.
+- **Who says it**: widely repeated: 7 named creators (6 after 2026-11-26, 2 state a rank) + 1 Reddit commenter (1
+  thread): Midknight [yt-3vrr5wzCAbQ], DuckFilms [yt-YUPVyxAro2Q], Ecoest [yt-QIy7P1Y4jOI], Tinjus
+  [yt-zHpRmHf_3Jo], AShires [yt-sbHLsjvtn-A] (died to a burst Unstoppable or Divine Barrier would have stopped),
+  Reddit user [rd-1y76i38] (bare: pre-empt Knockdown with Dispel / Counterspell), AndrewChicken [yt-d1csS3QTzFU],
+  Zylbrad [yt-FacOeXFs3qU].
 - **Who disagrees**: POSHYPOP [yt-nkpDMW4bi9Y]: ahead in lane, take the damage build and keep killing, skip the
   greens; WhichWireDL [yt-7LJTu0xNcIw]: a winning lane delays vitality; SpookiShow [yt-Mb5HddaRRxU]: ahead, skip
   Siphon Bullets for damage; BasimZB [yt-1pnA523Or_w]: once you have enough vitality, buy damage; Dreamer
@@ -137,8 +149,8 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   heal, Guardian damage is permanent, and a low Guardian dies to the next wave anyway [yt-o6LRaHE_ZUI].
 - **Checkable facts**: Monster Rounds +25% weapon damage vs NPCs: matches (`out/items.md`); Guardians count as
   NPCs: not in our pages; boxes at 3:00: matches (`macro.md`).
-- **Who says it**: 5 authors (widely repeated): Paz [lane-guide-paz], Cac2510_ [apollo-macro], Metro Deadlock
-  [yt-cvj2B44dt10], pot_dl [yt-_vn3iy98W3Q], Daniway [yt-o6LRaHE_ZUI]; 0 post-patch.
+- **Who says it**: widely repeated: 5 named creators (0 after 2026-11-26, 4 state a rank): Paz [lane-guide-paz],
+  Cac2510_ [apollo-macro], Metro Deadlock [yt-cvj2B44dt10], pot_dl [yt-_vn3iy98W3Q], Daniway [yt-o6LRaHE_ZUI].
 - **Who disagrees**: HERESY [think-eternus-heresy]: don't spend every free second on chip damage; steal boxes,
   build a soul lead, then take the Guardian in one push; Eskay [yt-mOyPbucB8NI]: with the wave pushed, take the
   neutral and heavy boxes; Nik Krajnc [yt-u_Sieyq31sQ]: don't waste time shooting a tower you cannot take.
@@ -150,9 +162,10 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   (stale since 2026-11-30: those resistances were removed). Still holding: an objective that pulls players to one
   side leaves the other side open.
 - **Checkable facts**: behind team gets Rift resistances: differs: trailing resist removed 2026-11-30 (`macro.md`).
-- **Who says it**: 1 author (single source) (+2 stale since 2026-11-30): IAmBerryBad [yt-lkK2pqSEEhk] (still
-  counted for the open-side reason); stale: Rgpenguin [yt-Cw9C_NjaWPE] (resistances made the Rift a near-certain
-  loss), Tangerine [yt-QyTYqL7dbdI] (far-ahead teams skip later Rifts because of the resistances); 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-30, 1 state a rank) (+2 stale since 2026-11-30):
+  IAmBerryBad [yt-lkK2pqSEEhk] (still counted for the open-side reason); stale: Rgpenguin [yt-Cw9C_NjaWPE]
+  (resistances made the Rift a near-certain loss), Tangerine [yt-QyTYqL7dbdI] (far-ahead teams skip later Rifts
+  because of the resistances).
 - **Who disagrees**: HERESY [yt-l5wKOegakd4]: the winning team should contest Rifts now that trailing resists are
   cut and shown; DuckFilms [yt-gwEul-FAWUk]: the richer team usually gets the Rift for free now; Paz
   [yt-2nnVJR_gCqM]: treat it as an even fight and scout their split push; Sensu [yt-ob6P3Dszvjw]: very fed with
@@ -165,7 +178,8 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   feeding the carries is worth more.
 - **Checkable facts**: the game already redirects part of a rich player's comeback souls to the two poorest
   teammates: matches as context (`macro.md`).
-- **Who says it**: 2 authors (some): Metro Deadlock [yt-sY0iicBlgcs], Rgpenguin [yt-Cw9C_NjaWPE]; 1 post-patch.
+- **Who says it**: some: 2 named creators (1 after 2026-11-26, 0 state a rank): Metro Deadlock [yt-sY0iicBlgcs],
+  Rgpenguin [yt-Cw9C_NjaWPE].
 - **Who disagrees**: BasimZB [yt-1pnA523Or_w]: as the carry, keep being the richest.
 
 ### Don't respect a rich enemy who is not online yet
@@ -173,7 +187,8 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
   reason to back off; farm in front of him and force the duel you want, or hit the supports near the tank.
 - **Reason**: if he engages you are in your range with escapes; if not, you take his farm.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Nik Krajnc [yt-u_Sieyq31sQ]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): Nik Krajnc
+  [yt-u_Sieyq31sQ].
 - **Who disagrees**: zt0L (see "One enemy is fed": don't fight a much richer enemy).
 
 ### In their base with one Rejuvenator charge left: take what you can and back out (new in Run 5)
@@ -182,7 +197,7 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
 - **Reason**: one charge and roughly 30 s respawns make staying in their base risky.
 - **Checkable facts**: Rejuvenator credits, up to 3, one per ally, revive in place: matches (`macro.md`); 30 s
   respawn and 40k lead: game-state example.
-- **Who says it**: 1 author (single source): Midlock [yt-jaUUre3I1DU]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Midlock [yt-jaUUre3I1DU].
 - **Who disagrees**: none found.
 
 ### Fed: call the fights you want (new in Run 5)
@@ -191,7 +206,7 @@ fully applied by 25:00 (+6 to +22 s) (`macro.md`; DuckFilms and HERESY give the 
 - **Reason**: otherwise teammates decide for you and drag you into fights you didn't want (the example ended in a
   lost Mid Boss).
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Tangerine [yt-QyTYqL7dbdI]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): Tangerine [yt-QyTYqL7dbdI].
 - **Who disagrees**: none found.
 
 ## One enemy is fed
@@ -213,10 +228,10 @@ of their team's souls). No source gives a fixed number.
   the convar values (killer_fraction 0.3, assister_ratio 1.5; meaning inferred, `macro.md`); "up to +92%" bounty,
   "cap 1.6x before 8:00 and 2.4x after", a fed enemy's bounty of about 1,800-2,100 [yt-iWpbaSo3Ilw]: not in our pages
   (base 200 + 50/min, comeback formula unknown, `macro.md`).
-- **Who says it**: 8 authors (widely repeated): HERESY [yt-Dd9EG1Zn1U8], DuckFilms [yt-YUPVyxAro2Q,
-  yt-gwEul-FAWUk], GlutenSnake [yt-YpjZEX3cLDU], Tangerine [yt-zjnLopdtpdg], MikeSwift [yt-iWpbaSo3Ilw], Midlock
-  [yt-jaUUre3I1DU], FiveKWatts [yt-9SdKexOqOo8], Nightlyy [yt-m2AAaMPxBAA] (Cursed Relic on him, then Mid Boss or
-  siege); 6 post-patch.
+- **Who says it**: widely repeated: 8 named creators (6 after 2026-11-26, 1 state a rank): HERESY [yt-Dd9EG1Zn1U8],
+  DuckFilms [yt-YUPVyxAro2Q, yt-gwEul-FAWUk], GlutenSnake [yt-YpjZEX3cLDU], Tangerine [yt-zjnLopdtpdg], MikeSwift
+  [yt-iWpbaSo3Ilw], Midlock [yt-jaUUre3I1DU], FiveKWatts [yt-9SdKexOqOo8], Nightlyy [yt-m2AAaMPxBAA] (Cursed Relic
+  on him, then Mid Boss or siege).
 - **Who disagrees**: Reddit user [rd-1ybs84q c:19tkbll8cbgip]: don't fight someone two or three items ahead; defend
   and split push until you catch up; zt0L and Reddit user (next principle).
 
@@ -229,9 +244,9 @@ of their team's souls). No source gives a fixed number.
 - **Checkable facts**: trailing team secures souls up to 75% faster at a 20% deficit: matches (`macro.md`);
   "banked souls give nothing": differs in part: level-ups (boons) count souls earned, spent or not
   (`macro.md`, `economy_and_slots.md`).
-- **Who says it**: 5 authors (widely repeated): zt0L [yt-potvERMntjI], Dreamer [yt-yEIh0cOCwYI], Reddit user
-  [rd-1ybs84q], Reddit user [rd-1ybro39] (bare: farm and play objectives instead of joining), Reddit user
-  [rd-1yjaus6 c:19u0wa31hd0n8]; 4 post-patch.
+- **Who says it**: some: 2 named creators (1 after 2026-11-26, 0 state a rank) + 3 Reddit commenters (3 threads):
+  zt0L [yt-potvERMntjI], Dreamer [yt-yEIh0cOCwYI], Reddit user [rd-1ybs84q], Reddit user [rd-1ybro39] (bare: farm
+  and play objectives instead of joining), Reddit user [rd-1yjaus6 c:19u0wa31hd0n8].
 - **Who disagrees**: the hunt-him sources above (HERESY, DuckFilms, GlutenSnake, Tangerine) when the team can set up
   a pick; Nik Krajnc [yt-u_Sieyq31sQ] if the rich enemy is not yet online.
 
@@ -243,11 +258,11 @@ of their team's souls). No source gives a fixed number.
 - **Checkable facts**: Spirit T4, 6,400: matches (`out/items.md`); interrupt, silence, disarm, no items, removes
   non-ult buffs for 3.25 s: matches (`out/items.md`, `effects.md`); own damage -25%, 55 s cooldown: matches
   (`out/items.md`); breaks Viscous's cube and counters Cheat Death: not in our pages.
-- **Who says it**: 9 authors (widely repeated, 2 from one thread): Paz [yt-X5KmzW3tbYI], AShires [yt-sbHLsjvtn-A]
-  (bare), Reddit user [rd-1y9vh6e], Reddit user [rd-1y9vh6e], counter-video author [counter-video], HERESY
-  [yt-Dd9EG1Zn1U8], GuyWitaMustache [counter-guywita] (roamers hard-deny the most impactful enemy early), Nightlyy
-  [yt-m2AAaMPxBAA] (make picking the hyperfed enemy the team's priority), JBWestside [yt-1b4gSpJqEzI] (bare: a good
-  late buy into one very fed enemy); 6 post-patch.
+- **Who says it**: widely repeated: 7 named creators (4 after 2026-11-26, 2 state a rank) + 2 Reddit commenters (1
+  thread): Paz [yt-X5KmzW3tbYI], AShires [yt-sbHLsjvtn-A] (bare), Reddit user [rd-1y9vh6e], Reddit user
+  [rd-1y9vh6e], counter-video author [counter-video], HERESY [yt-Dd9EG1Zn1U8], GuyWitaMustache [counter-guywita]
+  (roamers hard-deny the most impactful enemy early), Nightlyy [yt-m2AAaMPxBAA] (make picking the hyperfed enemy
+  the team's priority), JBWestside [yt-1b4gSpJqEzI] (bare: a good late buy into one very fed enemy).
 - **Who disagrees**: none found.
 
 ### Aim counters at the one fed enemy, and one item is enough
@@ -262,14 +277,15 @@ of their team's souls). No source gives a fixed number.
 - **Checkable facts**: 9 base slots + 3 flex: matches (`economy_and_slots.md`); Spirit Resilience 30% spirit
   resist, +15% below 50% health: matches (`out/items.md`); Bullet Resilience 35% bullet resist, +15% below 50%
   health: matches (`out/items.md`); "Seven 41k vs Drifter 23k", "Mina 27k then about 40k": game-state examples.
-- **Who says it**: 13 authors (widely repeated, 2 from one thread): counter-video author [counter-video], POSHYPOP
-  [yt-nkpDMW4bi9Y], Reddit user [rd-1y9vh6e], pot_dl [yt-J_4lqe2WleQ], Reddit user [rd-1ybs84q], Reddit user
-  [rd-1y9vh6e] (bare), commenter c:19trfyrexecio [rd-1yemlsy] (bare: "Metal Skin vs a fed Haze"), HERESY
-  [optional-items] (Metal Skin once a fed gun carry is actually a problem), Midknight [itemize-video] (counter what is
-  killing you, weighted by who is fed), Midlock [yt-jaUUre3I1DU] (Knockdown, Curse (?), Healbane if he heals),
-  lukas [yt-MRKAc138ry8] (Slowing Hex and Spirit Resilience into a fed Mina; learn Slowing Hex, Counterspell, Metal
-  Skin), GlutenSnake [yt-30lXEC9NgJ8] (early Disarming Hex into the scary gun carry), fineokay [yt-zY3FIfvOQ2g]
-  (Bullet Resilience, not only Metal Skin, into a very fed gun hero: always on, stronger when low); 7 post-patch.
+- **Who says it**: widely repeated: 9 named creators (3 after 2026-11-26, 2 state a rank) + 4 Reddit commenters (3
+  threads, up to 2 from one): counter-video author [counter-video], POSHYPOP [yt-nkpDMW4bi9Y], Reddit user
+  [rd-1y9vh6e], pot_dl [yt-J_4lqe2WleQ], Reddit user [rd-1ybs84q], Reddit user [rd-1y9vh6e] (bare), commenter
+  c:19trfyrexecio [rd-1yemlsy] (bare: "Metal Skin vs a fed Haze"), HERESY [optional-items] (Metal Skin once a fed
+  gun carry is actually a problem), Midknight [itemize-video] (counter what is killing you, weighted by who is
+  fed), Midlock [yt-jaUUre3I1DU] (Knockdown, Curse (?), Healbane if he heals), lukas [yt-MRKAc138ry8] (Slowing Hex
+  and Spirit Resilience into a fed Mina; learn Slowing Hex, Counterspell, Metal Skin), GlutenSnake [yt-30lXEC9NgJ8]
+  (early Disarming Hex into the scary gun carry), fineokay [yt-zY3FIfvOQ2g] (Bullet Resilience, not only Metal
+  Skin, into a very fed gun hero: always on, stronger when low).
 - **Who disagrees**: Reddit user [rd-1ybs84q]: no item beats a two- or three-item lead; the next principle's authors
   on when a counter is worth it at all.
 
@@ -279,16 +295,16 @@ of their team's souls). No source gives a fixed number.
 - **Reason**: souls and a slot on a narrow answer are power you don't have against everyone else; a 65k support or
   a fed carry farming a side lane may not decide fights.
 - **Checkable facts**: none.
-- **Who says it**: 4 authors (widely repeated, 2 from one thread): GuyWitaMustache [counter-guywita], Reddit user
-  [rd-1y9vh6e], Reddit user [rd-1y9vh6e], Reddit user [rd-1yemlsy] (most problems are macro; counters delay your
-  spikes); 3 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank) + 3 Reddit commenters (2
+  threads, up to 2 from one): GuyWitaMustache [counter-guywita], Reddit user [rd-1y9vh6e], Reddit user
+  [rd-1y9vh6e], Reddit user [rd-1yemlsy] (most problems are macro; counters delay your spikes).
 - **Who disagrees**: the "counter the fed one" sources above lean toward buying sooner.
 
 ### A favourable matchup doesn't survive the countered hero getting fed
 - **Principle**: if the hero your kit counters gets far ahead, stop relying on the matchup; play for the lead.
 - **Reason**: once he has enough items he out-damages you before your kit's edge matters.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Deathy [yt-6QUckxgfuzw]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank): Deathy [yt-6QUckxgfuzw].
 - **Who disagrees**: none found.
 
 ### Don't leave a teammate alone with the fed enemy (new in Run 5)
@@ -296,7 +312,8 @@ of their team's souls). No source gives a fixed number.
   camps.
 - **Reason**: a teammate dying to the fed hero feeds him further; being there could have saved him.
 - **Checkable facts**: none.
-- **Who says it**: 1 author (single source): Midlock [yt-jaUUre3I1DU] (his own mistake); 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Midlock [yt-jaUUre3I1DU]
+  (his own mistake).
 - **Who disagrees**: none found.
 
 ## Holding a lot of unspent souls
@@ -311,17 +328,19 @@ at least 50 + 5/min (`macro.md`).
   item is affordable; after a big farm, go back and buy before the next play, and don't stand in the shop undecided.
 - **Reason**: unspent souls are missing power in the fight, and unsecured souls drop for the enemy if you die;
   items can't be lost. Fights are won by being ahead in items (one example died in a fight holding 9k)
-  [yt-QyTYqL7dbdI].
+  [yt-QyTYqL7dbdI]. **Reason check**: "unspent souls are missing power" holds for item stats only (levels count
+  souls earned, spent or not, `macro.md`); and spending does not secure a bag, because secured souls are spent
+  first (`macro.md`, Unsecured souls). With a bag, the safer play is to skip optional fights (next principle).
 - **Checkable facts**: bag drops at >= 50 + 5/min, heavy melee to pick up, lasts 180 s: matches (`macro.md`);
   secure rate "0.5% + 1.6": differs: file 0.401% + 1.28 (`macro.md`); "about 1%, faster when holding a lot"
   [yt-7Q5GSaFP0Wo]: differs in part: 0.401% of the remainder per second plus a flat part, so larger bags do secure
   faster (`macro.md`); Infuser 6,400: matches (`out/items.md`).
-- **Who says it**: 12 authors (widely repeated): Danscara [farm-danscara], AShires [ashires-macro,
-  yt-tqdUnJ0W9s4], Cac2510_ [apollo-macro], Dreamer [yt-yEIh0cOCwYI, yt-QpUUlNRkZMM], Deadlock Bible
-  [bible-souls], AVG [yt-wQCYfKbIkW4], Deathy [yt-6d-6FmQcKvI] ("bag of doom": with a bag you can't do anything),
-  Daniway [yt-o6LRaHE_ZUI], Tangerine [yt-QyTYqL7dbdI], B3C [yt-7Q5GSaFP0Wo], Parzelion [yt-L1ExvVbMWKU] (bare:
-  after a lost Walker, go back, spend, return), Saiah [yt-eGhHmBzDqZA] (bare: don't fight with a 2K bag); 2
-  post-patch.
+- **Who says it**: widely repeated: 12 named creators (2 after 2026-11-26, 6 state a rank): Danscara
+  [farm-danscara], AShires [ashires-macro, yt-tqdUnJ0W9s4], Cac2510_ [apollo-macro], Dreamer [yt-yEIh0cOCwYI,
+  yt-QpUUlNRkZMM], Deadlock Bible [bible-souls], AVG [yt-wQCYfKbIkW4], Deathy [yt-6d-6FmQcKvI] ("bag of doom": with
+  a bag you can't do anything), Daniway [yt-o6LRaHE_ZUI], Tangerine [yt-QyTYqL7dbdI], B3C [yt-7Q5GSaFP0Wo],
+  Parzelion [yt-L1ExvVbMWKU] (bare: after a lost Walker, go back, spend, return), Saiah [yt-eGhHmBzDqZA] (bare:
+  don't fight with a 2K bag).
 - **Who disagrees**: AShires [yt-tqdUnJ0W9s4] limits it: if the fight is happening now, join it; being a body in
   the fight beats the item.
 
@@ -339,27 +358,29 @@ at least 50 + 5/min (`macro.md`).
 - **Checkable facts**: "about 500 extra souls" example: not in our pages; Neutral (side) shop exists: matches
   (`macro.md`); Walker aura +15% bullet and +15% spirit resist to allied heroes within 28 m: matches (`macro.md`);
   a bag needs a heavy melee to pick up: matches (`macro.md`).
-- **Who says it**: 13 authors (widely repeated): Midknight [yt-zT3dcwlxufE], Deadlock Aura 2bStron9er
-  [yt-7zxDcfTBLOI], Metro Deadlock [yt-sY0iicBlgcs], Renon [yt-Zb-iXFxVPMg] (bare), fineokay [yt-rFwmwQkhpl8],
-  Reddit user [rd-1y6tja5], Tinjus [yt-fYAnjrHmCJk], AndrewChicken [yt-d1csS3QTzFU], FiveKWatts [yt-9SdKexOqOo8],
-  Rgpenguin [yt-UcfJFweSrWo], GlutenSnake (casting) [yt-30lXEC9NgJ8], Daniway [yt-o6LRaHE_ZUI] (getting caught with
-  unsecured souls is the fastest way to throw), cosmetical [yt-_IM6qho1sYk] (bare: don't die holding a bag);
-  7 post-patch.
+- **Who says it**: widely repeated: 12 named creators (6 after 2026-11-26, 4 state a rank) + 1 Reddit commenter (1
+  thread): Midknight [yt-zT3dcwlxufE], Deadlock Aura 2bStron9er [yt-7zxDcfTBLOI], Metro Deadlock [yt-sY0iicBlgcs],
+  Renon [yt-Zb-iXFxVPMg] (bare), fineokay [yt-rFwmwQkhpl8], Reddit user [rd-1y6tja5], Tinjus [yt-fYAnjrHmCJk],
+  AndrewChicken [yt-d1csS3QTzFU], FiveKWatts [yt-9SdKexOqOo8], Rgpenguin [yt-UcfJFweSrWo], GlutenSnake (casting)
+  [yt-30lXEC9NgJ8], Daniway [yt-o6LRaHE_ZUI] (getting caught with unsecured souls is the fastest way to throw),
+  cosmetical [yt-_IM6qho1sYk] (bare: don't die holding a bag).
 - **Who disagrees**: none found.
 
 ### Buy what you can afford now rather than wait for the big item
 - **Principle**: with a fight coming, buy the best item you can afford now (a 3,200 instead of waiting for a
-  6,400); early on, buy as soon as you have 800 unless you are saving for a specific T2. When carrying unsecured
-  souls, buying in small steps (an item in 800-soul pieces) turns them into items you can't drop.
+  6,400); early on, buy as soon as you have 800 unless you are saving for a specific T2. **Reason check: the
+  source's add-on "buying in 800-soul pieces turns unsecured souls into items you can't drop" does not hold**:
+  secured souls are spent first, so a purchase protects a bag only once it spends more than your secured souls
+  (`ontology/mechanics/macro.md`, Unsecured souls). Otherwise play safe until the bag converts.
 - **Reason**: the fight is now; a smaller item in hand beats a bigger one later, and banked souls give no item
   stats.
 - **Checkable facts**: tier prices 800 / 1,600 / 3,200 / 6,400: matches (`economy_and_slots.md`); "buying secures
   unsecured souls" [yt-d1csS3QTzFU]: differs in part: secured souls are spent first, so a purchase only uses
   unsecured souls once the secured ones run out (`macro.md`).
-- **Who says it**: 7 authors (widely repeated): AShires [yt-tqdUnJ0W9s4], Tinjus [yt-fYAnjrHmCJk], zt0L
-  [yt-potvERMntjI], BasimZB [yt-ZuDZghmBX54], Deadlock Bible [bible-souls] and Midknight [itemize-video] (while
-  saving for an upgrade, buy its cheaper component first so you are weak for less time), AndrewChicken
-  [yt-d1csS3QTzFU]; 5 post-patch.
+- **Who says it**: widely repeated: 7 named creators (5 after 2026-11-26, 1 state a rank): AShires
+  [yt-tqdUnJ0W9s4], Tinjus [yt-fYAnjrHmCJk], zt0L [yt-potvERMntjI], BasimZB [yt-ZuDZghmBX54], Deadlock Bible
+  [bible-souls] and Midknight [itemize-video] (while saving for an upgrade, buy its cheaper component first so you
+  are weak for less time), AndrewChicken [yt-d1csS3QTzFU].
 - **Who disagrees**: POSHYPOP [yt-nkpDMW4bi9Y]: in a lane you can't win, play safe and save for one big item
   (Tesla Bullets 3,200) that gives a large jump.
 
@@ -370,7 +391,8 @@ at least 50 + 5/min (`macro.md`).
   carries unsecured souls with no purpose and delays your power.
 - **Checkable facts**: example "Capacitor rather than Fleetfoot; Capacitor makes Tesla Bullets much stronger":
   Capacitor upgrades from Tesla Bullets: matches (`out/items.md`).
-- **Who says it**: 2 authors (some): Deathy [yt-6d-6FmQcKvI], AndrewChicken [yt-d1csS3QTzFU]; 2 post-patch.
+- **Who says it**: some: 2 named creators (2 after 2026-11-26, 0 state a rank): Deathy [yt-6d-6FmQcKvI],
+  AndrewChicken [yt-d1csS3QTzFU].
 - **Who disagrees**: none found.
 
 ### Don't run a queued build blindly: buy what this match needs (new in Run 5)
@@ -381,8 +403,8 @@ at least 50 + 5/min (`macro.md`).
   from buying Slowing Hex and Spirit Resilience while a fed Mina reached about 40k) [yt-MRKAc138ry8]; the right buy
   depends on the match state and your own skills [rd-1yfzvob].
 - **Checkable facts**: T4 price 6,400: matches (`economy_and_slots.md`).
-- **Who says it**: 2 authors (some): lukas [yt-MRKAc138ry8], Reddit user [rd-1yfzvob c:19ttshkqyx135]; 1
-  post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 0 state a rank) + 1 Reddit commenter (1
+  thread): lukas [yt-MRKAc138ry8], Reddit user [rd-1yfzvob c:19ttshkqyx135].
 - **Who disagrees**: the thread's OP [rd-1yfzvob] argues for following a top build (no reasoning in our rows).
 
 ### Early bank: split it into core items and investment steps, not one big item
@@ -393,9 +415,9 @@ at least 50 + 5/min (`macro.md`).
   fighting before enemy counters arrive.
 - **Checkable facts**: 4.8k is the big investment step in every category: matches (`economy_and_slots.md`);
   3,200 + 2 x 1,600 = 6,400: matches tier prices (`economy_and_slots.md`).
-- **Who says it**: 5 authors (widely repeated, 4 from one thread): Reddit user, Reddit user, Reddit user, Reddit
-  user [rd-1y76i38], Midknight [itemize-video] (build small to big; T1-T2 are the most stat-efficient per soul and
-  saving for a T4 in lane leaves you weak the whole time); 4 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 0 state a rank) + 4 Reddit commenters (1
+  thread): Reddit user, Reddit user, Reddit user, Reddit user [rd-1y76i38], Midknight [itemize-video] (build small
+  to big; T1-T2 are the most stat-efficient per soul and saving for a T4 in lane leaves you weak the whole time).
 - **Who disagrees**: Reddit user and Reddit user [rd-1y76i38]: buy whatever is your hero's biggest spike, sometimes
   an early T4 (Refresher on Dynamo to win a Rift), and an early Ricochet on farm heroes keeps a soul lead.
 
@@ -408,10 +430,10 @@ at least 50 + 5/min (`macro.md`).
 - **Checkable facts**: Refresher cooldown 300 s: matches (`out/items.md`); Cheat Death cooldown 105 s: matches
   (`out/items.md`); sell-back 50%, so each reset costs half the item: matches (`economy_and_slots.md`); rebuy resets
   cooldown, Egg's 400 souls: not in our pages.
-- **Who says it**: 7 authors (widely repeated, 4 from one thread): Reddit user, Reddit user, Reddit user
-  [rd-1yiudmg], Reddit user [rd-1y2732i c:19szl6vt7p0xs], Reddit user [rd-1y2732i c:19szkc71z4f0j] (bare: when
-  unsure, add vitality), Reddit user [rd-1y2732i c:19t06kn2gvjer], Reddit user [rd-1y2732i c:19szkgjby6hhc];
-  3 post-patch.
+- **Who says it**: Reddit only: no named creator + 7 Reddit commenters (2 threads, up to 4 from one): Reddit user,
+  Reddit user, Reddit user [rd-1yiudmg], Reddit user [rd-1y2732i c:19szl6vt7p0xs], Reddit user [rd-1y2732i
+  c:19szkc71z4f0j] (bare: when unsure, add vitality), Reddit user [rd-1y2732i c:19t06kn2gvjer], Reddit user
+  [rd-1y2732i c:19szkgjby6hhc].
 - **Who disagrees**: Reddit user [rd-1y2732i c:19szkreb613wh]: tried it, Cheat Death kept its cooldown after rebuy.
 
 ### Reset to base only when HP and the next item line up
@@ -421,8 +443,9 @@ at least 50 + 5/min (`macro.md`).
   health, souls and the next spike all point home, and a low-HP player in lane can contest nothing.
 - **Checkable facts**: 3,200 = T3 price: matches (`economy_and_slots.md`); 36 healing snacks on the map: matches
   (`macro.md`, "about 30 or more"); snack spawn 2:30 / respawn timers and heal amounts: not in our pages.
-- **Who says it**: 6 authors (widely repeated): AVG [fight-or-farm-avg], HERESY [think-eternus-heresy], Cac2510_
-  [apollo-macro], Deathy [yt-6QUckxgfuzw], Midknight [yt-zT3dcwlxufE], Nik Krajnc [yt-u_Sieyq31sQ]; 3 post-patch.
+- **Who says it**: widely repeated: 6 named creators (3 after 2026-11-26, 6 state a rank): AVG [fight-or-farm-avg],
+  HERESY [think-eternus-heresy], Cac2510_ [apollo-macro], Deathy [yt-6QUckxgfuzw], Midknight [yt-zT3dcwlxufE], Nik
+  Krajnc [yt-u_Sieyq31sQ].
 - **Who disagrees**: AVG rejects snacks when you are near an item price; HERESY and Cac2510_ prefer snacks to a full
   reset when nothing is to be bought.
 
@@ -443,9 +466,9 @@ Walker your team kills, 12 in all (`economy_and_slots.md`). One source: no more 
   (`economy_and_slots.md`); sell-back 50%: matches (`economy_and_slots.md`); selling a 1.6k leaves 5.6k to find for a
   6.4k: matches (6,400 - 800). Our own data (eternus-25, not an author) shows Restorative Shot as the most-sold item,
   around 23 min.
-- **Who says it**: 8 authors (widely repeated): Midknight [yt-3vrr5wzCAbQ, itemize-video], AShires
-  [yt-tqdUnJ0W9s4], BasimZB [yt-ZuDZghmBX54], Tinjus [yt-zHpRmHf_3Jo], pot_dl [yt-J_4lqe2WleQ], Tangerine
-  [yt-QyTYqL7dbdI], Nightlyy [yt-m2AAaMPxBAA], fineokay [yt-zY3FIfvOQ2g]; 5 post-patch.
+- **Who says it**: widely repeated: 8 named creators (5 after 2026-11-26, 3 state a rank): Midknight
+  [yt-3vrr5wzCAbQ, itemize-video], AShires [yt-tqdUnJ0W9s4], BasimZB [yt-ZuDZghmBX54], Tinjus [yt-zHpRmHf_3Jo],
+  pot_dl [yt-J_4lqe2WleQ], Tangerine [yt-QyTYqL7dbdI], Nightlyy [yt-m2AAaMPxBAA], fineokay [yt-zY3FIfvOQ2g].
 - **Who disagrees**: none found. AShires adds: sell earlier than feels natural, to have the key late item in time.
 
 ### Near slot lock, build taller
@@ -457,8 +480,9 @@ Walker your team kills, 12 in all (`economy_and_slots.md`). One source: no more 
 - **Checkable facts**: Point Blank 3,200, upgrade pays 2,400 over Close Quarters 800: matches (`out/items.md`,
   `economy_and_slots.md`); Point Blank +75 health, 30% melee resist, 50% close-range weapon damage, slow; Close
   Quarters 20% / 20%: matches (`out/items.md`).
-- **Who says it**: 3 authors (some): Midknight [itemize-video, yt--KOAn9KF2ls], Ecoest [yt-QIy7P1Y4jOI], Prez
-  [yt-TS8dnbUZlV8] (bare: plan upgrades so you are not slot-locked at your first T4); 2 post-patch.
+- **Who says it**: some: 3 named creators (2 after 2026-11-26, 1 state a rank): Midknight [itemize-video,
+  yt--KOAn9KF2ls], Ecoest [yt-QIy7P1Y4jOI], Prez [yt-TS8dnbUZlV8] (bare: plan upgrades so you are not slot-locked
+  at your first T4).
 - **Who disagrees**: none found.
 
 ### Walkers open slots: take them to keep turning souls into power
@@ -469,8 +493,8 @@ Walker your team kills, 12 in all (`economy_and_slots.md`). One source: no more 
 - **Checkable facts**: +1 flex slot per enemy Walker, 3 in all: matches (`economy_and_slots.md`); whether the slot
   is per player or team-wide ("for everyone" [yt-o6LRaHE_ZUI]): not in our pages (open question,
   `economy_and_slots.md`).
-- **Who says it**: 4 authors (widely repeated): Tinjus [yt-zHpRmHf_3Jo], Ecoest [yt-QIy7P1Y4jOI], Reddit user
-  [rd-1yao0cg], Daniway [yt-o6LRaHE_ZUI]; 3 post-patch.
+- **Who says it**: some: 3 named creators (2 after 2026-11-26, 1 state a rank) + 1 Reddit commenter (1 thread):
+  Tinjus [yt-zHpRmHf_3Jo], Ecoest [yt-QIy7P1Y4jOI], Reddit user [rd-1yao0cg], Daniway [yt-o6LRaHE_ZUI].
 - **Who disagrees**: none found.
 
 ### Don't leave slots empty while stacking T4s
@@ -479,7 +503,7 @@ Walker your team kills, 12 in all (`economy_and_slots.md`). One source: no more 
 - **Reason**: slots are the scarce resource; empty ones could hold efficient small items.
 - **Checkable facts**: our data (eternus-25) shows a median of 9 shop items at 21.5-23 min, in line; slot count
   9 + 3: matches (`economy_and_slots.md`).
-- **Who says it**: 1 author (single source): Midknight [itemize-video]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 0 state a rank): Midknight [itemize-video].
 - **Who disagrees**: none found.
 
 ### Budget about two slots for counters
@@ -490,12 +514,15 @@ Walker your team kills, 12 in all (`economy_and_slots.md`). One source: no more 
   [rd-1y3mm5p].
 - **Checkable facts**: "only 6 items give ability duration" [rd-1y3mm5p c:19t2unee6s8o0]: matches (six shop items
   list Ability Duration, `out/items.md`).
-- **Who says it**: 7 authors (widely repeated, 3 from one thread): Reddit user, Reddit user (bare), Reddit user
-  (bare) [rd-1y9vh6e], Midknight [itemize-video] (about two, never more than three, supports excepted), counter-video
-  author [counter-video] (at least one situational survival item for everyone), HERESY [optional-items] (one of
-  Dispel Magic / Counterspell / Warp Stone, rarely all three: they overlap), Reddit user [rd-1y3mm5p c:19t2tn17xlntu]
-  (design complaint); 3 post-patch.
-- **Who disagrees**: none found (defaults differ: 1 as a floor, 2 as normal, 4+ too many).
+- **Who says it**: some: 3 named creators (0 after 2026-11-26, 1 state a rank) + 4 Reddit commenters (2 threads):
+  Reddit user, Reddit user (bare), Reddit user (bare) [rd-1y9vh6e], Midknight [itemize-video] (about two, never
+  more than three, supports excepted), counter-video author [counter-video] (at least one situational survival item
+  for everyone), HERESY [optional-items] (one of Dispel Magic / Counterspell / Warp Stone, rarely all three: they
+  overlap), Reddit user [rd-1y3mm5p c:19t2tn17xlntu] (design complaint).
+- **Who disagrees**: defaults differ (1 as a floor, 2 as normal, 4+ too many). Against a number at all:
+  GuyWitaMustache [counter-guywita] (buy several defensive items if needed) and Eskay, Deathy (buy the item that
+  wins a repeated duel); see `enemy_comp.md`, "Don't stack a second item against the same threat", and
+  `situations.md`, split 6. The "2" is a rule of thumb; "slots are limited" does not produce the number.
 
 ### Misbuys: sell back before you leave the shop
 - **Principle**: if you misbuy, sell it before leaving the shop; plan around the cap on active items.
@@ -505,7 +532,8 @@ Walker your team kills, 12 in all (`economy_and_slots.md`). One source: no more 
   area: matches (`economy_and_slots.md`, from the wiki; no convar found); limit of four actives: differs: our page
   reads the 2024 active cap as removed (inferred, open question, `economy_and_slots.md`); 156 shop items, 53 weapon /
   54 vitality / 49 spirit: matches (`economy_and_slots.md`).
-- **Who says it**: 1 author (single source): WhichWireDL [yt-7LJTu0xNcIw]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): WhichWireDL
+  [yt-7LJTu0xNcIw].
 - **Who disagrees**: none found.
 
 ## Item timing: a power spike close, just bought, first T3 or T4
@@ -523,11 +551,12 @@ example: the 4.8k main-tree spike around 6k total souls, 8-13 min.
   test showed the final ability upgrade roughly halving time-to-kill [yt-AV-XutD2kfE].
 - **Checkable facts**: ultimate at 3.8K souls [yt-wXBAL_3rMNw, yt-p_vAPYoeyuA]: matches (3,800 on the HUD,
   `economy_and_slots.md`); time-to-kill about 64 to 30: not in our pages.
-- **Who says it**: 15 authors (widely repeated, 2 from one thread): AndrewChicken [yt-ptd5MmdqIZE], Midknight
-  [itemize-video], zt0L [yt-potvERMntjI], Reddit user [rd-1yc1mxr], Reddit user and Reddit user [rd-1ycdcpc], Reddit
-  user [rd-1yemlsy], Metro Deadlock [yt-sY0iicBlgcs], Reddit user [rd-1y61u5z], Eskay [yt-mOyPbucB8NI], Coach Fel
-  [yt-oD-pjHIWrKI, yt-p_vAPYoeyuA], Nightlyy [yt-wXBAL_3rMNw], pot_dl [yt-AV-XutD2kfE], Reddit user [rd-1y4yo29
-  c:19t5j1ezylls4] (sync your team's spikes, delay theirs), Reddit user [rd-1y4yo29 c:19t5ivmdrdvgh]; 8 post-patch.
+- **Who says it**: widely repeated: 8 named creators (3 after 2026-11-26, 2 state a rank) + 7 Reddit commenters (5
+  threads, up to 2 from one): AndrewChicken [yt-ptd5MmdqIZE], Midknight [itemize-video], zt0L [yt-potvERMntjI],
+  Reddit user [rd-1yc1mxr], Reddit user and Reddit user [rd-1ycdcpc], Reddit user [rd-1yemlsy], Metro Deadlock
+  [yt-sY0iicBlgcs], Reddit user [rd-1y61u5z], Eskay [yt-mOyPbucB8NI], Coach Fel [yt-oD-pjHIWrKI, yt-p_vAPYoeyuA],
+  Nightlyy [yt-wXBAL_3rMNw], pot_dl [yt-AV-XutD2kfE], Reddit user [rd-1y4yo29 c:19t5j1ezylls4] (sync your team's
+  spikes, delay theirs), Reddit user [rd-1y4yo29 c:19t5ivmdrdvgh].
 - **Who disagrees**: none found. Reddit user: gun carries whose first spike is a T4 should stay in a side lane and
   fight less early.
 
@@ -541,11 +570,11 @@ example: the 4.8k main-tree spike around 6k total souls, 8-13 min.
 - **Checkable facts**: 4.8k is the biggest investment step in all three categories: matches
   (`economy_and_slots.md`); "spike at about 6k total with one green item": not in our pages; "Seven at about 13K,
   same as the supports": game-state example.
-- **Who says it**: 8 authors (widely repeated): Eskay [yt-mOyPbucB8NI], AVG [fight-or-farm-avg], Metro Deadlock
-  [yt-sY0iicBlgcs], zt0L [yt-potvERMntjI], dew [dew-macro] (spike heroes farm to the spike, then fight), Midknight
-  [itemize-video] (count the souls to the next 4.8k: the item that completes it buys the spike too), FiveKWatts
-  [yt-9SdKexOqOo8], Midlock [yt-jaUUre3I1DU] (behind, finish the investment step before a farming item; self-doubted);
-  5 post-patch.
+- **Who says it**: widely repeated: 8 named creators (5 after 2026-11-26, 1 state a rank): Eskay [yt-mOyPbucB8NI],
+  AVG [fight-or-farm-avg], Metro Deadlock [yt-sY0iicBlgcs], zt0L [yt-potvERMntjI], dew [dew-macro] (spike heroes
+  farm to the spike, then fight), Midknight [itemize-video] (count the souls to the next 4.8k: the item that
+  completes it buys the spike too), FiveKWatts [yt-9SdKexOqOo8], Midlock [yt-jaUUre3I1DU] (behind, finish the
+  investment step before a farming item; self-doubted).
 - **Who disagrees**: Metro Deadlock adds that carries who keep farming after the spike miss the timings the team
   needs.
 
@@ -558,10 +587,10 @@ example: the 4.8k main-tree spike around 6k total souls, 8-13 min.
   down is little stronger a few thousand souls ahead), others are always a threat (Abrams) [yt-o6LRaHE_ZUI].
 - **Checkable facts**: Ivy ult "about 50 s cooldown": differs: base 100 s (`ontology/heroes/ivy.md`; the source
   may include upgrades or cooldown items).
-- **Who says it**: 8 authors (widely repeated): Dreamer [yt-yEIh0cOCwYI], Tinjus [yt-fYAnjrHmCJk], AndrewChicken
-  [yt-ptd5MmdqIZE], Metro Deadlock [yt-sY0iicBlgcs], Eskay [yt-mOyPbucB8NI], AVG and dew [fight-or-farm-avg,
-  dew-macro] (judge fights by who is spiked and whose ult is up, not by net worth), Daniway [yt-o6LRaHE_ZUI];
-  3 post-patch.
+- **Who says it**: widely repeated: 8 named creators (3 after 2026-11-26, 2 state a rank): Dreamer
+  [yt-yEIh0cOCwYI], Tinjus [yt-fYAnjrHmCJk], AndrewChicken [yt-ptd5MmdqIZE], Metro Deadlock [yt-sY0iicBlgcs], Eskay
+  [yt-mOyPbucB8NI], AVG and dew [fight-or-farm-avg, dew-macro] (judge fights by who is spiked and whose ult is up,
+  not by net worth), Daniway [yt-o6LRaHE_ZUI].
 - **Who disagrees**: Deadlock Bible [bible-teamfights]: the soul lead is the best predictor of a fight; fight after
   their key ults are used and when you have more souls in the fight. Tinjus notes his team held that Walker.
 
@@ -573,8 +602,9 @@ example: the 4.8k main-tree spike around 6k total souls, 8-13 min.
   fights; counters work best once your damage core exists.
 - **Checkable facts**: Reactive Barrier upgrades into Indomitable: matches (`economy_and_slots.md`); Spellbreaker
   6,400: matches (`out/items.md`).
-- **Who says it**: 3 authors (some): Midknight [itemize-video], counter-video author [counter-video], POSHYPOP
-  [yt-nkpDMW4bi9Y]; 1 post-patch. Reddit user [rd-1ygt0en] supports only the cheap-early-counter clause.
+- **Who says it**: some: 3 named creators (1 after 2026-11-26, 0 state a rank): Midknight [itemize-video],
+  counter-video author [counter-video], POSHYPOP [yt-nkpDMW4bi9Y]. Reddit user [rd-1ygt0en] supports only the
+  cheap-early-counter clause.
 - **Who disagrees**: Reddit user [rd-1y76i38] (bare): when ahead, buy Dispel Magic or Counterspell early to pre-empt
   Knockdown; counter-video author adds that a threat you will meet every fight (Haze ult, Lash ult) is worth
   pre-empting fairly early.
@@ -584,6 +614,7 @@ example: the 4.8k main-tree spike around 6k total souls, 8-13 min.
 - **Reason**: it is expensive, can't be built toward, and has weak stats, so it pushes back your spike.
 - **Checkable facts**: Knockdown is a Spirit T3 (3,200) with +75 health and 5% ability range as its only stats:
   matches "expensive, weak stats" (`out/items.md`).
-- **Who says it**: 3 authors (some, 2 from one thread): Reddit user, commenter c:19trmk9b25zab [rd-1yemlsy],
-  Tangerine [yt-QyTYqL7dbdI] (bare: pick one of Knockdown and Slowing Hex, Slowing Hex most games); 2 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank) + 2 Reddit commenters (1
+  thread): Reddit user, commenter c:19trmk9b25zab [rd-1yemlsy], Tangerine [yt-QyTYqL7dbdI] (bare: pick one of
+  Knockdown and Slowing Hex, Slowing Hex most games).
 - **Who disagrees**: Reddit user (OP, [rd-1yemlsy]) slots Knockdown most games for ganks on mobile heroes.

@@ -5,7 +5,7 @@
 3. Glob `sources/**`: 3 files (1 reddit json, 2 YouTube transcripts). Glob `playbook/*`: itemization.md, counter_buying.md (no sources.md yet).
 4. Grep `AGENTS.md` for "v1 approach": found at line 16.
 5. Read first 25 lines of both transcripts (each is one long line, so whole text was returned). OK. Neither has a title, author name for the counter video, date or rank.
-6. Read the first 40 lines of the reddit json via PowerShell. Parsed it with ConvertFrom-Json: post title, author NathanMC_, created_utc 1792260065 (2026-10-17), 14 comments, has_more=true. Listed `logs/` (existing: 2026-12-12_mechanics.md).
+6. Read the first 40 lines of the reddit json via PowerShell. Parsed it with ConvertFrom-Json: post title, author (a Reddit user), created_utc 1792260065 (2026-10-17), 14 comments, has_more=true. Listed `logs/` (existing: 2026-12-12_mechanics.md).
 7. Read the top of both playbook files for tag definitions (itemization.md lines 1-16, counter_buying.md 1-14). Grep on itemization.md found the line saying tags are defined in playbook/sources.md.
 8. Grep `ontology/playbook_seed.json` for the video id/title: found title "How to Itemize Correctly | Eternus Deadlock Guide", speaker Midnight, for fg7HpLxL80A only. Nothing for Zb82rYYumbY.
 9. ToolSearch to load WebSearch and Parallel `web_search`. Loaded both. Used only the Parallel `web_search` tool (mcp 80412ada...).

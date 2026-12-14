@@ -1,13 +1,22 @@
 # Situations: The map when even or behind (objectives, farming, when to fight)
 
-Opinion layer. Paraphrased from strong-player videos and Reddit (see `playbook/sources.md`, Run 4 and Run 5 tags
-`yt-<id>` / `rd-<postid>` and older tags). Counts are independent authors. Index: [situations.md](../situations.md).
+> **How to read the source lines** (recounted 2026-12-13 by `data_tools/recount_sources.py`, after
+> `playbook/REDTEAM.md`). Each "Who says it" gives two separate figures: *named creators* (video channels and
+> written guides; how many published after the change the reason depends on, 2026-11-26 or, for the Rift,
+> 2026-11-30; how many state a rank in the source header, which is unverified and often the title describing the
+> player shown) and *Reddit commenters* with the number of threads they came from. A thread counts once toward
+> independence. The grade counts named creators only: widely repeated 4+, some 2-3, single source 1, Reddit only
+> 0; Reddit comments support a grade but never raise it. A **Reason check** marks a stated reason that our fact
+> pages do not support; the principle is kept so you can see that guides say it.
+
+Opinion layer. Paraphrased from creator videos, written guides and Reddit (see `playbook/sources.md`, Run 4 and Run 5 tags
+`yt-<id>` / `rd-<postid>` and older tags). Index: [situations.md](../situations.md).
 Other half of this group (team ahead, the Unstable Rift for both sides, Mid Boss, Rejuvenator, closing the game):
 [map_ahead.md](map_ahead.md).
 
 Read with care: the Unstable Rift lost its trailing-team resists on 2026-11-30 (`ontology/mechanics/macro.md`).
 Several sources from before that date reason from those resists; their rows are kept, marked **stale since
-2026-11-30**, and not counted in the current N. "(N from one thread)" = the most authors from a single Reddit thread.
+2026-11-30**, and not counted.
 
 ## Teams even
 **How to recognise it**: souls within a few thousand, each team holding Guardians on different lanes, lanes meeting
@@ -19,7 +28,7 @@ in the middle. No source gives a numeric threshold.
 - **Reason**: Stealing is not always worth the risk; a living Guardian keeps your lane shop and vision, making your
   side and invades from it safer.
 - **Checkable facts**: a living Guardian keeps the lane shop up: not in our pages (shop locations unknown, macro.md).
-- **Who says it**: 1 author (single source): Paz [yt-2nnVJR_gCqM]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Paz [yt-2nnVJR_gCqM].
 - **Who disagrees**: none found.
 
 ### Even: join the rift, especially if you are the fed player (new in Run 5)
@@ -31,7 +40,7 @@ in the middle. No source gives a numeric threshold.
   aside that far-ahead teams skip later rifts because of the trailing resists is stale since 2026-11-30.)
 - **Checkable facts**: "kills give more later, +200 per minute (unsure)": differs: base bounty 200 + 50/min
   (macro.md). "Tie to 10k behind after one fight": not in our pages.
-- **Who says it**: 1 author (single source): Tangerine [yt-QyTYqL7dbdI]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-30, 1 state a rank): Tangerine [yt-QyTYqL7dbdI].
 - **Who disagrees**: none found.
 
 ### Even or slightly ahead: catch the straggler, not the grouped team (new in Run 5)
@@ -41,7 +50,8 @@ in the middle. No source gives a numeric threshold.
   waves and split attention keep you from fighting all six at once. In the example the head-on fight was lost and
   the side pick worked.
 - **Checkable facts**: none stated.
-- **Who says it**: 1 author (single source): AndrewChicken [yt-d1csS3QTzFU]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): AndrewChicken
+  [yt-d1csS3QTzFU].
 - **Who disagrees**: none found.
 
 ### Even lane: clear, box, punish anyone who leaves
@@ -49,7 +59,8 @@ in the middle. No source gives a numeric threshold.
   push and chip their Guardian and call the missing players.
 - **Reason**: Do not give free farm without punishment; complacent lanes are where ganks land.
 - **Checkable facts**: none stated.
-- **Who says it**: 1 author (single source): Metro Deadlock [yt-cvj2B44dt10]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): Metro Deadlock
+  [yt-cvj2B44dt10].
 - **Who disagrees**: none found.
 
 ### Break long one-lane stalemates
@@ -60,7 +71,8 @@ in the middle. No source gives a numeric threshold.
   defender with a good wave-clear anchor can stall forever.
 - **Checkable facts**: trooper soul split shrinks per player when shared (1.00 / 0.54 / 0.36 ...): in our pages
   (macro.md), not quoted by the sources.
-- **Who says it**: 2 authors (some): AndrewChicken [yt-ptd5MmdqIZE], Shyerow [yt-uomBmXDOpNM]; 0 post-patch.
+- **Who says it**: some: 2 named creators (0 after 2026-11-26, 1 state a rank): AndrewChicken [yt-ptd5MmdqIZE],
+  Shyerow [yt-uomBmXDOpNM].
 - **Who disagrees**: none found.
 
 ## Any score: a teammate is dead
@@ -77,9 +89,9 @@ Mid Boss.
 - **Checkable facts**: "a lone enemy took the second rift in 18 s": matches (18 s unfavoured capture, macro.md).
   "One curse drops the Urn": not in our pages (macro.md lists melee, stun and death; Cursed Relic silences and
   disarms, `out/items.md`).
-- **Who says it**: 5 authors (widely repeated): Midknight [yt-zT3dcwlxufE], Tangerine [yt-zjnLopdtpdg], Tinjus
-  [yt-zHpRmHf_3Jo], Deadlock Aura 2bStron9er [yt-7zxDcfTBLOI], Coach Fel [yt-ymOBiB-SpvY] [yt-p_vAPYoeyuA]; 4
-  post-patch.
+- **Who says it**: widely repeated: 5 named creators (4 after 2026-11-26, 2 state a rank): Midknight
+  [yt-zT3dcwlxufE], Tangerine [yt-zjnLopdtpdg], Tinjus [yt-zHpRmHf_3Jo], Deadlock Aura 2bStron9er [yt-7zxDcfTBLOI],
+  Coach Fel [yt-ymOBiB-SpvY] [yt-p_vAPYoeyuA].
 - **Who disagrees**: none found.
 
 ## Team behind after lane (about 3-12 min)
@@ -91,14 +103,16 @@ Mid Boss.
 - **Reason**: Each standing enemy Guardian lets them push you out of farm; you need at least one safe place for your
   carry; while one enemy Guardian has fallen the game is salvageable.
 - **Checkable facts**: Guardian 1,375 souls, 40% near / 60% split: in our pages (macro.md), not claimed.
-- **Who says it**: 2 authors (some): Paz [yt-2nnVJR_gCqM] [lane-guide-paz], dew [dew-macro]; 2 post-patch.
+- **Who says it**: some: 2 named creators (2 after 2026-11-26, 0 state a rank): Paz [yt-2nnVJR_gCqM]
+  [lane-guide-paz], dew [dew-macro].
 - **Who disagrees**: none found.
 
 ### Losing lane: take your own camps before the Guardian falls
 - **Principle**: If you will lose the lane, farm your own camps and Sinner's before they are stolen.
 - **Reason**: Camps you take leave nothing for them to steal; without your tower you have no safe spot.
 - **Checkable facts**: "Sinner's ~300": differs (155 base +1.5%/min, macro.md), as above.
-- **Who says it**: 2 authors (some): dew [dew-macro], Paz [lane-guide-paz]; 1 post-patch.
+- **Who says it**: some: 2 named creators (1 after 2026-11-26, 0 state a rank): dew [dew-macro], Paz
+  [lane-guide-paz].
 - **Who disagrees**: none found.
 
 ### Losing lane: one solo-farms the lane, the other leaves
@@ -107,7 +121,8 @@ Mid Boss.
 - **Reason**: Solo lane farm plus box income can match an enemy splitting lane souls two ways; three players on one
   lane starve each other. Goal: be back in the game by 10:00.
 - **Checkable facts**: two players sharing a lane get 0.54 each: in our pages (macro.md), not quoted.
-- **Who says it**: 2 authors (some): Metro Deadlock [yt-cvj2B44dt10], Eskay [yt-mOyPbucB8NI]; 1 post-patch.
+- **Who says it**: some: 2 named creators (1 after 2026-11-26, 1 state a rank): Metro Deadlock [yt-cvj2B44dt10],
+  Eskay [yt-mOyPbucB8NI].
 - **Who disagrees**: none found.
 
 ### Call it when your Guardian falls or a third enemy arrives
@@ -116,8 +131,8 @@ Mid Boss.
 - **Reason**: Freed enemies get free ganks elsewhere; you never win a 2v3 and at low HP even troopers finish you;
   without abilities or stamina you cannot win, and the Guardian is lost anyway (FiveKWatts).
 - **Checkable facts**: trooper damage to players ×0.5: in our pages (macro.md), not quoted.
-- **Who says it**: 3 authors (some): Metro Deadlock [yt-cvj2B44dt10], pot_dl [yt-J_4lqe2WleQ], FiveKWatts
-  [yt-9SdKexOqOo8]; 2 post-patch.
+- **Who says it**: some: 3 named creators (2 after 2026-11-26, 1 state a rank): Metro Deadlock [yt-cvj2B44dt10],
+  pot_dl [yt-J_4lqe2WleQ], FiveKWatts [yt-9SdKexOqOo8].
 - **Who disagrees**: none found.
 
 ### Behind at 8 minutes: ambush the Rem stealing your Sinner's
@@ -125,7 +140,7 @@ Mid Boss.
 - **Reason**: Catching him alone can bring the team back into the game.
 - **Checkable facts**: Rem's heal is a percent of missing health: matches (Missing Health Burst 15%,
   `ontology/heroes/rem.md`).
-- **Who says it**: 1 author (single source): Paz [yt-X5KmzW3tbYI]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Paz [yt-X5KmzW3tbYI].
 - **Who disagrees**: none found.
 
 ## Team behind, mid and late game
@@ -160,10 +175,11 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
 - **Checkable facts**: see the table above. "One good trade = 10k swing in 2 min" (Metro): not in our pages. "Tick gold
   to the two poorest from 8:00, faster securing when behind": matches (macro.md). "Death timers ~2 minutes late":
   differs: cap 90 s (macro.md).
-- **Who says it**: 11 authors (widely repeated; 2 from one thread): Paz [yt-2nnVJR_gCqM], Reddit user [rd-1ybro39],
-  AVG [yt-wQCYfKbIkW4], Metro Deadlock [yt-sY0iicBlgcs], Reddit user [rd-1ybro39 c:19tkaijfcaarm] (no reason given),
-  AShires [yt-tqdUnJ0W9s4], GlutenSnake [yt-YpjZEX3cLDU], HERESY [yt-Dd9EG1Zn1U8], Reddit user [rd-1y6tja5
-  c:19t9qwmnsljz5], Midlock [yt-jaUUre3I1DU], Reddit user [rd-1ygjfcv c:19tuqycf8g78j]; 7 post-patch.
+- **Who says it**: widely repeated: 7 named creators (3 after 2026-11-26, 2 state a rank) + 4 Reddit commenters (3
+  threads, up to 2 from one): Paz [yt-2nnVJR_gCqM], Reddit user [rd-1ybro39], AVG [yt-wQCYfKbIkW4], Metro Deadlock
+  [yt-sY0iicBlgcs], Reddit user [rd-1ybro39 c:19tkaijfcaarm] (no reason given), AShires [yt-tqdUnJ0W9s4],
+  GlutenSnake [yt-YpjZEX3cLDU], HERESY [yt-Dd9EG1Zn1U8], Reddit user [rd-1y6tja5 c:19t9qwmnsljz5], Midlock
+  [yt-jaUUre3I1DU], Reddit user [rd-1ygjfcv c:19tuqycf8g78j].
 - **Who disagrees**: partly the next principle (DuckFilms, HERESY: the way back is a pick on their rich carry).
 
 ### Behind: hunt their richest player and cash in his respawn
@@ -176,8 +192,8 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
 - **Checkable facts**: respawn penalty ramps with net worth above the average: matches (macro.md). "~70-80 s on rich
   players at 26 min", "~70 s instead of ~50 s": matches [inferred] (≈57 s base at 26:00 + up to 22 s, macro.md).
   "+92% souls": not in our pages.
-- **Who says it**: 4 authors (widely repeated): DuckFilms [yt-gwEul-FAWUk] [yt-YUPVyxAro2Q], HERESY [yt-Dd9EG1Zn1U8],
-  Paz [yt-2nnVJR_gCqM], Renon [yt-Zb-iXFxVPMg]; 4 post-patch.
+- **Who says it**: widely repeated: 4 named creators (4 after 2026-11-26, 1 state a rank): DuckFilms
+  [yt-gwEul-FAWUk] [yt-YUPVyxAro2Q], HERESY [yt-Dd9EG1Zn1U8], Paz [yt-2nnVJR_gCqM], Renon [yt-Zb-iXFxVPMg].
 - **Who disagrees**: Reddit user [rd-1ybs84q] (do not fight a player two or three items ahead; split push where he is
   not); Reddit user [rd-1ybro39] (farm and play objectives instead of fighting a player with a massive lead).
 
@@ -187,7 +203,7 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
 - **Reason**: Two players melt an early Walker in seconds, and the objective is worth more than the risk.
 - **Checkable facts**: "first Walker at 14 min dies in ~5 s": not in our pages (first Walker 6,000 HP, 35% bullet
   resist, macro.md).
-- **Who says it**: 1 author (single source): Deathy [yt-6d-6FmQcKvI]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank): Deathy [yt-6d-6FmQcKvI].
 - **Who disagrees**: none found.
 
 ### Behind: fight as one unit behind your frontliner; a Mid Boss can still swing it (new in Run 5)
@@ -199,8 +215,8 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   the open enemies just walk away (Reddit user).
 - **Checkable facts**: "15k gap almost closed between 22 and 25 min" (Coach Fel), "won from 60-70k down" (Reddit
   user): not in our pages (one-match anecdotes).
-- **Who says it**: 3 authors (some; 2 from one thread): Coach Fel [yt-ymOBiB-SpvY], Reddit users
-  [rd-1xz1s7e c:19ssw8p18nwhu] [c:19sszbrcrcugw]; 1 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 1 state a rank) + 2 Reddit commenters (1
+  thread): Coach Fel [yt-ymOBiB-SpvY], Reddit users [rd-1xz1s7e c:19ssw8p18nwhu] [c:19sszbrcrcugw].
 - **Who disagrees**: Reddit user [rd-1xz1s7e c:19ssr7wzyvvpg]: "flip" Mid Bosses from a losing position are a gamble
   and a failed steal is crushing.
 
@@ -211,9 +227,9 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
 - **Reason**: They fear committing to the boss with their base threatened, and pushed waves make them walk back,
   wasting their Rejuvenator window: every second of buff spent fixing waves is not spent in your base (Reddit user).
 - **Checkable facts**: none stated.
-- **Who says it**: 6 authors (widely repeated; 2 from one thread): DuckFilms [yt-gwEul-FAWUk], HERESY
-  [think-eternus-heresy], AVG [fight-or-farm-avg], Paz [yt-2nnVJR_gCqM], Reddit users [rd-1ybdsqi c:19tku34yf5yf8]
-  [c:19tkk6iq0v5a8]; 4 post-patch.
+- **Who says it**: widely repeated: 4 named creators (2 after 2026-11-26, 2 state a rank) + 2 Reddit commenters (1
+  thread): DuckFilms [yt-gwEul-FAWUk], HERESY [think-eternus-heresy], AVG [fight-or-farm-avg], Paz
+  [yt-2nnVJR_gCqM], Reddit users [rd-1ybdsqi c:19tku34yf5yf8] [c:19tkk6iq0v5a8].
 - **Who disagrees**: none found.
 
 ### Enemy holds the Rejuvenator: no 6v6; pick stragglers, stall, stay alive (new in Run 5)
@@ -225,9 +241,9 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   6v3 and they end; deaths stagger your timers; near your base you are back to full HP quickly; a near-wipe around
   30 min with them all alive is game over, while numbers edges shrink each revive's value.
 - **Checkable facts**: none stated (buff 180 s, up to 3 credits: macro.md).
-- **Who says it**: 8 authors (widely repeated; 7 from one thread): Reddit users [rd-1ybdsqi c:19tkageekib2a]
-  [c:19tjdby7x7i4k] [c:19tjd9w9r69hc] [c:19tjk25u63q11] [c:19tjdgav1hc3l] [c:19tl00b3791tv] [c:19tmwpm6mbg5d],
-  Tangerine [yt-QyTYqL7dbdI]; 7 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank) + 7 Reddit commenters (1
+  thread): Reddit users [rd-1ybdsqi c:19tkageekib2a] [c:19tjdby7x7i4k] [c:19tjd9w9r69hc] [c:19tjk25u63q11]
+  [c:19tjdgav1hc3l] [c:19tl00b3791tv] [c:19tmwpm6mbg5d], Tangerine [yt-QyTYqL7dbdI].
 - **Who disagrees**: Reddit users [rd-1ybdsqi c:19tjdcpmyu2yr] [c:19tjdgmngh94z] [c:19tjdcelhzq85]: if you will die
   anyway, die away from your base so they waste time; rush the pit at the roar to steal a crystal or kill a low
   player even if you die; or fight in your base, which is defender-sided, near Guardians and Shrines.
@@ -243,9 +259,10 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   (AndrewChicken).
 - **Checkable facts**: "structures pay comeback souls to the team behind": not in our pages (comeback formula
   unknown, macro.md).
-- **Who says it**: 9 authors (widely repeated): Renon [yt-Zb-iXFxVPMg], Coach Fel [yt-oD-pjHIWrKI], Paz
-  [lane-guide-paz], dew [dew-macro], POSHYPOP [yt-kpXw-CsLp2o], Deathy [yt-6d-6FmQcKvI], AndrewChicken
-  [yt-d1csS3QTzFU], FiveKWatts [yt-SaWE1oSOQwE], Parzelion [yt-L1ExvVbMWKU] (comms, no reason given); 5 post-patch.
+- **Who says it**: widely repeated: 9 named creators (5 after 2026-11-26, 3 state a rank): Renon [yt-Zb-iXFxVPMg],
+  Coach Fel [yt-oD-pjHIWrKI], Paz [lane-guide-paz], dew [dew-macro], POSHYPOP [yt-kpXw-CsLp2o], Deathy
+  [yt-6d-6FmQcKvI], AndrewChicken [yt-d1csS3QTzFU], FiveKWatts [yt-SaWE1oSOQwE], Parzelion [yt-L1ExvVbMWKU] (comms,
+  no reason given).
 - **Who disagrees**: Eskay [yt-mOyPbucB8NI]: if nobody joins your rift call, defend the Walker rather than die at the
   rift (not a direct conflict).
 
@@ -261,8 +278,8 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   buffs "+2 move speed, +1 stamina, 10% dash, 25% stamina regen, 100% slow resist", "denied orbs ~262 instead of
   100": not in our pages. "Up to +143% at 40% behind, +130 souls": not in our pages. "Expected ~1,200, got 2,600 at
   11 min": not in our pages (base 250 + 70/min ≈ 1,020 + 35% runner bonus, macro.md).
-- **Who says it**: 5 authors (widely repeated): HERESY [yt-Dd9EG1Zn1U8], GlutenSnake [yt-YpjZEX3cLDU], AShires
-  [yt-tqdUnJ0W9s4], B3C [yt-7Q5GSaFP0Wo], Remmy- [yt-nMzPyGWUtIc]; 2 post-patch.
+- **Who says it**: widely repeated: 5 named creators (2 after 2026-11-26, 1 state a rank): HERESY [yt-Dd9EG1Zn1U8],
+  GlutenSnake [yt-YpjZEX3cLDU], AShires [yt-tqdUnJ0W9s4], B3C [yt-7Q5GSaFP0Wo], Remmy- [yt-nMzPyGWUtIc].
 - **Who disagrees**: Rgpenguin [yt-UcfJFweSrWo]: a farming hyper carry should not run the Urn when a Walker is open
   (his trip broke even while the Walker was free). Daniway ([map_ahead.md](map_ahead.md)): the leader should take or
   deny it.
@@ -272,7 +289,8 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
 - **Reason**: A deathball cannot be everywhere, so side pressure and farm are free; comeback mechanics pay you more if
   you stop getting picked.
 - **Checkable facts**: comeback mechanics exist: matches (macro.md).
-- **Who says it**: 2 authors (some): SpookiShow [yt-Mb5HddaRRxU], Reddit user [rd-1ybs84q]; 2 post-patch.
+- **Who says it**: single source: 1 named creator (1 after 2026-11-26, 0 state a rank) + 1 Reddit commenter (1
+  thread): SpookiShow [yt-Mb5HddaRRxU], Reddit user [rd-1ybs84q].
 - **Who disagrees**: four Reddit users, all post-patch: [rd-1ygjfcv c:19tun7jmdfr8i] (they send one hero to stop the
   pusher and your main group fights a man down); [rd-1ydlxmt c:19u0et5sgciv9] (deathballing is now the leader's
   dominant plan; they run through your jungle, so split pushing hurts more often than it helps);
@@ -287,15 +305,15 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   structures buys respawns. Lost Shrines make their troopers stronger, so waves always push to you (Tangerine).
 - **Checkable facts**: Base Guardian, Shrine and Patron take 65% less player damage with no enemy troopers within
   40 m: matches (macro.md). Lost Shrines make enemy troopers stronger: matches (super troopers, macro.md).
-- **Who says it**: 2 authors (some): AShires [ashires-macro], Tangerine [yt-zjnLopdtpdg] [yt-QyTYqL7dbdI]; 1
-  post-patch.
+- **Who says it**: some: 2 named creators (1 after 2026-11-26, 2 state a rank): AShires [ashires-macro], Tangerine
+  [yt-zjnLopdtpdg] [yt-QyTYqL7dbdI].
 - **Who disagrees**: none found.
 
 ### Fight to keep your last Walker
 - **Principle**: Defend your last Walker, even against Rejuvenator credits if the enemy is a player down.
 - **Reason**: A living Walker gives your team a large chunk of resistances.
 - **Checkable facts**: Walker aura +15% bullet and spirit resist within 28 m: matches (every Walker, macro.md).
-- **Who says it**: 1 author (single source): AShires [ashires-macro]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 1 state a rank): AShires [ashires-macro].
 - **Who disagrees**: none found.
 
 ### Keep defenders on the Patron pit
@@ -304,7 +322,8 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   timers.
 - **Checkable facts**: 50% reduction with one defender, 100% with two, after 2 s: matches (macro.md). Phase-one loss
   cuts respawn 20 s, floor 10 s: matches (macro.md).
-- **Who says it**: 1 author (single source): GlutenSnake [yt-YpjZEX3cLDU]; 0 post-patch.
+- **Who says it**: single source: 1 named creator (0 after 2026-11-26, 0 state a rank): GlutenSnake
+  [yt-YpjZEX3cLDU].
 - **Who disagrees**: none found.
 
 ### Far behind: buy damage, not tankiness
@@ -312,7 +331,8 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
 - **Reason**: Enemy kills pay you more when behind and you cannot buy enough tankiness to outpace their damage; damage
   lets you trade lives or farm faster.
 - **Checkable facts**: none stated.
-- **Who says it**: 1 author (single source): Reddit user [rd-1y6tja5 c:19t9qwmnsljz5]; 1 post-patch.
+- **Who says it**: Reddit only: no named creator + 1 Reddit commenter (1 thread): Reddit user [rd-1y6tja5
+  c:19t9qwmnsljz5].
 - **Who disagrees**: Chuckjoe/Joechuck [yt-cfkVK0JAH_0]: down ~20k, buy an item that can stop a push near your base
   (Vortex Web on Doorman), because more damage does not.
 
@@ -321,5 +341,6 @@ Comeback numbers the sources quote, against our pages (most rows below cite thes
   farm.
 - **Reason**: You stay useful without souls; the carries need the souls to matter.
 - **Checkable facts**: none stated.
-- **Who says it**: 1 author (single source): Reddit user [rd-1yazqwb c:19tir6agjqkaq]; 1 post-patch.
+- **Who says it**: Reddit only: no named creator + 1 Reddit commenter (1 thread): Reddit user [rd-1yazqwb
+  c:19tir6agjqkaq].
 - **Who disagrees**: none found.
