@@ -50,17 +50,17 @@ Gun DPS and health ranks are at level 1 with no items. 'Not counted' lists abili
 | hero | gun sustained DPS rank | health rank | damage profile | rotation share at mid | not counted |
 |---|---|---|---|---|---|
 | [Abrams](abrams.md) | 31st (32.1) | 13th (760) | hybrid | 46% | - |
-| [Apollo](apollo.md) | 22nd (35.2) | 25th (730) | hybrid | 53% | Flawless Advance |
+| [Apollo](apollo.md) | 22nd (35.2) | 25th (730) | hybrid | 53% | Flawless Advance, Itani Lo Sahn |
 | [Baba](baba.md) | 45th (19.2) | 16th (740) | spirit | 71% | Threadsap, Granny Long Legs |
 | [Bebop](bebop.md) | 8th (43.3) | 2nd (830) | spirit | 85% | - |
-| [Billy](billy.md) | 19th (36.1) | 10th (775) | gun | 35% | - |
+| [Billy](billy.md) | 19th (36.1) | 10th (775) | hybrid | 47% | - |
 | [Calico](calico.md) | 10th (40.3) | 30th (695) | gun | 34% | - |
 | [Celeste](celeste.md) | 42nd (22.6) | 42nd (655) | hybrid | 52% | Light Eater, Shining Wonder |
 | [Deadman Danny](deadman-danny.md) | 27th (32.6) | 30th (695) | hybrid | 51% | Strix Salvo, Chimera Mk1, Jettison Fuel, Close The Deal |
 | [Drifter](drifter.md) | 28th (32.4) | 26th (715) | gun | 19% | - |
 | [Dynamo](dynamo.md) | 24th (34.5) | 2nd (830) | hybrid | 43% | - |
 | [Graves](graves.md) | 43rd (21.1) | 30th (695) | hybrid | 57% | Jar of Dead |
-| [Grey Talon](grey-talon.md) | 25th (33.1) | 16th (740) | hybrid | 49% | Rain of Arrows, Guided Owl |
+| [Grey Talon](grey-talon.md) | 25th (33.1) | 16th (740) | hybrid | 49% | Rain of Arrows |
 | [Haze](haze.md) | 40th (26.4) | 30th (695) | gun | 17% | Fixation, Bullet Dance |
 | [Holliday](holliday.md) | 41st (24.1) | 16th (740) | hybrid | 51% | - |
 | [Infernus](infernus.md) | 34th (30.4) | 6th (785) | hybrid | 56% | Afterburn |
@@ -72,12 +72,12 @@ Gun DPS and health ranks are at level 1 with no items. 'Not counted' lists abili
 | [Mina](mina.md) | 44th (19.3) | 45th (630) | gun | 32% | Rake, Love Bites |
 | [Mirage](mirage.md) | 36th (29.0) | 30th (695) | gun | 30% | - |
 | [Mo & Krill](mo-krill.md) | 14th (38.8) | 1st (880) | spirit | 70% | - |
-| [Nurse Harrow](nurse-harrow.md) | 38th (27.2) | 30th (695) | spirit | 68% | - |
+| [Nurse Harrow](nurse-harrow.md) | 38th (27.2) | 30th (695) | spirit | 67% | - |
 | [Paige](paige.md) | 2nd (49.0) | 43rd (650) | hybrid | 45% | Plot Armor |
 | [Paradox](paradox.md) | 21st (35.9) | 30th (695) | gun | 29% | Kinetic Carbine |
 | [Pocket](pocket.md) | 13th (39.9) | 16th (740) | hybrid | 53% | Barrage |
 | [Rat King](rat-king.md) | 17th (37.7) | 13th (760) | gun | 0% | Scrap Grenade, Rat Swarm, Rule, Ratannia! |
-| [Rem](rem.md) | 11th (40.2) | 43rd (650) | gun | 32% | - |
+| [Rem](rem.md) | 11th (40.2) | 43rd (650) | gun | 32% | Lil Helpers |
 | [Seven](seven.md) | 6th (44.5) | 30th (695) | spirit | 74% | Power Surge |
 | [Shiv](shiv.md) | 20th (36.0) | 6th (785) | gun | 38% | Serrated Knives |
 | [Silver](silver.md) | 33rd (30.4) | 6th (785) | gun | 24% | Slam Fire, Lycan Curse |
@@ -93,4 +93,4 @@ Gun DPS and health ranks are at level 1 with no items. 'Not counted' lists abili
 | [Vyper](vyper.md) | 3rd (48.1) | 16th (740) | hybrid | 44% | Screwjab Dagger, Lethal Venom, Petrifying Bola |
 | [Warden](warden.md) | 12th (40.0) | 12th (765) | spirit | 67% | - |
 | [Wraith](wraith.md) | 16th (37.9) | 30th (695) | gun | 38% | Card Trick, Full Auto |
-| [Yamato](yamato.md) | 7th (44.3) | 30th (695) | gun | 28% | - |
+| [Yamato](yamato.md) | 7th (44.3) | 30th (695) | gun | 26% | - |

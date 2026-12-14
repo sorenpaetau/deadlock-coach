@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.092 bullet damage, +41 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Napalm
 - What it does [text]: Spew an incendiary mixture, dealing Spirit Damage, applying Slow, and coating targets in napalm.
@@ -117,46 +117,47 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **healing reduction** · Napalm (slot 1): 33%, 8s, T3, coated targets [text english.json#ability_incendiary_projectile_t3_desc +2]
-  - confirmed · Leech reduces (innate)
+  - confirmed · Leech reduces (innate) — enemy-applied only
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Napalm (slot 1): 28%, 4s, base [text english.json#ability_incendiary_projectile_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Flame Dash (slot 2): 30 spirit DPS +0.7 x SP, base, T2 50 spirit DPS, in flame trail [text english.json#ability_flame_dash_desc +2]
-- **damage over time** · Afterburn (slot 3): 14 spirit DPS +0.66 x SP, 3s (not extended by duration items), base, T1 30 spirit DPS, weapon buildup, abilities refresh and weapon hits extend [text english.json#ability_afterburn_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Flame Dash (slot 2): 30 (+0.7/SP) spirit DPS, duration: per second while exposed, base, T2 50 spirit DPS, in flame trail [text english.json#ability_flame_dash_desc +2]
+  - confirmed (wiki) · Dispel Magic removes (active) — including the short lingering burn
+- **damage over time** · Afterburn (slot 3): 14 (+0.66/SP) spirit DPS, 3s (not extended by duration items), base, T1 30 spirit DPS, weapon buildup, abilities refresh and weapon hits extend [text english.json#ability_afterburn_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit damage reduction** · Afterburn (slot 3): 35%, 3s (not extended by duration items), T2, burning [text english.json#ability_afterburn_t2_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - confirmed (wiki) · Unstoppable blocks (active) — suppresses the burn's spirit damage reduction while active
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Concussive Combustion (ultimate): 1.25s, base, T3 2.15s, delayed explosion, cannot interrupt once cast [text english.json#ability_fire_bomb_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **lifesteal** · Napalm (slot 1): self, 20%, T2, against coated heroes [text english.json#ability_incendiary_projectile_t2_desc +1]

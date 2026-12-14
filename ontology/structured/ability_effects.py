@@ -6,6 +6,11 @@ or a mention of a teammate's debuff into a new enemy application.
 """
 
 
+if __package__:
+    from . import upgrade_ops
+else:
+    import upgrade_ops
+
 TIMER_SCALES = ("duration", "cooldown", "charge_cooldown", "max_charges", "range", "radius")
 
 
@@ -14,7 +19,9 @@ def extract(add, rule, data, cards):
                if isinstance(c, dict) and "Name" in c and "Key" in c}
 
     def effect(name, slug, amount=None, duration=None, when=None, *, target="enemy",
-               tier=0, unit="%", src=None, tag=None, p="applies", **q):
+               tier=0, unit="%", src=None, tag=None, p="applies", later_tiers=True, **q):
+        """`later_tiers=False`: a later upgrade that changes the field does not apply to this row's target
+        (Ice Path T1's extra move speed is Kelvin's only, so the ally row stays at the shared value)."""
         card = by_name[name.split("/")[-1]]
         base = data[card["Key"]]
         upgrade = card["Upgrades"][tier - 1] if tier else {}
@@ -35,9 +42,17 @@ def extract(add, rule, data, cards):
             return float(val.removesuffix("s")) if isinstance(val, str) else (val or 0)
 
         def value_at(key, t):
-            """Base value plus every upgrade delta up to tier t (card deltas add to the base:
-            "+1.1s Stun Duration" on Static Charge T3 is StunDuration 1.1 over a 0.9 base)."""
-            return number(base.get(key)) + sum(number(ups[i][key]) for i in range(t) if key in ups[i])
+            """Base value after the upgrades up to tier t, each with its own operation (upgrade_ops): most
+            add ("+1.1s Stun Duration" on Static Charge T3 is StunDuration 1.1 over a 0.9 base); some multiply
+            (Baba's Brew T3 x1.3333 on its burn, silence, barrier and shred) [file]."""
+            value = number(base.get(key))
+            for i in range(t):
+                if key in ups[i]:
+                    entry = ups[i][key]
+                    if isinstance(entry, str):
+                        entry = number(entry)
+                    value, _ = upgrade_ops.apply(value, {}, entry)
+            return round(value, 4)
 
         def stat(key):
             if key not in base and not any(key in ups[i] for i in range(tier)):
@@ -50,22 +65,16 @@ def extract(add, rule, data, cards):
             return value_at(key, tier)
 
         def scale_types(key):
-            val = base.get(key)
-            scales = val.get("Scale") if isinstance(val, dict) else None
-            scales = scales if isinstance(scales, list) else [scales] if scales else []
-            return {s.get("Type") for s in scales}
+            """Modifier markers on the field; a marker with Scale.Value 0 is switched off [file]."""
+            return {s.get("Type") for s in upgrade_ops.scales(base.get(key)) if s.get("Value")}
 
         def coefficients(key, t):
-            """Non-modifier scalings of a field (Spirit Power and the like) at tier t. Upgrade entries give
-            a coefficient change that adds to the base one: Siphon Life T3 "improved Spirit scaling" is
-            0.12 over a 0.6 base [inferred from the tooltip wording]."""
-            out = {}
-            for i, val in [(-1, base.get(key))] + [(j, ups[j].get(key)) for j in range(t)]:
-                scales = val.get("Scale") if isinstance(val, dict) else None
-                for sc in scales if isinstance(scales, list) else [scales] if scales else []:
-                    if sc.get("Type") not in TIMER_SCALES and sc.get("Value"):
-                        out[sc["Type"]] = round(out.get(sc["Type"], 0) + sc["Value"], 6)
-            return out
+            """Non-modifier scalings of a field (Spirit Power and the like) at tier t, each upgrade with its
+            own operation (upgrade_ops): an additive Scale is a delta on the base coefficient (Siphon Life T3
+            "improved Spirit scaling" is 0.12 over a 0.6 base [inferred]); a Multiply scale multiplies it
+            (Baba's Brew T3 x1.3333) [file]. A coefficient taken to 0 (x0) drops out."""
+            _, out = upgrade_ops.value_at(base.get(key), ups, key, t, keep=lambda k: k not in TIMER_SCALES)
+            return {k: round(v, 6) for k, v in out.items() if v}
 
         scaling = []
         for of, key in (("magnitude", amount), ("duration", duration)):
@@ -74,16 +83,17 @@ def extract(add, rule, data, cards):
         if scaling:
             q["scaling"] = scaling
         if amount:
-            q.update(magnitude=abs(stat(amount)), unit=unit)
+            q.update(magnitude=abs(stat(amount)), unit=unit, field=amount)
         if duration:
             q["duration_s"] = stat(duration)
+            q["duration_field"] = duration
             # Whether the game marks this duration as one that duration items extend. Only stated
             # when ability-data has the field at base; a field that only an upgrade adds has no marker.
             if duration in base:
                 q["duration_scales"] = "duration" in scale_types(duration)
         # Later tiers that change this effect's number (cumulative values, as the card shows them).
         later = []
-        for t in range(tier + 1, len(ups) + 1):
+        for t in range(tier + 1, len(ups) + 1 if later_tiers else tier + 1):
             row = {}
             if amount and amount in ups[t - 1]:
                 row["magnitude"] = abs(value_at(amount, t))
@@ -116,6 +126,8 @@ def extract(add, rule, data, cards):
     def ally(*args, **kwargs):
         effect(*args, target="ally", **kwargs)
 
+    # Damage units: "spirit DPS" where the card field's display type is tech_damage [file: ability-cards.json
+    # Info Props Type], so spirit resist can be matched to the damage.
     # Abrams
     effect("Siphon Life", "periodic_damage", "DPS", "AbilityDuration", "nearby enemies", unit="spirit DPS")
     buff("Siphon Life", "healing", "HealingFactor", "AbilityDuration", "of damage to heroes")
@@ -179,6 +191,8 @@ def extract(add, rule, data, cards):
     effect("Exploding Uppercut", "fire_rate_slow", "BonusFireRate", "ExplodeDebuffDuration", "other enemies near landing")
     buff("Exploding Uppercut", "healing", "MissingHPHeal", when="of missing health on hero hit", tier=3)
     buff("Exploding Uppercut", "cooldown_reset", when="on hero hit", tier=3, related_ability="Grapple Arm")
+    effect("Sticky Bomb", "attached_bomb", duration="FuseTime", when="explodes at the end for spirit damage around it",
+           magnitude_note="a timer, no size", src="@text_desc + @data.FuseTime")
     buff("Sticky Bomb", "debuff_resist", "StatusResistancePercent", "MovementSpeedBonusDuration", "on cast", tier=3)
     buff("Sticky Bomb", "move_speed", "MovementSpeedBonus", "MovementSpeedBonusDuration", "on cast", tier=3, unit="m/s")
     effect("Grapple Arm", "pull", when="first character hit")
@@ -255,7 +269,7 @@ def extract(add, rule, data, cards):
     buff("Bloodscent", "healing", "HealOnKillPct", when="missing health on isolated hero death", tier=2)
     buff("Bloodscent", "move_speed", "BonusMoveSpeed", when="around an isolated enemy hero", tier=1, unit="m/s")
     buff("Bloodscent", "weapon_damage", "WeaponDmgPerIsolationKill", when="permanent, per isolated hero death nearby",
-         unit="weapon damage", src="@text_passive_desc + @card.Info2")
+         unit="% weapon damage", src="@text_passive_desc + @card.Info2", removal_note="permanent stacks: whether a buff strip removes them is not established")
     effect("Eternal Night", "vision_reduction", "SmallVisionDistance", "AbilityDuration",
            "nearby enemy heroes; vision limited to this distance", unit="m")
     effect("Eternal Night", "reveal", duration="RevealDuration", when="to Drifter")
@@ -265,6 +279,8 @@ def extract(add, rule, data, cards):
     effect("Kinetic Pulse", "slow", "SlowPercent", "SlowDuration", "on hit", tier=2)
     effect("Kinetic Pulse", "bullet_resist_shred", "BulletResistReduction", "SlowDuration", "on hit", tier=2)
     buff("Quantum Entanglement", "untargetable", when="teleporting")
+    ally("Quantum Entanglement", "teleport", when="alt cast brings nearby allies along",
+         src="@text_desc", duration_note="instant")
     rule("Quantum Entanglement", "quantum_entanglement_reduces_debuffs", "debuff", p="reduces", target="self",
          magnitude=by_name["Quantum Entanglement"]["Upgrades"][2]["ReduceDebuffs"], unit="%", at_tier=3,
          scope="non-ultimate debuffs", exceptions=("from ultimates",),
@@ -286,7 +302,7 @@ def extract(add, rule, data, cards):
     effect("Essence Theft", "spirit_resist_shred", "MaxStolenSpiritResist", when="maximum stolen per target",
            duration_note="not stated on the card")
     effect("Essence Theft", "weapon_damage_reduction", "MaxStolenAttackDamage",
-           when="maximum weapon damage stolen per target, over time", unit="weapon damage",
+           when="maximum weapon damage stolen per target, over time", unit="% weapon damage",
            duration_note="not stated on the card")
     effect("Borrowed Decree", "slow", "SlowPercent", "SlowDuration", "innate ghoul explosion", src="@text_desc_1")
 
@@ -334,7 +350,7 @@ def extract(add, rule, data, cards):
 
     # Holliday
     effect("Powder Keg", "knockup", duration="TossDuration", when="barrel explodes")
-    effect("Powder Keg", "damage_over_time", "DPS", "BurnDuration", "burn stacks across barrels", unit="DPS")
+    effect("Powder Keg", "damage_over_time", "DPS", "BurnDuration", "burn stacks across barrels", unit="spirit DPS")
     effect("Bounce Pad", "knockup", when="any hero on pad")
     ally("Bounce Pad", "knockup", when="any hero on pad", also_self=True)
     ally("Bounce Pad", "move_speed", "SpeedOnLand", "SpeedOnLandDuration", "landing", tier=2, unit="m/s", also_self=True)
@@ -364,7 +380,7 @@ def extract(add, rule, data, cards):
 
     # Ivy
     effect("Entangling Thorns", "slow", "SlowPercent", when="inside thorns", duration_note="while inside the thorns")
-    effect("Entangling Thorns", "periodic_damage", "DPS", when="inside thorns", unit="DPS")
+    effect("Entangling Thorns", "periodic_damage", "DPS", when="inside thorns", unit="spirit DPS")
     effect("Entangling Thorns", "root", duration="EntangleDuration", when="2s in thorns", tier=3)
     for slug, key in [("fire_rate", "BonusFireRate"), ("bullet_lifesteal", "BulletLifestealPercent"), ("healing", "TetherSharedHealPct")]:
         ally("Kudzu Connection", slug, key, "AbilityDuration", "linked with line of sight, healing replicated", also_self=True)
@@ -383,7 +399,9 @@ def extract(add, rule, data, cards):
     ally("Frost Grenade", "healing", "HealAmount", unit="HP")
     effect("Frost Grenade", "slow", "SlowPercent", "SlowDuration")
     effect("Frost Grenade", "stamina_regen_lock", duration="SlowDuration", when="grenade debuff", tier=2)
-    ally("Ice Path", "move_speed", "MoveSpeedBonus", when="on path", unit="m/s", also_self=True)
+    ally("Ice Path", "move_speed", "MoveSpeedBonus", when="on path", unit="m/s", also_self=True, later_tiers=False)
+    buff("Ice Path", "move_speed", "MoveSpeedBonus", when="Kelvin only, on path", tier=1, unit="m/s",
+         src="localizations/english.json#ability_icepath_t1_desc")
     buff("Ice Path", "spirit_power", "BonusSpirit", when="Kelvin on Ice Path", tier=3, unit="Spirit")
     buff("Ice Path", "spirit_power", "BonusSpiritPct", when="Kelvin on Ice Path", tier=3)
     buff("Ice Path", "slow", "SlowResistancePercent", "AbilityDuration", p="reduces")
@@ -429,7 +447,7 @@ def extract(add, rule, data, cards):
     effect("Death Slam", "stun", duration="StunDuration", when="landing radius", tier=3)
 
     # McGinnis
-    effect("Mini Turret", "spirit_damage", "TurretDPS", when="turret shoots the target", unit="DPS")
+    effect("Mini Turret", "spirit_damage", "TurretDPS", when="turret shoots the target", unit="spirit DPS")
     ally("Medicinal Specter", "healing", "ExternalBonusHealthRegen", when="nearby", unit="HP/s")
     ally("Medicinal Specter", "spirit_resist", "SpiritResist", when="nearby", tier=3)
     ally("Medicinal Specter", "healing", "MaxHealthRegenPct", when="nearby, per second", tier=3, unit="% max HP/s")
@@ -447,7 +465,7 @@ def extract(add, rule, data, cards):
     buff("Love Bites", "fire_rate", "BonusFireRate", "BuffDuration", "bite procs", tier=3)
     effect("Nox Nostra", "silence", duration="DebuffDuration", when="bat hit")
     buff("Nox Nostra", "extra_projectiles", "BonusBatsPerProc", unit="bats", related_ability="Love Bites",
-         when="permanent increase per Love Bites proc against a hero")
+         when="permanent increase per Love Bites proc against a hero", removal_note="permanent stacks: whether a buff strip removes them is not established")
 
     # Mirage
     effect("Fire Scarabs", "damage_reduction", "OutgoingDamagePenaltyPercent", "StealDuration")
@@ -476,7 +494,7 @@ def extract(add, rule, data, cards):
     effect("Sand Blast", "slow", "SlowPercent", "AbilityDuration", tier=2)
     effect("Sand Blast", "dash_reduction", "GroundDashReductionPercent", "AbilityDuration", tier=2)
     effect("Combo", "stun", duration="AbilityChannelTime", when="during channel")
-    effect("Combo", "periodic_damage", "DPS", "AbilityChannelTime", "during channel", unit="DPS")
+    effect("Combo", "periodic_damage", "DPS", "AbilityChannelTime", "during channel", unit="spirit DPS")
     buff("Combo", "lifesteal", "LifeStealPercentOnHit", tier=1)
     buff("Combo", "bullet_resist", "BulletResist", tier=2)
 
@@ -487,9 +505,9 @@ def extract(add, rule, data, cards):
          scope="enemy buff durations", condition="shortens buff durations while attached", src="@text_desc + @data.LeechEatDurationPerSecond")
     buff("Leech Therapy", "healing", "HealPercentOfLeechDamage", when="of drained health on pickup", src="@text_leech_desc")
     buff("Leech Therapy", "healing", "RegenPerLeechPickup", when="permanent regen per leech picked up",
-         unit="HP/s", src="@text_leech_desc + @card.Info2")
+         unit="HP/s", src="@text_leech_desc + @card.Info2", removal_note="permanent stacks: whether a buff strip removes them is not established")
     buff("Leech Therapy", "fire_rate", "FireRatePerLeechPickup", when="permanent per leech picked up",
-         src="@text_leech_desc + @card.Info2")
+         src="@text_leech_desc + @card.Info2", removal_note="permanent stacks: whether a buff strip removes them is not established")
     buff("Leech Therapy", "spirit_power", "SpiritPowerPerLeechStack", when="per leech stack", tier=2, unit="Spirit")
     ally("Wretched Vapors", "damage_deferral", "DeferredDamagePercent", "AbilityDuration",
          "rush, healing clears specters first, remaining damage amplified on crash", can_self_cast=True)
@@ -514,7 +532,7 @@ def extract(add, rule, data, cards):
     buff("Lurking Terrors", "damage_resist", "DamageResistPctWhileChanneling", when="while channeling", tier=3)
 
     # Paige
-    effect("Bookwyrm", "periodic_damage", "DPS", when="in burning trail", unit="DPS")
+    effect("Bookwyrm", "periodic_damage", "DPS", when="in burning trail", unit="spirit DPS")
     ally("Plot Armor", "barrier", "CombatBarrier", "AbilityDuration", unit="HP")
     ally("Plot Armor", "outgoing_damage_amp", "BaseAttackDamagePercent", when="weapon damage while barrier holds")
     ally("Plot Armor", "fire_rate", "BonusFireRate", when="while barrier holds", tier=1)
@@ -603,12 +621,12 @@ def extract(add, rule, data, cards):
     effect("Static Charge", "stun", duration="StunDuration", when="within radius at detonation")
     buff("Power Surge", "move_speed", "BonusMoveSpeed", tier=2, unit="m/s")
     effect("Power Surge", "spirit_resist_shred", "TechResistDebuff", tier=3, duration_note="not stated in files")
-    effect("Storm Cloud", "periodic_damage", "DPS", "AbilityChannelTime", "in radius and line of sight", unit="DPS")
+    effect("Storm Cloud", "periodic_damage", "DPS", "AbilityChannelTime", "in radius and line of sight", unit="spirit DPS")
     effect("Storm Cloud", "knockback", when="lightning strike during channel", src="@text_lightning_strike_desc")
     buff("Storm Cloud", "bullet_resist", "BulletResistOnActive", when="channeling", tier=1)
 
     # Shiv
-    effect("Serrated Knives", "bleed", "BleedDPSPerStack", "BleedDuration", "per stack, hits refresh", unit="DPS")
+    effect("Serrated Knives", "bleed", "BleedDPSPerStack", "BleedDuration", "per stack, hits refresh", unit="spirit DPS")
     effect("Serrated Knives", "slow", "MovementSlow", when="ultimate unlocked, full rage, bleeding target",
            src="@text_max_rage_desc", duration_note="while the target bleeds")
     effect("Slice and Dice", "spirit_resist_shred", "TechArmorDamageReduction", "DebuffDuration", "stacking on hit")
@@ -687,7 +705,8 @@ def extract(add, rule, data, cards):
     buff("Jumpstart", "healing", "TotalHealthRegen", "AbilityDuration", "decaying regen after self damage", unit="HP total")
     buff("Jumpstart", "move_speed", "BonusMoveSpeed", "AbilityDuration", "decaying", unit="m/s")
     buff("Jumpstart", "debuff_resist", "StatusResistancePercent", tier=3)
-    effect("Aura of Suffering", "periodic_damage", "MaxDPS", when="maximum while channeling", unit="spirit DPS")
+    effect("Aura of Suffering", "periodic_damage", "MaxDPS", when="ramps up to this maximum while channeling",
+           unit="spirit DPS", duration_note="while in the aura during the channel")
     buff("Aura of Suffering", "periodic_damage", "SelfDamagePercentage", when="self damage during channel",
          unit="% of the aura DPS")
     effect("Aura of Suffering", "slow", "SlowPercent", when="in aura", tier=1, duration_note="while in the aura")
@@ -711,7 +730,7 @@ def extract(add, rule, data, cards):
     effect("Crow Familiar", "bullet_resist_shred", "BulletResistReduction", "DebuffDuration")
     effect("Crow Familiar", "spirit_resist_shred", "TechArmorDamageReduction", "DebuffDuration", src="@card.Info1", tag="file")
     effect("Crow Familiar", "healing_reduction", "HealAmpReceivePenaltyPercent", "DebuffDuration", tier=1)
-    buff("Assassinate", "weapon_damage", "WeaponDamageBonusPerKill", when="per killing blow on hero", unit="weapon damage")
+    buff("Assassinate", "weapon_damage", "WeaponDamageBonusPerKill", when="per killing blow on hero", unit="% weapon damage")
 
     # Violet
     buff("Living Ink", "fire_rate", "BonusFireRatePerStack", "StackDuration", "per Empower stack, up to five", tier=2)
@@ -811,7 +830,7 @@ def extract(add, rule, data, cards):
     effect("Crimson Slash", "fire_rate_slow", "FireRateSlow", "DebuffDuration")
     buff("Crimson Slash", "healing", "HealFixedHealth", when="hit hero", unit="HP")
     buff("Crimson Slash", "melee_damage_bonus", "BuffMeleeDamage", "BuffDuration", "on hit", tier=1)
-    buff("Crimson Slash", "healing", "HealMaxHealth", when="of max health on hero hit", tier=2)
+    buff("Crimson Slash", "healing", "HealMaxHealth", when="on hero hit", tier=2, unit="% max HP")
     buff("Shadow Transformation", "invulnerability", when="initial transformation only")
     buff("Shadow Transformation", "weapon_damage", "WeaponDamageBonus", tier=1, unit="weapon damage")
     buff("Shadow Transformation", "move_speed", "BonusMoveSpeed", tier=2, unit="m/s")

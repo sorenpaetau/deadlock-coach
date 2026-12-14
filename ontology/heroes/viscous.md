@@ -35,7 +35,7 @@ Quirks [file]: headshot crit reduction 10% (`CritDamageReceivedPercent`): headsh
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Splatter
 - What it does [text]: Throw a ball of goo that deals damage and leaves puddles of goo behind that apply movement slow to enemies in the radius.
@@ -116,38 +116,44 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **slow** · Splatter (slot 1): 28%, duration: while in a goo puddle, base, in goo puddle [text english.json#viscous_goo_grenade_desc +1]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockup** · Puddle Punch (slot 3): 0.6s (not extended by duration items), base, can be parried [text english.json#viscous_telepunch_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Puddle Punch (slot 3): 24%, 3s, base, can be parried [text english.json#viscous_telepunch_desc +3]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Goo Ball (ultimate): 0.5s, base, T3 0.8s, impact [text english.json#viscous_goo_bowling_ball_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **healing** · The Cube (slot 2): ally/self, 40 HP/s +0.3 x SP, 3s, base, T2 65 HP/s 4s, while cubed [text english.json#viscous_restorative_goo_desc +3]
+- **healing** · The Cube (slot 2): ally/self, 40 (+0.3/SP) HP/s, 3s, base, T2 65 HP/s 4s, while cubed [text english.json#viscous_restorative_goo_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **invulnerability** · The Cube (slot 2): ally/self, 3s, base, T2 4s, damage protection, cannot act, can exit early [inferred english.json#viscous_restorative_goo_desc +2]
 - **move speed** · The Cube (slot 2): ally/self, 2.5 m/s, 8s, T1, on exit [text english.json#viscous_restorative_goo_buff_desc +3]
 - **knockup** · Puddle Punch (slot 3): ally+self, base, within punch area [text english.json#viscous_telepunch_desc]

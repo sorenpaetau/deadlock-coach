@@ -34,12 +34,14 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Time stop | crowd control | [2](#time-stop) |  | 5 |
 | Accuracy reduction | debuff | [1](#accuracy-reduction) |  | 4 |
 | Action slow | debuff |  | [1](#action-slow-self-and-allies) | 3 |
+| Attached bomb | debuff | [1](#attached-bomb) |  | 4 |
 | Bleed | debuff | [4](#bleed) |  | 5 |
 | Bullet resist shred | debuff | [22](#bullet-resist-shred) |  | 5 |
 | Damage amp | debuff | [10](#damage-amp) |  | 5 |
 | Damage over time | debuff | [11](#damage-over-time) |  | 6 |
 | Damage reduction | debuff | [5](#damage-reduction) | [5](#damage-reduction-self-and-allies) | 6 |
 | Dash reduction | debuff | [13](#dash-reduction) | [1](#dash-reduction-self-and-allies) | 6 |
+| Delayed stun | debuff | [1](#delayed-stun) |  | 4 |
 | Fire rate slow | debuff | [15](#fire-rate-slow) |  | 5 |
 | Fixation stacks | debuff | [1](#fixation-stacks) |  | 4 |
 | Healing reduction | debuff | [11](#healing-reduction) | [2](#healing-reduction-self-and-allies) | 6 |
@@ -65,10 +67,10 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Healing | damage or event |  | [60](#healing-self-and-allies) | 3 |
 | Health swap | damage or event | [1](#health-swap) |  | no |
 | Interrupt | damage or event | [2](#interrupt) |  | 2 |
-| Periodic damage | damage or event | [17](#periodic-damage) | [1](#periodic-damage-self-and-allies) | no |
+| Periodic damage | damage or event | [17](#periodic-damage) | [1](#periodic-damage-self-and-allies) | 1 |
 | Spirit damage | damage or event | [12](#spirit-damage) |  | 22 |
 | Stamina loss | damage or event | [2](#stamina-loss) |  | no |
-| Teleport | damage or event |  | [1](#teleport-self-and-allies) | no |
+| Teleport | damage or event |  | [2](#teleport-self-and-allies) | no |
 | Ultimate copy | damage or event |  | [1](#ultimate-copy-self-and-allies) | no |
 | Ability charges | buff |  | [2](#ability-charges-self-and-allies) | 2 |
 | Ability duration | buff |  | [6](#ability-duration-self-and-allies) | 2 |
@@ -100,7 +102,7 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Melee damage bonus | buff |  | [2](#melee-damage-bonus-self-and-allies) | 2 |
 | Melee lifesteal | buff |  | [2](#melee-lifesteal-self-and-allies) | 2 |
 | Melee resist | buff |  | [1](#melee-resist-self-and-allies) | 2 |
-| Move speed | buff | [1](#move-speed) | [36](#move-speed-self-and-allies) | 2 |
+| Move speed | buff | [1](#move-speed) | [37](#move-speed-self-and-allies) | 2 |
 | Outgoing damage amp | buff |  | [12](#outgoing-damage-amp-self-and-allies) | 3 |
 | Self cast redirect | buff |  | [1](#self-cast-redirect-self-and-allies) | 2 |
 | Spirit damage amp | buff |  | [2](#spirit-damage-amp-self-and-allies) | 2 |
@@ -525,7 +527,7 @@ Answered by:
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
-| blocker | confirmed | Unstoppable | all · active; 5.5s; cannot activate while stunned or asleep | english.json#upgrade_unstoppable_desc +1 |
+| blocker | confirmed | Unstoppable | all · active; 5.5s; cannot activate while stunned or asleep; activate before it lands | english.json#upgrade_unstoppable_desc +1 |
 | remover | confirmed | Indomitable | all · passive; next qualifying effect, automatically | english.json#upgrade_upgrade_auto_cleanse_desc +1 |
 | remover | by rule | [debuff cleanses](#general-rules) except Dispel Magic | covered sources |  |
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
@@ -618,7 +620,7 @@ Answered by:
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
-| blocker | confirmed | Unstoppable | all · active; 5.5s; cannot activate while stunned or asleep | english.json#upgrade_unstoppable_desc +1 |
+| blocker | confirmed | Unstoppable | all · active; 5.5s; cannot activate while stunned or asleep; activate before it lands | english.json#upgrade_unstoppable_desc +1 |
 | blocker | gets through (wiki) | Metal Skin | Mirage · Djinn's Mark (on-hit marks still apply) | Metal_Skin#Notes |
 | reducer | not removed (wiki) | Blood Tribute | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
 | reducer | not removed (wiki) | Debuff Reducer | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
@@ -713,6 +715,25 @@ Answered by:
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
 | reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
 
+### Attached bomb
+
+Kind: debuff.
+
+Applied by (1, all on enemies):
+
+| source | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|
+| Bebop · Sticky Bomb |  | 3.5s | base | explodes at the end for spirit damage around it | text | english.json#citadel_ability_sticky_bomb_desc +2 |
+
+Answered by:
+
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| remover | confirmed (wiki) | Dispel Magic | Bebop · Sticky Bomb (the bomb drops to the ground; whether it still explodes there is not stated) | Dispel_Magic#Hero abilities removed by Dispel Magic |
+| remover | by rule | all [debuff cleanses](#general-rules) | covered sources |  |
+| blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
+| reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
+
 ### Bleed
 
 Damage over time based on the target's health. Kind: debuff.
@@ -722,7 +743,7 @@ Applied by (4, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Drifter · Stalker's Mark | 2% current HP/s | 5s | base | first target | text | english.json#drifter_shadow_mark_desc +4 |
-| Shiv · Serrated Knives | 10 DPS | 5s | base | per stack, hits refresh | text | english.json#citadel_ability_shiv_dagger_desc +4 |
+| Shiv · Serrated Knives | 10 spirit DPS | 5s | base | per stack, hits refresh | text | english.json#citadel_ability_shiv_dagger_desc +4 |
 | Toxic Bullets (item) | 1.9% max HP/s | 4s | base | bullet buildup | text | english.json#upgrade_toxic_bullets_desc +2 |
 | Vindicta · Crow Familiar | 2.2% current HP | 5s | base |  | text | english.json#citadel_ability_hornet_sting_desc +4 |
 
@@ -816,7 +837,7 @@ Applied by (11, all on enemies):
 |---|---|---|---|---|---|---|
 | Baba · Baba's Brew | 12 spirit DPS | 8s | base | burn brew | text | english.json#ability_baba_hexing_brew_desc +3 |
 | Decay (item) | 1.95% current HP/s | 12s | base | nonlethal, does not proc items | text | english.json#upgrade_rupture_desc +2 |
-| Holliday · Powder Keg | 13.3333 DPS | 3s | base | burn stacks across barrels | text | english.json#ability_explosive_barrel_desc +3 |
+| Holliday · Powder Keg | 13.3333 spirit DPS | 3s | base | burn stacks across barrels | text | english.json#ability_explosive_barrel_desc +3 |
 | Infernus · Afterburn | 14 spirit DPS | 3s | base | weapon buildup, abilities refresh and weapon hits extend | text | english.json#ability_afterburn_desc +3 |
 | Mirage · Fire Scarabs | 8 DPS | 5s | base |  | file | ability-data.json#mirage_fire_beetles.DPS +4 |
 | Nurse Harrow · Leech Therapy | 23 spirit DPS | 5s | base | leeches attached | text | english.json#ability_nurse_leech_therapy_desc +3 |
@@ -891,6 +912,25 @@ Answered by:
 | blocker | gets through (wiki) | Metal Skin | Slowing Bullets (bullet build-ups and on-hit effects still apply) | Metal_Skin#Notes |
 | remover | confirmed (wiki) | Dispel Magic | Haze · Sleep Dagger; Kelvin · Arctic Beam; Mo & Krill · Sand Blast; Victor · Aura of Suffering (one damage tick and the T1 debuffs) | Dispel_Magic#Hero abilities removed by Dispel Magic |
 | remover | confirmed (wiki) | Dispel Magic | Mystic Slow; Slowing Bullets; Slowing Hex; Vortex Web | Dispel_Magic#Items that are removed by Dispel Magic |
+| remover | by rule | all [debuff cleanses](#general-rules) | covered sources |  |
+| blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
+| reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
+
+### Delayed stun
+
+Kind: debuff.
+
+Applied by (1, all on enemies):
+
+| source | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|
+| Knockdown (item) |  | 2s | base | countdown, then the stun | text | english.json#upgrade_target_stun_desc +1 |
+
+Answered by:
+
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| remover | confirmed (wiki) | Dispel Magic | Knockdown (only the countdown before the stun) | Dispel_Magic#Items that are removed by Dispel Magic |
 | remover | by rule | all [debuff cleanses](#general-rules) | covered sources |  |
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
 | reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
@@ -1289,7 +1329,7 @@ Applied by (2, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Graves · Essence Theft | 25 weapon damage |  | base | maximum weapon damage stolen per target, over time | text | english.json#ability_necro_fear_desc +2 |
+| Graves · Essence Theft | 25% weapon damage |  | base | maximum weapon damage stolen per target, over time | text | english.json#ability_necro_fear_desc +2 |
 | Warden · Alchemical Flask | 30% | 7s | base |  | text | english.json#ability_warden_crowd_control_desc +3 |
 
 Answered by:
@@ -1332,7 +1372,7 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | confirmed | Metal Skin | all · active; 5s | english.json#upgrade_metal_skin_desc +1 |
-| blocker | confirmed | Plated Armor | all · passive; 30% chance; chance to deflect damage OR prevent on-hit effects | english.json#upgrade_deflecting_armor_desc +1 |
+| blocker | confirmed | Plated Armor | all · passive; 30% chance; chance per bullet: deflects the bullet and all its weapon damage | english.json#upgrade_deflecting_armor_desc +2 |
 | reducer | confirmed | Battle Vest | all · innate; 18% | item-cards.json#upgrade_regenerating_bullet_shield.Info1 |
 | reducer | confirmed | Berserker | all · innate; 8% | item-cards.json#upgrade_berserker.Info1 |
 | reducer | confirmed | Bullet Resilience | all · innate; 35% | item-cards.json#upgrade_improved_bullet_armor.Info1 |
@@ -1412,21 +1452,23 @@ Applied by (17, all on enemies):
 | Deadman Danny · Jettison Fuel | 30 weapon DPS |  | base | in fuel spray | text | english.json#ability_deadpack_flamethrower_desc +1 |
 | Dynamo · Singularity | 75 spirit DPS | 2.75s | base | within channel radius | text | english.json#citadel_ability_self_vacuum_desc +3 |
 | Infernus · Flame Dash | 30 spirit DPS |  | base | in flame trail | text | english.json#ability_flame_dash_desc +2 |
-| Ivy · Entangling Thorns | 40 DPS |  | base | inside thorns | text | english.json#citadel_ability_tengu_urn_desc +2 |
+| Ivy · Entangling Thorns | 40 spirit DPS |  | base | inside thorns | text | english.json#citadel_ability_tengu_urn_desc +2 |
 | Lady Geist · Essence Bomb | 30% original damage/s | 6s | T3 | in spill | text | english.json#ability_blood_bomb_t3_desc +2 |
 | Lady Geist · Life Drain | 24 HP/s | 2.5s | base | in range with line of sight | text | english.json#ability_life_drain_desc +5 |
-| Mo & Krill · Combo | 35 DPS | 2.4s | base | during channel | text | english.json#ability_ult_combo_desc +3 |
+| Mo & Krill · Combo | 35 spirit DPS | 2.4s | base | during channel | text | english.json#ability_ult_combo_desc +3 |
 | Nurse Harrow · Lurking Terrors | 60 spirit DPS |  | base | in front, half damage facing away unless feared | text | english.json#ability_nurse_fear_desc +3 |
-| Paige · Bookwyrm | 30 DPS |  | base | in burning trail | text | english.json#ability_bookworm_dragonfire_desc +2 |
+| Paige · Bookwyrm | 30 spirit DPS |  | base | in burning trail | text | english.json#ability_bookworm_dragonfire_desc +2 |
 | Scourge (item) | 2.3% max HP/s | 10s | base | while in the friendly target's 10m aura | text | english.json#upgrade_discord_desc +2 |
-| Seven · Storm Cloud | 95 DPS | 7s | base | in radius and line of sight | text | english.json#citadel_ability_storm_cloud_desc +4 |
+| Seven · Storm Cloud | 95 spirit DPS | 7s | base | in radius and line of sight | text | english.json#citadel_ability_storm_cloud_desc +4 |
 | Venator · Consecrating Grenade | 10 pure DPS |  | base | enemies near burning target | text | english.json#ability_priest_flashbang_desc +1 |
-| Victor · Aura of Suffering | 58 spirit DPS |  | base | maximum while channeling | text | english.json#ability_frank_painaura_desc +2 |
+| Victor · Aura of Suffering | 58 spirit DPS |  | base | ramps up to this maximum while channeling | text | english.json#ability_frank_painaura_desc +2 |
 | Violet · Still Life | 30 spirit DPS |  | base | looking at subject | text | english.json#ability_artist_tether_desc +1 |
 
 Answered by:
 
-No recorded answer.
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| remover | confirmed (wiki) | Dispel Magic | Abrams · Siphon Life (one damage tick); Infernus · Flame Dash (including the short lingering burn) | Dispel_Magic#Hero abilities removed by Dispel Magic |
 
 ### Spirit damage
 
@@ -1440,8 +1482,8 @@ Applied by (12, all on enemies):
 | Celeste · Light Eater |  |  | base | triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts | wiki | Celeste#Abilities |
 | Grey Talon · Charged Shot | 80 damage |  | base | piercing shot | file | ability-cards.json#hero_orion.1.Info1 +4 |
 | Haze · Fixation | 40 damage |  | T1 | every 20 stacks | text | english.json#ability_stacking_damage_t1_desc +2 |
-| McGinnis · Mini Turret | 24 DPS |  | base | turret shoots the target | text | english.json#citadel_ability_shieldedsentry_desc +2 |
-| Mercurial Magnum (item) | 20 damage |  | base | bonus on bullets after imbued ability use until next reload | text | english.json#upgrade_ethereal_bullets_desc +1 |
+| McGinnis · Mini Turret | 24 spirit DPS |  | base | turret shoots the target | text | english.json#citadel_ability_shieldedsentry_desc +2 |
+| Mercurial Magnum (item) | 20% of base bullet damage |  | base | added to each bullet as spirit damage after imbued ability use, until next reload | text | english.json#upgrade_ethereal_bullets_desc +1 |
 | Mercurial Magnum (item) | 60 damage |  | base | charged imbued ability | text | english.json#upgrade_ethereal_bullets_desc +1 |
 | Mystic Burst (item) | 40 damage |  | base | when charged, abilities dealing over 80 damage | text | english.json#upgrade_magic_burst_desc +1 |
 | Mystic Shot (item) | 40 damage |  | base | bonus on next bullet | text | english.json#upgrade_crackshot_desc +1 |
@@ -1454,7 +1496,7 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | confirmed | Apollo · Riposte | all · 0.3s; ability damage while deflecting; bullets are reflected | english.json#ability_fencer_riposte_desc +1 |
-| blocker | confirmed (wiki) | Plated Armor | Celeste · Light Eater (its on-hit prevention stops the bonus spirit damage) | Celeste#Abilities |
+| blocker | confirmed (wiki) | Plated Armor | Celeste · Light Eater (its on-hit prevention stops the bonus spirit damage) | Celeste#Abilities +1 |
 | blocker | gets through (wiki) | Metal Skin | Haze · Fixation (stacks still build and the T1 spirit damage still lands) | Metal_Skin#Notes |
 | reducer | confirmed | Arctic Blast | all · innate; 10% | item-cards.json#upgrade_arctic_blast.Info1 |
 | reducer | confirmed | Blood Tribute | all · innate; 8% | item-cards.json#upgrade_blood_tribute.Info1 |
@@ -1919,7 +1961,7 @@ Applied by (35):
 | Deadman Danny · Jettison Fuel | self | 18% | 7s | T2 | backblast hits | text | english.json#ability_deadpack_flamethrower_t2_desc +2 |
 | Frenzy (item) | self | 40% | 10s | base | below 50% health | text | english.json#upgrade_fervor_passive +2 |
 | Fury Trance (item) | self | 32% | 6.5s | base |  | text | english.json#upgrade_fury_trance_active +2 |
-| Glass Cannon (item) | self | 7% |  | base | per hero kill up to 8 stacks, lose one on death | text | english.json#upgrade_glass_cannon_desc +1 |
+| Glass Cannon (item) | self | 7% |  | base | permanent, per hero kill up to 8 stacks, lose one on death | text | english.json#upgrade_glass_cannon_desc +1 |
 | Haze · Bullet Dance | self | 25% | 3.5s | base |  | file | ability-cards.json#hero_haze.4.Info1 +3 |
 | Healing Tempo (item) | ally | 35% | 7s | base | when healed by holder, excludes innate regen and passive bullet/spirit lifesteal | text | english.json#upgrade_healbuff_desc +2 |
 | Healing Tempo (item) | self | 35% | 7s | base | when healed by holder, excludes innate regen and passive bullet/spirit lifesteal | text | english.json#upgrade_healbuff_desc +2 |
@@ -2187,7 +2229,7 @@ Answered by (what an opponent can do about it):
 
 Faster movement. Kind: buff; stat: move speed.
 
-Applied by (36):
+Applied by (37):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
@@ -2211,7 +2253,8 @@ Applied by (36):
 | Heroic Aura (item) | self | 2.25 m/s | 7s | base | self and allies within 35m | text | english.json#upgrade_dps_aura_active_desc +2 |
 | Holliday · Bounce Pad | ally+self | 4 m/s | 4s | T2 | landing | text | english.json#ability_bounce_pad_t2_desc +2 |
 | Ivy · Kudzu Connection | ally+self | 2 m/s |  | T1 | linked | file | ability-cards.json#hero_tengu.2.Upgrades.0 +1 |
-| Kelvin · Ice Path | ally+self | 2 m/s |  | base | on path | text | english.json#ability_icepath_desc +2 |
+| Kelvin · Ice Path | ally+self | 2 m/s |  | base | on path | text | english.json#ability_icepath_desc +1 |
+| Kelvin · Ice Path | self | 4 m/s |  | T1 | Kelvin only, on path | text | english.json#ability_icepath_t1_desc +2 |
 | Mirage · Traveler | self | 3 m/s |  | T1 |  | text | english.json#mirage_teleport_t1_desc +1 |
 | Mo & Krill · Burrow | self | 5 m/s |  | base | underground, reduced by hero damage | text | english.json#ability_burrow_desc +2 |
 | Paradox · Kinetic Carbine | self |  |  | base | charging | text | english.json#citadel_ability_chrono_kinetic_carbine_desc |
@@ -2451,7 +2494,7 @@ Applied by (17):
 | Battle Vest (item) | self | 22% |  | base | above 65% health | text | english.json#upgrade_regenerating_bullet_shield_desc +1 |
 | Berserker (item) | self | 7% | 10s | base | per 120 damage taken, up to 10 stacks | text | english.json#upgrade_berserker_desc +2 |
 | Billy · Rising Ram | self | 25% | 5s | T1 | on impact | text | english.json#ability_punkgoat_goatflip_t1_desc +2 |
-| Drifter · Bloodscent | self | 3 weapon damage |  | base | permanent, per isolated hero death nearby | text | english.json#ability_drifter_hunger_passive_desc +2 |
+| Drifter · Bloodscent | self | 3% weapon damage |  | base | permanent, per isolated hero death nearby | text | english.json#ability_drifter_hunger_passive_desc +2 |
 | Grey Talon · Rain of Arrows | self | 3 weapon damage |  | base | airborne | text | english.json#ability_power_jump_desc +2 |
 | Hollow Point (item) | self | 35% |  | base | above 65% health | text | english.json#upgrade_hollow_point_rounds_desc +1 |
 | Intensifying Magazine (item) | self | 45% |  | base | maximum after firing continuously for 2.5s | text | english.json#upgrade_intensifying_clip_desc +1 |
@@ -2461,7 +2504,7 @@ Applied by (17):
 | Paradox · Time Wall | ally+self | 30% |  | base | friendly bullets through the wall | text | english.json#citadel_ability_chrono_time_wall_desc +2 |
 | Shadow Weave (item) | self | 50% | 5s | base | ambush after breaking stealth with attack or ability | text | english.json#upgrade_cloaking_device_active_ambush_desc +2 |
 | Split Shot (item) | self | 8% | 12s | base | per multishot hitting multiple heroes, up to 5 stacks | text | english.json#upgrade_split_shot_desc +2 |
-| Vindicta · Assassinate | self | 6 weapon damage |  | base | per killing blow on hero | text | english.json#citadel_ability_hornet_snipe_desc +2 |
+| Vindicta · Assassinate | self | 6% weapon damage |  | base | per killing blow on hero | text | english.json#citadel_ability_hornet_snipe_desc +2 |
 | Yamato · Shadow Transformation | self | 7 weapon damage |  | T1 |  | file | ability-cards.json#hero_yamato.4.Upgrades.0 +1 |
 
 Answered by (what an opponent can do about it):
@@ -2486,7 +2529,7 @@ Answered by (what an opponent can do about it):
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
-| blocker | confirmed | Plated Armor | all · passive; 50% chance; chance to deflect damage OR prevent on-hit effects | english.json#upgrade_deflecting_armor_desc +1 |
+| blocker | confirmed | Plated Armor | all · passive; 50% chance; chance per bullet: stops the bullet's on-hit effects | english.json#upgrade_deflecting_armor_desc +2 |
 
 ### Charge restore (self and allies)
 
@@ -2627,7 +2670,7 @@ Applied by (60):
 | Warden · Last Stand | self | 70% | 6s | base | of pulse damage to heroes | text | english.json#ability_warden_riot_protocol_desc +4 |
 | Wraith · Card Trick | self | 45 HP |  | base | heart or joker hits hero | inferred | ability-cards.json#hero_wraith.1.Info3 +3 |
 | Yamato · Crimson Slash | self | 55 HP |  | base | hit hero | text | english.json#citadel_ability_healing_slash_desc +2 |
-| Yamato · Crimson Slash | self | 6% |  | T2 | of max health on hero hit | text | english.json#citadel_ability_healing_slash_t2_desc +1 |
+| Yamato · Crimson Slash | self | 6% max HP |  | T2 | on hero hit | text | english.json#citadel_ability_healing_slash_t2_desc +1 |
 | Yamato · Shadow Transformation | self | 15% max HP |  | base | hero kill | text | english.json#citadel_ability_infinity_slash_desc +1 |
 
 Answered by (what an opponent can do about it):
@@ -2656,10 +2699,11 @@ No recorded answer.
 
 Moves instantly to another place. Kind: damage or event.
 
-Applied by (1):
+Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
+| Dynamo · Quantum Entanglement | ally |  |  | base | alt cast brings nearby allies along | text | english.json#citadel_ability_void_sphere_desc |
 | Mirage · Traveler | self |  |  | base | during the wait, damage, stun, root, sleep or movement silence interrupts it | text | english.json#mirage_teleport_desc |
 
 Answered by (what an opponent can do about it):

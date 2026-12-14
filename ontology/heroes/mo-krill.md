@@ -35,7 +35,7 @@ Quirks [file]: headshot crit reduction 20% (`CritDamageReceivedPercent`): headsh
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Scorn
 - What it does [text]: Deal damage to nearby enemies and heal yourself based on the damage done. Heal is stronger against enemy heroes.
@@ -117,55 +117,62 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockup** · Burrow (slot 2): 1s (not extended by duration items), base, emerging [text english.json#ability_burrow_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Burrow (slot 2): 8%, 0.3s (not extended by duration items), base, emerging [text english.json#ability_burrow_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **dash reduction** · Sand Blast (slot 3): 28%, 2.5s, T2, T3 4s [text english.json#ability_throw_sand_t2_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **disarm** · Sand Blast (slot 3): 2.5s, base, T3 4s [text english.json#ability_throw_sand_desc +2]
-  - confirmed · Unstoppable blocks (active)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Sand Blast (slot 3): 28%, 2.5s, T2, T3 4s [text english.json#ability_throw_sand_t2_desc +3]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Combo (ultimate): 35 DPS +0.54 x SP, 2.4s, base, T3 70 DPS 3.1s, during channel [text english.json#ability_ult_combo_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Combo (ultimate): 35 (+0.54/SP) spirit DPS, 2.4s, base, T3 70 spirit DPS 3.1s, during channel [text english.json#ability_ult_combo_desc +3]
+  - no shop answer
 - **stun** · Combo (ultimate): 2.4s, base, T3 3.1s, during channel [text english.json#ability_ult_combo_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **healing** · Scorn (slot 1): self, 1.3 x, base, damage dealt to heroes [text english.json#ability_intimidate_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **bullet resist** · Burrow (slot 2): self, 60%, base, underground [text english.json#ability_burrow_desc +1]
 - **move speed** · Burrow (slot 2): self, 5 m/s, base, T3 9 m/s, underground, reduced by hero damage [text english.json#ability_burrow_desc +2]
 - **spirit resist** · Burrow (slot 2): self, 30%, base, underground [text english.json#ability_burrow_desc +1]

@@ -60,7 +60,9 @@ CASES = [
     ("Does the no-cleanse flag matter for Indomitable?", query.interaction, ("Indomitable", "Singularity"),
      ("excluded by no-cleanse flag",), ()),
     ("Do the files establish a cleanse for Storm Cloud's damage ticks?", query.what_answers, ("periodic damage", "Storm Cloud"),
-     ("periodic damage on enemy", "Interaction unknown"), ("Dispel Magic", "by rule")),
+     # Since 2026-12-13 spirit resist answers the spirit damage per tick (inferred); still no cleanse.
+     ("periodic damage on enemy", "inferred · Spirit Resilience passive applies spirit resist"),
+     ("Dispel Magic", "by rule", "removes")),
     ("Which part of Metal Skin answers Bullet Dance?", query.interaction, ("Metal Skin", "Bullet Dance"),
      ("innate reduces bullet damage on self 12%", "active blocks bullet damage on self for 5s"), ("blocks spirit damage",)),
     ("Does the evidence establish Metal Skin versus Tankbuster?", query.interaction, ("Metal Skin", "Tankbuster"),

@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.123 bullet damage, +33 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Slam Fire
 - What it does [text]: Instantly reload your gun. You gain Fire Rate and deal bonus Weapon Damage based on the target's health for a limited number of shots, but suffer from reduced accuracy. Deals bonus Weapon Damage against troopers and neutrals.
@@ -117,45 +117,51 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **movement silence** · Entangling Bola (slot 3): 1.5s, base, T3 2.25s [text english.json#ability_werewolf_netshot_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Entangling Bola (slot 3): 16%, 1.5s, base, T1 36%, T3 2.25s [text english.json#ability_werewolf_netshot_desc +4]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stamina lock** · Entangling Bola (slot 3): 1.5s, base, T3 2.25s [text english.json#ability_werewolf_netshot_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stamina regen lock** · Entangling Bola (slot 3): 1.5s, base, T3 2.25s [file ability-data.json#ability_werewolf_netshot.DebuffModifier +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **fire rate** · Slam Fire (slot 1): self, 300%, 5s, base, limited shots, reduced accuracy [text english.json#ability_werewolf_unloadgun_desc +2]
 - **bullet resist** · Lycan Curse (ultimate): self, 15%, T1, in wolf form [text english.json#ability_werewolf_transformation_t1_desc +1]
-- **fire rate** · Lycan Curse (ultimate): self, 60% +0.45 x SP, base, maximum, stacking on enemy heroes in wolf form [text english.json#ability_werewolf_transformation_desc +1]
+- **fire rate** · Lycan Curse (ultimate): self, 60 (+0.45/SP) %, base, maximum, stacking on enemy heroes in wolf form [text english.json#ability_werewolf_transformation_desc +1]
 - **healing** · Lycan Curse (ultimate): self, 30%, base, of missing health on transform [file ability-cards.json#hero_werewolf.4.Info1 +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **max health** · Lycan Curse (ultimate): self, 125 HP, base, T2 325 HP, in wolf form [text english.json#ability_werewolf_transformation_desc +2]
 - **move speed** · Lycan Curse (ultimate): self, 1.5 m/s, base, T2 5.5 m/s, in wolf form [file ability-cards.json#hero_werewolf.4.Info1 +2]
 - **spirit resist** · Lycan Curse (ultimate): self, 15%, T1, in wolf form [text english.json#ability_werewolf_transformation_t1_desc +1]

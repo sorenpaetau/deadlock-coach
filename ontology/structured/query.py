@@ -263,6 +263,11 @@ def _compact(r):
         bits.append(f"{q['chance_pct']:g}% chance")
     if r.get("except"):
         bits.append("except " + ", ".join(r["except"]))
+    shown = q.get("duration_note", "") if "duration_s" not in q else ""
+    if q.get("condition") and not set(re.findall(r"\w+", q["condition"].lower())) <= set(re.findall(r"\w+", shown.lower())):
+        # The trigger or limit stays on the short line: a wall for Shoulder Charge's stun, Infernus-only for
+        # Napalm's amp, sustained contact for Arctic Beam's maximum (unless the duration note already says it).
+        bits.append("— " + q["condition"])
     return " ".join(bits)
 
 
@@ -338,13 +343,13 @@ HEAD_TIMERS = (("AbilityCooldown", "cd", "s"), ("AbilityCharges", "charges", "")
 def _head_timing(e):
     """ "cd 42s, T1 22s; channel 7s": header timers with the tiers that change them. A header duration
     without the duration marker says so."""
-    rows = {t["field"]: t for t in e.get("timing", []) if t["src"].endswith(".Headers")}
+    rows = {t["field"]: t for t in e.get("timing", []) if t["src"].endswith((".Headers", ".Upgrades"))}
     out = []
     for field, label, unit in HEAD_TIMERS:
         t = rows.get(field)
         if not t or (field == "AbilityCharges" and t["value"] <= 1 and not t.get("tiers")):
             continue
-        text = f"{label} {t['value']:g}{unit}"
+        text = f"{label} {t['value']:g}{unit}" if t["value"] else f"{label} none"
         text += "".join(f", T{x['tier']} " + ("no limit" if x["value"] == -1 else f"{x['value']:g}{unit}")
                         for x in t.get("tiers", []))
         if field == "AbilityDuration" and "duration" not in t["scales"]:
@@ -445,7 +450,8 @@ def _threat(r):
     kind = entities[eid]["props"]["kind"]
     if r["q"]["target"] == "enemy":
         return kind in ("debuff", "crowd_control") or eid in (
-            "effect:bullet_damage", "effect:spirit_damage", "effect:melee_damage", "effect:interrupt")
+            "effect:bullet_damage", "effect:spirit_damage", "effect:melee_damage", "effect:interrupt",
+            "effect:periodic_damage")
     return (kind == "buff" or eid == "effect:healing") and r["q"].get("part") != "innate"
 
 
@@ -480,6 +486,46 @@ def _through(r):
     return [x for x in wiki_links if x["o"] == r["o"] and x["s"] == r["s"] and x["p"] == "does_not_block"]
 
 
+def _locked_out(r, key, source_keys):
+    """Why the holder of defense or rule r cannot activate it at the moment this effect lands, or "".
+    Its own text (Dispel Magic, Unstoppable: "cannot activate while stunned or asleep"), or a source that locks
+    items in the same cast (Cursed Relic, upgrade_glitch_desc) against an active item the holder uses itself."""
+    q = r["q"]
+    if key in q.get("cannot_activate_while", []):
+        return q.get("condition") or "cannot activate while " + " or ".join(q["cannot_activate_while"])
+    if "item_lock" in source_keys and r["s"].startswith("item:") and q.get("part") == "active" \
+            and q.get("target") == "self" and not q.get("can_self_cast"):
+        return "the same cast locks items, so it cannot be used then"
+    return ""
+
+
+BEFORE_IT_LANDS = "activate before it lands"
+
+
+MELEE_NOTE = "bullet resist also reduces melee (wiki: Damage Resistance); bullet immunity does not cover melee"
+
+
+def _counters(key, facts):
+    """(stat, note) pairs that answer a damage or healing event through a resist or anti-heal stat. Periodic
+    damage and damage over time take their damage type from the source's unit ("spirit DPS"), so they need a
+    source; melee takes bullet resist [wiki section 2], never a bullet immunity such as Metal Skin [wiki 12]."""
+    if key == "healing":
+        return [("healing_reduction", "")]
+    if key in ("bullet_damage", "spirit_damage"):
+        return [(key.replace("_damage", "_resist"), "")]
+    if key == "melee_damage":
+        return [("bullet_resist", MELEE_NOTE)]
+    if key in ("periodic_damage", "damage_over_time", "bleed"):
+        units = " ".join(str(f["q"].get("unit", "")) for f in facts).lower()
+        out = []
+        if "spirit" in units:
+            out.append(("spirit_resist", "spirit damage per tick"))
+        if "weapon" in units or "bullet" in units:
+            out.append(("bullet_resist", "weapon damage per tick"))
+        return out
+    return []
+
+
 def _answers_ex(eid, source=None):
     """Yield (mode, evidence, note, wiki entry or None). Broad rules stay one record each; see MODES.
 
@@ -494,13 +540,22 @@ def _answers_ex(eid, source=None):
         return
     locked = any(r["q"].get("uncleanseable") for r in facts)
     bypass = any(r["q"].get("ignores_resist") for r in facts)
+    # Removal is not established for an effect that keeps being reapplied (an aura or zone while in range) or
+    # for permanent stacks; a wiki row naming the pair still counts. The fact says why (`removal_note`).
+    sticky = any(r["q"].get("removal_note") for r in facts)
+    source_keys = {r["o"][7:] for r in applications if source and r["s"] == source}
     for r in defenses:
         if r["o"] != eid or (locked and r["p"] == "removes"):
             continue
         if bypass and r["p"] == "reduces":
             continue
+        why = _locked_out(r, key, source_keys)
+        if why and r["p"] == "removes":
+            continue
+        if sticky and r["p"] == "removes":
+            continue
         mode = {"wiki": "confirmed (wiki)", "inferred": "inferred"}.get(r["tag"], "confirmed")
-        yield mode, r, "", None
+        yield mode, r, BEFORE_IT_LANDS if why and r["p"] == "blocks" else "", None
     if source:
         for r in wiki_links:
             if r["o"] != source or not _in_scope(r, eid):
@@ -511,21 +566,26 @@ def _answers_ex(eid, source=None):
             elif r["p"] == "does_not_block":
                 yield "gets through (wiki)", r, "", None
     # Linking a separate stat change to a threat is reasoning, not an additional file fact.
-    counter = {"healing": "healing_reduction", "bullet_damage": "bullet_resist",
-               "spirit_damage": "spirit_resist"}.get(key)
-    if counter and not bypass:
+    # Only stat grants that are effects of their own (spirit resist from Spirit Resilience, Warden's Last Stand);
+    # the small innate resist line most items carry is not repeated on every damage-over-time row.
+    for counter, note in ([] if bypass else _counters(key, facts)):
         for r in applications:
             if r["o"] == "effect:" + counter and (
-                    (r["q"]["target"] == "enemy") == (key == "healing")):
-                yield "inferred", r, "", None
+                    (r["q"]["target"] == "enemy") == (counter == "healing_reduction")):
+                yield "inferred", r, note, None
     for r in rules:
         q = r["q"]
         # A displacement has already happened: nothing to remove, and no duration for debuff resist to shorten.
-        if not _covers(r, kind) or (r["p"] in ("removes", "reduces") and key in INSTANT):
-            continue
-        if key in r["except"]:
+        if r["p"] in ("removes", "reduces") and key in INSTANT:
             continue
         status, entry = _rule_status(r, source, eid, facts, ultimate)
+        if not _covers(r, kind):
+            # A wiki row that names this very effect of this source still counts (Dispel Magic removes one
+            # tick of Siphon Life's drain and Flame Dash's lingering burn, both recorded as damage events).
+            if not (status == "confirmed" and entry.get("effect") == eid):
+                continue
+        elif key in r["except"]:
+            continue
         if status == "exception":
             # A wiki exception naming this source is shown even where the rule's own text already
             # excludes it (Knockdown's stun vs Dispel); a scope-wide one only repeats the rule's text.
@@ -534,12 +594,17 @@ def _answers_ex(eid, source=None):
             continue
         if ultimate and "from ultimates" in r["except"] and status != "confirmed":
             continue
-        if r["p"] == "removes" and (locked or key in q.get("cannot_activate_while", [])):
+        why = _locked_out(r, key, source_keys)
+        if r["p"] == "removes" and (locked or why):
             continue
+        if r["p"] == "removes" and sticky and status != "confirmed":
+            continue
+        before = BEFORE_IT_LANDS if why and r["p"] == "blocks" else ""
         if status == "confirmed":
-            yield "confirmed (wiki)", r, entry.get("note", "") or entry.get("scope", ""), entry
+            note = entry.get("note", "") or entry.get("scope", "")
+            yield "confirmed (wiki)", r, "; ".join(n for n in (note, before) if n), entry
         else:
-            yield "by rule", r, "", None
+            yield "by rule", r, before, None
 
 
 def _answers(eid, source=None):
@@ -630,11 +695,12 @@ def answers_for_effect(effect, source=None):
 
 def _hero_facts(hid):
     """(ability, applies relation) for each effect of the kit that works against enemies: applied to an enemy,
-    or a damage bonus on the caster's side against them (AGAINST_ENEMY)."""
+    a damage bonus on the caster's side against them (AGAINST_ENEMY), or healing on the caster's side, which
+    enemy anti-heal answers (Abrams' Siphon Life)."""
     for aid in _kit(hid):
         for fact in applications:
             if fact["s"] == aid and _threat(fact) and (
-                    fact["q"]["target"] == "enemy" or fact["o"] in AGAINST_ENEMY):
+                    fact["q"]["target"] == "enemy" or fact["o"] in AGAINST_ENEMY or fact["o"] == "effect:healing"):
                 yield aid, fact
 
 
@@ -713,49 +779,134 @@ def answers_for_hero(name):
     return "\n".join(out)
 
 
+def _gate(condition, short=False):
+    """The first clause of an answer's condition, kept on the short answer line (when it works at all).
+    short=True cuts at the first comma (for the one-line debuff-resist list)."""
+    text = (condition or "").split(";")[0].split(" — ")[0].strip()
+    if short:
+        text = text.split(",")[0].strip()
+    return "" if text in ("", "innate debuff resistance", "duration only", "also reduces existing debuffs") else text
+
+
 def hero_answer_lines(group):
     """The answer lines answers_for_hero prints for the rows of one fact (same fact_n), without indent:
-    `mode · Item predicate (part) — note (holder cost: ...)`, one debuff-resist line, or "no shop answer"."""
+    `mode · Item predicate (part) chance — note — condition (holder cost: ...)`, one debuff-resist line with
+    each source's gate (Blood Tribute 35% while toggled), or "no shop answer"."""
     out = []
     for row in group:
         if row["how"] == NO_SHOP:
             out.append(NO_SHOP)
         elif row["group"] is None:
             cost = f" (holder cost: {'; '.join(row['holder_cost'])})" if row["holder_cost"] else ""
+            gate = _gate(row["condition"]) if row["rule"] is None else ""
+            if gate and (gate in (row["note"] or "") or BEFORE_IT_LANDS in (row["note"] or "")):
+                gate = ""
             out.append(f"{row['how']} · {row['answer']} {row['predicate']}"
                        + (f" ({row['part']})" if row["part"] else "")
-                       + (f" — {row['note']}" if row["note"] else "") + cost)
-    resist = [f"{r['answer']} {_amount({k: r[k] for k in ('magnitude', 'unit') if r[k] is not None})}".strip()
+                       + (f" {row['chance_pct']:g}% chance" if row["chance_pct"] is not None else "")
+                       + (f" — {row['note']}" if row["note"] else "")
+                       + (f" — {gate}" if gate else "") + cost)
+    resist = [(f"{r['answer']} {_amount({k: r[k] for k in ('magnitude', 'unit') if r[k] is not None})}".strip()
+               + (f" {_gate(r['condition'], True)}" if _gate(r["condition"], True) else ""))
               for r in group if r["group"] == "debuff_resist"]
     if resist:
         out.append("by rule · shorter duration (debuff resist): " + ", ".join(dict.fromkeys(resist)))
     return out
 
 
+# Timer effects and the ability-card marker (Scale.Type) each one reaches [file: timers.md section 1].
+TIMER_MARKERS = {"ability_duration": "duration", "cooldown_reduction": "cooldown", "ability_range": "range",
+                 "ability_radius": "radius", "ability_charges": "max_charges",
+                 "charge_cooldown_reduction": "charge_cooldown"}
+RESETS = ("effect:cooldown_reset", "effect:charge_restore")
+ITEM_ONLY = ("item_duration", "item_range", "item_cooldown_reduction")
+
+
 def _modifiers(tool, aid):
-    """Match the item's scope to a slot or exact card Scale.Type. No final stat arithmetic."""
-    if aid not in slots:
-        return
+    """How a holder's timer, reach, charge or reset effect meets one ability or item. For an ability: a reset
+    only where the tool's effect is a reset; a stat bonus only on the card fields the files mark with the
+    matching Scale.Type (a marker set to 0 does not count). No final arithmetic: use ability_numbers."""
+    if aid in slots:
+        yield from _ability_modifiers(tool, aid)
+    elif entities[aid]["type"] == "item":
+        yield from _item_modifiers(tool, aid)
+
+
+def _ability_modifiers(tool, aid):
+    timing = entities[aid].get("timing", [])
     for r in applications:
         scope = r["q"].get("ability_scope")
         if r["s"] != tool or not scope:
             continue
+        key = r["o"][7:]
         if scope == "non_ultimate" and slots[aid]["q"]["is_ultimate"]:
             yield _answer_line("excluded ultimate", r)
             yield f"  {_label(aid)} {_cite(slots[aid])}"
-        elif scope in ("all", "non_ultimate"):
+        elif key in ITEM_ONLY:
+            continue  # the item-side half of an "abilities and items" bonus; the ability half is its own row
+        elif r["o"] in RESETS:
             if "cooldown_s" in entities[aid]["props"]:
                 yield _answer_line("conditional reset", r)
                 yield f"  {_label(aid)} · {_stats(aid)} {_cite(entities[aid])}"
+        elif key in TIMER_MARKERS:
+            marker = TIMER_MARKERS[key]
+            hit = [t for t in timing if marker in t["scales"]]
+            off = [t for t in timing if marker in t.get("scales_off", [])]
+            mode = "inferred if imbued" if scope == "imbued" else "applies"
+            if hit:
+                yield _answer_line(mode, r)
+                for t in hit:
+                    unit = _timing_unit(t)
+                    yield (f"  {_label(aid)} · {t['field']} (base {t['value']:g}), {t['label']} {t['value']:g}{unit}: "
+                           f"files mark it {marker} [file {t['src'].rsplit('/', 1)[-1]}]")
+            for t in off:
+                yield f"no effect · {_label(aid)} {t['label']}: the files set its {marker} marker to 0 [file {t['src'].rsplit('/', 1)[-1]}]"
+            if not hit and not off:
+                note = " (bonus charges need an ability that has charges [wiki])" if marker == "max_charges" else ""
+                yield f"no effect · {_label(r['s'])} {_describe(r)}: {_label(aid)} has no field marked {marker}{note} {_cite(entities[aid])}"
         else:
-            stat = entities[r["o"]]["props"]["stat"]
+            stat = entities[r["o"]]["props"].get("stat")
             if stat == "spirit_power":
                 stat = "spirit"
-            fields = [s for s in relations if s["s"] == aid and s["o"] == "stat:" + stat]
+            fields = [s for s in relations if s["s"] == aid and s["o"] == "stat:" + str(stat)]
             if fields:
-                yield _answer_line("inferred if imbued", r)
+                yield _answer_line("inferred if imbued" if scope == "imbued" else "applies", r)
                 for field in fields:
                     yield "  " + _answer_line("", field)
+
+
+def _item_modifiers(tool, iid):
+    """Holder stats that reach item effects [wiki section 13.3]: Ability Duration lengthens item durations except
+    fixed-total heals; Ability Range reaches items; ability cooldown reduction does not change item cooldowns."""
+    props = entities[iid]["props"]
+    durations = [r for r in applications if r["s"] == iid and "duration_s" in r["q"]]
+    for r in applications:
+        if r["s"] != tool or r["s"] == iid:
+            continue
+        key = r["o"][7:]
+        if key in ("item_duration", "ability_duration") and durations:
+            if key == "ability_duration" and any(x["s"] == tool and x["o"] == "effect:item_duration"
+                                                 for x in applications):
+                continue  # the item-side row already says it
+            yield _answer_line("applies", r)
+            for d in durations:
+                fixed = iid in FIXED_TOTAL_HEALS and d["o"] in HEAL_EFFECTS
+                note = " — a fixed-total heal: not lengthened [wiki]" if fixed else \
+                    " — a countdown to a payoff: whether Ability Duration lengthens it is not stated" \
+                    if d["o"] in COUNTDOWNS else " — Ability Duration also lengthens item durations [wiki]"
+                notes = [w["q"]["note"] for w in relations if w["tag"] == "wiki" and w["s"] == iid
+                         and w["o"] == d["o"] and w["q"].get("note")]
+                yield f"  {_describe(d)}{note}" + "".join(f"; {n} [wiki]" for n in notes)
+        elif key in ("item_range", "ability_range") and props.get("range_m") and r["q"].get("ability_scope") != "imbued":
+            if key == "ability_range" and any(x["s"] == tool and x["o"] == "effect:item_range" for x in applications):
+                continue
+            yield _answer_line("applies", r)
+            yield f"  {_label(iid)} · range {props['range_m']:g}m — Ability Range also reaches items [wiki]"
+        elif key == "item_cooldown_reduction" and props.get("cooldown_s"):
+            yield _answer_line("applies", r)
+            yield f"  {_label(iid)} · cooldown {props['cooldown_s']:g}s {_cite(entities[iid])}"
+        elif key == "cooldown_reduction" and props.get("cooldown_s") and r["q"].get("ability_scope") == "all":
+            yield f"no effect · {_label(r['s'])} {_describe(r)}: ability cooldown reduction does not change item cooldowns [wiki]"
 
 
 def interaction(answer, source):
@@ -763,6 +914,7 @@ def interaction(answer, source):
     tool = _find(answer, "ability", "item")
     sid = _find(source, "ability", "item")
     pair = {tool, sid}
+    source_keys = {r["o"][7:] for r in applications if r["s"] == sid}
     lines = list(_modifiers(tool, sid))
     for r in relations:
         if r["s"] in pair and (r["q"].get("related_ability") in pair
@@ -784,12 +936,15 @@ def interaction(answer, source):
                 continue
             if "o_class" in r and eid[7:] in INSTANT:
                 continue
+            why = _locked_out(r, eid[7:], source_keys)
             if fact["q"].get("uncleanseable"):
                 matches.append(_answer_line("excluded by no-cleanse flag", r))
-            elif eid[7:] in r["q"].get("cannot_activate_while", []):
-                matches.append(_answer_line("activation blocked", r))
+            elif why:
+                matches.append(_answer_line("activation blocked", r, why if why != r["q"].get("condition") else ""))
             elif ("from ultimates" in r.get("except", []) and sid in slots and slots[sid]["q"]["is_ultimate"]):
                 matches.append(_answer_line("excluded ultimate", r))
+            elif fact["q"].get("removal_note") and not any(m.startswith("confirmed (wiki)") for m in matches):
+                matches.append(_answer_line("unknown", r, fact["q"]["removal_note"]))
         if matches:
             lines.append(_answer_line("", fact))
             lines.extend("  " + line for line in matches)
@@ -884,6 +1039,10 @@ STEP_TAGS = {
 # Items that heal a fixed total: Ability Duration does not lengthen their heal [wiki, Superior Duration notes].
 FIXED_TOTAL_HEALS = {"item:healing_rite", "item:healing_nova", "item:rescue_beam"}
 HEAL_EFFECTS = {"effect:healing", "effect:health_regen"}
+# A timer on the target that ends in a payoff (Static Charge's delay, Knockdown's countdown, Sticky Bomb's fuse).
+# The wiki says Ability Duration lengthens item durations and debuff resist shortens debuffs, but names none of
+# these countdowns except Static Charge (not shortened by debuff resist).
+COUNTDOWNS = {"effect:static_charge", "effect:delayed_stun", "effect:attached_bomb"}
 
 
 def _total(x):
@@ -1004,13 +1163,15 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
             continue
         value = spirit_step(value, t.get("scaling"), steps)
         value = mods(value, t["scales"], steps)
+        for kind in t.get("scales_off", []):
+            if totals.get(kind) or (kind == "max_charges" and bonus_charges):
+                notes.append(f"the files set its {kind} marker to 0: {kind} items do not change it [file]")
         if t["field"] == "AbilityCooldownBetweenCharge" and totals["cooldown"]:
             notes.append("cooldown reduction does not change the time between charges [wiki]")
-        if t.get("type") in ("duration", "cast") and totals["duration"] and "duration" not in t["scales"]:
+        if _timing_unit(t) == "s" and totals["duration"] and "duration" not in t["scales"] \
+                and t["field"] not in ("AbilityCooldown", "AbilityCooldownBetweenCharge"):
             notes.append(f"no duration marker in the files: {NO_DURATION_SCALING}")
-        unit = "" if t["field"] == "AbilityCharges" or "max_charges" in t["scales"] \
-            else "s" if t.get("type") in TIME_UNITS or t["field"] in ("AbilityCooldown", "AbilityCooldownBetweenCharge") \
-            else "m" if t.get("type") in ("range", "distance") else ""
+        unit = _timing_unit(t)
         props.append(dict(field=t["field"], label=t["label"], value=round(value, 3), unit=unit,
                           scales=t["scales"], steps=steps, notes=notes))
     if is_item and e["props"].get("cooldown_s"):
@@ -1028,6 +1189,8 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
         if q.get("at_tier", 0) > tier:
             continue
         row = dict(effect=_name(r["o"]).lower(), target=q["target"], condition=q.get("condition", ""))
+        if q.get("field"):
+            row["field"] = q["field"]  # the game-file field the magnitude comes from
         enemy_debuff = q["target"] == "enemy" and entities[r["o"]]["props"]["kind"] in ("debuff", "crowd_control")
         current = {"magnitude": q.get("magnitude"), "duration_s": q.get("duration_s"), "scaling": q.get("scaling")}
         reached = []
@@ -1036,7 +1199,7 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                 current.update({k: v for k, v in x.items() if k in ("magnitude", "duration_s")})
                 if x.get("duration_note"):
                     current["duration_s"], current["duration_note"] = None, x["duration_note"]
-                if x.get("scaling"):
+                if "scaling" in x:  # an upgrade can also take a coefficient to 0 (x0): an empty list
                     current["scaling"] = [s for s in (current["scaling"] or []) if s.get("of") != "magnitude"] \
                         + x["scaling"]
                 reached.append(x["tier"])
@@ -1059,6 +1222,9 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
             if is_item:
                 if sid in FIXED_TOTAL_HEALS and r["o"] in HEAL_EFFECTS:
                     notes.append("fixed-total heal: Ability Duration does not lengthen it [wiki]")
+                elif r["o"] in COUNTDOWNS and totals["duration"]:
+                    steps.append(dict(step="ability duration: a countdown to the payoff, whether it is lengthened "
+                                           "is not stated", value=value, tag="unknown"))
                 else:
                     value = scale(value, "duration", steps, 1, "ability duration, which also lengthens items [wiki]")
                     if sid == "item:knockdown" and totals["duration"]:
@@ -1099,6 +1265,23 @@ def item_numbers(name, **state):
     return ability_numbers(name, **state)
 
 TIME_UNITS = ("duration", "cast", "cooldown", "charge_cooldown")
+TIME_HEADERS = ("AbilityCooldown", "AbilityCooldownBetweenCharge", "AbilityCastDelay", "AbilityChannelTime",
+                "AbilityDuration")
+
+
+def _timing_unit(t):
+    """Unit of a timing row: the game's own postfix when the build recorded one; seconds for durations,
+    cooldowns and the timer headers; metres for ranges. The display type `cast` alone is no evidence of a
+    time (it also marks Afterburn's buildup % and charge counts)."""
+    if t["field"] == "AbilityCharges" or "max_charges" in t["scales"]:
+        return ""
+    if t.get("unit"):
+        return t["unit"]
+    if t["field"] in TIME_HEADERS or t.get("type") in ("duration", "cooldown", "charge_cooldown"):
+        return "s"
+    if t.get("type") in ("range", "distance"):
+        return "m"
+    return ""
 
 
 def ability_numbers_text(name, **state):
@@ -1287,6 +1470,8 @@ def graph_for(kind, name, opponent=None):
                     edge["note"] = entry["note"]
                 if entry.get("effect"):
                     edge["effect"] = entry["effect"]
+                if entry.get("at_tier"):  # the wiki's "after Tn" (Power Surge only from T3)
+                    edge["at_tier"] = entry["at_tier"]
                 add(edge)
     sides = {}
     for e in edges:

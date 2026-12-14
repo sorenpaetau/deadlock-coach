@@ -35,7 +35,7 @@ Quirks [file]: headshot crit reduction 10% (`CritDamageReceivedPercent`): headsh
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Pillow Toss
 - What it does [text]: Throw your trusty pillow inflicting Spirit Damage and heavy Knock Back. Landing hits reduces the cooldown of your other abilities.
@@ -59,7 +59,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ability 3: Lil Helpers
 - What it does [text]: Signal a Helper to lend a hand. They can collect boxes, do Sinner's Sacrifices, or be sent to support allies and troopers. Follow a hero: Provides a short burst of Spirit Resist and fading Move Speed.
-- Base damage [file]: none on the card
+- Base damage [file]: DPSPerSprite 1; Damage 20
 - Numbers [file]: cooldown: none (passive or charge-based); range Cast Range 45 m
 - Spirit scaling [file]: Trooper Heal +0.14 x SP
 - Other card stats [file]: Spirit Resist 12%; Move Speed 3m; Duration 8s; Damage / Resists 30%; Trooper Heal 8/s; Duration 50s
@@ -85,14 +85,15 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 |---|---|---|---|---|---|---|---|---|---|
 | start | 3,200 | 7 | 1,1,1,1 | 7.7 | 462 | 220 | 32% | 87 | 16% |
 | mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 540 | 251 | 32% | 103 | 16% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 661 | 436 | 40% | 263 | 28% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 661 | 401 | 38% | 228 | 26% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Pillow Toss (cd 18 s): Damage 103.2 (75 + 1.6 x SP) = **103**
 - [2] Tag Along (cd 32 s): 0 counted
   - not counted: no damage number on the card
 - [3] Lil Helpers (no cooldown): 0 counted
-  - not counted: no damage number on the card
+  - not counted: DPSPerSprite 1: passive (no cooldown), not part of a rotation
+  - not counted: Damage 20: passive (no cooldown), not part of a rotation
 - [4] Naptime (cd 200 s): Wake Damage 148.2 (120 + 1.6 x SP) = **148**
 - Gun: 54.0 sustained DPS x 10 s = **540**
 
@@ -102,11 +103,12 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 |---|---|---|---|---|
 | start | +0.0 (+0.0%) | +32 (+14.6%) | +46.2 (+10.0%) | +0.0 (+0.0%) |
 | mid | +0.0 (+0.0%) | +32 (+12.7%) | +54.0 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +32 (+7.3%) | +66.1 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +32 (+8.0%) | +66.1 (+10.0%) | +0.0 (+0.0%) |
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
 **Label: gun** (rotation share at mid <= 40%; share 32%, 2 abilities with counted damage).
+Caution, not counted in full: Lil Helpers (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -119,62 +121,74 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockback** · Pillow Toss (slot 1): 0.4s (not extended by duration items), base [text english.json#ability_familiar_ability02_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Pillow Toss (slot 1): 36%, 3s, base, fading [file ability-cards.json#hero_familiar.1.Info1 +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **dash reduction** · Naptime (ultimate): 20%, duration: while in the gaze, base, in gaze [text english.json#ability_familiar_ability01_desc +1]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **movement silence** · Naptime (ultimate): duration: while in the gaze, base, in gaze [text english.json#ability_familiar_ability01_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **sleep** · Naptime (ultimate): 4s, base, T2 4.75s, channel ends [text english.json#ability_familiar_ability01_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Naptime (ultimate): 20%, duration: while in the gaze, base, in gaze [text english.json#ability_familiar_ability01_desc +1]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stamina loss** · Naptime (ultimate): 1 stamina, T1, on waking [text english.json#ability_familiar_ability01_t1_desc +1]
 - **stamina regen lock** · Naptime (ultimate): 4s, T1, T2 4.75s, asleep [text english.json#ability_familiar_ability01_t1_desc +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **barrier amp** · Tag Along (slot 2): self, 35%, T2, while napping [text english.json#ability_familiar_attach_t2_desc +1]
-- **healing** · Tag Along (slot 2): ally+self, 42 HP/s +0.4 x SP, 2s, base, T3 42 HP/s, after burst [text english.json#ability_familiar_attach_desc +3]
-- **healing** · Tag Along (slot 2): ally+self, 15% missing HP +0.03 x SP, base, T3 15% missing HP, burst once per ally [text english.json#ability_familiar_attach_desc +2]
+- **healing** · Tag Along (slot 2): ally+self, 42 (+0.4/SP) HP/s, 2s, base, T3 42 HP/s, after burst [text english.json#ability_familiar_attach_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
+- **healing** · Tag Along (slot 2): ally+self, 15 (+0.03/SP) % missing HP, base, T3 15% missing HP, burst once per ally [text english.json#ability_familiar_attach_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **invulnerability** · Tag Along (slot 2): self, base, immune to damage while napping; knocked off by an ultimate stun [wiki Rem#(section not recorded)]
 - **item duration** · Tag Along (slot 2): self, 35%, T2, while napping [text english.json#ability_familiar_attach_t2_desc +1]
 - **item range** · Tag Along (slot 2): self, 35%, T2, while napping [text english.json#ability_familiar_attach_t2_desc +1]
@@ -208,6 +222,8 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
+- Lil Helpers: DPSPerSprite 1: passive (no cooldown), not part of a rotation
+- Lil Helpers: Damage 20: passive (no cooldown), not part of a rotation
 - Tag Along: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

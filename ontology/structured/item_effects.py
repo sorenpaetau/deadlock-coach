@@ -30,6 +30,7 @@ def extract(add, rule, items, cards):
             q["condition"] = condition.format_map(item)
         if duration:
             q["duration_s"] = item[duration]
+            q["duration_field"] = duration
         if value:
             raw = item[value]
             scales = raw.get("Scale") if isinstance(raw, dict) else None
@@ -42,7 +43,7 @@ def extract(add, rule, items, cards):
                 raw = raw["Value"]
             if isinstance(raw, str) and raw.endswith("m"):
                 raw = float(raw[:-1])
-            q.update(magnitude=abs(raw), unit=unit)
+            q.update(magnitude=abs(raw), unit=unit, field=value)
         q.update(target=target, p=p, src=" + ".join(refs), tag=tag)
         if kind:
             rule(name, effect, kind, **q)
@@ -111,9 +112,11 @@ def extract(add, rule, items, cards):
     own("Magic Carpet", "slow", duration=time, p="blocks", condition="while flying, ends on any action")
     own("Leech", "healing_reduction", p="reduces", info=1, condition="enemy-applied only",
         extra_src="localizations/english.json#upgrade_damage_recycler_desc")
-    for effect, chance in (("bullet_damage", "DeflectionPercent"), ("bullet_on_hit", "BulletProcDeflectionPercent")):
-        own("Plated Armor", effect, p="blocks", condition="chance to deflect damage OR prevent on-hit effects",
-            chance_pct=items[keys["Plated Armor"]][chance])
+    # Two separate chances in the files; the tooltip says "either ... or". How they combine is untested.
+    for effect, chance, what in (("bullet_damage", "DeflectionPercent", "deflects the bullet and all its weapon damage"),
+                                 ("bullet_on_hit", "BulletProcDeflectionPercent", "stops the bullet's on-hit effects")):
+        own("Plated Armor", effect, p="blocks", condition=f"chance per bullet: {what}",
+            chance_pct=items[keys["Plated Armor"]][chance], extra_src=f"json/item-data.json#{keys['Plated Armor']}.{chance}")
     own("Spellbreaker", "spirit_damage", "SpiritDamageReductionProc", p="reduces",
         condition="next high spirit hit (threshold {DamageThreshold})")
     resist = "debuff duration"
@@ -138,6 +141,9 @@ def extract(add, rule, items, cards):
     own("Fury Trance", "shooting_penalty", duration=time, p="removes")
 
     # Control. Do not assign a slow's duration to a separate disarm or silence.
+    # Two phases, like Static Charge: a countdown on the target, then the stun. Answers differ per phase.
+    mark("Knockdown", "delayed_stun", duration="StunDelay", condition="countdown, then the stun",
+         magnitude_note="a timer, no size")
     mark("Knockdown", "stun", duration="StunDuration",
          condition="after {StunDelay}s, lasts longer on airborne targets")
     mark("Crushing Fists", "stun", duration="StunDuration", info=3,
@@ -199,7 +205,8 @@ def extract(add, rule, items, cards):
     mark("Suppressor", "fire_rate_slow", "FireRateSlow", time, condition="spirit damage")
     for effect, field in (("fire_rate_slow", "FireRateSlow"), ("bullet_resist_shred", "BulletArmorReduction")):
         mark("Hunter's Aura", effect, field, condition="within {Radius}, doubled vs a lone hero",
-             duration_note="while within the aura")
+             duration_note="while within the aura",
+             removal_note="an aura: reapplied while in range, so lasting relief from a purge is not established")
 
     # Outgoing damage, healing, resistance and periodic effects. The area
     # durations below belong to their aura, not a lingering hero debuff.
@@ -236,7 +243,8 @@ def extract(add, rule, items, cards):
     mark("Alchemical Fire", "periodic_damage", "DPS", time, unit="spirit damage/s",
          condition="increases while in the area")
     mark("Alchemical Fire", "bullet_resist_shred", "BulletArmorReduction", condition="while in the burning area",
-         duration_note="while in the burning area")
+         duration_note="while in the burning area",
+         removal_note="a ground zone: reapplied while inside, so lasting relief from a purge is not established")
     mark("Crushing Fists", "bullet_resist_shred", "BulletResistReduction", debuff, info=3,
          condition="per melee stack up to {MaxStacks}, heavy melee applies two")
     mark("Hollow Point", "bullet_resist_shred", "BulletArmorReduction", debuff,
@@ -421,7 +429,7 @@ def extract(add, rule, items, cards):
     ):
         own(name, slug, key, info=1, tag="file", condition=condition)
     for name, count in (("Extra Charge", "one"), ("Rapid Recharge", "two")):
-        own(name, "ability_charges", "BonusAbilityCharges", info=1, unit="charges",
+        own(name, "ability_charges", "BonusAbilityCharges", info=1, unit="charges", ability_scope="all",
             tag="text" if name == "Extra Charge" else "file",
             condition="max charges; abilities the files mark as charge-scaled (max_charges)")
     own("Arcane Surge", "ability_range", "TechRangeMultiplierBuff", info=2,
@@ -430,6 +438,7 @@ def extract(add, rule, items, cards):
         condition="after consuming an enemy NPC")
     own("Trophy Collector", "ability_range", "StackingTechRangeMultiplier", info=2, unit="per stack",
         condition="per kill or assist, up to {MaxStacks} stacks, kept through death",
+        removal_note="permanent stacks: whether a buff strip removes them is not established",
         magnitude_note="the files give no unit for this number")
     own("Indomitable", "cooldown_reduction", "CooldownReductionOnProc", info=2,
         condition="all ability cooldowns, once, when it cleanses")
@@ -447,8 +456,8 @@ def extract(add, rule, items, cards):
     mark("Mystic Shot", "spirit_damage", "ProcBonusMagicDamage", unit="damage", condition="bonus on next bullet")
     mark("Mystic Burst", "spirit_damage", "Damage", info=1, unit="damage",
          condition="when charged, abilities dealing over {MinimumDamage} damage")
-    mark("Mercurial Magnum", "spirit_damage", "BulletsBonusMagicDamage", unit="damage",
-         condition="bonus on bullets after imbued ability use until next reload")
+    mark("Mercurial Magnum", "spirit_damage", "BulletsBonusMagicDamage", unit="% of base bullet damage",
+         condition="added to each bullet as spirit damage after imbued ability use, until next reload")
     for name, info in (("Quicksilver Reload", 1), ("Mercurial Magnum", 2)):
         mark(name, "spirit_damage", "Damage", info=info, unit="damage", condition="charged imbued ability")
         own(name, "fire_rate", "BonusFireRate", info=info, condition="charged imbued ability use")
@@ -470,7 +479,8 @@ def extract(add, rule, items, cards):
     own("Spellslinger", "fire_rate", "BonusFireRate", buff,
         condition="per ability or item cast in combat, up to {MaxStacks} stacks, refreshes duration")
     own("Glass Cannon", "fire_rate", "FireRatePerKill",
-        condition="per hero kill up to {MaxStacks} stacks, lose one on death")
+        condition="permanent, per hero kill up to {MaxStacks} stacks, lose one on death",
+        removal_note="permanent stacks: whether a buff strip removes them is not established")
     own("Kinetic Dash", "fire_rate", "BonusFireRate", time, condition="after dash-jump until next reload")
     own("Arcane Surge", "spirit_power", "SpiritPower", unit="power",
         condition="next ability within {AbilityDuration}s of dash-jump")

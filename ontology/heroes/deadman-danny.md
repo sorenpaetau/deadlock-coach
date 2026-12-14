@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.441 bullet damage, +41 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Strix Salvo
 - What it does [text]: Launch a salvo of spirit missiles that lodge into the ground along a line. The missiles explode after a delay or upon detecting an enemy, dealing Spirit Damage and marking the target.
@@ -88,7 +88,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Strix Salvo (cd 14 s): Marked Damage 107.8 (90 + 1.012 x SP) = **108**
   - not counted: Damage 67.9: a second hit row; only the largest hit is counted (can't tell if both land)
-- [2] Chimera Mk1 (cd 21 s): Explosion Damage 96.4 (70 + 1.5 x SP) = **96**
+- [2] Chimera Mk1 (cd 13.8 s): Explosion Damage 96.4 (70 + 1.5 x SP) = **96**
   - not counted: Explosion Damage: scales with weapon damage, calculator does not model it
 - [3] Jettison Fuel (cd 14 s): Burst Damage 111.7 (95 + 0.95 x SP) = **112**
   - not counted: Damage Per Second: scales with weapon damage, calculator does not model it
@@ -115,16 +115,16 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **slow** · Strix Salvo (slot 1): 40%, 1.5s, base, fades after charged shot consumes mark [text english.json#ability_deadpack_chargeblast_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockup** · Chimera Mk1 (slot 2): 0.9s (not extended by duration items), base, dive impact [text english.json#ability_deadpack_rocketeer_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -134,23 +134,31 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Jettison Fuel (slot 3): 30 weapon DPS, base, in fuel spray [text english.json#ability_deadpack_flamethrower_desc +1]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Jettison Fuel (slot 3): 30 weapon DPS, duration: per second while exposed, base, in fuel spray [text english.json#ability_deadpack_flamethrower_desc +1]
+  - no shop answer
 - **lift** · Close The Deal (ultimate): duration: until the crash landing, base, grabbed enemy [text english.json#ability_deadpack_ultimate_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Close The Deal (ultimate): 3 damage per m fallen +0.09 x SP, duration: while falling, base, T3 11 damage per m fallen, both heroes take Spirit damage while falling [text english.json#ability_deadpack_ultimate_desc +2]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Close The Deal (ultimate): 3 (+0.09/SP) damage per m fallen, duration: while falling, base, T3 11 damage per m fallen, both heroes take Spirit damage while falling [text english.json#ability_deadpack_ultimate_desc +2]
+  - no shop answer
 - **stun** · Close The Deal (ultimate): 0.5s, base, T3 1s [file ability-data.json#ability_deadpack_ultimate.StunDuration +1]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **healing** · Chimera Mk1 (slot 2): self, 125 HP +1.7 x SP, T2, on hero hit [text english.json#ability_deadpack_rocketeer_t2_desc +2]
+- **healing** · Chimera Mk1 (slot 2): self, 125 (+1.7/SP) HP, T2, on hero hit [text english.json#ability_deadpack_rocketeer_t2_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **stun** · Chimera Mk1 (slot 2): self, 1.3s (not extended by duration items), base, dive misses all heroes [text english.json#ability_deadpack_rocketeer_desc +1]
 - **fire rate** · Jettison Fuel (slot 3): self, 18%, 7s, T2, backblast hits [text english.json#ability_deadpack_flamethrower_t2_desc +2]
 

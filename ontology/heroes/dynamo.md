@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.525 bullet damage, +64 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Kinetic Pulse
 - What it does [text]: Release an energy pulse that travels along the ground, dealing Spirit Damage and applying Knock Up.
@@ -117,34 +117,48 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockup** · Kinetic Pulse (slot 1): 1s (not extended by duration items), base [text english.json#citadel_ability_stomp_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Kinetic Pulse (slot 1): 24%, 4s, T2, on hit [text english.json#citadel_ability_stomp_t2_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Singularity (ultimate): 75 spirit DPS +0.28 x SP, 2.75s, base, T2 3.5s, within channel radius [text english.json#citadel_ability_self_vacuum_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Singularity (ultimate): 75 (+0.28/SP) spirit DPS, 2.75s, base, T2 3.5s, within channel radius [text english.json#citadel_ability_self_vacuum_desc +3]
+  - no shop answer
 - **pull** · Singularity (ultimate): duration: while inside the radius during the channel, base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **stun** · Singularity (ultimate): duration: while inside the radius during the channel, base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]
-  - confirmed · Unstoppable blocks (active)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
+- **teleport** · Quantum Entanglement (slot 2): ally, base, alt cast brings nearby allies along [text english.json#citadel_ability_void_sphere_desc]
 - **untargetable** · Quantum Entanglement (slot 2): self, base, teleporting [text english.json#citadel_ability_void_sphere_desc]
-- **healing** · Rejuvenating Aurora (slot 3): ally+self, 30 HP/s +0.4 x SP, 5s, base, T2 6s, nearby [text english.json#citadel_ability_nikuman_desc +3]
+- **healing** · Rejuvenating Aurora (slot 3): ally+self, 30 (+0.4/SP) HP/s, 5s, base, T2 6s, nearby [text english.json#citadel_ability_nikuman_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **healing** · Rejuvenating Aurora (slot 3): ally+self, 2.5% max HP/s, T3, nearby, per second [text english.json#citadel_ability_nikuman_t3_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **move speed** · Rejuvenating Aurora (slot 3): ally, 4 m/s, T1, aura during channel [text english.json#citadel_ability_nikuman_t1_desc +1]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

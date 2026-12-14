@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.515 bullet damage, +43 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Rend
 - What it does [text]: Swipe at enemies in a cone ahead of you, dealing Spirit Damage. If the enemy is in close range, deal bonus Melee Damage.
@@ -113,54 +113,60 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **silence** · Rend (slot 1): 2s, T3, close range [text english.json#drifter_blood_blast_t3_desc +1]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bleed** · Stalker's Mark (slot 2): 2% current HP/s +0.015 x SP, 5s, base, T2 8s, T3 3.5% current HP/s, first target [text english.json#drifter_shadow_mark_desc +4]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **bleed** · Stalker's Mark (slot 2): 2 (+0.015/SP) % current HP/s, 5s, base, T2 8s, T3 3.5% current HP/s, first target [text english.json#drifter_shadow_mark_desc +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **bullet resist shred** · Stalker's Mark (slot 2): 8%, 5s, T1, T2 8s [text english.json#drifter_shadow_mark_t1_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **healing reduction** · Stalker's Mark (slot 2): 40%, 8s, T3 [text english.json#drifter_shadow_mark_t3_desc +3]
-  - confirmed · Leech reduces (innate)
+  - confirmed · Leech reduces (innate) — enemy-applied only
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **reveal** · Eternal Night (ultimate): 3s, base, to Drifter [text english.json#drifter_darkness_desc +1]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **vision reduction** · Eternal Night (ultimate): 15 m, 6.5s, base, T3 9.25s, nearby enemy heroes; vision limited to this distance [text english.json#drifter_darkness_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **healing** · Bloodscent (slot 3): self, 24%, T2, missing health on isolated hero death [text english.json#ability_drifter_hunger_t2_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **move speed** · Bloodscent (slot 3): self, 3 m/s, T1, around an isolated enemy hero [text english.json#ability_drifter_hunger_t1_desc +1]
 - **outgoing damage amp** · Bloodscent (slot 3): self, 15%, base, T3 27%, isolated target per passive card [text english.json#ability_drifter_hunger_passive_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **weapon damage** · Bloodscent (slot 3): self, 3 weapon damage, base, permanent, per isolated hero death nearby [text english.json#ability_drifter_hunger_passive_desc +2]
+- **weapon damage** · Bloodscent (slot 3): self, 3% weapon damage, base, permanent, per isolated hero death nearby [text english.json#ability_drifter_hunger_passive_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel

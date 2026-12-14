@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.273 bullet damage, +48 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Pulse Grenade
 - What it does [text]: Throw a grenade that begins pulsing when it lands. Each pulse expands the radius and applies Spirit Damage, time slow, and stacking Damage Amp for Paradox against the victim.
@@ -57,7 +57,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ability 3: Kinetic Carbine
 - What it does [text]: Charge up a powerful shot of time energy, dealing Spirit Damage and applying a Time-Stop to enemies hit. The damage dealt increases with Weapon Damage. Move speed is increased while charging. While in the air and charging, [ads] to timeslow your movement.
-- Base damage [file]: Max Damage 5; Min Damage 5
+- Base damage [file]: Max Damage 5; Min Damage 5; Max Damage (weapon-scaled); Min Damage (weapon-scaled)
 - Numbers [file]: cooldown 28 s; range: none on the card
 - Spirit scaling [file]: Bonus Speed +0.13 x SP
 - Other card stats [file]: Max Time-Stop 0.4s; Bonus Speed 25%; Charge Hold Duration 3.5s; HeadShot Bonus 14%
@@ -90,6 +90,8 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Kinetic Carbine (cd 16 s): 0 counted
   - not counted: HeadShot Bonus 14%: damage as a percent of something else, not modelled
+  - not counted: Max Damage: scales with weapon damage, calculator does not model it
+  - not counted: Min Damage: scales with weapon damage, calculator does not model it
   - not counted: Max Damage: also scales with weapon_power, not applied
   - not counted: Min Damage: also scales with weapon_power, not applied
 - [4] Paradoxical Swap (cd 65 s): Swap Damage 169.4 (150 + 1.1 x SP) = **169**
@@ -119,37 +121,37 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Pulse Grenade (slot 1): 20%, 0.2s, base, time slow per pulse [text english.json#citadel_ability_chrono_pulse_grenade_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **silence** · Time Wall (slot 2): 2.3s, T2, touch wall [text english.json#citadel_ability_chrono_time_wall_t2_desc +1]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Time Wall (slot 2): 64%, duration: brief; not stated in files, base, touch wall [text english.json#citadel_ability_chrono_time_wall_desc +1]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **time stop** · Kinetic Carbine (slot 3): 0.4s, base, T1 0.8s, maximum on charged shot [text english.json#citadel_ability_chrono_kinetic_carbine_desc +2]
   - gets through (wiki) · Metal Skin does_not_block — spirit damage, not bullets
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -157,7 +159,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **swap** · Paradoxical Swap (ultimate): base, projectile hits hero [text english.json#citadel_ability_chrono_swap_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -165,7 +167,7 @@ On enemies:
 On self and allies:
 - **weapon damage** · Time Wall (slot 2): ally+self, 30%, base, T2 65%, friendly bullets through the wall [text english.json#citadel_ability_chrono_time_wall_desc +2]
 - **move speed** · Kinetic Carbine (slot 3): self, base, charging [text english.json#citadel_ability_chrono_kinetic_carbine_desc]
-- **barrier** · Paradoxical Swap (ultimate): self, 200 HP +1.5 x SP, 8s, T1 [text english.json#citadel_ability_chrono_swap_t1_desc +3]
+- **barrier** · Paradoxical Swap (ultimate): self, 200 (+1.5/SP) HP, 8s, T1 [text english.json#citadel_ability_chrono_swap_t1_desc +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel
@@ -182,6 +184,8 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Kinetic Carbine: HeadShot Bonus 14%: damage as a percent of something else, not modelled
+- Kinetic Carbine: Max Damage: scales with weapon damage, calculator does not model it
+- Kinetic Carbine: Min Damage: scales with weapon damage, calculator does not model it
 - Kinetic Carbine: Max Damage: also scales with weapon_power, not applied
 - Kinetic Carbine: Min Damage: also scales with weapon_power, not applied
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

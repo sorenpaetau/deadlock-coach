@@ -34,7 +34,7 @@ Spirit power also feeds the gun [file] (`SpiritScaling`): MaxMoveSpeed +0.0084 p
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Charged Shot
 - What it does [text]: Charge up a powerful shot that pierces through enemies. Hold [ability1] or [attack] to hold the shot.
@@ -67,10 +67,10 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ultimate: Guided Owl
 - What it does [text]: After 1.5s cast time, launch a spirit owl that you control and which explodes on impact, damaging and stunning enemies. Hold[moveforward]to accelerate the owl. Press[mantle]to release control.
-- Base damage [file]: Damage 230 (+0.93744 x SP); Spirit Power Per Kill 8
+- Base damage [file]: Damage 230 (+0.93744 x SP)
 - Numbers [file]: cooldown 125 s; range Explosion Radius 12 m; channel 20 s
 - Spirit scaling [file]: Damage +0.93744 x SP
-- Other card stats [file]: Stun Duration 0.75s
+- Other card stats [file]: Stun Duration 0.75s; Spirit Power Per Kill 8
 - T1: file: Damage 85 [file]
 - T2: file: AbilityCooldown -40 [file]
 - T3: After hit, kills enemies that are below 22% Health [text]; file: LowHealthEnemyThresholdPct 22 [file]
@@ -91,7 +91,6 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: boosts the hero's own gun (Weapon Multishot 5, Weapon Damage 3): not modelled by the calculator
 - [3] Spirit Snare (cd 14 s): Damage 25 (25 + 0 x SP) = **25**
 - [4] Guided Owl (cd 85 s): Damage 339.0 (315 + 0.93744 x SP) = **339**
-  - not counted: Spirit Power Per Kill 8: per hit/stack/metre, the count is not in the files
 - Gun: 55.2 sustained DPS x 10 s = **552**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -105,73 +104,73 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
 **Label: hybrid** (rotation share at mid between 40% and 60%; share 49%, 3 abilities with counted damage).
-Caution, not counted in full: Rain of Arrows, Guided Owl (reasons listed above). The rotation and gun totals are a floor.
+Caution, not counted in full: Rain of Arrows (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **spirit damage** · Charged Shot (slot 1): 80 damage +1 x SP, base, T2 134 damage, T3 134 damage, piercing shot [file ability-cards.json#hero_orion.1.Info1 +4]
-  - confirmed · Spellbreaker reduces (passive)
+- **spirit damage** · Charged Shot (slot 1): 80 (+1/SP) damage, base, T2 134 damage, T3 134 damage, piercing shot [file ability-cards.json#hero_orion.1.Info1 +4]
+  - confirmed · Spellbreaker reduces (passive) — next high spirit hit (threshold 175)
 - **slow** · Rain of Arrows (slot 2): 24%, 1.5s, T1, airborne weapon damage [text english.json#ability_power_jump_t1_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **bullet resist shred** · Spirit Snare (slot 3): 15%, 10s, T2 [text english.json#ability_immobilize_trap_t2_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **curse** · Spirit Snare (slot 3): 2.25s, base, T3 3.25s, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **disarm** · Spirit Snare (slot 3): 2.25s, base, T3 3.25s, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +2]
-  - confirmed · Unstoppable blocks (active)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **interrupt** · Spirit Snare (slot 3): base, trap triggers [text english.json#ability_immobilize_trap_desc]
   - no shop answer
 - **silence** · Spirit Snare (slot 3): 2.25s, base, T3 3.25s, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Spirit Snare (slot 3): 24%, duration: not stated in files; probably the curse duration, base, trap triggers [text english.json#ability_immobilize_trap_desc +1]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Guided Owl (ultimate): 0.75s, base, explosion [text english.json#ability_guided_arrow_desc +1]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **early detonation** · Charged Shot (slot 1): self, base, hit the trap to detonate it with increased radius [text english.json#ability_immobilize_trap_desc]
@@ -197,7 +196,6 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Rain of Arrows: boosts the hero's own gun (Weapon Multishot 5, Weapon Damage 3): not modelled by the calculator
-- Guided Owl: Spirit Power Per Kill 8: per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

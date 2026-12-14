@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.121 bullet damage, +55 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Exploding Uppercut
 - What it does [text]: Deal Melee Damage to nearby enemies and apply Knock Back. When they land, they deal Spirit Damage and apply Reduced Fire Rate to other nearby enemies. Exploding Uppercut can be used on allies.
@@ -110,57 +110,76 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **fire rate slow** · Exploding Uppercut (slot 1): 14% +-0.186 x SP, 5s, base, other enemies near landing [text english.json#citadel_ability_uppercut_desc +2]
+- **fire rate slow** · Exploding Uppercut (slot 1): 14 (+-0.186/SP) %, 5s, base, other enemies near landing [text english.json#citadel_ability_uppercut_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockback** · Exploding Uppercut (slot 1): 0.5s (not extended by duration items), base [text english.json#citadel_ability_uppercut_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **attached bomb** · Sticky Bomb (slot 2): 3.5s (not extended by duration items), base, explodes at the end for spirit damage around it [text english.json#citadel_ability_sticky_bomb_desc +2]
+  - confirmed (wiki) · Dispel Magic removes (active) — the bomb drops to the ground; whether it still explodes there is not stated
+  - by rule · Divine Barrier removes (active)
+  - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
+  - by rule · Counterspell blocks (passive)
+  - by rule · Unstoppable blocks (active)
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **movement silence** · Grapple Arm (slot 3): 0.5s (not extended by duration items), base [file ability-data.json#citadel_ability_hook.TargetModifier.RestrictionModifier +1]
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **pull** · Grapple Arm (slot 3): base, first character hit [text english.json#citadel_ability_hook_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Grapple Arm (slot 3): 72%, 0.5s (not extended by duration items), base [file ability-data.json#citadel_ability_hook.TargetModifier.RestrictionModifier +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Hyper Beam (ultimate): 20%, 0.5s (not extended by duration items), base, beam contact [text english.json#citadel_ability_bebop_laser_beam_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **cooldown reset** · Exploding Uppercut (slot 1): self, T3, on hero hit [text english.json#citadel_ability_uppercut_t3_desc]
 - **healing** · Exploding Uppercut (slot 1): self, 18%, T3, of missing health on hero hit [text english.json#citadel_ability_uppercut_t3_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **knockback** · Exploding Uppercut (slot 1): ally, 0.3s (not extended by duration items), base [text english.json#citadel_ability_uppercut_desc +1]
 - **move speed** · Sticky Bomb (slot 2): self, 5 m/s, 6s, T3, on cast [text english.json#citadel_ability_sticky_bomb_t3_desc +2]
 - **outgoing damage amp** · Grapple Arm (slot 3): self, 20%, 6s, T1, weapon damage against victim [text english.json#citadel_ability_hook_t1_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **pull** · Grapple Arm (slot 3): ally, base, first character hit [text english.json#citadel_ability_hook_desc]
 - **healing** · Hyper Beam (ultimate): self, 65%, T3, of beam damage to heroes [text english.json#citadel_ability_bebop_laser_beam_t3_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Hyper Beam (slot ult): channel 11 s; Channelled

@@ -16,7 +16,8 @@
       "scope": "debuff duration",
       "at_tier": 3,
       "magnitude": 20,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "text",
@@ -57,7 +58,9 @@
       "at_tier": 0,
       "magnitude": 25,
       "unit": "%",
+      "field": "StatusResistancePercent",
       "duration_s": 10,
+      "duration_field": "AbilityDuration",
       "duration_scales": true,
       "tiers": [
         {
@@ -105,7 +108,9 @@
       "at_tier": 3,
       "magnitude": 25,
       "unit": "%",
+      "field": "StatusResistancePercent",
       "duration_s": 6,
+      "duration_field": "MovementSpeedBonusDuration",
       "condition": "on cast"
     },
     "except": [],
@@ -320,7 +325,8 @@
       "scope": "debuff duration",
       "at_tier": 3,
       "magnitude": 50,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "text",
@@ -394,7 +400,9 @@
       "at_tier": 3,
       "magnitude": 30,
       "unit": "%",
+      "field": "StatusResistancePercent",
       "duration_s": 7,
+      "duration_field": "AbilityDuration",
       "duration_scales": true
     },
     "except": [],
@@ -517,7 +525,8 @@
       },
       {
         "o": "ability:bebop_sticky_bomb",
-        "note": "the bomb drops to the ground",
+        "effect": "effect:attached_bomb",
+        "note": "the bomb drops to the ground; whether it still explodes there is not stated",
         "tag": "wiki",
         "src": "deadlock.wiki/Dispel_Magic#Hero abilities removed by Dispel Magic"
       },
@@ -1089,7 +1098,8 @@
       },
       {
         "o": "item:knockdown",
-        "note": "only the debuff before the stun",
+        "effect": "effect:delayed_stun",
+        "note": "only the countdown before the stun",
         "tag": "wiki",
         "src": "deadlock.wiki/Dispel_Magic#Items that are removed by Dispel Magic"
       },
@@ -1255,7 +1265,8 @@
       "scope": "damage and effects of the parried ability or item",
       "part": "passive",
       "condition": "enemy ability or item caught by next parry (includes its damage)",
-      "duration_s": 0.8
+      "duration_s": 0.8,
+      "duration_field": "SpellParryDuration"
     },
     "except": [],
     "tag": "text",
@@ -1284,7 +1295,8 @@
       ],
       "part": "active",
       "condition": "cannot activate while stunned or asleep",
-      "duration_s": 5.5
+      "duration_s": 5.5,
+      "duration_field": "AbilityDuration"
     },
     "except": [],
     "tag": "text",
@@ -1326,7 +1338,8 @@
       "part": "passive",
       "condition": "duration only",
       "magnitude": 25,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "text",
@@ -1381,7 +1394,8 @@
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 25,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "file",
@@ -1422,7 +1436,8 @@
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 25,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "file",
@@ -1463,7 +1478,8 @@
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 22,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "file",
@@ -1504,7 +1520,8 @@
       "part": "innate",
       "condition": "innate debuff resistance",
       "magnitude": 8,
-      "unit": "%"
+      "unit": "%",
+      "field": "InnateStatusResistancePercent"
     },
     "except": [],
     "tag": "file",
@@ -1545,7 +1562,8 @@
       "part": "active",
       "condition": "while toggled, costs 50 HP/s",
       "magnitude": 35,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "text",
@@ -1586,8 +1604,10 @@
       "part": "passive",
       "condition": "below 50% HP, also reduces existing debuffs",
       "duration_s": 10,
+      "duration_field": "AbilityDuration",
       "magnitude": 40,
-      "unit": "%"
+      "unit": "%",
+      "field": "FervorStatusResistancePercent"
     },
     "except": [],
     "tag": "text",
@@ -1629,8 +1649,10 @@
       "part": "active",
       "condition": "also reduces existing debuffs",
       "duration_s": 10,
+      "duration_field": "AbilityDuration",
       "magnitude": 20,
-      "unit": "%"
+      "unit": "%",
+      "field": "StatusResistancePercent"
     },
     "except": [],
     "tag": "text",

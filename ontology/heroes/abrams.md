@@ -27,13 +27,13 @@ Growth per boon (level-up) [file]: +0.105 bullet damage, +51 health, +1.1 spirit
 | point | souls | boons | bullet | burst DPS | sustained DPS | max health | spirit power |
 |---|---|---|---|---|---|---|---|
 | level 1 | 0 | 0 | 3.78 | 54.0 | 32.1 | 760 | 0 |
-| start | 3,200 | 7 | 4.51 | 64.5 | 38.3 | 1,117 | 7.7 |
-| mid | 10,100 | 16 | 5.46 | 78.0 | 46.3 | 1,576 | 17.6 |
-| late | 32,100 | 30 | 6.93 | 99.0 | 58.8 | 2,290 | 33 |
+| start | 3,200 | 7 | 4.51 | 64.5 | 38.3 | 1,317 | 7.7 |
+| mid | 10,100 | 16 | 5.46 | 78.0 | 46.3 | 1,776 | 17.6 |
+| late | 32,100 | 30 | 6.93 | 99.0 | 58.8 | 2,490 | 33 |
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Siphon Life
 - What it does [text]: Drain health from nearby enemies, dealing Spirit DPS and Healing for a portion of the damage dealt.
@@ -110,36 +110,49 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **periodic damage** · Siphon Life (slot 1): 22 spirit DPS +0.6 x SP, 4s, base, T2 6s, T3 44 spirit DPS, nearby enemies [text english.json#citadel_ability_bull_heal_desc +4]
+- **periodic damage** · Siphon Life (slot 1): 22 (+0.6/SP) spirit DPS, 4s, base, T2 6s, T3 44 spirit DPS, nearby enemies [text english.json#citadel_ability_bull_heal_desc +4]
+  - confirmed (wiki) · Dispel Magic removes (active) — one damage tick
 - **pull** · Shoulder Charge (slot 2): duration: while carried by the charge, base, during charge [text english.json#citadel_ability_bull_charge_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Shoulder Charge (slot 2): 32%, 3s, T1 [text english.json#citadel_ability_bull_charge_t1_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Shoulder Charge (slot 2): 0.3s, base, T2 1.1s, drive hero into wall [text english.json#citadel_ability_bull_charge_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Seismic Impact (ultimate): 1.6s, base, T2 2.4s, landing [text english.json#citadel_ability_bull_leap_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **healing** · Siphon Life (slot 1): self, 70%, 4s, base, T2 6s, of damage to heroes [text english.json#citadel_ability_bull_heal_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **weapon damage** · Shoulder Charge (slot 2): self, 1.5 weapon damage, 6s, T3, on hero collide [text english.json#citadel_ability_bull_charge_t3_desc +2]
 - **healing** · Infernal Resilience (slot 3): self, 13%, 20s (not extended by duration items), base, T3 22%, regenerate a portion of incoming damage [text english.json#citadel_ability_passive_beefy_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **max health** · Infernal Resilience (slot 3): self, 200 HP, T1 [file ability-cards.json#hero_atlas.3.Upgrades.0 +1]
 - **melee lifesteal** · Infernal Resilience (slot 3): self, 18%, T2 [file ability-cards.json#hero_atlas.3.Upgrades.1 +1]
 - **unstoppable** · Seismic Impact (ultimate): self, 5s, T3, on cast [text english.json#citadel_ability_bull_leap_t3_desc +1]

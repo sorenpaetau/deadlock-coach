@@ -34,11 +34,11 @@ Spirit power also feeds the gun [file] (`SpiritScaling`): TechResist +0.12178 pe
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Consecrating Grenade
 - What it does [text]: Fire a grenade that bounces before exploding, dealing Weapon Damage and setting enemies on fire. Burning targets deal Pure Damage to enemies in the area and suffer from reduced healing.
-- Base damage [file]: Damage (weapon-scaled)
+- Base damage [file]: Damage (weapon-scaled); Damage Per Second (weapon-scaled)
 - Numbers [file]: cooldown 25 s; range Radius 4.5 m, Burn Radius 4.5 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage 35; Incoming Healing -30%; Damage Per Second 10; Burn Duration 3.5s
@@ -68,7 +68,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ultimate: Ira Domini
 - What it does [text]: Load your crossbow with 3 stakes, dealing massively increased Weapon Damage. The final stake is blessed, dealing bonus Pure Damage and executing low-health enemies.
-- Base damage [file]: Bonus Damage 95 [While Blessed]; Damage (weapon-scaled)
+- Base damage [file]: Bonus Damage 95 [While Blessed]; Damage (weapon-scaled); Bonus Damage (weapon-scaled)
 - Numbers [file]: cooldown 160 s; range: none on the card; duration 15 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage 120; Execute Threshold 8%
@@ -89,12 +89,14 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Consecrating Grenade (cd 20 s): 0 counted
   - not counted: Damage: scales with weapon damage, calculator does not model it
+  - not counted: Damage Per Second: scales with weapon damage, calculator does not model it
 - [2] Gutshot (cd 10 s): 0 counted
   - not counted: Damage: scales with weapon damage, calculator does not model it
   - not counted: Bonus Damage: scales with weapon damage, calculator does not model it
 - [3] Hex-Lined Snap Trap (cd 17 s): Damage 118.7 (80 + 2.2 x SP) = **119**
 - [4] Ira Domini (cd 145 s): 0 counted
   - not counted: Damage: scales with weapon damage, calculator does not model it
+  - not counted: Bonus Damage: scales with weapon damage, calculator does not model it
   - not counted: Bonus Damage: also scales with weapon_damage, not applied
 - Gun: 58.4 sustained DPS x 10 s = **584**
 
@@ -117,44 +119,45 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **healing reduction** · Consecrating Grenade (slot 1): 30%, 3.5s, base, T2 4.5s, T3 50%, burning target [text english.json#ability_priest_flashbang_desc +4]
-  - confirmed · Leech reduces (innate)
+  - confirmed · Leech reduces (innate) — enemy-applied only
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Consecrating Grenade (slot 1): 10 pure DPS, base, enemies near burning target [text english.json#ability_priest_flashbang_desc +1]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Consecrating Grenade (slot 1): 10 pure DPS, duration: per second while exposed, base, enemies near burning target [text english.json#ability_priest_flashbang_desc +1]
+  - no shop answer
 - **knockback** · Gutshot (slot 2): base [text english.json#ability_priest_knockback_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **stun** · Gutshot (slot 2): 0.6s, base, T2 1s, enemy near wall [text english.json#ability_priest_knockback_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **damage amp** · Hex-Lined Snap Trap (slot 3): 30%, duration: while the target is revealed, T3, revealed target, Venator only [text english.json#ability_priest_beartrap_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **reveal** · Hex-Lined Snap Trap (slot 3): 6s, base, trap springs [text english.json#ability_priest_beartrap_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **root** · Hex-Lined Snap Trap (slot 3): 1.25s, base, T2 2.25s, first enemy after arming [text english.json#ability_priest_beartrap_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **move speed** · Ira Domini (ultimate): self, 1.2 m/s, T1, while active [text english.json#ability_priest_weaponswap_t1_desc +1]
@@ -176,9 +179,11 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Consecrating Grenade: Damage: scales with weapon damage, calculator does not model it
+- Consecrating Grenade: Damage Per Second: scales with weapon damage, calculator does not model it
 - Gutshot: Damage: scales with weapon damage, calculator does not model it
 - Gutshot: Bonus Damage: scales with weapon damage, calculator does not model it
 - Ira Domini: Damage: scales with weapon damage, calculator does not model it
+- Ira Domini: Bonus Damage: scales with weapon damage, calculator does not model it
 - Ira Domini: Bonus Damage: also scales with weapon_damage, not applied
 - Ira Domini: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.39308 bullet damage, +34 health, +1.1 spir
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Leech Therapy
 - What it does [text]: Throw a jar of leeches that attach to enemies, dealing Spirit DPS and eating away at the duration of enemy buffs.
@@ -82,11 +82,11 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
 | start | 3,200 | 7 | 1,1,1,1 | 7.7 | 322 | 558 | 63% | 122 | 28% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 386 | 803 | 68% | 136 | 26% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 485 | 899 | 65% | 200 | 29% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 386 | 799 | 67% | 132 | 25% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 485 | 895 | 65% | 196 | 29% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
-- [1] Leech Therapy (cd 20 s): Spirit Power Per Leech 4 (4 + 0 x SP) + Damage Per Second 26.3/s x 5 s (Duration header 5 s) = **136**
+- [1] Leech Therapy (cd 20 s): Damage Per Second 26.3/s x 5 s (Duration header 5 s) = **132**
 - [2] Wretched Vapors (cd 25 s): 0 counted
   - not counted: no damage number on the card
 - [3] Healing Needles (no cooldown): 0 counted
@@ -104,68 +104,87 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: spirit** (rotation share at mid >= 60%; share 68%, 2 abilities with counted damage).
+**Label: spirit** (rotation share at mid >= 60%; share 67%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **damage over time** · Leech Therapy (slot 1): 23 spirit DPS +0.19 x SP, 5s, base, T3 23 spirit DPS, leeches attached [text english.json#ability_nurse_leech_therapy_desc +3]
+- **damage over time** · Leech Therapy (slot 1): 23 (+0.19/SP) spirit DPS, 5s, base, T3 23 spirit DPS, leeches attached [text english.json#ability_nurse_leech_therapy_desc +3]
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **fear** · Lurking Terrors (ultimate): 2.2s, base, maximum terror, longer with more leeches [text english.json#ability_nurse_fear_desc +1]
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **fire rate slow** · Lurking Terrors (ultimate): 30%, duration: not stated in files, base, T2 50% [file ability-cards.json#hero_nurse.4.Info1 +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **movement silence** · Lurking Terrors (ultimate): duration: while looking at Harrow during the channel, base, looking at Harrow [text english.json#ability_nurse_fear_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Lurking Terrors (ultimate): 60 spirit DPS +0.3 x SP, base, T2 90 spirit DPS, T3 90 spirit DPS, in front, half damage facing away unless feared [text english.json#ability_nurse_fear_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Lurking Terrors (ultimate): 60 (+0.3/SP) spirit DPS, duration: per second while exposed, base, T2 90 spirit DPS, T3 90 spirit DPS, in front, half damage facing away unless feared [text english.json#ability_nurse_fear_desc +3]
+  - no shop answer
 - **slow** · Lurking Terrors (ultimate): 30%, duration: not stated in files, base, T2 50% [file ability-cards.json#hero_nurse.4.Info1 +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stamina lock** · Lurking Terrors (ultimate): duration: while looking at Harrow during the channel, base, looking at Harrow [text english.json#ability_nurse_fear_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **fire rate** · Leech Therapy (slot 1): self, 5%, base, permanent per leech picked up [text english.json#ability_nurse_leech_therapy_leech_desc +2]
 - **healing** · Leech Therapy (slot 1): self, 100%, base, of drained health on pickup [text english.json#ability_nurse_leech_therapy_leech_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **healing** · Leech Therapy (slot 1): self, 0.6 HP/s, base, permanent regen per leech picked up [text english.json#ability_nurse_leech_therapy_leech_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **spirit power** · Leech Therapy (slot 1): self, 4 Spirit, T2, per leech stack [text english.json#ability_nurse_leech_therapy_t2_desc +1]
 - **action slow** · Wretched Vapors (slot 2): ally/self, 20%, 4s (not extended by duration items), base, specter crash after the rush, all actions slower [text english.json#ability_nurse_adrenaline_rush_desc +2]
-- **action speed** · Wretched Vapors (slot 2): ally/self, 25% +0.06 x SP, 4s, base, T2 5s, T3 45%, specter rush, all actions faster [text english.json#ability_nurse_adrenaline_rush_desc +4]
+- **action speed** · Wretched Vapors (slot 2): ally/self, 25 (+0.06/SP) %, 4s, base, T2 5s, T3 45%, specter rush, all actions faster [text english.json#ability_nurse_adrenaline_rush_desc +4]
 - **damage deferral** · Wretched Vapors (slot 2): ally/self, 100%, 4s, base, T2 5s, rush, healing clears specters first, remaining damage amplified on crash [text english.json#ability_nurse_adrenaline_rush_desc +3]
 - **incoming healing amp** · Wretched Vapors (slot 2): ally, T2, confirms the T2 incoming healing bonus [wiki Healing#Incoming Healing]
 - **incoming healing amp** · Wretched Vapors (slot 2): ally/self, 20%, T2 [text english.json#ability_nurse_adrenaline_rush_t2_desc +1]
-- **healing** · Healing Needles (slot 3): ally, 22 HP +0.24 x SP, base, T2 38 HP, T3 38 HP, per syringe hit [text english.json#ability_nurse_healing_needles_desc +3]
+- **healing** · Healing Needles (slot 3): ally, 22 (+0.24/SP) HP, base, T2 38 HP, T3 38 HP, per syringe hit [text english.json#ability_nurse_healing_needles_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **damage resist** · Lurking Terrors (ultimate): self, 50%, T3, while channeling [text english.json#ability_nurse_fear_t3_desc +1]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

@@ -217,8 +217,10 @@ class InteractionTests(unittest.TestCase):
     def test_interface(self):
         for name in ("Haze", "Warden", "Bebop", "Drifter", "Rem", "Rat King", "Celeste", "Seven"):
             compact = query.hero_card(name, compact=True)
-            # 1200 before the ability summaries; each of the four adds at most build.SUMMARY_CAP + 3.
-            self.assertLessEqual(len(compact), 1200 + 4 * (build.SUMMARY_CAP + 3), name)
+            # 1200 before the ability summaries; each of the four adds at most build.SUMMARY_CAP + 3; and 400
+            # for the trigger or limit each effect line now keeps (2026-12-13, after the Codex audit: the wall
+            # for Shoulder Charge's stun, Infernus-only for Napalm). Rem 1964, Nurse Harrow 2220 at the time.
+            self.assertLessEqual(len(compact), 1200 + 4 * (build.SUMMARY_CAP + 3) + 400, name)
             self.assertNotRegex(compact, r"\[(?:file|text|inferred|wiki) ")
             self.assertNotIn("ability:", compact)
         self.assertNotIn("[file", query.item_card("Dispel Magic", compact=True))
@@ -442,7 +444,50 @@ class InteractionTests(unittest.TestCase):
         card = query.hero_card("Seven", compact=True)
         self.assertIn("cd 42s, T1 22s", card)
         self.assertIn("stun → enemy 0.9s [T3 2s]", card)
-        self.assertIn("95 (+0.6/SP) DPS", card)
+        self.assertIn("95 (+0.6/SP) spirit DPS", card)  # unit says spirit since 2026-12-13 (card type tech_damage)
+
+    # After the Codex audit (2026-12-13): the structured numbers and the calculator read the same card fields
+    # and must give the same value for every ability, tier 0-3, at 0 / 22 / 80 Spirit Power, no items. Checks
+    # damage rows (by card field), item-marked durations, and cooldowns. Upgrade operations (add, multiply, x0
+    # on a coefficient) are the main thing this guards.
+    @unittest.skipUnless(build.DATA.is_dir(), "local game dump required for the calculator")
+    def test_numbers_agree_with_calculator(self):
+        import importlib.util
+        path = build.HERE.parents[1] / "calc" / "deadlock_calc.py"
+        spec = importlib.util.spec_from_file_location("deadlock_calc_for_test", path)
+        calc = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(calc)
+        D = calc.Data(str(build.DATA))
+        mods = {c: [] for c in calc.CHANNELS_LIST}
+        mods["imbue"] = {}
+        compared, wrong = 0, []
+        for aid, e in query.entities.items():
+            if e["type"] != "ability":
+                continue
+            hkey, slot = e["src"].split("#")[1].split(".")[:2]
+            for tier in range(4):
+                for sp in (0, 22, 80):
+                    c = calc.ability_numbers(D, hkey, slot, tier, sp, 0, mods, 10, 1.0, 0.0, set())
+                    if not c:
+                        continue
+                    ours = query.ability_numbers(aid, spirit=sp, tier=tier)
+                    pairs = []
+                    damage = {r["key"]: r["value"] for r in c["damage"]}
+                    pairs += [(row["field"], row["magnitude"]["value"], damage[row["field"]])
+                              for row in ours["effects"] if row.get("field") in damage
+                              and row.get("magnitude", {}).get("value") is not None]
+                    durations = {r["key"]: r["value"] for r in c["durations"]}
+                    pairs += [(p["field"], p["value"], durations[p["field"]]) for p in ours["properties"]
+                              if p["field"] in durations and p["value"] is not None]
+                    if c["cooldown"]:
+                        cd = next((p["value"] for p in ours["properties"] if p["field"] == "AbilityCooldown"), None)
+                        pairs.append(("AbilityCooldown", cd, c["cooldown"]))
+                    for field, a, b in pairs:
+                        compared += 1
+                        if a is None or abs(abs(a) - abs(b)) > 0.01 * max(1.0, abs(b)):
+                            wrong.append((aid, tier, sp, field, a, round(b, 3)))
+        self.assertGreater(compared, 3000)
+        self.assertEqual(wrong, [])
 
     # Fix 8: an alternative output folder, and determinism.
     def test_build_out_is_deterministic(self):

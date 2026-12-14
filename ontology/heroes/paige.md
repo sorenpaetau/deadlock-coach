@@ -34,7 +34,7 @@ Spirit power also feeds the gun [file] (`SpiritScaling`): HeavyMeleeDamage +0.45
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Bookwyrm
 - What it does [text]: Conjure a dragon that appears at the target location before flying forward, dealing Spirit Damage and leaving a burning path in its trail.
@@ -112,45 +112,52 @@ Caution, not counted in full: Plot Armor (reasons listed above). The rotation an
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **periodic damage** · Bookwyrm (slot 1): 30 DPS +0.3 x SP, base, T3 60 DPS, in burning trail [text english.json#ability_bookworm_dragonfire_desc +2]
+- **periodic damage** · Bookwyrm (slot 1): 30 (+0.3/SP) spirit DPS, duration: per second while exposed, base, T3 60 spirit DPS, in burning trail [text english.json#ability_bookworm_dragonfire_desc +2]
+  - no shop answer
 - **root** · Captivating Read (slot 3): 1s, base, T2 2s, delayed detonation [text english.json#ability_bookworm_aoemagic_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Captivating Read (slot 3): 36%, 0.5s, base [text english.json#ability_bookworm_aoemagic_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **spirit resist shred** · Captivating Read (slot 3): 18%, 6s, T3, on hit [text english.json#ability_bookworm_aoemagic_t3_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Rallying Charge (ultimate): 1s, base, T3 1.5s [file ability-cards.json#hero_bookworm.4.Info1 +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **barrier** · Plot Armor (slot 2): ally, 125 HP +1.5 x SP, 5s, base, T2 225 HP 7s, T3 225 HP [text english.json#ability_bookworm_knightbarrier_desc +4]
-- **fire rate** · Plot Armor (slot 2): ally, 14% +0.16 x SP, T1, while barrier holds [text english.json#ability_bookworm_knightbarrier_t1_desc +2]
-- **outgoing damage amp** · Plot Armor (slot 2): ally, 25% +0.3 x SP, base, weapon damage while barrier holds [text english.json#ability_bookworm_knightbarrier_desc +1]
+- **barrier** · Plot Armor (slot 2): ally, 125 (+1.5/SP) HP, 5s, base, T2 225 HP 7s, T3 225 HP [text english.json#ability_bookworm_knightbarrier_desc +4]
+- **fire rate** · Plot Armor (slot 2): ally, 14 (+0.16/SP) %, T1, while barrier holds [text english.json#ability_bookworm_knightbarrier_t1_desc +2]
+- **outgoing damage amp** · Plot Armor (slot 2): ally, 25 (+0.3/SP) %, base, weapon damage while barrier holds [text english.json#ability_bookworm_knightbarrier_desc +1]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **healing** · Rallying Charge (ultimate): ally, 125 HP +1.6 x SP, base, T1 275 HP, increases with distance traveled [text english.json#ability_bookworm_knightcharge_desc +2]
+- **healing** · Rallying Charge (ultimate): ally, 125 (+1.6/SP) HP, base, T1 275 HP, increases with distance traveled [text english.json#ability_bookworm_knightcharge_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Plot Armor (slot 2): channel — s; CannotCancel

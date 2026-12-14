@@ -35,7 +35,7 @@ Quirks [file]: headshot crit reduction 20% (`CritDamageReceivedPercent`): headsh
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Go For The Throat
 - What it does [text]: Deal Melee Damage to all enemies in front of you, receiving a Heal for a portion of the damage dealt. The damage is increased the lower health they have.
@@ -120,38 +120,50 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage over time** · Mauling Leap (slot 2): 15 spirit DPS +0.15 x SP, 6s, base, T1 25 spirit DPS [text english.json#ability_werewolf_maulingleap_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **damage over time** · Mauling Leap (slot 2): 15 (+0.15/SP) spirit DPS, 6s, base, T1 25 spirit DPS [text english.json#ability_werewolf_maulingleap_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **disarm** · Tail Whack (slot 3): 2s, base, T3 3.5s [text english.json#ability_werewolf_cripplingslash_desc +2]
-  - confirmed · Unstoppable blocks (active)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Tail Whack (slot 3): 24%, 2s, base, T2 56%, T3 3.5s [text english.json#ability_werewolf_cripplingslash_desc +4]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **healing** · Go For The Throat (slot 1): self, 40%, base, T2 65%, of damage dealt [text english.json#ability_werewolf_frenzy_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **bullet resist** · Lycan Curse (ultimate): self, 15%, T1, in wolf form [text english.json#ability_werewolf_transformation_t1_desc +1]
-- **fire rate** · Lycan Curse (ultimate): self, 60% +0.45 x SP, base, maximum, stacking on enemy heroes in wolf form [text english.json#ability_werewolf_transformation_desc +1]
+- **fire rate** · Lycan Curse (ultimate): self, 60 (+0.45/SP) %, base, maximum, stacking on enemy heroes in wolf form [text english.json#ability_werewolf_transformation_desc +1]
 - **healing** · Lycan Curse (ultimate): self, 30%, base, of missing health on transform [file ability-cards.json#hero_werewolf_transformed.4.Info1 +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **max health** · Lycan Curse (ultimate): self, 125 HP, base, T2 325 HP, in wolf form [text english.json#ability_werewolf_transformation_desc +2]
 - **move speed** · Lycan Curse (ultimate): self, 1.5 m/s, base, T2 5.5 m/s, in wolf form [file ability-cards.json#hero_werewolf_transformed.4.Info1 +2]
 - **spirit resist** · Lycan Curse (ultimate): self, 15%, T1, in wolf form [text english.json#ability_werewolf_transformation_t1_desc +1]

@@ -34,7 +34,7 @@ Spirit power also feeds the gun [file] (`SpiritScaling`): BaseHealthRegen +0.08 
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Pain Battery
 - What it does [text]: Taking any damage passively charges up your Pain Battery. Once full, activating the ability fires multiple shocking bolts, dealing Spirit Damage once per target.
@@ -57,7 +57,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ability 3: Aura of Suffering
 - What it does [text]: Unleash pain, dealing Spirit DPS to both enemies and yourself. The damage continues to increase the longer the ability is channeled, up to a maximum amount.
-- Base damage [file]: Minimum DPS 13/s (+0.15 x SP); Max DPS 58/s (+0.72 x SP)
+- Base damage [file]: Minimum DPS 13/s (+0.15 x SP); Max DPS 58/s (+0.72 x SP); Damage 0.0 (+1.1 x SP)
 - Numbers [file]: cooldown 2 s; range Radius 8 m; duration 8 s
 - Spirit scaling [file]: Minimum DPS +0.15 x SP; Max DPS +0.72 x SP
 - Other card stats [file]: Self Damage 70%
@@ -81,16 +81,16 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 531 | 836 | 61% | 621 | 54% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 622 | 1,251 | 67% | 1,016 | 62% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 763 | 1,415 | 65% | 1,149 | 60% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 531 | 845 | 61% | 629 | 54% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 622 | 1,270 | 67% | 1,035 | 62% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 763 | 1,451 | 66% | 1,185 | 61% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Pain Battery (cd 2 s): Damage 178.2 (150 + 1.6 x SP) = **178**
 - [2] Jumpstart (cd 22 s): 0 counted
   - not counted: Current Health 15%: damage as a percent of something else, not modelled
   - not counted: no damage number on the card
-- [3] Aura of Suffering (cd 2 s): Max DPS 104.7/s x 8 s (Duration header 8 s) = **837**
+- [3] Aura of Suffering (cd 2 s): Damage 19.4 (0.0 + 1.1 x SP) + Max DPS 104.7/s x 8 s (Duration header 8 s) = **857**
 - [4] Shocking Reanimation (cd 240 s): Damage 235.2 (200 + 2 x SP) = **235**
   - not counted: Damage per Bullet 7.1: per hit/stack/metre, the count is not in the files
 - Gun: 62.2 sustained DPS x 10 s = **622**
@@ -99,9 +99,9 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +93.6 (+11.2%) | +53.1 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +93.6 (+7.5%) | +62.2 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +99.6 (+7.0%) | +76.3 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +104.6 (+12.4%) | +53.1 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +104.6 (+8.2%) | +62.2 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +110.6 (+7.6%) | +76.3 (+10.0%) | +0.0 (+0.0%) |
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
@@ -114,64 +114,77 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **slow** · Pain Battery (slot 1): 32%, 2s, T1, on hit [text english.json#ability_frank_shocktarget2_t1_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **damage amp** · Aura of Suffering (slot 3): 16%, duration: while in the aura, T3, in aura [text english.json#ability_frank_painaura_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active) — one damage tick and the T1 debuffs
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **dash reduction** · Aura of Suffering (slot 3): 22%, duration: while in the aura, T1, in aura [text english.json#ability_frank_painaura_t1_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active) — one damage tick and the T1 debuffs
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Aura of Suffering (slot 3): 58 spirit DPS +0.72 x SP, base, T2 92 spirit DPS, maximum while channeling [text english.json#ability_frank_painaura_desc +2]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **periodic damage** · Aura of Suffering (slot 3): 58 (+0.72/SP) spirit DPS, duration: while in the aura during the channel, base, T2 92 spirit DPS, ramps up to this maximum while channeling [text english.json#ability_frank_painaura_desc +2]
+  - no shop answer
 - **slow** · Aura of Suffering (slot 3): 20%, duration: while in the aura, T1, in aura [text english.json#ability_frank_painaura_t1_desc +1]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active) — one damage tick and the T1 debuffs
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Shocking Reanimation (ultimate): 120%, 3s, base, diminishing, after lethal damage [text english.json#ability_frank_revive_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stun** · Shocking Reanimation (ultimate): 1.5s, base, T3 3s, nearby upon reanimation [text english.json#ability_frank_revive_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — activate before it lands
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **healing** · Pain Battery (slot 1): self, 15%, T3, missing health on hero hit [text english.json#ability_frank_shocktarget2_t3_desc +2]
-- **healing** · Jumpstart (slot 2): self, 100 HP total +1.2 x SP, 4.5s, base, T2 170 HP total, T3 170 HP total, decaying regen after self damage [text english.json#ability_frank_selfzap_desc +4]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
+- **healing** · Jumpstart (slot 2): self, 100 (+1.2/SP) HP total, 4.5s, base, T2 170 HP total, T3 170 HP total, decaying regen after self damage [text english.json#ability_frank_selfzap_desc +4]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **move speed** · Jumpstart (slot 2): self, 3 m/s, 4.5s, base, T1 6 m/s, decaying [text english.json#ability_frank_selfzap_desc +3]
-- **periodic damage** · Aura of Suffering (slot 3): self, 70% of the aura DPS, base, self damage during channel [text english.json#ability_frank_painaura_desc +1]
-- **bullet on hit** · Shocking Reanimation (ultimate): self, 6 spirit damage +0.06 x SP, T1, while on cooldown [text english.json#ability_frank_revive_t1_desc +2]
+- **periodic damage** · Aura of Suffering (slot 3): self, 70% of the aura DPS, duration: per second while exposed, base, self damage during channel [text english.json#ability_frank_painaura_desc +1]
+- **bullet on hit** · Shocking Reanimation (ultimate): self, 6 (+0.06/SP) spirit damage, T1, while on cooldown [text english.json#ability_frank_revive_t1_desc +2]
 - **fire rate** · Shocking Reanimation (ultimate): self, 15%, T1, on cooldown [text english.json#ability_frank_revive_t1_desc +1]
 - **invulnerability** · Shocking Reanimation (ultimate): self, base, reviving [file ability-data.json#ability_frank_revive.RevivingModifier]
 
@@ -185,7 +198,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 - cooldown reduction (ultimate): ultimate cooldown 240 s, 2nd longest of 45
 - gun range: full damage to 20 m, 6th of 45 (rule: top third)
-- spirit power: +10 SP adds 93.6 to the mid rotation (+7.5%; rule: >= 5%)
+- spirit power: +10 SP adds 104.6 to the mid rotation (+8.2%; rule: >= 5%)
 - ability duration: Aura of Suffering lasts 8 s (rule: duration >= 6 s)
 - charges: Jumpstart has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
 - staying uninterrupted: Shocking Reanimation channels 3 s (rule: channel >= 2 s)

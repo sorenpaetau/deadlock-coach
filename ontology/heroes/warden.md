@@ -34,7 +34,7 @@ Spirit power also feeds the gun [file] (`SpiritScaling`): RoundsPerSecond +0.008
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Alchemical Flask
 - What it does [text]: Throw a flask that damages and reduces the weapon damage and move speed of enemies it hits.
@@ -117,18 +117,18 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Alchemical Flask (slot 1): 16%, 3s, base [text english.json#ability_warden_crowd_control_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stamina loss** · Alchemical Flask (slot 1): 1 stamina, T1 [text english.json#ability_warden_crowd_control_t1_desc +1]
 - **weapon damage reduction** · Alchemical Flask (slot 1): 30%, 7s, base, T2 55% [text english.json#ability_warden_crowd_control_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -136,31 +136,37 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **root** · Binding Word (slot 3): 1.75s, base, T2 2.5s, target fails to escape [text english.json#ability_warden_lock_down_desc +3]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **silence** · Binding Word (slot 3): duration: until the target escapes or is rooted, T3, until escape or immobilization [text english.json#ability_warden_lock_down_t3_desc]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **barrier** · Willpower (slot 2): self, 125 HP +0.8 x SP, 5s, base, T1 175 HP, T2 7s, T3 175 HP [text english.json#ability_warden_high_alert_desc +5]
+- **barrier** · Willpower (slot 2): self, 125 (+0.8/SP) HP, 5s, base, T1 175 HP, T2 7s, T3 175 HP [text english.json#ability_warden_high_alert_desc +5]
 - **move speed** · Willpower (slot 2): self, 20%, 5s, base, T1 40%, T2 7s [text english.json#ability_warden_high_alert_desc +4]
 - **outgoing damage amp** · Binding Word (slot 3): self, 20%, 5s, T1, Warden's bullets against trapped heroes only [text english.json#ability_warden_lock_down_t1_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **bullet resist** · Last Stand (ultimate): self, 50%, base, T3 80%, channeling [text english.json#ability_warden_riot_protocol_desc +2]
 - **healing** · Last Stand (ultimate): self, 70%, 6s, base, T2 90%, T3 10s, of pulse damage to heroes [text english.json#ability_warden_riot_protocol_desc +4]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **spirit resist** · Last Stand (ultimate): self, 50%, base, T3 80%, channeling [text english.json#ability_warden_riot_protocol_desc +2]
 - **unstoppable** · Last Stand (ultimate): self, T3, channeling [text english.json#ability_warden_riot_protocol_t3_desc]
 

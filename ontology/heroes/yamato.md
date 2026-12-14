@@ -34,7 +34,7 @@ Spirit power also feeds the gun [file] (`SpiritScaling`): ClipSize +0.15 per SP,
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Power Slash
 - What it does [text]: Channel to increase damage over 1.4 seconds, then release a fully-charged sword strike. Press[ability1]or[attack]to trigger the strike early, dealing partial damage.
@@ -83,12 +83,13 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
 | start | 3,200 | 7 | 1,1,1,1 | 7.7 | 547 | 218 | 28% | 218 | 28% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 696 | 276 | 28% | 276 | 28% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 921 | 499 | 35% | 499 | 35% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 696 | 241 | 26% | 241 | 26% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 921 | 464 | 34% | 464 | 34% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Power Slash (cd 8 s): Full Charge Damage 179.5 (145 + 1.96 x SP) = **179**
-- [2] Flying Slash (cd 18 s): Bonus Spirit 35 (35 + 0 x SP) = **35**
+- [2] Flying Slash (cd 18 s): 0 counted
+  - not counted: no damage number on the card
 - [3] Crimson Slash (cd 16 s): Damage 61.5 (55 + 0.37 x SP) = **62**
 - [4] Shadow Transformation (cd 130 s): 0 counted
   - not counted: no damage number on the card
@@ -99,12 +100,12 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
 | start | +23.5 (+4.3%) | +23.3 (+10.7%) | +54.7 (+10.0%) | +0.0 (+0.0%) |
-| mid | +12.4 (+1.8%) | +23.3 (+8.4%) | +69.6 (+10.0%) | +0.0 (+0.0%) |
-| late | +13.2 (+1.4%) | +34.6 (+6.9%) | +92.1 (+10.0%) | +0.0 (+0.0%) |
+| mid | +12.4 (+1.8%) | +23.3 (+9.7%) | +69.6 (+10.0%) | +0.0 (+0.0%) |
+| late | +13.2 (+1.4%) | +34.6 (+7.5%) | +92.1 (+10.0%) | +0.0 (+0.0%) |
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 28%, 3 abilities with counted damage).
+**Label: gun** (rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -112,43 +113,61 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **slow** · Power Slash (slot 1): 32%, 3s, T1 [text english.json#citadel_ability_power_slash_t1_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Flying Slash (slot 2): 40%, 2.5s, base, on arrival [text english.json#citadel_ability_flying_strike_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **fire rate slow** · Crimson Slash (slot 3): 30%, 4s, base [text english.json#citadel_ability_healing_slash_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **bullet resist** · Power Slash (slot 1): self, 60%, base [file ability-cards.json#hero_yamato.1.Info1 +1]
 - **spirit power** · Flying Slash (slot 2): self, 35 Spirit, 6s, T2 [text english.json#citadel_ability_flying_strike_t2_desc +2]
-- **healing** · Crimson Slash (slot 3): self, 55 HP +1.03587 x SP, base, T3 55 HP, hit hero [text english.json#citadel_ability_healing_slash_desc +2]
-- **healing** · Crimson Slash (slot 3): self, 6%, T2, of max health on hero hit [text english.json#citadel_ability_healing_slash_t2_desc +1]
+- **healing** · Crimson Slash (slot 3): self, 55 (+1.03587/SP) HP, base, T3 55 HP, hit hero [text english.json#citadel_ability_healing_slash_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
+- **healing** · Crimson Slash (slot 3): self, 6% max HP, T2, on hero hit [text english.json#citadel_ability_healing_slash_t2_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **melee damage bonus** · Crimson Slash (slot 3): self, 30%, 4s, T1, on hit [text english.json#citadel_ability_healing_slash_t1_desc +3]
 - **bullet resist** · Shadow Transformation (ultimate): self, 30%, 5s, base, T3 60% 8s [text english.json#citadel_ability_infinity_slash_desc +3]
 - **healing** · Shadow Transformation (ultimate): self, 15% max HP, base, hero kill [text english.json#citadel_ability_infinity_slash_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **invulnerability** · Shadow Transformation (ultimate): self, base, initial transformation only [text english.json#citadel_ability_infinity_slash_desc]
 - **move speed** · Shadow Transformation (ultimate): self, 4 m/s, T2 [text english.json#citadel_ability_infinity_slash_t2_desc +1]
 - **spirit resist** · Shadow Transformation (ultimate): self, 30%, 5s, base, T3 60% 8s [text english.json#citadel_ability_infinity_slash_desc +3]
@@ -165,9 +184,9 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - on-hit / build-up effects: 11.9 hits per second (rule: >= 8)
 - per-shot damage (headshots): 27.6 damage per shot (rule: >= 15)
 - close range: 5 pellet(s) per shot, full damage only to 20 m (rule: pellets > 1 or falloff starts <= 15 m)
-- spirit power: +10 SP adds 23.3 to the mid rotation (+8.4%; rule: >= 5%)
+- spirit power: +10 SP adds 23.3 to the mid rotation (+9.7%; rule: >= 5%)
 - spirit power (gun): +10 SP adds 12.4 to 10 s of gun fire at mid (SpiritScaling in hero-data)
-- weapon damage: gun is 72% of the mid damage profile; +10% weapon damage adds 69.6 per 10 s (rule: gun share >= 50%)
+- weapon damage: gun is 74% of the mid damage profile; +10% weapon damage adds 69.6 per 10 s (rule: gun share >= 50%)
 - charges: Flying Slash has 1 charge(s), +charges at T3 (rule: >= 2 charges or an upgrade adds charges)
 
 ## 6. Not known from the files

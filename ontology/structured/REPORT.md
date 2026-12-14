@@ -1,12 +1,12 @@
 # Interaction audit · build 6913
 
-484 entities (ability × 180, effect × 103, hero × 45, item × 156), 1972 relations and 28 general rules.
+486 entities (ability × 180, effect × 105, hero × 45, item × 156), 1976 relations and 28 general rules.
 
 [Interaction questions](#interaction-questions) · [Review decisions](README.md#review-decisions) · [Six reference cards](#six-reference-cards)
 
 | Relation | file | text | inferred | wiki | Total |
 |---|---:|---:|---:|---:|---:|
-| applies | 85 | 670 | 6 | 10 | 771 |
+| applies | 85 | 674 | 6 | 10 | 775 |
 | blocks | 0 | 17 | 1 | 2 | 20 |
 | does_not_block | 0 | 0 | 0 | 5 | 5 |
 | has_ability | 180 | 0 | 0 | 0 | 180 |
@@ -18,7 +18,7 @@
 | stacks_with | 0 | 0 | 0 | 1 | 1 |
 | triggered_by | 0 | 0 | 0 | 2 | 2 |
 | upgrades_into | 63 | 0 | 0 | 0 | 63 |
-| Total | 1240 | 701 | 7 | 24 | 1972 |
+| Total | 1240 | 705 | 7 | 24 | 1976 |
 
 Rules carry 133 wiki confirmations and 33 wiki exceptions (`wiki_facts.json`); they are not counted as relations.
 
@@ -51,7 +51,7 @@ Run these with `python ontology/structured/query.py` followed by the lookup belo
 | Pass | Does Echo Shard's non-ultimate rule include Binding Word? | `interaction "Echo Shard" "Binding Word"` | conditional reset, Warden 3 / Binding Word |
 | Pass | Can Echo Shard reset Last Stand? | `interaction "Echo Shard" "Last Stand"` | excluded ultimate, Warden ult / Last Stand |
 | Pass | Does the no-cleanse flag matter for Indomitable? | `interaction Indomitable Singularity` | excluded by no-cleanse flag |
-| Pass | Do the files establish a cleanse for Storm Cloud's damage ticks? | `what_answers "periodic damage" --source "Storm Cloud"` | periodic damage on enemy, Interaction unknown |
+| Review | Do the files establish a cleanse for Storm Cloud's damage ticks? | `what_answers "periodic damage" --source "Storm Cloud"` | missing 'Interaction unknown', unexpected 'Dispel Magic' |
 | Pass | Which part of Metal Skin answers Bullet Dance? | `interaction "Metal Skin" "Bullet Dance"` | innate reduces bullet damage on self 12%, active blocks bullet damage on self for 5s |
 | Pass | Does the evidence establish Metal Skin versus Tankbuster? | `interaction "Metal Skin" Tankbuster` | Unknown interaction |
 | Pass | Are Capacitor's two triggers and timers separate? | `item Capacitor` | built from Tesla Bullets, cooldown 40s, passive cooldown 0.2s, active applies slow, passive applies chain lightning |
@@ -148,7 +148,7 @@ Celeste 1 / Light Eater · cast delay 0.3s, range 10m, cooldown 20s, duration 8s
   T2 upgrade: -10s Cooldown and +3m Cast Range (AbilityCastRange +3, AbilityCooldown -10) [file ability-cards.json#hero_unicorn.1.Upgrades.1 +1]
   T3 upgrade: +22 Damage and Increased Spirit Scaling (Damage +22) [file ability-cards.json#hero_unicorn.1.Upgrades.2 +1]
   confirmed (wiki): Dispel Magic removes this [wiki Dispel_Magic#Hero abilities removed by Dispel Magic]
-  blocks (wiki): Plated Armor — its on-hit prevention stops the bonus spirit damage [wiki Celeste#Abilities]
+  blocks (wiki): Plated Armor — its on-hit prevention stops the bonus spirit damage [wiki Celeste#Abilities +1]
 Celeste 2 / Dazzling Trick · cooldown 38s [file ability-cards.json#hero_unicorn.2]
   CombatBarrier (base 100) scales with spirit x 0.8 [file ability-cards.json#hero_unicorn.2.Info1]
   applies barrier on self 100 HP (+0.8/SP) for 4s (extended by duration items) [T2 170HP (+1.56/SP)] [text english.json#ability_unicorn_prismaticguard_desc +3]

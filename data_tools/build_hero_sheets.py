@@ -420,9 +420,11 @@ def effect_line(r, slot):
         bits.append(r["target"])
     unit = r["unit"] or ""
     if r["magnitude"] is not None:
-        bits.append(f"{r['magnitude']:g}" + ("" if unit.startswith("%") or not unit else " ") + unit
-                    + "".join(f" +{s['coefficient']:g} x SP" for s in r.get("scaling", [])
-                              if s["stat"] == "spirit" and s.get("of") == "magnitude"))
+        # The Spirit coefficient sits on the number it scales, as on the cards: "95 (+0.6/SP) spirit DPS".
+        sp = "".join(f" (+{s['coefficient']:g}/SP)" for s in r.get("scaling", [])
+                     if s["stat"] == "spirit" and s.get("of") == "magnitude")
+        bits.append(f"{r['magnitude']:g}" + sp + ("" if unit.startswith("%") and not sp or not unit else " ")
+                    + unit)
     if r["duration"] is not None:
         bits.append(f"{r['duration']:g}s" + (" (not extended by duration items)"
                                              if r.get("duration_scales") is False else ""))
@@ -731,7 +733,7 @@ def main(argv=None):
 
         # ---- 2. abilities
         o += ["## 2. Abilities", "",
-              "Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of "
+              "Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of "
               "Spirit Power.", ""]
         for s in "1234":
             if cards.get(s):

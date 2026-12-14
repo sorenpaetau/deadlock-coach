@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.133 bullet damage, +55 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Bashdown
 - What it does [text]: Slam your bat into the ground, Pulling enemies down and dealing Melee Damage. The slam creates a shockwave that deals Spirit Damage and applies Knock Up.
@@ -66,7 +66,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ultimate: Chain Gang
 - What it does [text]: Chain nearby enemies to you. Chained enemies cannot use movement abilities and receive a heavy Slow when they pull on the chain. After a delay, yank everyone towards Billy and deal Spirit Damage. The chain breaks if you lose line of sight for a short while.
-- Base damage [file]: Damage 120 (+0.7 x SP)
+- Base damage [file]: Damage 120 (+0.7 x SP); Damage Per Second 45/s (+0.9 x SP)
 - Numbers [file]: cooldown 175 s; range Cast Range 12 m; duration 2.8 s
 - Spirit scaling [file]: Damage +0.7 x SP
 - Other card stats [file]: Duration 2.8s; Velocity Slow 35%
@@ -80,29 +80,29 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 | point | souls | boons | tiers | spirit power | gun 10 s | ability rotation | rotation share | rotation without ultimate | share without ultimate |
 |---|---|---|---|---|---|---|---|---|---|
-| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 412 | 223 | 35% | 98 | 19% |
-| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 478 | 260 | 35% | 128 | 21% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 580 | 317 | 35% | 174 | 23% |
+| start | 3,200 | 7 | 1,1,1,1 | 7.7 | 412 | 369 | 47% | 98 | 19% |
+| mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 478 | 430 | 47% | 128 | 21% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 580 | 526 | 48% | 174 | 23% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Bashdown (cd 25 s): Damage 54.4 (35 + 1.1 x SP) = **54**
 - [2] Rising Ram (cd 32 s): Damage 73.4 (40 + 1.9 x SP) = **73**
 - [3] Blasted (cd 25 s): 0 counted
   - not counted: no damage number on the card
-- [4] Chain Gang (cd 135 s): Damage 132.3 (120 + 0.7 x SP) = **132**
+- [4] Chain Gang (cd 135 s): Damage 132.3 (120 + 0.7 x SP) + Damage Per Second 60.8/s x 2.8 s (Duration header 2.8 s) = **303**
 - Gun: 47.8 sustained DPS x 10 s = **478**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
 
 | point | +10 SP: gun 10 s | +10 SP: rotation | +10% weapon: gun 10 s | +10% weapon: rotation |
 |---|---|---|---|---|
-| start | +0.0 (+0.0%) | +37 (+16.6%) | +41.2 (+10.0%) | +0.0 (+0.0%) |
-| mid | +0.0 (+0.0%) | +37 (+14.2%) | +47.8 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +37 (+11.7%) | +58.0 (+10.0%) | +0.0 (+0.0%) |
+| start | +0.0 (+0.0%) | +62.2 (+16.9%) | +41.2 (+10.0%) | +0.0 (+0.0%) |
+| mid | +0.0 (+0.0%) | +62.2 (+14.4%) | +47.8 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +62.2 (+11.8%) | +58.0 (+10.0%) | +0.0 (+0.0%) |
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 35%, 3 abilities with counted damage).
+**Label: hybrid** (rotation share at mid between 40% and 60%; share 47%, 3 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -124,26 +124,26 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **movement silence** · Chain Gang (ultimate): duration: while chained, until the yank, base, tether intact [text english.json#ability_punkgoat_tether_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **pull** · Chain Gang (ultimate): 0.8s (not extended by duration items), base, delayed, broken by losing line of sight [text english.json#ability_punkgoat_tether_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Chain Gang (ultimate): 35%, duration: while chained, until the yank, base, maximum when straining chain [text english.json#ability_punkgoat_tether_desc +1]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **max health** · Rising Ram (slot 2): self, 15%, 20s, T3 [file ability-cards.json#hero_punkgoat.2.Upgrades.2 +2]
@@ -164,8 +164,8 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - on-hit / build-up effects: 11.8 hits per second (rule: >= 8)
 - close range: 1 pellet(s) per shot, full damage only to 14 m (rule: pellets > 1 or falloff starts <= 15 m)
 - range (ability): Bashdown cast range is 4 m (rule: damaging ability with cast range <= 12 m)
-- spirit power: +10 SP adds 37 to the mid rotation (+14.2%; rule: >= 5%)
-- weapon damage: gun is 65% of the mid damage profile; +10% weapon damage adds 47.8 per 10 s (rule: gun share >= 50%)
+- spirit power: +10 SP adds 62.2 to the mid rotation (+14.4%; rule: >= 5%)
+- weapon damage: gun is 53% of the mid damage profile; +10% weapon damage adds 47.8 per 10 s (rule: gun share >= 50%)
 - ability duration: Blasted lasts 8 s (rule: duration >= 6 s)
 - charges: Bashdown has 1 charge(s), +charges at T2 (rule: >= 2 charges or an upgrade adds charges)
 - high base health: 775 HP, 10th of 45 (rule: top third)

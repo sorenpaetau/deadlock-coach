@@ -116,7 +116,29 @@ Timing (2026-12-13, rules in [timers.md](../mechanics/timers.md)):
   `build.blank_notes` fills the class-wide ones ("instant" for events and displacements, "none: on or off"
   for crowd control and reveal, "distance not recorded" for displacements).
 - `scales_with` rows carry `tiers: [{tier, base, coefficient}]` when an upgrade changes the field or its
-  coefficient (coefficient deltas add, [inferred], see timers.md).
+  coefficient. Upgrades follow the files' own operation ([upgrade_ops.py](upgrade_ops.py)): a plain number
+  adds; `"Multiply": true` on the value or on its `Scale` multiplies that part only (Baba's Brew T3 x1.3333
+  on both, Lash Ground Strike T3 x2.2 on the value and +coefficient, the x0 coefficient on Viscous Puddle
+  Punch, Drifter Rend and Billy Bashdown T3). `upgrades[].changes[]` carry `op: "multiply"` and
+  `scale.op` when the file says so. `test_numbers_agree_with_calculator` checks every ability against
+  calc/deadlock_calc.py at tiers 0-3 and 0 / 22 / 80 Spirit Power.
+
+After the Codex audit (2026-12-13, log `logs/2026-12-13_structured_after_codex.md`):
+- Timing rows: a marker whose `Scale.Value` is 0 is not in `scales` but in `scales_off` (Card Trick cooldown,
+  Lil Helpers cast range, Naptime channel): items do not change it. `unit` is the game's printed postfix
+  (`english.json <Field>_postfix`). A header timer only an upgrade adds has base 0 and `src` ending `.Upgrades`.
+- `applies` rows carry `field` / `duration_field` (the card or item-data key), and may carry `removal_note`
+  (an aura, zone or permanent stack that a purge is not shown to clear: removal rules do not answer it by rule).
+  The build stops if a field the game prints with "%" is stored with a unit without "%" (`check_units`).
+- Wiki rows may carry `effect` (scope a confirmation to one effect of the source: Knockdown's countdown, Sticky
+  Bomb's attached bomb) or `branch` (take chance and condition from the holder's own file row: Plated Armor
+  50% "stops the bullet's on-hit effects").
+- Answers: a remove the holder cannot press at that moment is dropped (its own "cannot activate while", or a
+  source that item-locks in the same cast); a block gets the note "activate before it lands". Melee damage is
+  answered by bullet resist, damage over time by spirit or bullet resist from the source's unit (inferred).
+  `interaction()` also prints `applies`, `no effect`, `unknown` and `activation blocked` lines; the six labels
+  callers read are unchanged.
+- On Windows, pipe printed cards with `python -X utf8` (or PYTHONIOENCODING=utf-8): the lines use arrows.
 - Hero entities carry `debuff_resist_pct` when hero-data has one.
 
 Ability entities also carry `upgrades`: one entry per tier with the changed card fields (`field`, `label`, `delta`, optional `scale` and `unit`), the tooltip text, and `src`.

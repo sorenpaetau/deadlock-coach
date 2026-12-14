@@ -36,7 +36,7 @@ Quirks [file]: base bullet resist -4%, spirit resist 8%
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Threadsap
 - What it does [text]: Weave a scraggly thread that follows your crosshair before bursting along its path, dealing Spirit Damage and stealing enemy Spirit, increased in effectiveness for Baba. While holding stolen Spirit, Baba deals Bonus Spirit Damage with every bullet.
@@ -86,7 +86,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 |---|---|---|---|---|---|---|---|---|---|
 | start | 3,200 | 7 | 1,1,1,1 | 7.7 | 255 | 807 | 76% | 145 | 36% |
 | mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 337 | 833 | 71% | 155 | 32% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 463 | 919 | 66% | 216 | 32% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 463 | 879 | 65% | 176 | 28% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Threadsap (cd 14 s): Damage 50 (50 + 0 x SP) = **50**
@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 |---|---|---|---|---|
 | start | +0.0 (+0.0%) | +26.3 (+3.3%) | +25.5 (+10.0%) | +0.0 (+0.0%) |
 | mid | +0.0 (+0.0%) | +26.3 (+3.2%) | +33.7 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +39.6 (+4.3%) | +46.3 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +26.7 (+3.0%) | +46.3 (+10.0%) | +0.0 (+0.0%) |
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
@@ -124,7 +124,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockback** · Granny Long Legs (slot 2): 0.45s (not extended by duration items), base, light melee [text english.json#ability_baba_bench_run_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -132,60 +132,60 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Granny Long Legs (slot 2): 50%, 2s, base, heavy melee [text english.json#ability_baba_bench_run_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage over time** · Baba's Brew (slot 3): 12 spirit DPS +0.13 x SP, 8s, base, T3 13.3333 spirit DPS, burn brew [text english.json#ability_baba_hexing_brew_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **damage over time** · Baba's Brew (slot 3): 12 (+0.13/SP) spirit DPS, 8s, base, T3 15.9996 spirit DPS, burn brew [text english.json#ability_baba_hexing_brew_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **silence** · Baba's Brew (slot 3): 2.75s, base, T3 4.0833s, silence brew [text english.json#ability_baba_hexing_brew_desc +2]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **silence** · Baba's Brew (slot 3): 2.75s, base, T3 3.6666s, silence brew [text english.json#ability_baba_hexing_brew_desc +2]
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit resist shred** · Baba's Brew (slot 3): 15%, 8s, base, T3 13.6667%, burn brew [text english.json#ability_baba_hexing_brew_desc +3]
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit resist shred** · Baba's Brew (slot 3): 15%, 8s, base, T3 19.9995%, burn brew [text english.json#ability_baba_hexing_brew_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **hex** · Feed The Birds (ultimate): 2.75s, base, T3 3.25s, maximum at end of channel, scales with bread count [text english.json#ability_baba_ultimate_2_desc +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **slow** · Feed The Birds (ultimate): 32%, duration: builds during the channel, base, T1 64%, maximum while stacking bread [text english.json#ability_baba_ultimate_2_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **melee lifesteal** · Granny Long Legs (slot 2): self, 50%, T3 [text english.json#ability_baba_bench_run_t3_desc +1]
 - **melee resist** · Granny Long Legs (slot 2): self, 25%, 10s, base, T3 40% [text english.json#ability_baba_bench_run_desc +3]
 - **move speed** · Granny Long Legs (slot 2): self, 5 m/s, 10s, base, T1 7.5 m/s [text english.json#ability_baba_bench_run_desc +3]
-- **barrier** · Baba's Brew (slot 3): ally, 90 HP +0.7 x SP, 8s, base, T3 91.3333 HP, barrier brew [inferred english.json#ability_baba_hexing_brew_desc +3]
+- **barrier** · Baba's Brew (slot 3): ally, 90 (+0.7/SP) HP, 8s, base, T3 119.997 HP, barrier brew [inferred english.json#ability_baba_hexing_brew_desc +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Baba's Brew (slot 3): channel 1.0 s; Channelled, CannotCancel, CooldownOnChannelEnd, HoldsAtMaxChannel

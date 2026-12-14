@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.289 bullet damage, +29 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Rake
 - What it does [text]: Active: Slash with your umbrella, dealing Spirit Damage, increasing with their missing health. Receive a Heal for every target killed. Passive: Holding [ads] causes you to briefly float. Rake executes non-heroes below 60 health.
@@ -114,26 +114,32 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **slow** · Love Bites (slot 3): 24%, 3s, T1, bite procs [text english.json#ability_vampirebat_lovebites_t1_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **silence** · Nox Nostra (ultimate): 1.25s, base, bat hit [text english.json#ability_vampirebat_batswarm_desc +1]
-  - confirmed · Unstoppable blocks (active)
-  - confirmed · Indomitable removes (passive)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
+  - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **healing** · Rake (slot 1): self, 25 HP +0.3 x SP, base, T2 55 HP, T3 55 HP, per kill [text english.json#ability_vampirebat_steallife_desc +3]
+- **healing** · Rake (slot 1): self, 25 (+0.3/SP) HP, base, T2 55 HP, T3 55 HP, per kill [text english.json#ability_vampirebat_steallife_desc +3]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **fire rate** · Sanguine Retreat (slot 2): self, 25%, 8s, T1, cast [text english.json#ability_vampirebat_batblink_t1_desc +2]
 - **untargetable** · Sanguine Retreat (slot 2): self, 0.65s (not extended by duration items), base, during flight [text english.json#ability_vampirebat_batblink_desc +1]
 - **fire rate** · Love Bites (slot 3): self, 25%, 5s, T3, bite procs [text english.json#ability_vampirebat_lovebites_t3_desc +2]

@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.866 bullet damage, +47 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Disengaging Sigil
 - What it does [text]: Draw a sigil sphere in front of you and then leap backwards as it explodes, damaging and slowing enemies caught in it.
@@ -67,7 +67,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` = added p
 
 ### Ultimate: Itani Lo Sahn
 - What it does [text]: Charge up and perform a long range slash. Struck enemies cannot take action or heal and are stuck in slow motion. When this effect expires, they suffer devastating damage, dealing bonus damage against half-health enemies.
-- Base damage [file]: Delayed Damage 200 (+2.6 x SP)
+- Base damage [file]: Delayed Damage 200 (+2.6 x SP); Impact Damage 70 (+0.77 x SP)
 - Numbers [file]: cooldown 145 s; range Time Window 27 m; channel held (9999 = until released or ended)
 - Spirit scaling [file]: Delayed Damage +2.6 x SP
 - Other card stats [file]: Bonus Damage 60%; Time Slow Damage Reduction 70%; Low Health Threshold 50%; Debuff Duration 1.8s
@@ -83,7 +83,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 |---|---|---|---|---|---|---|---|---|---|
 | start | 3,200 | 7 | 1,1,1,1 | 7.7 | 463 | 504 | 52% | 283 | 38% |
 | mid | 10,100 | 16 | 2,2,2,2 | 17.6 | 605 | 672 | 53% | 427 | 41% |
-| late | 32,100 | 30 | 3,3,3,2 | 33 | 827 | 882 | 52% | 596 | 42% |
+| late | 32,100 | 30 | 3,3,3,2 | 33 | 827 | 852 | 51% | 566 | 41% |
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Disengaging Sigil (cd 11 s): Damage 107.9 (85 + 1.3 x SP) = **108**
@@ -92,6 +92,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: Base Hold Damage 34.7: a second hit row; only the largest hit is counted (can't tell if both land)
   - not counted: Max Hold Damage 55.8: a second hit row; only the largest hit is counted (can't tell if both land)
 - [4] Itani Lo Sahn (cd 110 s): Delayed Damage 245.8 (200 + 2.6 x SP) = **246**
+  - not counted: Impact Damage 83.6: a second hit row; only the largest hit is counted (can't tell if both land)
 - Gun: 60.5 sustained DPS x 10 s = **605**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -100,12 +101,12 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 |---|---|---|---|---|
 | start | +0.0 (+0.0%) | +69.5 (+13.8%) | +46.3 (+10.0%) | +0.0 (+0.0%) |
 | mid | +0.0 (+0.0%) | +69.5 (+10.3%) | +60.5 (+10.0%) | +0.0 (+0.0%) |
-| late | +0.0 (+0.0%) | +81 (+9.2%) | +82.7 (+10.0%) | +0.0 (+0.0%) |
+| late | +0.0 (+0.0%) | +71.8 (+8.4%) | +82.7 (+10.0%) | +0.0 (+0.0%) |
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
 **Label: hybrid** (rotation share at mid between 40% and 60%; share 53%, 4 abilities with counted damage).
-Caution, not counted in full: Flawless Advance (reasons listed above). The rotation and gun totals are a floor.
+Caution, not counted in full: Flawless Advance, Itani Lo Sahn (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
 
@@ -113,65 +114,71 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **slow** · Disengaging Sigil (slot 1): 24%, 4s, base [text english.json#ability_fencer_throwblade_desc +2]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **knockback** · Riposte (slot 2): base, counterattack hits [text english.json#ability_fencer_riposte_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
 - **slow** · Riposte (slot 2): 50%, 2s, base, T2 3.25s, counterattack hits [text english.json#ability_fencer_riposte_desc +3]
-  - inferred · Unstoppable blocks (active)
-  - confirmed · Magic Carpet blocks (active)
-  - confirmed · Enduring Speed reduces (passive)
+  - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
+  - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
+  - confirmed · Enduring Speed reduces (passive) — enemy movement penalties
   - confirmed · Juggernaut reduces (innate)
   - confirmed · Fleetfoot reduces (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **stamina lock** · Riposte (slot 2): duration: not stated in files, base, counterattack hits [text english.json#ability_fencer_riposte_desc]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **curse** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **damage resist** · Itani Lo Sahn (ultimate): 70%, 1.8s (not extended by duration items), base, struck enemies take less damage while in slow motion [text english.json#ability_fencer_ultimate_desc +2]
 - **disarm** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
-  - confirmed · Unstoppable blocks (active)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **movement silence** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **silence** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
-  - confirmed · Unstoppable blocks (active)
+  - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - by rule · Counterspell blocks (passive)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **time stop** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, cannot act during slow motion [text english.json#ability_fencer_ultimate_desc +2]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
 - **fire rate** · Disengaging Sigil (slot 1): self, 25%, 8s, T1 [text english.json#ability_fencer_throwblade_t1_desc +2]
 - **invulnerability** · Riposte (slot 2): self, base, after successful deflection [text english.json#ability_fencer_riposte_desc]
 - **lifesteal** · Riposte (slot 2): self, 75%, 13s, T3, against Riposte target [text english.json#ability_fencer_riposte_t3_desc +2]
 - **bullet resist** · Flawless Advance (slot 3): self, 60%, T2, during lunge [text english.json#ability_fencer_lunge_t2_desc +1]
-- **healing** · Flawless Advance (slot 3): self, 35 HP +1.3 x SP, T1, perfect hit on hero [text english.json#ability_fencer_lunge_t1_desc +2]
+- **healing** · Flawless Advance (slot 3): self, 35 (+1.3/SP) HP, T1, perfect hit on hero [text english.json#ability_fencer_lunge_t1_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **invulnerability** · Itani Lo Sahn (ultimate): self, base, during slow motion [text english.json#ability_fencer_ultimate_desc]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
@@ -192,6 +199,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 - Flawless Advance: Base Hold Damage 34.7: a second hit row; only the largest hit is counted (can't tell if both land)
 - Flawless Advance: Max Hold Damage 55.8: a second hit row; only the largest hit is counted (can't tell if both land)
+- Itani Lo Sahn: Impact Damage 83.6: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

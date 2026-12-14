@@ -33,7 +33,7 @@ Growth per boon (level-up) [file]: +0.045 bullet damage, +39 health, +1.1 spirit
 
 ## 2. Abilities
 
-Numbers are base values before Spirit Power, upgrades or items. `x SP` = added per point of Spirit Power.
+Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP` = added per point of Spirit Power.
 
 ### Ability 1: Gloom Bombs
 - What it does [text]: Throw a cluster of bombs that detonate after a delay, dealing Spirit Damage. Enemies hit by multiple bombs take 65% damage.
@@ -117,15 +117,33 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
+  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 
 On self and allies:
-- **healing** · Leaping Slash (slot 2): self, 40 HP +1.4 x SP, base, T1 65 HP, hit at least one hero [text english.json#ability_nano_dash_desc +2]
+- **healing** · Leaping Slash (slot 2): self, 40 (+1.4/SP) HP, base, T1 65 HP, hit at least one hero [text english.json#ability_nano_dash_desc +2]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **healing** · Ava (slot 3): self, 15 HP/s, T2, while possessing Ava [text english.json#ability_nano_catform_t2_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **move speed** · Ava (slot 3): self, 65%, 15s, base, T1 30s, T2 105%, maximum, reset by enemy hero damage [text english.json#ability_nano_catform_desc +4]
 - **outgoing damage amp** · Ava (slot 3): self, 18%, 8s, T3, maximum, duration is linger time [text english.json#ability_nano_catform_t3_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **healing** · Return to Shadows (ultimate): self, 450 HP, T3, on completion [text english.json#ability_nano_shadow_pulse_t3_desc +1]
+  - inferred · Crippling Headshot applies (passive) — headshot
+  - inferred · Decay applies (active) — on target
+  - inferred · Healbane applies (passive) — spirit damage
+  - inferred · Inhibitor applies (passive) — bullet buildup
+  - inferred · Spirit Burn applies (passive) — 500 spirit damage in 5s, per enemy
+  - inferred · Toxic Bullets applies (passive) — bullet buildup, while bleeding
 - **move speed** · Return to Shadows (ultimate): self, 20%, base, T2 40%, in shadows [text english.json#ability_nano_shadow_pulse_desc +2]
 - **untargetable** · Return to Shadows (ultimate): self, base, in shadows [text english.json#ability_nano_shadow_pulse_desc]
 

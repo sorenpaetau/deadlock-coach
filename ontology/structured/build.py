@@ -6,9 +6,9 @@ from pathlib import Path
 import re
 
 if __package__:
-    from . import ability_effects, item_effects, audit
+    from . import ability_effects, item_effects, audit, upgrade_ops
 else:
-    import ability_effects, item_effects, audit
+    import ability_effects, item_effects, audit, upgrade_ops
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "data/deadlock-data/data"
@@ -49,7 +49,7 @@ KINDS = {
         bullet_resist_shred spirit_resist_shred melee_resist_shred damage_amp
         damage_reduction spirit_damage_reduction weapon_damage_reduction
         spirit_power_reduction dash_reduction reveal shooting_penalty fixation_stacks
-        max_health_steal static_charge vision_reduction accuracy_reduction action_slow""",
+        max_health_steal static_charge delayed_stun attached_bomb vision_reduction accuracy_reduction action_slow""",
     "buff": """barrier lifesteal bullet_lifesteal spirit_lifesteal melee_lifesteal
         move_speed fire_rate bullet_resist spirit_resist invulnerability death_immunity
         weapon_damage spirit_power healing_amp melee_damage_bonus unstoppable
@@ -167,13 +167,8 @@ def upgrade_rows(card, loc, src):
             if field == "DescKey":
                 continue
             change = {"field": field, "label": names.get(field) or loc.get(field + "_label") or field}
-            if isinstance(value, dict):
-                change["delta"] = value.get("Value")
-                scale = value.get("Scale")
-                if isinstance(scale, dict) and scale.get("Value"):
-                    change["scale"] = {"type": scale["Type"], "coefficient": scale["Value"]}
-            else:
-                change["delta"] = value
+            # `op` "multiply" when the entry multiplies instead of adding; the scale keeps its own op (x0 too).
+            change.update(upgrade_ops.describe(value))
             unit = loc.get(field + "_postfix")
             if unit:
                 change["unit"] = unit.strip()
@@ -186,7 +181,7 @@ def upgrade_rows(card, loc, src):
     return rows
 
 
-def timing_rows(card, data, src):
+def timing_rows(card, data, src, loc=None):
     """Every time, charge, range or radius property the card shows, with the modifier scales ability-data
     gives it and its value at each upgrade tier that changes it (deltas add to the base).
 
@@ -194,6 +189,7 @@ def timing_rows(card, data, src):
     ability-duration modifiers; an empty list means the files give it no such marker."""
     ups = card.get("Upgrades") or []
     seen, rows = set(), []
+    loc = loc or {}
 
     def number(val):
         val = val.get("Value") if isinstance(val, dict) else val
@@ -204,14 +200,25 @@ def timing_rows(card, data, src):
     fields = [(k, h, "Headers") for k, h in (card.get("Headers") or {}).items()]
     for part, sec in sections(card):
         fields += [(p["Key"], p, part) for p in properties(sec)]
+    # A header timer that only an upgrade adds (Vyper's Slither T3 "AbilityCooldown": 8 with its barrier on
+    # slide): base 0, value from the tier on.
+    have = {f for f, _, _ in fields}
+    for up in ups:
+        for field in up:
+            if field in HEADERS and field not in have:
+                have.add(field)
+                fields.append((field, {"Name": field.replace("Ability", ""), "Value": 0}, "Upgrades"))
     for field, prop, part in fields:
         if field in seen or prop.get("Hidden"):
             continue
         raw = data.get(field, prop)
         scales = raw.get("Scale") if isinstance(raw, dict) else None
         scales = scales if isinstance(scales, list) else [scales] if scales else []
-        types = sorted({s.get("Type") for s in scales} & set(TIMER_SCALES))
-        if not types and prop.get("Type") not in TIME_TYPES and field not in HEADERS:
+        # A marker whose Scale.Value is 0 is switched off: Card Trick's cooldown, Lil Helpers' cast range and
+        # Naptime's channel carry the type with value 0 and do not respond to the item stat [file].
+        types = sorted({s.get("Type") for s in scales if s.get("Value")} & set(TIMER_SCALES))
+        off = sorted({s.get("Type") for s in scales if not s.get("Value")} & set(TIMER_SCALES))
+        if not types and not off and prop.get("Type") not in TIME_TYPES and field not in HEADERS:
             continue
         base = number(prop.get("Value"))
         if not isinstance(base, (int, float)):
@@ -219,8 +226,9 @@ def timing_rows(card, data, src):
         tiers, value = [], base
         for i, up in enumerate(ups):
             if field in up and isinstance(number(up[field]), (int, float)):
-                value += number(up[field])
-                tiers.append({"tier": i + 1, "value": round(value, 4)})
+                value, _ = upgrade_ops.apply(value, {}, up[field])
+                value = round(value, 4)
+                tiers.append({"tier": i + 1, "value": value})
                 if value == -1:  # the game's "no limit" (Kudzu Connection T3: "Ability is always active")
                     tiers[-1]["note"] = "no limit (game value -1)"
         if base in (-1, None) or (not base and not tiers):
@@ -228,6 +236,12 @@ def timing_rows(card, data, src):
         seen.add(field)
         row = {"field": field, "label": prop.get("Name") or field, "value": base, "scales": types,
                "src": f"{src}.{part}"}
+        if off:
+            row["scales_off"] = off
+        # The unit the game prints after the number (english.json `<Field>_postfix`): "s", "%", "m" ...
+        postfix = (loc.get(field + "_postfix") or "").strip()
+        if postfix:
+            row["unit"] = postfix
         other = {s.get("Type"): s.get("Value") for s in scales
                  if s.get("Type") not in TIMER_SCALES and s.get("Value")}
         if other:
@@ -241,26 +255,24 @@ def timing_rows(card, data, src):
 
 
 def upgrade_scaling(card, field, stype, base, coefficient):
-    """Upgrade tiers that change a scaled field's base or its coefficient, cumulative. Upgrade entries
-    are deltas; a `Scale` on an upgrade entry is read as a delta on the coefficient too (Siphon Life T3
-    "improved Spirit scaling": 0.6 base, +0.12) [inferred from the tooltip wording]."""
+    """Upgrade tiers that change a scaled field's base or its coefficient, cumulative, with the operation each
+    entry gives (upgrade_ops): add by default, multiply where the entry or its Scale says `Multiply` [file]. An
+    additive `Scale` is a delta on the coefficient (Siphon Life T3 "improved Spirit scaling": 0.6 base, +0.12)
+    [inferred from the tooltip wording]."""
     rows = []
     if not isinstance(base, (int, float)):
         return rows
+    coeffs = {stype: coefficient}
     for i, up in enumerate(card.get("Upgrades") or []):
         val = up.get(field)
         if val is None:
             continue
-        sc = val.get("Scale") if isinstance(val, dict) else None
-        sc = [s for s in (sc if isinstance(sc, list) else [sc] if sc else []) if s.get("Type") == stype]
-        num = val.get("Value") if isinstance(val, dict) else val
-        if isinstance(num, str):
-            num = float(re.sub(r"[^\d.\-]", "", num) or 0)
-        if isinstance(num, (int, float)):
-            base = round(base + num, 4)
-        if sc:
-            coefficient = round(coefficient + sum(s.get("Value") or 0 for s in sc), 6)
-        rows.append({"tier": i + 1, "base": base, "coefficient": coefficient})
+        if isinstance(val, dict):
+            val = {**val, "Scale": [s for s in upgrade_ops.scales(val) if s.get("Type") == stype]}
+        base, coeffs = upgrade_ops.apply(base, coeffs, val)
+        base = round(base, 4)
+        coeffs = {stype: round(coeffs[stype], 6)}
+        rows.append({"tier": i + 1, "base": base, "coefficient": coeffs[stype]})
     return rows
 
 
@@ -377,7 +389,19 @@ def merge_wiki(path, entities, relations, rules):
         for key in ("effect", "magnitude", "unit", "duration_s", "condition", "note"):
             if key in row:
                 q[key] = row[key]
-        relations.append(dict(s=row["s"], p=row["p"], o=row["o"], q=q, tag="wiki", src=row["src"]))
+        src = row["src"]
+        if "branch" in row:
+            # The wiki names which of the holder's own effects does the work (Plated Armor's on-hit prevention
+            # against Light Eater); its chance and condition come from that file row, never typed in here.
+            own = [r for r in relations if r["s"] == row["s"] and r["o"] == row["branch"] and r["tag"] != "wiki"]
+            if len(own) != 1:
+                raise ValueError(f"{path.name}: {row['s']} needs exactly one {row['branch']} row, has {len(own)}")
+            q["branch"] = row["branch"]
+            for key in ("chance_pct", "condition"):
+                if key in own[0]["q"]:
+                    q[key] = own[0]["q"][key]
+            src += " + " + own[0]["src"].split(" + ")[-1]
+        relations.append(dict(s=row["s"], p=row["p"], o=row["o"], q=q, tag="wiki", src=src))
     # A scope must be an effect the named ability or item is recorded as applying.
     applied = {(r["s"], r["o"]) for r in relations if r["p"] == "applies" and r["tag"] != "wiki"}
     for row in data["rows"]:
@@ -394,7 +418,9 @@ def blank_notes(relations):
             continue
         q, key = r["q"], r["o"][7:]
         kind = KIND[key]
-        if "duration_s" not in q and "duration_note" not in q and (kind == "event" or key in INSTANT):
+        if "duration_s" not in q and "duration_note" not in q and key == "periodic_damage":
+            q["duration_note"] = "per second while exposed"  # a zone, trail or aura ticks; it is not one hit
+        elif "duration_s" not in q and "duration_note" not in q and (kind == "event" or key in INSTANT):
             q["duration_note"] = INSTANT_NOTE
         if "magnitude" not in q and "magnitude_note" not in q:
             if key in INSTANT:
@@ -403,6 +429,19 @@ def blank_notes(relations):
                 q["magnitude_note"] = "none: on or off"
             elif kind == "event":
                 q["magnitude_note"] = "an event, no size"
+
+
+def check_units(rows, loc):
+    """A magnitude whose game field prints "%" (english.json `<Field>_postfix`) must keep a % unit: Mercurial
+    Magnum's bonus is 20% of base bullet damage, not 20 damage [file]. Raises with every mismatch."""
+    bad = []
+    for r in rows:
+        q = r["q"]
+        field = q.get("field")
+        if field and (loc.get(field + "_postfix") or "").strip() == "%" and "%" not in str(q.get("unit", "%")):
+            bad.append(f"{r['s']} {r.get('o', r.get('id'))} {field}: unit {q.get('unit')!r}, the game prints %")
+    if bad:
+        raise ValueError("Percent fields stored without %:\n" + "\n".join(bad))
 
 
 def build(data):
@@ -450,7 +489,7 @@ def build(data):
             if text:
                 entities[aid]["summary"] = text
             entities[aid]["upgrades"] = upgrade_rows(card, loc, src)
-            entities[aid]["timing"] = timing_rows(card, abilities.get(key, {}), src)
+            entities[aid]["timing"] = timing_rows(card, abilities.get(key, {}), src, loc)
             link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
             mentions[aid] = tooltip_mentions(card, loc)
             # The same scaled stat can appear in both a header and the body.
@@ -552,6 +591,7 @@ def build(data):
 
     reviewed("ability", ability_effects, abilities, cards)
     reviewed("item", item_effects, shop, shop_cards)
+    check_units(relations + rules, loc)
     merge_wiki(WIKI, entities, relations, rules)
     blank_notes(relations)
     for r in sorted(relations, key=lambda row: row["p"] != "applies"):
