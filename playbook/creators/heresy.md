@@ -1,5 +1,7 @@
 # HERESY: how they decide a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. HERESY is a YouTube/Twitch creator who sells private, team and
 > "academy" coaching. Level: **self-claimed only.** In `yt-l5wKOegakd4` (opening line) he says he has been a top
 > 100 player since the game was under NDA and is "one of the highest paid coaches in the game". "Eternus" and

@@ -1,5 +1,7 @@
 # Midknight: how he decides a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. Midknight (YouTube channel "Midknight"; says "I'm Midnight" in
 > his videos) is a Deadlock coach who makes itemization guides and recorded coaching sessions.
 > **Level: a coach by his own account; his own playing rank is not established.** What we have, all self-claims:

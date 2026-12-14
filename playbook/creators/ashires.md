@@ -1,5 +1,7 @@
 # AShires: how they decide a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. AShires is a YouTube/Twitch creator who plays Lash (almost
 > always a spirit build) and Ivy. Level: **self-claimed only.** Titles say "Rank 1 Lash" (Rk6RZUyQg0Q,
 > tqdUnJ0W9s4, sbHLsjvtn-A) and "e6" (Re9kWOCJXMY). In the videos he calls himself "a top 50 player, current rank

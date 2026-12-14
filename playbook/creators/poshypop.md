@@ -1,5 +1,7 @@
 # POSHYPOP: how one coach decides what to buy (opinion layer)
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 **What this page is.** One coach's *method*, written up in his order of thinking: what he looks at, the questions he
 asks, how he gets from a game state to a purchase, and how he connects buying to macro. It is **opinion**
 (layer 3 in AGENTS.md). Every game number he uses was checked against our fact pages; where a number appears on this

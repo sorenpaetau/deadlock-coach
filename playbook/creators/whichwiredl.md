@@ -1,5 +1,7 @@
 # WhichWireDL: how they decide a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. WhichWireDL ("Witchwire" as spoken), a build-maker who teaches
 > how to make your own build instead of copying one. Level: **unknown**. He states 900 hours played and over 100
 > builds made; no rank is given in the video or in the source header (`claimed_rank: not stated`). Hours and build

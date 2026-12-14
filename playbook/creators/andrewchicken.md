@@ -1,5 +1,7 @@
 # AndrewChicken: how he decides a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. AndrewChicken is a YouTube guide channel (about 95k subscribers;
 > in two of these videos he says he is "cruising" toward 100k). Level: **unknown**. None of the four videos states
 > his rank, and no source header has a `claimed_rank`. He frames the counter-buying video for players who are "newer

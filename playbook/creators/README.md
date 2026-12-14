@@ -1,13 +1,16 @@
 # How creators decide what to buy: the methods side by side
 
+> Source notes for `playbook/BUYING.md`. That book is the thing to read; this page and the per-creator pages are the evidence behind it.
+
 Opinion layer. Each page in this folder is **one creator's way of deciding a purchase**, written from their
 videos, with every game number checked against the files (build 6913). This page lines the methods up. It is
 evidence for the coach to weigh, not a rule, and nothing here is "what strong players agree": a question asked by
 seven creators is seven named people asking it, most of whose level we cannot verify.
 
 Written 2026-12-14 (log: `logs/2026-12-14_build_methods.md`). Patch that matters: 2026-11-26 (hotfixes to 11-30).
-Poshypop is written up separately (`poshypop.md`, `poshypop_method.md`); his rows below are placeholders and were
-not filled from his videos here.
+Poshypop is written up separately (`poshypop.md`, `poshypop_method.md`); his rows below were filled from those two
+pages on 2026-12-14 (log: `logs/2026-12-14_buying_bible.md`), not from his videos again. The counts in section 2b
+are still of the other ten; his row there says which of the questions he asks.
 
 ## 1. The authors
 
@@ -26,10 +29,10 @@ description); nobody else here confirms it. No rank in this table is verified.
 | AndrewChicken | [andrewchicken.md](andrewchicken.md) | **level unknown** (no rank claim; a large guide channel) | 4 (2 pre / 2 post) | 2026-11-03 to 12-07 |
 | Nightlyy | [nightlyy.md](nightlyy.md) | **level unknown** | 1 (post) | 2026-12-02 |
 | WhichWireDL | [whichwiredl.md](whichwiredl.md) | **level unknown** (says ~900 hours, 100+ builds) | 1 (post) | 2026-12-06 |
-| *Poshypop* | *poshypop.md* | *placeholder: written by another agent* | | |
+| Poshypop | [poshypop.md](poshypop.md), [poshypop_method.md](poshypop_method.md) | self-description that changes by date: pro carry player (Feb 2026), trial coach of a pro team (Jul 2026), coach of Cloud9's Deadlock team (Nov 2026); says he was rank 1 on the NA leaderboard several times; not verified. Much of the material is coaching of ordinary-rank students | 15 (11 pre / 4 post; one post is a stream with little content) | 2025-12-20 to 2026-12-12 |
 
-Ten authors with a page: six with a self-claimed high level (none verified by a third party here), four of
-unknown level. Read but given no page (triage notes in the log): The Gwen Gaming Experience, beyondwilly, lukas,
+Eleven authors with a page (ten written here, plus Poshypop): seven with a self-claimed high level or coaching
+role (none verified by a third party here), four of unknown level. Read but given no page (triage notes in the log): The Gwen Gaming Experience, beyondwilly, lukas,
 Rgpenguin, baxle, Nik Krajnc, zt0L. Their points are not counted below.
 
 ## 2. The methods side by side
@@ -48,7 +51,7 @@ Rgpenguin, baxle, Nik Krajnc, zt0L. Their points are not counted below.
 | AndrewChicken | lane opponent hurting me in a specific way -> how the whole enemy team kills me -> my role decides which counters I may spend slots on -> healing worth cutting -> before or after my spike (at most one counter before a major spike) -> one enemy running away (Cursed Relic, by picks/supports); separately: does an item work without enemy cooperation, give "agency", is there a cheaper item for the job |
 | Nightlyy | build matches how I actually play -> who I die to -> who escapes me -> biggest threat, anyone hyper-fed -> damage type hitting me -> how much they resist my damage -> losing lane: sustain first -> distance to 4.8K, enemies' Vitality spikes -> my team's damage mix -> long game: utility -> slot-locked, sell cheap items |
 | WhichWireDL | (mostly before the game) what makes my hero annoying -> hero profile and spikes -> direction and what scales with it -> lane going well? -> on track for 4.8K -> what the enemy does -> main plan failing: utility backup -> after the game: souls per minute vs build costs, gaps between buys |
-| *Poshypop* | *placeholder* |
+| Poshypop | know why each build item is there -> read the enemy (lane opponent first, then the team) -> read my own hero -> can my strength exploit their weakness, without forcing a build the hero is bad at -> lane matchup and score: safe or aggressive version -> adapt inside the build, never swap it wholesale -> buy for a window that lasts (ultimate down: long; low health: about one wave; soul lead: until their next spike) -> cannot win now: save for the one item that flips it (tempo buys vs luxury buys) -> 4.8K steps in the hero's order, then rebalance -> four pillars for a carry (area damage, CC immunity, lifesteal, single target) -> counter a shared trait or the one problem hero (souls and fight damage); price decides timing; never over-counter -> itemize for Mid Boss -> tempo buy or scale buy by the clock |
 
 ### 2b. The shared questions, aligned
 
@@ -73,7 +76,7 @@ that they answer it the same way.
 | Q13 | How much do the enemies resist my damage (shred, or switch type)? | Midknight, Nightlyy, WhichWireDL | 3 | enemy resists and resist items; my damage type |
 | Q14 | What did the patch make common, and do these enemies follow it? | Deathy, HERESY, Cac2510 | 3 | patch changes; what the enemies in this match actually built |
 | Q15 | After the game: did the item (or the build's timing) pay? | pot_dl, WhichWireDL | 2 | match record: item use, souls per minute, purchase times |
-| — | *Poshypop's questions* | *placeholder* | | |
+| — | Poshypop (not in the counts above) | asks Q1, Q2, Q3 (names the 4.8K step), Q4, Q5, Q6, Q7, Q8, Q11, Q12; Q10 and Q14 only in passing; not Q9, Q13, Q15. Questions of his own that are not in this table: how long does the window last; which of the four pillars does my carry lack; what are the stakes of dying now (respawn, being the rich one); can I adapt inside the build | — | his pages list the facts each runs on (`poshypop_method.md`, "Have it?" column) |
 
 **Where the order differs.** Midknight, AShires, Nightlyy and WhichWireDL start from the build and its spikes
 (Q1, Q3) and treat counters as deviations. HERESY, GuyWitaMustache, AndrewChicken and Cac2510 start from the enemy
@@ -146,7 +149,7 @@ he starts from a specific owned item and asks whether it pays.
 | Cac2510 | Blood Tribute 42% debuff resist, 55% with Debuff Reducer | 8% + 35%, and 25% (`out/items.md` l.144, l.375); stacking rule open |
 | pot_dl | Fortitude gives only HP | also +1.5 m/s move speed (`out/items.md`) |
 | pot_dl | hero-kill bounty splits 108/100/80/66% | 125/115/85/70% team totals (`macro.md`) |
-| Nightlyy | Spellbreaker has nothing to do with CC; Indomitable is anti-CC | Spellbreaker has 25% Debuff Resist; Indomitable is a barrier + resists, no CC immunity (`out/items.md`) |
+| Nightlyy | Spellbreaker has nothing to do with CC | Spellbreaker has 25% Debuff Resist. (His other claim, that Indomitable is anti-CC, is right: it cleanses the next stun, chain, immobilise, sleep, silence or fear once per cooldown; `ontology/mechanics/removal_and_immunity.md`) |
 | Nightlyy | counter items cost 3.2k | Slowing Hex and Healbane 1,600; Cursed Relic and Phantom Strike 6,400 |
 | WhichWireDL | Spirit Resilience is a "small boost" | 30% spirit resist, more than Witchmail's 22% (only cheaper) |
 

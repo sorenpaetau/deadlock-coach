@@ -1,5 +1,7 @@
 # POSHYPOP's buy procedure, as questions for the coach (opinion layer: method)
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 Distilled from `playbook/creators/poshypop.md` (sources, checks and contradictions are there). This is one coach's way
 of thinking, attributed to him; it is not a game fact. "Have it?" says whether a live shop request has that context
 today. It was checked against `data/buy_tests/match3_round5/shop_000608_079.txt` and `audit/2026-12-14_approach.md`

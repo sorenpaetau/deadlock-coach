@@ -1,5 +1,7 @@
 # GuyWitaMustache: how they decide a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. GuyWitaMustache is a small YouTube creator: in the video he
 > thanks viewers for passing 1,000 subscribers and says he answers buying questions on his Discord. He mains or
 > is known for Viper and calls himself "the most greedy player of all time". Level: **unknown beyond a

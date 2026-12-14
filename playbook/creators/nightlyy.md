@@ -1,5 +1,7 @@
 # Nightlyy: how they decide a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. Nightlyy, a small YouTube channel ("Why You Suck at Deadlock"
 > series). Level: **unknown**. No rank is stated in the video or in the source header (`claimed_rank: not stated`);
 > the creator calls it "a small channel". Do not treat this as strong-player advice.
@@ -108,8 +110,8 @@ unless losing lane" is judgement.
 
 **Late game: Unstoppable or Indomitable before more damage.** **Their reason.** Extra damage is wasted if you get
 CC'd into a one-shot. **Mechanism in the files.** Unstoppable gives immunity to stun, silence, sleep, root and
-disarm for 5.5 s. Indomitable gives a barrier and 10%/10% resists, **not** CC immunity (`out/items.md`).
-**Our check:** holds for Unstoppable. For Indomitable it holds only as "survive the burst", not "avoid the CC".
+disarm for 5.5 s. Indomitable automatically cleanses the next stun, chain, immobilise, sleep, silence or fear, once per cooldown, and gives a barrier (`ontology/mechanics/removal_and_immunity.md`; `out/items.md` lacks this item's description).
+**Our check:** holds for both. Indomitable answers one lockdown per cooldown, not a chain of them, and not disarm or slows.
 
 **Sell cheap items rather than hoard souls.** **Their reason.** Sell value is half, so the net cost of the swap is
 lower than it looks. **Mechanism in the files.** Sell ratio 0.5 (`economy_and_slots.md`); 6,400 - 800 = 5,600 as

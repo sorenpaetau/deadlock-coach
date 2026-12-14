@@ -1,5 +1,7 @@
 # Deathy: how he decides a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. Deathy is a Deadlock content creator and coach (YouTube channels
 > Deathy / Extra Deathy) who coaches other players on stream.
 > Level: **self-claimed, not verified.** In 6QUckxgfuzw (~0:35) he says he has about 900+ games of Lash and has been

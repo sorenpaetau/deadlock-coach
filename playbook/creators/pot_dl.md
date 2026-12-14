@@ -1,5 +1,7 @@
 # pot_dl: how they decide a purchase
 
+> Source notes for `playbook/BUYING.md`, the book that synthesises all eleven creators. Read that first; this page is the evidence behind it.
+
 > One player's method, opinion layer. Not a rule. pot_dl ("Pot"), a Celeste player who posts replay-coaching
 > sessions of viewers' games. Level: **self-claim only**. In J_4lqe2WleQ he says he is top 500 North America and
 > around number 12-13 on Celeste; the title of _vn3iy98W3Q (his own channel) says "Top 1%". Not verified. The
