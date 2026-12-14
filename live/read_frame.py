@@ -161,6 +161,30 @@ def padlock_score(img, x, y):
     return round(best, 3)
 
 
+def read_spectating(img):
+    """'SPECTATING' at the top right: the player is dead and the HUD (items, souls, stats) is a teammate's.
+    Only True is informative: on 3 matches it was never shown while alive (0 of 45 alive frames), and it was
+    missing on 13 of 80 frames while dead (death camera, fading in)."""
+    t = OCR.ocr(crop(img, (3060, 20, 3440, 60)), scale=2)
+    return {'value': bool(re.search(r'SPEC|ECTAT', t.upper())), 'raw': t[:40], 'method': 'program:ocr',
+            'note': 'False = not seen (a death can still be missed); True = the HUD is a spectated teammate'}
+
+
+RESPAWN_BOX = {'shop': (20, 20, 440, 100), 'tab': (1500, 1050, 1940, 1140)}
+
+
+def read_respawn(img, kind):
+    """'Respawn in: N' box (top left on the shop screen, bottom centre otherwise): the player is dead now.
+    Scored on 3 matches against the records' death times: shop frames with the shop open 31 of 31 dead found, 0 of
+    49 alive frames called dead (frames catching the shop opening or closing can miss it); Tab frames 79 of 80, 0
+    false. N, when read, is within -1..+2 s of the record's remaining time (one Tab read off by 7)."""
+    t = OCR.ocr(crop(img, RESPAWN_BOX[kind]), scale=2)
+    dead = 'RESPAWN' in t.upper().replace(' ', '')
+    m = re.search(r'(\d{1,3})\s*$', t.strip()) if dead else None
+    return {'dead': dead, 'seconds': int(m.group(1)) if m else None, 'raw': t[:40], 'method': 'program:ocr',
+            'note': 'dead False = no respawn timer seen (a death can still be missed)'}
+
+
 def souls_doubt(c, w, v):
     """Why the souls-in-hand read `v` (OCR word `w` in crop `c`) is not to be trusted, or None.
     1. Ink (bright or the red the figure turns) starts 12+ px left of the OCR word: a leading digit was dropped.
@@ -452,6 +476,8 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
         return rec
     mid = OCR.ocr(crop(img, (1450, 770, 1990, 860)), scale=2)
     rec['match_id'] = read_match_id(img)
+    rec['spectating'] = read_spectating(img)
+    rec['respawn'] = read_respawn(img, 'shop' if name.startswith('shop_') else 'tab')
     if name.startswith('shop_'):
         state = RS.shop_state(a)
         if state:
@@ -468,6 +494,21 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
         sb = SB.read(path, items, heroes, cache)
         dy = sb['board_dy']
         txt = read_scoreboard_text(img, dy, sb['layout'], hero_names, T)
+        relayout = False
+        if sb['layout'] != 'normal' and any(txt['players'][('left', i)]['hero_ocr']['how'] == 'exact text'
+                                            for i in (0, 1)):
+            # the layout test looks at the team-souls header only; a tooltip over the board's middle hides it and
+            # the frame was read at Street Brawl columns, giving each left player the items two columns over
+            # (match 3, 2 frames, 15 wrong items). Street Brawl has nobody at the 6v6 left positions 0 and 1, so an
+            # exact hero name there means the 6v6 board.
+            SB.FORCE_LAYOUT, keep = 'normal', SB.FORCE_LAYOUT
+            try:
+                sb = SB.read(path, items, heroes, cache)
+            finally:
+                SB.FORCE_LAYOUT = keep
+            dy = sb['board_dy']
+            txt = read_scoreboard_text(img, dy, sb['layout'], hero_names, T)
+            relayout = True
         rec['layout'] = sb['layout']; rec['board_dy'] = dy
         rec['clock'] = txt['clock']; rec['team_souls'] = txt['team_souls']; rec['kills'] = txt['kills']
         players = []
@@ -506,6 +547,9 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
                                       'note': '0 = locked or unlocked with no tier (the board does not tell)'}
             rec['ability_panel'] = RA.own_panel(a)
         rec['warnings'] = []
+        if relayout:
+            rec['warnings'].append('team-souls header covered (layout test said streetbrawl); read as the 6v6 board '
+                                   'because exact hero names were read at the 6v6-only left positions')
         if sb['layout'] != 'normal' and all(v['value'] is not None for v in txt['team_souls'].values()):
             # Street Brawl has no team-souls header; both read means a 6v6 board whose header colours missed the
             # layout check (a ~15% darker frame is enough), so the item columns are at Street Brawl positions

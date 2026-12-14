@@ -257,6 +257,48 @@ def enemy_snapshot(R):
 
 
 # ---------------------------------------------------------------- the block
+def sold_items(moments, inv, unread, clock_s, I):
+    """Items seen in your own HUD at an earlier shop moment and gone now without an upgrade that holds them:
+    {item: (last seen held, first seen gone)}. Only moments whose own HUD was fully read count."""
+    seq = [(m['clock_s'], m['inv']) for m in moments if not m.get('unread') and m.get('clock_s') is not None]
+    if not unread:
+        seq.append((clock_s, inv))
+    out = {}
+    for i, (t, held) in enumerate(seq):
+        holds = set(held) | {c for x in held for c in I.comps(x)}
+        for x in list(out):
+            if x in holds:
+                del out[x]                       # bought again
+        if i:
+            pt, prev = seq[i - 1]
+            for x in prev:
+                if x not in holds and x not in out:
+                    out[x] = (pt, t)
+    return out
+
+
+def income_rate(moments, inv, unread, souls, clock_s, I, min_gap=150, max_gap=480):
+    """Souls per minute between the latest earlier shop moment at least `min_gap` s back (and at most `max_gap`)
+    and now: change in souls in hand plus what the item change cost. None when an item was sold in between (the
+    refund is not known), a HUD read was incomplete, or souls were not read."""
+    if souls is None or unread or clock_s is None:
+        return None
+    for m in reversed(moments):
+        if m.get('clock_s') is None or m.get('souls') is None or m.get('unread'):
+            continue
+        dt = clock_s - m['clock_s']
+        if dt < min_gap:
+            continue
+        if dt > max_gap:
+            return None
+        holds = set(inv) | {c for x in inv for c in I.comps(x)}
+        if any(x not in holds for x in m['inv']):
+            return None                          # sold in between: refund unknown
+        spent = sum(I.cost(x) or 0 for x in inv) - sum(I.cost(x) or 0 for x in m['inv'])
+        return (souls - m['souls'] + spent) * 60 / dt, dt, m['clock_s']
+    return None
+
+
 def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     sh = st.get('shop') or {}
     I = Items(D)
@@ -265,6 +307,11 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     build = settled_build(sh)
     souls = ((rd.get('hud') or {}).get('souls_in_hand') or {}).get('value')
     inv, unread, empty, locked, ncells = hud_items(rd)
+    dead_line, deaths_min = BMM.dead_now(st, rd, clock_s)
+    if dead_line:
+        out.append(dead_line)
+    elif (rd.get('respawn') or {}).get('raw') is not None:
+        out.append("Alive at the shop as far as the screen shows (no respawn timer) [shop screen].")
     out.append(f"Shop open at game time about {mmss(clock_s)} ({clock_note}). Frame {rd.get('file')}.")
     out.append(BMM.local_line(st, (st.get('buy') or {}).get('hero_override')))
     if s.get('state') == 'dimmed':
@@ -279,7 +326,11 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     except Exception:
         pass
     lv = ((rd.get('hud') or {}).get('level') or {}).get('value')
-    out.append(f"Level: {lv} [HUD read]." if lv is not None else "Level: not read on this frame.")
+    calc_lv = lv + 1 if lv is not None else None
+    out.append(f"Level: the HUD shows {lv}; that is level {calc_lv} in the souls table the calculator and the match "
+               f"record use (the HUD number is one lower: HUD + 1 equalled the record's level on 20 of 20 frames "
+               f"within 15 s of a record sample, 3 matches) [HUD read]." if lv is not None else
+               "Level: not read on this frame.")
     if souls is not None:
         aff = [f"T{t} {p:,}: {souls // p}" for t, p in sorted(prices.items())]
         out.append(f"Souls in hand: {souls:,} [HUD read]. Items of each tier affordable now (price: count): "
@@ -292,6 +343,15 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                + (f" This frame: {locked} padlock(s), {empty} empty cell(s)." if ncells else ''))
     owned = set(inv)
     held_comps = {c: x for x in inv for c in I.comps(x)}
+    moms = (sh or {}).get('moments') or []
+    sold = sold_items(moms, inv, len(unread), clock_s, I)
+    rate = income_rate(moms, inv, len(unread), souls, clock_s, I)
+    if rate and rate[0] > 0:
+        out.append(f"Income estimate: about {round(rate[0], -1):,.0f} souls a minute over the last "
+                   f"{rate[1] / 60:.1f} min (souls in hand now minus at the shop read of {mmss(rate[2])}, plus what "
+                   f"the item change between them cost; an estimate from two reads: against 3 match records the "
+                   f"median error was 10-13% over spans of 2.5-8 min, up to 60% low when you died in between). "
+                   f"'short N (~M min)' below uses it.")
     # the build
     if not build or not build['categories']:
         out.append("Loaded build: not read yet (no clean shop read in this match).")
@@ -305,7 +365,8 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
         out.append("Build in its order (category by category; inside a category left to right, top to bottom). "
                    "Marks: OWNED = in your items; in X = consumed into X you hold (the shop stamps it OWNED); "
                    "shop mark = stamped OWNED, not in the HUD read; comp Y held = Y is a component, the upgrade "
-                   "costs the difference [record, economy_and_slots.md]; buy = affordable now; short N; "
+                   "costs the difference [record, economy_and_slots.md]; buy = affordable now; short N; sold = held "
+                   "at an earlier shop read, gone without an upgrade (not counted as next); "
                    "? = tile not read this frame (last mark and when).")
         next_req, next_any = None, None
         for c in build['categories']:
@@ -324,11 +385,13 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                     mark = f"in {held_comps[it]}"
                 elif shop_owned:
                     mark = 'shop mark (owned)'
+                elif it in sold:
+                    mark = f"sold between {mmss(sold[it][0])} and {mmss(sold[it][1])} (held at the first shop read, gone at the second)"
                 elif now is None:
                     pm = t['pos'].get('mark')
                     mark = f"? (last read {'owned' if pm and pm['owned'] else 'not owned'} at {mmss(pm['clock_s'])})" \
                         if pm else '? (not read)'
-                if mark is None or mark.startswith('?'):
+                if mark is None or mark.startswith('?') or mark.startswith('sold'):
                     have = [x for x in I.comps(it) if x in owned]
                     pay = cost - sum(I.cost(x) or 0 for x in have) if cost else None
                     m2 = (f"comp {', '.join(have)} held, pays {pay:,}" if have else f"{cost:,}") if cost else ''
@@ -336,9 +399,10 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                     if cost and lack and not have:
                         m2 += f" (component {', '.join(lack)} not held)"
                     if souls is not None and pay is not None:
-                        m2 += ', buy' if pay <= souls else f", short {pay - souls:,}"
+                        m2 += ', buy' if pay <= souls else f", short {pay - souls:,}" + (
+                            f" (~{(pay - souls) / rate[0]:.0f} min)" if rate and rate[0] > 0 else '')
                     mark = (mark + '; ' if mark else '') + m2
-                    if not (mark.startswith('?') and 'last read owned' in mark):
+                    if not (mark.startswith('?') and 'last read owned' in mark) and not mark.startswith('sold'):
                         if next_any is None:
                             next_any = (it, c['index'])
                         if next_req is None and not c['optional']:
@@ -380,6 +444,9 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     if hero:
         out.extend(BMM.render_abilities(st, hero, clock_s, enemies))
     out.extend(BMM.render_deaths(st, clock_s))
+    k = (BMM.B(st)['deaths'] or {}).get('count')
+    if deaths_min is not None and (k is None or deaths_min > k):
+        out.append(f"Deaths now: at least {deaths_min} (the shop shows you dead; this death is after the last Tab read).")
     prevl = prev.get('lists') if prev else None
     out.append("Enemy items [confident icon reads of a column with no covered cell; each list is as of its own read]"
                + ("" if prev else "; no earlier shop moment in this match") + ":")
@@ -418,7 +485,9 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                    t['item'] for c in s.get('categories') or [] for t in c['tiles']
                    if t.get('owned_mark') and t['item'] not in owned and t['item'] not in held_comps])
                + "] for `what_answers` and `lookup` (affordable answers first, with the price to pay given what is owned);"
-               " the calculator's `brief: true` gives one line per candidate.")
+               + (f" level: {calc_lv} for the calculator (from the HUD, see Level above; better than deriving it from "
+                  f"the scoreboard's rounded souls); the tools do not check slots: see the Slots line" if calc_lv is not None else "")
+               + "; the calculator's `brief: true` gives one line per candidate.")
     return '\n'.join(out), snap, inv
 
 

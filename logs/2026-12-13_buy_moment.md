@@ -330,3 +330,65 @@ loaded build's title".
   score_shop m1 owned marks unchanged (0 false), HUD 131/0/8, souls as above; m2 unchanged (HUD 115/0/7, souls
   20/20). Dry runs: m2 replay and --buy-request --print-request work; m3 replay without --hero settles Venator
   from one Tab frame and builds the buy request.
+
+# Round 4 (2026-12-14): match 3a scored against its record, then the buy-test gaps
+
+## Scoring pass (no tuning while scoring)
+- Record data/matches/154141192.json (Venator, slot 9). Build file: the version-220 entry pulled out of the search
+  file into data/matches/build_versions/478715_v220.json so `score_shop --build` works.
+- Baseline = round-3 reader on frames seq <= 117 (data/screens/match3_out/score_3a). New scorer for the rest:
+  data/scratch/buy/score_m3a.py (slots vs Walker kills, local-player votes per frame, shop time placement vs record
+  purchase bounds, enemy lists and deltas parsed from the six requests, death panels vs record deaths).
+- score_reader: items 5,795 right, 15 confident wrong (all in tab_000249_071 and tab_001130_107), K/D/A 0 wrong of
+  724, hero text 0 wrong (6 wrong portrait guesses on covered cells), match id 0 wrong, souls 669/0/31.
+  Cause of the 15: a tooltip over the team-souls header made the layout test say Street Brawl; columns shifted.
+- score_shop: 0 false owned marks, 2 owned-not-marked (shop_235323_044, chat bubble on a fading-in shop),
+  HUD items 275/0/1, souls 32 of 35 read, all in bracket.
+- score_abilities: board bars 2,694/1 wrong/115 unread (tab_001202_112: green ambient tint read as a T3 bar;
+  not fixed), own panel 213/0/15.
+- Slots 33 right/0 wrong/1 in flux; shop time placement 33 of 33 inside record purchase bounds; lists in the six
+  requests 501 right/0 wrong, deltas 43/0; death panels: killer 3 of 3, attacker rows 12 of 12.
+- Local-player votes: 5 wrong (Dynamo x4, Solomon x1), all while dead and spectating; the settle was right.
+
+## Fixes at the source (then m1/m2 re-read: unchanged)
+- read_frame: layout recheck (Street Brawl call + exact 6v6 hero name at left 0/1 -> re-read as 6v6). Confident
+  wrong items on 3a: 15 -> 0.
+- read_frame: `spectating` (OCR of the top-right SPECTATING text); 0 false positives on 3 matches; buy_memory
+  ignores the HUD and votes while spectating; detect_local compares tiers only on read positions. Wrong votes 5 -> 0.
+
+## Gap 1: dead at the shop
+- The shop screen shows "Respawn in: N" top left (20,20,440,100); Tab frames bottom centre (1500,1050,1940,1140).
+  read_frame.read_respawn -> rec['respawn'] {dead, seconds}. Existing readings patched with the same function
+  (data/scratch/buy/patch_respawn.py, 19 s for 448 readings).
+- Score (data/scratch/buy/score_dead.py, against record death time + duration, +-1 s edges skipped):
+  shop frames with the shop open: m1 8/8 dead found, 15/15 alive; m2 8/8, 14/14; m3a 15/15, 20/20. 0 false.
+  Including shop frames caught opening/closing: 8 dead frames missed, 0 false. Tab frames: 79 of 80 dead, 0
+  false. Seconds read on 18 of 31 dead shop frames, within -1..+2 s of the record (one Tab read off by 7).
+- Block: first line "You are dead now (respawn in N s) ... This death has not been read ... at least K+1" when
+  the last Tab read was not during the same death (same respawn time +-5 s); otherwise names the death number.
+
+## Gap 2: death-panel rows
+- data/scratch/buy/panel_rows.py lists every distinct panel row of the three matches (107) with its match.
+  Before: 17 unmatched (4 with an enemy attacker). After: 6 unmatched (2 with an enemy attacker: both rows where
+  the stamp covers the whole name, "Killing Blow"). Newly resolved: Storm Cloud (Seven), Ground Strike (Lash),
+  Temple Guardian / Guardian / Trooper / Sinner's Sacrifice as non-hero damage (5 rows), Rend and Stalker's Mark
+  matched over all enemies (portrait read as Vindicta; the abilities are Drifter's). Previously matched rows: none
+  changed. How: cut at "blow" and strip the "killing" remains; a first-word-length prefix only when the stamp cut
+  the name and nothing matched; a non-hero list; then all enemies' abilities and items with a 0.1 margin.
+
+## Gap 3-6
+- Income: souls in hand change + item cost change between this and an earlier shop read 2.5-8 min back, no sale
+  in between. data/scratch/buy/score_income.py vs record net worth: median abs error 10% (m1), 13% (m2), 12% (m3a);
+  up to 62% low when the player died in between. 60 s spans were much worse (up to 156%): minimum raised to 150 s.
+- Sold: items seen in the own HUD at an earlier fully read shop moment, gone without an upgrade holding them ->
+  "sold between a and b"; not offered as the first not-yet-owned item. Moment 6: Restorative Shot sold between
+  40:39 and 44:16 (record 40:45).
+- Level: HUD + 1 = record level on 20 of 20 frames within 15 s of a record sample (3 matches): a definition
+  difference, not a read error (the souls table's row 1 = 0 souls is level 1). Block and tool line give HUD + 1.
+- Trim: rule sections 4 pages -> economy + damage types; item index = names grouped by slot/tier/cost; full enemy
+  cards only for attackers of the last two panels + the two richest enemies, one line for the rest; the state
+  read's own-item list dropped inside a buy request; items_for_this_moment = unowned build items + upgrades of
+  owned items. Sizes (moment 2): 119.7k -> 76.3k chars. Six requests: 108-139k -> 67-90k.
+- Match 3b record (154153943): HTTP 429, hourly quota of 3 used up; not retried.
+- Checks: unittest 79 OK; dry runs m2 (--hero) and m3 (no --hero) replay OK; --buy-request --print-request on an
+  m1 dead shop frame parses and starts with the dead line.

@@ -108,6 +108,14 @@ CARD_TYPE = {'tech_damage': 'spirit', 'bullet_damage': 'bullet', 'melee_damage':
 DMG_KEY = re.compile(r'Damage|DPS$|^Dot', re.I)
 NOT_DMG_KEY = re.compile(r'Percent|Pct|Power|Threshold|Amp|Gain|Resist|Reduction', re.I)
 KILL_STAMP = re.compile(r'(?i)[kcj]?i?\(?il+i[no]g|bl[o0q]w|biow')
+# the 'Killing Blow' stamp printed over the end of the source text, as OCR reads it glued on ('StorrrKi11ing:BloW',
+# 'GrouncJI(i11iög.BloW', 'Toxic qailingBIow'): cut at 'blow', then strip the 'killing' remains off the end
+# damage that is not from a hero (objectives, troopers, the jungle vault); checked before the wide hero match so a
+# guardian is not read as an item ('nple Guardian' = Temple Guardian, 'oper' = Trooper, 'neres Sacrifice')
+NON_HERO = ['Trooper', 'Guardian', 'Temple Guardian', 'Base Guardian', 'Walker', 'Shrine', 'Patron', 'Mid-Boss',
+            "Sinner's Sacrifice"]
+KB_BLOW = re.compile(r'(?i)b[l1i][o0q]w')
+KB_TAIL = re.compile(r'(?i)[\W_]*[kqcj]?[aijl1!|(]+[nñöo]?[gq9]?[\W_]*$')
 
 
 # ------------------------------------------------------------------ helpers
@@ -514,11 +522,19 @@ def step_str(D, slot, spent):
 
 
 # ------------------------------------------------------------------ incoming damage
-def match_source(D, src, attacker, att_items, enemy):
-    """Panel source text -> (name, kind, type, killing_blow, score). kind: gun / melee / ability / item / None."""
+def match_source(D, src, attacker, att_items, enemy, pool=None):
+    """Panel source text -> (name, kind, type, killing_blow, score). kind: gun / melee / ability / item / None.
+    `pool`: {enemy hero: items} of this match; when the attacker's own kit gives no match (or the portrait is not an
+    enemy), the source is matched against every enemy's abilities and items (a closed list), and taken only when
+    one name clearly wins (score >= SRC_MATCH, 0.1 above the next different name); the name then says whose it is."""
     raw = src or ''
     kb = bool(KILL_STAMP.search(raw))
-    clean = re.sub(r'[^A-Za-z0-9\' ]+$', '', KILL_STAMP.split(raw)[0]).strip()
+    mb = KB_BLOW.search(raw)
+    if mb:
+        clean = KB_TAIL.sub('', raw[:mb.start()]).strip()
+    else:
+        clean = KILL_STAMP.split(raw)[0]
+    clean = re.sub(r'[^A-Za-z0-9\' ]+$', '', clean).strip()
     low = clean.lower()
     if low.startswith('gun'):
         return 'Gun Damage', 'gun', 'bullet', kb, 1.0
@@ -539,17 +555,48 @@ def match_source(D, src, attacker, att_items, enemy):
         if ii:
             cands.append((ii['name'], 'item', D.icards.get(ii['key'])))
 
-    def score(name):
+    def score(name, loose=False):
         nm = name.lower()
         best = difflib.SequenceMatcher(None, low, nm).ratio()
         words = low.split()
+        # the killing-blow stamp covers the end of the name: a prefix as long as the name's first word is enough
+        ref = len(nm.split()[0]) if loose and nm.split() else len(nm)
         for i in range(1, len(words) + 1):          # a source cut short or ending in garbage
             part = ' '.join(words[:i])
             if len(part) >= 5:
                 r = difflib.SequenceMatcher(None, part, nm[:len(part)]).ratio()
-                best = max(best, r * (0.6 + 0.4 * min(1, len(part) / len(nm))))
+                best = max(best, r * (0.6 + 0.4 * min(1, len(part) / ref)))
         return best
     scored = sorted(((score(n), n, kd, c) for n, kd, c in cands), key=lambda x: -x[0])
+    if mb and cands and (not scored or scored[0][0] < SRC_MATCH):
+        # second pass only when the stamp cut the name and nothing matched: a prefix as long as the first word
+        scored = sorted(((score(n, True), n, kd, c) for n, kd, c in cands), key=lambda x: -x[0])
+    if not scored or scored[0][0] < SRC_MATCH:
+        nh = max(((max(difflib.SequenceMatcher(None, low, n.lower()).ratio(),
+                       difflib.SequenceMatcher(None, low, n.lower()[-len(low):]).ratio() if len(low) >= 4 else 0), n)
+                  for n in NON_HERO), key=lambda x: (x[0], -len(x[1])), default=(0, None))   # tie: shortest name
+        if nh[0] >= 0.75:
+            return f'{nh[1]} (not a hero)', 'non-hero', 'non-hero damage', kb, round(nh[0], 2)
+    if (not scored or scored[0][0] < SRC_MATCH) and pool and len(low) >= 3:
+        wide = []
+        for h, its in pool.items():
+            try:
+                hk = D.find_hero(h)
+            except SystemExit:
+                hk = None
+            for sl, c in sorted((D.acards.get(hk) or {}).items()):
+                if sl in '1234' and c.get('Name'):
+                    wide.append((score(c['Name']), f"{c['Name']} ({h})", 'ability', c))
+            for n in its or []:
+                ii = item_info(D, n) if n else None
+                if ii:
+                    wide.append((score(ii['name']), f"{ii['name']} ({h}'s item)", 'item', D.icards.get(ii['key'])))
+        wide.sort(key=lambda x: -x[0])
+        if wide and wide[0][0] >= SRC_MATCH:
+            nxt = next((x[0] for x in wide[1:] if x[1].split(' (')[0] != wide[0][1].split(' (')[0]), 0)
+            if wide[0][0] - nxt >= 0.1:
+                sc, n, kd, c = wide[0]
+                return n + ' [matched over all enemies]', kd, card_type(c), kb, round(sc, 2)
     if not scored or scored[0][0] < SRC_MATCH:
         return None, None, 'unknown (source not matched)', kb, scored[0][0] if scored else 0
     top = [x for x in scored if x[0] >= scored[0][0] - 1e-9 and x[1] != scored[0][1]]
@@ -573,7 +620,7 @@ def damage_panel(D, d, enemies_on_board):
         att = r.get('attacker')
         enemy = att in enemies_on_board
         name, kind, typ, kb, sc = match_source(D, r.get('source'), att, items_by_hero.get(att, []) if enemy else [],
-                                               enemy)
+                                               enemy, {h: items_by_hero.get(h, []) for h in enemies_on_board})
         m = re.search(r'([+\-—–])\s*(\d+)%', r.get('modifier') or '')
         mod = (('+' if m.group(1) == '+' else '-') + m.group(2) + '%') if m else None
         if not enemy:
@@ -891,7 +938,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
     hud = d.get('hud') or {}
     hi = set(val(hud.get('items', {})) or [])
     j = len(hi & set(x for x in my_items if x)) / max(1, len(hi | set(x for x in my_items if x))) if hi else 0
-    loc['hud_is_you'] = bool(hi) and j >= 0.5
+    loc['hud_is_you'] = bool(hi) and j >= 0.5 and not (d.get('spectating') or {}).get('value')
     loc['souls_in_hand'] = val(hud.get('souls_in_hand', {})) if loc['hud_is_you'] else None
     if loc['hud_is_you']:
         # the HUD shows your own grid: an item there but not in your board column means board cells were covered
@@ -904,8 +951,10 @@ def build(reading, hero, prevs=None, hist_dir=None):
     if hi and not loc['hud_is_you']:
         jac = lambda p: len(hi & set(p['items']['value'])) / max(1, len(hi | set(p['items']['value'])))
         best = max(players, key=jac)
-        if jac(best) >= 0.5:
+        if jac(best) >= 0.5 and best is not me:
             loc['hud_shows'] = best['_hero']
+        elif (d.get('spectating') or {}).get('value'):
+            loc['hud_shows'] = 'a teammate (the screen says SPECTATING)'
     # slots: padlocked flex slots on the HUD, only when the HUD is yours
     sl = (hud.get('items') or {}).get('slots') or []
     owned_n = loc['items_read'] + hidden + unknown

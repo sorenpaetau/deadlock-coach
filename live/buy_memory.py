@@ -79,7 +79,13 @@ def own_column(rd, hero):
                  if ((p.get('hero') or {}).get('value') or '').lower() == hero.lower()), None)
 
 
+def spectating(rd):
+    return bool((rd.get('spectating') or {}).get('value'))
+
+
 def hud_is_own(rd, me):
+    if spectating(rd):
+        return False
     hi = set(((rd.get('hud') or {}).get('items') or {}).get('value') or [])
     mine = set(x for x in ((me or {}).get('items') or {}).get('value') or [] if x and x != '?hidden')
     return bool(hi) and len(hi & mine) / max(1, len(hi | mine)) >= 0.5
@@ -159,6 +165,13 @@ def fold_tab(st, rd, hero, D=None):
             if d['count'] is None or k[1] > d['count']:
                 d['times'].append({'deaths': k[1], 'first_seen': t, 'file': rd.get('file')})
                 d['count'] = k[1]
+    # alive or dead on this Tab frame: the respawn timer (or SPECTATING) says dead; the timer gives the respawn time,
+    # which identifies the death (two frames of one death have the same respawn time)
+    rs = rd.get('respawn') or {}
+    if t is not None:
+        dead = bool(rs.get('dead')) or spectating(rd)
+        b['deaths']['last_tab'] = {'t': t, 'dead': dead, 'file': rd.get('file'),
+                                   'respawn_at': t + rs['seconds'] if dead and rs.get('seconds') is not None else None}
     # death panel: every distinct panel, tied to the death count when it was read
     idp = rd.get('incoming_damage')
     if idp and idp.get('rows') and me is not None:
@@ -207,7 +220,8 @@ def panel_summary(rd, D, me):
     top = sorted((r for r in rows if isinstance(r.get('amount'), int)), key=lambda r: -r['amount'])[:4]
     parts = [f"{r['attacker'] if r.get('enemy', True) else 'attacker not read'} {r['source']} {r['amount']:,}"
              + (f" {r['type']}" if r.get('type') and r['type'] != 'unknown' else '') for r in top]
-    return {'total': tot, 'rows_sum': rs, 'killer': killer, 'top': parts,
+    att = sorted({r['attacker'] for r in rows if r.get('enemy') and r.get('attacker')})
+    return {'total': tot, 'rows_sum': rs, 'killer': killer, 'top': parts, 'attackers': att,
             'hidden': (tot - rs) if tot and rs <= tot else None}
 
 
@@ -281,6 +295,35 @@ def render_slots(st, now_t, items_now):
               f"slot opens per enemy Walker destroyed [game text]).")
 
 
+def dead_now(st, rd, now_t):
+    """From the shop frame itself: (first line of the block or None, deaths at least). Dead = the 'Respawn in'
+    timer on the shop screen. The death is 'read' when the last Tab read was taken during the same death (same
+    respawn time within 5 s); otherwise the Tab death count is from before it."""
+    rs = rd.get('respawn') or {}
+    if not rs.get('dead'):
+        return None, None
+    d = B(st)['deaths']
+    n_s = rs.get('seconds')
+    resp = f"respawn in {n_s} s" if n_s is not None else "respawn timer on screen, seconds not read"
+    lt = d.get('last_tab') or {}
+    k = d.get('count')
+    same = False
+    if lt.get('dead') and now_t is not None and lt.get('t') is not None:
+        if lt.get('respawn_at') is not None and n_s is not None:
+            same = abs(lt['respawn_at'] - (now_t + n_s)) <= 5
+        else:
+            same = now_t - lt['t'] <= 30      # dead on a Tab read under 30 s ago: the same death
+    if same:
+        panel = next((p for p in B(st)['panels'] if p['death_no'] == k), None)
+        return (f"You are dead now ({resp}) [shop screen]. This death was read on the Tab screen at "
+                f"{mmss(lt['t'])}: death no. {k}" + ("; its panel is below." if panel else "; no panel was read for it.")), k
+    if k is None:
+        return (f"You are dead now ({resp}) [shop screen]. This death has not been read: no panel, killer unknown; "
+                f"no death count read yet."), None
+    return (f"You are dead now ({resp}) [shop screen]. This death has not been read: no panel, killer unknown; the "
+            f"deaths count as of {mmss(d.get('as_of'))} was {k}, so it is at least {k + 1}."), k + 1
+
+
 def render_deaths(st, now_t):
     b = B(st)
     d = b['deaths']
@@ -347,7 +390,8 @@ def lists_snapshot(st):
 # The board does not mark the local player. Two things on a Tab frame are the player's own: the upgrade panel
 # (always, even while spectating) and the HUD item grid (unless the player is dead and spectating a teammate).
 # A column is the player when the HUD's confident items match that column's items (Jaccard >= 0.6, the next
-# column at least 0.3 lower) and the column's board tiers do not contradict the panel; settled after 2 frames
+# column at least 0.3 lower) and the column's board tiers confirm the panel (3+ bars read, none different), and
+# the frame does not show 'SPECTATING' (then the HUD is a teammate's); settled after 2 frames
 # agree and none disagrees (one frame when the panel's tiers are found in that column only). Before any items
 # are owned, the panel tiers alone vote when exactly one column has the same non-zero tiers (weak, 3 frames).
 LOCAL_J, LOCAL_MARGIN = 0.6, 0.3
@@ -377,15 +421,27 @@ def detect_local(st, rd):
         its = _conf_items(p)
         j = len(hud & its) / len(hud | its) if hud and its else 0.0
         bt = (p.get('ability_tiers') or {}).get('value')
-        tier_ok = None if not pt or not bt or None in pt or None in bt else (list(bt) == list(pt))
+        tier_ok = None
+        if pt and bt:
+            both = [(x, y) for x, y in zip(bt, pt) if x is not None and y is not None]
+            if any(x != y for x, y in both):
+                tier_ok = False          # a read bar that is not the panel's: not this column
+            elif len(both) >= 3:
+                tier_ok = True
         scores.append((j, h, tier_ok, len(hud & its), len(hud | its)))
     scores.sort(reverse=True)
     ev = None
+    if spectating(rd):
+        L['spectating'] = L.get('spectating', 0) + 1
+        hud = set()                      # the HUD is a teammate's: no HUD vote
     if hud and scores and scores[0][0] >= LOCAL_J and (len(scores) < 2 or scores[0][0] - scores[1][0] >= LOCAL_MARGIN):
         j, h, tok, a, b = scores[0]
         if tok is False:
             # the HUD matches a column whose tiers are not the panel's: spectating that teammate
             L['against'][h] = L['against'].get(h, 0) + 1
+        elif tok is None:
+            # too few bars read to confirm the column (match 3: 4 of 5 wrong votes were spectating frames like this)
+            L.setdefault('unconfirmed', {})[h] = L.setdefault('unconfirmed', {}).get(h, 0) + 1
         else:
             same_tiers = sum(1 for x in scores if x[2])
             # HUD match plus the panel's tiers found in this column only: one frame is enough

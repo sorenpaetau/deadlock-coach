@@ -193,16 +193,17 @@ def rules_block(items="full"):
 # only for the items that bear on this moment; the tools give the rest.
 RULES_SECTIONS = [
     ("ontology/mechanics/economy_and_slots.md", ("Tiers and costs", "Investment bonuses", "Item slots")),
-    ("ontology/mechanics/damage_and_stacking.md", ("Damage types", "Stacking rules")),
-    ("ontology/mechanics/healing_and_antiheal.md", ("Global rules", "Healing reduction")),
-    ("ontology/mechanics/removal_and_immunity.md", ('What the "Unstoppable" state', "What gets through each defensive tool")),
+    ("ontology/mechanics/damage_and_stacking.md", ("Damage types",)),
 ]
+# round 4: the match-3 test coach used none of the healing / removal sections, the stacking rules or the item
+# descriptions in the index; those are one tool call away (`interaction`, `lookup`).
 
 
 def rules_summary():
     parts = ["<rules_and_numbers>",
-             "Rule sections, verbatim from the mechanics pages named (the rest of each page, the Dispel Magic removal "
-             "list, who heals what, headshots and falloff are behind the tools: `interaction` (does X remove / block "
+             "Rule sections, verbatim from the mechanics pages named (the rest of each page, stacking, healing and "
+             "anti-heal, removal and immunity, the Dispel Magic removal list, headshots and falloff are behind the "
+             "tools: `interaction` (does X remove / block "
              "Y), `what_answers` (shop answers to a hero or effect), `lookup` (full item, hero, ability or effect "
              "entry), `calculator`, `ability_numbers`)."]
     for page, heads in RULES_SECTIONS:
@@ -213,11 +214,20 @@ def rules_summary():
             if m:
                 got.append(m.group(0).strip())
         parts.append(f"=== {page} (sections: {'; '.join(heads)}) ===\n" + "\n\n".join(got))
-    parts.append(f"=== {ITEMS}, one line per item: name | slot tier cost | what it does (clipped). The full entry "
-                 f"(stats, Enhanced / Corrupted lines) is in <items_for_this_moment> for the items that bear on this "
-                 f"moment, and one `lookup` call away for the rest ===\n{short_item_index()}")
+    parts.append(f"=== {ITEMS}, every shop item by slot and tier (name only). The full entry (stats, what it does, "
+                 f"Enhanced / Corrupted lines) is in <items_for_this_moment> for the items that bear on this moment, "
+                 f"and one `lookup` call away for the rest ===\n{grouped_item_index()}")
     parts.append("</rules_and_numbers>")
     return "\n\n".join(parts)
+
+
+def grouped_item_index():
+    """Names grouped by slot and tier: 'Weapon T1 (800): A, B, ...'."""
+    groups = {}
+    for e in CT._items_md_entries():
+        groups.setdefault((e["slot"], e["tier"], e["cost"]), []).append(e["name"])
+    return "\n".join(f"{sl} T{t} ({c}): " + ", ".join(sorted(v)) for (sl, t, c), v in
+                     sorted(groups.items(), key=lambda kv: (kv[0][0], int(kv[0][1] or 0), int(kv[0][2] or 0))))
 
 
 def short_item_index(desc_chars=80):
@@ -250,13 +260,11 @@ def relevant_items(build, inv, R, D):
     names = []
     for c in (build or {}).get("categories") or []:
         names += [t["item"] for t in c["tiles"] if t["item"] not in owned]
-    names += owned
+    # round 4: your own items and enemy-held items dropped (the test coach used 4-6 entries per moment, all build
+    # candidates; enemy items' effects are in <enemy_items_in_play>, any entry is one `lookup` away)
     for e in CT._items_md_entries():
         if any(x in owned for x in I.comps(e["name"])):
             names.append(e["name"])
-    for e in (R or {}).get("enemies") or []:
-        for its in (e.get("items") or {}).values():
-            names += its
     out, seen = [], set()
     for n in names:
         if not n or n in seen:
@@ -265,8 +273,8 @@ def relevant_items(build, inv, R, D):
         ent = CT.items_md_entry(n)
         if ent:
             out.append(f"### {n}\n{ent}")
-    return ("<items_for_this_moment source=\"out/items.md, full entries: the build's unowned items, your items and "
-            "their upgrades, items an enemy holds; every other item is one line in the index\">\n"
+    return ("<items_for_this_moment source=\"out/items.md, full entries: the build's unowned items and the "
+            "upgrades of your items; every other item (yours and the enemies' included) is one `lookup` away\">\n"
             + "\n\n".join(out) + "\n</items_for_this_moment>")
 
 
@@ -517,9 +525,21 @@ def drop_section(text, words):
     return re.sub(r"^## [^\n]*" + re.escape(words) + r"[^\n]*\n.*?(?=^## |\Z)", "", text, flags=re.M | re.S | re.I)
 
 
-def hero_sheets(R, answers_on=True):
+def enemy_line(q, hero, sheet_text):
+    """One line for an enemy without a full card in a buy request: damage label and ability names."""
+    names = []
+    for ln in q.hero_card(hero, compact=True).splitlines()[1:]:
+        h = re.match(r"(\d|ult) (.+?)(?: \(.*\))?$", ln.split(" — ", 1)[0])
+        if h and not ln.startswith(" "):
+            names.append(("ult " if h.group(1) == "ult" else "") + h.group(2))
+    lab = re.search(r"\*\*Label: (\w+)\*\*", sheet_section(sheet_text, "damage profile"))
+    return f"{lab.group(1) if lab else '?'}; abilities: {', '.join(names)}"
+
+
+def hero_sheets(R, answers_on=True, full_enemies=None):
     """Per-match hero block: your whole sheet, one line per teammate (with what it gives allies), a structured
-    card per enemy. Sorted, so the block is identical for every press of a match and stays cached."""
+    card per enemy. Sorted, so the block is identical for every press of a match and stays cached.
+    `full_enemies` (buy requests): only these enemies get the full card, the rest one line each."""
     q = structured()
     table = q.effects_table()
     rows = R.get("players") or []
@@ -528,7 +548,7 @@ def hero_sheets(R, answers_on=True):
     enemy = sorted({r["hero"].rstrip("?") for r in rows if r["team"] == "enemy"})
     order = [(you[0]["hero"].rstrip("?"), "you")] if you else []
     order += [(h, "teammate") for h in ours] + [(h, "enemy") for h in enemy]
-    full, mates, foes, missing, legend = [], [], [], [], {}
+    full, mates, foes, missing, legend, short = [], [], [], [], {}, []
     for h, role in order:
         p = os.path.join(PROJECT, "ontology", "heroes", slug(h) + ".md")
         text = ""
@@ -547,18 +567,23 @@ def hero_sheets(R, answers_on=True):
                                 f"answers to them): {src} ===\n{drop_section(text, 'Effects this hero applies').strip()}")
             elif role == "teammate":
                 mates.append(f"- {h}: {teammate_line(q, h, text, table)}")
+            elif full_enemies is not None and h not in full_enemies:
+                short.append(f"- {h}: {enemy_line(q, h, text)}")
             else:
                 foes.append(f"=== {h} (enemy) ===\n{enemy_card(q, h, text, legend, answers_on)}")
         except (ValueError, KeyError, FileNotFoundError):
             missing.append(h)
     parts = full + (["=== Teammates (one line each; \"gives allies\" from the structured files) ===\n"
                      + "\n".join(mates)] if mates else [])
-    if foes:
+    if foes or short:
         parts.append("=== Enemies ===\n" + (legend_text(legend) if answers_on else
                      "Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade "
                      "tier), damage numbers with their scaling and upgrade lines. The shop answers to each effect are "
                      "one `what_answers` call away."))
     parts += foes
+    if short:
+        parts.append("=== Other enemies (one line each: not in a death panel read this match and not among the two "
+                     "with the most souls; `lookup` gives the full card) ===\n" + "\n".join(short))
     return "<hero_sheets>\n" + "\n\n".join(parts) + "\n</hero_sheets>", [h for h, _ in order], missing
 
 
@@ -799,7 +824,9 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
         finally:
             SR.CLOCK_AT = None
         # the Tab read's own slots and souls-in-hand lines are older than the shop's HUD: leave them to buy_moment
-        state = "\n".join(ln for ln in state.splitlines() if not re.match(r"\s+(Slots|Souls in hand)\b", ln))
+        # and its own-item list is older than the shop HUD read in <buy_moment>: dropped (round 4: the coach was
+        # reading two lists of its own items)
+        state = "\n".join(ln for ln in state.splitlines() if not re.match(r"\s+(Slots|Souls in hand|Items \()", ln))
         tab_t, _ = BMM.game_time(st, tab[2])
         ago = f"{int(clock - tab_t)} s" if clock is not None and tab_t is not None else "an unknown time"
         tab_note = (f"The state_read block below is the last Tab read ({tab[2].get('file')}, game time {BM.mmss(tab_t)}, "
@@ -819,8 +846,15 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
     text = (f"<buy_moment>\n{block}\n</buy_moment>\n\n" + (notes_text + "\n\n" if notes_text else "")
             + f"<state_read>\n{state}\n</state_read>\n\n"
             "The player is at the shop now. Write the message now.")
+    # full enemy cards: the attackers of the last two death panels read, and the two enemies with the most souls
+    full = set()
+    for pn in BMM.B(st)["panels"][-2:]:
+        full |= set((pn.get("summary") or {}).get("attackers") or [])
+    rich = sorted((p for p in (R or {}).get("players") or [] if p.get("team") == "enemy" and p.get("souls")),
+                  key=lambda p: -p["souls"])[:2]
+    full |= {p["hero"].rstrip("?") for p in rich}
     return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo,
-                  "inv": inv, "build": build}
+                  "inv": inv, "build": build, "full_enemies": full}
 
 
 def MS_cap(rec):
@@ -950,7 +984,7 @@ def buy_body(a, text, info, tools, system_text):
     structured()
     R = info["R"]
     if R:
-        sheets, _, _ = hero_sheets(R, answers_on=False)
+        sheets, _, _ = hero_sheets(R, answers_on=False, full_enemies=info.get("full_enemies"))
         items = enemy_items(structured(), R)
     else:
         sheets, items = "<hero_sheets>\n(no Tab read yet)\n</hero_sheets>", ""
