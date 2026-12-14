@@ -250,8 +250,8 @@ Accuracy against eye, per field (souls, K/D/A, max HP; 36 per frame):
 ## Shop frames
 
 Shop detected by a flat beige patch (88,77,63) in the empty part of the panel: 22 of 35 `shop_*` frames.
-What the shop shows (all frames were on the owner's loaded build page): build title ("Paystar Daggers Protest Build
-DAGGERS AMP REVERB!!"), section headers with the author's notes ("The lane", "Break in case of good lane",
+What the shop shows (all frames were on the owner's loaded build page): build title (the loaded build's title),
+section headers with the author's notes ("The lane", "Break in case of good lane",
 "Lane counterbuys OPTIONAL", "Midgame counterbuys OPTIONAL", "Surprise!!...", "For when it's working...",
 "It's just so funny"), ~36 item tiles with names under them, an **OWNED** banner on bought tiles, an
 **UPGRADE** banner on a tile whose component you own, red-tinted tiles = can't afford now (by eye: tier I tiles stay

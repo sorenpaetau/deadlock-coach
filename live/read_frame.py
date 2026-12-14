@@ -30,6 +30,7 @@ import read_digits as DG             # noqa: E402
 import read_kda as KDA               # noqa: E402
 import read_names as NM              # noqa: E402
 import ocr_win as OCR                # noqa: E402
+import read_shop as RS               # noqa: E402
 
 REF_CX = 1720.0
 
@@ -103,13 +104,12 @@ def read_match_id(img):
 
 # ---------------------------------------------------------------- frame kind
 def is_shop(a):
-    """The shop panel's empty area is a flat beige (88,77,63) at x 2567-2817, y 1000-1250."""
-    r = a[1000:1250, 2567:2817].reshape(-1, 3)
-    med = np.median(r, axis=0)
-    return bool(np.abs(med - np.array([88, 77, 63])).max() < 8 and r.std(axis=0).mean() < 10)
+    """Shop open (or dimmed by a dialog): the teal title bar, else the flat beige panel; see read_shop.shop_state."""
+    return RS.shop_state(a) is not None
 
 
 # ---------------------------------------------------------------- HUD (bottom left)
+GROUPED = r'\d{1,3}(?:[,.;]\d{3})*'      # 875 / 2,317 / 3.466 (OCR reads the comma as . or ;)
 HUD_SLOT = 72          # own item slots, 2 rows x 6, top-left (35 + 82c, 1260 + 82r)
 
 
@@ -141,13 +141,16 @@ def read_hud(img, items):
         if 'HAUNTED' in ln['text'].upper() or 'NEXT' in ln['text'].upper():
             continue
         for w in ln['words']:
-            m = re.fullmatch(r'[0-9][0-9,\.]*', w['text'])
+            # a souls figure of 1,000+ is printed with a thousands separator; '25718' (for 2,571) and ',607' (a
+            # lost leading digit) were the two wrong reads on 45 shop frames, both without a proper grouping
+            m = re.fullmatch(GROUPED, w['text'])
             if m and w['h'] > best_h and w['h'] > 24:
                 best_h, v = w['h'], num(w['text'])
     if v is None:
         # fallback; a 1-2 digit result here was always junk (e.g. '46' for 1,698 on a snowy background)
         def p_fb(t):
-            n = num(re.split(r'[^0-9,]', t.strip())[0]) if t.strip() else None
+            tok = re.split(r'[^0-9,.;]', t.strip())[0] if t.strip() else ''
+            n = num(tok) if re.fullmatch(GROUPED, tok) else None
             return n if n is not None and n >= 100 else None
         v, r2 = ocr_try(crop(img, (148, gy - 105, 420, gy - 25)), p_fb)
         raw += ' || ' + r2
@@ -337,60 +340,16 @@ def read_scoreboard_text(img, dy, layout, hero_names, T):
 
 
 # ---------------------------------------------------------------- shop
-def read_shop(img, item_names):
-    box = (1340, 30, 2840, 1300)
-    lines = OCR.ocr(crop(img, box), scale=1.5, words=True)
-    L = []
-    for ln in lines:
-        ws = ln['words']
-        x0 = min(w['x'] for w in ws) + box[0]; x1 = max(w['x'] + w['w'] for w in ws) + box[0]
-        y0 = min(w['y'] for w in ws) + box[1]; y1 = max(w['y'] + w['h'] for w in ws) + box[1]
-        L.append({'text': ln['text'], 'x0': x0, 'x1': x1, 'y0': y0, 'y1': y1, 'cx': (x0 + x1) / 2})
-    title = next((l['text'] for l in L if 'Build' in l['text'] and l['y0'] < 110), None)
-    owned_marks = [l for l in L if 'OWNED' in l['text'].upper()]
-    used = set()
-    found = []
-    L_sorted = sorted(range(len(L)), key=lambda i: (L[i]['y0'], L[i]['x0']))
-    for i in L_sorted:
-        if i in used:
-            continue
-        li = L[i]
-        if len(li['text']) > 28 or 'OWNED' in li['text'].upper():
-            continue
-        cands = [(li['text'], [i])]
-        # second line of a two-line tile name: just below, same column
-        for j in L_sorted:
-            lj = L[j]
-            if j != i and j not in used and 0 < lj['y0'] - li['y0'] < 30 and abs(lj['cx'] - li['cx']) < 40:
-                cands.append((li['text'] + ' ' + lj['text'], [i, j]))
-        best = None
-        for txt, ids in cands:
-            name, r = fuzzy(txt, item_names, 0.8)
-            if name and (best is None or r > best[1]):
-                best = (name, r, ids, txt)
-        if not best:
-            continue
-        used.update(best[2])
-        top = min(L[k]['y0'] for k in best[2])
-        cx = np.mean([L[k]['cx'] for k in best[2]])
-        owned_ocr = any(abs(o['cx'] - cx) < 55 and 25 < top - o['y0'] < 110 for o in owned_marks)
-        # The "OWNED" banner is mint-green text across the greyed tile art above the name. OCR finds only some of
-        # them, so also count mint pixels (green item art can be mint too, e.g. Battle Vest, Counterspell, hence a
-        # band rather than a threshold). Measured in the 30 px strip where the banner sits:
-        # owned tiles 0.23-0.24, others 0-0.08, green art up to 0.17 / 0.34. A popup over the tile hides it.
-        t = np.asarray(img.crop((int(cx - 38), int(top - 75), int(cx + 38), int(top - 45)))).astype(np.int32)
-        r, g, b = t[..., 0], t[..., 1], t[..., 2]
-        mint = float(((g > 150) & (g - r > 40) & (b > 100) & (g - b > 10)).mean())
-        by_colour = 0.20 <= mint <= 0.30
-        owned = owned_ocr or by_colour
-        found.append({'item': best[0], 'ocr': best[3], 'ratio': best[1], 'x': round(cx), 'y': round(top),
-                      'owned_mark': owned, 'owned_by': ('ocr' if owned_ocr else '') + (' colour' if by_colour else ''),
-                      'mint_share': round(mint, 3)})
-    sections = [l['text'] for l in L if l['text'].lower().startswith(('lane counter', 'midgame counter', 'break in',
-                                                                         'surprise', 'for when', "it's just",
-                                                                         'the lane'))]
-    return {'build_title': title, 'items': found, 'sections_seen': sections,
-            'method': 'program:ocr (names, OWNED marks) + colour (OWNED banner)'}
+_SLOTS = None
+
+
+def read_shop(img, item_names, a=None):
+    """The shop's build view: live/read_shop.py (title, category boxes in order, tiles in order, owned marks)."""
+    global _SLOTS
+    if _SLOTS is None:
+        _SLOTS = RS.item_slots()
+    names = sorted(set(item_names) | set(_SLOTS))
+    return RS.read(img, names, _SLOTS, a)
 
 
 # ---------------------------------------------------------------- main
@@ -418,9 +377,10 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
     mid = OCR.ocr(crop(img, (1450, 770, 1990, 860)), scale=2)
     rec['match_id'] = read_match_id(img)
     if name.startswith('shop_'):
-        if is_shop(a):
+        state = RS.shop_state(a)
+        if state:
             rec['kind'] = 'shop'
-            rec['shop'] = read_shop(img, item_names)
+            rec['shop'] = read_shop(img, item_names, a)
         else:
             rec['kind'] = 'play'
         rec['hud'] = read_hud(img, items)

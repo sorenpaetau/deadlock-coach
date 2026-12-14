@@ -3,6 +3,13 @@
     python live/coach_live.py --hero Celeste                       # watch data/screens for new tab_*.png
     python live/coach_live.py --hero Celeste --dry-run             # everything except the model call
     python live/coach_live.py --hero Celeste --replay F1.png F2.png --dry-run
+    python live/coach_live.py --hero Celeste --buy-request data/screens/match2/shop_204853_065.png \
+        --history data/screens/match2/readings          # print the buy request for one saved shop frame
+
+A Tab frame (tab_*.png) gives the state request. A shop frame (shop_*.png, taken just after B) gives the buy
+request: the buy-moment block (live/buy_moment.py: the loaded build in its order with owned marks, souls in hand,
+slots, enemy items new since the previous shop moment) + the build author's notes when the build file is on disk
++ the state read of the latest Tab frame, labelled with its age; the rest of the request is the same.
 
 Per frame: live/read_frame.py (one screenshot -> reading JSON) -> live/state_read.py (reading + earlier readings
 of the same match -> state read) -> one Anthropic Messages API call -> publish data/live/latest.json and append
@@ -502,11 +509,12 @@ def enemy_items(q, R):
 
 
 # ------------------------------------------------------------------ the model call (raw HTTPS, urllib)
-def request_body(model, system_text, sheets, state, think, ttl="1h", items="", tools=None):
+def request_body(model, system_text, sheets, state, think, ttl="1h", items="", tools=None, fresh=None):
     # Both breakpoints get the same TTL (a longer TTL may not follow a shorter one; shared/prompt-caching.md).
     # Tools render before system, so breakpoint 1 caches tools + system together.
     cc = {"type": "ephemeral", "ttl": "1h"} if ttl == "1h" else {"type": "ephemeral"}
-    fresh = (items + "\n\n" if items else "") + f"<state_read>\n{state}\n</state_read>\n\nWrite the message now."
+    if fresh is None:
+        fresh = (items + "\n\n" if items else "") + f"<state_read>\n{state}\n</state_read>\n\nWrite the message now."
     body = {"model": model}
     if tools:
         body["tools"] = tools
@@ -634,6 +642,119 @@ def split_parts(text):
     return out
 
 
+# ------------------------------------------------------------------ buy moments (shop frames)
+def hero_api_id(D, hero):
+    try:
+        return (D.api_heroes or {}).get(D.find_hero(hero), {}).get("id")
+    except SystemExit:
+        return None
+
+
+def buy_request_parts(rec, st, hero, history, last_tab=None):
+    """Shop reading + match memory (changed in place) -> (fresh text of the buy request, info). The state read
+    comes from the latest Tab reading captured before this frame (last_tab, else searched in `history`)."""
+    import buy_moment as BM
+    import state_read as SR
+    cap = MS_secs(rec.get("captured"))
+    tab = None
+    if last_tab and os.path.exists(last_tab):
+        tab = (None, last_tab, json.load(open(last_tab, encoding="utf-8")))
+    elif history and cap is not None:
+        tab = BM.latest_tab(history, cap)
+    R, D, state, notes = None, None, None, []
+    if tab:
+        R, D = SR.build(tab[1], hero, [], history)
+        state = SR.render(R, D)
+        clock, gap = BM.clock_from_tab(rec, tab[2])
+        hc, n = BM.clock_from_history(history, cap) if cap is not None else (None, 0)
+        if hc is not None and n >= 3:
+            clock = hc
+        clock_note = (f"no clock on the shop screen: estimated from the capture time and the clocks of the last "
+                      f"{n} Tab read(s); the last Tab read showed {R.get('clock')}, captured {gap} s before this frame"
+                      if hc is not None and n >= 3 else
+                      f"no clock on the shop screen: the last Tab read showed {R.get('clock')}, captured {gap} s "
+                      f"before this frame")
+        tab_note = (f"The state_read block below is from that Tab read ({tab[2].get('file')}, game time {R.get('clock')}, "
+                    f"{gap} s before this shop frame). For your own souls, items and slots this shop read is newer.")
+    else:
+        D = SR.C.Data(SR.C.DEFAULT_DATA, SR.C.DEFAULT_API)
+        clock, clock_note = None, "no Tab read yet in this match: game time unknown"
+        tab_note = "No Tab read yet in this match: no enemy or soul-gap state."
+        state = "(no Tab read yet)"
+    n = BM.fold_shop(st, rec, clock)
+    notes += n
+    block, snap, inv = BM.render(rec, st["shop"], R, D, clock, clock_note, tab_note)
+    BM.moment(st, rec, R, clock, snap, inv)
+    build = BM.settled_build(st["shop"])
+    notes_text, binfo = BM.author_notes(build, hero_api_id(D, hero))
+    text = (f"<buy_moment>\n{block}\n</buy_moment>\n\n" + (notes_text + "\n\n" if notes_text else "")
+            + f"<state_read>\n{state}\n</state_read>\n\n"
+            "The player is at the shop now. Write the message now.")
+    return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo}
+
+
+def MS_secs(hms):
+    import match_state as MS
+    return MS.secs(hms) if hms else None
+
+
+def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
+    """For saved frames: read (or reuse) every shop frame of the same folder up to `frame`, fold them in capture
+    order into a fresh memory, and return (fresh text, info) for `frame`. Readings are cached in
+    <history>/shop/ (gitignored data/)."""
+    import read_frame as RF
+    import read_scoreboard as SB
+    import read_digits as DG
+    folder = os.path.dirname(os.path.abspath(frame))
+    shop_readings = shop_readings or os.path.join(history, "shop")
+    os.makedirs(shop_readings, exist_ok=True)
+    icons = icons or rel("data/icons")
+    frames = sorted(glob.glob(os.path.join(folder, "shop_*.png")))
+    target = os.path.abspath(frame)
+    frames = [f for f in frames if os.path.basename(f) <= os.path.basename(target)]
+    refs = None
+    st = {}
+    out = None
+    for f in frames:
+        rp = os.path.join(shop_readings, os.path.basename(f)[:-4] + ".json")
+        if os.path.exists(rp):
+            rec = json.load(open(rp, encoding="utf-8"))
+        else:
+            if refs is None:
+                items, heroes = SB.load_refs(icons)
+                SB.prep_ref_features(items)
+                refs = (items, heroes, [h["name"] for h in heroes], sorted({i["name"] for i in items}),
+                        DG.load_templates(), {})
+            rec = RF.read_frame(f, icons, *refs)
+            write_json_atomic(rp, rec)
+        if rec.get("kind") != "shop" or not (rec.get("shop") or {}).get("state"):
+            continue
+        out = buy_request_parts(rec, st, hero, history)
+    if out is None or os.path.basename(target) not in out[1]["block"]:
+        raise SystemExit(f"{frame}: not a shop frame with the shop open")
+    return out
+
+
+def print_buy_request(a):
+    """--buy-request: the whole request a model would get for one saved shop frame, as plain text."""
+    text, info = offline_buy_block(a.buy_request, a.hero, a.history, None, a.icons)
+    tools = CT.definitions() if a.tool_rounds > 0 else None
+    system_text, _ = static_system(bool(tools), a.items)
+    structured()
+    R = info["R"]
+    sheets, _, _ = hero_sheets(R)
+    items = enemy_items(structured(), R)
+    fresh = (items + "\n\n" if items else "") + text
+    body = request_body(a.model, system_text, sheets, None, a.think, a.cache_ttl, items, tools, fresh=fresh)
+    if a.print_request:
+        print(json.dumps(body, ensure_ascii=False, indent=1))
+        return
+    print("=== tools: " + (", ".join(t["name"] for t in tools) if tools else "none"))
+    print("=== system\n" + body["system"][0]["text"])
+    for b in body["messages"][0]["content"]:
+        print("=== user\n" + b["text"])
+
+
 # ------------------------------------------------------------------ the pipeline
 class Coach:
     def __init__(self, a):
@@ -670,6 +791,7 @@ class Coach:
         self.item_names = sorted({i["name"] for i in self.items})
         self.T = DG.load_templates()
         self.cache = {}
+        self.last_tab = None
         print(f"reader loaded in {time.perf_counter() - t:.1f} s", flush=True)
 
     # ---- publishing
@@ -710,6 +832,8 @@ class Coach:
             return
         T["read_s"] = round(time.perf_counter() - t0, 2)
         clock = (rec.get("clock") or {}).get("value")
+        if rec.get("kind") == "shop":
+            return self.process_shop(path, rec, base, T, mtime, live, t0)
         if rec.get("kind") != "tab" or not clock:
             print(f"{name}: skipped ({rec.get('kind')}, clock {clock or 'not read'}) in {T['read_s']} s", flush=True)
             return
@@ -725,6 +849,7 @@ class Coach:
         except Exception as e:                          # the memory must never stop the coach
             print(f"{name}: match memory skipped: {type(e).__name__}: {e}", flush=True)
         write_json_atomic(rpath, rec)
+        self.last_tab = rpath
         mid = self.resolve_match((rec.get("match_id") or {}).get("carried") or (rec.get("match_id") or {}).get("value"))
         base.update(clock=clock, match_id=mid)
         # 2. state read
@@ -834,6 +959,51 @@ class Coach:
               flush=True)
         print(text + "\n", flush=True)
 
+    # ---- one shop frame: the buy request
+    def process_shop(self, path, rec, base, T, mtime, live, t0):
+        name = os.path.basename(path)
+        rpath = os.path.join(self.readings_dir, name[:-4] + ".json")
+        write_json_atomic(rpath, rec)
+        if (rec.get("shop") or {}).get("state") is None:
+            print(f"{name}: skipped (shop frame, but the shop is not open on it)", flush=True)
+            return
+        t1 = time.perf_counter()
+        st = self.MS.load(self.state_path) or self.MS.new_state()
+        try:
+            text, info = buy_request_parts(rec, st, self.a.hero, self.a.history, self.last_tab)
+        except SystemExit as e:
+            self.publish(dict(base, kind="buy", status="error", error=f"buy moment failed: {e}", timings=T), False)
+            print(f"{name}: buy moment failed: {e}", flush=True)
+            return
+        self.MS.save(self.state_path, st)
+        T["state_s"] = round(time.perf_counter() - t1, 2)
+        R = info["R"]
+        sheets, board, missing = hero_sheets(R) if R else ("<hero_sheets>\n(no Tab read yet)\n</hero_sheets>", [], [])
+        items = enemy_items(structured(), R) if R else ""
+        fresh = (items + "\n\n" if items else "") + text
+        body = request_body(self.a.model, self.system_text, sheets, None, self.a.think, self.a.cache_ttl, items,
+                            self.tools, fresh=fresh)
+        with open(os.path.join(self.live_dir, "last_request.json"), "w", encoding="utf-8") as f:
+            json.dump(body, f, ensure_ascii=False, indent=1)
+        T["total_s"] = round(time.perf_counter() - t0, 2)
+        base.update(kind="buy", clock=info["clock"], buy_moment=info["block"], warnings=info["notes"])
+        if self.dry:
+            self.publish(dict(base, status="dry_run", message=None, parts={}, usage=None, timings=T))
+            print(f"{name} [about {info['clock']}] buy moment, dry run: read {T['read_s']} s, block {T['state_s']} s; "
+                  f"block {len(info['block']):,} chars, fresh part {len(fresh):,} chars (~{est_tokens(len(fresh)):,} tok)",
+                  flush=True)
+            print("  request outline (render order):\n    " + CL.describe_request(body).replace("\n", "\n    "),
+                  flush=True)
+            if self.a.print_request:
+                print(json.dumps(body, ensure_ascii=False, indent=1), flush=True)
+            return
+        res = CL.tool_loop(body, lambda b: call_api(self.key, b, self.a.timeout), CT.run_tool,
+                           max_tool_rounds=self.a.tool_rounds, tail_ttl="5m" if self.tools else None)
+        T["total_s"] = round(time.perf_counter() - t0, 2)
+        self.publish(dict(base, status="ok" if res["text"] else "error", message=res["text"],
+                          parts=split_parts(res["text"] or ""), error=res["error"], usage=res["usage"], timings=T))
+        print(f"{name} [about {info['clock']}] buy moment:\n{res['text']}\n", flush=True)
+
     # ---- modes
     def replay(self, frames):
         for p in frames:
@@ -843,13 +1013,13 @@ class Coach:
         start = time.time()
         seen = set()
         folder = os.path.abspath(self.a.screens)
-        print(f"watching {folder} for new tab_*.png (Ctrl+C to stop)", flush=True)
+        print(f"watching {folder} for new tab_*.png and shop_*.png (Ctrl+C to stop)", flush=True)
         if self.dry:
             self.publish({"status": "idle", "dry_run": True, "hero": self.a.hero, "model": self.a.model,
                           "note": "waiting for a Tab press"}, False)
         while True:
             fresh = []
-            for p in glob.glob(os.path.join(folder, "tab_*.png")):
+            for p in glob.glob(os.path.join(folder, "tab_*.png")) + glob.glob(os.path.join(folder, "shop_*.png")):
                 if p in seen:
                     continue
                 try:
@@ -899,6 +1069,9 @@ def main():
                     help="where latest.json, session_<match>.jsonl and last_request.json go (the hub reads data/live)")
     ap.add_argument("--print-request", action="store_true", help="with --dry-run: print the whole request JSON")
     ap.add_argument("--poll", type=float, default=0.3, help="seconds between folder checks")
+    ap.add_argument("--buy-request", metavar="SHOP_FRAME",
+                    help="print the buy request for one saved shop frame (needs --history: that match's Tab readings); "
+                         "with --print-request as JSON. No model call.")
     a = ap.parse_args()
     if a.model not in MODELS:
         print(f"note: {a.model} is not one of the tested ids ({', '.join(MODELS)}); sent as given", flush=True)
@@ -907,6 +1080,9 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8")
     except AttributeError:
         pass
+    if a.buy_request:
+        print_buy_request(a)
+        return
     coach = Coach(a)
     try:
         if a.replay:
