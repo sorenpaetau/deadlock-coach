@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 44%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 44%, 3 abilities with counted damage).
 Caution, not counted in full: Setup Bishop (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -145,6 +145,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **execute** · Develop Queen (ultimate): 100 HP, base, T2 250 HP, heroes hit by the squares at or below this health are checkmated (executed) [text english.json#ability_chessmaster_queen_desc_active +2]
+  - no shop answer
 - **slow** · Develop Queen (ultimate): 15%, 1.5s, base, T2 30% [file ability-data.json#ability_chessmaster_queen.SlowPercent +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action

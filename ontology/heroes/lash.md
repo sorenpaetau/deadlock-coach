@@ -106,7 +106,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 33%, 3 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 33%, 3 abilities with counted damage).
 Caution, not counted in full: Ground Strike (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -128,6 +128,9 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Ground Strike (slot 1): 5.5 (+0.04/SP) spirit damage per m fallen, base, T3 12.1 spirit damage per m fallen, Damage Per Meter [file ability-cards.json#hero_lash.1.Info1]
+- **spirit damage** · Ground Strike (slot 1): 4.2 (+0.008137/SP) spirit damage per m fallen, base, T3 9.24 spirit damage per m fallen, Damage Per Meter (25m+) [file ability-cards.json#hero_lash.1.Damage]
+- **spirit damage** · Ground Strike (slot 1): 60 (+0.7905/SP) spirit damage, base, Stomp Damage [file ability-cards.json#hero_lash.1.Info1]
 - **fire rate slow** · Flog (slot 3): 30%, 3s, T2 [text english.json#ability_lash_flog_t2_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -146,6 +149,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Flog (slot 3): 65 (+0.85/SP) spirit damage, base, T3 145 spirit damage [file ability-cards.json#hero_lash.3.Info1]
 - **lift** · Death Slam (ultimate): duration: while lifted, until the slam, base, latched in sight and range through channel [text english.json#citadel_ability_lash_ultimate_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -162,6 +166,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Death Slam (ultimate): 105 (+0.974938/SP) spirit damage, base, Impact Damage [file ability-cards.json#hero_lash.4.Info1]
 - **stun** · Death Slam (ultimate): duration: while lifted, until the slam, base, latched in sight and range through channel [text english.json#citadel_ability_lash_ultimate_desc]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

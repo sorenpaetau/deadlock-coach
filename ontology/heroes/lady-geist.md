@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 43%, 2 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 43%, 2 abilities with counted damage).
 Caution, not counted in full: Malice (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -115,6 +115,7 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 On enemies:
 - **periodic damage** · Essence Bomb (slot 1): 30% original damage/s, 6s, T3, in spill [text english.json#ability_blood_bomb_t3_desc +2]
   - no shop answer
+- **spirit damage** · Essence Bomb (slot 1): 85 (+1.3/SP) spirit damage, base, T2 130 spirit damage [file ability-cards.json#hero_ghost.1.Info1]
 - **periodic damage** · Life Drain (slot 2): 24 (+0.3225/SP) HP/s, 2.5s, base, T1 37 HP/s, T2 5s, T3 37 HP/s, in range with line of sight [text english.json#ability_life_drain_desc +5]
   - no shop answer
 - **damage amp** · Malice (slot 3): 7%, 9s, base, T3 15%, per stack, from Lady Geist only [text english.json#ability_blood_shards_desc +3]
@@ -135,6 +136,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Malice (slot 3): 23 (+0.558/SP) spirit damage, base, T2 48.2 spirit damage [file ability-cards.json#hero_ghost.3.Info1]
 - **health swap** · Soul Exchange (ultimate): base, enemy and caster floors apply [text english.json#ability_health_swap_desc]
 - **silence** · Soul Exchange (ultimate): 3s, T2, within 25m [text english.json#ability_health_swap_t2_desc +1]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep

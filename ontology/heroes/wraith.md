@@ -107,7 +107,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 38%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 38%, 2 abilities with counted damage).
 Caution, not counted in full: Card Trick, Full Auto (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -133,6 +133,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Card Trick (slot 1): 45 (+0.55/SP) spirit damage, base, T2 85 spirit damage [file ability-cards.json#hero_wraith.1.Info1]
 - **spirit resist shred** · Card Trick (slot 1): 7%, 5s, base, T3 11%, diamond or joker [file ability-cards.json#hero_wraith.1.Info2 +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -140,6 +141,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Full Auto (slot 3): 2 (+0.045/SP) spirit damage per bullet, base, T3 2 spirit damage per bullet, Spirit Damage Per Bullet [file ability-cards.json#hero_wraith.3.Info1]
 - **disarm** · Telekinesis (ultimate): duration: during the lift, base, lift modifier [file ability-data.json#citadel_ability_psychic_lift.LiftModifier.DisarmModifier]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
@@ -175,6 +177,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Telekinesis (ultimate): 100 (+1/SP) spirit damage, base, T1 200 spirit damage [file ability-cards.json#hero_wraith.4.Info1]
 - **stamina lock** · Telekinesis (ultimate): 2.25s, base, T3 3.75s, on slam [text english.json#citadel_ability_psychic_lift_slam_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)

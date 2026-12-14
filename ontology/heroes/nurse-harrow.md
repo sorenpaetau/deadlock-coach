@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: spirit** (rotation share at mid >= 60%; share 67%, 2 abilities with counted damage).
+**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 67%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 

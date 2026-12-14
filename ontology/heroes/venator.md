@@ -110,7 +110,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 17%, 1 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 17%, 1 abilities with counted damage).
 Caution, not counted in full: Consecrating Grenade, Gutshot, Ira Domini (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -158,6 +158,10 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Hex-Lined Snap Trap (slot 3): 80 (+2.2/SP) spirit damage, base [file ability-cards.json#hero_priest.3.Info1]
+- **execute** · Ira Domini (ultimate): 8% health, base, the final, blessed stake executes heroes below this health share; T3 blesses every stake [text english.json#ability_priest_weaponswap_desc +1]
+  - no shop answer
+- **spirit damage** · Ira Domini (ultimate): 95 spirit damage, base, T2 160 spirit damage, Bonus Damage [file ability-cards.json#hero_priest.4.Info1]
 
 On self and allies:
 - **move speed** · Ira Domini (ultimate): self, 1.2 m/s, T1, while active [text english.json#ability_priest_weaponswap_t1_desc +1]

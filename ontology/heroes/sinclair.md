@@ -107,7 +107,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
 Caution, not counted in full: Vexing Bolt (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -122,6 +122,9 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Vexing Bolt (slot 1): 120 (+1.86/SP) spirit damage, base, T3 246 spirit damage, Max Damage [file ability-cards.json#hero_magician.1.Info1]
+- **spirit damage** · Vexing Bolt (slot 1): 60 (+0.93/SP) spirit damage, base, Minimum Damage [file ability-cards.json#hero_magician.1.Info1]
+- **spirit damage** · Spectral Assistant (slot 2): 15 (+0.36/SP) spirit damage, base, T3 27.6 spirit damage [file ability-cards.json#hero_magician.2.Info1]
 - **damage amp** · Rabbit Hex (slot 3): 15 (+0.0558/SP) %, 2s, base, T2 3s, T3 22%, transformed targets [text english.json#ability_magician_animalhexarea_desc +4]
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)

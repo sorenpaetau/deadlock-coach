@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 43%, 2 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 43%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -132,6 +132,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Kinetic Pulse (slot 1): 115 (+1.55/SP) spirit damage, base, T3 250 spirit damage [file ability-cards.json#hero_dynamo.1.Info1]
 - **periodic damage** · Singularity (ultimate): 75 (+0.28/SP) spirit DPS, 2.75s, base, T2 3.5s, within channel radius [text english.json#citadel_ability_self_vacuum_desc +3]
   - no shop answer
 - **pull** · Singularity (ultimate): duration: while inside the radius during the channel, base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]

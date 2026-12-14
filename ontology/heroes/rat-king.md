@@ -39,7 +39,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 1: Scrap Grenade
 - What it does [text]: Throw a grenade of scrap that detonates multiple times, dealing Bullet Damage and applying Slow. The grenade can be meleed to knock it away.
-- Base damage [file]: Detonation Damage (weapon-scaled); Big Detonation Damage (weapon-scaled)
+- Base damage [file]: Detonation Damage (weapon-scaled)
 - Numbers [file]: cooldown 26 s; range: none on the card
 - Spirit scaling [file]: Move Speed +0.08 x SP
 - Other card stats [file]: Detonation Damage 60; Move Speed 20%; Detonations 3; Detonation Radius 8m; Slow Duration 4s; Big Detonation Move Speed 40%; Slow Duration 4s
@@ -90,7 +90,6 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Scrap Grenade (cd 18 s): 0 counted
   - not counted: Detonation Damage: scales with weapon damage, calculator does not model it
-  - not counted: Big Detonation Damage: scales with weapon damage, calculator does not model it
 - [2] Rat Swarm (cd 24 s): 0 counted
   - not counted: Damage per Bite 9.4: per hit/stack/metre, the count is not in the files
 - [3] Royal Pestments (cd 14 s): 0 counted
@@ -109,7 +108,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 0%, 0 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 0%, 0 abilities with counted damage).
 Caution, not counted in full: Scrap Grenade, Rat Swarm, Rule, Ratannia! (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -200,7 +199,6 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Scrap Grenade: Detonation Damage: scales with weapon damage, calculator does not model it
-- Scrap Grenade: Big Detonation Damage: scales with weapon damage, calculator does not model it
 - Rat Swarm: Damage per Bite 9.4: per hit/stack/metre, the count is not in the files
 - Rule, Ratannia!: Damage: scales with weapon damage, calculator does not model it
 - Rule, Ratannia!: channel time missing in the files

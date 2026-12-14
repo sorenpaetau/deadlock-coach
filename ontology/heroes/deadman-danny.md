@@ -106,7 +106,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
 Caution, not counted in full: Strix Salvo, Chimera Mk1, Jettison Fuel, Close The Deal (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -125,9 +125,12 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Strix Salvo (slot 1): 27 (+0.62/SP) spirit damage, base, T2 57 spirit damage, T3 57 spirit damage [file ability-cards.json#hero_deadpack.1.Info1]
+- **spirit damage** · Strix Salvo (slot 1): 45 (+1.012/SP) spirit damage, base, T2 90 spirit damage, T3 90 spirit damage, Marked Damage [file ability-cards.json#hero_deadpack.1.Info1]
 - **knockup** · Chimera Mk1 (slot 2): 0.9s (not extended by duration items), base, dive impact [text english.json#ability_deadpack_rocketeer_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Chimera Mk1 (slot 2): 70 (+1.5/SP) spirit damage, base, T3 190 spirit damage, Explosion Damage [file ability-cards.json#hero_deadpack.2.Info1]
 - **bullet resist shred** · Jettison Fuel (slot 3): 15%, 7s, base, T3 25% [text english.json#ability_deadpack_flamethrower_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -137,6 +140,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **periodic damage** · Jettison Fuel (slot 3): 30 weapon DPS, duration: per second while exposed, base, in fuel spray [text english.json#ability_deadpack_flamethrower_desc +1]
   - no shop answer
+- **spirit damage** · Jettison Fuel (slot 3): 35 (+0.95/SP) spirit damage, base, T2 95 spirit damage, Burst Damage [file ability-cards.json#hero_deadpack.3.Info1]
 - **lift** · Close The Deal (ultimate): duration: until the crash landing, base, grabbed enemy [text english.json#ability_deadpack_ultimate_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -145,6 +149,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **periodic damage** · Close The Deal (ultimate): 3 (+0.09/SP) damage per m fallen, duration: while falling, base, T3 11 damage per m fallen, both heroes take Spirit damage while falling [text english.json#ability_deadpack_ultimate_desc +2]
   - no shop answer
+- **spirit damage** · Close The Deal (ultimate): 70 (+1/SP) spirit damage, base, T1 160 spirit damage, on impact; +55% against heroes below 50% health [file ability-cards.json#hero_deadpack.4.Info1]
 - **stun** · Close The Deal (ultimate): 0.5s, base, T3 1s [file ability-data.json#ability_deadpack_ultimate.StunDuration +1]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

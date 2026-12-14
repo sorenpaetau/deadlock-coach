@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 45%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 45%, 3 abilities with counted damage).
 Caution, not counted in full: Plot Armor (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -114,6 +114,7 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 On enemies:
 - **periodic damage** · Bookwyrm (slot 1): 30 (+0.3/SP) spirit DPS, duration: per second while exposed, base, T3 60 spirit DPS, in burning trail [text english.json#ability_bookworm_dragonfire_desc +2]
   - no shop answer
+- **spirit damage** · Bookwyrm (slot 1): 60 (+1.3/SP) spirit damage, base, T3 160 spirit damage [file ability-cards.json#hero_bookworm.1.Info1]
 - **root** · Captivating Read (slot 3): 1s, base, T2 2s, delayed detonation [text english.json#ability_bookworm_aoemagic_desc +2]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -133,6 +134,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Captivating Read (slot 3): 90 (+1.3/SP) spirit damage, base [file ability-cards.json#hero_bookworm.3.Info1]
 - **spirit resist shred** · Captivating Read (slot 3): 18%, 6s, T3, on hit [text english.json#ability_bookworm_aoemagic_t3_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -140,6 +142,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Rallying Charge (ultimate): 125 (+1/SP) spirit damage, base, T3 285 spirit damage [file ability-cards.json#hero_bookworm.4.Info2]
 - **stun** · Rallying Charge (ultimate): 1s, base, T3 1.5s [file ability-cards.json#hero_bookworm.4.Info1 +2]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

@@ -451,7 +451,7 @@ def _threat(r):
     if r["q"]["target"] == "enemy":
         return kind in ("debuff", "crowd_control") or eid in (
             "effect:bullet_damage", "effect:spirit_damage", "effect:melee_damage", "effect:interrupt",
-            "effect:periodic_damage")
+            "effect:periodic_damage", "effect:execute")
     return (kind == "buff" or eid == "effect:healing") and r["q"].get("part") != "innate"
 
 
@@ -505,25 +505,64 @@ BEFORE_IT_LANDS = "activate before it lands"
 MELEE_NOTE = "bullet resist also reduces melee (wiki: Damage Resistance); bullet immunity does not cover melee"
 
 
+DAMAGE_KEYS = ("bullet_damage", "spirit_damage", "melee_damage", "periodic_damage", "damage_over_time", "bleed")
+BARRIER_NOTE = "a barrier absorbs damage of any type before health"
+INVULNERABLE_NOTE = "no damage while it lasts; activate before the hit lands"
+
+
+def _damage_types(key, facts):
+    """Damage types of a damage event: bullet / spirit / melee from the effect, or for periodic damage, damage
+    over time and bleed from the source's unit ("spirit DPS", "weapon damage per tick"). Card damage lines carry
+    "spirit" in their unit (the card's tech_damage display type) [file]."""
+    if key in ("bullet_damage", "spirit_damage", "melee_damage"):
+        return [key[:-7]]
+    units = " ".join(str(f["q"].get("unit", "")) for f in facts).lower()
+    return [t for t, words in (("spirit", ("spirit",)), ("bullet", ("weapon", "bullet"))) if any(w in units for w in words)]
+
+
 def _counters(key, facts):
-    """(stat, note) pairs that answer a damage or healing event through a resist or anti-heal stat. Periodic
-    damage and damage over time take their damage type from the source's unit ("spirit DPS"), so they need a
-    source; melee takes bullet resist [wiki section 2], never a bullet immunity such as Metal Skin [wiki 12]."""
+    """(stat effect, note, side) triples that answer a damage or healing event through a stat: side "own" = the
+    answer is on the holder or an ally (a resist, a barrier, invulnerability), "enemy" = applied to the enemy
+    (anti-heal; their outgoing damage cut). Periodic damage and damage over time take their damage type from the
+    source's unit ("spirit DPS"), so they need a source; melee takes bullet resist [wiki section 2], never a bullet
+    immunity such as Metal Skin [wiki 12]. Resist counters come first; callers drop them for resist-ignoring
+    damage (`ignores_resist`) and keep the barrier and invulnerability ones."""
     if key == "healing":
-        return [("healing_reduction", "")]
-    if key in ("bullet_damage", "spirit_damage"):
-        return [(key.replace("_damage", "_resist"), "")]
-    if key == "melee_damage":
-        return [("bullet_resist", MELEE_NOTE)]
-    if key in ("periodic_damage", "damage_over_time", "bleed"):
-        units = " ".join(str(f["q"].get("unit", "")) for f in facts).lower()
-        out = []
-        if "spirit" in units:
-            out.append(("spirit_resist", "spirit damage per tick"))
-        if "weapon" in units or "bullet" in units:
-            out.append(("bullet_resist", "weapon damage per tick"))
-        return out
-    return []
+        return [("healing_reduction", "", "enemy")]
+    if key not in DAMAGE_KEYS:
+        return []
+    out = []
+    for t in _damage_types(key, facts):
+        if t == "melee":
+            out.append(("bullet_resist", MELEE_NOTE, "own"))
+            continue
+        tick = " per tick" if key not in ("bullet_damage", "spirit_damage") else ""
+        out.append((t + "_resist", f"{t} resist{tick}" if tick else "", "own"))
+    types = _damage_types(key, facts)
+    if types:
+        out += [("barrier", BARRIER_NOTE, "own"), ("invulnerability", INVULNERABLE_NOTE, "own")]
+        out.append(("damage_reduction", "their outgoing damage cut, while it lasts on them", "enemy"))
+        if "spirit" in types:
+            out.append(("spirit_damage_reduction", "their outgoing spirit damage cut", "enemy"))
+        if "bullet" in types or "melee" in types:
+            out.append(("weapon_damage_reduction", "their weapon damage cut", "enemy"))
+    return out
+
+
+def _counter_applies(r, counter, side, types):
+    """Is applies-row r a counter of this kind for these damage types? Own side: on self or an ally. Enemy side:
+    on the enemy, and a damage cut whose condition limits it to one type (Silencer: "outgoing spirit only") only
+    counts for that type."""
+    if r["o"] != "effect:" + counter:
+        return False
+    on_enemy = r["q"]["target"] == "enemy"
+    if on_enemy != (side == "enemy"):
+        return False
+    if counter == "damage_reduction" and side == "enemy":
+        cond = (r["q"].get("condition") or "").lower()
+        if "spirit only" in cond and "spirit" not in types:
+            return False
+    return True
 
 
 def _answers_ex(eid, source=None):
@@ -568,10 +607,12 @@ def _answers_ex(eid, source=None):
     # Linking a separate stat change to a threat is reasoning, not an additional file fact.
     # Only stat grants that are effects of their own (spirit resist from Spirit Resilience, Warden's Last Stand);
     # the small innate resist line most items carry is not repeated on every damage-over-time row.
-    for counter, note in ([] if bypass else _counters(key, facts)):
+    types = _damage_types(key, facts) if key in DAMAGE_KEYS else []
+    for counter, note, side in _counters(key, facts):
+        if bypass and counter.endswith("_resist"):
+            continue
         for r in applications:
-            if r["o"] == "effect:" + counter and (
-                    (r["q"]["target"] == "enemy") == (counter == "healing_reduction")):
+            if _counter_applies(r, counter, side, types):
                 yield "inferred", r, note, None
     for r in rules:
         q = r["q"]
@@ -693,12 +734,15 @@ def answers_for_effect(effect, source=None):
     return what_answers(effect, source)
 
 
-def _hero_facts(hid):
+def _hero_facts(hid, damage_lines=False):
     """(ability, applies relation) for each effect of the kit that works against enemies: applied to an enemy,
     a damage bonus on the caster's side against them (AGAINST_ENEMY), or healing on the caster's side, which
-    enemy anti-heal answers (Abrams' Siphon Life)."""
+    enemy anti-heal answers (Abrams' Siphon Life). The card damage lines (`q.damage_line`, one per damage field,
+    2026-12-13) are left out unless asked: answers_for_hero shows them in one damage section per damage type."""
     for aid in _kit(hid):
         for fact in applications:
+            if fact["q"].get("damage_line") and not damage_lines:
+                continue
             if fact["s"] == aid and _threat(fact) and (
                     fact["q"]["target"] == "enemy" or fact["o"] in AGAINST_ENEMY or fact["o"] == "effect:healing"):
                 yield aid, fact
@@ -766,17 +810,219 @@ def answers_for_hero_rows(name):
 
 def answers_for_hero(name):
     """Text over answers_for_hero_rows: a head line per effect (`Hero n / Ability · compact effect`), then
-    one line per item answer with its mode, the debuff-resist items on one line, or "no shop answer"."""
+    one line per item answer with its mode, the debuff-resist items on one line, or "no shop answer". An answer
+    block identical to an earlier one says so instead of repeating. Then the damage section (damage_section):
+    what damage the kit deals, by type, and the ranked shop answers to each type."""
     rows = answers_for_hero_rows(name)
-    out = [f"{_name(_find(name, 'hero'))}: answers per effect that works against enemies (items only)"]
-    groups = {}
+    hid = _find(name, "hero")
+    out = [f"{_name(hid)}: answers per effect that works against enemies (items only)"]
+    groups, seen = {}, {}
     for row in rows:
         groups.setdefault(row["fact_n"], []).append(row)
     for n in sorted(groups):
         group = groups[n]
-        out.append(f"{group[0]['ability_label']} · {group[0]['fact']}")
-        out += ["  " + line for line in hero_answer_lines(group)]
+        head = f"{group[0]['ability_label']} · {group[0]['fact']}"
+        out.append(head)
+        lines = tuple(hero_answer_lines(group))
+        if len(lines) > 1 and lines in seen:
+            out.append(f"  same answers as: {seen[lines]}")
+        else:
+            seen.setdefault(lines, head.split(" · ", 1)[0] + " " + group[0]["fact_effect"])
+            out += ["  " + line for line in lines]
+    out += damage_section(hid)
     return "\n".join(out)
+
+
+DAMAGE_TOP = 6          # resist items shown per damage type; the rest are named on one "left out" line
+
+
+def _short_cond(text, n=48):
+    """First clause of a condition, cut at a word boundary."""
+    text = (text or "").split(";")[0].strip()
+    if len(text) <= n:
+        return text
+    return text[:n].rsplit(" ", 1)[0].rstrip(",") + " …"
+
+
+def _item_tag(iid):
+    p = entities[iid]["props"]
+    act = (p.get("activation") or "").lower()
+    return f"T{p['tier']}" + (", active" if act and act != "passive" else "")
+
+
+def damage_answer_rows(kind):
+    """Shop answers to one damage type ("bullet", "spirit" or "melee"), grouped and ranked by size:
+    {"immune": [...], "resist": [...], "proc": [...], "barrier": [...], "enemy": [...]}, each entry a dict with
+    item, item_id, magnitude, unit, condition, how (confirmed = the game files or text name this damage type;
+    inferred = through a stat: a resist buff, a barrier, invulnerability, a cut to the enemy's damage), src.
+    Resist entries carry `innate` (the item's own resist line) and `conditional` [(magnitude, condition)] and are
+    sorted by innate + largest conditional, largest first."""
+    eff = f"effect:{kind}_damage"
+    out = {k: [] for k in ("immune", "resist", "proc", "barrier", "enemy")}
+    resist = {}
+    stat_eff = "effect:bullet_resist" if kind == "melee" else f"effect:{kind}_resist"
+    for r in defenses:
+        if not r["s"].startswith("item:"):
+            continue
+        q = r["q"]
+        if r["o"] == eff or (kind == "melee" and r["o"] == "effect:bullet_damage" and q.get("part") == "innate"):
+            if r["p"] == "blocks":
+                if kind == "melee":
+                    continue  # bullet-worded immunity does not cover melee [wiki 12]
+                out["immune"].append(dict(item=_name(r["s"]), item_id=r["s"], magnitude=q.get("chance_pct"),
+                                          unit="% chance" if q.get("chance_pct") else "", how="confirmed",
+                                          condition=q.get("condition", "") or ("activate before the hit lands"
+                                                                               if q.get("part") == "active" else ""),
+                                          src=r["src"]))
+            elif r["p"] == "reduces" and q.get("part") == "innate":
+                e = resist.setdefault(r["s"], {"innate": 0.0, "conditional": [], "src": r["src"]})
+                e["innate"] += q.get("magnitude") or 0
+            elif r["p"] == "reduces":
+                out["proc"].append(dict(item=_name(r["s"]), item_id=r["s"], magnitude=q.get("magnitude"),
+                                        unit=q.get("unit", "%"), how="confirmed", condition=q.get("condition", ""),
+                                        threshold=q.get("threshold"), src=r["src"]))
+    for r in applications:
+        if not r["s"].startswith("item:"):
+            continue
+        q, tgt = r["q"], r["q"]["target"]
+        if r["o"] == stat_eff and tgt != "enemy":
+            e = resist.setdefault(r["s"], {"innate": 0.0, "conditional": [], "src": r["src"]})
+            who = "ally or self" if tgt == "ally" else ""
+            cond = "; ".join(x for x in (q.get("condition", ""), who, f"{q['duration_s']:g}s" if q.get("duration_s") else "") if x)
+            e["conditional"].append((q.get("magnitude") or 0, cond or q.get("part", "")))
+        elif r["o"] == "effect:barrier" and tgt != "enemy":
+            out["barrier"].append(dict(item=_name(r["s"]), item_id=r["s"], magnitude=q.get("magnitude"), unit="HP",
+                                       how="inferred", condition=q.get("condition", "") + (" (ally or self)" if tgt == "ally" else ""),
+                                       duration_s=q.get("duration_s"), src=r["src"]))
+        elif r["o"] == "effect:invulnerability" and tgt != "enemy" and kind != "melee" or (
+                r["o"] == "effect:invulnerability" and tgt != "enemy" and kind == "melee"):
+            out["immune"].append(dict(item=_name(r["s"]), item_id=r["s"], magnitude=None, unit="", how="inferred",
+                                      condition=f"invulnerable {q['duration_s']:g}s; activate before the hit lands"
+                                      if q.get("duration_s") else INVULNERABLE_NOTE, src=r["src"]))
+        elif r["o"] == "effect:damage_reduction" and tgt == "self" and q.get("magnitude") \
+                and "Outgoing" not in q.get("field", ""):
+            # Cheat Death: incoming damage cut on the holder. Outgoing penalties (Cursed Relic, Golden Goose Egg)
+            # carry an Outgoing* field and are not answers.
+            out["proc"].append(dict(item=_name(r["s"]), item_id=r["s"], magnitude=q["magnitude"],
+                                    unit=q.get("unit", "%"), how="confirmed", condition=(q.get("condition", "")
+                                    + (f", {q['duration_s']:g}s" if q.get("duration_s") else "")),
+                                    threshold=None, src=r["src"]))
+        elif tgt == "enemy" and (r["o"] == "effect:damage_reduction" or
+                                 (r["o"] == "effect:spirit_damage_reduction" and kind == "spirit") or
+                                 (r["o"] == "effect:weapon_damage_reduction" and kind != "spirit")):
+            if r["o"] == "effect:damage_reduction" and "spirit only" in (q.get("condition") or "").lower() \
+                    and kind != "spirit":
+                continue
+            out["enemy"].append(dict(item=_name(r["s"]), item_id=r["s"], magnitude=q.get("magnitude"),
+                                     unit=q.get("unit", "%"), how="inferred", condition=q.get("condition", ""),
+                                     duration_s=q.get("duration_s"), src=r["src"]))
+    for iid, e in resist.items():
+        out["resist"].append(dict(item=_name(iid), item_id=iid, innate=e["innate"],
+                                  conditional=sorted(e["conditional"], key=lambda x: -x[0]), unit="%",
+                                  how="confirmed" if e["innate"] else "inferred", src=e["src"]))
+    out["resist"].sort(key=lambda x: (-(x["innate"] + max([c[0] for c in x["conditional"]] or [0])), x["item"]))
+    out["barrier"].sort(key=lambda x: (-(x["magnitude"] or 0), x["item"]))
+    return out
+
+
+def barrier_line(rows):
+    return "barrier (absorbs damage of any type before health): " + ", ".join(
+        f"{x['item']} {x['magnitude']:g} HP" + (f" {_short_cond(x['condition'], 40)}" if x["condition"] else "")
+        + f" ({_item_tag(x['item_id'])})" for x in rows)
+
+
+def damage_answer_lines(kind, hits=(), top=DAMAGE_TOP, barriers=True):
+    """The damage_answer_rows of one type as short lines, resist capped at `top` with the rest named on one line.
+    `hits`: (label, base, coefficient) of the source's hits, for a proc threshold ("Spellbreaker: over 175")."""
+    rows = damage_answer_rows(kind)
+    out = []
+    if rows["immune"]:
+        out.append("immune · " + "; ".join(f"{x['item']} ({_item_tag(x['item_id'])})"
+                                           + (f" {x['magnitude']:g}{x['unit']}" if x["magnitude"] else "")
+                                           + (f" — {_short_cond(x['condition'], 60)}" if x["condition"] else "")
+                                           for x in rows["immune"]))
+    res = rows["resist"]
+    if res:
+        def one(x):
+            bits = [f"{x['innate']:g}%"] if x["innate"] else []
+            bits += [f"+{m:g}% {_short_cond(c, 30)}" for m, c in x["conditional"]]
+            return f"{x['item']} {' '.join(bits)} ({_item_tag(x['item_id'])})"
+        shown, rest = res[:top], res[top:]
+        line = (f"resist (a share off every {kind} hit, multiplies with your other resist [wiki]): "
+                + ", ".join(one(x) for x in shown))
+        out.append(line)
+        if rest:
+            sizes = [x["innate"] + max([c[0] for c in x["conditional"]] or [0]) for x in rest]
+            out.append(f"  left out: {len(rest)} smaller ({min(sizes):g}-{max(sizes):g}%): "
+                       + ", ".join(x["item"] for x in rest))
+    for x in rows["proc"]:
+        extra = ""
+        if x.get("threshold") and hits:
+            parts = []
+            for label, base, k in hits:
+                if base >= x["threshold"]:
+                    parts.append(f"{label} {base:g} clears it")
+                elif k:
+                    parts.append(f"{label} needs {((x['threshold'] - base) / k):.0f}+ Spirit Power")
+                else:
+                    parts.append(f"{label} {base:g} never does")
+            extra = f" — over {x['threshold']:g} (the listed hit alone, at T0): " + "; ".join(parts)
+        out.append(f"{x['how']} · {x['item']} ({_item_tag(x['item_id'])}) {x['magnitude']:g}{x['unit']} off "
+                   f"{_short_cond(x['condition'], 60)}{extra}")
+    if rows["barrier"] and barriers:
+        out.append(barrier_line(rows["barrier"]))
+    if rows["enemy"]:
+        out.append("on the enemy (cuts their outgoing damage while applied): " + ", ".join(
+            f"{x['item']} {x['magnitude']:g}{x['unit']}" + (f" {_short_cond(x['condition'], 30)}" if x["condition"] else "")
+            for x in rows["enemy"]))
+    return out
+
+
+def _kit_damage(hid):
+    """{type: [(ability label, compact text, (label, base, coefficient))]} for every damage application of the
+    kit on enemies (card damage lines and reviewed damage rows)."""
+    out = {}
+    for aid in _kit(hid):
+        for r in applications:
+            if r["s"] != aid or r["q"]["target"] != "enemy" or r["o"][7:] not in DAMAGE_KEYS:
+                continue
+            types = _damage_types(r["o"][7:], [r])
+            q = r["q"]
+            k = next((x["coefficient"] for x in q.get("scaling", []) if x.get("stat") == "spirit"
+                      and x.get("of", "magnitude") == "magnitude"), 0)
+            unit = str(q.get("unit", ""))
+            hit = None
+            if "magnitude" in q and "per" not in unit and "DPS" not in unit and "%" not in unit:
+                hit = (_name(aid), q["magnitude"], k)
+            text = _compact(r).replace("→ enemy ", "").replace(_name(r["o"]).lower() + " ", "", 1)
+            for t in types or ["unknown type"]:
+                out.setdefault(t, []).append((_name(aid), text, hit))
+    return out
+
+
+def damage_section(hid):
+    """Lines: per damage type the kit deals (card damage lines, base kit with no items), its sources and the
+    ranked shop answers (damage_answer_lines); the gun is always listed as bullet damage."""
+    kit = _kit_damage(hid)
+    out = [f"Damage the kit deals (game files; base kit, no items: what this enemy actually deals in a match is in "
+           f"the match record), and the shop answers to each damage type, ranked by size:"]
+    for kind in ("spirit", "bullet", "melee"):
+        srcs = kit.get(kind, [])
+        if kind == "bullet":
+            head = "bullet: the gun (every hero shoots)" + ("; " + "; ".join(f"{a} {t}" for a, t, _ in srcs) if srcs else "")
+        elif not srcs:
+            continue
+        else:
+            head = f"{kind}: " + "; ".join(f"{a} {t}" for a, t, _ in srcs)
+        out.append("  " + head)
+        hits = [h for _, _, h in srcs if h]
+        out += ["    " + line for line in damage_answer_lines(kind, hits, barriers=False)]
+        if kind == "spirit":
+            out.append("    not an answer: Metal Skin and Plated Armor stop bullets only [wiki 12]")
+    out.append("  any type: " + barrier_line(damage_answer_rows("spirit")["barrier"]))
+    out.append("  (every answer above: game files for the item's number; 'inferred' = linked through a stat. Full "
+               "lists: what_answers with effect 'spirit damage' / 'bullet damage'.)")
+    return out
 
 
 def _gate(condition, short=False):
@@ -916,6 +1162,7 @@ def interaction(answer, source):
     pair = {tool, sid}
     source_keys = {r["o"][7:] for r in applications if r["s"] == sid}
     lines = list(_modifiers(tool, sid))
+    blocks = []
     for r in relations:
         if r["s"] in pair and (r["q"].get("related_ability") in pair
                                or r["p"] == "upgrades_into" and r["o"] in pair):
@@ -946,11 +1193,77 @@ def interaction(answer, source):
             elif fact["q"].get("removal_note") and not any(m.startswith("confirmed (wiki)") for m in matches):
                 matches.append(_answer_line("unknown", r, fact["q"]["removal_note"]))
         if matches:
-            lines.append(_answer_line("", fact))
-            lines.extend("  " + line for line in matches)
+            hits = [(fact["q"]["magnitude"], _spirit_k(fact))] if fact["q"].get("damage_line") and \
+                fact["q"].get("unit") == "spirit damage" else []
+            matches = [m + (_threshold_note(tool, eid, hits) if "threshold" in m else "") for m in matches]
+            head = _answer_line("", fact)
+            # Several damage lines of one ability with the same answers: one block, the lines listed together.
+            if fact["q"].get("damage_line") and blocks and blocks[-1][1] == matches:
+                blocks[-1][0].append(head)
+            else:
+                blocks.append(([head], matches))
+    for heads, matches in blocks:
+        lines.append(heads[0])
+        lines.extend("  also: " + h.split(" applies spirit damage on enemy ", 1)[-1] for h in heads[1:])
+        lines.extend("  " + line for line in matches)
+    if blocks:
+        pass
+    else:
+        lines += _type_mismatch(tool, sid)
     if not lines:
         return f"Unknown interaction between {_label(tool)} and {_label(sid)}. {_cite(entities[tool])} {_cite(entities[sid])}"
     return "\n".join(lines)
+
+
+def _spirit_k(r):
+    return next((x["coefficient"] for x in r["q"].get("scaling", []) if x.get("stat") == "spirit"
+                 and x.get("of", "magnitude") == "magnitude"), 0)
+
+
+def _threshold_note(tool, eid, hits):
+    """For a proc with a damage threshold (Spellbreaker: hits over 175), the Spirit Power at which this hit clears
+    it, from the card's base and Spirit scaling [file]."""
+    if not hits:
+        return ""
+    for r in defenses:
+        thr = r["q"].get("threshold")
+        if r["s"] == tool and r["o"] == eid and thr:
+            base, k = hits[0]
+            if base >= thr:
+                return f" [this hit: {base:g} at 0 Spirit Power, over {thr:g}]"
+            if k:
+                return f" [this hit clears {thr:g} at {((thr - base) / k):.0f}+ Spirit Power (T0 card value, the listed hit alone; per-meter or stacking extras add to it)]"
+            return f" [this hit, {base:g}, never clears {thr:g}]"
+    return ""
+
+
+def _type_mismatch(tool, sid):
+    """When the answer works on one damage type and the source deals another: say so (Metal Skin vs a spirit
+    ability) instead of "Unknown interaction"."""
+    answers = {r["o"][7:-7] for r in defenses if r["s"] == tool and r["o"][7:] in ("bullet_damage", "spirit_damage", "melee_damage")}
+    answers |= {r["o"][7:-7] for r in applications if r["s"] == tool and r["q"]["target"] != "enemy"
+                and r["o"] in ("effect:bullet_resist", "effect:spirit_resist")}
+    if not answers:
+        return []
+    deals = set()
+    executes = []
+    for r in applications:
+        if r["s"] == sid and r["q"]["target"] == "enemy":
+            k = r["o"][7:]
+            if k in DAMAGE_KEYS:
+                deals.update(_damage_types(k, [r]))
+            elif k == "execute":
+                executes.append(r)
+    out = []
+    if deals and not deals & answers:
+        out.append(f"Unknown interaction between {_label(tool)} and {_label(sid)} in the files. Inferred from damage "
+                   f"types: no effect · {_label(tool)} works against {' and '.join(sorted(answers))} damage; "
+                   f"{_label(sid)} deals {' and '.join(sorted(deals))} damage {_cite(entities[sid])}")
+    for r in executes:
+        out.append(f"no effect on the execute · {_label(sid)} {_describe(r)}: an execute kills below the threshold "
+                   f"whatever your resist; staying above it or not being hit answers it (whether a barrier counts toward the "
+                   f"threshold is not in the files)")
+    return out
 
 
 def matchup(hero_a, hero_b):
@@ -1035,6 +1348,7 @@ STEP_TAGS = {
     "base": "file", "tiers": "file", "spirit": "wiki", "combine": "wiki", "duration": "inferred",
     "cooldown": "wiki", "charge_cooldown": "inferred", "max_charges": "inferred", "range": "inferred",
     "radius": "inferred", "resist": "wiki", "resist_combine": "inferred", "item_duration": "wiki",
+    "spirit_resist": "wiki", "bullet_resist": "wiki",
 }
 # Items that heal a fixed total: Ability Duration does not lengthen their heal [wiki, Superior Duration notes].
 FIXED_TOTAL_HEALS = {"item:healing_rite", "item:healing_nova", "item:rescue_beam"}
@@ -1070,13 +1384,16 @@ def _resist_exempt(source_id, effect_id):
 
 
 def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, range_pct=0.0, radius_pct=None,
-                    bonus_charges=0, charge_delay_pct=0.0, target_resist_pct=0.0, item_cdr_pct=0.0):
+                    bonus_charges=0, charge_delay_pct=0.0, target_resist_pct=0.0, item_cdr_pct=0.0,
+                    target_spirit_resist_pct=0.0, target_bullet_resist_pct=0.0):
     """An ability's or item's numbers for one state, each with the steps used.
 
     State: spirit (Spirit Power), tier (ability upgrades owned: 0 base, 1-3, bought in order), duration_pct /
     cdr_pct / range_pct / radius_pct (caster's ability duration, ability cooldown reduction, range, radius;
     radius defaults to range), bonus_charges, charge_delay_pct (faster time between charges), target_resist_pct
-    (target's debuff resist), item_cdr_pct (item cooldown reduction, items only). Each percentage stat takes one
+    (target's debuff resist), item_cdr_pct (item cooldown reduction, items only), target_spirit_resist_pct /
+    target_bullet_resist_pct (the target's resist against this damage: damage lines get a "vs target" value; a
+    list of sources multiplies, 1 - (1-a)(1-b) [wiki: Damage Resistance]). Each percentage stat takes one
     total or a list of sources; a list combines as total = 1 - (1-a)(1-b)... [wiki] for duration, cooldown
     reduction and range; for debuff resist the wiki does not say, so the same formula is used [inferred].
 
@@ -1096,17 +1413,20 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
     totals, combine_steps = {}, {}
     for key, raw in (("duration", duration_pct), ("cooldown", cdr_pct), ("range", range_pct),
                      ("radius", radius_pct), ("charge_cooldown", charge_delay_pct), ("resist", target_resist_pct),
-                     ("item_cooldown", item_cdr_pct)):
+                     ("item_cooldown", item_cdr_pct), ("spirit_resist", target_spirit_resist_pct),
+                     ("bullet_resist", target_bullet_resist_pct)):
         total, sources = _total(raw)
         totals[key] = total
         if len(sources) > 1:
             tag = STEP_TAGS["resist_combine"] if key in ("resist", "charge_cooldown", "radius", "item_cooldown") \
+                else "wiki" if key in ("spirit_resist", "bullet_resist") \
                 else STEP_TAGS["combine"]
             combine_steps[key] = dict(step="sources " + " and ".join(f"{v:g}%" for v in sources)
                                       + f" combine as 1 - (1-a)(1-b)... = {total:.4g}%", value=None, tag=tag)
     state = dict(spirit=spirit, tier=tier, duration_pct=duration_pct, cdr_pct=cdr_pct, range_pct=range_pct,
                  radius_pct=radius_pct, bonus_charges=bonus_charges, charge_delay_pct=charge_delay_pct,
-                 target_resist_pct=target_resist_pct, item_cdr_pct=item_cdr_pct)
+                 target_resist_pct=target_resist_pct, item_cdr_pct=item_cdr_pct,
+                 target_spirit_resist_pct=target_spirit_resist_pct, target_bullet_resist_pct=target_bullet_resist_pct)
 
     def scale(value, key, steps, sign, label, tag=None):
         total = totals[key]
@@ -1155,8 +1475,8 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
         value = t["value"]
         for x in t.get("tiers", []):
             if x["tier"] <= tier:
+                steps.append(dict(step=_tier_step(x["tier"], value, x["value"]), value=x["value"], tag="file"))
                 value = x["value"]
-                steps.append(dict(step=f"T{x['tier']} upgrade", value=value, tag="file"))
         if value == -1:
             props.append(dict(field=t["field"], label=t["label"], value=None, note="no limit (game value -1)",
                               unit="", scales=t["scales"], steps=steps, notes=[]))
@@ -1189,6 +1509,8 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
         if q.get("at_tier", 0) > tier:
             continue
         row = dict(effect=_name(r["o"]).lower(), target=q["target"], condition=q.get("condition", ""))
+        if q.get("damage_line"):
+            row["damage_line"] = True
         if q.get("field"):
             row["field"] = q["field"]  # the game-file field the magnitude comes from
         enemy_debuff = q["target"] == "enemy" and entities[r["o"]]["props"]["kind"] in ("debuff", "crowd_control")
@@ -1206,16 +1528,37 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
         start = "base" if not q.get("at_tier") else f"from T{q['at_tier']}"
         if current["magnitude"] is not None:
             steps = [dict(step=start, value=q["magnitude"], tag="file")]
-            steps += [dict(step=f"T{x['tier']} upgrade", value=x["magnitude"], tag="file")
-                      for x in q.get("tiers", []) if x["tier"] in reached and "magnitude" in x]
+            prev = q["magnitude"]
+            for x in q.get("tiers", []):
+                if x["tier"] in reached and "magnitude" in x:
+                    steps.append(dict(step=_tier_step(x["tier"], prev, x["magnitude"], x.get("multiply")),
+                                      value=x["magnitude"], tag="file"))
+                    prev = x["magnitude"]
             value = spirit_step(current["magnitude"], current["scaling"], steps, "magnitude")
-            row["magnitude"] = dict(value=round(value, 3), unit=q.get("unit", ""), steps=steps, notes=[])
+            notes = []
+            if q.get("per_boon"):
+                notes.append(f"plus {q['per_boon']:g} per boon (power increase) — not in this state [file]")
+            unit = str(q.get("unit", ""))
+            dtype = next((t for t in ("spirit", "bullet") if r["o"][7:] in DAMAGE_KEYS and t in unit.lower()
+                          and "%" not in unit), None)
+            num = dict(value=round(value, 3), unit=q.get("unit", ""), steps=steps, notes=notes)
+            if dtype and totals[dtype + "_resist"]:
+                if q.get("ignores_resist"):
+                    notes.append(f"ignores {dtype} resist [text]")
+                else:
+                    vs = list(steps)
+                    v = scale(value, dtype + "_resist", vs, -1, f"target {dtype} resist")
+                    num["vs_target"] = dict(value=round(v, 3), steps=vs[len(steps):])
+            row["magnitude"] = num
         elif q.get("magnitude_note"):
             row["magnitude"] = dict(value=None, note=q["magnitude_note"])
         if current["duration_s"] is not None:
             steps = [dict(step=start, value=q["duration_s"], tag="file")]
-            steps += [dict(step=f"T{x['tier']} upgrade", value=x["duration_s"], tag="file")
-                      for x in q.get("tiers", []) for t in [x["tier"]] if t in reached and "duration_s" in x]
+            prev = q["duration_s"]
+            for x in q.get("tiers", []):
+                if x["tier"] in reached and "duration_s" in x:
+                    steps.append(dict(step=_tier_step(x["tier"], prev, x["duration_s"]), value=x["duration_s"], tag="file"))
+                    prev = x["duration_s"]
             notes = []
             value = spirit_step(current["duration_s"], current["scaling"], steps, "duration")
             marker = q.get("duration_scales")
@@ -1253,11 +1596,32 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
         for row in effects:
             d = row.get("duration", {}).get("value")
             if d:
+                raw = d / cooldown["value"]
+                charges = next((p["value"] for p in props if p["field"] == "AbilityCharges" and p["value"]), None)
+                note = "duration / cooldown for one cast; ignores cast time, charges and when the effect is applied"
+                if raw > 1:
+                    # Lasts longer than the cooldown: recast on cooldown, it never runs out. A share over 100% is
+                    # not a number anyone can use (Radiant Daggers 30s buff, 11s cooldown printed "273%").
+                    note = (f"lasts {d:g}s, longer than the {cooldown['value']:g}s cooldown: always up if recast on "
+                            f"cooldown; each cast refreshes or adds a stack (see the effect's stack cap), it does not "
+                            f"multiply the effect")
                 uptime.append(dict(effect=row["effect"], target=row["target"], duration=d,
-                                   cooldown=cooldown["value"], uptime=round(d / cooldown["value"], 3),
-                                   tag="inferred", note="duration / cooldown for one cast; ignores cast time, "
-                                                        "charges and when the effect is applied"))
+                                   cooldown=cooldown["value"], uptime=round(min(raw, 1.0), 3),
+                                   raw_ratio=round(raw, 3), charges=charges, tag="inferred", note=note))
     return dict(ability=_label(sid), kind=e["type"], state=state, properties=props, effects=effects, uptime=uptime)
+
+
+def _tier_step(t, before, after, multiply=None):
+    """'T1 upgrade +2 = 3': the step says what the upgrade adds (or multiplies by, when the files say Multiply),
+    the value says where it lands."""
+    if multiply:
+        return f"T{t} upgrade x{multiply:g}"
+    if isinstance(before, (int, float)) and isinstance(after, (int, float)):
+        d = after - before
+        if not d:
+            return f"T{t} upgrade, value unchanged (its scaling changes)"
+        return f"T{t} upgrade {'+' if d >= 0 else '-'}{abs(d):g}"
+    return f"T{t} upgrade"
 
 
 def item_numbers(name, **state):
@@ -1299,17 +1663,30 @@ def ability_numbers_text(name, **state):
         extra = "".join(f"; {n}" for n in dict.fromkeys(num.get("notes", [])))
         unit = num.get("unit", "")
         unit = " " + unit if unit[:1].isalpha() and unit not in ("s", "m") else unit
+        vs = num.get("vs_target")
+        if vs:
+            extra += "; vs this target: " + " → ".join(f"{s['step']} = {s['value']:g} [{s['tag']}]" if s["value"] is not None
+                                                      else f"{s['step']} [{s['tag']}]" for s in vs["steps"])
         return f"  {label}: {num['value']:g}{unit} ({path}){extra}"
 
     for p in res["properties"]:
         lines.append(fmt(p["label"], p))
     for row in res["effects"]:
         for key in ("magnitude", "duration"):
-            if key in row:
-                lines.append(fmt(f"{row['effect']} → {row['target']} {key}", row[key]))
+            if key not in row:
+                continue
+            if key == "duration" and row[key].get("value") is None and row[key].get("note") == "instant":
+                continue  # a hit: "duration: instant" says nothing
+            name = f"{row['effect']} → {row['target']}"
+            if row.get("damage_line") and row.get("condition"):
+                name += f" ({row['condition']})"
+            lines.append(fmt(f"{name} {key}", row[key]))
     for u in res["uptime"]:
-        lines.append(f"  uptime {u['effect']} → {u['target']}: {u['duration']:g}s / {u['cooldown']:g}s = "
-                     f"{u['uptime']:.0%} [inferred]")
+        if u.get("raw_ratio", 0) > 1:
+            lines.append(f"  uptime {u['effect']} → {u['target']}: 100% — {u['note']} [inferred]")
+        else:
+            lines.append(f"  uptime {u['effect']} → {u['target']}: {u['duration']:g}s / {u['cooldown']:g}s = "
+                         f"{u['uptime']:.0%} of the time if recast on cooldown [inferred]")
     return "\n".join(lines)
 
 

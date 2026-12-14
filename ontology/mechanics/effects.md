@@ -56,19 +56,21 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Vision reduction | debuff | [1](#vision-reduction) |  | 3 |
 | Weapon damage reduction | debuff | [2](#weapon-damage-reduction) |  | 4 |
 | Ability trigger | damage or event | [1](#ability-trigger) |  | no |
-| Bullet damage | damage or event | [3](#bullet-damage) |  | 19 |
+| Bullet damage | damage or event | [5](#bullet-damage) |  | 23 |
 | Bullet on hit | damage or event |  | [2](#bullet-on-hit-self-and-allies) | 1 |
 | Chain lightning | damage or event | [2](#chain-lightning) |  | no |
 | Charge restore | damage or event |  | [2](#charge-restore-self-and-allies) | no |
 | Cooldown reset | damage or event |  | [3](#cooldown-reset-self-and-allies) | no |
 | Early detonation | damage or event |  | [1](#early-detonation-self-and-allies) | no |
+| Execute | damage or event | [3](#execute) |  | no |
 | Extra bounce | damage or event |  | [1](#extra-bounce-self-and-allies) | no |
 | Extra projectiles | damage or event |  | [1](#extra-projectiles-self-and-allies) | no |
 | Healing | damage or event |  | [60](#healing-self-and-allies) | 3 |
 | Health swap | damage or event | [1](#health-swap) |  | no |
 | Interrupt | damage or event | [2](#interrupt) |  | 2 |
+| Melee damage | damage or event | [1](#melee-damage) |  | 11 |
 | Periodic damage | damage or event | [17](#periodic-damage) | [1](#periodic-damage-self-and-allies) | 1 |
-| Spirit damage | damage or event | [12](#spirit-damage) |  | 22 |
+| Spirit damage | damage or event | [145](#spirit-damage) |  | 26 |
 | Stamina loss | damage or event | [2](#stamina-loss) |  | no |
 | Teleport | damage or event |  | [2](#teleport-self-and-allies) | no |
 | Ultimate copy | damage or event |  | [1](#ultimate-copy-self-and-allies) | no |
@@ -1359,13 +1361,15 @@ No recorded answer.
 
 Bullet (weapon) damage dealt. Kind: damage or event.
 
-Applied by (3, all on enemies):
+Applied by (5, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Armor Piercer (item) |  |  | base | 60% chance for a bullet to be unavoidable, pierce and ignore bullet resistance | text | english.json#upgrade_aprounds_desc +1 |
 | Haze · Bullet Dance | 7 bonus damage | 3.5s | base | added to weapon fire against nearby enemies | text | english.json#ability_bullet_flurry_desc +3 |
 | Ricochet (item) | 65% original damage |  | base | up to 2 nearby targets within 13m, applies bullet procs | text | english.json#upgrade_ricochet_desc +1 |
+| Silver · Slam Fire | 2.5% of the target's current health |  | base | Current Health as Damage | file | ability-cards.json#hero_werewolf.1.Info1 |
+| Silver · Slam Fire | 7% of the target's current health |  | T3 | Bonus Current Health as Damage | file | ability-cards.json#hero_werewolf.1.Info1 |
 
 Answered by:
 
@@ -1389,7 +1393,11 @@ Answered by:
 | reducer | confirmed | Superior Duration | all · innate; 8% | item-cards.json#upgrade_imbued_duration_extender.Info1 |
 | reducer | confirmed | Suppressor | all · innate; 8% | item-cards.json#upgrade_suppressor.Info1 |
 | reducer | confirmed | Vampiric Burst | all · innate; 10% | item-cards.json#upgrade_surging_power.Info1 |
+| counter-stat | inferred | 22 source(s) of barrier, see [barrier (self and allies)](#barrier-self-and-allies) | all |  |
 | counter-stat | inferred | 18 source(s) of bullet resist, see [bullet resist (self and allies)](#bullet-resist-self-and-allies) | all |  |
+| counter-stat | inferred | 4 source(s) of damage reduction, see [damage reduction](#damage-reduction) | all |  |
+| counter-stat | inferred | 8 source(s) of invulnerability, see [invulnerability (self and allies)](#invulnerability-self-and-allies) | all |  |
+| counter-stat | inferred | 2 source(s) of weapon damage reduction, see [weapon damage reduction](#weapon-damage-reduction) | all |  |
 
 ### Chain lightning
 
@@ -1401,6 +1409,22 @@ Applied by (2, all on enemies):
 |---|---|---|---|---|---|---|
 | Capacitor (item) | 37 damage |  | base | 20% chance on bullet hit, jumps to nearby enemies | text | english.json#upgrade_chain_lightning_desc +1 |
 | Tesla Bullets (item) | 33 damage |  | base | 15% chance on bullet hit, jumps to nearby enemies | text | english.json#upgrade_chain_lightning_desc +1 |
+
+Answered by:
+
+No recorded answer.
+
+### Execute
+
+Kind: damage or event.
+
+Applied by (3, all on enemies):
+
+| source | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|
+| Shiv · Killing Blow | 18% health |  | base | the leap's first enemy hero below this health share is executed instead of damaged; no hero hit adds 30% to the cooldown | text | english.json#citadel_ability_shiv_killing_blow_active_desc +2 |
+| Solomon · Develop Queen | 100 HP |  | base | heroes hit by the squares at or below this health are checkmated (executed) | text | english.json#ability_chessmaster_queen_desc_active +2 |
+| Venator · Ira Domini | 8% health |  | base | the final, blessed stake executes heroes below this health share; T3 blesses every stake | text | english.json#ability_priest_weaponswap_desc +1 |
 
 Answered by:
 
@@ -1438,6 +1462,32 @@ Answered by:
 | blocker | confirmed | Infernus · Concussive Combustion | all · once cast, for this ability only | english.json#ability_fire_bomb_desc |
 | blocker | confirmed | Mirage · Traveler | all · T3; damage only, while waiting to teleport | english.json#mirage_teleport_t3_desc |
 
+### Melee damage
+
+Melee damage dealt. Kind: damage or event.
+
+Applied by (1, all on enemies):
+
+| source | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|
+| Silver (Transformed) · Go For The Throat | 6% of the target's missing health |  | base | Missing Health Damage | file | ability-cards.json#hero_werewolf_transformed.1.Info1 |
+
+Answered by:
+
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| blocker | confirmed | Apollo · Riposte | all · 0.3s; while deflecting | english.json#ability_fencer_riposte_desc +1 |
+| reducer | confirmed | Close Quarters | all · innate; 20% | item-cards.json#upgrade_close_range.Info1 |
+| reducer | confirmed | Juggernaut | all · innate; 25% | item-cards.json#upgrade_juggernaut.Info1 |
+| reducer | confirmed | Point Blank | all · innate; 30% | item-cards.json#upgrade_close_quarter_combat.Info1 |
+| reducer | confirmed | Rebuttal | all · innate; 18% | item-cards.json#upgrade_melee_rebuttal.Info1 |
+| reducer | confirmed | Torment Pulse | all · innate; 22% | item-cards.json#upgrade_tech_damage_pulse.Info1 |
+| counter-stat | inferred | 22 source(s) of barrier, see [barrier (self and allies)](#barrier-self-and-allies) | all |  |
+| counter-stat | inferred | 18 source(s) of bullet resist, see [bullet resist (self and allies)](#bullet-resist-self-and-allies) | all |  |
+| counter-stat | inferred | 4 source(s) of damage reduction, see [damage reduction](#damage-reduction) | all |  |
+| counter-stat | inferred | 8 source(s) of invulnerability, see [invulnerability (self and allies)](#invulnerability-self-and-allies) | all |  |
+| counter-stat | inferred | 2 source(s) of weapon damage reduction, see [weapon damage reduction](#weapon-damage-reduction) | all |  |
+
 ### Periodic damage
 
 Damage dealt repeatedly by a zone, aura or pulse. Kind: damage or event.
@@ -1474,22 +1524,155 @@ Answered by:
 
 Spirit (ability) damage dealt. Kind: damage or event.
 
-Applied by (12, all on enemies):
+Applied by (145, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
+| Abrams · Seismic Impact | 100 spirit damage |  | base |  | file | ability-cards.json#hero_atlas.4.Info1 |
+| Abrams · Shoulder Charge | 30 spirit damage |  | base |  | file | ability-cards.json#hero_atlas.2.Info1 |
+| Apollo · Disengaging Sigil | 85 spirit damage |  | base |  | file | ability-cards.json#hero_fencer.1.Info1 |
+| Apollo · Flawless Advance | 25 spirit damage |  | base | Base Damage | file | ability-cards.json#hero_fencer.3.Info1 |
+| Apollo · Flawless Advance | 40 spirit damage |  | base | Max Hold Damage | file | ability-cards.json#hero_fencer.3.Info1 |
+| Apollo · Flawless Advance | 65 spirit damage |  | base | Perfect Damage | file | ability-cards.json#hero_fencer.3.Info2 |
+| Apollo · Itani Lo Sahn | 70 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_fencer.4.Damage |
+| Apollo · Itani Lo Sahn | 200 spirit damage |  | base | Delayed Damage: +60 [T3 120]% against heroes below 50% health | file | ability-cards.json#hero_fencer.4.Info1 |
+| Apollo · Riposte | 100 spirit damage |  | base |  | file | ability-cards.json#hero_fencer.2.Info2 |
+| Baba · Feed The Birds | 650 spirit damage |  | base | Max Damage | file | ability-cards.json#hero_baba.4.Info1 |
+| Baba · Granny Long Legs | 75 spirit damage |  | base | Heavy Melee Damage | file | ability-cards.json#hero_baba.2.Info1 |
+| Baba · Granny Long Legs | 26 spirit damage |  | base | Light Melee Spirit Damage | file | ability-cards.json#hero_baba.2.Info1 |
+| Baba · Threadsap | 50 spirit damage |  | base |  | file | ability-cards.json#hero_baba.1.Info1 |
+| Baba · Threadsap | 18 spirit damage per bullet |  | base | Spirit Damage Per Bullet | file | ability-cards.json#hero_baba.1.Info1 |
+| Bebop · Exploding Uppercut | 75 spirit damage |  | base | Area Damage | file | ability-cards.json#hero_bebop.1.Info2 |
+| Bebop · Hyper Beam | 160 spirit DPS |  | base |  | file | ability-cards.json#hero_bebop.4.Info1 |
+| Bebop · Sticky Bomb | 85 spirit damage |  | base |  | file | ability-cards.json#hero_bebop.2.Info1 |
+| Billy · Bashdown | 35 spirit damage |  | base |  | file | ability-cards.json#hero_punkgoat.1.Info1 |
+| Billy · Chain Gang | 45 spirit DPS |  | base |  | file | ability-cards.json#hero_punkgoat.4.Damage |
+| Billy · Chain Gang | 120 spirit damage |  | base |  | file | ability-cards.json#hero_punkgoat.4.Info1 |
+| Billy · Rising Ram | 40 spirit damage |  | base |  | file | ability-cards.json#hero_punkgoat.2.Info1 |
+| Calico · Gloom Bombs | 45 spirit damage |  | base |  | file | ability-cards.json#hero_nano.1.Info1 |
+| Calico · Return to Shadows | 150 spirit damage |  | base |  | file | ability-cards.json#hero_nano.4.Info1 |
+| Celeste · Light Eater | 40 spirit damage |  | base | Flare Damage | file | ability-cards.json#hero_unicorn.1.Info1 |
 | Celeste · Light Eater | 15 damage | 8s | base | each Celeste attack on a blasted enemy | text | english.json#ability_unicorn_radiantblast_desc +4 |
 | Celeste · Light Eater |  |  | base | triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts | wiki | Celeste#Abilities |
+| Celeste · Radiant Daggers | 55 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_unicorn.3.Info1 |
+| Celeste · Shining Wonder | 125 spirit damage |  | base |  | file | ability-cards.json#hero_unicorn.4.Info1 |
+| Deadman Danny · Chimera Mk1 | 70 spirit damage |  | base | Explosion Damage | file | ability-cards.json#hero_deadpack.2.Info1 |
+| Deadman Danny · Close The Deal | 70 spirit damage |  | base | on impact; +55% against heroes below 50% health | file | ability-cards.json#hero_deadpack.4.Info1 |
+| Deadman Danny · Jettison Fuel | 35 spirit damage |  | base | Burst Damage | file | ability-cards.json#hero_deadpack.3.Info1 |
+| Deadman Danny · Strix Salvo | 27 spirit damage |  | base |  | file | ability-cards.json#hero_deadpack.1.Info1 |
+| Deadman Danny · Strix Salvo | 45 spirit damage |  | base | Marked Damage | file | ability-cards.json#hero_deadpack.1.Info1 |
+| Drifter · Rend | 40 spirit damage |  | base | Bonus Damage | file | ability-cards.json#hero_drifter.1.Info1 |
+| Dynamo · Kinetic Pulse | 115 spirit damage |  | base |  | file | ability-cards.json#hero_dynamo.1.Info1 |
+| Graves · Borrowed Decree | 115 spirit damage |  | base |  | file | ability-cards.json#hero_necro.4.Info2 |
+| Graves · Grasping Hands | 90 spirit damage |  | base |  | file | ability-cards.json#hero_necro.2.Info1 |
+| Graves · Jar of Dead | 16 spirit damage |  | base |  | file | ability-cards.json#hero_necro.1.Info1 |
 | Grey Talon · Charged Shot | 80 damage |  | base | piercing shot | file | ability-cards.json#hero_orion.1.Info1 +4 |
+| Grey Talon · Guided Owl | 230 spirit damage |  | base |  | file | ability-cards.json#hero_orion.4.Info1 |
+| Grey Talon · Spirit Snare | 25 spirit damage |  | base |  | file | ability-cards.json#hero_orion.3.Info1 |
 | Haze · Fixation | 40 damage |  | T1 | every 20 stacks | text | english.json#ability_stacking_damage_t1_desc +2 |
+| Haze · Sleep Dagger | 65 spirit damage |  | base |  | file | ability-cards.json#hero_haze.1.Info1 |
+| Holliday · Bounce Pad | 60 spirit damage |  | base | Stomp Damage | file | ability-cards.json#hero_astro.2.Info1 |
+| Holliday · Powder Keg | 40 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_astro.1.Info1 |
+| Holliday · Spirit Lasso | 80 spirit damage |  | base |  | file | ability-cards.json#hero_astro.4.Info1 |
+| Infernus · Concussive Combustion | 125 spirit damage |  | base |  | file | ability-cards.json#hero_inferno.4.Info1 |
+| Infernus · Napalm | 40 spirit damage |  | base |  | file | ability-cards.json#hero_inferno.1.Info1 |
+| Ivy · Air Drop | 115 spirit damage |  | base | Explode Damage | file | ability-cards.json#hero_tengu.4.Info1 |
+| Ivy · Stone Form | 75 spirit damage |  | base |  | file | ability-cards.json#hero_tengu.3.Info1 |
+| Kelvin · Arctic Beam | 45 spirit DPS |  | base |  | file | ability-cards.json#hero_kelvin.3.Info1 |
+| Kelvin · Frost Grenade | 60 spirit damage |  | base |  | file | ability-cards.json#hero_kelvin.1.Info1 |
+| Lady Geist · Essence Bomb | 85 spirit damage |  | base |  | file | ability-cards.json#hero_ghost.1.Info1 |
+| Lady Geist · Malice | 23 spirit damage |  | base |  | file | ability-cards.json#hero_ghost.3.Info1 |
+| Lash · Death Slam | 105 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_lash.4.Info1 |
+| Lash · Flog | 65 spirit damage |  | base |  | file | ability-cards.json#hero_lash.3.Info1 |
+| Lash · Ground Strike | 4.2 spirit damage per m fallen |  | base | Damage Per Meter (25m+) | file | ability-cards.json#hero_lash.1.Damage |
+| Lash · Ground Strike | 5.5 spirit damage per m fallen |  | base | Damage Per Meter | file | ability-cards.json#hero_lash.1.Info1 |
+| Lash · Ground Strike | 60 spirit damage |  | base | Stomp Damage | file | ability-cards.json#hero_lash.1.Info1 |
+| McGinnis · Heavy Barrage | 21 spirit damage |  | base | Damage Per Rocket | file | ability-cards.json#hero_forge.4.Info1 |
 | McGinnis · Mini Turret | 24 spirit DPS |  | base | turret shoots the target | text | english.json#citadel_ability_shieldedsentry_desc +2 |
+| McGinnis · Spectral Wall | 60 spirit damage |  | base |  | file | ability-cards.json#hero_forge.3.Info1 |
 | Mercurial Magnum (item) | 20% of base bullet damage |  | base | added to each bullet as spirit damage after imbued ability use, until next reload | text | english.json#upgrade_ethereal_bullets_desc +1 |
 | Mercurial Magnum (item) | 60 damage |  | base | charged imbued ability | text | english.json#upgrade_ethereal_bullets_desc +1 |
+| Mina · Love Bites | 45 spirit damage |  | base | Bonus Damage | file | ability-cards.json#hero_vampirebat.3.Info1 |
+| Mina · Love Bites | 4 spirit damage per bullet |  | base | Spirit Damage Per Bullet | file | ability-cards.json#hero_vampirebat.3.Info1 |
+| Mina · Nox Nostra | 4.6 spirit damage |  | base |  | file | ability-cards.json#hero_vampirebat.4.Info1 |
+| Mina · Nox Nostra | 0.5% of the target's current health |  | T3 | Current Health | file | ability-cards.json#hero_vampirebat.4.Info1 |
+| Mina · Rake | 60 spirit damage |  | base |  | file | ability-cards.json#hero_vampirebat.1.Info1 |
+| Mina · Rake | 6% of missing health |  | base | plus this share of the target's missing health | text | english.json#ability_vampirebat_steallife_desc +2 |
+| Mirage · Djinn's Mark | 11 spirit damage |  | base | Base Damage | file | ability-cards.json#hero_mirage.3.Info1 |
+| Mirage · Dust Devil | 65 spirit damage |  | base |  | file | ability-cards.json#hero_mirage.2.Info1 |
+| Mo & Krill · Burrow | 65 spirit DPS |  | base |  | file | ability-cards.json#hero_krill.2.Info1 |
+| Mo & Krill · Sand Blast | 35 spirit damage |  | base |  | file | ability-cards.json#hero_krill.3.Info1 |
+| Mo & Krill · Scorn | 45 spirit damage |  | base |  | file | ability-cards.json#hero_krill.1.Info1 |
 | Mystic Burst (item) | 40 damage |  | base | when charged, abilities dealing over 80 damage | text | english.json#upgrade_magic_burst_desc +1 |
 | Mystic Shot (item) | 40 damage |  | base | bonus on next bullet | text | english.json#upgrade_crackshot_desc +1 |
+| Paige · Bookwyrm | 60 spirit damage |  | base |  | file | ability-cards.json#hero_bookworm.1.Info1 |
+| Paige · Captivating Read | 90 spirit damage |  | base |  | file | ability-cards.json#hero_bookworm.3.Info1 |
+| Paige · Rallying Charge | 125 spirit damage |  | base |  | file | ability-cards.json#hero_bookworm.4.Info2 |
+| Paradox · Kinetic Carbine | 5 spirit damage |  | base | Max Damage | file | ability-cards.json#hero_chrono.3.Info1 |
+| Paradox · Kinetic Carbine | 5 spirit damage |  | base | Min Damage | file | ability-cards.json#hero_chrono.3.Info1 |
+| Paradox · Paradoxical Swap | 150 spirit damage |  | base | Swap Damage | file | ability-cards.json#hero_chrono.4.Info1 |
+| Paradox · Pulse Grenade | 35 spirit damage |  | base | Pulse Damage | file | ability-cards.json#hero_chrono.1.Info1 |
+| Pocket · Barrage | 32 spirit damage |  | base | Damage Per Projectile | file | ability-cards.json#hero_synth.1.Info1 |
+| Pocket · Enchanter's Satchel | 65 spirit damage |  | base |  | file | ability-cards.json#hero_synth.3.Info1 |
+| Pocket · Flying Cloak | 60 spirit damage |  | base |  | file | ability-cards.json#hero_synth.2.Info1 |
 | Quicksilver Reload (item) | 44 damage |  | base | charged imbued ability | text | english.json#upgrade_quick_silver_desc +1 |
+| Rem · Lil Helpers | 20 spirit damage |  | base |  | file | ability-cards.json#hero_familiar.3.Damage |
+| Rem · Lil Helpers | 1 spirit damage |  | base | DPSPerSprite | file | ability-cards.json#hero_familiar.3.Damage |
+| Rem · Naptime | 120 spirit damage |  | base | Wake Damage | file | ability-cards.json#hero_familiar.4.Info1 |
+| Rem · Pillow Toss | 75 spirit damage |  | base |  | file | ability-cards.json#hero_familiar.1.Info1 |
+| Seven · Lightning Ball | 75 spirit DPS |  | base |  | file | ability-cards.json#hero_gigawatt.1.Info1 |
+| Seven · Power Surge | 10 spirit damage |  | base | Shock Damage | file | ability-cards.json#hero_gigawatt.3.Info1 |
+| Seven · Static Charge | 35 spirit damage |  | base |  | file | ability-cards.json#hero_gigawatt.2.Info1 |
+| Seven · Storm Cloud | 75 spirit damage |  | base | Strike Damage | file | ability-cards.json#hero_gigawatt.4.Info2 |
+| Shiv · Killing Blow | 200 spirit damage |  | base |  | file | ability-cards.json#hero_shiv.4.Info1 |
+| Shiv · Serrated Knives | 4% of the target's current health |  | base | Current Health Damage | file | ability-cards.json#hero_shiv.1.Info2 |
+| Shiv · Slice and Dice | 75 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_shiv.2.Info1 |
+| Silver · Boot Kick | 25 spirit damage |  | base | Bonus Damage | file | ability-cards.json#hero_werewolf.2.Info2 |
+| Silver · Entangling Bola | 40 spirit damage |  | base |  | file | ability-cards.json#hero_werewolf.3.Info1 |
+| Silver (Transformed) · Tail Whack | 45 spirit damage |  | base |  | file | ability-cards.json#hero_werewolf_transformed.3.Info1 |
+| Sinclair · Spectral Assistant | 15 spirit damage |  | base |  | file | ability-cards.json#hero_magician.2.Info1 |
+| Sinclair · Vexing Bolt | 120 spirit damage |  | base | Max Damage | file | ability-cards.json#hero_magician.1.Info1 |
+| Sinclair · Vexing Bolt | 60 spirit damage |  | base | Minimum Damage | file | ability-cards.json#hero_magician.1.Info1 |
 | Tankbuster (item) | 40 damage |  | base | when charged, abilities over 165 damage. Adds 7.5% current HP and ignores spirit resist | text | english.json#upgrade_magic_shock_desc +1 |
+| The Doorman · Call Bell | 40 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_doorman.1.Info1 |
+| The Doorman · Call Bell | 55 spirit damage |  | base | Explosion Damage | file | ability-cards.json#hero_doorman.1.Info2 |
+| The Doorman · Hotel Guest | 125 spirit damage |  | base |  | file | ability-cards.json#hero_doorman.4.Info1 |
+| The Doorman · Hotel Guest | 75 spirit damage |  | base |  | file | ability-cards.json#hero_doorman.4.Info1 |
+| The Doorman · Luggage Cart | 60 spirit damage |  | base | Cart Damage | file | ability-cards.json#hero_doorman.3.Info1 |
+| The Doorman · Luggage Cart | 90 spirit damage |  | T2 | Impact Damage | file | ability-cards.json#hero_doorman.3.Info2 |
 | Torment Pulse (item) | 25 damage |  | base | periodic hit on the closest two enemies within 9m | text | english.json#upgrade_tech_damage_pulse_desc +1 |
+| Venator · Hex-Lined Snap Trap | 80 spirit damage |  | base |  | file | ability-cards.json#hero_priest.3.Info1 |
+| Venator · Ira Domini | 95 spirit damage |  | base | Bonus Damage | file | ability-cards.json#hero_priest.4.Info1 |
+| Victor · Aura of Suffering | 0 spirit damage |  | base |  | file | ability-cards.json#hero_frank.3.Damage |
+| Victor · Aura of Suffering | 13 spirit DPS |  | base | Minimum DPS | file | ability-cards.json#hero_frank.3.Info1 |
+| Victor · Jumpstart | 15% of the target's current health |  | base | Current Health | file | ability-cards.json#hero_frank.2.Info1 |
+| Victor · Pain Battery | 100 spirit damage |  | base |  | file | ability-cards.json#hero_frank.1.Info1 |
+| Victor · Shocking Reanimation | 200 spirit damage |  | base |  | file | ability-cards.json#hero_frank.4.Info1 |
+| Vindicta · Assassinate | 90 spirit damage |  | base |  | file | ability-cards.json#hero_hornet.4.Info1 |
+| Vindicta · Assassinate | 90 spirit damage |  | base | Max Bonus Damage: bonus, only against heroes below 50% health | file | ability-cards.json#hero_hornet.4.Info1 |
+| Vindicta · Crow Familiar | 40 spirit damage |  | base | Impact Damage | file | ability-cards.json#hero_hornet.3.Info1 |
+| Vindicta · Stake | 40 spirit damage |  | base |  | file | ability-cards.json#hero_hornet.1.Info1 |
+| Violet · Abstract Landscape | 100 spirit damage |  | base |  | file | ability-cards.json#hero_artist.4.Info2 |
+| Violet · Flow State | 100 spirit damage |  | base | Max Damage | file | ability-cards.json#hero_artist.2.Info1 |
+| Violet · Flow State | 50 spirit damage |  | base | Minimum Damage | file | ability-cards.json#hero_artist.2.Info1 |
+| Violet · Living Ink | 35 spirit damage |  | base |  | file | ability-cards.json#hero_artist.1.Info1 |
+| Violet · Still Life | 60 spirit damage |  | base |  | file | ability-cards.json#hero_artist.3.Info1 |
+| Viscous · Goo Ball | 110 spirit damage |  | base |  | file | ability-cards.json#hero_viscous.4.Info1 |
+| Viscous · Splatter | 55 spirit damage |  | base |  | file | ability-cards.json#hero_viscous.1.Info1 |
+| Vyper · Lethal Venom | 140 spirit damage |  | base | Max Venom Damage: when the target is at or below 30% health | file | ability-cards.json#hero_viper.2.Info1 |
+| Vyper · Lethal Venom | 20 spirit damage |  | base | Minimum Venom Damage: when the target is at full health; rises with its missing health | file | ability-cards.json#hero_viper.2.Info1 |
+| Vyper · Petrifying Bola | 50 spirit damage |  | base |  | file | ability-cards.json#hero_viper.4.Info1 |
+| Vyper · Petrifying Bola | 180 spirit damage |  | base | Petrify Damage | file | ability-cards.json#hero_viper.4.Info1 |
+| Vyper · Screwjab Dagger | 50 spirit damage |  | base |  | file | ability-cards.json#hero_viper.1.Info1 |
+| Vyper · Screwjab Dagger | 25 spirit damage per stack |  | base | Damage per Stack | file | ability-cards.json#hero_viper.1.Info2 |
+| Warden · Alchemical Flask | 60 spirit damage |  | base |  | file | ability-cards.json#hero_warden.1.Info1 |
+| Warden · Binding Word | 110 spirit damage |  | base |  | file | ability-cards.json#hero_warden.3.Info1 |
+| Warden · Last Stand | 65 spirit DPS |  | base |  | file | ability-cards.json#hero_warden.4.Info1 |
+| Wraith · Card Trick | 45 spirit damage |  | base |  | file | ability-cards.json#hero_wraith.1.Info1 |
+| Wraith · Full Auto | 2 spirit damage per bullet |  | base | Spirit Damage Per Bullet | file | ability-cards.json#hero_wraith.3.Info1 |
+| Wraith · Telekinesis | 100 spirit damage |  | base |  | file | ability-cards.json#hero_wraith.4.Info1 |
+| Yamato · Crimson Slash | 55 spirit damage |  | base |  | file | ability-cards.json#hero_yamato.3.Info1 |
+| Yamato · Power Slash | 145 spirit damage |  | base | Full Charge Damage | file | ability-cards.json#hero_yamato.1.Info1 |
 
 Answered by:
 
@@ -1497,7 +1680,7 @@ Answered by:
 |---|---|---|---|---|
 | blocker | confirmed | Apollo · Riposte | all · 0.3s; ability damage while deflecting; bullets are reflected | english.json#ability_fencer_riposte_desc +1 |
 | blocker | confirmed (wiki) | Plated Armor | Celeste · Light Eater (its on-hit prevention stops the bonus spirit damage) | Celeste#Abilities +1 |
-| blocker | gets through (wiki) | Metal Skin | Haze · Fixation (stacks still build and the T1 spirit damage still lands) | Metal_Skin#Notes |
+| blocker | gets through (wiki) | Metal Skin | Haze · Fixation (stacks still build and the T1 spirit damage still lands); Mirage · Djinn's Mark (on-hit marks still apply); Paradox · Kinetic Carbine (spirit damage, not bullets) | Metal_Skin#Notes |
 | reducer | confirmed | Arctic Blast | all · innate; 10% | item-cards.json#upgrade_arctic_blast.Info1 |
 | reducer | confirmed | Blood Tribute | all · innate; 8% | item-cards.json#upgrade_blood_tribute.Info1 |
 | reducer | confirmed | Cold Front | all · innate; 6% | item-cards.json#upgrade_cold_front.Info1 |
@@ -1516,6 +1699,10 @@ Answered by:
 | reducer | confirmed | Spellbreaker | all · passive; 65%; next high spirit hit (threshold 175) | english.json#upgrade_spellbreaker_desc +1 |
 | reducer | confirmed | Spirit Resilience | all · innate; 30% | item-cards.json#upgrade_tech_purge.Info1 |
 | reducer | confirmed | Witchmail | all · innate; 22% | item-cards.json#upgrade_absorbing_armor.Info1 |
+| counter-stat | inferred | 22 source(s) of barrier, see [barrier (self and allies)](#barrier-self-and-allies) | all |  |
+| counter-stat | inferred | 5 source(s) of damage reduction, see [damage reduction](#damage-reduction) | all |  |
+| counter-stat | inferred | 8 source(s) of invulnerability, see [invulnerability (self and allies)](#invulnerability-self-and-allies) | all |  |
+| counter-stat | inferred | 1 source(s) of spirit damage reduction, see [spirit damage reduction](#spirit-damage-reduction) | all |  |
 | counter-stat | inferred | 17 source(s) of spirit resist, see [spirit resist (self and allies)](#spirit-resist-self-and-allies) | all |  |
 
 ### Stamina loss

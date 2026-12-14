@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 30%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 30%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -143,6 +143,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Dust Devil (slot 2): 65 (+0.3/SP) spirit damage, base, T1 125 spirit damage, T3 125 spirit damage [file ability-cards.json#hero_mirage.2.Info1]
 - **reveal** · Djinn's Mark (slot 3): 6s, base, on map after mark consumed or expired [text english.json#mirage_sand_phantom_passive_desc +1]
   - gets through (wiki) · Metal Skin does_not_block — on-hit marks still apply
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -163,6 +164,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Djinn's Mark (slot 3): 11 (+0.35/SP) spirit damage, base, T2 31 spirit damage, Base Damage [file ability-cards.json#hero_mirage.3.Info1]
 - **stun** · Djinn's Mark (slot 3): 0.5s, T3, maximum marks [text english.json#mirage_sand_phantom_t3_desc +1]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

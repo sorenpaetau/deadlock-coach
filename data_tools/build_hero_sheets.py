@@ -600,7 +600,10 @@ def damage_section(D, hk, pts, label, share, damaging):
             "hybrid": f"rotation share at mid between {LABEL_GUN*100:.0f}% and {LABEL_SPIRIT*100:.0f}%",
             "utility": f"at most {UTILITY_MAX_DAMAGING} ability with counted damage, no ability that boosts the gun, "
                        f"and gun DPS rank worse than {UTILITY_GUN_RANK}th"}[label]
-    out.append(f"**Label: {label}** ({rule}; share {share*100:.0f}%, {damaging} abilities with counted damage).")
+    # The label is the base kit's, computed with no items: not what this hero deals in a given match (2026-12-13 gap
+    # report: Lash read "gun" and built spirit). The words sit inside the parentheses that live/coach_live.py copies.
+    out.append(f"**Label: {label}** (base kit with no items, not what this hero deals in a match: {rule}; share "
+               f"{share*100:.0f}%, {damaging} abilities with counted damage).")
     nm = [r["name"] for r in mid["rows"] if r["skipped"] and not (r["no_damage"] and not r["gun_boost"])]
     if nm:
         out.append(f"Caution, not counted in full: {', '.join(nm)} (reasons listed above). The rotation and gun "

@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -119,9 +119,11 @@ On enemies:
 - **knockup** · Powder Keg (slot 1): 0.4s (not extended by duration items), base, barrel explodes [text english.json#ability_explosive_barrel_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Powder Keg (slot 1): 40 (+0.525/SP) spirit damage, base, T3 80 spirit damage, Impact Damage [file ability-cards.json#hero_astro.1.Info1]
 - **knockup** · Bounce Pad (slot 2): base, any hero on pad [text english.json#ability_bounce_pad_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Bounce Pad (slot 2): 60 (+0.372/SP) spirit damage, base, Stomp Damage [file ability-cards.json#hero_astro.2.Info1]
 - **stun** · Bounce Pad (slot 2): 0.7s, T3, stomp [text english.json#ability_bounce_pad_t3_desc +1]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -148,6 +150,7 @@ On enemies:
 - **pull** · Spirit Lasso (ultimate): 2.25s, base, T2 3s, extended when using Bounce Pad [text english.json#ability_gravity_lasso_desc +3]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Spirit Lasso (ultimate): 80 (+0.93/SP) spirit damage, base, T1 160 spirit damage [file ability-cards.json#hero_astro.4.Info1]
 - **stun** · Spirit Lasso (ultimate): 2.25s, base, T2 3s, extended when using Bounce Pad [text english.json#ability_gravity_lasso_desc +3]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

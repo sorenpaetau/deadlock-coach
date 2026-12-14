@@ -355,7 +355,8 @@ class InteractionTests(unittest.TestCase):
         hero = query.answers_for_hero_rows("Seven")
         json.dumps(hero)
         self.assertTrue(all({"fact", "fact_n", "ability_id", "group"} <= set(r) for r in hero))
-        heads = [ln for ln in query.answers_for_hero("Seven").splitlines()[1:] if not ln.startswith(" ")]
+        text = query.answers_for_hero("Seven").split("\nDamage the kit deals")[0]
+        heads = [ln for ln in text.splitlines()[1:] if not ln.startswith(" ")]
         self.assertEqual(len(heads), len({r["fact_n"] for r in hero}))
 
     # Gap 6: hero graphs hold their answers; node kinds, item slots, effect sides, rule tiers.
@@ -460,7 +461,7 @@ class InteractionTests(unittest.TestCase):
         D = calc.Data(str(build.DATA))
         mods = {c: [] for c in calc.CHANNELS_LIST}
         mods["imbue"] = {}
-        compared, wrong = 0, []
+        compared, wrong, uncovered = 0, [], []
         for aid, e in query.entities.items():
             if e["type"] != "ability":
                 continue
@@ -471,6 +472,10 @@ class InteractionTests(unittest.TestCase):
                     if not c:
                         continue
                     ours = query.ability_numbers(aid, spirit=sp, tier=tier)
+                    # Every damage line the calculator counts is a damage relation too (2026-12-13: Ground
+                    # Strike's Stomp Damage had none, so what_answers never saw Lash's spirit damage).
+                    have = {row.get("field") for row in ours["effects"]}
+                    uncovered += [(aid, tier, r["key"]) for r in c["damage"] if r["key"] not in have]
                     pairs = []
                     damage = {r["key"]: r["value"] for r in c["damage"]}
                     pairs += [(row["field"], row["magnitude"]["value"], damage[row["field"]])
@@ -488,6 +493,7 @@ class InteractionTests(unittest.TestCase):
                             wrong.append((aid, tier, sp, field, a, round(b, 3)))
         self.assertGreater(compared, 3000)
         self.assertEqual(wrong, [])
+        self.assertEqual(uncovered, [])
 
     # Fix 8: an alternative output folder, and determinism.
     def test_build_out_is_deterministic(self):

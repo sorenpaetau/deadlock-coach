@@ -106,7 +106,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 52%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 52%, 3 abilities with counted damage).
 Caution, not counted in full: Light Eater, Shining Wonder (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -114,6 +114,9 @@ Caution, not counted in full: Light Eater, Shining Wonder (reasons listed above)
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **spirit damage** · Light Eater (slot 1): 40 (+0.47/SP) spirit damage, base, Flare Damage [file ability-cards.json#hero_unicorn.1.Info1]
+  - confirmed · Spellbreaker reduces (passive) — next high spirit hit (threshold 175)
+  - confirmed (wiki) · Plated Armor blocks 50% chance — its on-hit prevention stops the bonus spirit damage — chance per bullet: stops the bullet's on-hit effects
 - **spirit damage** · Light Eater (slot 1): 15 (+0.34/SP) damage, 8s, base, T3 37 damage, each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +4]
   - confirmed · Spellbreaker reduces (passive) — next high spirit hit (threshold 175)
   - confirmed (wiki) · Plated Armor blocks 50% chance — its on-hit prevention stops the bonus spirit damage — chance per bullet: stops the bullet's on-hit effects
@@ -128,6 +131,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Radiant Daggers (slot 3): 55 (+0.63/SP) spirit damage, base, T2 125 spirit damage, Impact Damage [file ability-cards.json#hero_unicorn.3.Info1]
 - **dash reduction** · Shining Wonder (ultimate): 22%, 1.5s, base, T1 36%, orb impact [text english.json#ability_unicorn_dazzlingorb_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -144,6 +148,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Shining Wonder (ultimate): 125 (+0.6/SP) spirit damage, base, T2 215 spirit damage [file ability-cards.json#hero_unicorn.4.Info1]
 
 On self and allies:
 - **spirit lifesteal** · Light Eater (slot 1): self, 18%, 8s, base, T1 33%, attacking blasted heroes [text english.json#ability_unicorn_radiantblast_desc +3]

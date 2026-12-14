@@ -106,7 +106,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 13%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 13%, 2 abilities with counted damage).
 Caution, not counted in full: Lycan Curse (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -114,6 +114,7 @@ Caution, not counted in full: Lycan Curse (reasons listed above). The rotation a
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **melee damage** · Go For The Throat (slot 1): 6% of the target's missing health, base, T3 10% of the target's missing health, Missing Health Damage [file ability-cards.json#hero_werewolf_transformed.1.Info1]
 - **bullet resist shred** · Mauling Leap (slot 2): 8%, 6s, base, T3 20% [text english.json#ability_werewolf_maulingleap_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -146,6 +147,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Tail Whack (slot 3): 45 (+1.5/SP) spirit damage, base, T1 70 spirit damage [file ability-cards.json#hero_werewolf_transformed.3.Info1]
 
 On self and allies:
 - **healing** · Go For The Throat (slot 1): self, 40%, base, T2 65%, of damage dealt [text english.json#ability_werewolf_frenzy_desc +2]

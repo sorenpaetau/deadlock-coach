@@ -107,7 +107,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 29%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 29%, 2 abilities with counted damage).
 Caution, not counted in full: Kinetic Carbine (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -133,6 +133,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Pulse Grenade (slot 1): 35 (+0.3/SP) spirit damage, base, T2 55 spirit damage, Pulse Damage [file ability-cards.json#hero_chrono.1.Info1]
 - **silence** · Time Wall (slot 2): 2.3s, T2, touch wall [text english.json#citadel_ability_chrono_time_wall_t2_desc +1]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -152,6 +153,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Kinetic Carbine (slot 3): 5 spirit damage, base, Max Damage [file ability-cards.json#hero_chrono.3.Info1]
+- **spirit damage** · Kinetic Carbine (slot 3): 5 spirit damage, base, Min Damage [file ability-cards.json#hero_chrono.3.Info1]
 - **time stop** · Kinetic Carbine (slot 3): 0.4s, base, T1 0.8s, maximum on charged shot [text english.json#citadel_ability_chrono_kinetic_carbine_desc +2]
   - gets through (wiki) · Metal Skin does_not_block — spirit damage, not bullets
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -160,6 +163,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Paradoxical Swap (ultimate): 150 (+1.1/SP) spirit damage, base, Swap Damage [file ability-cards.json#hero_chrono.4.Info1]
 - **swap** · Paradoxical Swap (ultimate): base, projectile hits hero [text english.json#citadel_ability_chrono_swap_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)

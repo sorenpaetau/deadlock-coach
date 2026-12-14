@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 56%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 56%, 3 abilities with counted damage).
 Caution, not counted in full: Afterburn (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -137,6 +137,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Napalm (slot 1): 40 (+0.6/SP) spirit damage, base [file ability-cards.json#hero_inferno.1.Info1]
 - **periodic damage** · Flame Dash (slot 2): 30 (+0.7/SP) spirit DPS, duration: per second while exposed, base, T2 50 spirit DPS, in flame trail [text english.json#ability_flame_dash_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active) — including the short lingering burn
 - **damage over time** · Afterburn (slot 3): 14 (+0.66/SP) spirit DPS, 3s (not extended by duration items), base, T1 30 spirit DPS, weapon buildup, abilities refresh and weapon hits extend [text english.json#ability_afterburn_desc +3]
@@ -153,6 +154,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - confirmed (wiki) · Unstoppable blocks (active) — suppresses the burn's spirit damage reduction while active
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Concussive Combustion (ultimate): 125 (+0.974938/SP) spirit damage, base, T1 225 spirit damage, T3 225 spirit damage [file ability-cards.json#hero_inferno.4.Info1]
 - **stun** · Concussive Combustion (ultimate): 1.25s, base, T3 2.15s, delayed explosion, cannot interrupt once cast [text english.json#ability_fire_bomb_desc +2]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

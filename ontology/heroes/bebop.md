@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: spirit** (rotation share at mid >= 60%; share 85%, 3 abilities with counted damage).
+**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 85%, 3 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -120,6 +120,7 @@ On enemies:
 - **knockback** · Exploding Uppercut (slot 1): 0.5s (not extended by duration items), base [text english.json#citadel_ability_uppercut_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Exploding Uppercut (slot 1): 75 (+0.6/SP) spirit damage, base, Area Damage [file ability-cards.json#hero_bebop.1.Info2]
 - **attached bomb** · Sticky Bomb (slot 2): 3.5s (not extended by duration items), base, explodes at the end for spirit damage around it [text english.json#citadel_ability_sticky_bomb_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active) — the bomb drops to the ground; whether it still explodes there is not stated
   - by rule · Divine Barrier removes (active)
@@ -127,6 +128,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Sticky Bomb (slot 2): 85 (+1.5/SP) spirit damage, base, T2 170 spirit damage [file ability-cards.json#hero_bebop.2.Info1]
 - **movement silence** · Grapple Arm (slot 3): 0.5s (not extended by duration items), base [file ability-data.json#citadel_ability_hook.TargetModifier.RestrictionModifier +1]
   - by rule · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -158,6 +160,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Hyper Beam (ultimate): 160 (+2.511/SP) spirit DPS, duration: per second while it lasts, base, T2 268 spirit DPS [file ability-cards.json#hero_bebop.4.Info1]
 
 On self and allies:
 - **cooldown reset** · Exploding Uppercut (slot 1): self, T3, on hero hit [text english.json#citadel_ability_uppercut_t3_desc]

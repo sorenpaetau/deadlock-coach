@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 38%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 38%, 2 abilities with counted damage).
 Caution, not counted in full: Serrated Knives (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -130,6 +130,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Serrated Knives (slot 1): 4 (+0.015/SP) % of the target's current health, base, T3 4% of the target's current health, Current Health Damage [file ability-cards.json#hero_shiv.1.Info2]
+- **spirit damage** · Slice and Dice (slot 2): 75 (+1.2/SP) spirit damage, base, T2 125 spirit damage, Impact Damage [file ability-cards.json#hero_shiv.2.Info1]
 - **spirit resist shred** · Slice and Dice (slot 2): 6%, 14s, base, T3 10%, stacking on hit [text english.json#citadel_ability_shiv_dash_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -137,6 +139,9 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **execute** · Killing Blow (ultimate): 18% health, base, T3 26% health, the leap's first enemy hero below this health share is executed instead of damaged; no hero hit adds 30% to the cooldown [text english.json#citadel_ability_shiv_killing_blow_active_desc +2]
+  - no shop answer
+- **spirit damage** · Killing Blow (ultimate): 200 spirit damage, base [file ability-cards.json#hero_shiv.4.Info1]
 
 On self and allies:
 - **damage deferral** · Bloodletting (slot 3): self, 25%, 6s, base, T3 40%, activation clears a portion [text english.json#citadel_ability_shiv_defer_damage_desc +3]

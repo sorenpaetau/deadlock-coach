@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 51%, 4 abilities with counted damage).
 Caution, not counted in full: Living Ink, Flow State (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -111,6 +111,7 @@ Caution, not counted in full: Living Ink, Flow State (reasons listed above). The
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **spirit damage** · Living Ink (slot 1): 35 (+0.7/SP) spirit damage, base, T3 35 spirit damage [file ability-cards.json#hero_artist.1.Info1]
 - **slow** · Flow State (slot 2): 60%, 2s, base, fading on brush contact [text english.json#ability_artist_rollingprojectile_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -122,6 +123,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Flow State (slot 2): 100 (+1.8/SP) spirit damage, base, Max Damage [file ability-cards.json#hero_artist.2.Info1]
+- **spirit damage** · Flow State (slot 2): 50 (+0.9/SP) spirit damage, base, Minimum Damage [file ability-cards.json#hero_artist.2.Info1]
 - **damage reduction** · Still Life (slot 3): 35%, duration: while being drawn, T2, subject while drawing [text english.json#ability_artist_tether_t2_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -131,6 +134,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
 - **periodic damage** · Still Life (slot 3): 30 (+0.7/SP) spirit DPS, duration: per second while exposed, base, looking at subject [text english.json#ability_artist_tether_desc +1]
   - no shop answer
+- **spirit damage** · Still Life (slot 3): 60 (+1.4/SP) spirit damage, base [file ability-cards.json#hero_artist.3.Info1]
 - **stun** · Still Life (slot 3): 0.9s, base, T3 1.35s, sketch completed [text english.json#ability_artist_tether_desc +2]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -159,6 +163,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Abstract Landscape (ultimate): 100 (+1.4/SP) spirit damage, base [file ability-cards.json#hero_artist.4.Info2]
 
 On self and allies:
 - **cooldown reduction** · Living Ink (slot 1): self, 1.5 s, base, T3 2.5 s, per empowered bullet hit on a hero, all ability cooldowns; half as much for item cooldowns [text english.json#ability_artist_homingbrush_desc_active +2]

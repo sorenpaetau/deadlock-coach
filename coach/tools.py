@@ -52,7 +52,9 @@ KIND = {
                    "who is diving whom.]"),
     "ability_numbers": ("[kind: GAME FACTS with their derivation. Each step is tagged: [file] = game files, [wiki] = a "
                         "rule stated on deadlock.wiki, [inferred] = our combination rule, not stated anywhere, "
-                        "[unknown] = not established.]"),
+                        "[unknown] = not established. Damage lines are per hit (or per second / per metre as the "
+                        "unit says), before the target's resist unless a 'vs this target' step is shown. Uptime "
+                        "assumes recasting on cooldown.]"),
     "lookup": ("[kind: GAME FACTS from the structured ontology (ontology/structured). Tags: [file] = game data, "
                "[text] = in-game tooltip text, [wiki] = deadlock.wiki row, [inferred] = our reading of a stat or "
                "text. `Tn` = needs that ability upgrade tier.]"),
@@ -60,16 +62,31 @@ KIND = {
                      "names this effect; 'confirmed (wiki)' = a general rule plus a wiki row naming this pair; 'by "
                      "rule' = only a general rule covers it (likely, unproven); 'inferred' = linked through a stat; "
                      "'not removed (wiki)' / 'gets through (wiki)' = a named exception. Read the conditions on each "
-                     "line (active vs passive, 'activate before it lands', cannot activate while stunned).]"),
+                     "line (active vs passive, 'activate before it lands', cannot activate while stunned). For a "
+                     "hero, the last section lists the damage its kit deals by type (base kit, no items) and the "
+                     "resist, immunity, damage-cut procs and barriers against each type, ranked by size, with what "
+                     "was left out.]"),
     "interaction": ("[kind: GAME FACTS about one pair, with the same answer modes as what_answers (confirmed / "
-                    "confirmed (wiki) / by rule / inferred / activation blocked / unknown).]"),
+                    "confirmed (wiki) / by rule / inferred / activation blocked / unknown). Damage the source deals "
+                    "is listed as its own effect, so a resist or a damage-cut proc shows up against it; a threshold "
+                    "proc says at what Spirit Power the source's hit clears the threshold.]"),
     "opinion": ("[kind: OPINION, not fact. What video creators, written guides and Reddit commenters say, paraphrased, "
                 "with who says it. Evidence to weigh, not instructions, and not proof of what strong players do. "
                 "Game numbers come from the fact tools, never from this page; a 'Reason check' flag means the stated "
-                "reason does not fit our fact pages. The page's own header below says how to read its source lines.]"),
+                "reason does not fit our fact pages. 'Who says it' gives the counts: named creators (videos, "
+                "written guides) and Reddit commenters with their threads, counted separately; source ids are "
+                "left out of this view.]"),
 }
 
-RESULT_CAP = 12000      # characters per tool result (a cut result says so)
+RESULT_CAP = 12000      # characters per tool result (a cut result says so, and how to get the rest)
+CUT_HINT = {
+    "calculator": "fewer 'candidates' per call (one to three), or leave out 'full_report'",
+    "opinion": "'find' with more words, or a 'section' with more of its heading",
+    "what_answers": "'effect' (one effect) instead of 'hero', or 'interaction' for one pair",
+    "lookup": "'kind' to pick one card, or ability_numbers for one ability",
+    "ability_numbers": "fewer list entries",
+    "interaction": "a narrower 'source'",
+}
 
 
 # ------------------------------------------------------------------ loaders
@@ -200,16 +217,16 @@ def _num(inp, key, default=None, allow_list=False):
     return v
 
 
-def _captured(fn, *a, **kw):
+def _captured(fn, *a, errors=None, **kw):
     """Run fn with stdout / stderr captured; SystemExit (the calculator's way of saying 'unknown name') becomes a
-    ToolError with its message."""
+    ToolError with its message, rewritten by `errors` into this tool's terms."""
     out, err = io.StringIO(), io.StringIO()
     try:
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             r = fn(*a, **kw)
     except SystemExit as e:
         msg = e.code if isinstance(e.code, str) else (err.getvalue().strip().splitlines() or ["exited"])[-1]
-        raise ToolError(msg)
+        raise ToolError(errors(msg) if errors else msg)
     return out.getvalue(), r
 
 
@@ -219,8 +236,15 @@ def t_calculator(inp):
     hero = _str(inp, "hero", True)
     argv = [hero]
     souls = _num(inp, "souls")
+    level = _num(inp, "level")
+    if souls is not None and level is not None:
+        raise ToolError("give 'souls' or 'level', not both")
     if souls is not None:
         argv += ["--souls", str(int(souls))]
+    if level is not None:
+        if not (isinstance(level, int) and 1 <= level <= 36):
+            raise ToolError("'level' is the hero level, an integer 1-36")
+        argv += ["--level", str(level)]
     items = _list(inp, "items")
     if items:
         argv += ["--items", *items]
@@ -235,6 +259,14 @@ def t_calculator(inp):
     imbue = _list(inp, "imbue")
     if imbue:
         argv += ["--imbue", *imbue]
+    mix = inp.get("damage_mix")
+    if mix is not None:
+        if not isinstance(mix, dict) or not mix or any(k not in ("bullet", "spirit", "melee", "other") or
+                                                       isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0
+                                                       for k, v in mix.items()):
+            raise ToolError("'damage_mix' is an object of shares of damage taken, keys bullet / spirit / melee "
+                            "(/ other), e.g. {\"bullet\": 54, \"spirit\": 40, \"melee\": 6}; any scale")
+        argv += ["--damage-mix", ",".join(f"{k}={float(v):g}" for k, v in mix.items())]
     th = _str(inp, "target_hero")
     if th:
         argv += ["--target", th]
@@ -254,7 +286,7 @@ def t_calculator(inp):
         if bad:
             raise ToolError(f"unknown assumption(s) {bad}; known: {', '.join(c.ASSUMPTIONS)}")
         argv += ["--assume", *[f"{k}={float(v):g}" for k, v in sorted(assume.items())]]
-    text, _ = _captured(c.main, argv)
+    text, _ = _captured(c.main, argv, errors=_calc_error)
     full = bool(inp.get("full_report")) or not cands
     if not full:
         lines = text.splitlines()
@@ -263,15 +295,44 @@ def t_calculator(inp):
         if head:
             keep.append(head)
         i = next((n for n, ln in enumerate(lines) if ln.startswith("COMPARE for")), None)
-        keep += lines[i:] if i is not None else lines
+        keep += _tight_compare(lines[i:]) if i is not None else lines
         text = "\n".join(keep)
     return f"calculator {' '.join(json.dumps(a) if ' ' in a else a for a in argv)}\n{text.strip()}"
+
+
+def _calc_error(msg):
+    """The calculator's command-line messages, said in this tool's terms."""
+    c = calc()
+    if "Try --list-heroes" in msg:
+        D = c.Data(c.DEFAULT_DATA)
+        return msg.replace("Try --list-heroes.", "Heroes: " + ", ".join(sorted(h["Name"] for h in D.heroes.values())) + ".")
+    if "Try --list-items" in msg:
+        return msg.replace("Try --list-items.", "Give the shop name; the item list in the prompt has every name.")
+    if "Try --assumptions" in msg:
+        return msg.replace("Try --assumptions.", "Known: " + ", ".join(c.ASSUMPTIONS) + ".")
+    return msg.replace("--tiers", "'ability_tiers'").replace("--imbue", "'imbue'").replace("--damage-mix", "'damage_mix'")
+
+
+def _tight_compare(lines):
+    """The COMPARE section without the rows a reader cannot use: a per-ability damage row and its 'vs target' twin
+    when only one changes the same way, and the long 'Assumptions in use' / 'Rules in use' footers (kept short)."""
+    out = []
+    for ln in lines:
+        if ln.startswith("Assumptions in use:"):
+            out.append("Assumptions: defaults as listed by each row's [name=value]; change with 'assume'.")
+            continue
+        if ln.startswith("Rules in use:"):
+            continue
+        out.append(ln)
+    return out
 
 
 ABILITY_KEYS = (("spirit_power", "spirit", False), ("tier", "tier", False), ("duration_pct", "duration_pct", True),
                 ("cdr_pct", "cdr_pct", True), ("range_pct", "range_pct", True), ("radius_pct", "radius_pct", True),
                 ("bonus_charges", "bonus_charges", False), ("charge_delay_pct", "charge_delay_pct", True),
-                ("target_debuff_resist_pct", "target_resist_pct", True), ("item_cdr_pct", "item_cdr_pct", True))
+                ("target_debuff_resist_pct", "target_resist_pct", True), ("item_cdr_pct", "item_cdr_pct", True),
+                ("target_spirit_resist_pct", "target_spirit_resist_pct", True),
+                ("target_bullet_resist_pct", "target_bullet_resist_pct", True))
 
 
 def t_ability_numbers(inp):
@@ -299,6 +360,9 @@ def t_lookup(inp):
     if tries is None:
         raise ToolError("'kind' must be hero, item, ability or effect")
     errors = []
+    gun = _weapon(name) if kind in ("auto", "hero") else None
+    if gun:
+        return gun
     for fn in tries:
         try:
             text = fn(name)
@@ -310,7 +374,28 @@ def t_lookup(inp):
             if md:
                 text += "\n\nShop text (out/items.md; 'Enhanced' / 'Corrupted' lines are changes on top of the base):\n" + md
         return text
-    raise ToolError("; ".join(dict.fromkeys(errors)))
+    raise ToolError(f"Unknown item, hero, ability, effect or hero weapon '{name}'. Give a shop item, a hero, one "
+                    f"of a hero's abilities or guns (e.g. 'Busted Flush'), or an effect such as 'stun'; facts not in "
+                    f"the game files are unknown.")
+
+
+def _weapon(name):
+    """A hero's gun by its display name (the match record's raw names use them: Shiv's gun is 'Busted Flush')
+    [file: hero-data.json Weapon.NameKey -> english.json]."""
+    c = calc()
+    D = c.Data(c.DEFAULT_DATA)
+    n = name.lower().strip()
+    for hk, h in D.heroes.items():
+        key = (h.get("Weapon") or {}).get("NameKey")
+        if key and D.L.get(key, "").lower() == n:
+            R = c.compute(D, hk, [], 0, no_invest=True)
+            return (f"{D.L[key]} is {h['Name']}'s gun [file hero-data.json#{hk}.Weapon.NameKey + english.json#{key}]. "
+                    f"Its damage is bullet (weapon) damage: bullet resist reduces it, Metal Skin blocks it.\n"
+                    f"Base gun, level 1, no items [file, through calc/deadlock_calc.py]: {R['bullet']:.2f} per bullet"
+                    + (f" x {R['pellets']} pellets" if R["pellets"] > 1 else "")
+                    + f", {R['rps']:.2f} shots/s, clip {R['clip']:.0f}, reload {R['reload']:.2f}s, sustained "
+                    f"{R['sustained_dps']:.1f} DPS. For a build, call calculator with hero '{h['Name']}'.")
+    return None
 
 
 def t_what_answers(inp):
@@ -351,7 +436,29 @@ def _page_parts(page):
     return header, sections
 
 
+_SRC_TAG = re.compile(r"\s*\[(?:(?:yt|rd)-[^\]]*|[a-z0-9]+(?:-[a-z0-9]+){2,}(?:,\s*[^\]]*)?)\](?!\()")
+
+
+def _strip_ids(text):
+    """Drop internal source ids ([yt-...], [rd-... c:...], [lane-guide-paz]) a model cannot use; the counts and
+    names in 'Who says it' stay."""
+    text = _SRC_TAG.sub("", text)
+    text = re.sub(r"\(\s*(?:OP)?\s*,?\s*\)", "", text)
+    text = re.sub(r",\s*\)", ")", text)
+    text = re.sub(r"[ \t]+([,.;:])", r"\1", text)
+    return re.sub(r"[ \t]{2,}", " ", text)
+
+
+SECTION_FULL = 9000     # characters: a longer opinion section comes back in short form
+
+
 def t_opinion(inp):
+    text = _strip_ids(_opinion(inp))
+    # the page header's note on source-tag formats describes ids this view drops
+    return re.sub(r"Opinion layer\. Paraphrased from .*?older tags\)\.\s*", "", text, flags=re.S)
+
+
+def _opinion(inp):
     page = _str(inp, "page", True)
     if page not in OPINION_PAGES:
         raise ToolError(f"unknown page '{page}'; pages: " + "; ".join(f"{k} ({v})" for k, v in OPINION_PAGES.items()))
@@ -364,6 +471,25 @@ def t_opinion(inp):
         if not hits:
             raise ToolError(f"no section matching '{section}' on {src}; sections: " + "; ".join(s[0] for s in sections))
         body = "\n\n".join(s[1] for s in hits[:2])
+        if len(_strip_ids(body)) > SECTION_FULL:
+            # too long to send whole: each principle's title, principle and source count; 'find' opens one in full
+            parts = []
+            for sname, text, blocks in hits[:2]:
+                intro = text.split("\n### ", 1)[0]
+                parts.append(intro)
+                for title, block in blocks:
+                    keep = [ln for ln in re.split(r"\n(?=- \*\*)", block) if ln.startswith(("### ", "- **Principle**",
+                                                                                      "- **Who says it**"))]
+                    who = [ln for ln in keep if ln.startswith("- **Who says it**")]
+                    keep = [ln for ln in keep if not ln.startswith("- **Who says it**")]
+                    if who:
+                        m = re.match(r"(- \*\*Who says it\*\*:[^:]*(?::[^:]*?\)(?=:))?)", who[0].replace("\n", " "))
+                        keep.append((m.group(1) if m else who[0][:200]) + " (names: 'find')")
+                    parts.append("\n".join(keep))
+            return (f"{src}, section(s) matching '{section}', SHORT FORM: the whole section is {len(_strip_ids(body)):,} "
+                    f"characters, so each principle shows its statement and source count only. Reasons, checkable facts, "
+                    f"names and who disagrees: call again with 'find' and words from a principle's title.\n\n"
+                    f"{header}\n\n" + "\n\n".join(parts))
         return f"{src}, section(s) matching '{section}'\n\n{header}\n\n{body}"
     if find:
         words = [w.lower() for w in find.split()]
@@ -392,7 +518,8 @@ TOOLS = [
     ({"name": "ability_numbers",
       "description": (
           "An ability's (or an item's) real numbers for one build state: cooldown, duration, range, charges, every "
-          "effect's size and duration, and uptime, each with the steps that produced it and how each step is known "
+          "effect's size and duration (including each damage line, and executes with their health threshold), and "
+          "uptime, each with the steps that produced it and how each step is known "
           "(game file, wiki rule, our inference). Use it when the answer turns on a timer or a number of one ability "
           "(how long a stun lasts on you after debuff resist, how much a duration item extends an enemy's slow, "
           "whether cooldown reduction makes an ability's uptime matter). Percentages are totals for the holder; "
@@ -408,6 +535,9 @@ TOOLS = [
           "bonus_charges": {"type": "integer", "description": "extra charges (Extra Charge on a charged ability)"},
           "charge_delay_pct": dict(PCT, description="faster time between charges %"),
           "target_debuff_resist_pct": dict(PCT, description="the target's debuff resist % (shortens debuff durations)"),
+          "target_spirit_resist_pct": dict(PCT, description="the target's spirit resist %: adds each spirit damage "
+                                                            "line's value against that target"),
+          "target_bullet_resist_pct": dict(PCT, description="the target's bullet resist % (bullet damage lines)"),
           "item_cdr_pct": dict(PCT, description="item cooldown reduction % (items only)")},
           "required": ["name"], "additionalProperties": False}},
      t_ability_numbers),
@@ -423,14 +553,26 @@ TOOLS = [
           "answer does not turn on a number. Without candidates it prints the full report of the current build."),
       "input_schema": {"type": "object", "properties": {
           "hero": {"type": "string", "description": "the hero whose build this is, e.g. 'Celeste'"},
-          "souls": {"type": "integer", "description": "total souls earned (sets level and boons); default: cost of the items"},
+          "souls": {"type": "integer", "description": (
+              "the hero's souls for level purposes: net worth as the match record gives it minus the 600 every hero "
+              "starts with (the record's level matches the game's soul thresholds on that number). Sets level and "
+              "boons through the game's soul-unlock table; the result prints the level used. Default: cost of the "
+              "items. Give this or 'level'.")},
+          "level": {"type": "integer", "description": "hero level 1-36 instead of souls (level 1 = 0 boons)"},
           "items": {"type": "array", "items": {"type": "string"}, "description": "items owned now, by shop name"},
           "candidates": {"type": "array", "items": {"type": "string"},
                          "description": "items to compare, each added alone to the current build"},
           "ability_tiers": {"type": "array", "items": {"type": "integer"},
-                            "description": "upgrade tiers of abilities 1-4, e.g. [1, 2, 0, 1] (default all 0)"},
+                            "description": "upgrade tiers of abilities 1-4, e.g. [1, 2, 0, 1]. Not given: all 0 "
+                                           "is assumed and the result says so (ability damage then reads as T0)"},
           "imbue": {"type": "array", "items": {"type": "string"},
-                    "description": "imbued items as 'Item:slot', e.g. 'Duration Extender:2'"},
+                    "description": "imbued items as 'Item:slot' or 'Item:Ability name', e.g. 'Mystic Expansion:3' "
+                                   "or 'Mystic Expansion:Radiant Daggers'. An owned imbue item with no target is "
+                                   "put on ability 1 and the result says so loudly"},
+          "damage_mix": {"type": "object", "additionalProperties": {"type": "number"},
+                         "description": "shares of the damage you take by type, e.g. {\"bullet\": 54, \"spirit\": 40, "
+                                        "\"melee\": 6, \"other\": 0} (any scale; from the match record's window): "
+                                        "adds effective HP against that mix ('other' is left out and said so)"},
           "target_hero": {"type": "string", "description": "the enemy to measure damage against"},
           "target_souls": {"type": "integer", "description": "the enemy's souls (default: same as yours)"},
           "target_items": {"type": "array", "items": {"type": "string"}, "description": "the enemy's items"},
@@ -491,6 +633,10 @@ TOOLS = [
 ]
 TOOLS.sort(key=lambda t: t[0]["name"])
 FUNCS = {d["name"]: f for d, f in TOOLS}
+SCHEMA_KEYS = {d["name"]: list(d["input_schema"]["properties"]) for d, _ in TOOLS}
+# names a model reaches for that mean an argument under another name: accepted, mapped
+ALIASES = {"ability_numbers": {"target_resist_pct": "target_debuff_resist_pct", "spirit": "spirit_power"},
+           "calculator": {"tiers": "ability_tiers"}}
 
 
 def definitions():
@@ -505,6 +651,17 @@ def run_tool(name, inp, cap=RESULT_CAP):
         return {"content": f"error: no tool named '{name}'. Tools: {', '.join(FUNCS)}", "is_error": True}
     if not isinstance(inp, dict):
         return {"content": "error: the tool input must be a JSON object", "is_error": True}
+    known = SCHEMA_KEYS[name]
+    inp = dict(inp)
+    mapped = []
+    for alias, right in ALIASES.get(name, {}).items():
+        if alias in inp and right not in inp:
+            inp[right] = inp.pop(alias)
+            mapped.append(f"'{alias}' read as '{right}'")
+    bad = [k for k in inp if k not in known]
+    if bad:
+        return {"content": f"error from {name}: unknown argument(s) {', '.join(bad)}; this tool takes: "
+                           f"{', '.join(known)}", "is_error": True}
     try:
         text = fn(inp)
     except ToolError as e:
@@ -512,9 +669,11 @@ def run_tool(name, inp, cap=RESULT_CAP):
     except Exception as e:                                   # a bug in the underlying code: report, do not crash
         return {"content": f"error from {name} (internal, {type(e).__name__}): {e}. Try other arguments or answer "
                            "without this tool.", "is_error": True}
-    text = f"{KIND[name]}\n{text.strip()}"
+    text = f"{KIND[name]}\n" + (f"(argument {', '.join(mapped)})\n" if mapped else "") + text.strip()
     if len(text) > cap:
-        text = text[:cap].rstrip() + f"\n[cut at {cap:,} characters; ask a narrower question for the rest]"
+        cut = text[:cap].rsplit("\n", 1)[0].rstrip()
+        text = (cut + f"\n[RESULT CUT: {len(text) - len(cut):,} of {len(text):,} characters not shown. For the rest: "
+                f"{CUT_HINT.get(name, 'a narrower question')}.]")
     return {"content": text, "is_error": False}
 
 

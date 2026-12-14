@@ -101,6 +101,23 @@ def is_generic_innate(key, prop, btype):
     return btype == "Innate" and prop.get("UsageFlags") not in CONDITIONAL_FLAGS and num(prop.get("Value")) is not None
 
 
+
+# Casts and procs in a fight (2026-12-13). Counting 1 + floor(T / cooldown) for one fight length T makes a step:
+# a 0.25 s cooldown cut moved Light Eater from 1 to 2 casts in a 10 s fight, "+111%" in --compare. Real fights
+# vary in length, so the count is averaged over fight lengths spread evenly from (1 - FIGHT_SPREAD) x T to
+# (1 + FIGHT_SPREAD) x T [assumption, printed with the count]. A cooldown cut then gains in proportion.
+FIGHT_SPREAD = 0.5
+_SAMPLES = 400
+
+
+def fight_count(T, count):
+    """Average of count(t) over fight lengths t spread evenly over [T(1 - FIGHT_SPREAD), T(1 + FIGHT_SPREAD)]."""
+    lo, hi = T * (1 - FIGHT_SPREAD), T * (1 + FIGHT_SPREAD)
+    if hi <= 0:
+        return count(0.0)
+    step = (hi - lo) / _SAMPLES
+    return round(sum(count(lo + (i + 0.5) * step) for i in range(_SAMPLES)) / _SAMPLES, 4)
+
 class Ctx:
     """What a model sees. S = the deadlock_calc module (settings and ASSUMPTIONS values)."""
 
@@ -180,11 +197,11 @@ class Ctx:
 
     def procs(self, cd, wait=0.0):
         """Times an effect with cooldown cd fires in a fight, if its trigger is met at once (plus `wait`
-        seconds after each cooldown)."""
+        seconds after each cooldown); averaged over fight lengths (fight_count)."""
         T = self.T()
         if not cd or cd <= 0:
             return 1
-        return 1 + int(max(0.0, T - 1e-9) // (cd + wait))
+        return fight_count(T, lambda t: 1 + int(t // (cd + wait)))
 
     def uptime(self, dur, cd):
         """Share of a fight a buff of length dur is up, used at the start of the fight and again on cooldown."""
@@ -220,7 +237,7 @@ class Ctx:
     def base_casts(self):
         """Non-ultimate ability casts in a fight, from base cooldowns (no CDR): for stacking-on-cast items."""
         T = self.T()
-        return sum(1 + int(T // cd) for cd in self.env["base_cds"] if cd)
+        return sum(fight_count(T, lambda t, cd=cd: 1 + int(t // cd)) for cd in self.env["base_cds"] if cd)
 
     def imbued(self):
         slot = self.env["imbue"].get(self.key) or int(self.a("imbue_slot"))

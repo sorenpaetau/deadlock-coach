@@ -118,7 +118,8 @@ def extract(add, rule, items, cards):
         own("Plated Armor", effect, p="blocks", condition=f"chance per bullet: {what}",
             chance_pct=items[keys["Plated Armor"]][chance], extra_src=f"json/item-data.json#{keys['Plated Armor']}.{chance}")
     own("Spellbreaker", "spirit_damage", "SpiritDamageReductionProc", p="reduces",
-        condition="next high spirit hit (threshold {DamageThreshold})")
+        condition="next high spirit hit (threshold {DamageThreshold})",
+        threshold=items[keys["Spellbreaker"]]["DamageThreshold"])
     resist = "debuff duration"
     own("Debuff Reducer", "debuff_reducer_duration", "StatusResistancePercent", p="reduces",
         kind="debuff", scope="duration of all negative effects", condition="duration only")

@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: spirit** (rotation share at mid >= 60%; share 70%, 4 abilities with counted damage).
+**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 70%, 4 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -118,6 +118,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Scorn (slot 1): 45 (+0.675/SP) spirit damage, base, T1 75 spirit damage [file ability-cards.json#hero_krill.1.Info1]
 - **knockup** · Burrow (slot 2): 1s (not extended by duration items), base, emerging [text english.json#ability_burrow_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
@@ -132,6 +133,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Burrow (slot 2): 65 (+1.339/SP) spirit DPS, duration: per second while it lasts, base, T1 110 spirit DPS [file ability-cards.json#hero_krill.2.Info1]
 - **dash reduction** · Sand Blast (slot 3): 28%, 2.5s, T2, T3 4s [text english.json#ability_throw_sand_t2_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -157,6 +159,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Sand Blast (slot 3): 35 spirit damage, base, T1 80 spirit damage [file ability-cards.json#hero_krill.3.Info1]
 - **periodic damage** · Combo (ultimate): 35 (+0.54/SP) spirit DPS, 2.4s, base, T3 70 spirit DPS 3.1s, during channel [text english.json#ability_ult_combo_desc +3]
   - no shop answer
 - **stun** · Combo (ultimate): 2.4s, base, T3 3.1s, during channel [text english.json#ability_ult_combo_desc +2]

@@ -104,7 +104,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 34%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 34%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -118,6 +118,8 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Gloom Bombs (slot 1): 45 (+0.644/SP) spirit damage, base [file ability-cards.json#hero_nano.1.Info1]
+- **spirit damage** · Return to Shadows (ultimate): 150 (+0.609336/SP) spirit damage, base, T2 225 spirit damage [file ability-cards.json#hero_nano.4.Info1]
 
 On self and allies:
 - **healing** · Leaping Slash (slot 2): self, 40 (+1.4/SP) HP, base, T1 65 HP, hit at least one hero [text english.json#ability_nano_dash_desc +2]

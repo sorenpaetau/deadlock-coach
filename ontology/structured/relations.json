@@ -21758,6 +21758,28 @@
     "src": "localizations/english.json#ability_vampirebat_steallife_desc + json/ability-data.json#ability_vampirebat_steallife.RakeHealPerKill + json/ability-cards.json#hero_vampirebat.1.Upgrades.1 + json/ability-cards.json#hero_vampirebat.1.Upgrades.2"
   },
   {
+    "s": "ability:mina_rake",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 6,
+      "unit": "% of missing health",
+      "field": "MissingHealthDamagePercentage",
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 13.0
+        }
+      ],
+      "condition": "plus this share of the target's missing health",
+      "duration_note": "instant"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_vampirebat_steallife_desc + json/ability-data.json#ability_vampirebat_steallife.MissingHealthDamagePercentage + json/ability-cards.json#hero_vampirebat.1.Upgrades.2"
+  },
+  {
     "s": "ability:mina_sanguine_retreat",
     "p": "applies",
     "o": "effect:untargetable",
@@ -24303,6 +24325,28 @@
     "src": "localizations/english.json#citadel_ability_shiv_killing_blow_passive_desc + json/ability-data.json#citadel_ability_shiv_killing_blow.BuffDamage + json/ability-cards.json#hero_shiv.4.Upgrades.1"
   },
   {
+    "s": "ability:shiv_killing_blow",
+    "p": "applies",
+    "o": "effect:execute",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 18,
+      "unit": "% health",
+      "field": "EnemyHealthPercent",
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 26
+        }
+      ],
+      "condition": "the leap's first enemy hero below this health share is executed instead of damaged; no hero hit adds 30% to the cooldown",
+      "duration_note": "instant"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#citadel_ability_shiv_killing_blow_active_desc + json/ability-data.json#citadel_ability_shiv_killing_blow.EnemyHealthPercent + json/ability-cards.json#hero_shiv.4.Upgrades.2"
+  },
+  {
     "s": "ability:silver_slam_fire",
     "p": "applies",
     "o": "effect:fire_rate",
@@ -25089,6 +25133,35 @@
   {
     "s": "ability:solomon_develop_queen",
     "p": "applies",
+    "o": "effect:execute",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "power_increase",
+          "coefficient": 5.0
+        }
+      ],
+      "magnitude": 100,
+      "unit": "HP",
+      "field": "CheckmateThreshold",
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 250
+        }
+      ],
+      "condition": "heroes hit by the squares at or below this health are checkmated (executed)",
+      "duration_note": "instant"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_chessmaster_queen_desc_active + json/ability-data.json#ability_chessmaster_queen.CheckmateThreshold + json/ability-cards.json#hero_chessmaster.4.Upgrades.1"
+  },
+  {
+    "s": "ability:solomon_develop_queen",
+    "p": "applies",
     "o": "effect:slow",
     "q": {
       "target": "enemy",
@@ -25414,6 +25487,22 @@
     },
     "tag": "text",
     "src": "localizations/english.json#ability_priest_weaponswap_t1_desc + json/ability-cards.json#hero_priest.4.Upgrades.0.BonusMoveSpeed"
+  },
+  {
+    "s": "ability:venator_ira_domini",
+    "p": "applies",
+    "o": "effect:execute",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 8,
+      "unit": "% health",
+      "field": "ExecuteThreshold",
+      "condition": "the final, blessed stake executes heroes below this health share; T3 blesses every stake",
+      "duration_note": "instant"
+    },
+    "tag": "text",
+    "src": "localizations/english.json#ability_priest_weaponswap_desc + json/ability-data.json#ability_priest_weaponswap.ExecuteThreshold"
   },
   {
     "s": "ability:victor_pain_battery",
@@ -27854,6 +27943,7 @@
     "o": "effect:spirit_damage",
     "q": {
       "target": "self",
+      "threshold": 175,
       "part": "passive",
       "condition": "next high spirit hit (threshold 175)",
       "magnitude": 65,
@@ -31977,6 +32067,3843 @@
     },
     "tag": "text",
     "src": "localizations/english.json#upgrade_chonky_high_health_passive_desc + json/item-data.json#upgrade_chonky.BonusMoveSpeed"
+  },
+  {
+    "s": "ability:violet_living_ink",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.7
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 35,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.1
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_artist.1.Info1"
+  },
+  {
+    "s": "ability:violet_flow_state",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 50,
+      "unit": "spirit damage",
+      "field": "MinDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.9
+        }
+      ],
+      "condition": "Minimum Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_artist.2.Info1"
+  },
+  {
+    "s": "ability:violet_flow_state",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 100,
+      "unit": "spirit damage",
+      "field": "MaxDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.8
+        }
+      ],
+      "condition": "Max Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_artist.2.Info1"
+  },
+  {
+    "s": "ability:violet_still_life",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.4
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_artist.3.Info1"
+  },
+  {
+    "s": "ability:violet_abstract_landscape",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 100,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.4
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_artist.4.Info2"
+  },
+  {
+    "s": "ability:holliday_powder_keg",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.525
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 80,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.775
+            }
+          ]
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_astro.1.Info1"
+  },
+  {
+    "s": "ability:holliday_bounce_pad",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "StompDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.372
+        }
+      ],
+      "condition": "Stomp Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_astro.2.Info1"
+  },
+  {
+    "s": "ability:holliday_spirit_lasso",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 80,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.93
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 160
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_astro.4.Info1"
+  },
+  {
+    "s": "ability:abrams_shoulder_charge",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 30,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.4
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_atlas.2.Info1"
+  },
+  {
+    "s": "ability:abrams_seismic_impact",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 100,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.325
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_atlas.4.Info1"
+  },
+  {
+    "s": "ability:baba_threadsap",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 18,
+      "unit": "spirit damage per bullet",
+      "field": "MagicDamagePerBullet",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 26
+        }
+      ],
+      "condition": "Spirit Damage Per Bullet",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_baba.1.Info1"
+  },
+  {
+    "s": "ability:baba_threadsap",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 50,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_baba.1.Info1"
+  },
+  {
+    "s": "ability:baba_granny_long_legs",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 26,
+      "unit": "spirit damage",
+      "field": "MeleeSpiritDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.32
+        }
+      ],
+      "condition": "Light Melee Spirit Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_baba.2.Info1"
+  },
+  {
+    "s": "ability:baba_granny_long_legs",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit damage",
+      "field": "HeavyMeleeSpiritDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.9
+        }
+      ],
+      "condition": "Heavy Melee Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_baba.2.Info1"
+  },
+  {
+    "s": "ability:baba_feed_the_birds",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 650,
+      "unit": "spirit damage",
+      "field": "BarrageMaxDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 775,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 3.1
+            }
+          ]
+        }
+      ],
+      "condition": "Max Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_baba.4.Info1"
+  },
+  {
+    "s": "ability:bebop_exploding_uppercut",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit damage",
+      "field": "LandingDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.6
+        }
+      ],
+      "condition": "Area Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bebop.1.Info2"
+  },
+  {
+    "s": "ability:bebop_sticky_bomb",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 85,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 170
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bebop.2.Info1"
+  },
+  {
+    "s": "ability:bebop_hyper_beam",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 160,
+      "unit": "spirit DPS",
+      "field": "DPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.511
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 268.0
+        }
+      ],
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bebop.4.Info1"
+  },
+  {
+    "s": "ability:paige_bookwyrm",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 160
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bookworm.1.Info1"
+  },
+  {
+    "s": "ability:paige_captivating_read",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 90,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.3
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bookworm.3.Info1"
+  },
+  {
+    "s": "ability:paige_rallying_charge",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 125,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.0
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 285.0
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_bookworm.4.Info2"
+  },
+  {
+    "s": "ability:paradox_pulse_grenade",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "spirit damage",
+      "field": "PulseDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 55,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.8
+            }
+          ]
+        }
+      ],
+      "condition": "Pulse Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_chrono.1.Info1"
+  },
+  {
+    "s": "ability:paradox_kinetic_carbine",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 5,
+      "unit": "spirit damage",
+      "field": "MaxBonusBulletDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_power",
+          "coefficient": 110
+        }
+      ],
+      "condition": "Max Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_chrono.3.Info1"
+  },
+  {
+    "s": "ability:paradox_kinetic_carbine",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 5,
+      "unit": "spirit damage",
+      "field": "MinBonusBulletDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_power",
+          "coefficient": 10
+        }
+      ],
+      "condition": "Min Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_chrono.3.Info1"
+  },
+  {
+    "s": "ability:paradox_paradoxical_swap",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 150.0,
+      "unit": "spirit damage",
+      "field": "SwapDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.1
+        }
+      ],
+      "condition": "Swap Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_chrono.4.Info1"
+  },
+  {
+    "s": "ability:deadman_danny_strix_salvo",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 27,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.62
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 57
+        },
+        {
+          "tier": 3,
+          "magnitude": 57,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.942
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_deadpack.1.Info1"
+  },
+  {
+    "s": "ability:deadman_danny_strix_salvo",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit damage",
+      "field": "CoatedDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.012
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 90
+        },
+        {
+          "tier": 3,
+          "magnitude": 90,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.334
+            }
+          ]
+        }
+      ],
+      "condition": "Marked Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_deadpack.1.Info1"
+  },
+  {
+    "s": "ability:deadman_danny_chimera_mk1",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 70,
+      "unit": "spirit damage",
+      "field": "ExplosionDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 190
+        }
+      ],
+      "condition": "Explosion Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_deadpack.2.Info1"
+  },
+  {
+    "s": "ability:deadman_danny_jettison_fuel",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "spirit damage",
+      "field": "ScorchDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.95
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 95
+        }
+      ],
+      "condition": "Burst Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_deadpack.3.Info1"
+  },
+  {
+    "s": "ability:deadman_danny_close_the_deal",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 70.0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.0
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 160.0
+        }
+      ],
+      "condition": "on impact; +55% against heroes below 50% health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_deadpack.4.Info1"
+  },
+  {
+    "s": "ability:the_doorman_call_bell",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.7
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 70
+        },
+        {
+          "tier": 3,
+          "magnitude": 70,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.05
+            }
+          ]
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_doorman.1.Info1"
+  },
+  {
+    "s": "ability:the_doorman_call_bell",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 55,
+      "unit": "spirit damage",
+      "field": "ExplosionDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.2
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 95
+        },
+        {
+          "tier": 3,
+          "magnitude": 95,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.55
+            }
+          ]
+        }
+      ],
+      "condition": "Explosion Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_doorman.1.Info2"
+  },
+  {
+    "s": "ability:the_doorman_luggage_cart",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "CartDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.75
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 140
+        }
+      ],
+      "condition": "Cart Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_doorman.3.Info1"
+  },
+  {
+    "s": "ability:the_doorman_luggage_cart",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 2,
+      "magnitude": 90,
+      "unit": "spirit damage",
+      "field": "WallImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.6
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_doorman.3.Info2"
+  },
+  {
+    "s": "ability:the_doorman_hotel_guest",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.0
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 225
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_doorman.4.Info1"
+  },
+  {
+    "s": "ability:the_doorman_hotel_guest",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 125,
+      "unit": "spirit damage",
+      "field": "LateCheckoutDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 275
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_doorman.4.Info1"
+  },
+  {
+    "s": "ability:drifter_rend",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40.0,
+      "unit": "spirit damage",
+      "field": "BonusDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.4
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 80.0
+        }
+      ],
+      "condition": "Bonus Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_drifter.1.Info1"
+  },
+  {
+    "s": "ability:dynamo_kinetic_pulse",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 115.0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.55
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 250.0
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_dynamo.1.Info1"
+  },
+  {
+    "s": "ability:rem_pillow_toss",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 175
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_familiar.1.Info1"
+  },
+  {
+    "s": "ability:rem_lil_helpers",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 1,
+      "unit": "spirit damage",
+      "field": "DPSPerSprite",
+      "damage_line": true,
+      "condition": "DPSPerSprite",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_familiar.3.Damage"
+  },
+  {
+    "s": "ability:rem_lil_helpers",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 20,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_familiar.3.Damage"
+  },
+  {
+    "s": "ability:rem_naptime",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 120,
+      "unit": "spirit damage",
+      "field": "AwakeDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.6
+        }
+      ],
+      "condition": "Wake Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_familiar.4.Info1"
+  },
+  {
+    "s": "ability:apollo_disengaging_sigil",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 85,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.3
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.1.Info1"
+  },
+  {
+    "s": "ability:apollo_riposte",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 100,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 200
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.2.Info2"
+  },
+  {
+    "s": "ability:apollo_flawless_advance",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 25,
+      "unit": "spirit damage",
+      "field": "BaseDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.55
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 55,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.6325
+            }
+          ]
+        }
+      ],
+      "condition": "Base Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.3.Info1"
+  },
+  {
+    "s": "ability:apollo_flawless_advance",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "MaxDamageBeforePerfect",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.9
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 85,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.035
+            }
+          ]
+        }
+      ],
+      "condition": "Max Hold Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.3.Info1"
+  },
+  {
+    "s": "ability:apollo_flawless_advance",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit damage",
+      "field": "PerfectDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.55
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 130,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.7825
+            }
+          ]
+        }
+      ],
+      "condition": "Perfect Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.3.Info2"
+  },
+  {
+    "s": "ability:apollo_itani_lo_sahn",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 200,
+      "unit": "spirit damage",
+      "field": "DelayedDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.6
+        }
+      ],
+      "condition": "Delayed Damage: +60 [T3 120]% against heroes below 50% health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.4.Info1"
+  },
+  {
+    "s": "ability:apollo_itani_lo_sahn",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 70,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.77
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_fencer.4.Damage"
+  },
+  {
+    "s": "ability:mcginnis_spectral_wall",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.731203
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_forge.3.Info1"
+  },
+  {
+    "s": "ability:mcginnis_heavy_barrage",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 21,
+      "unit": "spirit damage",
+      "field": "DamagePerRocket",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.2
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 36,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.36
+            }
+          ]
+        }
+      ],
+      "condition": "Damage Per Rocket",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_forge.4.Info1"
+  },
+  {
+    "s": "ability:victor_pain_battery",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 100,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 150.0
+        },
+        {
+          "tier": 3,
+          "magnitude": 150.0,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 2.2
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_frank.1.Info1"
+  },
+  {
+    "s": "ability:victor_jumpstart",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 15,
+      "unit": "% of the target's current health",
+      "field": "CurrentHealthPercentDamage",
+      "damage_line": true,
+      "condition": "Current Health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_frank.2.Info1"
+  },
+  {
+    "s": "ability:victor_aura_of_suffering",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 13,
+      "unit": "spirit DPS",
+      "field": "MinDPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.15
+        }
+      ],
+      "condition": "Minimum DPS",
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_frank.3.Info1"
+  },
+  {
+    "s": "ability:victor_aura_of_suffering",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.1
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_frank.3.Damage"
+  },
+  {
+    "s": "ability:victor_shocking_reanimation",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 200,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.0
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 375
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_frank.4.Info1"
+  },
+  {
+    "s": "ability:lady_geist_essence_bomb",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 85,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 130
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_ghost.1.Info1"
+  },
+  {
+    "s": "ability:lady_geist_malice",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 23.0,
+      "unit": "spirit damage",
+      "field": "HealthToDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.558
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 48.2
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_ghost.3.Info1"
+  },
+  {
+    "s": "ability:seven_lightning_ball",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit DPS",
+      "field": "DPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 133.5
+        }
+      ],
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_gigawatt.1.Info1"
+  },
+  {
+    "s": "ability:seven_static_charge",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.792137
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 195
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_gigawatt.2.Info1"
+  },
+  {
+    "s": "ability:seven_power_surge",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 10,
+      "unit": "spirit damage",
+      "field": "DamagePerChain",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.14
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 18,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.37
+            }
+          ]
+        }
+      ],
+      "condition": "Shock Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_gigawatt.3.Info1"
+  },
+  {
+    "s": "ability:seven_storm_cloud",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75.0,
+      "unit": "spirit damage",
+      "field": "LightningStrikeDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.5
+        }
+      ],
+      "condition": "Strike Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_gigawatt.4.Info2"
+  },
+  {
+    "s": "ability:haze_sleep_dagger",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.2
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_haze.1.Info1"
+  },
+  {
+    "s": "ability:vindicta_stake",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 85
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_hornet.1.Info1"
+  },
+  {
+    "s": "ability:vindicta_crow_familiar",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.744
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_hornet.3.Info1"
+  },
+  {
+    "s": "ability:vindicta_assassinate",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 90,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.93
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_hornet.4.Info1"
+  },
+  {
+    "s": "ability:vindicta_assassinate",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 90,
+      "unit": "spirit damage",
+      "field": "LowHealthEnemyDamageBonus",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 170
+        }
+      ],
+      "condition": "Max Bonus Damage: bonus, only against heroes below 50% health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_hornet.4.Info1"
+  },
+  {
+    "s": "ability:infernus_napalm",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40.0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.6
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_inferno.1.Info1"
+  },
+  {
+    "s": "ability:infernus_concussive_combustion",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 125,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.974938
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 225
+        },
+        {
+          "tier": 3,
+          "magnitude": 225,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.374938
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_inferno.4.Info1"
+  },
+  {
+    "s": "ability:kelvin_frost_grenade",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 90
+        },
+        {
+          "tier": 3,
+          "magnitude": 90,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.4
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_kelvin.1.Info1"
+  },
+  {
+    "s": "ability:kelvin_arctic_beam",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45.0,
+      "unit": "spirit DPS",
+      "field": "DPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.32
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 65.0,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.82
+            }
+          ]
+        }
+      ],
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_kelvin.3.Info1"
+  },
+  {
+    "s": "ability:mo_krill_scorn",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.675
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 75
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_krill.1.Info1"
+  },
+  {
+    "s": "ability:mo_krill_burrow",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit DPS",
+      "field": "DPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.339
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 110
+        }
+      ],
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_krill.2.Info1"
+  },
+  {
+    "s": "ability:mo_krill_sand_blast",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 80
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_krill.3.Info1"
+  },
+  {
+    "s": "ability:lash_ground_strike",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60.0,
+      "unit": "spirit damage",
+      "field": "StompDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.7905
+        }
+      ],
+      "condition": "Stomp Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_lash.1.Info1"
+  },
+  {
+    "s": "ability:lash_ground_strike",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 5.5,
+      "unit": "spirit damage per m fallen",
+      "field": "StompDamagePerMeterPrimary",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.04
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 12.1,
+          "multiply": 2.2,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.08
+            }
+          ]
+        }
+      ],
+      "condition": "Damage Per Meter",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_lash.1.Info1"
+  },
+  {
+    "s": "ability:lash_ground_strike",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 4.2,
+      "unit": "spirit damage per m fallen",
+      "field": "StompDamagePerMeterSecondary",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.008137
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 9.24,
+          "multiply": 2.2,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.016274
+            }
+          ]
+        }
+      ],
+      "condition": "Damage Per Meter (25m+)",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_lash.1.Damage"
+  },
+  {
+    "s": "ability:lash_flog",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.85
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 145
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_lash.3.Info1"
+  },
+  {
+    "s": "ability:lash_death_slam",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 105,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.974938
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_lash.4.Info1"
+  },
+  {
+    "s": "ability:sinclair_vexing_bolt",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "MinDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.93
+        }
+      ],
+      "condition": "Minimum Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_magician.1.Info1"
+  },
+  {
+    "s": "ability:sinclair_vexing_bolt",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 120,
+      "unit": "spirit damage",
+      "field": "MaxDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.86
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 246.0
+        }
+      ],
+      "condition": "Max Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_magician.1.Info1"
+  },
+  {
+    "s": "ability:sinclair_spectral_assistant",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 15,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.36
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 27.6
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_magician.2.Info1"
+  },
+  {
+    "s": "ability:mirage_dust_devil",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 125
+        },
+        {
+          "tier": 3,
+          "magnitude": 125,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.9
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_mirage.2.Info1"
+  },
+  {
+    "s": "ability:mirage_djinn_s_mark",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 11,
+      "unit": "spirit damage",
+      "field": "ProcDamageBase",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.35
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 31
+        }
+      ],
+      "condition": "Base Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_mirage.3.Info1"
+  },
+  {
+    "s": "ability:calico_gloom_bombs",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.644
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_nano.1.Info1"
+  },
+  {
+    "s": "ability:calico_return_to_shadows",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 150.0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.609336
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 225.0
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_nano.4.Info1"
+  },
+  {
+    "s": "ability:graves_jar_of_dead",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 16,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.25
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_necro.1.Info1"
+  },
+  {
+    "s": "ability:graves_grasping_hands",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 90,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 180
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_necro.2.Info1"
+  },
+  {
+    "s": "ability:graves_borrowed_decree",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 115,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.27
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_necro.4.Info2"
+  },
+  {
+    "s": "ability:grey_talon_spirit_snare",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 25,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_orion.3.Info1"
+  },
+  {
+    "s": "ability:grey_talon_guided_owl",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 230.0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.93744
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 315.0
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_orion.4.Info1"
+  },
+  {
+    "s": "ability:venator_hex_lined_snap_trap",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 80,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.2
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_priest.3.Info1"
+  },
+  {
+    "s": "ability:venator_ira_domini",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 95,
+      "unit": "spirit damage",
+      "field": "BonusDamage",
+      "damage_line": true,
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 160
+        }
+      ],
+      "per_boon": 3.6,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "weapon_damage",
+          "coefficient": 1
+        }
+      ],
+      "condition": "Bonus Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_priest.4.Info1"
+  },
+  {
+    "s": "ability:billy_bashdown",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 35,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.1
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.1.Info1"
+  },
+  {
+    "s": "ability:billy_rising_ram",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.9
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.2.Info1"
+  },
+  {
+    "s": "ability:billy_chain_gang",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 120,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.7
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.4.Info1"
+  },
+  {
+    "s": "ability:billy_chain_gang",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit DPS",
+      "field": "DPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.9
+        }
+      ],
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_punkgoat.4.Damage"
+  },
+  {
+    "s": "ability:shiv_serrated_knives",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 4,
+      "unit": "% of the target's current health",
+      "field": "FullRageCurrentHealthDamagePct",
+      "damage_line": true,
+      "condition": "Current Health Damage",
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.015
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 4,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.025
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_shiv.1.Info2"
+  },
+  {
+    "s": "ability:shiv_slice_and_dice",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.2
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 125
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_shiv.2.Info1"
+  },
+  {
+    "s": "ability:shiv_killing_blow",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 200,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_shiv.4.Info1"
+  },
+  {
+    "s": "ability:pocket_barrage",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 32,
+      "unit": "spirit damage",
+      "field": "DamagePerProjectile",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.465
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 48
+        }
+      ],
+      "condition": "Damage Per Projectile",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_synth.1.Info1"
+  },
+  {
+    "s": "ability:pocket_flying_cloak",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 130
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_synth.2.Info1"
+  },
+  {
+    "s": "ability:pocket_enchanter_s_satchel",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.1
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 155
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_synth.3.Info1"
+  },
+  {
+    "s": "ability:ivy_stone_form",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 75,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 75,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.8
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_tengu.3.Info1"
+  },
+  {
+    "s": "ability:ivy_air_drop",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 115.0,
+      "unit": "spirit damage",
+      "field": "ExplodeDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.7
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 115.0,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 2.2
+            }
+          ]
+        }
+      ],
+      "condition": "Explode Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_tengu.4.Info1"
+  },
+  {
+    "s": "ability:celeste_light_eater",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "FlareDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.47
+        }
+      ],
+      "condition": "Flare Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_unicorn.1.Info1"
+  },
+  {
+    "s": "ability:celeste_radiant_daggers",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 55,
+      "unit": "spirit damage",
+      "field": "ImpactDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.63
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 125
+        }
+      ],
+      "condition": "Impact Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_unicorn.3.Info1"
+  },
+  {
+    "s": "ability:celeste_shining_wonder",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 125,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.6
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 215,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.05
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_unicorn.4.Info1"
+  },
+  {
+    "s": "ability:mina_rake",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.0
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 120
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_vampirebat.1.Info1"
+  },
+  {
+    "s": "ability:mina_love_bites",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 4,
+      "unit": "spirit damage per bullet",
+      "field": "MagicDamagePerBullet",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.09
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 7.0
+        }
+      ],
+      "condition": "Spirit Damage Per Bullet",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_vampirebat.3.Info1"
+  },
+  {
+    "s": "ability:mina_love_bites",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit damage",
+      "field": "BonusDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 90,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.85
+            }
+          ]
+        }
+      ],
+      "condition": "Bonus Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_vampirebat.3.Info1"
+  },
+  {
+    "s": "ability:mina_nox_nostra",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 4.6,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.094
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 6.5
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_vampirebat.4.Info1"
+  },
+  {
+    "s": "ability:mina_nox_nostra",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "magnitude": 0.5,
+      "unit": "% of the target's current health",
+      "field": "CurrentHealthPercent",
+      "damage_line": true,
+      "condition": "Current Health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_vampirebat.4.Info1"
+  },
+  {
+    "s": "ability:vyper_screwjab_dagger",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 50,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.8
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viper.1.Info1"
+  },
+  {
+    "s": "ability:vyper_screwjab_dagger",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 25,
+      "unit": "spirit damage per stack",
+      "field": "DamagePerStack",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.4
+        }
+      ],
+      "condition": "Damage per Stack",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viper.1.Info2"
+  },
+  {
+    "s": "ability:vyper_lethal_venom",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 20,
+      "unit": "spirit damage",
+      "field": "VenomMinDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.651
+        }
+      ],
+      "condition": "Minimum Venom Damage: when the target is at full health; rises with its missing health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viper.2.Info1"
+  },
+  {
+    "s": "ability:vyper_lethal_venom",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 140,
+      "unit": "spirit damage",
+      "field": "VenomMaxDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.79
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 171.5
+        }
+      ],
+      "condition": "Max Venom Damage: when the target is at or below 30% health",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viper.2.Info1"
+  },
+  {
+    "s": "ability:vyper_petrifying_bola",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 50.0,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.744
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viper.4.Info1"
+  },
+  {
+    "s": "ability:vyper_petrifying_bola",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 180,
+      "unit": "spirit damage",
+      "field": "PetrifyDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.046
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 229.5
+        }
+      ],
+      "condition": "Petrify Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viper.4.Info1"
+  },
+  {
+    "s": "ability:viscous_splatter",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 55,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.7
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 100
+        },
+        {
+          "tier": 3,
+          "magnitude": 100,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.6
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viscous.1.Info1"
+  },
+  {
+    "s": "ability:viscous_goo_ball",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 110,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 180
+        },
+        {
+          "tier": 3,
+          "magnitude": 180,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 1.2
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_viscous.4.Info1"
+  },
+  {
+    "s": "ability:warden_alchemical_flask",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 60,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.63
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 95
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_warden.1.Info1"
+  },
+  {
+    "s": "ability:warden_binding_word",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 110,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2.437344
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_warden.3.Info1"
+  },
+  {
+    "s": "ability:warden_last_stand",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 65,
+      "unit": "spirit DPS",
+      "field": "PulseDPS",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.3
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 105.0
+        }
+      ],
+      "duration_note": "per second while it lasts"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_warden.4.Info1"
+  },
+  {
+    "s": "ability:silver_slam_fire",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 2.5,
+      "unit": "% of the target's current health",
+      "field": "CurrentHealthDamagePercentage",
+      "damage_line": true,
+      "condition": "Current Health as Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.1.Info1"
+  },
+  {
+    "s": "ability:silver_slam_fire",
+    "p": "applies",
+    "o": "effect:bullet_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 3,
+      "magnitude": 7,
+      "unit": "% of the target's current health",
+      "field": "BonusCurrentHealthDamagePercentage",
+      "damage_line": true,
+      "condition": "Bonus Current Health as Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.1.Info1"
+  },
+  {
+    "s": "ability:silver_boot_kick",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 25,
+      "unit": "spirit damage",
+      "field": "BonusDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 2
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 105
+        }
+      ],
+      "condition": "Bonus Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.2.Info2"
+  },
+  {
+    "s": "ability:silver_entangling_bola",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 40,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.6
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf.3.Info1"
+  },
+  {
+    "s": "ability:silver_transformed_go_for_the_throat",
+    "p": "applies",
+    "o": "effect:melee_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 6,
+      "unit": "% of the target's missing health",
+      "field": "MissingHealthDamagePercentage",
+      "damage_line": true,
+      "condition": "Missing Health Damage",
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 10
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.1.Info1"
+  },
+  {
+    "s": "ability:silver_transformed_tail_whack",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.5
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 70
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.3.Info1"
+  },
+  {
+    "s": "ability:wraith_card_trick",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 45,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.55
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 2,
+          "magnitude": 85,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.95
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_wraith.1.Info1"
+  },
+  {
+    "s": "ability:wraith_full_auto",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 2,
+      "unit": "spirit damage per bullet",
+      "field": "MagicDamagePerBullet",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.045
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 2,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.075
+            }
+          ]
+        }
+      ],
+      "condition": "Spirit Damage Per Bullet",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_wraith.3.Info1"
+  },
+  {
+    "s": "ability:wraith_telekinesis",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 100,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.0
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 1,
+          "magnitude": 200
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_wraith.4.Info1"
+  },
+  {
+    "s": "ability:yamato_power_slash",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 145,
+      "unit": "spirit damage",
+      "field": "FullChargeDamage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 1.96
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 295,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 2.49
+            }
+          ]
+        }
+      ],
+      "condition": "Full Charge Damage",
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_yamato.1.Info1"
+  },
+  {
+    "s": "ability:yamato_crimson_slash",
+    "p": "applies",
+    "o": "effect:spirit_damage",
+    "q": {
+      "target": "enemy",
+      "at_tier": 0,
+      "magnitude": 55,
+      "unit": "spirit damage",
+      "field": "Damage",
+      "damage_line": true,
+      "scaling": [
+        {
+          "of": "magnitude",
+          "stat": "spirit",
+          "coefficient": 0.37
+        }
+      ],
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 55,
+          "scaling": [
+            {
+              "of": "magnitude",
+              "stat": "spirit",
+              "coefficient": 0.97
+            }
+          ]
+        }
+      ],
+      "duration_note": "instant"
+    },
+    "tag": "file",
+    "src": "json/ability-cards.json#hero_yamato.3.Info1"
   },
   {
     "s": "item:metal_skin",

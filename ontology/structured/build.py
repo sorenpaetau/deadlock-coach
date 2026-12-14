@@ -60,7 +60,8 @@ KINDS = {
         damage_resist max_health bullet_deflect damage_cap incoming_healing_amp action_speed melee_resist""",
     "event": """bullet_damage spirit_damage melee_damage healing interrupt cooldown_reset
         chain_lightning stamina_loss bullet_on_hit health_swap charge_restore
-        ultimate_copy early_detonation extra_bounce extra_projectiles ability_trigger periodic_damage teleport""",
+        ultimate_copy early_detonation extra_bounce extra_projectiles ability_trigger periodic_damage teleport
+        execute""",
 }
 KIND = {slug: kind for kind, slugs in KINDS.items() for slug in slugs.split()}
 STATS = {
@@ -276,6 +277,150 @@ def upgrade_scaling(card, field, stype, base, coefficient):
     return rows
 
 
+# Ability damage lines (2026-12-13, logs/2026-12-13_tools_gaps.md). The same selection as calc/deadlock_calc.py
+# (ability_props + the damage filter in ability_numbers): every card field whose display type is tech_damage, that
+# is not a percentage, a duration or a Spirit Power grant. test_interactions checks that both pick the same fields
+# and agree on the numbers. tech_damage is the game's Spirit damage icon [file], so the effect is spirit damage.
+DAMAGE_BLOCKS = ("Headers", "Duration", "Range", "Damage", "Debuff", "Health", "Cooldown", "Cast", "Buff", "Other")
+NOT_A_HIT = re.compile(r"Duration|SpiritPower|TechPower|SpiritBonus")
+TIMER_FIELDS = {"AbilityCooldown", "AbilityCharges", "AbilityCooldownBetweenCharge", "AbilityCastRange",
+                "AbilityDuration", "AbilityCastDelay", "AbilityChannelTime"}
+# A damage line that only counts against a target in some health state: the condition, filled from the card's own
+# fields ({Field} = its base value, with later tiers that change it) [file + text: the ability's tooltip says when].
+DAMAGE_CONDITIONS = {
+    ("hero_hornet", "4", "LowHealthEnemyDamageBonus"): "bonus, only against heroes below {LowHealthEnemyThresholdPct}% health",
+    ("hero_fencer", "4", "DelayedDamage"): "+{BonusDamagePercent}% against heroes below {LowHealthEnemyThresholdPct}% health",
+    ("hero_deadpack", "4", "Damage"): "on impact; +{BonusDamagePercent}% against heroes below {LowHealthEnemyThresholdPct}% health",
+    ("hero_deadpack", "4", "DamagePerMeter"): "while falling; +{BonusDamagePercent}% against heroes below {LowHealthEnemyThresholdPct}% health",
+    ("hero_viper", "2", "VenomMinDamage"): "when the target is at full health; rises with its missing health",
+    ("hero_viper", "2", "VenomMaxDamage"): "when the target is at or below {VenomMaxDamageHealthPercentage}% health",
+}
+
+
+def card_fields(card):
+    """{field: (prop, block)} in the calculator's order: Info blocks (Main props, then Alt), then DAMAGE_BLOCKS.
+    The first occurrence of a field wins, as in calc ability_props."""
+    out = {}
+    for ik in sorted(k for k in card if k.startswith("Info")):
+        sec = card[ik] or {}
+        for p in properties(sec):
+            k = p.get("Key") if isinstance(p, dict) else None
+            if k and k not in out and upgrade_ops.number(p.get("Value")) is not None:
+                out[k] = (p, ik)
+    for b in DAMAGE_BLOCKS:
+        for k, p in (card.get(b) or {}).items():
+            if k and k not in out and isinstance(p, dict) and upgrade_ops.number(p.get("Value")) is not None:
+                out[k] = (p, b)
+    return out
+
+
+def damage_rows(hk, slot, card, loc):
+    """Every damage line of an ability card: field, label, unit, at_tier (first tier where it is non-zero), base and
+    Spirit coefficient at that tier, later tiers (cumulative, upgrade_ops), per-boon coefficient, block."""
+    fields = card_fields(card)
+    ups = card.get("Upgrades") or []
+    rows = []
+
+    def cond_text(template):
+        def fill(m):
+            f = m.group(1)
+            p = fields.get(f, ({}, None))[0]
+            base = upgrade_ops.number(p.get("Value"))
+            later, value = [], base
+            for i, up in enumerate(ups):
+                if f in up:
+                    value, _ = upgrade_ops.apply(value, {}, up[f])
+                    later.append(f"T{i + 1} {value:g}")
+            return f"{base:g}" + (f" [{', '.join(later)}]" if later else "")
+        return re.sub(r"\{(\w+)\}", fill, template)
+
+    for field, (prop, block) in fields.items():
+        if field in TIMER_FIELDS or prop.get("Type") != "tech_damage" or field.endswith("Percent") \
+                or (loc.get(field + "_postfix") or "").strip() == "%" or NOT_A_HIT.search(field):
+            continue
+        value = upgrade_ops.number(prop.get("Value"))
+        coeffs = {"spirit": sum(upgrade_ops.number(s.get("Value")) or 0 for s in upgrade_ops.scales(prop)
+                                if s.get("Type") == "spirit")}
+        per_boon = sum(upgrade_ops.number(s.get("Value")) or 0 for s in upgrade_ops.scales(prop)
+                       if s.get("Type") == "power_increase")
+        other = [(s.get("Type"), upgrade_ops.number(s.get("Value"))) for s in upgrade_ops.scales(prop)
+                 if s.get("Type") not in ("spirit", "power_increase") and upgrade_ops.number(s.get("Value"))]
+        states = [(value, coeffs["spirit"])]
+        mult = {}
+        for i, up in enumerate(ups):
+            if field in up and isinstance(up[field], dict) and up[field].get("Multiply"):
+                mult[i + 1] = upgrade_ops.number(up[field])
+            if field in up:
+                entry = up[field]
+                if isinstance(entry, dict):
+                    entry = {**entry, "Scale": [s for s in upgrade_ops.scales(entry) if s.get("Type") == "spirit"]}
+                value, coeffs = upgrade_ops.apply(value, coeffs, entry)
+            states.append((round(value, 4), round(coeffs.get("spirit", 0), 6)))
+        first = next((t for t, (v, k) in enumerate(states) if v or k), None)
+        if first is None:
+            continue
+        upper = field.upper()
+        per_s = upper.endswith("DPS") or "PerSecond" in field
+        unit = ("spirit DPS" if per_s else "spirit damage per m fallen" if "PerMeter" in field
+                else "spirit damage per bullet" if "PerBullet" in field else "spirit damage per stack"
+                if "PerStack" in field else "spirit damage")
+        label = (loc.get(field + "_label") or prop.get("Name") or field).strip()
+        row = {"field": field, "label": label, "unit": unit, "at_tier": first, "base": states[first][0],
+               "coefficient": states[first][1], "per_second": per_s, "block": block, "tiers": []}
+        for t in range(first + 1, len(states)):
+            if states[t] != states[t - 1]:
+                row["tiers"].append({"tier": t, "base": states[t][0], "coefficient": states[t][1],
+                                     **({"multiply": mult[t]} if t in mult else {})})
+        if per_boon:
+            row["per_boon"] = per_boon
+        if other:
+            row["other_scaling"] = other
+        if (hk, slot, field) in DAMAGE_CONDITIONS:
+            row["condition"] = cond_text(DAMAGE_CONDITIONS[(hk, slot, field)])
+        rows.append(row)
+    return rows
+
+
+# Damage that is a share of the target's health (2026-12-13): the calculator skips % fields, so these were only
+# "other card stats". Card display type gives the damage type [file]; a field that is 0 at every tier is skipped.
+HEALTH_DAMAGE = re.compile(r"(Current|Missing)Health\w*(Damage|Percent)")
+HEALTH_DAMAGE_TYPES = {"tech_damage": "spirit_damage", "bullet_damage": "bullet_damage", "melee_damage": "melee_damage"}
+
+
+def health_damage_rows(card, loc):
+    fields = card_fields(card)
+    ups = card.get("Upgrades") or []
+    rows = []
+    for field, (prop, block) in fields.items():
+        m = HEALTH_DAMAGE.search(field)
+        if not m or prop.get("Type") not in HEALTH_DAMAGE_TYPES:
+            continue
+        value = upgrade_ops.number(prop.get("Value"))
+        coeffs = {"spirit": sum(upgrade_ops.number(x.get("Value")) or 0 for x in upgrade_ops.scales(prop)
+                                if x.get("Type") == "spirit")}
+        states = [(value, coeffs["spirit"])]
+        for up in ups:
+            if field in up:
+                value, coeffs = upgrade_ops.apply(value, coeffs, up[field])
+            states.append((round(value, 4), round(coeffs.get("spirit", 0), 6)))
+        first = next((t for t, (v, k) in enumerate(states) if v or k), None)
+        if first is None:
+            continue
+        label = (loc.get(field + "_label") or prop.get("Name") or field).strip()
+
+        def sc(k):
+            return {"scaling": [{"of": "magnitude", "stat": "spirit", "coefficient": k}]} if k else {}
+        tiers = []
+        for t in range(first + 1, len(states)):
+            if states[t] != states[t - 1]:
+                tiers.append({"tier": t, "magnitude": states[t][0],
+                              **(sc(states[t][1]) if states[t][1] != states[t - 1][1] else {})})
+        rows.append({"field": field, "label": label, "effect": HEALTH_DAMAGE_TYPES[prop["Type"]], "block": block,
+                     "unit": f"% of the target's {m.group(1).lower()} health", "at_tier": first,
+                     "base": states[first][0], "scaling": sc(states[first][1]), "tiers": tiers})
+    return rows
+
+
 SUMMARY_CAP = 160
 
 
@@ -455,6 +600,7 @@ def build(data):
             and not v.get("StreetBrawl") and not v.get("IsDisabled") and v.get("Tier") in (1, 2, 3, 4)}
     entities, relations, rules, mentions = {}, [], [], {}
     refs = {}
+    damage_cards = []
 
     def entity(eid, name, props, src, tag="file"):
         if eid in entities:
@@ -491,6 +637,7 @@ def build(data):
             entities[aid]["upgrades"] = upgrade_rows(card, loc, src)
             entities[aid]["timing"] = timing_rows(card, abilities.get(key, {}), src, loc)
             link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
+            damage_cards.append((aid, hk, slot, card, src))
             mentions[aid] = tooltip_mentions(card, loc)
             # The same scaled stat can appear in both a header and the body.
             seen = set()
@@ -591,6 +738,44 @@ def build(data):
 
     reviewed("ability", ability_effects, abilities, cards)
     reviewed("item", item_effects, shop, shop_cards)
+    # Ability damage lines not already carried by a reviewed row of the same field (Siphon Life's DPS is a
+    # periodic_damage row; Ground Strike's Stomp Damage had no row at all before 2026-12-13).
+    covered = {(r["s"], r["q"].get("field")) for r in relations if r["p"] == "applies" and r["q"].get("field")}
+    for aid, hk, slot, card, src in damage_cards:
+        for d in damage_rows(hk, slot, card, loc):
+            if (aid, d["field"]) in covered:
+                continue
+            q = dict(target="enemy", at_tier=d["at_tier"], magnitude=d["base"], unit=d["unit"], field=d["field"],
+                     damage_line=True)
+            if d["coefficient"]:
+                q["scaling"] = [{"of": "magnitude", "stat": "spirit", "coefficient": d["coefficient"]}]
+            if d["tiers"]:
+                q["tiers"] = [{"tier": t["tier"], "magnitude": t["base"],
+                               **({"multiply": t["multiply"]} if "multiply" in t else {}),
+                               **({"scaling": [{"of": "magnitude", "stat": "spirit", "coefficient": t["coefficient"]}]}
+                                  if t["coefficient"] != (d["tiers"][i - 1]["coefficient"] if i else d["coefficient"])
+                                  else {})}
+                              for i, t in enumerate(d["tiers"])]
+            if d.get("per_boon"):
+                q["per_boon"] = d["per_boon"]
+            for stat, k in d.get("other_scaling", []):
+                q.setdefault("scaling", []).append({"of": "magnitude", "stat": stat, "coefficient": k})
+            # The card's label names which hit it is (Stomp Damage, Max Bonus Damage); a bare "Damage" says nothing.
+            parts = [] if d["label"].lower() in ("damage", "dps", "damage per second") else [d["label"]]
+            parts += [d["condition"]] if d.get("condition") else []
+            if parts:
+                q["condition"] = ": ".join(parts)
+            if d["per_second"]:
+                q["duration_note"] = "per second while it lasts"
+            link(aid, "applies", "effect:spirit_damage", f"{src}.{d['block']}", "file", **q)
+        for d in health_damage_rows(card, loc):
+            if (aid, d["field"]) in covered:
+                continue
+            q = dict(target="enemy", at_tier=d["at_tier"], magnitude=d["base"], unit=d["unit"], field=d["field"],
+                     damage_line=True, condition=d["label"], **d["scaling"])
+            if d["tiers"]:
+                q["tiers"] = d["tiers"]
+            link(aid, "applies", "effect:" + d["effect"], f"{src}.{d['block']}", "file", **q)
     check_units(relations + rules, loc)
     merge_wiki(WIKI, entities, relations, rules)
     blank_notes(relations)

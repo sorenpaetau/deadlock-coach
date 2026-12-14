@@ -191,6 +191,54 @@ class ToolTests(unittest.TestCase):
             self.assertTrue(r["is_error"], name)
             self.assertTrue(r["content"].startswith("error"), r["content"])
 
+    # 2026-12-13 gap report 154070738 (logs/2026-12-13_tools_gaps.md): the calls that went wrong.
+    def test_gap_report_calls(self):
+        def run(name, inp):
+            r = CT.run_tool(name, inp)
+            self.assertFalse(r["is_error"], r["content"])
+            return r["content"]
+        # an unknown argument is refused with the accepted list; a common alias is mapped and said so
+        r = CT.run_tool("ability_numbers", {"name": "Static Charge", "nonsense": 1})
+        self.assertTrue(r["is_error"])
+        self.assertIn("target_debuff_resist_pct", r["content"])
+        self.assertIn("read as 'target_debuff_resist_pct'", run("ability_numbers", {"name": "Static Charge", "target_resist_pct": 25}))
+        # ability damage, against the target's resist; uptime never over 100%
+        gs = run("ability_numbers", {"name": "Ground Strike", "tier": 3, "spirit_power": 120, "target_spirit_resist_pct": 30})
+        self.assertIn("Stomp Damage", gs)
+        self.assertIn("target spirit resist", gs)
+        rd = run("ability_numbers", {"name": "Radiant Daggers", "tier": 3, "cdr_pct": 60})
+        self.assertNotIn("273%", rd)
+        self.assertTrue(all(int(p) <= 100 for p in __import__("re").findall(r"= (\d+)% of the time", rd)))
+        # executes are effects
+        self.assertIn("execute", run("ability_numbers", {"name": "Killing Blow", "tier": 3}))
+        # spirit-damage answers for Lash; Spellbreaker's proc against Ground Strike
+        la = run("what_answers", {"hero": "Lash"})
+        self.assertIn("Spirit Resilience", la)
+        self.assertIn("left out", la)
+        self.assertIn("Spirit Power", run("interaction", {"answer": "Spellbreaker", "source": "Ground Strike"}))
+        # a hero's gun by its display name
+        self.assertIn("Shiv's gun", run("lookup", {"name": "Busted Flush"}))
+        # opinion: no internal source ids
+        op = run("opinion", {"page": "economy_ahead_items", "find": "spend before"})
+        self.assertNotRegex(op, r"\[(yt|rd)-")
+        # calculator: loud assumptions, immunity in words, no near-infinite EHP, a damage mix, cuts say how
+        cal = run("calculator", {"hero": "Celeste", "souls": 18500, "items": ["Mystic Expansion", "Tankbuster"],
+                                 "candidates": ["Metal Skin"], "damage_mix": {"bullet": 54, "spirit": 40, "melee": 6},
+                                 "assume": {"fight_s": 5}})
+        self.assertIn("ABILITY TIERS NOT GIVEN", cal)
+        self.assertIn("IMBUE TARGET NOT GIVEN", cal)
+        self.assertIn("immune to bullets for the whole 5 s fight", cal)
+        self.assertIn("EHP vs this damage mix", cal)
+        self.assertNotIn("58,489", cal)
+        ok = run("calculator", {"hero": "Celeste", "souls": 18500, "items": ["Mystic Expansion"],
+                                "imbue": ["Mystic Expansion:Radiant Daggers"], "ability_tiers": [3, 0, 2, 3]})
+        self.assertNotIn("IMBUE TARGET NOT GIVEN", ok)
+        self.assertIn("level ", ok)
+        cut = CT.run_tool("calculator", {"hero": "Celeste", "items": ["Extra Spirit"], "full_report": True}, cap=500)
+        self.assertIn("RESULT CUT", cut["content"])
+        self.assertIn("candidates", cut["content"])
+        self.assertIn("Heroes: ", CT.run_tool("calculator", {"hero": "Seveen"})["content"])
+
     def test_definitions_are_deterministic(self):
         self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))
         self.assertEqual([d["name"] for d in CT.definitions()], sorted(CT.FUNCS))

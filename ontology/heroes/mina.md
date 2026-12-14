@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 32%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 32%, 2 abilities with counted damage).
 Caution, not counted in full: Rake, Love Bites (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -113,6 +113,10 @@ Caution, not counted in full: Rake, Love Bites (reasons listed above). The rotat
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **spirit damage** · Rake (slot 1): 60 (+1/SP) spirit damage, base, T1 120 spirit damage [file ability-cards.json#hero_vampirebat.1.Info1]
+  - confirmed · Spellbreaker reduces (passive) — next high spirit hit (threshold 175)
+- **spirit damage** · Rake (slot 1): 6% of missing health, base, T3 13% of missing health, plus this share of the target's missing health [text english.json#ability_vampirebat_steallife_desc +2]
+  - confirmed · Spellbreaker reduces (passive) — next high spirit hit (threshold 175)
 - **slow** · Love Bites (slot 3): 24%, 3s, T1, bite procs [text english.json#ability_vampirebat_lovebites_t1_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -124,6 +128,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Love Bites (slot 3): 45 (+1.5/SP) spirit damage, base, T2 90 spirit damage, Bonus Damage [file ability-cards.json#hero_vampirebat.3.Info1]
+- **spirit damage** · Love Bites (slot 3): 4 (+0.09/SP) spirit damage per bullet, base, T2 7 spirit damage per bullet, Spirit Damage Per Bullet [file ability-cards.json#hero_vampirebat.3.Info1]
 - **silence** · Nox Nostra (ultimate): 1.25s, base, bat hit [text english.json#ability_vampirebat_batswarm_desc +1]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -131,6 +137,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Nox Nostra (ultimate): 4.6 (+0.094/SP) spirit damage, base, T1 6.5 spirit damage [file ability-cards.json#hero_vampirebat.4.Info1]
+- **spirit damage** · Nox Nostra (ultimate): 0.5% of the target's current health, T3, Current Health [file ability-cards.json#hero_vampirebat.4.Info1]
 
 On self and allies:
 - **healing** · Rake (slot 1): self, 25 (+0.3/SP) HP, base, T2 55 HP, T3 55 HP, per kill [text english.json#ability_vampirebat_steallife_desc +3]

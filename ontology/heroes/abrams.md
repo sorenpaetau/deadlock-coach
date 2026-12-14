@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 46%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 46%, 3 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -126,11 +126,13 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Shoulder Charge (slot 2): 30 (+1.4/SP) spirit damage, base [file ability-cards.json#hero_atlas.2.Info1]
 - **stun** · Shoulder Charge (slot 2): 0.3s, base, T2 1.1s, drive hero into wall [text english.json#citadel_ability_bull_charge_desc +2]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Seismic Impact (ultimate): 100 (+2.325/SP) spirit damage, base [file ability-cards.json#hero_atlas.4.Info1]
 - **stun** · Seismic Impact (ultimate): 1.6s, base, T2 2.4s, landing [text english.json#citadel_ability_bull_leap_desc +2]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

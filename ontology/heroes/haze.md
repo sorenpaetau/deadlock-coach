@@ -58,7 +58,7 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 
 ### Ability 3: Fixation
 - What it does [text]: Shooting a target increases your bullet damage on that target. Gain one stack per bullet hit, three if the hit is a headshot.
-- Base damage [file]: Weapon Damage (weapon-scaled); boosts own gun: Weapon Damage 0.2
+- Base damage [file]: boosts own gun: Weapon Damage 0.2
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card; duration 6 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Weapon Damage 0.2/stack; Max Stacks 40
@@ -92,7 +92,6 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Fixation (no cooldown): 0 counted
   - not counted: boosts the hero's own gun (Weapon Damage 0.2): not modelled by the calculator
-  - not counted: Weapon Damage: scales with weapon damage, calculator does not model it
   - not counted: Spirit Damage 46.4: passive (no cooldown), not part of a rotation
 - [4] Bullet Dance (cd 165 s): 0 counted
   - not counted: boosts the hero's own gun (Fire Rate 25, Bullet Damage 7): not modelled by the calculator
@@ -108,7 +107,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 17%, 1 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 17%, 1 abilities with counted damage).
 Caution, not counted in full: Fixation, Bullet Dance (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -155,6 +154,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Sleep Dagger (slot 1): 65 (+2.2/SP) spirit damage, base [file ability-cards.json#hero_haze.1.Info1]
 - **slow** · Fixation (slot 3): 12%, 2s, T1, every 20 stacks [text english.json#ability_stacking_damage_t1_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -201,7 +201,6 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Fixation: boosts the hero's own gun (Weapon Damage 0.2): not modelled by the calculator
-- Fixation: Weapon Damage: scales with weapon damage, calculator does not model it
 - Fixation: Spirit Damage 46.4: passive (no cooldown), not part of a rotation
 - Bullet Dance: boosts the hero's own gun (Fire Rate 25, Bullet Damage 7): not modelled by the calculator
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

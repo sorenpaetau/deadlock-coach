@@ -1,12 +1,12 @@
 # Interaction audit · build 6913
 
-486 entities (ability × 180, effect × 105, hero × 45, item × 156), 1976 relations and 28 general rules.
+487 entities (ability × 180, effect × 106, hero × 45, item × 156), 2115 relations and 28 general rules.
 
 [Interaction questions](#interaction-questions) · [Review decisions](README.md#review-decisions) · [Six reference cards](#six-reference-cards)
 
 | Relation | file | text | inferred | wiki | Total |
 |---|---:|---:|---:|---:|---:|
-| applies | 85 | 674 | 6 | 10 | 775 |
+| applies | 220 | 678 | 6 | 10 | 914 |
 | blocks | 0 | 17 | 1 | 2 | 20 |
 | does_not_block | 0 | 0 | 0 | 5 | 5 |
 | has_ability | 180 | 0 | 0 | 0 | 180 |
@@ -18,7 +18,7 @@
 | stacks_with | 0 | 0 | 0 | 1 | 1 |
 | triggered_by | 0 | 0 | 0 | 2 | 2 |
 | upgrades_into | 63 | 0 | 0 | 0 | 63 |
-| Total | 1240 | 705 | 7 | 24 | 1976 |
+| Total | 1375 | 709 | 7 | 24 | 2115 |
 
 Rules carry 133 wiki confirmations and 33 wiki exceptions (`wiki_facts.json`); they are not counted as relations.
 
@@ -51,7 +51,7 @@ Run these with `python ontology/structured/query.py` followed by the lookup belo
 | Pass | Does Echo Shard's non-ultimate rule include Binding Word? | `interaction "Echo Shard" "Binding Word"` | conditional reset, Warden 3 / Binding Word |
 | Pass | Can Echo Shard reset Last Stand? | `interaction "Echo Shard" "Last Stand"` | excluded ultimate, Warden ult / Last Stand |
 | Pass | Does the no-cleanse flag matter for Indomitable? | `interaction Indomitable Singularity` | excluded by no-cleanse flag |
-| Review | Do the files establish a cleanse for Storm Cloud's damage ticks? | `what_answers "periodic damage" --source "Storm Cloud"` | missing 'Interaction unknown', unexpected 'Dispel Magic' |
+| Pass | Do the files establish a cleanse for Storm Cloud's damage ticks? | `what_answers "periodic damage" --source "Storm Cloud"` | periodic damage on enemy, inferred · Spirit Resilience passive applies spirit resist |
 | Pass | Which part of Metal Skin answers Bullet Dance? | `interaction "Metal Skin" "Bullet Dance"` | innate reduces bullet damage on self 12%, active blocks bullet damage on self for 5s |
 | Pass | Does the evidence establish Metal Skin versus Tankbuster? | `interaction "Metal Skin" Tankbuster` | Unknown interaction |
 | Pass | Are Capacitor's two triggers and timers separate? | `item Capacitor` | built from Tesla Bullets, cooldown 40s, passive cooldown 0.2s, active applies slow, passive applies chain lightning |
@@ -143,6 +143,7 @@ Celeste 1 / Light Eater · cast delay 0.3s, range 10m, cooldown 20s, duration 8s
   Damage (base 15) scales with spirit x 0.34 [file ability-cards.json#hero_unicorn.1.Info2]
   applies spirit lifesteal on self 18% (+1x healing) for 8s (+0.05/SP) (extended by duration items) [T1 33%] — attacking blasted heroes [text english.json#ability_unicorn_radiantblast_desc +3]
   applies spirit damage on enemy 15 (+0.34/SP) damage for 8s (+0.05/SP) (extended by duration items) [T3 37 (+0.54/SP) damage] — each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +4]
+  applies spirit damage on enemy 40 (+0.47/SP) spirit damage (duration: instant) — Flare Damage [file ability-cards.json#hero_unicorn.1.Info1]
   applies spirit damage on enemy — triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts [wiki Celeste#Abilities]
   T1 upgrade: +15% Spirit Lifesteal [file ability-cards.json#hero_unicorn.1.Upgrades.0]
   T2 upgrade: -10s Cooldown and +3m Cast Range (AbilityCastRange +3, AbilityCooldown -10) [file ability-cards.json#hero_unicorn.1.Upgrades.1 +1]
@@ -163,6 +164,7 @@ Celeste 3 / Radiant Daggers · cast delay 0.2s, range 25m, charges 1, cooldown 3
   ImpactDamage (base 55) scales with spirit x 0.63 [file ability-cards.json#hero_unicorn.3.Info1]
   applies spirit damage amp on self 6% up to 6 stacks for 30s (extended by duration items) [T3 11%] — Spirit damage per enemy hero hit [text english.json#ability_unicorn_luminousstrike_desc +4]
   T3 applies fire rate on self 9% for 30s (extended by duration items) — per stack on hero hit [file ability-cards.json#hero_unicorn.3.Upgrades.2 +2]
+  applies spirit damage on enemy 55 (+0.63/SP) spirit damage (duration: instant) [T2 125 spirit damage] — Impact Damage [file ability-cards.json#hero_unicorn.3.Info1]
   applies spirit damage amp on self — the amp also covers flat spirit damage from items such as Stalker [wiki Celeste#Abilities]
   T1 upgrade: +2 Charges [file ability-cards.json#hero_unicorn.3.Upgrades.0]
   T2 upgrade: -22s Cooldown, +70 Impact Damage and +5m Cast Range (ImpactDamage +70, AbilityCooldown -22, AbilityCastRange +5) [file ability-cards.json#hero_unicorn.3.Upgrades.1 +1]
@@ -171,6 +173,7 @@ Celeste ult / Shining Wonder · cast delay 0.75s, cooldown 170s [file ability-ca
   Damage (base 125) scales with spirit x 0.6 [file ability-cards.json#hero_unicorn.4.Info1]
   applies slow on enemy 28% for 1.5s (extended by duration items) [T1 42%] — orb impact [text english.json#ability_unicorn_dazzlingorb_desc +3]
   applies dash reduction on enemy 22% for 1.5s (extended by duration items) [T1 36%] — orb impact [text english.json#ability_unicorn_dazzlingorb_desc +3]
+  applies spirit damage on enemy 125 (+0.6/SP) spirit damage (duration: instant) [T2 215 (+1.05/SP) spirit damage] [file ability-cards.json#hero_unicorn.4.Info1]
   T1 upgrade: -14% Move Speed and -14% Dash Distance (GroundDashReductionPercent -14, SlowPercent +14) [file ability-cards.json#hero_unicorn.4.Upgrades.0 +1]
   T2 upgrade: +90 Damage and Increased Spirit Scaling (Damage +90) [file ability-cards.json#hero_unicorn.4.Upgrades.1 +1]
   T3 upgrade: +6 Max Bounces and -30s Cooldown (MaxBounces +6, AbilityCooldown -30) [file ability-cards.json#hero_unicorn.4.Upgrades.2 +1]
@@ -188,6 +191,7 @@ Haze 1 / Sleep Dagger · cast delay 0.2s, cooldown 30s [file ability-cards.json#
   T2 applies fixation stacks on enemy (Fixation) 15 stacks (duration: the stacks keep Fixation's own duration) [text english.json#ability_sleep_dagger_t2_desc +1]
   T3 applies slow on enemy 40% for 3s — wake-up [text english.json#ability_sleep_dagger_t3_desc +2]
   T3 applies dash reduction on enemy (size: text says -40%, the card field says -45%) for 3s — wake-up, text and field differ on magnitude [text english.json#ability_sleep_dagger_t3_desc +1]
+  applies spirit damage on enemy 65 (+2.2/SP) spirit damage (duration: instant) [file ability-cards.json#hero_haze.1.Info1]
   T1 upgrade: -10% Bullet Resist Reduction for 6s on wake-up (BulletResistReduction -10, BulletResistReductionDuration +6) [file ability-cards.json#hero_haze.1.Upgrades.0 +1]
   T2 upgrade: +1s Sleep Duration. Applies 15 Fixation Stacks (SleepDuration +1, FixationStacks +15) [file ability-cards.json#hero_haze.1.Upgrades.1 +1]
   T3 upgrade: -17s Cooldown . -40% Move and Dash Speed for 3s on wake-up (AbilityCooldown -17, SlowPercent +40, GroundDashReductionPercent -45, DebuffDuration +3) [file ability-cards.json#hero_haze.1.Upgrades.2 +1]
@@ -230,6 +234,7 @@ Warden 1 / Alchemical Flask · cast delay 0.1s, cooldown 12s, radius 5.5m [file 
   applies weapon damage reduction on enemy 30% for 7s (extended by duration items) [T2 55%] [text english.json#ability_warden_crowd_control_desc +3]
   T1 applies stamina loss on enemy 1 stamina (duration: instant) [text english.json#ability_warden_crowd_control_t1_desc +1]
   T3 applies fire rate slow on enemy 30% (duration: not stated: slow (SlowDuration) or weapon debuff (DebuffDuration) timer) [text english.json#ability_warden_crowd_control_t3_desc +1]
+  applies spirit damage on enemy 60 (+0.63/SP) spirit damage (duration: instant) [T2 95 spirit damage] [file ability-cards.json#hero_warden.1.Info1]
   T1 upgrade: Hit enemies lose 1 Stamina (StaminaReduction +1) [file ability-cards.json#hero_warden.1.Upgrades.0 +1]
   T2 upgrade: +35 Damage and -25% Weapon Damage (Damage +35, WeaponPowerDebuff -25) [file ability-cards.json#hero_warden.1.Upgrades.1 +1]
   T3 upgrade: -7s Cooldown and +2m Radius. Applies -30% Fire Rate (FireRateSlow +30, AbilityCooldown -7, Radius +2) [file ability-cards.json#hero_warden.1.Upgrades.2 +1]
@@ -247,6 +252,7 @@ Warden 3 / Binding Word · cast delay 0.15s, range 15m, cooldown 34s [file abili
   applies root on enemy (size: none: on or off) after 2.8s for 1.75s (extended by duration items) [T2 2.5s] — target fails to escape [text english.json#ability_warden_lock_down_desc +3]
   T1 applies outgoing damage amp on self 20% for 5s — Warden's bullets against trapped heroes only [text english.json#ability_warden_lock_down_t1_desc +2]
   T3 applies silence on enemy (size: none: on or off) (duration: until the target escapes or is rooted) — until escape or immobilization [text english.json#ability_warden_lock_down_t3_desc]
+  applies spirit damage on enemy 110 (+2.43734/SP) spirit damage (duration: instant) [file ability-cards.json#hero_warden.3.Info1]
   T1 upgrade: Warden deals +20% more Bullet Damage to trapped Heroes for 5s (BulletArmorReduction +20, BulletArmorReductionDuration +5) [file ability-cards.json#hero_warden.3.Upgrades.0 +1]
   T2 upgrade: +0.75s Duration (ImmobilizeDuration +0.75) [file ability-cards.json#hero_warden.3.Upgrades.1 +1]
   T3 upgrade: -14s Cooldown . Silences enemies until they escape or are immobilized (AbilityCooldown -14, SilenceDebuff +1) [file ability-cards.json#hero_warden.3.Upgrades.2 +1]
@@ -260,6 +266,7 @@ Warden ult / Last Stand · cast delay 2s, cooldown 180s, duration 6s, radius 11m
   applies spirit resist on self 50% [T3 80%] — channeling [text english.json#ability_warden_riot_protocol_desc +2]
   blocks fear on self — active [text english.json#ability_warden_riot_protocol_desc]
   T3 applies unstoppable on self — channeling [text english.json#ability_warden_riot_protocol_t3_desc]
+  applies spirit damage on enemy 65 (+1.3/SP) spirit DPS (duration: per second while it lasts) [T2 105 spirit DPS] [file ability-cards.json#hero_warden.4.Info1]
   T1 upgrade: +4m Radius [file ability-cards.json#hero_warden.4.Upgrades.0]
   T2 upgrade: +40 DPS. -40s Cooldown. +20% Hero Lifesteal (PulseDPS +40, AbilityCooldown -40, HealthStealPctHero +20) [file ability-cards.json#hero_warden.4.Upgrades.1 +1]
   T3 upgrade: +4s Duration. Unstoppable and +30% Resists while channeling (AbilityDuration +4, UnstoppableCastDelay +1, BulletResist +30, TechResist +30) [file ability-cards.json#hero_warden.4.Upgrades.2 +1]

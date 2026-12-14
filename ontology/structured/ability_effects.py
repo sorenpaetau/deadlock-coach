@@ -459,6 +459,9 @@ def extract(add, rule, data, cards):
 
     # Mina
     buff("Rake", "healing", "RakeHealPerKill", when="per kill", unit="HP")
+    # Damage that grows with the target's missing health (the % field is not a damage line of its own).
+    effect("Rake", "spirit_damage", "MissingHealthDamagePercentage", when="plus this share of the target's missing health",
+           unit="% of missing health")
     buff("Sanguine Retreat", "untargetable", duration="AbilityDuration", when="during flight")
     buff("Sanguine Retreat", "fire_rate", "BonusFireRate", "BuffDuration", "cast", tier=1)
     effect("Love Bites", "slow", "SlowPercent", "SlowDuration", "bite procs", tier=1)
@@ -632,6 +635,10 @@ def extract(add, rule, data, cards):
     effect("Slice and Dice", "spirit_resist_shred", "TechArmorDamageReduction", "DebuffDuration", "stacking on hit")
     buff("Bloodletting", "damage_deferral", "DamagePctDeferred", "DeferredDamageDuration", "activation clears a portion")
     buff("Killing Blow", "outgoing_damage_amp", "BuffDamage", when="full rage", src="@text_passive_desc")
+    # Executes (2026-12-13): a health threshold below which the hit kills instead of dealing damage.
+    effect("Killing Blow", "execute", "EnemyHealthPercent", unit="% health",
+           when="the leap's first enemy hero below this health share is executed instead of damaged; no hero hit "
+                "adds 30% to the cooldown", src="@text_active_desc")
 
     # Silver and her transformed kit share the same ultimate key.
     buff("Slam Fire", "fire_rate", "BonusFireRate", "AbilityDuration", "limited shots, reduced accuracy")
@@ -674,6 +681,8 @@ def extract(add, rule, data, cards):
     effect("Rook Battery", "root", duration="ImmobilizeDuration")
     effect("Rook Battery", "fire_rate_slow", "FireRateSlow", "DebuffDuration", "on hit", tier=1)
     effect("Develop Queen", "stun", duration="StunDuration", when="delayed squares", src="@text_desc_active")
+    effect("Develop Queen", "execute", "CheckmateThreshold", unit="HP", src="@text_desc_active",
+           when="heroes hit by the squares at or below this health are checkmated (executed)")
     effect("Develop Queen", "slow", "SlowPercent", "SlowDuration", src="@data.SlowPercent", tag="file")
 
     # The Doorman
@@ -697,6 +706,8 @@ def extract(add, rule, data, cards):
     effect("Hex-Lined Snap Trap", "damage_amp", "IncomingDamagePercentFromCaster", when="revealed target, Venator only", tier=3,
            duration_note="while the target is revealed")
     buff("Ira Domini", "move_speed", "BonusMoveSpeed", when="while active", tier=1, unit="m/s")
+    effect("Ira Domini", "execute", "ExecuteThreshold", unit="% health",
+           when="the final, blessed stake executes heroes below this health share; T3 blesses every stake")
 
 
     # Victor

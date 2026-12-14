@@ -28546,6 +28546,16 @@
     "tag": "inferred"
   },
   {
+    "id": "effect:execute",
+    "type": "effect",
+    "name": "Execute",
+    "props": {
+      "kind": "event"
+    },
+    "src": "localizations/english.json#citadel_ability_shiv_killing_blow_active_desc + json/ability-data.json#citadel_ability_shiv_killing_blow.EnemyHealthPercent + json/ability-cards.json#hero_shiv.4.Upgrades.2",
+    "tag": "inferred"
+  },
+  {
     "id": "effect:ultimate_copy",
     "type": "effect",
     "name": "Ultimate copy",
@@ -28762,7 +28772,7 @@
     "props": {
       "kind": "event"
     },
-    "src": "json/item-cards.json#upgrade_close_quarter_combat.Info1",
+    "src": "json/ability-cards.json#hero_werewolf_transformed.1.Info1",
     "tag": "inferred"
   },
   {

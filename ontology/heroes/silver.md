@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 24%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 24%, 2 abilities with counted damage).
 Caution, not counted in full: Slam Fire, Lycan Curse (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -111,6 +111,8 @@ Caution, not counted in full: Slam Fire, Lycan Curse (reasons listed above). The
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
+- **bullet damage** · Slam Fire (slot 1): 2.5% of the target's current health, base, Current Health as Damage [file ability-cards.json#hero_werewolf.1.Info1]
+- **bullet damage** · Slam Fire (slot 1): 7% of the target's current health, T3, Bonus Current Health as Damage [file ability-cards.json#hero_werewolf.1.Info1]
 - **damage reduction** · Boot Kick (slot 2): 35%, 5s, T3, on kick [text english.json#ability_werewolf_kickflip_t3_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -118,6 +120,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Boot Kick (slot 2): 25 (+2/SP) spirit damage, base, T3 105 spirit damage, Bonus Damage [file ability-cards.json#hero_werewolf.2.Info2]
 - **movement silence** · Entangling Bola (slot 3): 1.5s, base, T3 2.25s [text english.json#ability_werewolf_netshot_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -136,6 +139,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Entangling Bola (slot 3): 40 (+1.6/SP) spirit damage, base [file ability-cards.json#hero_werewolf.3.Info1]
 - **stamina lock** · Entangling Bola (slot 3): 1.5s, base, T3 2.25s [text english.json#ability_werewolf_netshot_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)

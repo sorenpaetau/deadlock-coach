@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: spirit** (rotation share at mid >= 60%; share 74%, 3 abilities with counted damage).
+**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 74%, 3 abilities with counted damage).
 Caution, not counted in full: Power Surge (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -124,6 +124,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Lightning Ball (slot 1): 75 (+0.5/SP) spirit DPS, duration: per second while it lasts, base, T3 133.5 spirit DPS [file ability-cards.json#hero_gigawatt.1.Info1]
+- **spirit damage** · Static Charge (slot 2): 35 (+0.792137/SP) spirit damage, base, T3 195 spirit damage [file ability-cards.json#hero_gigawatt.2.Info1]
 - **static charge** · Static Charge (slot 2): 3.5s (not extended by duration items), base, on initial target before detonation [text english.json#citadel_ability_static_charge_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -136,6 +138,7 @@ On enemies:
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Power Surge (slot 3): 10 (+0.14/SP) spirit damage, base, T2 18 spirit damage, Shock Damage [file ability-cards.json#hero_gigawatt.3.Info1]
 - **spirit resist shred** · Power Surge (slot 3): 15%, duration: not stated in files, T3 [text english.json#ability_power_surge_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -148,6 +151,7 @@ On enemies:
   - by rule · Unstoppable blocks (active)
 - **periodic damage** · Storm Cloud (ultimate): 95 (+0.6/SP) spirit DPS, 7s, base, T2 14s, T3 160 spirit DPS, in radius and line of sight [text english.json#citadel_ability_storm_cloud_desc +4]
   - no shop answer
+- **spirit damage** · Storm Cloud (ultimate): 75 (+0.5/SP) spirit damage, base, Strike Damage [file ability-cards.json#hero_gigawatt.4.Info2]
 
 On self and allies:
 - **move speed** · Power Surge (slot 3): self, 3 m/s, T2 [text english.json#ability_power_surge_t2_desc +1]

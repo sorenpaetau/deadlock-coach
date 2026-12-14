@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: gun** (rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
+**Label: gun** (base kit with no items, not what this hero deals in a match: rotation share at mid <= 40%; share 26%, 2 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -123,6 +123,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Power Slash (slot 1): 145 (+1.96/SP) spirit damage, base, T3 295 spirit damage, Full Charge Damage [file ability-cards.json#hero_yamato.1.Info1]
 - **slow** · Flying Slash (slot 2): 40%, 2.5s, base, on arrival [text english.json#citadel_ability_flying_strike_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -141,6 +142,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Crimson Slash (slot 3): 55 (+0.37/SP) spirit damage, base, T3 55 spirit damage [file ability-cards.json#hero_yamato.3.Info1]
 
 On self and allies:
 - **bullet resist** · Power Slash (slot 1): self, 60%, base [file ability-cards.json#hero_yamato.1.Info1 +1]

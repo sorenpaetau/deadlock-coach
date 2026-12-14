@@ -103,7 +103,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 57%, 2 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 57%, 2 abilities with counted damage).
 Caution, not counted in full: Jar of Dead (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -122,6 +122,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Jar of Dead (slot 1): 16 (+0.25/SP) spirit damage, base [file ability-cards.json#hero_necro.1.Info1]
 - **root** · Grasping Hands (slot 2): 1s, base, T3 1.75s, passes through rift [text english.json#ability_necro_zombiewall_desc +2]
   - confirmed · Unstoppable blocks (active) — cannot activate while stunned or asleep
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically
@@ -130,6 +131,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Grasping Hands (slot 2): 90 (+1.6/SP) spirit damage, base, T2 180 spirit damage [file ability-cards.json#hero_necro.2.Info1]
 - **spirit resist shred** · Essence Theft (slot 3): 10%, duration: not stated on the card, base, T1 15%, maximum stolen per target [text english.json#ability_necro_fear_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -154,6 +156,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Borrowed Decree (ultimate): 115 (+1.27/SP) spirit damage, base [file ability-cards.json#hero_necro.4.Info2]
 
 On self and allies:
 - **healing** · Jar of Dead (slot 1): self, 5 (+0.16/SP) HP, T1, per death pickup [text english.json#ability_necro_hauntingskull_t1_desc +2]

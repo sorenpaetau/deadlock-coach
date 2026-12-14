@@ -107,7 +107,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 44%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 44%, 3 abilities with counted damage).
 Caution, not counted in full: Screwjab Dagger, Lethal Venom, Petrifying Bola (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -140,6 +140,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Screwjab Dagger (slot 1): 50 (+0.8/SP) spirit damage, base [file ability-cards.json#hero_viper.1.Info1]
+- **spirit damage** · Screwjab Dagger (slot 1): 25 (+0.4/SP) spirit damage per stack, base, Damage per Stack [file ability-cards.json#hero_viper.1.Info2]
 - **healing reduction** · Lethal Venom (slot 2): 40%, duration: not stated in files, T2 [text english.json#ability_viper_venom_t2_desc +1]
   - confirmed · Leech reduces (innate) — enemy-applied only
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -148,6 +150,8 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Lethal Venom (slot 2): 140 (+2.79/SP) spirit damage, base, T1 171.5 spirit damage, Max Venom Damage: when the target is at or below 30% health [file ability-cards.json#hero_viper.2.Info1]
+- **spirit damage** · Lethal Venom (slot 2): 20 (+0.651/SP) spirit damage, base, Minimum Venom Damage: when the target is at full health; rises with its missing health [file ability-cards.json#hero_viper.2.Info1]
 - **petrify** · Petrifying Bola (ultimate): 2.2s, base, T3 3.2s, direct hit, blocks damage except Lethal Venom [text english.json#ability_viper_petrifybola_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -170,6 +174,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Petrifying Bola (ultimate): 50 (+0.744/SP) spirit damage, base [file ability-cards.json#hero_viper.4.Info1]
+- **spirit damage** · Petrifying Bola (ultimate): 180 (+2.046/SP) spirit damage, base, T1 229.5 spirit damage, Petrify Damage [file ability-cards.json#hero_viper.4.Info1]
 
 On self and allies:
 - **barrier** · Slither (slot 3): self, 180 (+0.8/SP) HP, 4s, T3, on slide [text english.json#ability_viper_snakedash_t3_desc +3]

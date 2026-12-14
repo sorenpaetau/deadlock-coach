@@ -105,7 +105,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: spirit** (rotation share at mid >= 60%; share 67%, 3 abilities with counted damage).
+**Label: spirit** (base kit with no items, not what this hero deals in a match: rotation share at mid >= 60%; share 67%, 3 abilities with counted damage).
 Caution, not counted in full: Shocking Reanimation (reasons listed above). The rotation and gun totals are a floor.
 
 ## 4. Effects this hero applies
@@ -124,6 +124,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Pain Battery (slot 1): 100 (+1.6/SP) spirit damage, base, T2 150 spirit damage, T3 150 spirit damage [file ability-cards.json#hero_frank.1.Info1]
+- **spirit damage** · Jumpstart (slot 2): 15% of the target's current health, base, Current Health [file ability-cards.json#hero_frank.2.Info1]
 - **damage amp** · Aura of Suffering (slot 3): 16%, duration: while in the aura, T3, in aura [text english.json#ability_frank_painaura_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active) — one damage tick and the T1 debuffs
   - by rule · Divine Barrier removes (active)
@@ -151,6 +153,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Aura of Suffering (slot 3): 0 (+1.1/SP) spirit damage, base [file ability-cards.json#hero_frank.3.Damage]
+- **spirit damage** · Aura of Suffering (slot 3): 13 (+0.15/SP) spirit DPS, duration: per second while it lasts, base, Minimum DPS [file ability-cards.json#hero_frank.3.Info1]
 - **slow** · Shocking Reanimation (ultimate): 120%, 3s, base, diminishing, after lethal damage [text english.json#ability_frank_revive_desc +2]
   - inferred · Unstoppable blocks (active) — Unstoppable state mask includes SlowImmune
   - confirmed · Magic Carpet blocks (active) — while flying, ends on any action
@@ -161,6 +165,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Shocking Reanimation (ultimate): 200 (+2/SP) spirit damage, base, T3 375 spirit damage [file ability-cards.json#hero_frank.4.Info1]
 - **stun** · Shocking Reanimation (ultimate): 1.5s, base, T3 3s, nearby upon reanimation [text english.json#ability_frank_revive_desc +2]
   - confirmed · Unstoppable blocks (active) — activate before it lands
   - confirmed · Indomitable removes (passive) — next qualifying effect, automatically

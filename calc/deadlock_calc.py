@@ -209,6 +209,7 @@ ASSUMPTIONS = {
     "enemy_casts_nearby": (6, 2, 15, "enemy ability casts within 32 m before you pop Restorative Locket"),
     "enemy_spirit_hit": (300, 175, 600, "size of a big enemy spirit hit (Spellbreaker)"),
     "big_spirit_hits": (2, 1, 4, "big enemy spirit hits you take per fight"),
+    "ability_hit_rate": (1.0, 0.5, 1.0, "share of an ability's casts and charges that land on the target (fight damage)"),
     "imbue_slot": (1, 1, 1, "ability slot an imbue item sits on when --imbue does not say"),
 }
 NO_RANGE = {"imbue_slot"}
@@ -595,8 +596,9 @@ def ability_props(card):
     return out
 
 
-def ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, t_sr_factor, target_dr, rules):
-    """One ability after tiers, Spirit Power and the build's timer items. mods: channel totals (lists of %)."""
+def ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, t_sr_factor, target_dr, rules, hit_rate=1.0):
+    """One ability after tiers, Spirit Power and the build's timer items. mods: channel totals (lists of %).
+    hit_rate: share of casts / charges that land on the one target (assumption ability_hit_rate)."""
     c = (D.acards.get(hkey) or {}).get(slot)
     if not c:
         return None
@@ -707,12 +709,12 @@ def ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, t_sr_factor, target
     d = out["duration"][1] if out["duration"] else None
     out["uptime"] = min(1.0, d / cd) if d and cd else None
     if cd:
+        # averaged over fight lengths around T (IM.fight_count): no jump when a cooldown crosses T
         if charged and CHARGE_RECHARGE == "serial":
-            n = out["charges"] + int(T // cd)
-            if out["charge_delay"]:
-                n = min(n, 1 + int(T // out["charge_delay"]))
+            ch, cdl = out["charges"], out["charge_delay"]
+            n = IM.fight_count(T, lambda t: min(ch + int(t // cd), 1 + int(t // cdl)) if cdl else ch + int(t // cd))
         else:
-            n = 1 + int(max(0.0, T - 1e-9) // cd)
+            n = IM.fight_count(T, lambda t: 1 + int(t // cd))
         n += sum(mods["extra_casts"]) + (sum(mods["charged_extra_casts"]) if charged else 0)
         if imb and slot != "4":
             n += sum(imb.get("imbue_extra_casts", []))
@@ -724,7 +726,10 @@ def ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, t_sr_factor, target
     best = max(hits, key=lambda r: r["value"], default=None)
     pcs = [r for r in dmg if r["per_second"] and r.get("per_cast")]
     per_cast = (best["value"] if best else 0) + (max(r["per_cast"] for r in pcs) if pcs else 0)
-    out["fight_damage"] = per_cast * out["casts"] if out["casts"] else None
+    # every cast or charge lands on this one target, times hit_rate [assumption ability_hit_rate]; a charge ability's
+    # charges are separate casts, so Radiant Daggers' 5 charges are 5 hits on the target at hit_rate 1
+    out["hit_rate"] = hit_rate
+    out["fight_damage"] = per_cast * out["casts"] * hit_rate if out["casts"] else None
     out["fight_damage_vs"] = out["fight_damage"] * t_sr_factor if out["fight_damage"] is not None else None
     return out
 
@@ -783,8 +788,26 @@ def make_env(D, hkey, item_keys, tiers, imbue, target_hp, A=None):
             "imbue_cd": imbue_cd, "item_cdr": icdr, "target_hp": target_hp, "dur_total": 0.0}
 
 
+def parse_imbue(D, hkey, text):
+    """'Item:slot' or 'Item:Ability name' -> (item key, slot); 'Item' alone -> (item key, None)."""
+    n, sep, target = text.rpartition(":")
+    if not sep:
+        return D.find_item(text), None
+    k = D.find_item(n)
+    target = target.strip()
+    if target.isdigit() and target in ("1", "2", "3", "4"):
+        return k, int(target)
+    cards = D.acards.get(hkey) or {}
+    for s in ("1", "2", "3", "4"):
+        if (cards.get(s) or {}).get("Name", "").lower() == target.lower():
+            return k, int(s)
+    names = ", ".join(f"{s} = {(cards.get(s) or {}).get('Name')}" for s in ("1", "2", "3"))
+    raise SystemExit(f"imbue target '{target}' is not one of {D.heroes[hkey]['Name']}'s abilities; give a slot or a name "
+                     f"({names}; ultimates cannot be imbued by most items)")
+
+
 def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=0.0, target_sr=0.0, barrier=0.0,
-            target_crit=0.0, A=None, imbue=None, target_hp=None, target_dr=0.0, no_invest=False):
+            target_crit=0.0, A=None, imbue=None, target_hp=None, target_dr=0.0, no_invest=False, damage_mix=None):
     h = D.heroes[hkey]
     w = h.get("Weapon") or {}
     ls = h.get("LevelScaling") or {}
@@ -987,7 +1010,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     abl = []
     for slot in ("1", "2", "3", "4"):
         tier = tiers[int(slot) - 1] if len(tiers) >= int(slot) else 0
-        a = ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, spirit_f, dr, rules)
+        a = ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, spirit_f, dr, rules, A["ability_hit_rate"])
         if a:
             abl.append(a)
     R["abilities"] = abl
@@ -1060,8 +1083,12 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     # fight EHP: max HP + heals + barriers - health drain, through resists, bullet immunity / deflect and the
     # enemy debuffs you apply (their damage / fire rate down)
     drain = tot.get("hp_drain", 0.0) * T
-    immune_b = min(0.95, tot.get("bullet_immune", 0.0) + tot.get("all_immune", 0.0))
-    immune_s = min(0.95, tot.get("all_immune", 0.0))
+    # Immunity windows (Metal Skin, Ethereal Shift) are seconds of the fight, not a multiplier on health. Folding
+    # them in as 1 / (1 - share) printed "+58,489 EHP" when a 5 s fight sat inside Metal Skin (2026-12-13). They
+    # are reported as seconds immune ("immune to bullets 3.5 of 10 s"), and the in-a-fight EHP leaves them out.
+    R["bullet_immune_s"] = min(1.0, tot.get("bullet_immune", 0.0) + tot.get("all_immune", 0.0)) * T
+    R["all_immune_s"] = min(1.0, tot.get("all_immune", 0.0)) * T
+    immune_b = immune_s = 0.0
     deflect = min(0.95, tot.get("bullet_deflect", 0.0) / 100)
     slow = combine(lists["enemy_fire_slow"], "multiplicative")
     e_out = combine(lists["enemy_out_dmg"], "multiplicative")       # positive = the enemy deals less
@@ -1075,6 +1102,21 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         return (base / (1 - r) + b) * extra_mult + add
     R["ehp_bullet_fight"] = ehp_fight(br, 1 / (1 - immune_b) / (1 - deflect) * (1 + slow) / (1 - e_out))
     R["ehp_spirit_fight"] = ehp_fight(sr, 1 / (1 - immune_s) / (1 - e_out) / (1 - e_sp), absorb)
+    # Effective HP against a given mix of damage taken (shares of bullet / spirit / melee, e.g. from the match record):
+    # health lasts until the mixed damage, through each type's resist, uses it up: 1 / sum(share / EHP_type).
+    # Melee is counted with bullet resist [wiki: bullet resist also reduces melee]; melee resist items are not counted.
+    R["damage_mix"] = None
+    if damage_mix:
+        # "other" (pure damage, unknown source in the record) has no resist the calculator knows: left out, and said
+        tot_m = sum(damage_mix.get(t, 0.0) for t in ("bullet", "spirit", "melee")) or 1.0
+        shares = {t: damage_mix.get(t, 0.0) / tot_m for t in ("bullet", "spirit", "melee")}
+        R["damage_mix"] = shares
+        R["damage_mix_other"] = damage_mix.get("other", 0.0) / (tot_m + damage_mix.get("other", 0.0))
+        def mixed(eb, es):
+            inv = (shares["bullet"] + shares["melee"]) / eb + shares["spirit"] / es
+            return 1 / inv if inv > 0 else float("inf")
+        R["ehp_mix"] = mixed(R["ehp_bullet"], R["ehp_spirit"])
+        R["ehp_mix_fight"] = mixed(R["ehp_bullet_fight"], R["ehp_spirit_fight"])
     R["effects"] = effects
     R["rules"] = rules
     R["listed"] = nv_listed
@@ -1087,6 +1129,19 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
 
 
 # ----------------------------------------------------------------------------------------- output
+def immune_words(R):
+    """'immune to bullets 3.5 of 10 s' / 'immune to bullets for the whole 5 s fight'."""
+    T = R["A"]["fight_s"]
+    out = []
+    for key, what in (("all_immune_s", "all damage"), ("bullet_immune_s", "bullets")):
+        v = R.get(key) or 0
+        if key == "bullet_immune_s":
+            v -= R.get("all_immune_s") or 0
+        if v > 1e-9:
+            out.append(f"immune to {what} for the whole {T:g} s fight" if v >= T - 1e-9 else f"immune to {what} {v:.1f} of {T:g} s")
+    return "; ".join(out) + f" [fight_s={T:g}]"
+
+
 def f(x, nd=1):
     if x is None:
         return "-"
@@ -1105,7 +1160,8 @@ def amark(e, A):
 
 def print_report(D, R, item_keys, souls, tiers):
     A = R["A"]
-    print(f"\n{R['hero']} | souls {souls:,} -> {R['boons']} boons | items: "
+    level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
+    print(f"\n{R['hero']} | souls {souls:,} -> level {level}, {R['boons']} boons | items: "
           + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none") + f" | ability tiers {','.join(map(str, tiers))}")
     sp_ = R["spent"]; iv = R["investment"]
     print(f"  souls spent  Weapon {sp_['Weapon']:,} (+{iv['Weapon']:g}% weapon dmg)  Vitality {sp_['Vitality']:,} "
@@ -1151,7 +1207,8 @@ def print_report(D, R, item_keys, souls, tiers):
         if a["uptime"] is not None:
             bits.append(f"uptime {a['uptime']*100:.0f}%")
         if a["casts"]:
-            bits.append(f"{a['casts']:g} casts in {A['fight_s']:g}s [fight_s]")
+            bits.append(f"{a['casts']:.1f} casts in a {A['fight_s']:g}s fight [fight_s; averaged over fights of "
+                        f"{A['fight_s'] * 0.5:g}-{A['fight_s'] * 1.5:g}s]")
         print(f"  [{a['slot']}] {a['name']} (T{a['tier']}{', imbued' if a['imbued'] else ''}) " + " | ".join(bits))
         for d in a["damage"]:
             unit = "/s" if d["per_second"] and "second" not in d["name"].lower() else ""
@@ -1171,7 +1228,9 @@ def print_report(D, R, item_keys, souls, tiers):
             print("      per-second damage with no duration on the card (time on target unknown): not in the fight total")
         if a["fight_damage"]:
             print(f"      in a fight: {f(a['fight_damage'], 0)} damage ({f(a['fight_damage_vs'], 0)} vs target) = largest hit"
-                  f" (+ DoT over its duration) x {a['casts']:g} casts [fight_s={A['fight_s']:g}; all hits land]")
+                  f" (+ DoT over its duration) x {a['casts']:.1f} casts x {a['hit_rate']:g} landing on this one target "
+                  f"[fight_s={A['fight_s']:g} averaged over 0.5-1.5x; ability_hit_rate={a['hit_rate']:g}; other targets "
+                  f"hit by the same cast not counted]")
         if a["weapon_scaled"]:
             print(f"      not modelled: weapon-scaled numbers ({', '.join(a['weapon_scaled'])}): they scale on bonus "
                   f"weapon damage only [wiki], formula per ability not in the files")
@@ -1189,8 +1248,16 @@ def print_report(D, R, item_keys, souls, tiers):
           f"spirit resist {R['spirit_resist']*100:.1f}%   debuff resist {R['debuff_resist']*100:.0f}%"
           + (f"   barrier {f(R['barrier'], 0)}" if R["barrier"] else ""))
     print(f"  effective HP   vs bullet {f(R['ehp_bullet'], 0)}   vs spirit {f(R['ehp_spirit'], 0)}")
+    if R.get("damage_mix"):
+        mx = ", ".join(f"{t} {R['damage_mix'][t] * 100:.0f}%" for t in ("bullet", "spirit", "melee"))
+        print(f"  vs the given damage mix ({mx}): {f(R['ehp_mix'], 0)}; in a fight {f(R['ehp_mix_fight'], 0)} "
+              f"(melee counted with bullet resist [wiki]; melee resist not counted"
+              + (f"; the {R['damage_mix_other'] * 100:.0f}% 'other' share left out" if R.get("damage_mix_other") else "")
+              + ")")
     print(f"  in a fight     vs bullet {f(R['ehp_bullet_fight'], 0)}   vs spirit {f(R['ehp_spirit_fight'], 0)}  (+ barriers "
-          f"{f(R['fight_barrier'], 0)}, heals {f(R['fight_heal'], 0)}, immunity, deflect, enemy debuffs) [fight_s={A['fight_s']:g}]")
+          f"{f(R['fight_barrier'], 0)}, heals {f(R['fight_heal'], 0)}, deflect, enemy debuffs) [fight_s={A['fight_s']:g}]")
+    if R["bullet_immune_s"] or R["all_immune_s"]:
+        print(f"  immunity       " + immune_words(R) + " (not in the EHP numbers: the enemy waits or switches target)")
     if R["bullet_lifesteal"] or R["spirit_lifesteal"]:
         print(f"  lifesteal      bullet {f(R['bullet_lifesteal'], 0)}%   spirit {f(R['spirit_lifesteal'], 0)}%  "
               f"(sources combine 1 - prod(1 - L) [wiki])")
@@ -1224,6 +1291,7 @@ METRICS = [("bullet", "bullet damage", 2), ("headshot_bullet", "headshot bullet"
            ("max_health", "max health", 0), ("bullet_resist", "bullet resist %", 1), ("spirit_resist", "spirit resist %", 1),
            ("ehp_bullet", "EHP vs bullet", 0), ("ehp_spirit", "EHP vs spirit", 0),
            ("ehp_bullet_fight", "EHP vs bullet in a fight", 0), ("ehp_spirit_fight", "EHP vs spirit in a fight", 0),
+           ("bullet_immune_s", "seconds immune to bullets in a fight", 1), ("all_immune_s", "seconds immune to all damage in a fight", 1),
            ("regen", "regen /s", 1), ("bullet_lifesteal", "bullet lifesteal %", 0), ("spirit_lifesteal", "spirit lifesteal %", 0),
            ("debuff_resist", "debuff resist %", 0), ("heavy_melee", "heavy melee", 0)]
 
@@ -1233,6 +1301,10 @@ def metric_rows(R):
     for k, name, nd in METRICS:
         v = R[k] * (100 if k.endswith("_resist") else 1)
         rows.append((name, v, nd))
+    if R.get("damage_mix"):
+        mx = "/".join(f"{R['damage_mix'][t] * 100:.0f}" for t in ("bullet", "spirit", "melee"))
+        rows.append((f"EHP vs this damage mix (bullet/spirit/melee {mx}%)", R["ehp_mix"], 0))
+        rows.append((f"EHP vs this damage mix in a fight", R["ehp_mix_fight"], 0))
     for a in R["abilities"]:
         p = f"[{a['slot']}] {a['name']}"
         if a["cooldown"]:
@@ -1259,13 +1331,14 @@ def metric_rows(R):
             rows.append((n, d["value"], 1))
             rows.append((n + " vs target", d["vs_target"], 1))
         if a["casts"]:
-            rows.append((p + ": casts in a fight", a["casts"], 0))
+            rows.append((p + ": casts in a fight (average)", a["casts"], 1))
         if a["fight_damage_vs"]:
             rows.append((p + ": damage in a fight vs target", a["fight_damage_vs"], 0))
     return rows
 
 
-HEADLINE = ("gun DPS in a fight vs target", "fight total vs target", "EHP vs bullet in a fight", "EHP vs spirit in a fight")
+HEADLINE = ("gun DPS in a fight vs target", "fight total vs target", "EHP vs bullet in a fight", "EHP vs spirit in a fight",
+            "EHP vs this damage mix in a fight")
 
 
 def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
@@ -1297,7 +1370,12 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
               + ("   <- threshold crossed" if b1 != b0 else ""))
         # assumptions this item's effects use: range with all of them at their low / high end
         mine = [e for e in R["effects"] if e["key"] == ck]
-        used = sorted({n for e in mine for n in e["uses"] if n not in NO_RANGE and n in ASSUMPTIONS})
+        used = {n for e in mine for n in e["uses"] if n not in NO_RANGE and n in ASSUMPTIONS}
+        # an item that changes an ability's fight damage: that number assumes every cast lands on the target
+        old0 = {n: v for n, v, _ in base_rows}
+        if any("damage in a fight" in n and abs(v - old0.get(n, v)) > 1e-9 for n, v, _ in rows):
+            used.add("ability_hit_rate")
+        used = sorted(used)
         lo = hi = None
         if used:
             kw_lo = dict(kw); kw_hi = dict(kw)
@@ -1307,9 +1385,10 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
             hi = {n: v for n, v, _ in metric_rows(compute(D, hkey, new_items, boons, tiers, **kw_hi))}
             blo = {n: v for n, v, _ in metric_rows(compute(D, hkey, item_keys, boons, tiers, **kw_lo))}
             bhi = {n: v for n, v, _ in metric_rows(compute(D, hkey, item_keys, boons, tiers, **kw_hi))}
-        print(f"  {'number':62} {'now':>10} {'with':>10} {'change':>10} {'per 1k':>8}" + ("   change at low..high assumptions" if used else ""))
+        print(f"  {'number':40} {'now':>8} {'with':>8} {'change':>8} {'per 1k':>7}" + ("   change at low..high assumptions" if used else ""))
         new = {n: v for n, v, _ in rows}
         old = {n: v for n, v, _ in base_rows}
+        grouped = {}      # per-ability rows: one line per ability (now -> with, low..high), not one row per number
         for name, v0, nd in base_rows:
             v1 = new.get(name, v0)
             if abs(v1 - v0) < 1e-9:
@@ -1326,8 +1405,24 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
                 if abs(dl - (v1 - v0)) > 1e-6 or abs(dh - (v1 - v0)) > 1e-6:
                     rng = f"   {dl:+,.{nd}f} .. {dh:+,.{nd}f}"
             mark = " <" if name in HEADLINE else ""
-            print(f"  {name[:62]:62} {f(v0, nd):>10} {f(v1, nd):>10} {(f(v1 - v0, nd) if v1 - v0 < 0 else '+' + f(v1 - v0, nd)):>10} "
-                  f"{f(per, 2):>8} {pc:>7}{rng}{mark}")
+            m = re.match(r"(\[\d\] [^:]+): (.+)$", name)
+            if m:
+                bit = f"{m.group(2)} {f(v0, nd)} -> {f(v1, nd)} ({pc or ('+' if v1 > v0 else '') + f(v1 - v0, nd)})"
+                if rng:
+                    bit += f" [{rng.strip()} at low..high]"
+                grouped.setdefault(m.group(1), []).append(bit)
+                continue
+            print(f"  {name[:56]:40} {f(v0, nd):>8} {f(v1, nd):>8} {(f(v1 - v0, nd) if v1 - v0 < 0 else '+' + f(v1 - v0, nd)):>8} "
+                  f"{f(per, 2):>7} {pc:>6}{rng}{mark}")
+        for ab, bits in grouped.items():
+            print(f"  {ab}: " + "; ".join(bits))
+        if abs(R["bullet_immune_s"] - base["bullet_immune_s"]) > 1e-9 or abs(R["all_immune_s"] - base["all_immune_s"]) > 1e-9:
+            words = immune_words(R)
+            if used and lo is not None:
+                low = immune_words(compute(D, hkey, new_items, boons, tiers, **kw_lo))
+                if low != words:
+                    words += f"; at the low end: {low}"
+            print(f"  immunity: {words} (seconds, not in the EHP numbers)")
         for e in mine:
             v = e["val"]
             vs = "" if isinstance(v, tuple) or e["ch"] == "info" else f" ({e['ch']} {v:+.2f})"
@@ -1546,7 +1641,7 @@ def tooltip_checks(D):
     # Mystic Shot proc = 40 + 0.9 x SP at a chosen SP (Extra Spirit + Improved Spirit build)
     r = compute(D, hk, [D.find_item("Mystic Shot"), D.find_item("Improved Spirit")], 10, no_invest=True, A=A)
     e = next(x for x in r["effects"] if x["item"] == "Mystic Shot" and x["ch"] == "gun_extra")
-    n = 1 + int((10 - 1e-9) // 8)
+    n = IM.fight_count(10, lambda t: 1 + int(t // 8))   # 1.7: fights of 5-15 s, a second proc after 8 s
     exp = (40 + 0.9 * r["spirit_power"]) * n / 10
     ok = abs(e["val"][1] - exp) < 1e-6
     print(f"  Mystic Shot at SP {r['spirit_power']:.1f}: {e['val'][1]:.3f}/s, card 40 + 0.9 x SP, {n} procs in 10 s = {exp:.3f}/s  {'OK' if ok else 'MISMATCH'}")
@@ -1631,8 +1726,12 @@ def main(argv=None):
     g.add_argument("--level", type=int, help="hero level 1-36 (level 1 = 0 boons)")
     ap.add_argument("--items", nargs="*", default=[], help="owned items, by name")
     ap.add_argument("--compare", nargs="*", default=[], help="candidate items to add, one at a time")
-    ap.add_argument("--tiers", default="0,0,0,0", help="ability upgrade tiers for abilities 1-4, e.g. 1,2,0,1")
-    ap.add_argument("--imbue", nargs="*", default=[], help="imbue targets, 'Item:slot', e.g. 'Duration Extender:2'")
+    ap.add_argument("--tiers", default=None, help="ability upgrade tiers for abilities 1-4, e.g. 1,2,0,1 (not given: "
+                    "0,0,0,0 is assumed and said so)")
+    ap.add_argument("--imbue", nargs="*", default=[], help="imbue targets, 'Item:slot' or 'Item:Ability name', e.g. "
+                    "'Duration Extender:2' or 'Mystic Expansion:Radiant Daggers'")
+    ap.add_argument("--damage-mix", default=None, help="damage you take, by type, e.g. bullet=54,spirit=40,melee=6 "
+                    "(any scale): adds effective HP against that mix")
     ap.add_argument("--assume", nargs="*", default=[], help="override assumptions, name=value (see --assumptions)")
     ap.add_argument("--assumptions", action="store_true", help="list the assumption table and exit")
     ap.add_argument("--range", type=float, dest="dist", help="distance in metres for gun falloff (sets close_share)")
@@ -1690,17 +1789,49 @@ def main(argv=None):
     else:
         souls = sum(D.shop[k]["Cost"] for k in keys)
     boons = D.boons_from_souls(souls)
-    tiers = tuple(int(x) for x in a.tiers.split(","))
+    if a.tiers is None:
+        tiers = (0, 0, 0, 0)
+        print("note: ABILITY TIERS NOT GIVEN: assumed 0,0,0,0 (no upgrades bought). Ability damage, cooldowns and items "
+              "that need a big ability hit (Tankbuster) read as at T0; give --tiers for the real numbers.")
+    else:
+        try:
+            tiers = tuple(int(x) for x in a.tiers.split(","))
+        except ValueError:
+            raise SystemExit(f"tiers must be four numbers 0-3 for abilities 1-4, e.g. 1,2,0,1 (got '{a.tiers}')")
     A = {}
     for s in a.assume:
         n, _, v = s.partition("=")
         if n not in ASSUMPTIONS:
-            raise SystemExit(f"unknown assumption '{n}'. Try --assumptions.")
-        A[n] = float(v)
+            raise SystemExit(f"unknown assumption '{n}'. Known: {', '.join(ASSUMPTIONS)}.")
+        try:
+            A[n] = float(v)
+        except ValueError:
+            raise SystemExit(f"assumption {n} needs a number, e.g. {n}={ASSUMPTIONS[n][0]:g} (got '{s}')")
     imbue = {}
     for s in a.imbue:
-        n, _, slot = s.rpartition(":")
-        imbue[D.find_item(n)] = int(slot)
+        k, slot = parse_imbue(D, hk, s)
+        if slot is not None:
+            imbue[k] = slot
+    for k in keys:
+        if D.shop[k].get("IsImbue") and k not in imbue:
+            s1 = int(A.get("imbue_slot", ASSUMPTIONS["imbue_slot"][0]))
+            nm = ((D.acards.get(hk) or {}).get(str(s1)) or {}).get("Name", f"ability {s1}")
+            print(f"note: IMBUE TARGET NOT GIVEN for {D.shop[k]['Name']}: ASSUMED ability {s1} ({nm}). Its numbers "
+                  f"below apply to that ability; give imbue '{D.shop[k]['Name']}:<slot or ability name>'.")
+    mix = None
+    if a.damage_mix:
+        mix = {}
+        for part in a.damage_mix.replace(" ", "").split(","):
+            n, _, v = part.partition("=")
+            if n not in ("bullet", "spirit", "melee", "other"):
+                raise SystemExit(f"damage mix takes bullet, spirit, melee (and other) shares, e.g. "
+                                 f"bullet=54,spirit=40,melee=6 (got '{part}')")
+            try:
+                mix[n] = float(v)
+            except ValueError:
+                raise SystemExit(f"damage mix share for {n} is not a number: '{v}'")
+        if sum(mix.values()) <= 0:
+            raise SystemExit("damage mix shares add up to 0")
     t_br, t_sr, t_dr, t_hp, t_cr = 0.0, 0.0, 0.0, None, 0.0
     if a.target:
         th = D.find_hero(a.target)
@@ -1718,7 +1849,7 @@ def main(argv=None):
     if a.target_hp is not None: t_hp = a.target_hp
     if a.target_crit is not None: t_cr = a.target_crit
     kw = dict(dist=a.dist, target_br=t_br, target_sr=t_sr, barrier=a.barrier, target_crit=t_cr, A=A, imbue=imbue,
-              target_hp=t_hp, target_dr=t_dr)
+              target_hp=t_hp, target_dr=t_dr, damage_mix=mix)
     R = compute(D, hk, keys, boons, tiers, **kw)
     print_report(D, R, keys, souls, tiers)
     if a.compare:

@@ -102,7 +102,7 @@ What +10 spirit power and +10% weapon damage add (no items otherwise; investment
 
 The calculator applies weapon damage to bullets only, so weapon-scaled ability damage shows +0 above even where the tooltip says it scales.
 
-**Label: hybrid** (rotation share at mid between 40% and 60%; share 47%, 3 abilities with counted damage).
+**Label: hybrid** (base kit with no items, not what this hero deals in a match: rotation share at mid between 40% and 60%; share 47%, 3 abilities with counted damage).
 
 ## 4. Effects this hero applies
 
@@ -115,9 +115,11 @@ On enemies:
 - **pull** · Bashdown (slot 1): 0.75s (not extended by duration items), base, slam pulls down [text english.json#ability_punkgoat_ult_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Bashdown (slot 1): 35 (+1.1/SP) spirit damage, base [file ability-cards.json#hero_punkgoat.1.Info1]
 - **knockup** · Rising Ram (slot 2): base, charge impacts [text english.json#ability_punkgoat_goatflip_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
+- **spirit damage** · Rising Ram (slot 2): 40 (+1.9/SP) spirit damage, base [file ability-cards.json#hero_punkgoat.2.Info1]
 - **damage amp** · Blasted (slot 3): 10%, 7s (not extended by duration items), base, T2 17%, Wrecked on melee hit, bullets only [text english.json#ability_punkgoat_blasted_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -144,6 +146,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35% while toggled, Frenzy 40% below 50% HP, Scourge 20%
+- **spirit damage** · Chain Gang (ultimate): 45 (+0.9/SP) spirit DPS, duration: per second while it lasts, base [file ability-cards.json#hero_punkgoat.4.Damage]
+- **spirit damage** · Chain Gang (ultimate): 120 (+0.7/SP) spirit damage, base [file ability-cards.json#hero_punkgoat.4.Info1]
 
 On self and allies:
 - **max health** · Rising Ram (slot 2): self, 15%, 20s, T3 [file ability-cards.json#hero_punkgoat.2.Upgrades.2 +2]
