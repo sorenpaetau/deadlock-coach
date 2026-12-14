@@ -578,8 +578,8 @@ def ability_props(card):
                 ksp += num(s.get("Value")) or 0
             elif t == "power_increase":
                 kb += num(s.get("Value")) or 0
-            elif t:
-                mk.add(t)
+            elif t and (num(s.get("Value")) or 0) != 0:
+                mk.add(t)      # a marker with Scale.Value 0 is switched off [file: Card Trick cooldown, Lil Helpers range]
         out[k] = {"base": v, "k": ksp, "kb": kb, "markers": mk, "type": p.get("Type"),
                   "name": p.get("Name") or k, "status": p.get("StatusEffect")}
     for ik in sorted(x for x in card if x.startswith("Info")):
@@ -626,7 +626,9 @@ def ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, t_sr_factor, target
                 P[k]["base"] += num(d)
     imb = mods["imbue"].get(int(slot), {})
     charges = P.get("AbilityCharges", {}).get("base", 0) or 0
-    charged = charges >= 2
+    # a charge ability: its Charges line carries the max_charges marker [file] (Lightning Ball T0 has 1 charge and
+    # the marker; Extra Charge gives it a second), or it has 2+ charges
+    charged = charges >= 2 or "max_charges" in P.get("AbilityCharges", {}).get("markers", set())
     sp_eff = sp + (sum(mods["sp_charged"]) if charged else 0) + sum(imb.get("imbue_sp", []))
     cdr_l = list(mods["cdr"]) + list(imb.get("imbue_cdr", []))
     special = (list(mods["ult_cdr"]) if slot == "4" else []) + (list(mods["cdr_charged"]) if charged else [])
@@ -663,12 +665,14 @@ def ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, t_sr_factor, target
             v *= (1 + rad)
         return v0, v
 
-    out = {"slot": slot, "name": c.get("Name"), "tier": tier, "sp_eff": sp_eff, "cdr": cdr, "dur_bonus": dur,
+    fields = {k: val(k)[1] for k in P}
+    out = {"fields": fields, "slot": slot, "name": c.get("Name"), "tier": tier, "sp_eff": sp_eff, "cdr": cdr, "dur_bonus": dur,
            "range_bonus": rng, "radius_bonus": rad, "imbued": bool(imb)}
     cd = val("AbilityCooldown")[1] if "AbilityCooldown" in P and P["AbilityCooldown"]["base"] > 0 else None
     out["cooldown"] = cd
     out["cooldown_base"] = val("AbilityCooldown")[0] if cd else None
     out["charges"] = val("AbilityCharges")[1] if charged else (charges or None)
+    charged = charged and (out["charges"] or 0) >= 2
     out["charge_delay"] = val("AbilityCooldownBetweenCharge")[1] if charged and "AbilityCooldownBetweenCharge" in P \
         and P["AbilityCooldownBetweenCharge"]["base"] > 0 else None
     out["cast_range"] = val("AbilityCastRange") if "AbilityCastRange" in P and P["AbilityCastRange"]["base"] > 0 else None
@@ -1430,6 +1434,8 @@ def selfcheck(D, sheets_dir):
         print(f"upgrade rule: {' + '.join(owned)} == {alone} alone: {'OK' if same else 'MISMATCH'}")
         if not same:
             fails.append(f"upgrade rule: {' + '.join(owned)} differs from {alone} alone")
+    print()
+    fails += [f"structured cross-check: {d}" for d in structured_crosscheck(D)]
     try:
         fails += tooltip_checks(D)
     except Exception as e:  # noqa  (a missing card makes the tooltip arithmetic impossible)
@@ -1438,6 +1444,52 @@ def selfcheck(D, sheets_dir):
     for x in fails:
         print("  FAIL " + x)
     return not fails
+
+
+def structured_crosscheck(D, verbose=True):
+    """Every ability with a cooldown item, a duration item, a range item and a charge item, against
+    ontology/structured query.ability_numbers (read only). Returns the list of differences."""
+    try:
+        sys.path.insert(0, PROJECT)
+        from ontology.structured import query as Q
+    except Exception as e:  # noqa
+        print(f"  structured cross-check skipped: {type(e).__name__}: {e}")
+        return []
+    items = [D.find_item(n) for n in ("Superior Cooldown", "Superior Duration", "Greater Expansion", "Extra Charge")]
+    state = dict(cdr_pct=20, duration_pct=28, range_pct=30, radius_pct=30, bonus_charges=1)
+    # the state above = those four cards: CDR 20, duration 28, range and radius 30, +1 charge [file]
+    diffs, n_ab, n_f = [], 0, 0
+    for hk, h in sorted(D.heroes.items(), key=lambda x: x[1]["Name"]):
+        for tiers in ((0, 0, 0, 0), (3, 3, 3, 3)):
+            R = compute(D, hk, items, 0, tiers=tiers, no_invest=True)    # 0 boons: query has no boon scaling
+            for a in R["abilities"]:
+                slug = lambda x: re.sub(r"[^a-z0-9]+", "_", x.lower()).strip("_")
+                try:
+                    res = Q.ability_numbers(a["name"], spirit=a["sp_eff"], tier=a["tier"], **state)
+                except ValueError:      # a name two heroes share (Silver's forms): use the entity id
+                    try:
+                        res = Q.ability_numbers(f"ability:{slug(h['Name'])}_{slug(a['name'])}", spirit=a["sp_eff"],
+                                                tier=a["tier"], **state)
+                    except Exception as e:  # noqa
+                        diffs.append(f"{h['Name']} {a['name']}: query failed ({type(e).__name__}: {e})")
+                        continue
+                n_ab += 1
+                for p in res["properties"]:
+                    fk, qv = p.get("field"), p.get("value")
+                    if fk not in a["fields"] or not isinstance(qv, (int, float)):
+                        continue
+                    n_f += 1
+                    cv = a["fields"][fk]
+                    if abs(cv - qv) > max(1e-3, abs(qv) * 1e-4):
+                        diffs.append(f"{h['Name']} [{a['slot']}] {a['name']} T{a['tier']} {fk}: calc {cv:.4g} vs structured {qv:.4g}")
+    if verbose:
+        print(f"  structured cross-check (with Superior Cooldown, Superior Duration, Greater Expansion, Extra Charge; "
+              f"T0 and T3): {n_ab} ability states, {n_f} fields, {len(diffs)} differ")
+        for d in diffs[:40]:
+            print("    differs: " + d)
+        if len(diffs) > 40:
+            print(f"    ... {len(diffs) - 40} more")
+    return diffs
 
 
 def card_value(D, item, key):

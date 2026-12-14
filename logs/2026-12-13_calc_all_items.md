@@ -66,3 +66,19 @@ damage_and_stacking.md (stacking table), logs/2026-12-13_timers.md (head; the ti
 - Tesla proc rate first used burst fire rate (60 DPS on Haze); switched to sustained (with reloads).
 - Charge-up items ignore item CDR [wiki].
 - Wrote calc/MODEL_NOTES.md (header + --item-notes output) and rewrote calc/README.md (sandbox tests T1-T7).
+
+## 5. Follow-up: zero-valued markers (after commit 19612ce)
+- ability_props now ignores a Scale marker whose Value is 0 [file]. Checked with Superior Cooldown + Superior
+  Duration + Greater Expansion at 0 boons: Card Trick cooldown 0.6 unchanged, Lil Helpers cast range unchanged,
+  Naptime channel unchanged; Arctic Beam's AbilityDuration 5 -> 6.4 and Scrap Grenade's slow still extend (their
+  markers are 1; structured agrees).
+- New selfcheck: structured_crosscheck() compares every ability's card fields at T0 and T3 with Superior
+  Cooldown, Superior Duration, Greater Expansion and Extra Charge against ontology/structured
+  query.ability_numbers (cdr 20, duration 28, range/radius 30, +1 charge, spirit = the calc's SP for it).
+  First run (10 boons): 40 differences, mostly my boon scaling (query has no boons) -> run at 0 boons.
+  Then: 21 x AbilityCharges, calc 1 vs structured 2 on 1-charge abilities that carry the max_charges marker
+  (Lightning Ball T0 has Charges 1 with the marker and a 6 s charge delay). Calc required 2+ charges; changed to
+  "has the marker or 2+ charges". Silver's two forms share "Lycan Curse": query by entity id. Result: 360
+  ability states, 1,686 fields, 0 differ.
+- Tests: eval.test_gameplay_regressions OK (all), ontology.structured.test_interactions OK, coach dry run OK,
+  --selfcheck 0 failures.
