@@ -272,6 +272,9 @@ def t_calculator(inp):
             raise ToolError("'damage_mix' is an object of shares of damage taken, keys bullet / spirit / melee "
                             "(/ other), e.g. {\"bullet\": 54, \"spirit\": 40, \"melee\": 6}; any scale")
         argv += ["--damage-mix", ",".join(f"{k}={float(v):g}" for k, v in mix.items())]
+    pk = _pickups(inp, "pickups")
+    if pk:
+        argv += ["--pickups", ",".join(f"{k}={v:g}" for k, v in pk.items())]
     th = _str(inp, "target_hero")
     if th:
         argv += ["--target", th]
@@ -307,6 +310,19 @@ def t_calculator(inp):
     return f"calculator {' '.join(json.dumps(a) if ' ' in a else a for a in argv)}\n{text.strip()}"
 
 
+def _pickups(inp, key):
+    """{pickup key: number} from an object argument, checked against the calculator's accepted keys."""
+    v = inp.get(key)
+    if v is None:
+        return {}
+    ok = list(calc().PICKUP_CHANNELS) + ["move_speed", "clip_pct"]
+    if not isinstance(v, dict) or any(k not in ok or isinstance(x, bool) or not isinstance(x, (int, float))
+                                      for k, x in v.items()):
+        raise ToolError(f"'{key}' is an object of permanent pickup totals, keys {', '.join(ok)}, e.g. "
+                        "{\"health\": 40, \"spirit_power\": 5} (match facts list them under 'Permanent pickups')")
+    return {k: float(x) for k, x in v.items()}
+
+
 def _calc_error(msg):
     """The calculator's command-line messages, said in this tool's terms."""
     c = calc()
@@ -317,7 +333,8 @@ def _calc_error(msg):
         return msg.replace("Try --list-items.", "Give the shop name; the item list in the prompt has every name.")
     if "Try --assumptions" in msg:
         return msg.replace("Try --assumptions.", "Known: " + ", ".join(c.ASSUMPTIONS) + ".")
-    return msg.replace("--tiers", "'ability_tiers'").replace("--imbue", "'imbue'").replace("--damage-mix", "'damage_mix'")
+    return (msg.replace("--tiers", "'ability_tiers'").replace("--imbue", "'imbue'").replace("--damage-mix", "'damage_mix'")
+            .replace("pickups take", "'pickups' takes"))
 
 
 def _tight_compare(lines):
@@ -342,7 +359,7 @@ ABILITY_KEYS = (("spirit_power", "spirit", False), ("tier", "tier", False), ("du
                 ("target_bullet_resist_pct", "target_bullet_resist_pct", True))
 
 
-def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=()):
+def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=(), pickups=None):
     """The calculator's own numbers for a build: (R, D, hero key, souls, level). Items are collapsed (an upgrade
     consumes its component), conditional items averaged with the default fight assumptions."""
     c = calc()
@@ -370,7 +387,8 @@ def _holder_build(hero, items, souls=None, level=None, tiers=None, imbue=()):
         k, slot = find(lambda t: c.parse_imbue(D, hk, t), x, "imbue target")
         if slot is not None:
             im[k] = slot
-    R = c.compute(D, hk, keys, D.boons_from_souls(souls), tuple(tiers or (0, 0, 0, 0)), imbue=im)
+    R = c.compute(D, hk, keys, D.boons_from_souls(souls), tuple(tiers or (0, 0, 0, 0)), imbue=im,
+                  pickups=pickups or None)
     lvl = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
     return R, D, hk, keys, souls, lvl, im
 
@@ -404,15 +422,22 @@ def t_ability_numbers(inp):
         tiers = [0, 0, 0, 0]
         if slot and "tier" in kw:
             tiers[slot["q"]["slot"] - 1] = int(kw["tier"])
-        R, D, hk, keys, souls, lvl, im = _holder_build(hero, items, hsouls, hlevel, tiers, _list(inp, "holder_imbue"))
+        R, D, hk, keys, souls, lvl, im = _holder_build(hero, items, hsouls, hlevel, tiers, _list(inp, "holder_imbue"),
+                                                       _pickups(inp, "holder_pickups"))
         a = next((x for x in R["abilities"] if slot and str(x["slot"]) == str(slot["q"]["slot"])), None)
         sp = a["sp_eff"] if a else R["spirit_power"]
+        panel, fight = R["panel"]["spirit_power"], R["spirit_power"]
+        parts = f"stat panel {panel:.1f}"
+        if abs(fight - panel) > 0.05:
+            parts += f" + conditional items averaged {fight - panel:+.1f} [assumption]"
+        if abs(sp - fight) > 0.05:
+            parts += f" + imbued on this ability {sp - fight:+.1f} [file]"
         used = []
         if "spirit" in kw:
-            used.append(f"Spirit Power {kw['spirit']:g} as given (the build gives {sp:.1f})")
+            used.append(f"Spirit Power {kw['spirit']:g} as given (the build gives {sp:.1f} = {parts})")
         else:
             kw["spirit"] = round(sp, 2)
-            used.append(f"Spirit Power {sp:.1f}")
+            used.append(f"Spirit Power {sp:.1f} = {parts}")
         if a:
             if a["duration"] and "duration_pct" not in kw and a["duration"][0]:
                 d = (a["duration"][1] / a["duration"][0] - 1) * 100
@@ -432,7 +457,9 @@ def t_ability_numbers(inp):
         head = (f"holder build [file, through calc/deadlock_calc.py]: {D.heroes[hk]['Name']}, souls {souls:,} -> level "
                 f"{lvl}, items {', '.join(D.shop[k]['Name'] for k in keys) or 'none'}"
                 + (f", imbued on this ability: {', '.join(imb)}" if imb else "")
-                + f" -> used: {'; '.join(used)}. Conditional items averaged over a 10 s fight [assumption]."
+                + f" -> used: {'; '.join(used)}. Conditional items averaged over a 10 s fight [assumption]. The stat "
+                  f"panel is what a match record's tech_power measures (it never includes imbues, which apply to one "
+                  f"ability; for this ability use the total)."
                 + (f" NOT COUNTED on this ability: {', '.join(unimb)} (imbue item with no target given: "
                    f"'holder_imbue', e.g. '{unimb[0]}:{q._name(sid)}')" if unimb else "")
                 + ("" if "tier" in kw else " Tier not given: 0 assumed.")
@@ -669,7 +696,10 @@ TOOLS = [
           "holder_level": {"type": "integer", "description": "the holder's level instead of souls"},
           "holder_hero": {"type": "string", "description": "whose build it is, for an item (an ability names its hero)"},
           "holder_imbue": {"type": "array", "items": {"type": "string"},
-                           "description": "the holder's imbues, 'Item:slot' or 'Item:Ability name'"}},
+                           "description": "the holder's imbues, 'Item:slot' or 'Item:Ability name'"},
+          "holder_pickups": {"type": "object", "additionalProperties": {"type": "number"},
+                             "description": "the holder's permanent map pickups so far (match facts 'Permanent "
+                                            "pickups'), e.g. {\"spirit_power\": 5, \"health\": 40}"}},
           "required": ["name"], "additionalProperties": False}},
      t_ability_numbers),
     ({"name": "calculator",
@@ -691,6 +721,10 @@ TOOLS = [
               "items. Give this or 'level'.")},
           "level": {"type": "integer", "description": "hero level 1-36 instead of souls (level 1 = 0 boons)"},
           "items": {"type": "array", "items": {"type": "string"}, "description": "items owned now, by shop name"},
+          "pickups": {"type": "object", "additionalProperties": {"type": "number"},
+                      "description": "permanent map pickups taken so far (match facts 'Permanent pickups'), keys "
+                                     "health, spirit_power, weapon_pct, fire_rate_pct, cdr, range_pct, bullet_resist, "
+                                     "spirit_resist, e.g. {\"health\": 40, \"spirit_power\": 5}"},
           "candidates": {"type": "array", "items": {"type": "string"},
                          "description": "items to compare, each added alone to the current build"},
           "ability_tiers": {"type": "array", "items": {"type": "integer"},

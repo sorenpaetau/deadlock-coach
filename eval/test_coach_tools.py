@@ -269,12 +269,73 @@ class ToolTests(unittest.TestCase):
         self.assertLess(len(run("interaction", {"answer": "Unstoppable", "source": "Death Slam"})), 2000)
         self.assertIn("[text", run("interaction", {"answer": "Unstoppable", "source": "Death Slam", "detail": True}))
 
+    def test_pickups_and_imbued_spirit_breakdown(self):
+        """Round 3: pickups are an input; ability_numbers splits an imbued ability's Spirit Power into the stat
+        panel (what a match record's tech_power measures), the conditional average and the imbue."""
+        def run(name, inp):
+            r = CT.run_tool(name, inp)
+            self.assertFalse(r["is_error"], r["content"])
+            return r["content"]
+        sb = run("ability_numbers", {"name": "Sticky Bomb", "tier": 1, "holder_level": 21,
+                                     "holder_items": ["Trophy Collector", "Enchanter's Emblem", "Healbane",
+                                                      "Improved Spirit", "Enduring Speed", "Surge of Power",
+                                                      "Tankbuster", "Mystic Regeneration"],
+                                     "holder_imbue": ["Surge of Power:Sticky Bomb"], "holder_pickups": {"spirit_power": 2}})
+        self.assertIn("Spirit Power 136.5 = stat panel 101.0 + conditional items averaged +7.5 [assumption] + "
+                      "imbued on this ability +28.0 [file]", sb)
+        cal = run("calculator", {"hero": "Bebop", "level": 21, "items": ["Healbane"], "pickups": {"health": 40}})
+        self.assertIn("permanent pickups (input): health +40", cal)
+        self.assertIn("stat panel", cal)
+        bad = CT.run_tool("calculator", {"hero": "Bebop", "level": 21, "pickups": {"armor": 1}})
+        self.assertTrue(bad["is_error"])
+        self.assertIn("'pickups' is an object", bad["content"])
+
     def test_definitions_are_deterministic(self):
         self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))
         self.assertEqual([d["name"] for d in CT.definitions()], sorted(CT.FUNCS))
 
 
 MATCH = os.path.join(ROOT, "data", "matches", "153174882.json")
+RECORDS = [os.path.join(ROOT, "data", "matches", f"{m}.json") for m in ("153174882", "154070738", "152801168")]
+
+
+@unittest.skipUnless(all(os.path.exists(p) for p in RECORDS)
+                     and os.path.exists(os.path.join(ROOT, "data", "api_assets", "items.json")),
+                     "match records not local (data/ is gitignored)")
+class RecordCheckTests(unittest.TestCase):
+    """The calculator's stat panel against the three local match records (calc/record_check.py)."""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, os.path.join(ROOT, "calc"))
+        import record_check as RC
+        cls.RC = RC
+        cls.D = RC.C.Data(RC.C.DEFAULT_DATA)
+        cls.AS = RC.Assets()
+        cls.rows = [r for p in RECORDS for r in RC.rows_for(cls.D, cls.AS, p)]
+        cls.tab, cls.detail = RC.summarize(cls.D, cls.AS, cls.rows)
+
+    def test_agreement_does_not_regress(self):
+        self.assertEqual(len(self.rows), 324)
+        exact = {lab: c["exact"] + c["within rounding"] for lab, c in self.tab.items()}
+        self.assertGreaterEqual(exact["spirit power"], 255)
+        self.assertGreaterEqual(exact["weapon damage %"], 195)
+        self.assertGreaterEqual(exact["max health"], 260)
+        for lab, c in self.tab.items():
+            self.assertLessEqual(c["unexplained"], 20, lab)
+
+    def test_bebop_imbue_case(self):
+        """Bebop, match 153174882: tech_power never includes Surge of Power's +28; at 20:00 the Spirit investment
+        step of three items bought 19-25 s earlier is not yet in the measured 79."""
+        bebop = {(r["t"]): (lab, cause, why) for lab, r, cause, why, key in self.detail
+                 if r["hero"] == "Bebop" and r["match"] == "153174882" and key == "sp"}
+        for t in (1500, 1800, 2008):
+            self.assertIn(bebop[t][1], ("exact", "within rounding", "own-state item"), (t, bebop[t]))
+        self.assertEqual(bebop[1200][1], "own-state item")
+        self.assertIn("Enchanter's Emblem", bebop[1200][2])
+        self.assertIn("investment step -37 not yet applied", bebop[1200][2])
+
+
 
 
 @unittest.skipUnless(os.path.exists(MATCH), "match 153174882 record not local (data/ is gitignored)")

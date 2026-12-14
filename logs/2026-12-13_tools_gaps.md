@@ -199,3 +199,35 @@ Checks: unittest (4 modules, 65 tests): all pass except eval.test_match_facts.te
 the record side's wording mid-edit (not touched). Selfcheck failures 0, structured cross-check 0 differ, 145/145
 damage lines. Rebuild deterministic. Both dry runs exit 0. Effects page and hero sheets regenerated (7 sheets
 changed: distance conditions).
+
+## Round 3: calculator vs match records (measured tech_power, weapon_power, max_health)
+
+Actions and outcomes.
+- Read data_tools/match_facts.py (read only) for the record's inventory, tier, imbue and pickup rules; reused
+  them in a new script, `calc/record_check.py` (inputs per player-sample from the record, calculator run, cause
+  for every mismatch; `--all`, `--hero`, `--rows`, `--causes`, `--legacy`, `--no-pickups`, `--set NAME=VALUE`;
+  prints "nothing to check" and exits 0 without local records).
+- Field meanings from simple builds: Restorative Shot alone reads weapon_power 15 = 9 investment + 6 item;
+  Close Quarters alone 9 (its +20% within 15 m not counted); Battle Vest +22 present whenever the hero is above
+  65% HP. So: stat panel at the instant, floored; pickups included; imbues excluded; own-state conditionals in
+  when on, target/distance conditionals out. Haze's Extended Magazine bought 3:01 shows its 8% in the 3:00
+  sample but not its 800-soul investment step: investment steps can lag a purchase (up to ~50 s seen).
+- First comparison (fight averages, no pickups): exact 133 / 86 / 126 of 324 (SP / weapon / HP).
+- Added to the calculator: `pickups` input (compute kwarg, `--pickups`, tools `pickups` / `holder_pickups`),
+  `R["panel"]` (stat-panel view), report line "stat panel ...". Settled rules filtered out of R["rules"].
+- Tested settings with `--set`: INVESTMENT_INTERPOLATE step 260/199/251 vs 218/176/215; VITALITY_BASE with_boons
+  251 vs 45 (HP); SPIRIT_PERCENT_APPLIES_TO total 8 vs 0 of 13; COUNT_HIDDEN_STATS False 251 vs 211 (HP);
+  weapon_power = sum 144 vs product 79 of 250. Settings comments and calc/README.md updated; WEAPON_DAMAGE_STACKING
+  and INVESTMENT_INTERPOLATE removed from UNSETTLED; COUNT_HIDDEN_STATS narrowed to resist/CDR lines.
+- Classifier fixes found on the way: own-state SP bonuses scale with Spirit Power % (Graves +16.8 = 15 x 1.12);
+  shares printed to 2 decimals need 1% slack (Cultist Sacrifice 160/270).
+- Hero kits with stat keys found in ability-data.json (Paige Plot Armor, Vindicta Assassinate per kill, Drifter
+  Bloodscent per isolation kill, Pocket Flying Cloak, Rat King Royal Pestments, Rem Tag Along): a cause bucket.
+- Bebop 153174882 20:00: 79 = level 22 + pickups 2 + Healbane 7 + Improved Spirit 18 + Enchanter's Emblem 15 +
+  Spirit investment 15 (2,400-soul step; the 8,800 step's +37 not yet applied after three buys at 19:35-19:41
+  while dead). Surge of Power's +28 is absent from tech_power at every sample. ability_numbers now prints SP as
+  stat panel + conditional average + imbue.
+- After: exact 260 / 199 / 251; unexplained 12 / 12 / 14 (plus 9 / 1 / 10 at samples where the hero was dead).
+- Tests: eval/test_coach_tools.py RecordCheckTests (skip without records) and a pickups/imbue tool test.
+- Checks: unittest 4 modules 72 tests OK; selfcheck failures 0, structured cross-check 0 differ; both dry runs
+  exit 0. ontology/structured untouched (no rebuild or page regeneration needed).

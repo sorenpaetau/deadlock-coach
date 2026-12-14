@@ -35,9 +35,11 @@ HEADSHOT_MULTIPLIER = 1.65
 # (option --target-crit-reduction; Seven 55, Mo & Krill 20, Silver (Transformed) 20, Rem 10, Viscous 10).
 HERO_CRIT_BONUS_RULE = "scale_bonus"
 
-# Weapon Damage % from items and from the Weapon investment bonus. Test S1. Still open: the wiki formula
-# (Weapon Damage page) uses one "Bonus Weapon Damage" multiplier fed by items and investment, which implies
-# "additive", but it does not say so in words. [unknown, wiki implies additive]
+# Weapon Damage % from items and from the Weapon investment bonus. Settled "additive" [record + wiki]: the wiki
+# formula (Weapon Damage page) uses one "Bonus Weapon Damage" multiplier fed by items and investment, and the
+# match record's measured `weapon_power` is the plain sum of item % + investment % + pickups (calc/record_check.py:
+# of 250 samples holding both, 144 match the sum and 79 the product; the rest are conditional items on at that
+# moment). The record measures the stat, not a bullet; that the stat is what multiplies the bullet is the wiki's.
 #   "additive": bullet = base * (1 + sum(all %)/100)
 #   "multiplicative": bullet = base * (1 + items%/100) * (1 + investment%/100)
 WEAPON_DAMAGE_STACKING = "additive"
@@ -70,16 +72,23 @@ ASSUME_OWN_SHRED_ON_TARGET = True
 # (boon) health; flat bonus HP from items is added after and not scaled [wiki: Health, Items].
 #   "with_boons": base = hero MaxHealth + boons * per-boon health   [wiki]
 #   "level1":     base = hero MaxHealth only
+# Confirmed by match records [record]: 251 of 324 measured max_health samples exact with "with_boons", 45 with
+# base health only (calc/record_check.py --set VITALITY_BASE=base).
 VITALITY_BASE = "with_boons"
 # Colossus "+25% Base Health" (BonusBaseHealth) uses the same base as above. [inferred]
 
 # Spirit Power % (Boundless Spirit TechPowerPercent): multiplies the total Spirit Power. Test S6.
 #   "total": SP = (boon SP + item SP + investment SP) * (1 + pct/100)
 #   "items_only": only item and investment SP are multiplied
+# Confirmed by match records [record]: of 13 samples holding a Spirit Power % item, 8 match `tech_power` exactly
+# with "total" and 0 with "items" (the other 5 have an unrelated cause).
 SPIRIT_PERCENT_APPLIES_TO = "total"
 
 # Investment bonus: step function (bonus of the highest threshold reached) or linear between thresholds.
-INVESTMENT_INTERPOLATE = False        # [inferred] Test S5.
+# Settled: step [record]. Measured stats match 260 / 199 / 251 of 324 samples (SP / weapon / HP) as a step and
+# 218 / 176 / 215 interpolated (calc/record_check.py --set INVESTMENT_INTERPOLATE=True). The record also shows
+# the step from a fresh purchase arriving up to ~50 s after the item's own stats (see calc/README.md).
+INVESTMENT_INTERPOLATE = False
 # An upgraded item counts its own full cost toward its category (what you paid in total). [inferred]
 
 # Ability upgrade with a Scale delta (e.g. {"Value": 0, "Scale": {"Value": 0.4}}): added to the base
@@ -144,7 +153,9 @@ AURA_INCLUDES_SELF = True
 # Intensifying Magazine ramps linearly from 0 to max over ShootDurationForMax. [inferred]
 INTENSIFY_RAMP = "linear"
 # Lines that sit only in a card's hidden "Other" block (Improved Spirit +75 HP, Refresher +15/+14 resist,
-# Witchmail 7% CDR): not on the tooltip. False = not counted (listed as "hidden"). [unknown] Test T6.
+# Witchmail 7% CDR): not on the tooltip. False = not counted (listed as "hidden"). Test T6. For hidden health
+# lines settled [record]: max_health matches 251 of 324 samples not counting them, 211 counting them. Resist and
+# CDR lines are not measured by the record and stay open.
 COUNT_HIDDEN_STATS = False
 # Long Range / Sharpshooter "Weapon Fall-off Range %" lengthens both falloff start and end. [inferred]
 FALLOFF_RANGE_ITEMS = True
@@ -154,8 +165,6 @@ FALLOFF_RANGE_ITEMS = True
 # Settings that are still open (no file value, no wiki statement): numbers that pass through one of them get a
 # "*" and the name is printed. Settled [wiki] rules are not listed here.
 UNSETTLED = {
-    "WEAPON_DAMAGE_STACKING": "weapon damage % from items and investment add (S1)",
-    "INVESTMENT_INTERPOLATE": "investment bonus is a step function (S5c)",
     "UPGRADE_SCALE_DELTA": "an upgrade's spirit coefficient adds to the base one (S8)",
     "CLIP_ROUNDING": "fractional clip rounds (S10)",
     "BARRIER_REDUCED_BY_RESIST": "resists reduce damage to barriers (S12)",
@@ -167,7 +176,7 @@ UNSETTLED = {
     "OUT_DAMAGE_STACKING": "own damage bonuses / penalties add",
     "AURA_INCLUDES_SELF": "Heroic Aura's resist counts on you",
     "INTENSIFY_RAMP": "Intensifying Magazine ramps linearly",
-    "COUNT_HIDDEN_STATS": "hidden 'Other'-block lines not counted",
+    "COUNT_HIDDEN_STATS": "hidden 'Other'-block resist / CDR lines not counted (health lines settled by records)",
     "FALLOFF_RANGE_ITEMS": "falloff-range % moves start and end",
     "CHARGE_RECHARGE": "charges recharge one after another",
     "ITEM_CDR": "Transcendent's item CDR x (1 - C)",
@@ -807,8 +816,34 @@ def parse_imbue(D, hkey, text):
                      f"({names}; ultimates cannot be imbued by most items)")
 
 
+# pickup key (--pickups, the tools' pickups argument, calc/record_check.py) -> calculator channel. Move speed and ammo have no number here.
+PICKUP_CHANNELS = {"health": "health", "spirit_power": "sp", "weapon_pct": "weapon_pct", "fire_rate_pct": "fire_rate_pct",
+                   "cdr": "cdr", "range_pct": "range_pct", "bullet_resist": "bullet_resist", "spirit_resist": "spirit_resist"}
+
+
+def parse_pickups(text):
+    """'health=40,spirit_power=5' -> {key: value}; None for no text. Unknown keys are an error naming the accepted ones."""
+    if not text:
+        return None
+    out = {}
+    for part in str(text).replace(" ", "").split(","):
+        if not part:
+            continue
+        n, _, v = part.partition("=")
+        if n in ("move_speed", "clip_pct"):
+            continue      # recorded by match records, no number in the calculator
+        if n not in PICKUP_CHANNELS:
+            raise SystemExit(f"pickups take {', '.join(PICKUP_CHANNELS)} (got '{n}')")
+        try:
+            out[n] = out.get(n, 0.0) + float(v)
+        except ValueError:
+            raise SystemExit(f"pickup value for {n} is not a number: '{v}'")
+    return out
+
+
 def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=0.0, target_sr=0.0, barrier=0.0,
-            target_crit=0.0, A=None, imbue=None, target_hp=None, target_dr=0.0, no_invest=False, damage_mix=None):
+            target_crit=0.0, A=None, imbue=None, target_hp=None, target_dr=0.0, no_invest=False, damage_mix=None,
+            pickups=None):
     h = D.heroes[hkey]
     w = h.get("Weapon") or {}
     ls = h.get("LevelScaling") or {}
@@ -866,6 +901,12 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
                     put(IM.INNATE[kk], IM.num(p.get("Value")) or 0)
                 else:
                     hidden_listed.setdefault(it["Name"], []).append(f"{D.label(kk)} {p.get('Value')}")
+    # Permanent pickups (power_up_buffs in the match record: map power-ups): flat additions to their channel.
+    pickups = pickups or {}
+    R["pickups"] = dict(pickups)
+    for pk, ch in PICKUP_CHANNELS.items():
+        if pickups.get(pk):
+            put(ch, pickups[pk])
     R["spent"] = {SLOT_NAME[s]: v for s, v in spent.items()}
     inv = {SLOT_NAME[s]: (0 if no_invest else D.investment_bonus(s, v)) for s, v in spent.items()}
     R["investment"] = inv
@@ -1038,6 +1079,24 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     mr = stack_resists([v / 100 for v in lists["melee_resist"]])
     mr_total = 1 - (1 - br) * (1 - mr)
     R["max_health"] = hp
+    # Stat-panel view: what the game's own stat numbers show at a quiet moment (match record `tech_power`,
+    # `weapon_power`, `max_health`): no conditional item effects (every model effect on these channels is one: own
+    # HP, stacks, buffs, distance, target HP) and no imbues (per ability, not on the panel). Checked against 324
+    # player-samples of 3 match records by calc/record_check.py. Spirit-scaled innate lines use the fight SP.
+    cond = {}
+    for e in effects:
+        if isinstance(e["val"], (int, float)) and e["ch"] in ("sp", "sp_pct", "weapon_pct", "health",
+                                                                  "health_pct_base", "max_health_pct"):
+            cond[e["ch"]] = cond.get(e["ch"], 0.0) + e["val"]
+    p_other = sp_other - cond.get("sp", 0.0)
+    p_pct = pct - cond.get("sp_pct", 0.0) / 100
+    p_sp = (sp_boon + p_other) * (1 + p_pct) if SPIRIT_PERCENT_APPLIES_TO == "total" else sp_boon + p_other * (1 + p_pct)
+    p_hp = (base_hp + boon_hp + tot.get("health", 0.0) - cond.get("health", 0.0)
+            + sum(a.get("self_health", 0.0) for a in abl)
+            + vit_base * (inv["Vitality"] + tot.get("health_pct_base", 0.0) - cond.get("health_pct_base", 0.0)) / 100)
+    p_hp *= (1 + (tot.get("max_health_pct", 0.0) - cond.get("max_health_pct", 0.0)) / 100)
+    R["panel"] = {"spirit_power": p_sp, "weapon_pct": item_wpct - cond.get("weapon_pct", 0.0) + inv["Weapon"],
+                  "max_health": p_hp}
     R["debuff_resist"] = combine(lists["debuff_resist"], DEBUFF_RESIST_STACKING)   # heroes have no base debuff resist [file]
     if len(lists["debuff_resist"]) > 1:
         rules.add("DEBUFF_RESIST_STACKING")
@@ -1144,7 +1203,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         R["ehp_mix"] = mixed(R["ehp_bullet"], R["ehp_spirit"], R["ehp_melee"])
         R["ehp_mix_fight"] = mixed(R["ehp_bullet_fight"], R["ehp_spirit_fight"], R["ehp_melee_fight"])
     R["effects"] = effects
-    R["rules"] = rules
+    R["rules"] = {r for r in rules if r in UNSETTLED}     # settled rules (by wiki or match records) are not flagged
     R["listed"] = nv_listed
     # older key, kept for callers (live/state_read.py): item name -> what the calculator has no number for
     R["not_modelled"] = {D.shop[k]["Name"]: cv for k in item_keys if D.icards.get(k) for cv in [cannot_value(D, k)] if cv}
@@ -1205,6 +1264,12 @@ def print_report(D, R, item_keys, souls, tiers):
     sp_ = R["spent"]; iv = R["investment"]
     print(f"  souls spent  Weapon {sp_['Weapon']:,} (+{iv['Weapon']:g}% weapon dmg)  Vitality {sp_['Vitality']:,} "
           f"(+{iv['Vitality']:g}% base HP)  Spirit {sp_['Spirit']:,} (+{iv['Spirit']:g} SP)")
+    if R.get("pickups"):
+        print("  permanent pickups (input): " + ", ".join(f"{k} +{v:g}" for k, v in sorted(R["pickups"].items())))
+    pn = R["panel"]
+    print(f"  stat panel   spirit power {f(pn['spirit_power'])}   weapon damage +{f(pn['weapon_pct'], 0)}%   max health "
+          f"{f(pn['max_health'], 0)}   (the game's own numbers at a quiet moment, as match records measure them: no "
+          f"conditional item effects, no imbues; checked against 324 record samples, calc/record_check.py)")
     print("  (conditional item effects are averaged over a fight and included below; each one is listed under "
           "ITEM EFFECTS with its assumptions)" if R["effects"] else "")
     pel = f" x {R['pellets']} pellets" if R["pellets"] > 1 else ""
@@ -1885,6 +1950,8 @@ def main(argv=None):
                     "'Duration Extender:2' or 'Mystic Expansion:Radiant Daggers'")
     ap.add_argument("--damage-mix", default=None, help="damage you take, by type, e.g. bullet=54,spirit=40,melee=6 "
                     "(any scale): adds effective HP against that mix")
+    ap.add_argument("--pickups", default=None, help="permanent map pickups taken, e.g. health=40,spirit_power=5,"
+                    "weapon_pct=8 (keys: " + ", ".join(PICKUP_CHANNELS) + "; move_speed and clip_pct are not modelled)")
     ap.add_argument("--compact", action="store_true", help="with --compare: one row per candidate, no full report")
     ap.add_argument("--assume", nargs="*", default=[], help="override assumptions, name=value (see --assumptions)")
     ap.add_argument("--assumptions", action="store_true", help="list the assumption table and exit")
@@ -2002,8 +2069,9 @@ def main(argv=None):
     if a.target_debuff_resist is not None: t_dr = a.target_debuff_resist
     if a.target_hp is not None: t_hp = a.target_hp
     if a.target_crit is not None: t_cr = a.target_crit
+    pk = parse_pickups(a.pickups)
     kw = dict(dist=a.dist, target_br=t_br, target_sr=t_sr, barrier=a.barrier, target_crit=t_cr, A=A, imbue=imbue,
-              target_hp=t_hp, target_dr=t_dr, damage_mix=mix)
+              target_hp=t_hp, target_dr=t_dr, damage_mix=mix, pickups=pk)
     R = compute(D, hk, keys, boons, tiers, **kw)
     if a.compare and a.compact:
         level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)

@@ -81,6 +81,50 @@ assumption and is used for every "in a fight" number.
 - Upgrade rule: Headshot Booster + Headhunter, and Extra Spirit + Boundless Spirit, equal the upgrade alone.
 - `eval/test_gameplay_regressions.py` CalculatorTests (written by the red team): 9 of 9 pass.
 
+## Checked against match records (`record_check.py`, 2026-12-13)
+
+deadlock-api match records measure, at every stats sample, each hero's `tech_power`, `weapon_power` and
+`max_health`. `python -X utf8 -I calc/record_check.py --all` rebuilds the calculator's inputs from the record
+(level, items held, imbues, ability tiers, permanent pickups) and compares. It prints "nothing to check" when no
+record is local (`data/` is not in git). On the three local records (36 players, 324 samples):
+
+What the measured fields are (worked out from simple builds first, e.g. Restorative Shot alone = 15 = 9
+investment + 6 item): the hero's stat panel at that instant, floored to an integer. `weapon_power` is the weapon
+damage bonus in percent points (items + investment + pickups, added). Permanent pickups are included (of 160 samples
+after a spirit-power pickup, 106 match with pickups counted, 3 only without them; health 131 vs 3 of 175). Imbue bonuses are not included (per ability:
+Bebop with Surge of Power on Sticky Bomb matches the panel without the +28 at 25:00, 30:00 and 33:28). Item
+bonuses that depend on the hero's own state are included when on at that moment (Battle Vest and Hollow Point
+above 65% HP, Enchanter's Emblem, Cultist Sacrifice's buff, Berserker and Ballistic Enchantment stacks); bonuses
+that depend on a target or a distance are not (Opening Rounds, Close Quarters, Point Blank, Long Range,
+Sharpshooter). So the calculator now has `R["panel"]` (no conditional item effects, no imbues), printed as
+"stat panel" in the report, and a `pickups` input (`--pickups health=40,spirit_power=5`).
+
+| stat (324 samples) | exact before | exact now | own-state item on | investment lag | pickup timing | partial stacks | hero ability | dead at sample | unexplained |
+|---|---|---|---|---|---|---|---|---|---|
+| spirit power | 133 | 260 | 29 | 10 | 3 | 0 | 1 | 9 | 12 |
+| weapon damage % | 86 | 199 (+1 within 1) | 64 | 11 | 6 | 7 | 23 | 1 | 12 |
+| max health | 126 (+9) | 251 (+15 within 1) | 6 | 15 | 10 | 0 | 3 | 10 | 14 |
+
+"Before" = the fight-average numbers with no pickups (what the calculator had to compare); `--legacy
+--no-pickups` reproduces it. Causes: *investment lag* = the investment step of an item bought in the last 60 s is
+not yet in the measured value while the item's own stats are (Haze's Extended Magazine bought at 3:01 shows its 8%
+in the 3:00 sample, its 800-soul step does not); the record cannot say whether that is the game or the recording.
+*Hero ability* = a self buff or per-kill stack in the hero's kit that the calculator does not put on the panel
+(Paige's Plot Armor, Vindicta's Assassinate per kill, Drifter's Bloodscent per isolation kill, Pocket's Flying
+Cloak, Rat King's Royal Pestments, Rem's Tag Along). The unexplained rows are printed by the script.
+
+Rules the record settles (each by `--set NAME=VALUE`): investment is a step function (`INVESTMENT_INTERPOLATE`,
+exact 260/199/251 vs 218/176/215 interpolated); vitality investment applies to base health including level
+health (`VITALITY_BASE`, 251 vs 45); Spirit Power % multiplies the total (`SPIRIT_PERCENT_APPLIES_TO`, 8 vs 0 of
+13 samples); hidden health lines are not counted (`COUNT_HIDDEN_STATS`, 251 vs 211; resist and CDR lines not
+measured); `weapon_power` is the plain sum of item and investment weapon damage (144 vs 79 of 250 samples
+holding both), which with the wiki's single "Bonus Weapon Damage" multiplier settles `WEAPON_DAMAGE_STACKING` as
+additive. Not settled by the record: `UPGRADE_SCALE_DELTA` (no per-hit ability damage in these fields), and
+every rule about damage taken (resists, barriers).
+
+For an imbued ability, trust the calculator's per-ability Spirit Power (`ability_numbers` prints it as stat
+panel + conditional average + imbue), not the record's `tech_power`, which never contains the imbue.
+
 ## What is still not a number
 
 - Movement, stealth and vision, aim (bullet speed, zoom), regen out of combat, souls and economy, NPC-only
@@ -108,6 +152,8 @@ Earlier tests S1-S15 are in `formulas.md`, the timer tests in `timers.md`. New o
 - **T3 Express Shot (EXPRESS_SHOT).** Same, after the 8 s cooldown: one shot or two with the +165%?
 - **T4 Heroic Aura on self (AURA_INCLUDES_SELF).** Check your bullet resist stat with and without Heroic Aura.
 - **T5 Falloff range items (FALLOFF_RANGE_ITEMS).** Long Range 8%: damage at the old falloff start + 1 m.
-- **T6 Hidden stats (COUNT_HIDDEN_STATS).** Buy Improved Spirit: does max health rise by 75? Buy Refresher: do
-  the resists rise by 15 / 14? Witchmail: do cooldowns drop by 7%?
+- **T6 Hidden stats (COUNT_HIDDEN_STATS).** Health part answered by match records (Improved Spirit's hidden +75
+  HP is not counted). Still open: buy Refresher: do the resists rise by 15 / 14? Witchmail: do cooldowns drop by 7%?
+- S1 (weapon damage items + investment) and S5 (investment interpolation) are answered by match records, see
+  "Checked against match records" above.
 - **T7 Intensifying Magazine (INTENSIFY_RAMP).** Fire 1, 2, 3 s and read the bullet number: linear ramp?
