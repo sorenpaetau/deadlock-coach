@@ -56,7 +56,8 @@ def k1(v): return f"{v / 1000:.1f}k"
 
 def src_kind(cls):
     """Damage source class name -> bullet / melee / item / ability (by class-name prefix)."""
-    if cls.startswith("citadel_weapon_"): return "bullet"
+    if cls.startswith("citadel_weapon_") or "primary_weapon" in cls: return "bullet"   # e.g. Rem's bubblegun
+    if (BY_CLASS.get(cls) or {}).get("type") == "weapon": return "bullet"
     if "melee" in cls: return "melee"
     if cls.startswith("upgrade_"): return "item"
     return "ability"
@@ -68,6 +69,8 @@ def src_name(cls):
     if k == "bullet": return "gun crit" if cls.endswith("_crit") else "gun"
     if k == "melee": return "melee"
     i = BY_CLASS.get(cls)
+    if not i and cls.endswith("_crit") and BY_CLASS.get(cls[:-5]):
+        return src_name(cls[:-5]) + " crit"
     if not i and cls.endswith("_dot") and BY_CLASS.get(cls[:-4]):      # e.g. Shiv's knife bleed
         return f"{BY_CLASS[cls[:-4]]['name']} (damage over time)"
     nm = i["name"] if i and not i["name"].startswith(("citadel_", "upgrade_", "ability_")) else cls
@@ -209,8 +212,9 @@ PU_KEY = {"max health": "health", "spirit power": "spirit_power", "weapon power"
           "spirit resist": "spirit_resist", "move speed": "move_speed", "ammo": "clip_pct"}
 def pu_args(p, t):
     """Permanent pickups taken up to t as the calculator's `pickups` / ability_numbers' `holder_pickups` object."""
-    c = pickups(p, t)[0]
-    return {PU_KEY[k]: (int(v) if float(v).is_integer() else round(v, 3)) for k, v in sorted(c.items()) if k in PU_KEY and v}
+    c = pickups(p, t)[0]     # move speed and ammo are left out: the tools accept them and do nothing with them
+    return {PU_KEY[k]: (int(v) if float(v).is_integer() else round(v, 2)) for k, v in sorted(c.items())
+            if k in PU_KEY and v and k not in ("move speed", "ammo")}
 def pu_str(c, short=False):
     return ", ".join(f"{PU_SHORT.get(k, k) if short else k} +{v:g}" for k, v in sorted(c.items(), key=lambda x: x[0])) or "none"
 def sample_stats(p, t):
@@ -359,6 +363,46 @@ def where(x, y):
             f"lanes {bands[0][0]}-{bands[1][0]}" if len(bands) > 1 else "off the lanes")
     return f"{half} half {abs(y) / UNIT_M:.0f} m, {lane}"
 
+# ---------------------------------------------------------------- alignment check (summary up top, table if it fails)
+# For every death in the match: the victim's track at the death second (last alive sample) vs `death_pos`, and the
+# killer's track vs `killer_pos` (kill positions used as anchors are within 4 m by construction).
+ALIGN_ROWS, ALIGN_FAIL = [], []
+_worst_all, _koff, _kn, _kworst = 0, 0, 0, 0
+for _p in PLAYERS:
+    _s = _p["player_slot"]
+    if _s not in ALIGN:
+        continue
+    _an, _nd, _nk, _kt = ALIGN[_s]
+    _worst = 0
+    for _d in _p.get("death_details") or []:
+        _q = last_pos(_s, _d["game_time_s"]); _dp = _d.get("death_pos")
+        if _q and _dp and aligned(_s, _d["game_time_s"]):
+            _worst = max(_worst, dist_m(_q, (_dp["x"], _dp["y"])))
+    _bad = []
+    for _v in PLAYERS:
+        for _d in _v.get("death_details") or []:
+            if _d.get("killer_player_slot") == _s and _d.get("killer_pos"):
+                _q = last_pos(_s, _d["game_time_s"]); _kp = _d["killer_pos"]
+                _e = dist_m(_q, (_kp["x"], _kp["y"])) if _q else None
+                _kn += 1
+                if _e is None or _e > 4:
+                    _bad.append(f"{mmss(_d['game_time_s'])} " + (f"{_e:.0f} m" if _e is not None else "no sample"))
+                    _koff += 1; _kworst = max(_kworst, _e or 0)
+    _una = sum(1 for t in range(DUR) if not aligned(_s, t))
+    _apx = sum(1 for t in range(DUR) if aligned(_s, t) and approx(_s, t))
+    _worst_all = max(_worst_all, _worst)
+    row = (f"| {HN[_s]} | {len(PATHS[_s])} | {_an[-1][1]:+d} | {_nd} of {len(_p.get('death_details') or [])} | "
+           f"{_nk} of {_kt} | {_worst:.0f} m | {', '.join(_bad) or 'none'} | {_apx} | {_una} |")
+    ALIGN_ROWS.append(row)
+    if _una or _worst > 25:
+        ALIGN_FAIL.append(row)
+ALIGN_NOTE = (f"Check over every death in the match: worst gap between a victim's aligned track and its `death_pos` "
+              f"{_worst_all:.0f} m; killer tracks off `killer_pos` by more than 4 m at {_koff} of {_kn} kills (worst "
+              f"{_kworst:.0f} m); " + (f"tracks with unaligned stretches or a death gap over 25 m: "
+                                       f"{len(ALIGN_FAIL)} (table at the end)." if ALIGN_FAIL else
+                                       "every track aligned for the whole match.")) if ALIGN else \
+    "No position tracks in this record."
+
 out = []
 w = out.append
 
@@ -366,15 +410,70 @@ w = out.append
 ALL_DEATHS = sorted((d["game_time_s"], p["player_slot"], d) for p in PLAYERS for d in p.get("death_details") or [])
 def dead_s(p): return sum(d.get("death_duration_s") or 0 for d in p.get("death_details") or [])
 
+# ---------------------------------------------------------------- objectives (also used by deaths)
+# team_objective_id -> kind and lane. Lane numbers of objectives (1, 3, 4 seen) were matched to players'
+# assigned_lane (1, 4, 6) by hero positions (match_paths) at each Guardian / Walker destruction in 3 matches:
+# objective lane 1 = assigned lane 1 (west, x < 0), 3 = 4 (middle), 4 = 6 (east); the same for both teams.
+OBJ_LANE = {1: 1, 2: None, 3: 4, 4: 6}
+def obj_name(oid):
+    if oid in (0, 9): return "Patron" + (" (phase 2)" if oid == 0 else " (phase 1)")
+    if oid in (10, 11): return f"Shrine {oid - 9}"
+    for base, kind in ((1, "Guardian"), (5, "Walker"), (12, "Base Guardian")):
+        if base <= oid < base + 4:
+            ln = OBJ_LANE.get(oid - base + 1)
+            return f"{kind} lane {ln}" if ln else f"{kind} (record lane {oid - base + 1}, unmapped)"
+    return f"objective {oid}"
+OBJ_EV = []
+for o in M.get("objectives") or []:
+    if o.get("destroyed_time_s"):
+        OBJ_EV.append((o["destroyed_time_s"], ("own " if o["team"] == FT else "enemy ") + obj_name(o["team_objective_id"])))
+for mb in M.get("mid_boss") or []:
+    who = lambda t: "own team" if t == FT else "enemy team"
+    OBJ_EV.append((mb["destroyed_time_s"], f"Mid Boss killed by {who(mb.get('team_killed'))}, Rejuvenator claimed by "
+                   f"{who(mb.get('team_claimed'))}"))
+OBJ_EV.sort()
+
 # ---------------------------------------------------------------- header, result, roster
 tk = Counter(); tnw = Counter()
 for p in PLAYERS:
     tk[p["team"]] += p.get("kills", 0); tnw[p["team"]] += p.get("net_worth", 0)
 won = M.get("winning_team") == FT
-w(f"# Match {M['match_id']}: facts for {FN}\n")
+w(f"# Match {M['match_id']}, hero {FN}: match facts\n")
 w(f"Source: deadlock-api `/v1/matches/{M['match_id']}/metadata` (raw response: `{os.path.basename(A.match)}`). "
-  "Generated by `data_tools/match_facts.py`. Numbers only; no advice. Players are named by hero. `est.` marks an "
-  "estimate; how each is made is stated where it first appears.\n")
+  "Generated by `data_tools/match_facts.py`. Numbers only; no advice. Players are named by hero.\n")
+w("## How these numbers are made (stated once; sections refer back here)\n")
+w("- **Samples.** Net worth, level, souls by source and the measured stats come from `stats[]`, sampled every 3 min "
+  "to 15:00, then every 5 min. Between samples net worth is interpolated linearly, but souls arrive in lumps (kills, "
+  "objectives) and leave on deaths, so an in-between value can be off by up to the souls earned in that interval. "
+  "`~` before a net worth = before the first sample (interpolated from 600 at 0:00).")
+w("- **Unspent souls (est.)** = net worth - full shop cost of the items held (an upgrade at its full price, its "
+  "consumed components not at all). At a sample this rests only on net worth counting held items at full cost (held "
+  "at all 324 player-samples of 3 matches: never negative). Between samples it carries the interpolation error above: "
+  "at 74 of 572 buys in 3 matches the estimate just before the buy was below the price paid (median by 179, worst "
+  "1,629). Ranges, where given, use the samples either side. Whether `net_worth` includes souls not yet secured is "
+  "not documented and the record cannot settle it, so every unspent value may include unsecured souls.")
+w("- **Positions** (`match_paths`, one sample per second, health in % of max). Each track is mapped to match time "
+  "through anchors (the hero's own deaths, the match end, and kill positions within 4 m); between anchors whose "
+  "offsets differ by 4-10 s a distance is approximate (`~`, leave-one-out error up to 8 s), by more than 10 s the "
+  "track counts as unaligned and no distance is printed. Distances are horizontal metres. A hero can move about "
+  "20 m in one second (22 m seen, on a zipline), so a distance taken one second off can be off by that much; "
+  "distances under about 20 m between moving heroes are not exact. " + ALIGN_NOTE)
+w("- **Damage matrix** (`damage_matrix`): cumulative per interval (the `to m:ss` columns). `stat_type` 0 = damage "
+  "after resists. **Type** = the record's group sources: bullet (`Bullet`; bullet-delivered ability damage such as "
+  "Haze's Fixation stacks is here), spirit (`Ability`: abilities and item procs alike), melee, other (`Misc`, "
+  "`UnknownAbility`). **Source** = specific class names: gun (the hero's weapon, all fire modes), abilities, items "
+  "(`(item)`), melee. **prevented** = `stat_type` 7 (`mitigated`; its dealer is the defender): damage the player's "
+  "defences stopped, by kind (bullet / spirit / melee resist, barrier, immunity); **aimed** = taken + prevented. "
+  "Non-hero units (troopers, objectives, neutrals) are dealer slot 0: shown separately.")
+w(f"- **Measured stats** (`tech_power` = spirit power, `weapon_power` = weapon damage %, `max_health`) are the hero's "
+  "stat panel at the nearest sample, rounded down: they include permanent pickups and item bonuses that depend on "
+  "the hero's own state and are on at that moment; they exclude imbue bonuses (those apply to one ability) and "
+  "bonuses conditional on a target or distance, and can lag a purchase's investment step by up to about a minute "
+  "(calc/record_check.py). For an imbued ability use the per-ability Spirit Power `ability_numbers` gives.")
+w("- **Tool arguments.** `souls` = net worth - 600 starting souls (with it the calculator's boon count equals the "
+  "record's `level` - 1 at 311 of 324 player-samples in 3 matches). Ability tiers 0-3 in the hero's ability order "
+  "1-4 (locked = 0). Imbues as 'Item:ability number'. `pickups` = permanent map pickups taken so far, in the "
+  "calculator's keys.\n")
 w("## Result\n")
 w(f"- Duration {mmss(DUR)}. {FN}'s team (team {FT}) **{'won' if won else 'lost'}**.")
 for t in sorted(tk):
@@ -403,6 +502,11 @@ for p in PLAYERS:
       f"{p.get('kills')}/{p.get('deaths')}/{p.get('assists')} | {mmss(dead_s(p))} | {last_stat(p, 'player_damage'):,} | "
       f"{last_stat(p, 'player_damage_taken'):,} | {last_stat(p, 'player_healing'):,} | {p.get('last_hits')} | "
       f"{p.get('denies')} | {p.get('level')} |")
+if any(p.get("pings") for p in PLAYERS):
+    fp = sorted(x["game_time_s"] for x in F.get("pings") or [])
+    w("\nMap pings (`pings`; counts only, the `ping_type` codes are undocumented): " + ", ".join(
+        f"{HN[p['player_slot']]} {len(p.get('pings') or [])}" for p in PLAYERS)
+      + (f". {FN}'s at " + ", ".join(mmss(x) for x in fp[:12]) + ("..." if len(fp) > 12 else "") if fp else "") + ".")
 w("")
 
 # ---------------------------------------------------------------- kills by killer and victim
@@ -469,6 +573,110 @@ for t in times:
       + " | ".join(f"{stat_at(e, 'net_worth', t):,.0f}" for e in ENEMIES) + " |")
 w("")
 
+# ---------------------------------------------------------------- team-wide fight timeline
+FIGHT_GAP_S, FIGHT_GAP_M, AFTER_S = 20, 60, 60
+def dpos(d):
+    q = d.get("death_pos") or {}
+    return (q["x"], q["y"]) if "x" in q else None
+fights = []
+for t, s_, d in ALL_DEATHS:
+    q = dpos(d); f_ = fights[-1] if fights else None
+    if f_ and t - f_[-1][0] <= FIGHT_GAP_S and (q is None or any(
+            dpos(x) is None or dist_m(q, dpos(x)) <= FIGHT_GAP_M for _, _, x in f_)):
+        f_.append((t, s_, d))
+    else:
+        fights.append([(t, s_, d)])
+w("## Fights: every hero death in the match, grouped\n")
+w(f"Rule: deaths (all players' `death_details`) are one fight when each is at most {FIGHT_GAP_S} s after the "
+  f"previous one in the group and its `death_pos` is within {FIGHT_GAP_M} m of a death already in it; a group of one "
+  "is a lone death. Per fight: clock span; where (centre of the death points); deaths per team with the killer the "
+  "record names (one killer, no assists); **near** = heroes alive within "
+  f"{FIGHT_GAP_M} m of that centre one second before the first death (aligned tracks; `~` approximate), nearest "
+  f"first; objectives that fell from the first death to {AFTER_S} s after the last. `[same spot]` = two or more "
+  "deaths of one team within 1 s and 5 m of each other. `own` = "
+  f"{FN}'s team.\n")
+def near_list(cx, t, team_own):
+    al = []
+    for p2 in PLAYERS:
+        if (p2["team"] == FT) != team_own:
+            continue
+        s2 = p2["player_slot"]
+        q = pos_at(s2, t) if aligned(s2, t) else None
+        if not q:
+            continue
+        dm = dist_m(q, cx)
+        if dm <= FIGHT_GAP_M:
+            al.append((dm, HN[s2] + (" (focus)" if s2 == FS else ""), "~" if approx(s2, t) else ""))
+    al.sort()
+    return ", ".join(f"{h} {a}{v:.0f} m" for v, h, a in al[:4]) + (f" +{len(al) - 4}" if len(al) > 4 else "") or "none"
+tally = defaultdict(Counter)
+DEATH_FIGHT = {}
+for n, f_ in enumerate(fights, 1):
+    t0, t1 = f_[0][0], f_[-1][0]
+    if len(f_) > 1:
+        for t2, s2, _ in f_:
+            DEATH_FIGHT[t2, s2] = (f"{mmss(t0)}-{mmss(t1)}" if t1 > t0 else mmss(t0)) + \
+                f" ({sum(1 for _, x, _ in f_ if SLOT[x]['team'] == FT)} own / {sum(1 for _, x, _ in f_ if SLOT[x]['team'] != FT)} enemy dead)"
+    pts = [dpos(d) for _, _, d in f_ if dpos(d)]
+    cx = (sum(x for x, _ in pts) / len(pts), sum(y for _, y in pts) / len(pts)) if pts else None
+    def dl_(own):
+        return ", ".join(f"{HN[s2]}{' (focus)' if s2 == FS else ''} {mmss(t2)}"
+                         + (f" by {HN[d2['killer_player_slot']]}" if d2.get("killer_player_slot") in SLOT else " (no hero killer)")
+                         for t2, s2, d2 in f_ if (SLOT[s2]["team"] == FT) == own) or "none"
+    no = sum(1 for _, s2, _ in f_ if SLOT[s2]["team"] == FT); ne = len(f_) - no
+    flags = []
+    for own in (True, False):
+        g = [(t2, dpos(d2), d2) for t2, s2, d2 in f_ if (SLOT[s2]["team"] == FT) == own and dpos(d2)]
+        best = []
+        for t2, q2, d2 in g:
+            grp_ = [(t3, q3, d3) for t3, q3, d3 in g if abs(t3 - t2) <= 1 and dist_m(q2, q3) <= 5]
+            if len(grp_) > len(best):
+                best = grp_
+        if len(best) >= 2:
+            ks = Counter(HN.get(d3.get("killer_player_slot"), "non-hero") for _, _, d3 in best)
+            sp = max(dist_m(a[1], b[1]) for a in best for b in best)
+            flags.append(f"[same spot] {len(best)} {'own' if own else 'enemy'} deaths at {mmss(best[0][0])}, within "
+                         f"{max(a[0] for a in best) - min(a[0] for a in best)} s and {sp:.0f} m, killer "
+                         + ", ".join(f"{k} x{v}" if v > 1 else k for k, v in ks.items()))
+    ob = [f"{mmss(te)} {s}" for te, s in OBJ_EV if t0 <= te <= t1 + AFTER_S]
+    if len(f_) == 1:
+        t2, s2, d2 = f_[0]
+        head = (f"- **{mmss(t0)}** lone death, {'own' if SLOT[s2]['team'] == FT else 'enemy'} {HN[s2]}"
+                f"{' (focus)' if s2 == FS else ''}" + (f" by {HN[d2['killer_player_slot']]}" if d2.get("killer_player_slot")
+                                                     in SLOT else " (no hero killer)") + (f", {where(*cx)}." if cx else "."))
+    else:
+        head = (f"- **{mmss(t0)}" + (f"-{mmss(t1)}" if t1 > t0 else "") + f"** fight, {no} own / {ne} enemy dead"
+                + (f", {where(*cx)}" if cx else "") + f": own {dl_(True)}; enemy {dl_(False)}.")
+    if cx and PATHS:
+        head += f" Near: own {near_list(cx, t0 - 1, True)}; enemy {near_list(cx, t0 - 1, False)}."
+    if ob:
+        head += " Objectives after: " + "; ".join(ob) + "."
+    if flags:
+        head += " " + "; ".join(flags) + "."
+    w(head)
+    ph = min(t0 // 300, (DUR - 1) // 300)
+    tally[ph]["own deaths"] += no; tally[ph]["enemy deaths"] += ne
+    tally[ph]["fights"] += len(f_) > 1
+for te, s in OBJ_EV:
+    ph = min(te // 300, (DUR - 1) // 300)
+    if "Mid Boss" in s:
+        tally[ph]["mid boss own" if "killed by own" in s else "mid boss enemy"] += 1
+    elif s.startswith("own "):
+        tally[ph]["own objectives lost"] += 1
+    else:
+        tally[ph]["enemy objectives lost"] += 1
+w("\nPer 5 minutes (deaths counted at the fight's first death; Guardians, Walkers, Shrines, Patron phases count as "
+  "objectives; Mid Boss by the team that killed it):\n")
+w("| time | own deaths | enemy deaths | fights (2+ deaths) | own objectives lost | enemy objectives lost | Mid Boss |")
+w("|---|---|---|---|---|---|---|")
+for ph in range(0, (DUR - 1) // 300 + 1):
+    c = tally[ph]
+    mb = ", ".join(x for x in (f"own {c['mid boss own']}" if c["mid boss own"] else "",
+                               f"enemy {c['mid boss enemy']}" if c["mid boss enemy"] else "") if x) or "-"
+    w(f"| {mmss(ph * 300)}-{mmss(min(ph * 300 + 300, DUR))} | {c['own deaths']} | "
+      f"{c['enemy deaths']} | {c['fights']} | {c['own objectives lost']} | {c['enemy objectives lost']} | {mb} |")
+w("")
+
 # ---------------------------------------------------------------- focus: purchases + build
 w(f"## {FN}: purchases\n")
 build = None
@@ -509,7 +717,7 @@ elif not raw.get("hero_build_ids"):
       "for every player while this endpoint had none. `in build` is blank.\n")
 else:
     w("The record has no starting build id for this player. `in build` is blank.\n")
-w("`unspent before` = est. unspent souls just before the buy (method in the next section). `imbued on` = "
+w("`unspent before` = est. unspent souls just before the buy. `imbued on` = "
   "`imbued_ability_id`; the calculator's ability number is in brackets.\n")
 w("| time | item | slot | tier | cost | imbued on | unspent before (est.) | sold or upgraded | in build |")
 w("|---|---|---|---|---|---|---|---|---|")
@@ -536,18 +744,9 @@ w("")
 
 # ---------------------------------------------------------------- unspent souls
 w(f"## {FN}: unspent souls (est.)\n")
-w("Method: unspent = net worth - full shop cost of the items held (an upgrade counts at its full price and its "
-  "consumed components not at all). At a stats sample net worth is the record's, so the value there rests only on "
-  "net worth counting held items at full cost; that held at every one of 324 player-samples in 3 matches checked "
-  "(the result was never negative). Between samples (every 3 min to 15:00, then every 5 min) net worth is "
-  "interpolated linearly, but souls come in lumps (kills, objectives) and go on deaths, so an in-between value can "
-  "be off by up to the souls earned in that interval; the range given uses the samples either side. A measure of "
-  "that error: at 74 of 572 buys in 3 matches the estimate just before the buy was below the price paid (median "
-  "by 179, worst by 1,629), which cannot be true of real souls. Upgrades: "
-  "just before an upgrade is bought its component is still held, so the estimate before the buy counts it (the buy "
-  "costs the difference).\n")
-w("**Unsecured souls:** whether `net_worth` includes souls not yet secured is not documented and the record cannot "
-  "settle it, so every unspent value here may include unsecured souls. One cross-check: the record's own "
+w("Method and error: 'How these numbers are made'. Just before an upgrade is bought its component is still "
+  "held, so the estimate before the buy counts it (the buy costs the difference).\n")
+w("**Unsecured souls**, one cross-check: the record's own "
   "undocumented custom stat 'Unspent Gold Minutes' (name only; read here as unspent souls x minutes)"
   + (lambda v: f" is {v:,} for {FN}; the same integral of this estimate over the match is "
      f"{sum(unspent(F, t)[0] for t in range(0, DUR, 10)) * 10 / 60:,.0f} (ratio "
@@ -607,55 +806,36 @@ def window_of(t):
     wi = next((i for i, st in enumerate(ST) if st >= t), len(ST) - 1)
     return wi, (ST[wi - 1] if wi > 0 else 0), ST[wi]
 
-# ---------------------------------------------------------------- objectives (also used by deaths)
-# team_objective_id -> kind and lane. Lane numbers of objectives (1, 3, 4 seen) were matched to players'
-# assigned_lane (1, 4, 6) by hero positions (match_paths) at each Guardian / Walker destruction in 3 matches:
-# objective lane 1 = assigned lane 1 (west, x < 0), 3 = 4 (middle), 4 = 6 (east); the same for both teams.
-OBJ_LANE = {1: 1, 2: None, 3: 4, 4: 6}
-def obj_name(oid):
-    if oid in (0, 9): return "Patron" + (" (phase 2)" if oid == 0 else " (phase 1)")
-    if oid in (10, 11): return f"Shrine {oid - 9}"
-    for base, kind in ((1, "Guardian"), (5, "Walker"), (12, "Base Guardian")):
-        if base <= oid < base + 4:
-            ln = OBJ_LANE.get(oid - base + 1)
-            return f"{kind} lane {ln}" if ln else f"{kind} (record lane {oid - base + 1}, unmapped)"
-    return f"objective {oid}"
-OBJ_EV = []
-for o in M.get("objectives") or []:
-    if o.get("destroyed_time_s"):
-        OBJ_EV.append((o["destroyed_time_s"], ("own " if o["team"] == FT else "enemy ") + obj_name(o["team_objective_id"])))
-for mb in M.get("mid_boss") or []:
-    who = lambda t: "own team" if t == FT else "enemy team"
-    OBJ_EV.append((mb["destroyed_time_s"], f"Mid Boss killed by {who(mb.get('team_killed'))}, Rejuvenator claimed by "
-                   f"{who(mb.get('team_claimed'))}"))
-OBJ_EV.sort()
-
 # ---------------------------------------------------------------- deaths in context
 deaths = F.get("death_details") or []
 w(f"## {FN}: deaths in context\n")
 w("Per death, from `death_details` (one `killer_player_slot`, no assisters; `time_to_kill_s`; `death_duration_s` = "
-  "time dead; positions) and:\n"
-  "- net worth interpolated between stats samples (before the first sample, from 600 at 0:00; marked `~`);\n"
-  "- deaths of every hero (all players' `death_details`, with killer) in the 90 s before and the 20 s after, and "
-  "who was dead at that second with the time they came back; the record cannot say who started a fight;\n"
-  "- positions: death point = `death_pos`; others from `match_paths` (each track aligned to match time, see "
-  "'Position tracks' at the end; a hero whose track is not aligned at that second is named, not placed); own/enemy "
-  "half by which side of the map centre line, metres from it, nearest lane band; horizontal distances in metres, no "
-  "range cut-off;\n"
-  "- lead-up table: at 60, 30, 15 and 5 s before and at the death: where, health (path `health`, % of max), the two "
-  "nearest living allies and three nearest living enemies at any distance; `~` = a track interpolated over a drift "
-  "(error up to ~8 s); 'moved' = path length over the 60 s (alive samples);\n"
-  "- unspent souls: method under 'unspent souls'; whether `net_worth` includes unsecured souls is not settled by the "
-  "record, so these may include souls not yet banked;\n"
-  "- souls lost = rise of `gold_death_loss` over the stats interval holding the death (split unknown when the "
-  "interval holds more than one death of the player);\n"
-  "- lethal damage = damage matrix `stat_type` 4 by enemy over the matrix interval holding the death; it reaches "
-  "back about 40 s before each death (API notes) and sums every death of the player in that interval.\n")
+  "time dead; `death_pos`, `killer_pos`) and:\n"
+  "- who was dead at that second and when they came back (the deaths around it, grouped into fights, are under "
+  "'Fights'; the record cannot say who started a fight);\n"
+  "- lead-up table at 60, 30, 15 and 5 s before and at the death: where (own/enemy half and metres from the centre "
+  "line, nearest lane band), health (% of max), the two nearest living allies and three nearest living enemies at "
+  "any distance; 'moved' = path length over the 60 s;\n"
+  "- souls lost = rise of `gold_death_loss` over the stats interval holding the death (not split when the interval "
+  "holds several of the player's deaths);\n"
+  "- damage in the matrix interval holding the death (`stat_type` 0, by enemy hero and from non-hero units) and "
+  "lethal damage (`stat_type` 4: the damage of about the 40 s before each death, per the API notes). Both are "
+  "interval totals: when an interval holds two or more of the player's deaths the line names them and the numbers "
+  "are their sum, not per death. The per-second health trace is per death.\n")
 lethal = defaultdict(lambda: [0] * len(ST))
 for dl, tg, name, ser in dm_series(4, target=FS):
     if name in GROUPS or dl not in SLOT or SLOT[dl]["team"] == FT:
         continue
     lethal[dl] = [a + b for a, b in zip(lethal[dl], ser)]
+NONHERO = 0   # dealer slot of troopers, objectives, neutrals in the damage matrix
+nh_leth = [0] * len(ST)
+for dl, tg, name, ser in dm_series(4, target=FS):
+    if dl not in SLOT and name not in GROUPS:
+        nh_leth = [a + b for a, b in zip(nh_leth, ser)]
+taken_iv = defaultdict(lambda: [0] * len(ST))      # dealer slot (0 = non-hero) -> cumulative damage to the focus
+for dl, tg, name, ser in dm_series(0, target=FS):
+    if name in GROUPS and (dl not in SLOT or SLOT[dl]["team"] != FT):
+        taken_iv[dl if dl in SLOT else NONHERO] = [a + b for a, b in zip(taken_iv[dl if dl in SLOT else NONHERO], ser)]
 stimes = [0] + times
 leth_seen = {}
 for n, d in enumerate(deaths, 1):
@@ -689,11 +869,9 @@ for n, d in enumerate(deaths, 1):
     w("- Dead at this moment: " + "; ".join(
         f"{lab} " + (", ".join(f"{HN[s2]} (back {mmss(b)})" for s2, b in dead_now if (SLOT[s2]["team"] == FT) == own)
                      or "none") for lab, own in (("own", True), ("enemy", False))) + ".")
-    def dlist(lo, hi, own):
-        return ", ".join(f"{HN[s2]} {mmss(t2)}" + (f" (by {HN[d2['killer_player_slot']]})" if d2.get("killer_player_slot") in SLOT else "")
-                         for t2, s2, d2 in ALL_DEATHS if lo <= t2 - t <= hi and s2 != FS and (SLOT[s2]["team"] == FT) == own) or "none"
-    w(f"- Hero deaths in the 90 s before: own {dlist(-90, -1, True)}; enemy {dlist(-90, -1, False)}. "
-      f"Same second or the 20 s after: own {dlist(0, 20, True)}; enemy {dlist(0, 20, False)}.")
+    fx = DEATH_FIGHT.get((t, FS))
+    if fx:
+        w(f"- Part of the fight at {fx} (see 'Fights').")
     ob = [f"{mmss(te)} {s}" for te, s in OBJ_EV if t - 90 <= te < t]
     fell = [f"{mmss(te)} {s}" for te, s in OBJ_EV if t <= te <= t + dur]
     w(f"- Objectives: in the 90 s before {'; '.join(ob) or 'none'}; while dead ({mmss(t)}-{mmss(t + dur)}) "
@@ -740,13 +918,19 @@ for n, d in enumerate(deaths, 1):
             w("")
     if ST:
         wi, lo_, hi_ = window_of(t)
+        same = [k for k, x in enumerate(deaths, 1) if window_of(x["game_time_s"])[0] == wi]
+        iv = f"matrix interval {mmss(lo_)}-{mmss(hi_)}" + (
+            f", shared by deaths {', '.join(map(str, same))}: sums, not per death" if len(same) > 1 else ", this death only")
         if wi in leth_seen:
-            w(f"- Lethal damage {mmss(lo_)}-{mmss(hi_)}: as death {leth_seen[wi]} (same interval).")
+            w(f"- Damage and lethal damage: as death {leth_seen[wi]} ({iv}).")
         else:
             leth_seen[wi] = n
-            con = sorted(((ser[wi] - (ser[wi - 1] if wi else 0)), HN[dl]) for dl, ser in lethal.items())
-            con = [f"{h} {v:,}" for v, h in reversed(con) if v > 0]
-            w(f"- Lethal damage {mmss(lo_)}-{mmss(hi_)}: {', '.join(con) or '-'}.")
+            def dv_(ser): return ser[wi] - (ser[wi - 1] if wi else 0)
+            tk = sorted(((dv_(ser), HN[dl]) for dl, ser in taken_iv.items() if dl in SLOT), reverse=True)
+            con = sorted(((dv_(ser), HN[dl]) for dl, ser in lethal.items()), reverse=True)
+            w(f"- Damage taken ({iv}): " + (", ".join(f"{h} {v:,}" for v, h in tk if v > 0) or "no hero")
+              + f"; non-hero units {dv_(taken_iv[NONHERO]):,}. Lethal damage: "
+              + (", ".join(f"{h} {v:,}" for v, h in con if v > 0) or "-") + f"; non-hero {dv_(nh_leth):,}.")
 if not deaths:
     w("No deaths recorded.")
 if deaths:
@@ -777,21 +961,12 @@ def level_near(p, t):
     return s.get("level"), s.get("time_stamp_s", 0)
 
 SNAP_T = [t for t in range(600, DUR, 600)] + [DUR]
-MEASURED = ("'Measured' `tech_power` (spirit power), `weapon_power` and `max_health` are the record's stats at the "
-            "nearest sample: the hero's stat panel at that instant, rounded down. They include permanent pickups and "
-            "item bonuses that depend on the hero's own state and are on at that moment; they exclude imbue bonuses "
-            "(those apply to one ability) and bonuses conditional on a target or distance; and they can lag a "
-            "purchase's investment step by up to about a minute (calc/record_check.py). For an imbued ability use "
-            "the per-ability Spirit Power `ability_numbers` gives, not `tech_power`.")
 w("## Build at mm:ss (calculator arguments)\n")
-w("Items held (record inventory rules), ability upgrade tiers 0-3 in the calculator's ability order "
-  f"({', '.join(f'{n}. {nm}' for n, (_, nm) in enumerate(ability_slots(F), 1))}; locked abilities count as 0 and "
-  "are named), imbues as 'Item:ability'. `souls` = net worth - 600 starting souls: with it the calculator's boon "
-  "count equals the record's `level` - 1 at 311 of 324 player-samples in 3 matches (net worth alone: 146); net "
-  "worth between samples is interpolated. The JSON is the calculator tool's input as is. A line that says 'build "
-  "as at m:ss' has the same items, tiers and imbues as that line: copy it and change `souls`. At a death the "
-  "killer's build follows as `target_*` arguments. `pickups` = the permanent map pickups taken so far "
-  "(`power_up_buffs`, in the calculator's keys). " + MEASURED + "\n")
+w("Items held (record inventory rules), ability tiers in the order "
+  f"{', '.join(f'{n}. {nm}' for n, (_, nm) in enumerate(ability_slots(F), 1))}, imbues, pickups; conventions and what "
+  "'measured' is: 'How these numbers are made'. The JSON is the calculator tool's input as is. A line that says "
+  "'build as at m:ss' has the same items, tiers and imbues as that line: copy it and change `souls`. At a death the "
+  "killer's build follows as `target_*` arguments.\n")
 def cj(d): return json.dumps(d, ensure_ascii=False, separators=(", ", ": "))
 prev_build = {}
 for t, why in sorted([(d["game_time_s"], f"death {n}") for n, d in enumerate(deaths, 1)] + [(t, "") for t in SNAP_T]):
@@ -845,53 +1020,108 @@ def shares(c, keys):
     tot = sum(c.values())
     return " / ".join(pct(c[k], tot) for k in keys)
 
+# non-hero units (dealer slot 0): types and the few named sources
+nh_type = Counter(); nh_win = defaultdict(lambda: [0] * len(ST)); nh_named = Counter()
+for dl, tg, name, ser in dm_series(0, target=FS):
+    if dl in SLOT:
+        continue
+    if name in GROUPS:
+        nh_type[TYPE_OF[name]] += ser[-1]; nh_win[TYPE_OF[name]] = [a + b for a, b in zip(nh_win[TYPE_OF[name]], ser)]
+    elif ser[-1]:
+        nh_named[name] += ser[-1]
+nh_tot = sum(nh_type.values())
+
 w(f"\n## {FN}: damage taken\n")
-w("From `damage_matrix` (`stat_type` 0, damage after resists), hero dealers only (slot 0, i.e. troopers, objectives "
-  "and other non-hero units, is left out). Two views of the same damage. **Type** = the record's group sources: "
-  "bullet (`Bullet`), spirit (`Ability`: every hero-dealt damage that is not bullet or melee, abilities and item "
-  "procs alike), melee, other (`Misc`, `UnknownAbility`); bullet-delivered ability damage such as Haze's Fixation "
-  "stacks is in bullet. **Source** = the specific class names: gun (the hero's weapon), abilities, items "
-  "(`upgrade_*`), melee.\n")
 MIT = ["BulletResist", "SpiritResist", "MeleeResist", "Barrier", "Immunity"]
 mit_win = defaultdict(lambda: [0] * len(ST)); mit_by = defaultdict(Counter); mit_tg = defaultdict(lambda: [0] * len(ST))
+mit_tk = defaultdict(lambda: [0] * len(ST))      # (attacker slot, kind) -> prevented series
 for dl, tg, name, ser in dm_series(7, dealer=FS):
     if tg in SLOT and SLOT[tg]["team"] != FT and name.startswith("Citadel_Graph_Mitigation_"):
         k = name.replace("Citadel_Graph_Mitigation_", "")
         mit_win[k] = [a + b for a, b in zip(mit_win[k], ser)]
         mit_by[HN[tg]][k] += ser[-1]
         mit_tg[tg] = [a + b for a, b in zip(mit_tg[tg], ser)]
-w("`prevented` = damage that " + FN + "'s defences stopped (`stat_type` 7 `mitigated_by_source`; its dealer is the "
-  "defender and its target the attacker). `aimed` = taken + prevented, i.e. what the attacks would have done with "
-  "none of those defences. Kinds of prevention: resist kinds (bullet / spirit / melee resist from any source), "
-  "barrier (absorbed), immunity (e.g. Metal Skin).\n")
+        mit_tk[tg, k] = [a + b for a, b in zip(mit_tk[tg, k], ser)]
+tot_dm = sum(sum(g.values()) for g in grp.values())
+all_type = Counter()
+for c in type_tot.values():
+    all_type.update(c)
+w(f"Whole match: {tot_dm:,} from enemy heroes (type bullet / spirit / melee / other {shares(all_type, TN)}) and "
+  f"{nh_tot:,} from non-hero units (troopers, objectives, neutrals: {pct(nh_tot, tot_dm + nh_tot)} of all damage "
+  f"taken; type {shares(nh_type, TN)}"
+  + (f"; named sources: " + ", ".join(f"{src_name(k)} {v:,}" for k, v in nh_named.most_common(4)) if nh_named else "")
+  + "; the record names no unit for the rest). Tables below are hero damage unless a row says non-hero.\n")
 w("| enemy | taken | prevented | aimed | type: bullet / spirit / melee / other | source: gun / abilities / items / melee |")
 w("|---|---|---|---|---|---|")
 for e in sorted(ENEMIES, key=lambda e: -sum(type_tot[e["player_slot"]].values())):
     s_ = e["player_slot"]; tk_ = sum(type_tot[s_].values()); pv = mit_tg[s_][-1] if ST else 0
     w(f"| {HN[s_]} | {tk_:,} | {pv:,} | {tk_ + pv:,} | {shares(type_tot[s_], TN)} | {shares(src_tot[s_], SN)} |")
-tot_dm = sum(sum(g.values()) for g in grp.values())
 tot_sp = sum(sum(c.values()) for c in src_tot.values())
-w(f"\nCheck: group sources sum to {tot_dm:,}, specific sources to {tot_sp:,}; `player_damage_taken` = "
-  f"{last_stat(F, 'player_damage_taken'):,}"
-  + (" (all agree)." if tot_dm == tot_sp == last_stat(F, 'player_damage_taken') else
-     " (the API notes say group and specific should agree with it; the difference is not explained)."))
+if not tot_dm == tot_sp == last_stat(F, 'player_damage_taken'):
+    w(f"\nCheck: group sources sum to {tot_dm:,}, specific sources to {tot_sp:,}; `player_damage_taken` = "
+      f"{last_stat(F, 'player_damage_taken'):,} (the API notes say they should agree; the difference is not explained).")
+
+# which owned or team source each prevented kind can come from
+DESC = {iid: re.sub("<[^>]+>", "", ((ITEMS[iid].get("description") or {}).get("desc") or "")) for iid in ITEMS}
+def held_ever(p, pred):
+    out_ = []
+    for b in shop_buys(p):
+        if pred(b["item_id"]) and iname(b["item_id"]) not in [x[0] for x in out_]:
+            fate = gone(p, b)
+            out_.append((iname(b["item_id"]), f"{iname(b['item_id'])} {mmss(b['game_time_s'])}"
+                         + (f" ({fate})" if fate and not fate.startswith("upgraded") else "")))
+    return [x[1] for x in out_]
+is_imm = lambda i: bool(re.search(r"immune to bullets|immune to (all )?damage|invulnerab", DESC.get(i, ""), re.I))
+is_bar = lambda i: "barrier" in DESC.get(i, "").lower() or any(k in (ITEMS.get(i, {}).get("properties") or {})
+                                                               and ((ITEMS[i]["properties"][k] or {}).get("value") not in (None, "0"))
+                                                               for k in ("CombatBarrier",))
+def prop_val(i, k):
+    try: return float(str(((ITEMS.get(i, {}).get("properties") or {}).get(k) or {}).get("value")).rstrip("m%s"))
+    except (TypeError, ValueError): return 0.0
+sys.path.insert(0, ROOT)
+from ontology.structured import query as Q  # noqa: E402
+Q.load(A.structured)
+EFF = Q.effects_table()
+own_bar = [f"{r['ability']} ({FN} ability" + (f", T{r['tier']}" if r["tier"] else "") + f", {r['magnitude']})"
+           for r in EFF if r["source"] == FN and r["effect"] == "barrier" and r["ability"]]
+team_bar = sorted({f"{r['source']} {r['ability']}" for r in EFF if r["effect"] == "barrier" and "ally" in (r["target"] or "")
+                   and r["source"] in {HN[a['player_slot']] for a in ALLIES if a is not F}})
+team_bar += [f"{HN[a['player_slot']]} {x}" for a in ALLIES if a is not F
+             for x in held_ever(a, lambda i: is_bar(i) and re.search(r"target|ally", DESC.get(i, ""), re.I))]
+br_items = held_ever(F, lambda i: prop_val(i, "BulletResist") > 0 or prop_val(i, "BulletResistBelowThreshold") > 0)
+sr_items = held_ever(F, lambda i: prop_val(i, "TechResist") > 0 or prop_val(i, "TechResistBelowThreshold") > 0)
+mr_items = held_ever(F, lambda i: prop_val(i, "MeleeResistPercent") > 0)
+pu_all = pickups(F)[0]
+w(f"\nWhere each prevented kind can come from (items {FN} bought, with time; the record books the kind, not the "
+  "source): **immunity** " + (", ".join(held_ever(F, is_imm)) or "no item held grants damage immunity")
+  + "; **barrier** " + (", ".join(held_ever(F, is_bar) + own_bar + [f"allies' {x}" for x in team_bar]) or "none known")
+  + "; **bullet resist** " + (", ".join(br_items + ([f"pickups +{pu_all['bullet resist']:g}%"] if pu_all.get('bullet resist') else []))
+                               or "no item or pickup")
+  + "; **spirit resist** " + (", ".join(sr_items + ([f"pickups +{pu_all['spirit resist']:g}%"] if pu_all.get('spirit resist') else []))
+                               or "no item or pickup")
+  + "; **melee resist** " + ", ".join(mr_items + ["every bullet resist source (bullet resist also reduces melee, "
+                                                  "damage_and_stacking.md)"])
+  + ". Not attributable from the record for any kind: allied Walkers' aura (+15% bullet and spirit resist within "
+  "28 m, macro.md) and allies' abilities.")
+if mit_by:
+    w("\nPrevented, whole match, by attacker: " + "; ".join(
+        f"{h}: " + ", ".join(f"{k} {v:,}" for k, v in c.most_common() if v) for h, c in mit_by.items()) + ".")
 if ST:
-    w("\nBy phase (each damage-matrix interval): taken, its type shares (bullet / spirit / melee / other: the "
-      "calculator's `damage_mix` keys), aimed (taken + prevented) and prevented by kind.\n")
+    w("\nBy phase (each damage-matrix interval): hero damage taken and its type shares (bullet / spirit / melee / other: "
+      "the calculator's `damage_mix` keys), aimed (taken + prevented), prevented by kind, and non-hero damage taken.\n")
     mks = [k for k in MIT if mit_win[k][-1]] + sorted(k for k in mit_win if k not in MIT and mit_win[k][-1])
-    w("| interval | taken | bullet | spirit | melee | other | from items | aimed | " + " | ".join(f"prevented: {k}" for k in mks) + " |")
-    w("|---|---|---|---|---|---|---|---|" + "---|" * len(mks))
+    w("| interval | taken | bullet | spirit | melee | other | from items | aimed | " + " | ".join(f"prev. {k}" for k in mks)
+      + " | non-hero |")
+    w("|---|---|---|---|---|---|---|---|" + "---|" * len(mks) + "---|")
     for i, t in enumerate(ST):
         def dv(sr): return sr[i] - (sr[i - 1] if i else 0)
         d = {k: dv(type_win[k]) for k in TN}
         tot = sum(d.values())
         m = [dv(mit_win[k]) for k in mks]
         w(f"| {mmss(ST[i - 1] if i else 0)}-{mmss(t)} | {tot:,} | " + " | ".join(pct(d[k], tot) for k in TN)
-          + f" | {pct(dv(src_win['items']), tot)} | {tot + sum(m):,}" + (" | " + " | ".join(f"{x:,}" for x in m) if mks else "") + " |")
-    if mit_by:
-        w("\nPrevented, whole match, by attacker: " + "; ".join(
-            f"{h}: " + ", ".join(f"{k} {v:,}" for k, v in c.most_common() if v) for h, c in mit_by.items()) + ".")
-w("\nTop specific sources per enemy (gun = the hero's weapon, all fire modes; item sources marked):\n")
+          + f" | {pct(dv(src_win['items']), tot)} | {tot + sum(m):,}" + (" | " + " | ".join(f"{x:,}" for x in m) if mks else "")
+          + f" | {sum(dv(nh_win[k]) for k in TN):,} |")
+w("\nTop specific sources per enemy:\n")
 for e in ENEMIES:
     s = spec[e["player_slot"]]
     if s:
@@ -902,14 +1132,8 @@ w("|---|" + "---|" * len(ST))
 for e in ENEMIES:
     ser = win[e["player_slot"]]
     w(f"| {HN[e['player_slot']]} | " + " | ".join(f"{b - a:,}" for a, b in zip([0] + ser[:-1], ser)) + " |")
-cc = defaultdict(Counter)
-for dl, tg, name, ser in dm_series(6, target=FS):
-    if dl in SLOT and SLOT[dl]["team"] != FT:
-        cc[HN[dl]][name.replace("Citadel_Graph_CrowdControl_", "")] += ser[-1]
-if cc:
-    w("\nCrowd control received (`stat_type` 6, seconds, end-of-match totals):\n")
-    for h, c in cc.items():
-        w(f"- {h}: " + ", ".join(f"{k} {v / 1000:.1f}s" for k, v in c.most_common()))
+nh_ser = [sum(nh_win[k][i] for k in TN) for i in range(len(ST))]
+w(f"| non-hero units | " + " | ".join(f"{b - a:,}" for a, b in zip([0] + nh_ser[:-1], nh_ser)) + " |")
 hp = defaultdict(Counter)
 for dl, tg, name, ser in dm_series(2, target=FS):
     if dl in SLOT and SLOT[dl]["team"] != FT and ser[-1]:
@@ -917,92 +1141,75 @@ for dl, tg, name, ser in dm_series(2, target=FS):
 if hp:
     w(f"\nHealing prevented on {FN} (`stat_type` 2 `heal_prevented`, dealer = the enemy whose effect prevented it), "
       "end-of-match: " + "; ".join(f"{h} " + ", ".join(f"{k} {v:,}" for k, v in c.most_common()) for h, c in hp.items())
-      + f". Sum {sum(sum(c.values()) for c in hp.values()):,}; stats field `heal_lost` {last_stat(F, 'heal_lost'):,}. "
+      + f". Sum {sum(sum(c.values()) for c in hp.values()):,} (stats `heal_lost` {last_stat(F, 'heal_lost'):,}). "
       f"{FN}'s own anti-heal prevented {sum(s[-1] for dl, tg, n, s in dm_series(2, dealer=FS) if tg in SLOT and SLOT[tg]['team'] != FT):,} "
-      f"on enemies (matrix); stats field `heal_prevented` {last_stat(F, 'heal_prevented'):,}. (The two pairs agreed exactly for "
-      f"5 of 5 players checked, so `heal_lost` = healing lost to enemy anti-heal, `heal_prevented` = healing the "
-      f"player's anti-heal denied enemies.) {FN}'s own healing (`player_healing`) was {last_stat(F, 'player_healing'):,}.")
-w("")
+      f"on enemies (stats `heal_prevented` {last_stat(F, 'heal_prevented'):,}). {FN}'s own healing (`player_healing`) "
+      f"was {last_stat(F, 'player_healing'):,}.")
 
-# ---------------------------------------------------------------- defences owned vs damage taken
-RES_PROPS = {"BulletResist": "bullet resist", "BuffBulletResist": "bullet resist (buff)",
-             "BulletResistBelowThreshold": "bullet resist below HP threshold", "TechResist": "spirit resist",
-             "BuffTechResist": "spirit resist (buff)", "TechResistBelowThreshold": "spirit resist below HP threshold",
-             "MeleeResistPercent": "melee resist", "CombatBarrier": "barrier", "VexBarrierCombatBarrier": "barrier",
-             "GuardianWardCombatBarrier": "barrier (ally)"}
-def res_props(iid):
-    out_ = []
-    for k, lab in RES_PROPS.items():
-        v = ((ITEMS.get(iid, {}).get("properties") or {}).get(k) or {}).get("value")
-        try:
-            if v is not None and float(str(v).rstrip("m%s")) != 0:
-                out_.append(f"{lab} {v}")
-        except ValueError:
-            pass
-    return out_
-def taken_kinds(t0, t1, kinds):
-    def at(k, t): return sum(at_sample(type_win[x], t) for x in k)
-    return at(kinds, t1) - at(kinds, t0)
-w(f"## {FN}: defensive items owned vs damage taken\n")
-w("Items the player bought whose item file has a resist or barrier value (`/v1/assets/items` properties; whether "
-  "the value is always on, active-only or conditional is in the item's text: use the lookup tool). Damage of the "
-  "matching kind (after resists) taken before the buy and while held, from the damage-matrix samples, so to the "
-  "nearest sample: 'before' runs to the first sample after the buy, 'while held' from there to the last sample "
-  "before it left. Kinds are the damage types above; a barrier alone counts every type. What the defences actually "
-  "stopped is in the `prevented:` columns above.\n")
-rows = []
-for b in shop_buys(F):
-    pr = res_props(b["item_id"])
-    if not pr:
-        continue
-    t0 = b["game_time_s"]
-    st = b.get("sold_time_s") or 0
-    t1 = st if st and not gone(F, b).startswith("upgraded") else DUR
-    kinds = set()
-    for x in pr:      # resist values name their damage kind; a barrier alone absorbs every kind
-        kinds |= {"bullet"} if "bullet" in x else {"spirit"} if "spirit" in x else {"melee"} if "melee" in x else set()
-    kinds = kinds or set(TN)
-    kn = "all" if kinds == set(TN) else "+".join(sorted(kinds))
-    nxt = next((s for s in ST if s >= t0), DUR)
-    before = taken_kinds(0, nxt, kinds) if ST else 0
-    lst = max([s for s in ST if s <= t1] or [0])
-    held = f"{taken_kinds(nxt, lst, kinds):,}" if ST and lst > nxt else "held less than one sample interval"
-    rows.append(f"| {iname(b['item_id'])} | {mmss(t0)} | {gone(F, b) or 'kept'} | {', '.join(pr)} | {kn} | "
-                f"{before:,} | {held} |")
-if rows:
-    w("| item | bought | fate | value in item file | kind | taken before (to next sample) | taken while held |")
-    w("|---|---|---|---|---|---|---|")
-    out.extend(rows)
-else:
-    w("None bought.")
+# ---------------------------------------------------------------- resist that prevented damage vs its known sources
+RES_PROPS = {"BulletResist": "bullet resist", "BulletResistBelowThreshold": "bullet resist below HP threshold",
+             "TechResist": "spirit resist", "TechResistBelowThreshold": "spirit resist below HP threshold",
+             "MeleeResistPercent": "melee resist"}
+def res_of(t, lab):
+    """[(item, value)] of resist values of kind lab in items held at t (conditional values included)."""
+    return [(iname(i), prop_val(i, k)) for i in inventory(F, t) for k, l in RES_PROPS.items()
+            if l.startswith(lab) and prop_val(i, k) > 0]
+def stack(vals):
+    r = 1.0
+    for v in vals:
+        r *= 1 - v / 100
+    return (1 - r) * 100
 if ST:
     w("\nResist that prevented damage, by interval, against its known sources. Implied resist = prevented / (taken of "
-      "that type + prevented), a whole-interval average. Known sources = resist values in the item files of items "
-      "held at the interval's end (conditional values included, so this is an upper bound for those) plus permanent "
-      "pickups (`power_up_buffs`). The record does not say which source a prevented amount came from; hero base "
-      "resist, allies' auras and abilities are not in it.\n")
+      "that type + prevented), a whole-interval average. Known = resist values of items held at the interval's end "
+      "(conditional values counted in full, so an upper bound for those) and permanent pickups, stacked "
+      "multiplicatively; for melee, bullet resist sources count too. Where the implied value is more than 5 points "
+      "above the known one, the attackers it was booked against are named with their own implied rate: the record "
+      "does not say which source prevented it.\n")
+    EXCESS = []
     for kind, tk_ in (("BulletResist", "bullet"), ("SpiritResist", "spirit"), ("MeleeResist", "melee")):
         if not mit_win[kind][-1]:
             continue
-        lab = {"bullet": "bullet resist", "spirit": "spirit resist", "melee": "melee resist"}[tk_]
+        lab = tk_ + " resist"
         parts = []
         for i, t in enumerate(ST):
-            pv = mit_win[kind][i] - (mit_win[kind][i - 1] if i else 0)
+            def dv(sr): return sr[i] - (sr[i - 1] if i else 0)
+            pv = dv(mit_win[kind])
             if not pv:
                 continue
-            tkn = type_win[tk_][i] - (type_win[tk_][i - 1] if i else 0)
-            its = [f"{iname(i_)} {x.split(' ')[-1]}" for i_ in inventory(F, t) for x in res_props(i_)
-                   if x.startswith(lab)]
-            pu = pickups(F, t)[0].get(lab, 0)
-            src = ", ".join(its + ([f"pickups +{pu:g}%"] if pu else [])) or "no item or pickup"
-            known = pu
-            for x in its:
-                try: known += float(x.split(" ")[-1].rstrip("%"))
-                except ValueError: pass
+            tkn = dv(type_win[tk_])
+            src = res_of(t, tk_) + ([("pickups", pickups(F, t)[0].get(lab, 0))] if pickups(F, t)[0].get(lab) else [])
+            if tk_ == "melee":
+                src += [(f"{n} (bullet)", v) for n, v in res_of(t, "bullet")] + (
+                    [("bullet pickups", pickups(F, t)[0]["bullet resist"])] if pickups(F, t)[0].get("bullet resist") else [])
+            known = stack(v for _, v in src)
             imp = pv / (tkn + pv) * 100
-            parts.append(f"{mmss(ST[i - 1] if i else 0)}-{mmss(t)} {pv:,} of {tkn + pv:,} aimed ({imp:.0f}%; known: {src}"
-                         + ("; more than the known sources, source not in the record" if imp > known + 5 else "") + ")")
+            txt = (f"{mmss(ST[i - 1] if i else 0)}-{mmss(t)} {pv:,} of {tkn + pv:,} aimed ({imp:.0f}%; known "
+                   f"{known:.0f}%: " + (", ".join(f"{n} {v:g}" for n, v in src) or "none") + ")")
+            if imp > known + 5:
+                EXCESS.append(t)
+                by = []
+                for e in ENEMIES:
+                    es = e["player_slot"]; p_ = dv(mit_tk[es, kind])
+                    tk_e = 0
+                    for dl, tg, name, ser in dm_series(0, target=FS, dealer=es):
+                        if name in GROUPS and TYPE_OF[name] == tk_:
+                            tk_e += ser[i] - (ser[i - 1] if i else 0)
+                    if p_ >= 50 and p_ / (p_ + tk_e) * 100 > known + 5:
+                        by.append((p_, f"{HN[es]} {p_:,} of {p_ + tk_e:,} ({p_ / (p_ + tk_e) * 100:.0f}%)"))
+                if by:
+                    txt += " [above known; booked against " + ", ".join(x for _, x in sorted(by, reverse=True)) + "]"
+            parts.append(txt)
         w(f"- {lab}: " + "; ".join(parts) + ".")
+    if EXCESS:
+        imm_t = min([b["game_time_s"] for b in shop_buys(F) if is_imm(b["item_id"])] or [None])
+        pre = [x for x in EXCESS if imm_t is None or x < imm_t]
+        w(f"\nRows marked 'above known' ({len(EXCESS)}) are not explained by the record. "
+          + (f"{len(pre)} of them {'ends' if len(pre) == 1 else 'end'} before {FN} held any damage-immunity item, so immunity booked as resist cannot "
+             "be the whole story" if pre else "All of them fall while an immunity item was held, so immunity booked as "
+             "resist is possible but not shown")
+          + ". Candidates the record does not carry: an allied Walker's aura, allies' abilities, effects of the "
+          "attacker's own kit.")
 w("")
 
 # ---------------------------------------------------------------- focus: damage dealt
@@ -1062,152 +1269,47 @@ for e in ENEMIES:
     note = f" (`player_damage` {pdmg:,})" if gs and abs(pdmg - gs) > 0.005 * gs else ""
     w(f"| {HN[s_]} | {split(dealt[s_], TN)}{note} | {shares(dealt_src[s_], SN)} | "
       + " | ".join(held_by_slot(e, t) for t in SNAP_T) + " |")
-top = sorted(ENEMIES, key=lambda e: -sum(type_tot[e["player_slot"]].values()))[:3]
-w(f"\nBuilds of the three enemies who did the most damage to {FN}, ready for the tools: first `what_answers` "
-  "arguments (items, souls = net worth - 600, ability tiers in ability order 1-4, and `spirit_power` = the "
-  "record's measured `tech_power` at the nearest sample, but only when the hero has no imbue: with an imbue it is "
-  "left out and the tool works Spirit Power out from the build; each line says which), then `ability_numbers` "
-  "holder arguments (add `name` and that ability's `tier`; with `holder_imbue` and `holder_pickups` the tool gives "
-  "the per-ability Spirit Power, the one to use for an imbued ability). The calculator takes the same build as "
-  "`target_hero` / `target_souls` / `target_items`. " + MEASURED + "\n")
-for e in top:
+w("\n### Enemy builds for the tools\n")
+w("One line per enemy per time, for every enemy: souls (= net worth - 600), ability tiers in ability order 1-4, items "
+  "held, imbues, pickups, and the measured stat panel at the nearest sample. To use them: `what_answers` takes "
+  "`hero`, `hero_items`, `hero_souls`, `ability_tiers` and, only when the line has no imbue, `spirit_power` = the "
+  "measured SP (with an imbue leave it out: the measured value excludes the imbue and the tool works it out); "
+  "`ability_numbers` takes `holder_hero`, `holder_items`, `holder_souls`, `holder_imbue`, `holder_pickups` (plus "
+  "`name` and `tier`); the calculator takes `target_hero`, `target_souls`, `target_items`.\n")
+for e in sorted(ENEMIES, key=lambda e: -sum(type_tot[e["player_slot"]].values())):
+    w(f"**{HN[e['player_slot']]}** (abilities: " + ", ".join(f"{n}. {nm}" for n, (_, nm) in enumerate(ability_slots(e), 1))
+      + f"; damage to {FN} {sum(type_tot[e['player_slot']].values()):,}, kills {e.get('kills')})\n")
     for t in SNAP_T:
         d, nw, tiers = snap_args(e, t, prefix="target_")
         st_, mh, sp, wp = sample_stats(e, t)
-        im = imbues_at(e, t)
-        wa = {"hero": HN[e["player_slot"]], "hero_items": d["target_items"], "hero_souls": d["target_souls"],
-              "ability_tiers": [x or 0 for x in tiers]}
-        if sp is not None and not im:
-            wa["spirit_power"] = sp
-        how = (f"spirit_power = measured {sp}" if sp is not None and not im else
-               f"spirit_power left to the tool (imbued; measured tech_power {sp} excludes the imbue)" if im else
-               "spirit_power left to the tool (no measured value)")
-        an = {"holder_hero": HN[e["player_slot"]], "holder_items": d["target_items"], "holder_souls": d["target_souls"]}
-        if im:
-            an["holder_imbue"] = im
-        pk = pu_args(e, t)
-        if pk:
-            an["holder_pickups"] = pk
-        ab_ = ", ".join(f"{nm} {'T' + str(x) if x is not None else 'locked'}" for (_, nm), x in zip(ability_slots(e), tiers))
-        w(f"- {HN[e['player_slot']]} at {mmss(t)} (net worth {nw:,.0f}; {ab_}"
-          + (f"; imbued: {', '.join(im)}" if im else "") + f"; measured at {mmss(st_)}: weapon power {wp}, max HP {mh}; "
-          f"{how}): "
-          f"`{cj(wa)}` `{cj(an)}`")
-w("")
-w("### Own team's items\n")
-w("Items held at each time (record inventory rules), for what the team covered between them.\n")
-for a in ALLIES:
-    if a is F:
-        continue
-    w(f"- {HN[a['player_slot']]}: " + " | ".join(f"{mmss(t)}: {', '.join(iname(i) for i in inventory(a, t)) or '-'}"
-                                                for t in SNAP_T))
-w("")
-
-w("### Enemy purchase timelines\n")
-w("Grouped in 5-minute windows. **Bold** = tier 3 or 4. `(sold m:ss)` or `(upgraded into X m:ss)` where it "
-  "left the inventory; `[imbued: ability]` where imbued.\n")
-for e in ENEMIES:
-    w(f"**{HN[e['player_slot']]}** (final net worth {e.get('net_worth', 0):,})\n")
-    bucket = defaultdict(list)
-    for b in shop_buys(e):
-        i = b["item_id"]; t = b["game_time_s"]
-        s = f"{iname(i)} {mmss(t)}"
-        if itier(i) >= 3: s = f"**{s}**"
-        if imbue_of(e, b): s += f" [imbued: {imbue_of(e, b).split(' (')[0]}]"
-        if b["sold_time_s"]: s += f" ({gone(e, b)})"
-        bucket[t // 300].append(s)
-    for k in sorted(bucket):
-        w(f"- {k * 5}-{k * 5 + 5} min: " + ", ".join(bucket[k]))
+        im = imbues_at(e, t); pk = pu_args(e, t)
+        w(f"- {mmss(t)}: souls {d['target_souls']}; tiers {json.dumps([x or 0 for x in tiers])}; items "
+          f"{json.dumps(d['target_items'], ensure_ascii=False)}" + (f"; imbue {json.dumps(im, ensure_ascii=False)}" if im else "")
+          + (f"; pickups {cj(pk)}" if pk else "") + f"; measured at {mmss(st_)}: SP {sp}, weapon {wp}%, HP {mh}"
+          + (" (SP excludes the imbue)" if im else ""))
     w("")
-
-# ---------------------------------------------------------------- counter-item check (debuffs)
-sys.path.insert(0, ROOT)
-from ontology.structured import query as Q  # noqa: E402
-Q.load(A.structured)
-Q_KIND = {e["name"].lower(): e["props"]["kind"] for e in Q.entities.values() if e["type"] == "effect"}
-MODE_RANK = {m: i for i, m in enumerate(Q.MODES)}
-
-def answer(row):
-    """A query.py answer row -> [(mode, verb, item)]; non-item answers and counter-stat links give []."""
-    if row["answer_kind"] != "item" or row["predicate"] == "applies":
-        return []
-    verb = "does not block" if row["predicate"] == "does_not_block" else row["predicate"]
-    if row["rule"] and verb == "reduces":
-        verb = "shortens"        # debuff-resist rule: shorter duration
-    return [(row["how"], verb, row["answer"])]
-
-enemy_item_first = {}
-for e in ENEMIES:
-    for b in shop_buys(e):
-        key = (iname(b["item_id"]), HN[e["player_slot"]])
-        enemy_item_first[key] = min(enemy_item_first.get(key, 1e9), b["game_time_s"])
-found = defaultdict(list)   # effect -> [(source description, [(mode, verb, item)])]
-for r in Q.effects_table():
-    if r["target"] != "enemy" or Q_KIND.get(r["effect"]) not in ("debuff", "crowd_control"):
-        continue
-    eff = r["effect"]
-    # Hero abilities' effects and their answers are on the enemy cards in the prompt (coach_live.hero_sheets);
-    # only effects from items the enemies bought, which no card shows, are listed here.
-    if not r["ability"]:
-        for (nm, h), t in sorted(enemy_item_first.items(), key=lambda x: x[1]):
-            if nm == r["source"]:
-                ans = [a for row in Q.answers_for_effect_rows(eff, nm) for a in answer(row)]
-                found[eff].append((f"{h}: {nm} item ({mmss(t)})", ans))
-focus_first, focus_fate = {}, {}
-for b in shop_buys(F):
-    focus_first.setdefault(iname(b["item_id"]), b["game_time_s"])
-for nm in focus_first:
-    copies = [b for b in shop_buys(F) if iname(b["item_id"]) == nm]
-    focus_fate[nm] = "" if any(not b["sold_time_s"] for b in copies) else gone(F, copies[-1])
-VERB_ORDER = ["blocks", "removes", "reduces", "shortens", "does not block", "removes (not removed, wiki)"]
-rows_ = []
-for eff, srcs in found.items():
-    seen = []
-    for s in srcs:
-        if s[0] not in [x[0] for x in seen]:
-            seen.append(s)
-    best, hits = {}, defaultdict(set)
-    for desc, ans in seen:
-        for mode, verb, item in ans:
-            if mode == "not removed (wiki)":
-                verb = "removes (not removed, wiki)"
-            k = (verb, item)
-            if k not in best or MODE_RANK[mode] < MODE_RANK[best[k]]:
-                best[k] = mode
-            hits[k].add(desc)
-    full = {(v, i, m + ("" if len(hits[v, i]) == len(seen) else ", not all sources")) for (v, i), m in best.items()}
-    rows_.append((eff, seen, best, full))
-# The same generic answer set (Counterspell, Unstoppable, Dispel Magic, debuff-resist items...) answers most debuffs;
-# print it once and per row only what differs.
-cnt = Counter(x for _, _, _, full in rows_ for x in full)
-COMMON = {x for x, c in cnt.items() if c > len(rows_) / 2}
-def fmt(entries):
+def timeline(p):
+    """Shop buys with times; components later consumed by an upgrade are left out (the upgrade carries its own time);
+    T3+ in bold; sold items and imbues marked."""
     parts = []
-    for verb in VERB_ORDER + sorted({v for v, _, _ in entries} - set(VERB_ORDER)):
-        its = sorted((i, m) for v, i, m in entries if v == verb)
-        if its:
-            parts.append(f"{verb}: " + ", ".join(i if verb.startswith(("does not", "removes (not")) else f"{i} ({m})"
-                                                 for i, m in its))
-    return "; ".join(parts)
-w("## Debuffs and crowd control from items the enemies bought\n")
-w("From `ontology/structured/` (`query.effects_table()`), with each enemy's first purchase time; the enemies' ability "
-  "effects are on the hero cards. Shop answers per effect: the `what_answers` / `interaction` tools (most rows share "
-  f"one standard set: {fmt(COMMON) if COMMON else 'none'}). `{FN} owned` = answer items {FN} bought (first time).\n")
-for eff, seen, best, full in rows_:
-    owned = []
-    for (verb, i) in best:
-        if i in focus_first and not verb.startswith(("does not", "removes (not")):
-            e = f"{i} {mmss(focus_first[i])}" + (f" ({focus_fate[i]})" if focus_fate[i] else "")
-            if e not in owned:
-                owned.append(e)
-    ck = {(v, i) for v, i, _ in COMMON}
-    extra = {x for x in full if (x[0], x[1]) not in ck}
-    miss = ck - {(v, i) for v, i, _ in full}
-    w(f"- {eff}: {'; '.join(d for d, _ in seen)}" + (f". Beyond the standard set: {fmt(extra)}" if extra and best else "")
-      + (f". Standard set except {', '.join(sorted(i for _, i in miss))}" if miss and best and len(miss) < len(ck) else
-         ". Not the standard set" if miss and best else "")
-      + (". No item answer listed" if not best else "") + f". {FN} owned: {', '.join(owned) or 'none'}.")
-w("")
+    for b in shop_buys(p):
+        g = gone(p, b)
+        if g.startswith("upgraded"):
+            continue
+        i = b["item_id"]; x = f"{mmss(b['game_time_s'])} {iname(i)}"
+        if itier(i) >= 3: x = f"**{x}**"
+        if imbue_of(p, b): x += f" [imbued: {imbue_of(p, b).split(' (')[0]}]"
+        if g: x += f" ({g})"
+        parts.append(x)
+    return ", ".join(parts) or "none"
+w("### Purchase times\n")
+w("Every shop buy with its time; a component later consumed by an upgrade is left out (the upgrade is listed at its "
+  "own time). **Bold** = tier 3 or 4; `(sold m:ss)` where sold; `[imbued: ability]` where imbued.\n")
+for lab, ps in (("Own team", [a for a in ALLIES if a is not F]), ("Enemies", ENEMIES)):
+    w(f"{lab}:\n")
+    for p in ps:
+        w(f"- {HN[p['player_slot']]} (final net worth {p.get('net_worth', 0):,}): {timeline(p)}")
+    w("")
 
 # ---------------------------------------------------------------- soul sources
 SRC = [("lane creeps", ["gold_lane_creep", "gold_lane_creep_orbs"]),
@@ -1215,9 +1317,6 @@ SRC = [("lane creeps", ["gold_lane_creep", "gold_lane_creep_orbs"]),
        ("hero kills", ["gold_player", "gold_player_orbs"]),
        ("bosses/objectives", ["gold_boss", "gold_boss_orb"]),
        ("treasure", ["gold_treasure"]),
-       # meaning not documented; over 72 players it tracks the player's own denies (r 0.79), not the lane
-       # opponents' denies (r -0.18), so it is not "souls lost to enemy denies"
-       ("`gold_denied` (meaning unclear, follows own denies)", ["gold_denied"]),
        ("lost on death", ["gold_death_loss"])]
 w(f"## {FN}: soul sources vs own-team average\n")
 w("Cumulative souls by source at each sample (`stats[]` fields; each source = the `gold_*` field plus its "
@@ -1240,11 +1339,9 @@ w("")
 
 # ---------------------------------------------------------------- permanent pickups
 w("## Permanent pickups (`power_up_buffs`)\n")
-w("Permanent stat pickups each player collected (the record gives type, times and the stat value per pickup, units as recorded: health in HP, resists and fire rate and cooldown in %, move speed "
+w(f"Permanent stat pickups {FN} collected; enemies' totals are in their tool lines (the record gives type, times and the stat value per pickup, units as recorded: health in HP, resists and fire rate and cooldown in %, move speed "
   "in world units/s, 39.37 per m). Temporary powerups are listed by the record with no times and are left out.\n")
 w(f"{FN}: {pickups(F)[1]} pickups; {pu_str(pickups(F)[0])}.\n")
-w("Others (" + ", ".join(f"{v} {k}" for k, v in PU_SHORT.items()) + "): " + "; ".join(
-    f"{HN[p['player_slot']]} ({side(p)}) {pickups(p)[1]}: {pu_str(pickups(p)[0], True)}" for p in PLAYERS if p is not F) + ".")
 ft_ = sorted(tt for b in F.get("power_up_buffs") or [] if b.get("is_permanent") for tt in b.get("pickup_times_s") or [])
 if ft_:
     w(f"\n{FN}'s pickup times: " + ", ".join(mmss(x) for x in ft_) + ".")
@@ -1283,39 +1380,13 @@ for t, s in OBJ_EV:
     w(f"- {mmss(t)} {s}{flag}")
 w("")
 
-# ---------------------------------------------------------------- position track check
-if ALIGN:
-    w("## Position tracks (match_paths): alignment check\n")
-    w(f"Each track mapped to match time through anchors (method in `match_facts.py`): its own deaths (health runs), "
-      f"the match end, and kill positions within 4 m. Check for every death in the match: the victim's track at the "
-      f"death second (last alive sample) vs `death_pos`, and the killer's track vs `killer_pos`. Kill positions "
-      f"used as anchors are within 4 m by construction; the others are listed. A second sample moves up to ~10 m, so "
-      f"errors of that size are sampling. Between two anchors whose offsets differ by 4-10 s distances are "
-      f"approximate (marked ~; leave-one-out error up to 8 s); by more than 10 s the track counts as unaligned and "
-      f"no distance is printed. Match length {DUR} s.\n")
+# ---------------------------------------------------------------- position track check (only if something fails)
+if ALIGN_FAIL:
+    w("## Position tracks (match_paths): tracks that did not align everywhere\n")
+    w("Method in 'How these numbers are made'. Seconds counted as approximate (~) or unaligned (no positions).\n")
     w("| hero | samples | end offset | death anchors | kill anchors | worst victim error | kills off by > 4 m | approx. s | unaligned s |")
     w("|---|---|---|---|---|---|---|---|---|")
-    for p in PLAYERS:
-        s_ = p["player_slot"]
-        if s_ not in ALIGN:
-            continue
-        an, nd, nk, kt = ALIGN[s_]
-        worst = 0
-        for d in p.get("death_details") or []:
-            q = last_pos(s_, d["game_time_s"]); dp_ = d.get("death_pos")
-            if q and dp_ and aligned(s_, d["game_time_s"]):
-                worst = max(worst, dist_m(q, (dp_["x"], dp_["y"])))
-        bad = []
-        for v in PLAYERS:
-            for d in v.get("death_details") or []:
-                if d.get("killer_player_slot") == s_ and d.get("killer_pos"):
-                    q = last_pos(s_, d["game_time_s"]); kp_ = d["killer_pos"]
-                    e_ = dist_m(q, (kp_["x"], kp_["y"])) if q else None
-                    if e_ is None or e_ > 4:
-                        bad.append(f"{mmss(d['game_time_s'])} " + (f"{e_:.0f} m" if e_ is not None else "no sample"))
-        una = sum(1 for t in range(DUR) if not aligned(s_, t)); apx = sum(1 for t in range(DUR) if aligned(s_, t) and approx(s_, t))
-        w(f"| {HN[s_]} | {len(PATHS[s_])} | {an[-1][1]:+d} | {nd} of {len(p.get('death_details') or [])} | {nk} of {kt} | "
-          f"{worst:.0f} m | {', '.join(bad) or 'none'} | {apx} | {una} |")
+    out.extend(ALIGN_FAIL)
     w("")
 
 # ---------------------------------------------------------------- screen reading comparison

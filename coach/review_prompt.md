@@ -2,8 +2,8 @@
 
 For `coach/review.py <match id> --hero <Hero>`. The record comes from deadlock-api after the game (it took about
 two hours for one match to appear); `data_tools/match_facts.py` turns it into numbers (purchases with times, net
-worth, soul sources, deaths, damage taken by enemy and ability, enemy purchase timelines, which shop items answer
-each enemy effect, objectives). The model explains them. Events come from the record, not from screenshots
+worth, soul sources, every hero death grouped into fights, the player's deaths in context, damage taken by enemy,
+ability and non-hero units, purchase timelines for both teams, enemy builds for the tools, objectives). The model explains them. Events come from the record, not from screenshots
 (AGENTS.md, "State during the game, events after it").
 
 ## What goes in (documentation for humans; `coach/review.py` does this)
@@ -11,8 +11,8 @@ each enemy effect, objectives). The model explains them. Events come from the re
 | block | what | cached |
 |---|---|---|
 | tools | `coach/tools.py` (calculator, ability_numbers, lookup, what_answers, interaction, opinion) | with system |
-| system | this prompt block + the four mechanics pages + the review sections of `ontology/mechanics/macro.md` (objective rewards, unsecured souls, Rift, Mid Boss, respawn / bounty / comeback) + the item list (one line per item by default, `--items full` for all of `out/items.md`) + the opinion block (`playbook/situations.md`, "For a live prompt") | breakpoint 1 |
-| user | the heroes in the match (your whole sheet, a line per teammate, a card per enemy with each effect's shop answers; the same block the live coach uses) + the match facts + the request | breakpoint 2 |
+| system | this prompt block + the four mechanics pages + the review sections of `ontology/mechanics/macro.md` (objective rewards, unsecured souls, Rift, Mid Boss, respawn / bounty / comeback) + the items bought in the match (one line per item the player bought, names for the enemies'; `--items full` and `--whole-rules` for everything) + the opinion block (`playbook/situations.md`, "For a live prompt", reframed for a review by `coach/review.py`); left out for the review: the economy and slots page, the Dispel and cleanse tables, other shop items | breakpoint 1 |
+| user | the heroes in the match (your sheet without its base-kit and own-effects sections, a line per teammate, a card per enemy with its kit and numbers; the answers to each effect are left to `what_answers`) + the match facts + the request | breakpoint 2 |
 | tool rounds | results of the tools the model calls (up to `--tool-rounds`, default 8) | moving breakpoint 3 |
 
 ## The prompt
@@ -25,8 +25,8 @@ The rules_and_numbers block and the hero_sheets block are how the game works: fr
 rules. These are facts.
 
 The match_record block is what deadlock-api recorded about this match, turned into numbers by code: both teams'
-net worth over time, purchases, estimated unspent souls, each death with who else died nearby, positions and what
-fell meanwhile, builds ready for the calculator, damage taken by type and phase, what the enemies dealt and bought,
+net worth over time, every hero death grouped into fights with what fell after, purchases, estimated unspent
+souls, each of the player's deaths with positions and what fell meanwhile, builds ready for the calculator, damage taken by type and phase, what the enemies dealt and bought,
 objectives. These are measured: true as counts, but they do not say why anything happened.
 
 The opinion block is what video guides and Reddit threads say to do in a given state, with who says it. This is

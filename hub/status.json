@@ -1,13 +1,11 @@
 {
   "updated": "2026-12-13 late evening",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
-  "running": [
-    "Third coach test on the improved context (both matches)"
-  ],
+  "running": [],
   "next": [
-    "A third coach test on the round-2 context",
+    "Coach test on a match and hero the context has never been tuned on (all tests so far are two Celeste matches)",
     "Reader at other resolutions (only 3440x1440 works today)",
-    "Trim the opinion block and enemy cards in the review request",
+    "A proper post-match section in playbook/situations.md (the review currently reuses the live block with phrase swaps)",
     "Fetch sources for states with no sourced principle"
   ],
   "needs_you": [
@@ -38,6 +36,7 @@
     }
   ],
   "settled_today": [
+    "Round 4: fight timeline for the whole match, teammates purchase times, non-hero damage, enemy shred in the calculator, immunity not ranked on effective health, review request about 15% smaller",
     "Calculator checked against measured stats in 3 match records; weapon damage adds, spending bonus is a step, and three more rules settled from the record",
     "Coach tests by subagent (no API key needed): three runs on two matches, each ending in a context-gap list that drove the fixes below",
     "Match facts: team picture over time, the minute before each death with positions, kill matrix, unspent souls, aimed vs prevented damage, builds as tool arguments; position tracks aligned and checked",

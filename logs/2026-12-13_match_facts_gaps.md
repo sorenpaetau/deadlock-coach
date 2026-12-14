@@ -159,3 +159,52 @@ outputs in data/scratch_facts/r2_*.md.
   152801168 Paradox facts OK.
 - Sizes: facts 154070738 Celeste 73,581 -> 78,229 chars; 153174882 Celeste 68,278 -> 71,880 (pickup objects on
   every build line, the how-note on enemy lines, the longer measured-stats paragraph).
+
+## Round 4 (2026-12-13): fights, non-hero damage, prevented-kind sources, compact enemy builds, request cuts
+
+Read `data/reviews/154070738_context_gaps_test3.md` and `153174882_context_gaps_test3.md`; checked each point on the
+raw records before changing anything.
+
+`data_tools/match_facts.py`:
+- New "How these numbers are made" block at the top (samples, unspent method and error, unsecured souls,
+  positions with the alignment check summary, damage matrix kinds, measured stat panel, tool-argument conventions);
+  the per-section copies of these caveats were cut. Title line is now "# Match <id>, hero <Hero>: match facts".
+- "Fights": all deaths clustered (<= 20 s after the previous death in the group and death_pos within 60 m of one
+  in it); per fight: span, where, deaths per team with killer, heroes within 60 m of the centre 1 s before the
+  first death (aligned tracks, nearest 4), objectives from the first death to 60 s after the last, `[same spot]`
+  flag (2+ deaths of one team within 1 s and 5 m). Then a per-5-minute tally (deaths, fights, objectives lost per
+  team, Mid Boss). Each of the player's deaths points to its fight. The per-death "hero deaths in the 90 s
+  before/after" line was dropped (the fights section carries it).
+- Per death: damage taken in the matrix interval by enemy and from non-hero units, and lethal damage (stat_type 4)
+  incl. non-hero, labelled as interval totals and naming the deaths that share an interval.
+- Damage taken: whole-match line with hero vs non-hero (dealer slot 0) damage and type shares; non-hero column in
+  the by-phase table and a non-hero row in the per-interval table; which owned item / ability / ally source each
+  prevented kind can come from (immunity from item text "immune to bullets"/invulnerable, barrier from item text
+  or CombatBarrier and the structured effects of own and allies' abilities, resist from item properties and
+  pickups); resist lines stack sources multiplicatively, count bullet resist for melee (damage_and_stacking.md),
+  and name the attackers an above-known excess was booked against; a closing line says how many excess rows
+  predate any immunity item. Cut: crowd control received, the defensive-items-vs-damage table.
+- Enemy builds: one compact line per enemy per snapshot for all six enemies (souls, tiers, items, imbue,
+  pickups, measured SP/weapon/HP) with how to fill what_answers / ability_numbers / calculator; replaced the
+  top-three JSON blocks. Pickup objects drop move speed and ammo (the tools ignore them).
+- Purchase times for teammates and enemies (components consumed by upgrades left out); replaced the teammates'
+  10-minute snapshots and the bucketed enemy timelines.
+- Cut: debuffs-from-enemy-items section, other players' pickups, `gold_denied`, the position-track table unless
+  a track fails (unaligned seconds or a death gap > 25 m).
+- Pings: one line (counts per hero, the focus player's times). Source names: Rem's bubblegun classes read as gun,
+  `_crit` classes as "<name> crit".
+- Position note corrected: a hero can move about 20 m in a second (22 m seen on a zipline); no threshold depended
+  on the old "10 m" (anchors use 4 m on kill positions, alignment uses time offsets).
+
+`coach/review.py`: prints "match <id>, hero <Hero>" first; drops economy_and_slots.md, the Dispel Magic table, the
+item-cleanse table and the hero-cleanse table, and the "every other shop item" list (index line updated); focus
+sheet section 4 dropped; enemy cards cut to kit and numbers (answers, answer legends and the base-kit profile
+clause removed, new legend line); opinion block reframed by 11 phrase swaps (`REVIEW_OPINION_SWAPS`), each reported
+by the dry run if it stops matching. `coach/review_prompt.md`: the "what goes in" table and one sentence of the
+prompt updated.
+
+Checks: unittest (4 modules) 76 OK; calc selfcheck 0 failures; dry runs 154070738 / 153174882 Celeste OK;
+facts also run for 152801168 Paradox and Abrams, 153174882 Haze, 154070738 Lash.
+
+Sizes (chars): 154070738 facts 78,229 -> 77,946, request 192,280 -> 162,144; 153174882 facts 71,880 -> 74,491,
+request ~187,600 -> 159,497 (tools grew 12,929 -> 13,834 on the tools side meanwhile).

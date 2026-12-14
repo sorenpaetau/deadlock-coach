@@ -43,16 +43,35 @@ class MatchFactsTests(unittest.TestCase):
         self.assertIn("was dead for 9:29 in all", self.t)
         self.assertIn("**Death 3 at 17:12**", self.t)
         d3 = self.t.split("**Death 3 at 17:12**")[1].split("**Death 4")[0]
-        # who was dead and who died in the 90 s before (all players' death_details)
+        # who was dead at that second (all players' death_details)
         self.assertIn("Dead at this moment: own none; enemy Haze (back 17:20).", d3)
-        self.assertIn("Hero deaths in the 90 s before: own Calico 16:27 (by Shiv); enemy Victor 16:29 (by Holliday), "
-                      "Haze 16:34 (by Vindicta).", d3)
         self.assertIn("| -5 s 17:07 | enemy half 100 m, lane 1 | 53% |", d3)
         d4 = self.t.split("**Death 4 at 21:08**")[1].split("**Death 5")[0]
         self.assertIn("21:35 own Walker lane 4", d4)              # team_objective_id 7, team 1, 1295 s
         d6 = self.t.split("**Death 6 at 28:16**")[1].split("**Death 7")[0]
         self.assertIn("Souls lost on death in 25:00-30:00: 2,229.", d6)   # gold_death_loss 2,321 -> 4,550
         self.assertIn("time to kill n/a (no value: the record's `time_to_kill_s` is -1)", d6)
+        # non-hero damage in the 27:00-30:00 matrix interval (dealer slot 0, groups) and its lethal part
+        self.assertIn("this death only): Lash 286; non-hero units 3,424. Lethal damage: Lash 221; non-hero 1,565.", d6)
+        d2 = self.t.split("**Death 2 at 15:42**")[1].split("**Death 3")[0]
+        self.assertIn("shared by deaths 2, 3: sums, not per death", d2)
+        self.assertIn("Part of the fight at 20:54-21:08 (3 own / 1 enemy dead)", d4)
+
+    def test_fights(self):
+        # death_details 1254-1268 s: Holliday, Calico (Lash), Celeste (Shiv); Haze (Celeste)
+        self.assertIn("- **20:54-21:08** fight, 3 own / 1 enemy dead", self.t)
+        self.assertIn("own Holliday 20:54 by Lash, Calico 21:04 by Lash, Celeste (focus) 21:08 by Shiv; enemy Haze 21:02 "
+                      "by Celeste.", self.t)
+        # 2055 s: Celeste, Dynamo, Holliday killed by Lash, death_pos within 0.9 m
+        self.assertIn("[same spot] 3 own deaths at 34:15, within 0 s and 1 m, killer Lash x3", self.t)
+        # deaths 1200-1499 s: 7 own, 1 enemy
+        self.assertIn("| 20:00-25:00 | 7 | 1 |", self.t)
+
+    def test_purchase_times_pings_nonhero(self):
+        self.assertIn("22:08 Spirit Burn", self.t.split("- Solomon (final net worth")[1].split("\n")[0])  # 1328 s
+        self.assertIn("Victor 77", self.t.split("Map pings")[1].split("\n")[0])
+        self.assertIn("and 16,219 from non-hero units", self.t)     # dealer slot 0, stat_type 0 groups, to slot 7
+        self.assertIn("**immunity** Metal Skin 23:34", self.t)      # bought 1414 s
 
     def test_unspent_and_imbue(self):
         self.assertIn("20:00 4,233", self.t)                       # 16,233 - 12,000 of items held
@@ -71,21 +90,31 @@ class MatchFactsTests(unittest.TestCase):
     def test_build_json_runs_in_the_calculator(self):
         sys.path.insert(0, ROOT)
         from coach import tools as CT
-        blobs = [json.loads(m) for m in re.findall(r"`(\{\"(?:hero|target_hero|holder_hero)\".*?\})`", self.t)]
-        focus = [b for b in blobs if "hero" in b and "hero_items" not in b]
+        blobs = [json.loads(m) for m in re.findall(r"`(\{\"(?:hero|target_hero)\".*?\})`", self.t)]
+        focus = [b for b in blobs if "hero" in b]
         target = [b for b in blobs if "target_hero" in b]
-        answers = [b for b in blobs if "hero_items" in b]          # what_answers arguments
-        holders = [b for b in blobs if "holder_hero" in b]         # ability_numbers holder arguments
         self.assertGreater(len(focus), 5)
         self.assertGreater(len(target), 5)
-        self.assertEqual(len(answers), 12)
-        self.assertEqual(len(holders), 12)
-        # pickups go in as the calculator's keys; an imbued enemy's measured tech_power is not passed as spirit_power
         self.assertTrue(any("pickups" in b for b in focus))
-        self.assertTrue(any("holder_pickups" in b for b in holders))
-        for a, h in zip(answers, holders):
-            self.assertEqual("spirit_power" in a, "holder_imbue" not in h, (a, h))
         self.assertNotIn("does not take", self.t)
+        # enemy tool lines: one per enemy per snapshot, turned into what_answers / ability_numbers arguments
+        sec = self.t.split("### Enemy builds for the tools")[1].split("### Purchase times")[0]
+        answers, holders = [], []
+        for hero, body in re.findall(r"\*\*([^*]+)\*\* \(abilities:.*?\n\n((?:- .*\n)+)", sec):
+            for ln in body.splitlines():
+                m = re.match(r"- [\d:]+: souls (\d+); tiers (\[[^]]*\]); items (\[[^]]*\])(?:; imbue (\[[^]]*\]))?"
+                             r"(?:; pickups (\{[^}]*\}))?; measured at [\d:]+: SP (\w+)", ln)
+                self.assertTrue(m, ln)
+                souls, tiers, items, imb, pk, sp = m.groups()
+                a = {"hero": hero, "hero_items": json.loads(items), "hero_souls": int(souls), "ability_tiers": json.loads(tiers)}
+                if not imb and sp != "None":
+                    a["spirit_power"] = int(sp)
+                h = {"holder_hero": hero, "holder_items": json.loads(items), "holder_souls": int(souls)}
+                if imb: h["holder_imbue"] = json.loads(imb)
+                if pk: h["holder_pickups"] = json.loads(pk)
+                answers.append(a); holders.append(h)
+        self.assertEqual(len(answers), 24)                          # 6 enemies x 4 times
+        self.assertTrue(any("holder_pickups" in h for h in holders))
         for b in focus[:3] + [{**focus[-1], **target[-1]}]:
             r = CT.run_tool("calculator", b)
             self.assertFalse(r["is_error"], r["content"][:300])
@@ -93,7 +122,7 @@ class MatchFactsTests(unittest.TestCase):
             r = CT.run_tool("what_answers", b)
             self.assertFalse(r["is_error"], r["content"][:300])
         sys.path.insert(0, os.path.join(ROOT, "ontology", "structured"))
-        for b in holders[:2]:
+        for b in [h for h in holders if h["holder_hero"] in ("Lash", "Victor")][:3]:
             ab = {"Lash": "Ground Strike", "Victor": "Pain Battery", "Paige": "Conjured Fortress", "Shiv": "Serrated Knives",
                   "Haze": "Sleep Dagger", "Graves": "Grasping Hands"}.get(b["holder_hero"])
             if ab:
@@ -107,7 +136,7 @@ class MatchFactsTests(unittest.TestCase):
 
     def test_other_hero_runs(self):
         t = facts("Lash")
-        self.assertIn("# Match 154070738: facts for Lash", t)
+        self.assertIn("# Match 154070738, hero Lash: match facts", t)
         self.assertIn("## Lash: deaths in context", t)
 
 
@@ -135,8 +164,31 @@ class MatchFacts2Tests(unittest.TestCase):
         self.assertRegex(d6, r"\| \+0 s 25:57 \|.*\| Drifter 1 m")
 
     def test_resist_source_flagged(self):
-        # 1,091 prevented by bullet resist at 18-21 with only a 1% pickup held
-        self.assertIn("18:00-21:00 1,091 of 4,068 aimed (27%; known: pickups +1%; more than the known sources", self.t)
+        # 1,091 prevented by bullet resist at 18-21 with only a 1% pickup held; Haze: 1,078 prevented, 1,849 taken
+        self.assertIn("18:00-21:00 1,091 of 4,068 aimed (27%; known 1%: pickups 1) [above known; booked against Haze "
+                      "1,078 of 2,927 (37%)]", self.t)
+        # melee: bullet resist counts (Metal Skin 12 + pickup 1 -> 13%), so 16% is not flagged
+        self.assertIn("21:00-24:00 244 of 1,541 aimed (16%; known 13%: Metal Skin (bullet) 12, bullet pickups 1);", self.t)
+        self.assertIn("and 7,712 from non-hero units", self.t)      # dealer slot 0 groups to slot 11
+
+
+class ReviewRequestTests(unittest.TestCase):
+    """coach/review.py's assembly: the live opinion block reframed, enemy cards cut to the kit (test-3 gap reports)."""
+    def test_opinion_reframed_and_cards_cut(self):
+        sys.path.insert(0, ROOT)
+        from coach import review as RV
+        op, missed = RV.review_opinion(RV.LV.opinion_layer()[0])
+        self.assertEqual(missed, [])
+        self.assertNotIn("the read shows", op)
+        self.assertIn("The match record shows positions each second", op)
+        cards = ("=== Enemies ===\nEach enemy: the structured card x\n\"debuff set\" = y\n=== Lash (enemy) ===\n"
+                 "Lash · HP 740, stamina 3, move 7.2m/s; damage profile hybrid (z)\n"
+                 "  T2 slow → enemy 40% 3s | answers: Unstoppable blocks; debuff set\n")
+        out = RV.trim_enemy_cards(cards)
+        self.assertNotIn("answers:", out)
+        self.assertNotIn("debuff set", out)
+        self.assertIn("Lash · HP 740, stamina 3, move 7.2m/s\n", out)
+        self.assertIn("  T2 slow → enemy 40% 3s", out)
 
 
 if __name__ == "__main__":

@@ -16,9 +16,10 @@ Steps:
    only; upgrade paths, headshot / falloff tables and open questions left out) + items (the player's in full, the
    enemies' and the rest by name) + the review sections of macro.md (objective rewards, unsecured souls, Mid Boss,
    respawn / bounty / comeback; the Rift only when the record has a Rift trace) + an index line of what was left
-   out and which tool gives it + opinion block (breakpoint 1); --whole-rules sends the live coach's whole block;
-   user = the heroes in the match (same block as the live coach, without the focus sheet's base-kit sections 3
-   and 5, damage-profile labels marked "base kit, no items") + the match facts (breakpoint 2).
+   out and which tool gives it (economy and slots page, Dispel / cleanse tables, shop items nobody bought) +
+   opinion block, reframed for a review (REVIEW_OPINION_SWAPS) (breakpoint 1); --whole-rules sends the live
+   coach's whole block; user = the heroes in the match (the live coach's block without the focus sheet's sections
+   3-5, enemy cards cut to kit and numbers, no per-effect answers) + the match facts (breakpoint 2).
 4. data/reviews/<id>_<hero>_review.md (the review, then the tool calls it made) and _review_transcript.json.
 
 The API key is read only from ANTHROPIC_API_KEY at call time; it is never printed or written. Standard library only.
@@ -174,12 +175,14 @@ def macro_block(include_rift=True):
     return f"=== {MACRO} (sections: {', '.join(titles)}) ===\n{head}\n\n" + "\n\n".join(secs)
 
 
-SHEET_DROP = ["## 3. Damage profile", "## 5. What the kit leans on"]
+SHEET_DROP = ["## 3. Damage profile", "## 5. What the kit leans on", "## 4. Effects this hero applies"]
 
 
 def trim_sheets(sheets):
     """Drop the focus hero's whole-sheet sections 3 (base-kit damage profile) and 5 (kit leans): both are arithmetic
-    on the base kit with no items, and the match record measures what happened (gap reports: never used)."""
+    on the base kit with no items, and the match record measures what happened (gap reports: never used); and
+    section 4 (the effects the player's own kit applies, with the items enemies would answer them with: test-3 gap
+    reports, unused in a review of the player)."""
     for h in SHEET_DROP:
         while True:
             i = sheets.find("\n" + h)
@@ -197,10 +200,12 @@ def trim_sheets(sheets):
 # used. With a match given, the rules block keeps the general rule pages but drops those parts, keeps table rows only
 # for the heroes in the match, and lists items bought in the match in full and the rest by name; everything cut
 # is one tool call away (named in the index line).
+REVIEW_SKIP_PAGES = {"ontology/mechanics/economy_and_slots.md"}   # test-3 gap reports: unused post-match
 PAGE_DROP = {   # page -> level-2 sections dropped (their "### Settled from the wiki" subsection is kept)
     "ontology/mechanics/economy_and_slots.md": ["Upgrade paths", "Not in the game files"],
     "ontology/mechanics/damage_and_stacking.md": ["Headshots / crits", "Falloff", "Not in the game files"],
-    "ontology/mechanics/removal_and_immunity.md": ["Not in the game files"],
+    "ontology/mechanics/removal_and_immunity.md": ["Not in the game files", "Dispel Magic: what it removes",
+                                                   "Item cleanses and immunities", "Hero abilities that cleanse"],
     "ontology/mechanics/healing_and_antiheal.md": ["Not in the game files"],
 }
 
@@ -262,33 +267,78 @@ def item_block(mine, enemy):
     return (f"=== {LV.ITEMS}: the {len(full)} items the player bought, one line each ===\n"
             + head.split(": ", 1)[1] + "\n" + "\n".join(full)
             + "\n\nItems the enemies bought (name, slot tier cost; `lookup` for the entry): "
-            + names(lambda n: n in enemy and n not in mine)
-            + "\n\nEvery other shop item: " + names(lambda n: n not in enemy and n not in mine))
+            + names(lambda n: n in enemy and n not in mine))
 
 
 def review_rules_block(match, hero=None):
     heroes, allh, mine, enemy = match_scope(match, hero)
     parts = ["<rules_and_numbers>"]
     for p in LV.RULES_PAGES:
+        if p in REVIEW_SKIP_PAGES:
+            continue
         parts.append(f"=== {p} (cut to this match's heroes; see the index line at the end) ===\n"
                      + trim_page(p, LV.read_text(p).strip(), heroes, allh))
     parts.append(item_block(mine, enemy))
     koth = custom_stat(match, "Comeback Gold Koth")
     parts.append(macro_block(include_rift=bool(koth)))
-    parts.append("Left out of this request, one tool call away: other heroes' rows of the Dispel Magic / cleanse / "
-                 "healing tables (`lookup`, `interaction`, `what_answers`); upgrade paths, headshot and falloff "
-                 "numbers, open questions (`lookup` on the item or ability; the mechanics pages in "
-                 "ontology/mechanics/); full item entries (`lookup`); hero sheets' base-kit damage profile and "
-                 "kit-lean sections (`ability_numbers`, `calculator`)"
+    parts.append("Left out of this request, one tool call away: the Dispel Magic, item-cleanse and hero-cleanse "
+                 "tables and other heroes' healing rows (`interaction`, `what_answers`, `lookup`); the economy and "
+                 "slots page (investment steps, slots, level thresholds: the calculator applies them; the page is "
+                 "ontology/mechanics/economy_and_slots.md); upgrade paths, headshot and falloff numbers, open "
+                 "questions (`lookup`; ontology/mechanics/); full item entries and every shop item nobody in this "
+                 "match bought (`lookup`); the effects the player's own kit applies, and the items that answer each "
+                 "enemy effect (`what_answers`, `interaction`); hero sheets' base-kit damage profile and kit-lean "
+                 "sections (`ability_numbers`, `calculator`)"
                  + ("" if koth else "; the Unstable Rift section of macro.md (no Rift trace in this record)") + ".")
     parts.append("</rules_and_numbers>")
     return "\n\n".join(parts)
+
+
+# The opinion block is written for the live coach, which sees one screenshot ("the read"). For a review the match
+# record is the state, and it shows lanes, Mid Boss, positions and souls lost on death. Until playbook/situations.md
+# has a review section (its owner writes it), these phrase swaps reframe the live block; each is reported by the
+# dry run if the playbook text no longer has it. Nothing else in the block changes.
+REVIEW_OPINION_SWAPS = [
+    ("## For a live prompt", "## Opinion layer, reframed for a post-match review by coach/review.py"),
+    ("in the state read's own terms", "as the live coach's screen read names it"),
+    ("The read's own lines (the 5% gap, the fed mark) are the reader's conventions; where a line below says",
+     "Where a line below says"),
+    ("**What to buy, in states the read shows**", "**What to buy, by game state**"),
+    ("A death panel is on screen", "A death (in a review: each of the player's deaths, with the killer and the damage "
+                                   "the record gives)"),
+    ("the read does not show teammates' items, so say what you assume", "the match record lists teammates' items with "
+                                                                         "their purchase times"),
+    ("Gap reads BEHIND", "Team behind in net worth"),
+    ("Gap reads AHEAD", "Team ahead in net worth"),
+    ("**Play advice whose condition the read shows**", "**Play advice, by game state**"),
+    ("**Map play the read cannot confirm.** The read shows no waves, lanes, Rift, Mid Boss, ults or soul bag. Use one "
+     "of these only by naming its condition as an assumption and what would confirm it.",
+     "**Map play.** The match record shows positions each second (lanes, who was near whom), objectives and Mid Boss "
+     "with times, and souls lost on death; it does not show waves, Rift or Urn events, ultimate casts or the soul "
+     "bag. Where a line's condition is one of those, name it as an assumption."),
+    ("**No sourced principle yet** for these states the read shows:", "**No sourced principle yet** for these states:"),
+]
+
+
+def review_opinion(op):
+    """-> (the live opinion block reframed for a review, [swaps that no longer match the playbook text])."""
+    missed = []
+    for old, new in REVIEW_OPINION_SWAPS:
+        pat = r"\s+".join(re.escape(w) for w in old.split())
+        op, n = re.subn(pat, lambda m: new, op)
+        if not n:
+            missed.append(old[:60])
+    return op, missed
 
 
 def system_text(items, match=None, hero=None):
     """The system block. With the match record, the rules part is cut to the match (review_rules_block); without
     it, the live coach's whole rules block plus the macro sections."""
     op, which = LV.opinion_layer()
+    op, missed = review_opinion(op)
+    if missed:
+        print("opinion block: these review swaps no longer match playbook/situations.md: " + "; ".join(missed), flush=True)
+    which += ", reframed for a review"
     if match is not None:
         rules = review_rules_block(match, hero)
     else:
@@ -298,6 +348,34 @@ def system_text(items, match=None, hero=None):
              f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
              f'source="{LV.SITUATIONS}, section {which}">\n{op}\n</opinion>']
     return "\n\n".join(parts)
+
+
+ENEMY_LEGEND = ("Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade tier): "
+                "the kit, each effect with its numbers, damage numbers with their scaling, upgrade lines. The shop "
+                "items that block, remove or reduce each effect are left out of the review request: `what_answers` "
+                "(hero) and `interaction` (item, ability) return them.")
+
+
+def trim_enemy_cards(sheets):
+    """Enemy cards down to the kit and its numbers (test-3 gap reports: the per-effect answer lists were ~6k tokens
+    and are what `what_answers` returns; the base-kit damage profile was never used): drop each effect's
+    `| answers: ...`, the answer legends, and the base-kit damage-profile clause of each card's first line."""
+    i = sheets.find("=== Enemies ===")
+    if i < 0:
+        return sheets
+    head, body = sheets[:i], sheets[i:]
+    out = []
+    for ln in body.splitlines():
+        if ln.startswith(('"debuff set"', '"debuff resist"')):
+            continue
+        if ln.startswith("Each enemy: the structured card"):
+            out.append(ENEMY_LEGEND)
+            continue
+        ln = re.sub(r" \| answers: .*$", "", ln)
+        if " · HP " in ln:
+            ln = re.sub(r"; damage profile .*$", "", ln)
+        out.append(ln)
+    return head + "\n".join(out)
 
 
 def label_profiles(sheets):
@@ -412,13 +490,14 @@ def main():
         with open(mpath, encoding="utf-8") as f:
             match = json.load(f)
     F, R, hero = roster(match, a.hero)
+    print(f"match {mid}, hero {hero}", flush=True)
     print(fetch_build(match, F, rel("data/matches/builds")), flush=True)
     slug = LV.slug(hero)
     facts_path = rel(f"data/reviews/{mid}_{slug}_facts.md")
     facts = run_facts(mpath, hero, facts_path)
     print(f"facts: {os.path.relpath(facts_path, PROJECT)} ({len(facts):,} chars)", flush=True)
     sheets, board, missing = LV.hero_sheets(R)
-    sheets = label_profiles(trim_sheets(sheets))
+    sheets = label_profiles(trim_enemy_cards(trim_sheets(sheets)))
     if missing:
         print("no hero sheet for: " + ", ".join(missing), flush=True)
     body = request_body(a, system_text(a.items, None if a.whole_rules else match, hero), sheets, facts, hero, mid)
