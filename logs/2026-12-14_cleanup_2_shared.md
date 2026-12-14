@@ -134,3 +134,22 @@ an unknown-name error where a SystemExit used to pass through them and end the p
 buy_moment 335, the calculator's self-check and structured cross-check, hub/server 254 and 735.
 
 Result `g3`: IDENTICAL to base; 91 tests OK; self-check 0; structured identical; extras IDENTICAL.
+
+## 4. data_tools/match_facts.py as functions (commit "match_facts build()")
+
+Script `g4_match_facts.py` (scratchpad): the argparse lines move into `main(argv=None)`; everything that ran at module
+level after them (about 1,430 lines) becomes the body of `build(record, hero, source="", builds, assets, structured,
+screens=None) -> (text, values)`, indented by four spaces, except the 13 lines that continue a multi-line string
+(found with `tokenize`, left as they were so no string changes). Checked before: no module-level name shadows a
+builtin (an assignment would make it local to the whole function); no `global`, `exec` or `locals()`. The hero check
+raises InputError; `main()` (decorated) exits with the same message. `values` = match id, hero, team, result,
+duration, team kills and net worth, taken where the page computes them (the name `tk` is reused further down).
+In-process checks: two builds in a row give the same page; the catalogue's dicts are unchanged after three builds.
+
+coach/review.py `run_facts` and eval/test_match_facts.py `facts()` call `build` directly (no subprocess). The review
+still writes data/reviews/<id>_<hero>_facts.md the same way; on a hero missing from the match the message keeps its
+`match_facts.py failed (1): ...` form (the review's own roster check catches that case first anyway).
+
+The `build_examples.py` sentence is printed only with `--screens` (not in any golden): fixed in step 5.
+
+Result `g4`: IDENTICAL to base; 91 tests OK; self-check 0; structured identical; extras IDENTICAL.

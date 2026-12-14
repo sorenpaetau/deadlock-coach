@@ -28,7 +28,6 @@ import argparse
 import json
 import os
 import re
-import subprocess
 import sys
 import time
 
@@ -44,6 +43,7 @@ from coach import tools as CT           # noqa: E402
 from game import catalog                # noqa: E402
 from game import record as REC          # noqa: E402
 from game.errors import InputError, exits_on_input_error  # noqa: E402
+from data_tools import match_facts as MF  # noqa: E402
 
 API = REC.API
 TEMPLATE = "coach/review_prompt.md"
@@ -121,13 +121,15 @@ def fetch_build(match, F, builds_dir):
 
 
 def run_facts(match_path, hero, out):
-    cmd = [sys.executable, "-I", "-X", "utf8", rel("data_tools/match_facts.py"), match_path, "--hero", hero,
-           "--out", out]
-    p = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
-    if p.returncode != 0 or not os.path.exists(out):
-        raise InputError(f"match_facts.py failed ({p.returncode}): {(p.stderr or p.stdout).strip()[-1500:]}")
-    with open(out, encoding="utf-8") as f:
-        return f.read()
+    """data_tools/match_facts.py's page for the hero, written to `out` and returned."""
+    try:
+        text, _ = MF.build(REC.load(match_path), hero, match_path)
+    except InputError as e:
+        raise InputError(f"match_facts.py failed (1): {e}")
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(text)
+    return text
 
 
 MACRO = "ontology/mechanics/macro.md"

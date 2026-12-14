@@ -6,9 +6,6 @@
 import json
 import os
 import re
-import subprocess
-import sys
-import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,14 +16,9 @@ needs_assets = unittest.skipUnless(ASSETS, "needs data/api_assets/: run python d
 
 
 def facts(hero, match=MATCH):
-    with tempfile.TemporaryDirectory() as d:
-        out = os.path.join(d, "f.md")
-        p = subprocess.run([sys.executable, "-I", "-X", "utf8", os.path.join(ROOT, "data_tools", "match_facts.py"),
-                            match, "--hero", hero, "--out", out], capture_output=True, text=True, encoding="utf-8")
-        if p.returncode:
-            raise AssertionError(p.stderr[-2000:])
-        with open(out, encoding="utf-8") as f:
-            return f.read()
+    from data_tools import match_facts as MF
+    from game import record as REC
+    return MF.build(REC.load(match), hero, match)[0]
 
 
 @needs_assets
