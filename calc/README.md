@@ -1,78 +1,81 @@
-# deadlock_calc: item and ability maths
+# calc: what a player computes at the shop
 
-Stdlib Python (`deadlock_calc.py` plus `item_models.py`). It loads the game files (build 6913) and prints, for a
-hero, a soul count and an item list:
+Stdlib Python over the game files (build 6913). It answers the arithmetic a strong player does before buying,
+and says what each number stands on. It does not model how a fight goes unless asked to (`--scenario`).
 
-- **Gun:** bullet damage, headshot, fire rate, clip, reload, burst / sustained DPS, falloff, DPS vs a target
-  after its resist and your shred, and **gun DPS in a fight** (headshot rate, resist-ignoring bullets, bullet
-  procs such as Tesla Bullets, Mystic Shot, Headhunter, Lucky Shot, Express Shot, Mercurial Magnum).
-- **Abilities, responding to the build:** per ability, cooldown (after cooldown reduction, including imbued and
-  ultimate-only sources), charges and time between charges, cast range, duration, every timer on the card
-  (stun, slow, lifetime...) with "not extended by duration items" where the card has no duration marker, the
-  timer **on the target after its debuff resist**, uptime (duration / cooldown), casts in a fight, each damage
-  line as base + coefficient x Spirit Power, and damage in a fight vs the target.
-- **Item damage in a fight:** Toxic Bullets, Mystic Burst, Tankbuster, Decay, Scourge, Alchemical Fire, Torment
-  Pulse, the active nukes (Cold Front, Arctic Blast, Silence Wave, Phantom Strike...), Spirit Burn, Lightning
-  Scroll, Focus Lens; plus damage to other enemies (Ricochet, Tesla jumps, Mystic Reverb), kept separate.
-- **Defence:** max health, regen, resists, debuff resist, lifesteal, effective HP; and **EHP in a fight**,
-  adding barriers (Grit, Ward, shields, Kevlar...), heals (Headhunter, Healing Nova, Medic Bullets...), bullet
-  immunity (Metal Skin), deflection (Plated Armor), and what you do to the enemy's damage (Inhibitor,
-  Juggernaut, Rusted Barrel, Silencer).
-- `--compare`: each candidate in turn, the change to every number above (ability cooldowns, durations,
-  uptime, damage per ability included), per 1,000 souls paid, the investment step it crosses, the item's
-  effects with their assumptions, the change at the low and high end of those assumptions, one "no number
-  for:" line (movement, stealth, crowd control, help to teammates...) and the unsettled rules it touches.
+| what a player computes | where | footing |
+|---|---|---|
+| price, slot, what selling returns; an upgrade pays the list price less every held component, at any depth | `shop.candidate`, `game/economy.price_for` | [file] Components, [record] `record_check.py --upgrades` |
+| the stat panel: Spirit Power, weapon damage %, max health, resists | `shop.state` (`compute`, default mode) | [record] SP, weapon %, max health (match records); resists [file] |
+| the gun: per bullet, fire rate, clip, reload, sustained DPS | `shop.render_state` | [file], at the panel; no headshots, range or stacks in it |
+| effective health against one damage type: HP / (1 - resist) | `shop.ehp_rows` | [wiki] the resist formula; no fight length |
+| a resist that holds only below a health fraction: each part of the bar through its own resist | `R["ehp_health_bar"]` | [file] the gate, [wiki] the formula; exact, no weight |
+| souls to the next spending step, per category, and which candidates complete it | `shop.state["steps"]`, `shop.next_steps` | [file] the investment table, step function [record] |
+| what +N Spirit Power or weapon damage does to a named ability's hit, with each step | `ontology/structured/numbers.py` through `query.ability_numbers` | each step tagged [file] / [wiki] / [inferred] |
+| a threshold item (Spellbreaker 175) against an enemy's hits at each of its real states | `shop.enemy_state`, `shop.thresholds` | [file]; states from the enemy's conditional items (Enchanter's Emblem above 65% health) |
+| whether an enemy ability can be removed, blocked or interrupted, and by what | `query.answers_for_*_rows`, `query.interaction`; `deny_words` here | as the ontology labels it (confirmed / wiki / by rule / inferred / not established) |
+| timers: cooldown, duration, charges, and what changes them | `query.ability_numbers` | [file] cards, [wiki] combination rules |
 
-Per-item notes (what each line becomes, with which assumption, and what has no number): `MODEL_NOTES.md`.
-Formulas and sources: `ontology/mechanics/formulas.md`, `timers.md`, `wiki_lookups.md` section 13.
+A line that holds only sometimes (a health gate, stacks, range, an active, a proc) is never folded into a
+default number. It is listed under "only while" with its value while it holds (`R["conditions"]`). `compute(...,
+on={"hp_above_65"})` counts the lines of one state at full value, which is how an enemy's Spirit Power is read
+"below 65% health" and "above 65% health".
+
+## The coach's tools
+
+`coach/tools.py` serves these to the model as five tools: `build` (my state, candidates, an optional sale, an
+optional enemy, a damage mix), `ability`, `lookup`, `counters`, `opinion`. Each returns one short form and a
+`detail` form, starts with its kind and the footing legend once, and refuses an unknown argument by naming the
+valid ones. The old names (`calculator`, `ability_numbers`, `what_answers`, `interaction`) still work as thin
+wrappers with a deprecation line, until the live request moves to the new names.
+
+## The scenario switch (off by default)
+
+`calc/scenario.py` holds the fight model: hit rates, fight length, uptime, casts per fight, share of time in
+range, hits per fight, uptime-weighted debuffs, the low..high ranges built on them, and the long report and
+compare tables. Nothing on the default path imports it. It runs only when asked: `--scenario` (or `--assume
+name=value`) on the command line, `compute(..., scenario={})` in code, `"scenario": true` or `{"fight_s": 20}` in
+the `build` tool. Its assumptions (`ASSUMPTIONS` in `deadlock_calc.py`, each with a default, a low and a high end)
+are printed at the top whenever it is on. None of these 27 assumptions has been checked against anything; a
+number from the scenario is a what-if, not a fact. `--assumptions` lists them.
 
 ```powershell
 $py = "python"     # or the full path to python.exe
-& $py -I calc\deadlock_calc.py Seven --souls 18000 --items "Extra Spirit" "Mystic Burst" "Extra Charge" --tiers 1,2,1,0 `
-      --imbue "Duration Extender:2" --target Haze --target-items "Debuff Reducer" `
-      --compare "Superior Cooldown" "Duration Extender" "Improved Spirit"
-& $py -I calc\deadlock_calc.py Haze --souls 20000 --items "Swift Striker" "Extended Magazine" "Headshot Booster" `
-      --target Abrams --target-items "Bullet Resilience" --compare "Toxic Bullets" "Tesla Bullets" "Headhunter"
-& $py -I calc\deadlock_calc.py --assumptions     # the assumption table
-& $py -I calc\deadlock_calc.py --item-notes      # per-item notes (source of MODEL_NOTES.md)
-& $py -I calc\deadlock_calc.py --selfcheck
+& $py -X utf8 -I calc\deadlock_calc.py Venator --level 30 --items "Extra Health" "Spirit Resilience" --tiers 3,3,1,3 `
+      --target Seven --target-souls 42400 --target-items "Enchanter's Emblem" --target-tiers 3,2,3,3 `
+      --compare Colossus Silencer Spellbreaker --free-slots 1
+& $py -X utf8 -I calc\deadlock_calc.py Venator --level 30 --items "Extra Health" --compare Colossus --scenario
+& $py -X utf8 -I calc\deadlock_calc.py --selfcheck
+& $py -X utf8 -I calc\deadlock_calc.py --item-notes      # source of MODEL_NOTES.md (scenario on)
 ```
 
-Options (old ones unchanged): `--souls N` or `--level L`; `--items`; `--compare`; `--tiers a,b,c,d`;
-`--range M`; `--target-bullet-resist`, `--target-spirit-resist`, `--target-crit-reduction`; `--barrier N`;
-`--data` / `--api` / `--sheets`. New: `--target HERO [--target-souls N] [--target-items ...]` (the target's max
-HP, resists, debuff resist and headshot reduction come from the calculator; explicit `--target-*` flags win),
-`--target-debuff-resist PCT`, `--target-hp N`, `--imbue "Item:slot"`, `--assume name=value` (repeatable),
-`--assumptions`, `--item-notes`.
+## Unsettled rules
 
-## Facts, assumptions and unsettled rules are printed apart
+No file value and no wiki statement settles these; each is a named setting in `UNSETTLED` at the top of
+`deadlock_calc.py`, a number that passes through one is marked with its name, and the default report lists the
+ones it used: `UPGRADE_SCALE_DELTA`, `CLIP_ROUNDING`, `BARRIER_REDUCED_BY_RESIST`, `SPECIAL_CDR_POOL`,
+`RADIUS_STACKING`, `DEBUFF_RESIST_STACKING`, `BUILDUP_RULE`, `SPIRIT_AMP_RULE`, `OUT_DAMAGE_STACKING`,
+`AURA_INCLUDES_SELF`, `INTENSIFY_RAMP`, `COUNT_HIDDEN_STATS`, `FALLOFF_RANGE_ITEMS`, `CHARGE_RECHARGE`, `ITEM_CDR`,
+`CULTIST_UPTIME`, `EXPRESS_SHOT`, `LUCKY_SHOT`, `REVERB_TARGETS`, `WEAPON_SCALED_ABILITY`, `MELEE_SCALED_ABILITY`,
+`HEADSHOT_FLAT_CRIT`. Rules the wiki settled (several duration / CDR / range sources combine as 1 - prod(1 - x);
+Boundless Spirit's % multiplies total Spirit Power; ability CDR does not touch items; debuff resist shortens
+durations, not delays) are tagged [wiki] and not flagged. The fraction of the health bar a health-gated resist
+covers is the gate itself (50% for "below 50% health"); whether the game measures the gate before or after the
+hit is not known.
 
-- **Facts** come from the cards: every number an item or ability line contributes is read by its key, with its
-  Spirit Power and per-boon scaling.
-- **Assumptions** are about how a fight goes (fight length 10 s, 25% headshots, half the fight above 65% HP...).
-  They live in one table, `ASSUMPTIONS` at the top of `deadlock_calc.py`, each with a default, a low and a high
-  end. Every number that depends on one is printed with `[name=value]`; `--compare` adds the change at the low
-  and high end. Change any with `--assume fight_s=20 hs_rate=0.4`.
-- **Unsettled rules** (no file value, no wiki statement) stay named settings at the top of the script, listed
-  in `UNSETTLED`. A number that passes through one is marked `*NAME`, and the report ends with the list.
-  Rules the wiki settled on 2026-12-13 are tagged `[wiki]` there and are not flagged: several duration / CDR /
-  range sources combine as 1 - prod(1 - x); lifesteal the same way; Boundless Spirit's % multiplies total SP;
-  ability CDR does not touch items (Transcendent Cooldown's item CDR does) or time between charges; bonus
-  charges need a charged ability; debuff resist shortens durations, not delays; Ability Duration also lengthens
-  item effects (except fixed-total heals).
+Enemy shred on you: the enemy's items' shred is applied to your resists at its value while applied (the
+scenario averages it over its uptime instead), by the settled rule (resists multiply, shreds multiply
+separately, then subtract [wiki: `ontology/mechanics/wiki_lookups.md` section 2]). Hero abilities' shred
+(Slice and Dice) is given as a figure.
 
-Two views of the target's resist: "after shred" assumes every shred you own is on the target (the old meaning,
-used for "sustained DPS vs target"); "fight average" multiplies each conditional shred by its uptime
-assumption and is used for every "in a fight" number.
+## One routine for ability numbers
 
-Enemy shred on you (2026-12-13): `--attacker-items ...` (the items of the enemies hitting you) and/or
-`--enemy-shred bullet=10,spirit=8+10` lower your own resists before effective HP, by the settled rule (resists
-multiply, shreds multiply separately, then subtract [wiki: `ontology/mechanics/wiki_lookups.md` section 2]).
-With `--target` and `--target-items` but no attacker flag, the target's items are used as the attacker's and the
-note says so; with neither, the report says "enemy shred on you: NONE ASSUMED". Item shred uses the item models'
-fight averages (`shred_of()`); hero abilities' shred (Slice and Dice) is not modelled: give it as a figure.
-In `--compare`, a candidate that gives immunity (Metal Skin, Ethereal Shift) is flagged on its row with the
-seconds in words and is not ranked against resist on EHP, which cannot price seconds.
+`ontology/structured/numbers.py` is the kernel: reading a card's fields, adding Spirit Power / weapon / melee
+scaling, applying the duration, cooldown, range and charge markers, and naming a damage type, each step returned
+with its tag. `query.ability_numbers` (the `ability` tool), the calculator's per-ability numbers and the
+structured build (`build.py`, damage rows) all call it. It lives on the ontology side because the ontology is
+the published, versioned layer and the calculator is one of its users. Upgrade tiers are still applied twice
+(the calculator's own loop and the query's), kept in step by `ontology/structured/test_interactions.py`.
 
 ## Checks (`--selfcheck`, 2026-12-13)
 
@@ -90,7 +93,16 @@ seconds in words and is not ranked against resist on EHP, which cannot price sec
 - Upgrade rule: Headshot Booster + Headhunter, and Extra Spirit + Boundless Spirit, equal the upgrade alone.
 - `eval/test_gameplay_regressions.py` CalculatorTests (written by the red team): 9 of 9 pass.
 
-## Checked against match records (`record_check.py`, 2026-12-13)
+## Checked against match records (`record_check.py`, 2026-12-13; counts updated 2026-12-14)
+
+Now (2026-12-14, six local records, 672 player-samples, counted by `record_check.sample_count()`, never
+written down): Spirit Power 531 exact, weapon damage % 433 (+1 within rounding), max health 520 (+37 within
+rounding); unexplained 31 / 22 / 28. The test (`eval/test_coach_tools.py RecordCheckTests`) uses four records,
+468 samples, limit 20 unexplained per stat: Spirit Power and max health have 22 each, all the new misses in
+154141192 and mostly after 35:00. That test fails on purpose until the cause is found; see
+`logs/2026-12-14_step4_calculator_tools.md`.
+
+The first pass, for the record:
 
 deadlock-api match records measure, at every stats sample, each hero's `tech_power`, `weapon_power` and
 `max_health`. `python -X utf8 -I calc/record_check.py --all` rebuilds the calculator's inputs from the record
@@ -131,8 +143,8 @@ holding both), which with the wiki's single "Bonus Weapon Damage" multiplier set
 additive. Not settled by the record: `UPGRADE_SCALE_DELTA` (no per-hit ability damage in these fields), and
 every rule about damage taken (resists, barriers).
 
-For an imbued ability, trust the calculator's per-ability Spirit Power (`ability_numbers` prints it as stat
-panel + conditional average + imbue), not the record's `tech_power`, which never contains the imbue.
+For an imbued ability, trust the calculator's per-ability Spirit Power (the `ability` tool prints it as stat
+panel + imbue, and names the conditional lines left out), not the record's `tech_power`, which never contains the imbue.
 
 ## What is still not a number
 
@@ -142,14 +154,14 @@ panel + conditional average + imbue), not the record's `tech_power`, which never
   depends on what the enemy does (Return Fire, Witchmail, Rebuttal's return), Cheat Death. Each item's line
   says which of these it has.
 - Weapon-scaled ability damage (Venator's grenade, Gutshot and ultimate, Rat King, Deadman Danny, Haze's
-  Fixation): counted as base + k x bonus weapon damage % (items + Weapon investment, conditional items averaged),
+  Fixation): counted as base + k x bonus weapon damage % (items + Weapon investment, the stat panel),
   the same form as Spirit Power; unsettled rule `WEAPON_SCALED_ABILITY` (the wiki says these scale on bonus
   weapon damage only; the files give k, not the formula). Melee-scaled lines (Bebop, Drifter, Calico, Viscous,
   Billy, Silver, Yamato): base + k x the hero's light or heavy melee, rule `MELEE_SCALED_ABILITY`. Not modelled,
   and said on the row: Kinetic Carbine's base-weapon scaling (`weapon_power`) and healing-scaled lines.
   Per-second ability damage with no duration on the card (Lightning
   Ball): printed, not in the fight total (time on target unknown).
-- Shooting and casting compete for time; the fight total adds them anyway and says so.
+- Shooting and casting compete for time; the scenario's fight total adds them anyway and says so.
 - Enhanced and Corrupted item variants.
 - Lines only in the cards' hidden `Other` block (Improved Spirit +75 HP, Refresher +15/+14 resist, Witchmail 7%
   CDR...): not on the tooltip, not counted (`COUNT_HIDDEN_STATS`), listed in the output.

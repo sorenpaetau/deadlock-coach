@@ -142,8 +142,9 @@ out/        items.md and heroes/*.md: the two generated inputs every prompt uses
 game/       shared by every tool: catalog.py (the one reader of data/deadlock-data and data/api_assets), text.py
             (clocks, slugs, edit distance), economy.py (upgrade price, souls per slot, steps, slots), record.py
             (match record path, polite fetch, inventory at a time), errors.py (InputError; main() turns it into exit)
-calc/       deadlock_calc.py (the calculator, --selfcheck), item_models.py, record_check.py, MODEL_NOTES.md
-coach/      tools.py (the model's six tools), loop.py (tool loop), api.py (Messages API client, prices),
+calc/       deadlock_calc.py (the calculator, --selfcheck), shop.py (what a player computes at the shop),
+            scenario.py (the fight model, off by default), item_models.py, record_check.py, MODEL_NOTES.md
+coach/      tools.py (the model's five tools), loop.py (tool loop), api.py (Messages API client, prices),
             prompt.py (prompt pieces and hero block shared by live and review), review.py (post-match review),
             snapshot.py (one moment as a plain JSON-able dict of facts, built from the reader and match memory),
             sections.py (named context blocks: a function from the snapshot to text, with a kind and a 'says'
@@ -199,14 +200,19 @@ The model call itself has still not been run end to end (`hub/status.json`); eve
 - **Structured ontology** (`ontology/structured/`): 487 entities, 2,138 relations, 28 rules from game build 6913,
   each with its source; the rebuild is deterministic and tested. `query.py` answers interaction, matchup, hero,
   item, effect and what-answers questions. Hero sheets (46 pages) and `effects.md` are generated from it.
-- **Calculator** (`calc/`): a hero's numbers for an item list, comparisons of candidates; the self-check covers
-  every hero and item against the game files. The stat panel is checked against 324 match-record samples
-  (`record_check.py`). Its audit (`audit/2026-12-14_calculator_and_tools.md`) says what is measured and what is
-  only modelled.
-- **Coach tools** (`coach/tools.py`): calculator, ability_numbers, interaction, lookup, what_answers, opinion.
+- **Calculator** (`calc/`): the stat panel, gun, effective health per damage type, spending steps and each
+  candidate's price and changes, with no fight assumed; the fight model sits behind `--scenario`
+  (`calc/scenario.py`). The self-check covers every hero and item against the game files. The stat panel is
+  checked against 672 match-record samples (`record_check.py`). Ability numbers come from one kernel,
+  `ontology/structured/numbers.py`. Its audit (`audit/2026-12-14_calculator_and_tools.md`) says what is
+  measured and what is only modelled.
+- **Coach tools** (`coach/tools.py`): build, ability, lookup, counters, opinion (the old six names still map
+  onto them, with a deprecation line, until the live request moves).
 - **Screen reader**: see "Live match data" below and `live/NOTES.md`.
 - **Buy requests**: 14 saved shop moments from three matches regenerate byte for byte (`data/buy_tests/`).
-- **Tests**: 91 in four modules, about 10 s; they skip without the gitignored data.
+- **Tests**: 105 in four modules, about 10 s; they skip without the gitignored data. One fails on purpose:
+  the record check's unexplained limit with the fourth record (open item,
+  `logs/2026-12-14_step4_calculator_tools.md`).
 - Day-one measurements (corpus sizes, the graph and claim checker, the playbook check, the training-data volume,
   build adherence "builds are menus") are in `logs/2026-12-12_day_one_measurements.md`.
 
