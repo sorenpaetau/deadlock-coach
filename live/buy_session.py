@@ -12,7 +12,8 @@ listed with its own memory. Frames are taken in capture order (file time with th
 number), so a capture across midnight works. Safe to re-run while the capture is still writing: frames already
 read are reused, frames younger than 3 s are left for the next run, --readonly refuses to write inside FRAMES_DIR.
 Readings go to --readings (default FRAMES_DIR/buy_readings, shop frames in its shop/ subfolder); requests go to
---out (default FRAMES_DIR/buy_requests), one .txt per frame, the same text as `coach_live.py --buy-request`.
+--out (default FRAMES_DIR/buy_requests), one .txt per frame (the same text as `coach_live.py --buy-request`) and its
+Snapshot beside it (<frame>.snapshot.json). --with / --without / --list-sections as in coach_live.py.
 Keep everything under data/ (gitignored).
 """
 import argparse
@@ -70,9 +71,18 @@ def main():
     ap.add_argument('--reread', action='store_true')
     ap.add_argument('--readonly', action='store_true', help='refuse to write anything inside FRAMES_DIR (a live capture folder)')
     ap.add_argument('--tool-rounds', type=int, default=2)
-    ap.add_argument('--buy-opinion', action='store_true', help='include the opinion block (default: left out)')
+    from coach import request as RQ
+    from coach import sections as SEC
+    RQ.add_arguments(ap)
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding='utf-8')
+    if a.list_sections:
+        print(SEC.list_sections())
+        return
+    try:
+        SEC.mode_sections('live_buy', a.with_, a.without)
+    except KeyError as e:
+        raise SystemExit(str(e))
     frames = os.path.abspath(a.frames)
     readings = os.path.abspath(a.readings or os.path.join(frames, 'buy_readings'))
     if os.path.commonpath([readings, frames]) == frames and a.readonly:
@@ -82,7 +92,6 @@ def main():
     print(f'read {n} new frame(s) in {s:.0f} s into {readings}')
     from live import coach_live as CL
     from live import buy_memory as BMM
-    CL.BUY_OPINION = a.buy_opinion
     shops = sorted(glob.glob(os.path.join(frames, 'shop_*.png')))
     if not shops:
         print('no shop frames')
@@ -116,13 +125,13 @@ def main():
             continue
         args = argparse.Namespace(buy_request=os.path.join(frames, w), hero=a.hero, history=readings, icons=a.icons,
                                   tool_rounds=a.tool_rounds, model=CL.DEFAULT_MODEL, think=False, cache_ttl='1h',
-                                  print_request=False, items='index')
+                                  print_request=False, with_=a.with_, without=a.without)
         p = os.path.join(out, w[:-4] + '.txt')
         old = sys.stdout
         with open(p, 'w', encoding='utf-8') as fh:
             sys.stdout = fh
             try:
-                CL.print_buy_request(args)
+                CL.print_buy_request(args, out)
                 ok = None
             except (SystemExit, InputError) as e:      # e.g. the local player not known yet at this moment
                 ok = str(e)
@@ -130,6 +139,8 @@ def main():
                 sys.stdout = old
         if ok:
             os.remove(p)
+            if os.path.exists(p[:-4] + '.snapshot.json'):
+                os.remove(p[:-4] + '.snapshot.json')
             print(f'  {w}: skipped ({ok})')
             continue
         print(f'  wrote {p} ({os.path.getsize(p):,} bytes)')

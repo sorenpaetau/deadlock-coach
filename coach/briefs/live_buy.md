@@ -1,7 +1,8 @@
 # Brief: a buy at the shop
 
-Status: draft of 2026-12-14, not wired in yet. It replaces `coach/snapshot_prompt.md` when the request is built
-from context sections (audit/2026-12-14_approach.md, section 7.3). The questions come from how eleven named
+Status: draft of 2026-12-14, wired in by step 3: coach/request.py puts the text below the `---` line at the top
+of every live request (modes live_buy and live_tab, coach/sections.py), in place of `coach/snapshot_prompt.md`
+(which the post-match review still uses). The questions come from how eleven named
 players and coaches say they decide a purchase (`playbook/creators/`, comparison in its README). They are a way
 of thinking, attributed to them; they are not game facts.
 
