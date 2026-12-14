@@ -132,3 +132,30 @@ outputs in data/scratch_facts/r2_*.md.
 | request hero sheets (154070738) | 40,190 | 38,662 |
 | request whole text (154070738) | 198,318 | 174,714 (with --whole-rules: 230,103) |
 | request whole text (153174882) | ~197,000 | 170,948 |
+
+## Round 3 (2026-12-13): pickups into tool arguments, measured stats explained, record-settled rules in formulas.md
+
+- `data_tools/match_facts.py`: `PU_KEY` / `pu_args(p, t)` map the record's permanent pickups (taken up to t) to the
+  calculator's keys (health, spirit_power, weapon_pct, fire_rate_pct, cdr, range_pct, bullet_resist,
+  spirit_resist; move_speed and clip_pct passed, the tool ignores them). Focus "Build at" JSON gets `pickups`;
+  enemy `ability_numbers` holder JSON gets `holder_pickups`. Removed the sentence saying the calculator cannot
+  take pickups.
+- New `MEASURED` paragraph (used in both build sections): tech_power / weapon_power / max_health = stat panel at
+  that instant, floored; includes pickups and own-state item bonuses that are on; excludes imbues and
+  target/distance conditionals; can lag an investment step by about a minute; for an imbued ability use
+  `ability_numbers`' per-ability Spirit Power.
+- Enemy `what_answers` JSON: `spirit_power` = measured tech_power only when the hero has no imbue; each line says
+  which was done ("spirit_power = measured N" or "spirit_power left to the tool (imbued; measured tech_power N
+  excludes the imbue)").
+- `eval/test_match_facts.py`: asserts pickups / holder_pickups present, spirit_power absent exactly when imbued,
+  and the old sentence gone. All 32 tool blobs in the 153174882 facts run without error.
+- `ontology/mechanics/formulas.md`: `[record]` tag added to the legend; 1.2 (items + investment add), 2.1 (SP %
+  on total), 3.1 (vitality base with boons; new row: hidden health lines not counted), 5 (step function, lag
+  note) tagged with record_check counts; sandbox S1, S5, S6 statuses updated. Open items untouched (S8 upgrade
+  spirit coefficient, debuff-resist stacking in timers.md §5, everything about damage taken). timers.md §5 lists
+  none of the settled rules: not edited.
+- `hub/status.json` `needs_you`: sandbox line now names the tests still open.
+- Checks: 4 unittest modules 72 OK; calc selfcheck 0 failures; dry runs 154070738 / 153174882 Celeste OK;
+  152801168 Paradox facts OK.
+- Sizes: facts 154070738 Celeste 73,581 -> 78,229 chars; 153174882 Celeste 68,278 -> 71,880 (pickup objects on
+  every build line, the how-note on enemy lines, the longer measured-stats paragraph).

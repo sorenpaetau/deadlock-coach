@@ -80,6 +80,12 @@ class MatchFactsTests(unittest.TestCase):
         self.assertGreater(len(target), 5)
         self.assertEqual(len(answers), 12)
         self.assertEqual(len(holders), 12)
+        # pickups go in as the calculator's keys; an imbued enemy's measured tech_power is not passed as spirit_power
+        self.assertTrue(any("pickups" in b for b in focus))
+        self.assertTrue(any("holder_pickups" in b for b in holders))
+        for a, h in zip(answers, holders):
+            self.assertEqual("spirit_power" in a, "holder_imbue" not in h, (a, h))
+        self.assertNotIn("does not take", self.t)
         for b in focus[:3] + [{**focus[-1], **target[-1]}]:
             r = CT.run_tool("calculator", b)
             self.assertFalse(r["is_error"], r["content"][:300])

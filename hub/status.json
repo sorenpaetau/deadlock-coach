@@ -2,7 +2,7 @@
   "updated": "2026-12-13 late evening",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
   "running": [
-    "Calculator checked against measured stats in the match records (spirit power, weapon power, max health for every player at every sample)"
+    "Third coach test on the improved context (both matches)"
   ],
   "next": [
     "A third coach test on the round-2 context",
@@ -12,14 +12,10 @@
   ],
   "needs_you": [
     "Read the two test reviews in data/reviews/ (..._review_test2.md) and say where they are wrong",
-    "Three sandbox tests (ontology/mechanics/timers.md section 5)",
+    "Sandbox tests still open: timers.md section 5 (debuff resist stacking, upgrade spirit scaling, unmarked durations) and formulas.md S8, S10, S12-S15; S1 and S5 are settled by match records",
     "A licence for the repo"
   ],
   "open_questions": [
-    {
-      "title": "Does weapon damage add or multiply?",
-      "detail": "The wiki's formula puts item and investment bonuses in one multiplier but never says so outright. The calculator assumes they add"
-    },
     {
       "title": "Does item damage trigger Celeste's Light Eater?",
       "detail": "Light Eater adds spirit damage on every bullet and melee hit. Whether item damage such as Torment Pulse also triggers it is not on the wiki page"
@@ -42,6 +38,7 @@
     }
   ],
   "settled_today": [
+    "Calculator checked against measured stats in 3 match records; weapon damage adds, spending bonus is a step, and three more rules settled from the record",
     "Coach tests by subagent (no API key needed): three runs on two matches, each ending in a context-gap list that drove the fixes below",
     "Match facts: team picture over time, the minute before each death with positions, kill matrix, unspent souls, aimed vs prevented damage, builds as tool arguments; position tracks aligned and checked",
     "Tools: answers to damage as well as debuffs, distance conditions, conditional resist stated, melee in effective health, enemy builds into the numbers, compact output",

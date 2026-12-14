@@ -203,6 +203,14 @@ def pickups(p, t=None):
     return c, n
 PU_SHORT = {"max health": "HP", "spirit power": "SP", "weapon power": "WP", "fire rate": "FR", "ammo": "AM",
             "cooldown reduction": "CDR", "range": "RNG", "move speed": "MS", "bullet resist": "BR", "spirit resist": "SR"}
+# record pickup type -> the calculator's `pickups` keys (calc PICKUP_CHANNELS; move_speed, clip_pct accepted, unused)
+PU_KEY = {"max health": "health", "spirit power": "spirit_power", "weapon power": "weapon_pct",
+          "fire rate": "fire_rate_pct", "cooldown reduction": "cdr", "range": "range_pct", "bullet resist": "bullet_resist",
+          "spirit resist": "spirit_resist", "move speed": "move_speed", "ammo": "clip_pct"}
+def pu_args(p, t):
+    """Permanent pickups taken up to t as the calculator's `pickups` / ability_numbers' `holder_pickups` object."""
+    c = pickups(p, t)[0]
+    return {PU_KEY[k]: (int(v) if float(v).is_integer() else round(v, 3)) for k, v in sorted(c.items()) if k in PU_KEY and v}
 def pu_str(c, short=False):
     return ", ".join(f"{PU_SHORT.get(k, k) if short else k} +{v:g}" for k, v in sorted(c.items(), key=lambda x: x[0])) or "none"
 def sample_stats(p, t):
@@ -759,6 +767,9 @@ def snap_args(p, t, prefix=""):
         im = imbues_at(p, t)
         if im:
             d["imbue"] = im
+        pk = pu_args(p, t)
+        if pk:
+            d["pickups"] = pk
     return d, nw, tiers
 
 def level_near(p, t):
@@ -766,6 +777,12 @@ def level_near(p, t):
     return s.get("level"), s.get("time_stamp_s", 0)
 
 SNAP_T = [t for t in range(600, DUR, 600)] + [DUR]
+MEASURED = ("'Measured' `tech_power` (spirit power), `weapon_power` and `max_health` are the record's stats at the "
+            "nearest sample: the hero's stat panel at that instant, rounded down. They include permanent pickups and "
+            "item bonuses that depend on the hero's own state and are on at that moment; they exclude imbue bonuses "
+            "(those apply to one ability) and bonuses conditional on a target or distance; and they can lag a "
+            "purchase's investment step by up to about a minute (calc/record_check.py). For an imbued ability use "
+            "the per-ability Spirit Power `ability_numbers` gives, not `tech_power`.")
 w("## Build at mm:ss (calculator arguments)\n")
 w("Items held (record inventory rules), ability upgrade tiers 0-3 in the calculator's ability order "
   f"({', '.join(f'{n}. {nm}' for n, (_, nm) in enumerate(ability_slots(F), 1))}; locked abilities count as 0 and "
@@ -773,10 +790,8 @@ w("Items held (record inventory rules), ability upgrade tiers 0-3 in the calcula
   "count equals the record's `level` - 1 at 311 of 324 player-samples in 3 matches (net worth alone: 146); net "
   "worth between samples is interpolated. The JSON is the calculator tool's input as is. A line that says 'build "
   "as at m:ss' has the same items, tiers and imbues as that line: copy it and change `souls`. At a death the "
-  "killer's build follows as `target_*` arguments. 'Measured' = the record's `tech_power` (spirit power), "
-  "`weapon_power` and `max_health` at the nearest stats sample: these include permanent pickups (`power_up_buffs`), "
-  "which the calculator does not take, so its spirit power and HP can come out lower by the pickups (listed under "
-  "'Permanent pickups').\n")
+  "killer's build follows as `target_*` arguments. `pickups` = the permanent map pickups taken so far "
+  "(`power_up_buffs`, in the calculator's keys). " + MEASURED + "\n")
 def cj(d): return json.dumps(d, ensure_ascii=False, separators=(", ", ": "))
 prev_build = {}
 for t, why in sorted([(d["game_time_s"], f"death {n}") for n, d in enumerate(deaths, 1)] + [(t, "") for t in SNAP_T]):
@@ -1050,9 +1065,11 @@ for e in ENEMIES:
 top = sorted(ENEMIES, key=lambda e: -sum(type_tot[e["player_slot"]].values()))[:3]
 w(f"\nBuilds of the three enemies who did the most damage to {FN}, ready for the tools: first `what_answers` "
   "arguments (items, souls = net worth - 600, ability tiers in ability order 1-4, and `spirit_power` = the "
-  "record's measured `tech_power` at the nearest sample, which includes permanent pickups), then `ability_numbers` "
-  "holder arguments (add `name` and that ability's `tier`). The calculator takes the same build as `target_hero` / "
-  "`target_souls` / `target_items`. Abilities lists each ability's tier; measured weapon power and max HP follow.\n")
+  "record's measured `tech_power` at the nearest sample, but only when the hero has no imbue: with an imbue it is "
+  "left out and the tool works Spirit Power out from the build; each line says which), then `ability_numbers` "
+  "holder arguments (add `name` and that ability's `tier`; with `holder_imbue` and `holder_pickups` the tool gives "
+  "the per-ability Spirit Power, the one to use for an imbued ability). The calculator takes the same build as "
+  "`target_hero` / `target_souls` / `target_items`. " + MEASURED + "\n")
 for e in top:
     for t in SNAP_T:
         d, nw, tiers = snap_args(e, t, prefix="target_")
@@ -1060,14 +1077,21 @@ for e in top:
         im = imbues_at(e, t)
         wa = {"hero": HN[e["player_slot"]], "hero_items": d["target_items"], "hero_souls": d["target_souls"],
               "ability_tiers": [x or 0 for x in tiers]}
-        if sp is not None:
+        if sp is not None and not im:
             wa["spirit_power"] = sp
+        how = (f"spirit_power = measured {sp}" if sp is not None and not im else
+               f"spirit_power left to the tool (imbued; measured tech_power {sp} excludes the imbue)" if im else
+               "spirit_power left to the tool (no measured value)")
         an = {"holder_hero": HN[e["player_slot"]], "holder_items": d["target_items"], "holder_souls": d["target_souls"]}
         if im:
             an["holder_imbue"] = im
+        pk = pu_args(e, t)
+        if pk:
+            an["holder_pickups"] = pk
         ab_ = ", ".join(f"{nm} {'T' + str(x) if x is not None else 'locked'}" for (_, nm), x in zip(ability_slots(e), tiers))
         w(f"- {HN[e['player_slot']]} at {mmss(t)} (net worth {nw:,.0f}; {ab_}"
-          + (f"; imbued: {', '.join(im)}" if im else "") + f"; at {mmss(st_)}: weapon power {wp}, max HP {mh}): "
+          + (f"; imbued: {', '.join(im)}" if im else "") + f"; measured at {mmss(st_)}: weapon power {wp}, max HP {mh}; "
+          f"{how}): "
           f"`{cj(wa)}` `{cj(an)}`")
 w("")
 w("### Own team's items\n")

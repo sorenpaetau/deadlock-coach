@@ -13,6 +13,10 @@ implements every formula here. Tags:
 - `[wiki: Page]` stated on that Deadlock Wiki page (CC BY-NC-SA 4.0, paraphrased; read 2026-12-12, see
   [wiki_lookups.md](wiki_lookups.md); a second round on 2026-12-13, §13 there). Not tested in game; a
   sandbox test can still confirm it.
+- `[record]` measured stat panel in deadlock-api match records, 3 matches, 324 player-samples (`tech_power`,
+  `weapon_power`, `max_health` at each stats sample, rebuilt from level, items, imbues and pickups by
+  `calc/record_check.py`; added 2026-12-13). The record measures the stat panel, not per-hit damage, so it
+  settles how stats are built, never how damage is taken. Counts below are exact matches of 324 unless stated.
 
 Notation: `boons` = number of level-ups (see section 6); `SP` = Spirit Power; percentages are written as
 fractions inside formulas (30% = 0.30).
@@ -43,7 +47,7 @@ weapon_mult = 1 + (Σ item Weapon Damage % + Weapon investment %) / 100        (
 |---|---|---|
 | item Weapon Damage % | item-cards.json, Innate block, key `BaseAttackDamagePercent` (label "Weapon Damage", postfix "%") | [file] |
 | Weapon investment % | item-investment-data.json `Weapon[].Bonus`; unit "%" from patch notes 2025-10-02, 2026-04-30 ("Weapon Investments bonus rescaled ... to 9/12/15/18/46/55/70/85/100/115%") | [file] value, [text] unit |
-| items and investment **add** | still open. The wiki's formula `Final = [(base bullet × DMG multiplier) + flat bonus] × falloff × resists × crit` feeds one "Bonus Weapon Damage" multiplier from items and Weapon investment, which implies adding, but it does not say "additive" `[wiki: Weapon Damage]`. Re-read 2026-12-13: the page also calls items + investment one "Bonus Weapon Damage" stat that weapon-scaled abilities read, which again points to adding, still without saying so. Alternative: multiply. Setting `WEAPON_DAMAGE_STACKING`. Sandbox test S1 | [unknown] |
+| items and investment **add** | settled. The record's `weapon_power` is the plain sum of item and investment weapon damage % (exact at 144 of 250 samples holding both, vs 79 if multiplied); the wiki's formula `Final = [(base bullet × DMG multiplier) + flat bonus] × falloff × resists × crit` feeds that one "Bonus Weapon Damage" stat into a single multiplier `[wiki: Weapon Damage]`. Setting `WEAPON_DAMAGE_STACKING` = additive. Sandbox test S1 would only confirm it | [record]; [wiki: Weapon Damage] |
 | flat weapon damage (Headshot Booster, Headhunter, Lucky Shot) | added after the % multiplier; still reduced by falloff and resist, multiplied by crit. Not modelled | [wiki: Weapon Damage] |
 | hero `BaseWeaponDamageIncrease` and `WeaponPowerScale` | 0 and 1 for every hero; not used | [file] |
 
@@ -157,7 +161,7 @@ SP = (boons × LevelScaling.TechPower + Σ item Spirit Power + Spirit investment
 | base Spirit Power | no hero field; taken as 0 | [inferred] |
 | item Spirit Power | Innate keys `TechPower`, `SpiritPower`, `SpiritPowerInnate` (Extra Spirit 10, Improved Spirit 18, Boundless Spirit 30) | [file] |
 | Spirit investment | item-investment-data.json `Spirit[].Bonus` (7, 11, 15, 19, **38** at 4,800, ... 100); flat SP per patch 2025-11-21 "+20 Spirit Power at 4800 souls spent" and localization "Spirit Power Increases" | [file] value, [text] unit |
-| Spirit Power % | Innate key `TechPowerPercent` (Boundless Spirit 15) [file]. Multiplies the **total** current Spirit Power (boons + items + investment), at all times; several % sources multiply with each other; flat SP from all sources goes into one pool. Setting `SPIRIT_PERCENT_APPLIES_TO` should be "total". S6 can confirm | [wiki: Spirit Power] (read 2026-12-13) |
+| Spirit Power % | Innate key `TechPowerPercent` (Boundless Spirit 15) [file]. Multiplies the **total** current Spirit Power (boons + items + investment), at all times; several % sources multiply with each other; flat SP from all sources goes into one pool. Setting `SPIRIT_PERCENT_APPLIES_TO` = "total" (record: exact at 8 of the 13 samples holding a Spirit Power % item, 0 with "items_only"). S6 would only confirm it | [wiki: Spirit Power] (read 2026-12-13); [record] |
 
 ### 2.2 Damage per cast
 
@@ -210,7 +214,8 @@ which is the same thing.
 | `MaxHealth`, `LevelScaling.MaxHealth` | hero-data.json (Abrams 760, +51/boon); identical to api `starting_stats.max_health` and `MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL` for all 45 heroes | [file] |
 | Bonus Health | Innate key `BonusHealth` (Extra Health 210, Fortitude 375) | [file] |
 | Vitality investment | item-investment-data.json `Vitality[].Bonus` (9, 12, 15, 20, **38** at 4,800 ... 66); "% of base HP" per patch 2026-03-21 ("reverted back to % base hp increase") and 2026-04-30 ("9/12/15/20/38/42/46/50/56/62%") | [file] value, [text] unit |
-| what "base HP" means (with or without boons) | with boons; flat item HP added after, unscaled. Setting `VITALITY_BASE` = "with_boons". Test S5 can confirm | [wiki: Health] |
+| what "base HP" means (with or without boons) | with boons; flat item HP added after, unscaled. Setting `VITALITY_BASE` = "with_boons" (record: `max_health` exact at 251 samples, 45 with level-1 base) | [wiki: Health]; [record] |
+| hidden health lines on items (e.g. Improved Spirit's +75 not shown in its tooltip) | not counted in max health (record: 251 exact without them, 211 with). Hidden resist and cooldown lines are not measured by the record. Setting `COUNT_HIDDEN_STATS` | [record] |
 | Base Health % | Colossus `BonusBaseHealth` 25, label "Base Health %" | [file], same base as above [inferred] |
 | Max Health % | Glass Cannon `MaxHealthLossPercent` −13, applied to the final total | [file], [inferred] |
 
@@ -317,7 +322,10 @@ bonus[slot] = Bonus of the highest GoldThreshold ≤ spent   (step function)
 - Values: item-investment-data.json `ItemInvestments` [file]; same in api `cost_bonuses` [file]; the wiki's
   table is identical. Units [text] (section 1.2, 2.1, 3.1), confirmed `[wiki: Items]`. Slots: `Weapon`,
   `Armor` = Vitality, `Tech` = Spirit [file].
-- Step function, no interpolation `[inferred]` (setting `INVESTMENT_INTERPOLATE`, test S5).
+- Step function, no interpolation `[record]`: exact 260 / 199 / 251 of 324 (spirit power / weapon % / max HP)
+  as a step, 218 / 176 / 215 interpolated (setting `INVESTMENT_INTERPOLATE` = step). The measured step can lag a
+  purchase by up to about a minute (an item's own stats show at once, its investment step later).
+- Weapon investment and item weapon damage add `[record]` (section 1.2).
 - An upgrade counts its full cost: you pay the difference, so the total paid equals the upgrade's cost either
   way `[inferred]`. Sold items stop counting `[wiki: Items]`.
 - `PercentOnGraph` is a UI value `[inferred]`.
@@ -371,8 +379,9 @@ by the wiki" means the wiki states the answer and the calculator uses it (the te
 "still worth doing" means nothing settles it yet.
 
 **S1. Weapon Damage % from items vs investment: add or multiply?** (`WEAPON_DAMAGE_STACKING`)
-Status: still worth doing. The wiki formula implies "additive" (one Bonus Weapon Damage multiplier) but does
-not say so (re-checked 2026-12-13).
+Status: settled by match records (2026-12-13, `[record]`: measured `weapon_power` is the plain sum, 144 vs 79 of
+250 samples); the wiki's single Bonus Weapon Damage multiplier makes that "additive". The test would only
+confirm it on a dummy's damage number.
 Hero: Holliday (single bullet, 19.7 base, no spirit scaling). With no items, shoot a dummy's body and note the
 damage number D0. Buy only Glass Cannon (Weapon T4, 6,400: +85% Weapon Damage, and 6,400 spent → +54%
 investment). Shoot again: D1. Do not level between the two shots.
@@ -409,8 +418,9 @@ Hero B: Billy or Rem (`CritDamageBonusPercent` −20). Same test. With M = 1.65:
 1.52 → "scale_bonus"; 1.45 → "add"; 1.32 → "multiply".
 
 **S5. Investment: units, base, step** (`VITALITY_BASE`, `INVESTMENT_INTERPOLATE`)
-Status: (a) and (b) settled by the wiki (% of base HP with boons; flat SP; *Health*, *Items*). (c), step vs
-interpolation, still worth doing: the wiki table does not say.
+Status: settled. (a) and (b) by the wiki (% of base HP with boons; flat SP; *Health*, *Items*) and (a) by match
+records too; (c) step, not interpolated, by match records (2026-12-13, `[record]`, section 5). The test would
+only confirm it.
 (a) Hero: Holliday at a known level (note boons = level − 1). Note Max Health H0. Buy Extra Health (+210,
 800 Vitality → +9% base HP). New H1. With 10 boons (base 740 + 45/boon):
 H1 − H0 ≈ 317 → 9% of base with boons; ≈ 277 → 9% of level-1 base; ≈ 219 → flat +9.
@@ -420,8 +430,7 @@ investment bar / stats show +18% (step) or about +32% (interpolated).
 
 **S6. Spirit Power % (Boundless Spirit)** (`SPIRIT_PERCENT_APPLIES_TO`)
 Status: settled by the wiki (2026-12-13: "total"; % sources multiply each other and apply to current total
-SP; *Spirit Power*). The test would only confirm it. Calculator setting not yet changed (calc/ is owned by
-another job).
+SP; *Spirit Power*) and by match records (`[record]`, 8 vs 0 of 13 samples). The test would only confirm it.
 Hero: any. Note SP0 (boons only). Buy Boundless Spirit (+30 SP, +15%, and 6,400 Spirit → +45 SP). Read SP1.
 SP1 = (SP0 + 75) × 1.15 → "total"; SP1 = SP0 + 75 × 1.15 → "items_only".
 
