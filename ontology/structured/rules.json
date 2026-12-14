@@ -22,7 +22,22 @@
     "tag": "text",
     "src": "localizations/english.json#citadel_ability_passive_beefy_t3_desc + json/ability-cards.json#hero_atlas.3.Upgrades.2.StatusResistancePercent",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:ability_baba_bench_run_debuff_resist",
@@ -55,7 +70,22 @@
     "tag": "text",
     "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.StatusResistancePercent + json/ability-data.json#ability_baba_bench_run.AbilityDuration + json/ability-cards.json#hero_baba.2.Upgrades.2",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:citadel_ability_sticky_bomb_debuff_resist",
@@ -82,7 +112,22 @@
     "tag": "text",
     "src": "localizations/english.json#citadel_ability_sticky_bomb_t3_desc + json/ability-cards.json#hero_bebop.2.Upgrades.2.StatusResistancePercent + json/ability-cards.json#hero_bebop.2.Upgrades.2.MovementSpeedBonusDuration",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:quantum_entanglement_reduces_debuffs",
@@ -281,7 +326,22 @@
     "tag": "text",
     "src": "localizations/english.json#ability_frank_selfzap_t3_desc + json/ability-cards.json#hero_frank.2.Upgrades.2.StatusResistancePercent",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:the_cube_removes_debuffs",
@@ -341,7 +401,22 @@
     "tag": "text",
     "src": "localizations/english.json#ability_warden_high_alert_t3_desc + json/ability-cards.json#hero_warden.2.Upgrades.2.StatusResistancePercent + json/ability-data.json#ability_warden_high_alert.AbilityDuration + json/ability-cards.json#hero_warden.2.Upgrades.1.AbilityDuration",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:shadow_transformation_blocks_debuffs",
@@ -1265,7 +1340,28 @@
         "src": "deadlock.wiki/Infernus#Abilities, Afterburn"
       }
     ],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "scope": "parry stun",
+        "note": "the stun from a parry cannot be shortened",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:spellbreaker_resist",
@@ -1291,7 +1387,22 @@
     "tag": "file",
     "src": "json/item-data.json#upgrade_spellbreaker.StatusResistancePercent + json/item-cards.json#upgrade_spellbreaker.Info1 + localizations/english.json#StatusResistancePercent_label",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:unstoppable_resist",
@@ -1317,7 +1428,22 @@
     "tag": "file",
     "src": "json/item-data.json#upgrade_unstoppable.StatusResistancePercent + json/item-cards.json#upgrade_unstoppable.Info1 + localizations/english.json#StatusResistancePercent_label",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:weighted_shots_resist",
@@ -1343,7 +1469,22 @@
     "tag": "file",
     "src": "json/item-data.json#upgrade_weighted_shots.StatusResistancePercent + json/item-cards.json#upgrade_weighted_shots.Info1 + localizations/english.json#StatusResistancePercent_label",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:blood_tribute_resist",
@@ -1369,7 +1510,22 @@
     "tag": "file",
     "src": "json/item-data.json#upgrade_blood_tribute.InnateStatusResistancePercent + json/item-cards.json#upgrade_blood_tribute.Info1 + localizations/english.json#InnateStatusResistancePercent_label",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:blood_tribute_active_resist",
@@ -1395,7 +1551,22 @@
     "tag": "text",
     "src": "localizations/english.json#upgrade_blood_tribute_desc + json/item-data.json#upgrade_blood_tribute.StatusResistancePercent",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:frenzy_resist",
@@ -1422,7 +1593,22 @@
     "tag": "text",
     "src": "localizations/english.json#upgrade_fervor_passive + json/item-data.json#upgrade_fervor.FervorStatusResistancePercent + json/item-data.json#upgrade_fervor.AbilityDuration",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:scourge_resist",
@@ -1450,7 +1636,22 @@
     "tag": "text",
     "src": "localizations/english.json#upgrade_discord_desc + json/item-data.json#upgrade_discord.StatusResistancePercent + json/item-data.json#upgrade_discord.AbilityDuration",
     "confirmed": [],
-    "exceptions": []
+    "exceptions": [
+      {
+        "o": "item:knockdown",
+        "effect": "effect:stun",
+        "note": "debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      },
+      {
+        "o": "ability:seven_static_charge",
+        "effect": "effect:static_charge",
+        "note": "only the stun is shortened, not the 3.5 s delay before it",
+        "tag": "wiki",
+        "src": "deadlock.wiki/Debuff_Resist#(section not recorded)"
+      }
+    ]
   },
   {
     "id": "rule:shocking_reanimation_purge",

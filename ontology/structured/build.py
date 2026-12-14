@@ -221,6 +221,8 @@ def timing_rows(card, data, src):
             if field in up and isinstance(number(up[field]), (int, float)):
                 value += number(up[field])
                 tiers.append({"tier": i + 1, "value": round(value, 4)})
+                if value == -1:  # the game's "no limit" (Kudzu Connection T3: "Ability is always active")
+                    tiers[-1]["note"] = "no limit (game value -1)"
         if base in (-1, None) or (not base and not tiers):
             continue
         seen.add(field)

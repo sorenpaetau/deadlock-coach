@@ -20341,7 +20341,7 @@
         },
         {
           "tier": 3,
-          "duration_s": -1
+          "duration_note": "no time limit (game value -1)"
         }
       ],
       "condition": "linked with line of sight, healing replicated"
@@ -20375,7 +20375,7 @@
         },
         {
           "tier": 3,
-          "duration_s": -1
+          "duration_note": "no time limit (game value -1)"
         }
       ],
       "condition": "linked with line of sight, healing replicated"
@@ -20405,7 +20405,7 @@
       "tiers": [
         {
           "tier": 3,
-          "duration_s": -1
+          "duration_note": "no time limit (game value -1)"
         }
       ],
       "condition": "linked with line of sight, healing replicated"
@@ -31128,5 +31128,27 @@
     },
     "tag": "wiki",
     "src": "deadlock.wiki/Damage_Resistance#(section not recorded)"
+  },
+  {
+    "s": "item:superior_duration",
+    "p": "applies",
+    "o": "effect:item_duration",
+    "q": {
+      "target": "self",
+      "note": "Ability Duration also lengthens item durations, except fixed-total heals (Healing Rite, Healing Nova, Rescue Beam)"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Superior_Duration#Notes"
+  },
+  {
+    "s": "item:knockdown",
+    "p": "applies",
+    "o": "effect:stun",
+    "q": {
+      "target": "enemy",
+      "note": "Ability Duration lengthens the 0.5 s base stun, not the bonus stun against airborne targets"
+    },
+    "tag": "wiki",
+    "src": "deadlock.wiki/Knockdown#Notes"
   }
 ]

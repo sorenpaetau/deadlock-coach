@@ -28,7 +28,7 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Sleep | crowd control | [2](#sleep) |  | 5 |
 | Stamina lock | crowd control | [5](#stamina-lock) | [1](#stamina-lock-self-and-allies) | 5 |
 | Stamina regen lock | crowd control | [4](#stamina-regen-lock) | [1](#stamina-regen-lock-self-and-allies) | 5 |
-| Stun | crowd control | [26](#stun) | [1](#stun-self-and-allies) | 7 |
+| Stun | crowd control | [27](#stun) | [1](#stun-self-and-allies) | 19 |
 | Swap | crowd control | [1](#swap) | [1](#swap-self-and-allies) | 1 |
 | Tether | crowd control | [1](#tether) |  | 4 |
 | Time stop | crowd control | [2](#time-stop) |  | 5 |
@@ -50,7 +50,7 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Spirit damage reduction | debuff | [1](#spirit-damage-reduction) |  | 5 |
 | Spirit power reduction | debuff | [4](#spirit-power-reduction) |  | 5 |
 | Spirit resist shred | debuff | [18](#spirit-resist-shred) |  | 5 |
-| Static charge | debuff | [1](#static-charge) |  | 4 |
+| Static charge | debuff | [1](#static-charge) |  | 16 |
 | Vision reduction | debuff | [1](#vision-reduction) |  | 3 |
 | Weapon damage reduction | debuff | [2](#weapon-damage-reduction) |  | 4 |
 | Ability trigger | damage or event | [1](#ability-trigger) |  | no |
@@ -93,7 +93,7 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Invisibility | buff |  | [3](#invisibility-self-and-allies) | 2 |
 | Invulnerability | buff |  | [9](#invulnerability-self-and-allies) | 2 |
 | Item cooldown reduction | buff |  | [1](#item-cooldown-reduction-self-and-allies) | 2 |
-| Item duration | buff |  | [2](#item-duration-self-and-allies) | 2 |
+| Item duration | buff |  | [3](#item-duration-self-and-allies) | 2 |
 | Item range | buff |  | [2](#item-range-self-and-allies) | 2 |
 | Lifesteal | buff |  | [6](#lifesteal-self-and-allies) | 2 |
 | Max health | buff |  | [5](#max-health-self-and-allies) | 2 |
@@ -139,20 +139,20 @@ Each class statement once. *covers*: the effect kinds the rule acts on (debuff r
 | debuff cleanses | `smoke_bomb_removes_debuffs` | Smoke Bomb (Haze) T3 | removes non-ultimate debuffs | debuff, crowd control | from ultimates | T3 |  |  | self | does not remove ultimate debuffs | text | english.json#ability_smoke_bomb_t3_desc |
 | debuff cleanses | `the_cube_removes_debuffs` | The Cube (Viscous) T3 | removes all non-ultimate debuffs | debuff, crowd control | from ultimates | T3 |  |  | ally/self | does not remove ultimate debuffs | text | english.json#viscous_restorative_goo_t3_desc |
 | debuff cleanses | `wretched_vapors_removes_debuffs` | Wretched Vapors (Nurse Harrow) T3 | removes non-ultimate debuffs | debuff, crowd control | from ultimates | T3 |  |  | ally/self |  | text | english.json#ability_nurse_adrenaline_rush_t3_desc |
-| debuff-duration reducers | `blood_tribute_active_resist` | Blood Tribute | reduces debuff duration | debuff, crowd control |  | base | 35% |  | self |  | text | english.json#upgrade_blood_tribute_desc +1 |
-| debuff-duration reducers | `blood_tribute_resist` | Blood Tribute | reduces debuff duration | debuff, crowd control |  | base | 8% |  | self |  | file | item-data.json#upgrade_blood_tribute.InnateStatusResistancePercent +2 |
-| debuff-duration reducers | `debuff_reducer_duration` | Debuff Reducer | reduces duration of all negative effects | debuff, crowd control |  | base | 25% |  | self | ✓ 1 named | text | english.json#upgrade_debuff_reducer_desc +1 |
-| debuff-duration reducers | `frenzy_resist` | Frenzy | reduces debuff duration | debuff, crowd control |  | base | 40% |  | self |  | text | english.json#upgrade_fervor_passive +2 |
-| debuff-duration reducers | `ability_baba_bench_run_debuff_resist` | Granny Long Legs (Baba) | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self |  | text | english.json#ability_baba_bench_run_desc +3 |
-| debuff-duration reducers | `citadel_ability_passive_beefy_debuff_resist` | Infernal Resilience (Abrams) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 20% |  | self |  | text | english.json#citadel_ability_passive_beefy_t3_desc +1 |
-| debuff-duration reducers | `ability_frank_selfzap_debuff_resist` | Jumpstart (Victor) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 50% |  | self |  | text | english.json#ability_frank_selfzap_t3_desc +1 |
+| debuff-duration reducers | `blood_tribute_active_resist` | Blood Tribute | reduces debuff duration | debuff, crowd control |  | base | 35% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#upgrade_blood_tribute_desc +1 |
+| debuff-duration reducers | `blood_tribute_resist` | Blood Tribute | reduces debuff duration | debuff, crowd control |  | base | 8% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | file | item-data.json#upgrade_blood_tribute.InnateStatusResistancePercent +2 |
+| debuff-duration reducers | `debuff_reducer_duration` | Debuff Reducer | reduces duration of all negative effects | debuff, crowd control |  | base | 25% |  | self | ✓ 1 named; ✗ Knockdown (stun), Seven · Static Charge (static charge); the stun from a parry cannot be shortened | text | english.json#upgrade_debuff_reducer_desc +1 |
+| debuff-duration reducers | `frenzy_resist` | Frenzy | reduces debuff duration | debuff, crowd control |  | base | 40% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#upgrade_fervor_passive +2 |
+| debuff-duration reducers | `ability_baba_bench_run_debuff_resist` | Granny Long Legs (Baba) | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#ability_baba_bench_run_desc +3 |
+| debuff-duration reducers | `citadel_ability_passive_beefy_debuff_resist` | Infernal Resilience (Abrams) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 20% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#citadel_ability_passive_beefy_t3_desc +1 |
+| debuff-duration reducers | `ability_frank_selfzap_debuff_resist` | Jumpstart (Victor) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 50% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#ability_frank_selfzap_t3_desc +1 |
 | debuff-duration reducers | `quantum_entanglement_reduces_debuffs` | Quantum Entanglement (Dynamo) T3 | reduces non-ultimate debuffs | debuff, crowd control | from ultimates | T3 | 50% |  | self | does not remove ultimate debuffs | text | english.json#citadel_ability_void_sphere_t3_desc +1 |
-| debuff-duration reducers | `scourge_resist` | Scourge | reduces debuff duration | debuff, crowd control |  | base | 20% |  | ally/self |  | text | english.json#upgrade_discord_desc +2 |
-| debuff-duration reducers | `spellbreaker_resist` | Spellbreaker | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self |  | file | item-data.json#upgrade_spellbreaker.StatusResistancePercent +2 |
-| debuff-duration reducers | `citadel_ability_sticky_bomb_debuff_resist` | Sticky Bomb (Bebop) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 25% |  | self |  | text | english.json#citadel_ability_sticky_bomb_t3_desc +2 |
-| debuff-duration reducers | `unstoppable_resist` | Unstoppable | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self |  | file | item-data.json#upgrade_unstoppable.StatusResistancePercent +2 |
-| debuff-duration reducers | `weighted_shots_resist` | Weighted Shots | reduces debuff duration | debuff, crowd control |  | base | 22% |  | self |  | file | item-data.json#upgrade_weighted_shots.StatusResistancePercent +2 |
-| debuff-duration reducers | `ability_warden_high_alert_debuff_resist` | Willpower (Warden) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 30% |  | self |  | text | english.json#ability_warden_high_alert_t3_desc +3 |
+| debuff-duration reducers | `scourge_resist` | Scourge | reduces debuff duration | debuff, crowd control |  | base | 20% |  | ally/self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#upgrade_discord_desc +2 |
+| debuff-duration reducers | `spellbreaker_resist` | Spellbreaker | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | file | item-data.json#upgrade_spellbreaker.StatusResistancePercent +2 |
+| debuff-duration reducers | `citadel_ability_sticky_bomb_debuff_resist` | Sticky Bomb (Bebop) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 25% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#citadel_ability_sticky_bomb_t3_desc +2 |
+| debuff-duration reducers | `unstoppable_resist` | Unstoppable | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | file | item-data.json#upgrade_unstoppable.StatusResistancePercent +2 |
+| debuff-duration reducers | `weighted_shots_resist` | Weighted Shots | reduces debuff duration | debuff, crowd control |  | base | 22% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | file | item-data.json#upgrade_weighted_shots.StatusResistancePercent +2 |
+| debuff-duration reducers | `ability_warden_high_alert_debuff_resist` | Willpower (Warden) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 30% |  | self | ✗ Knockdown (stun), Seven · Static Charge (static charge) | text | english.json#ability_warden_high_alert_t3_desc +3 |
 
 Named wiki confirmations appear in the effect sections as `confirmed (wiki)` rows for that source; the full list is in `rules.json` (`confirmed`, `exceptions`).
 
@@ -582,7 +582,7 @@ Answered by:
 
 Target cannot move, shoot, cast or use items. Kind: crowd control.
 
-Applied by (26, all on enemies):
+Applied by (27, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
@@ -597,6 +597,7 @@ Applied by (26, all on enemies):
 | Infernus · Concussive Combustion |  | 1.25s | base | delayed explosion, cannot interrupt once cast | text | english.json#ability_fire_bomb_desc +2 |
 | Ivy · Stone Form |  | 0.75s | base | landing | text | english.json#citadel_ability_tengu_stone_form_desc +2 |
 | Knockdown (item) |  | 0.5s | base | after 2s, lasts longer on airborne targets | text | english.json#upgrade_target_stun_desc +1 |
+| Knockdown (item) |  |  | base | Ability Duration lengthens the 0.5 s base stun, not the bonus stun against airborne targets | wiki | Knockdown#Notes |
 | Lash · Death Slam |  |  | base | latched in sight and range through channel | text | english.json#citadel_ability_lash_ultimate_desc |
 | Lash · Death Slam |  | 1.2s | T3 | landing radius | text | english.json#citadel_ability_lash_ultimate_t3_desc +1 |
 | Lightning Scroll (item) |  | 0.75s | base | 3s after ultimate damage, once per target per ultimate | text | english.json#upgrade_ultimate_burst_desc +2 |
@@ -619,6 +620,18 @@ Answered by:
 |---|---|---|---|---|
 | blocker | confirmed | Unstoppable | all · active; 5.5s; cannot activate while stunned or asleep | english.json#upgrade_unstoppable_desc +1 |
 | blocker | gets through (wiki) | Metal Skin | Mirage · Djinn's Mark (on-hit marks still apply) | Metal_Skin#Notes |
+| reducer | not removed (wiki) | Blood Tribute | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Debuff Reducer | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Frenzy | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Granny Long Legs (Baba) | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Infernal Resilience (Abrams) T3 | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Jumpstart (Victor) T3 | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Scourge | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Spellbreaker | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Sticky Bomb (Bebop) T3 | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Unstoppable | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Weighted Shots | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Willpower (Warden) T3 | Knockdown (debuff resist does not shorten Knockdown's stun (wiki note: possibly unintended)) | Debuff_Resist#(section not recorded) |
 | remover | confirmed | Indomitable | all · passive; next qualifying effect, automatically | english.json#upgrade_upgrade_auto_cleanse_desc +1 |
 | remover | not removed (wiki) | Dispel Magic | Knockdown (the stun itself is not removed) | Dispel_Magic#Items that are removed by Dispel Magic |
 | remover | by rule | [debuff cleanses](#general-rules) except Cheat Death, Dispel Magic, Divine Barrier | covered sources |  |
@@ -1233,6 +1246,18 @@ Answered by:
 
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
+| reducer | not removed (wiki) | Blood Tribute | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Debuff Reducer | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Frenzy | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Granny Long Legs (Baba) | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Infernal Resilience (Abrams) T3 | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Jumpstart (Victor) T3 | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Scourge | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Spellbreaker | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Sticky Bomb (Bebop) T3 | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Unstoppable | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Weighted Shots | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
+| reducer | not removed (wiki) | Willpower (Warden) T3 | Seven · Static Charge (only the stun is shortened, not the 3.5 s delay before it) | Debuff_Resist#(section not recorded) |
 | remover | confirmed (wiki) | Dispel Magic | Seven · Static Charge | Dispel_Magic#Hero abilities removed by Dispel Magic |
 | remover | by rule | all [debuff cleanses](#general-rules) | covered sources |  |
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
@@ -2029,12 +2054,13 @@ Answered by (what an opponent can do about it):
 
 Longer item effect durations. Kind: buff; stat: item duration.
 
-Applied by (2):
+Applied by (3):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
 | Rem · Tag Along | self | 35% |  | T2 | while napping | text | english.json#ability_familiar_attach_t2_desc +1 |
 | Superior Duration (item) | self | 28% |  | base |  | text | english.json#upgrade_imbued_duration_extender_desc +1 |
+| Superior Duration (item) | self |  |  | base | Ability Duration also lengthens item durations, except fixed-total heals (Healing Rite, Healing Nova, Rescue Beam) | wiki | Superior_Duration#Notes |
 
 Answered by (what an opponent can do about it):
 

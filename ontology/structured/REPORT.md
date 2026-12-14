@@ -1,12 +1,12 @@
 # Interaction audit · build 6913
 
-484 entities (ability × 180, effect × 103, hero × 45, item × 156), 1970 relations and 28 general rules.
+484 entities (ability × 180, effect × 103, hero × 45, item × 156), 1972 relations and 28 general rules.
 
 [Interaction questions](#interaction-questions) · [Review decisions](README.md#review-decisions) · [Six reference cards](#six-reference-cards)
 
 | Relation | file | text | inferred | wiki | Total |
 |---|---:|---:|---:|---:|---:|
-| applies | 85 | 670 | 6 | 8 | 769 |
+| applies | 85 | 670 | 6 | 10 | 771 |
 | blocks | 0 | 17 | 1 | 2 | 20 |
 | does_not_block | 0 | 0 | 0 | 5 | 5 |
 | has_ability | 180 | 0 | 0 | 0 | 180 |
@@ -18,9 +18,9 @@
 | stacks_with | 0 | 0 | 0 | 1 | 1 |
 | triggered_by | 0 | 0 | 0 | 2 | 2 |
 | upgrades_into | 63 | 0 | 0 | 0 | 63 |
-| Total | 1240 | 701 | 7 | 22 | 1970 |
+| Total | 1240 | 701 | 7 | 24 | 1972 |
 
-Rules carry 133 wiki confirmations and 6 wiki exceptions (`wiki_facts.json`); they are not counted as relations.
+Rules carry 133 wiki confirmations and 33 wiki exceptions (`wiki_facts.json`); they are not counted as relations.
 
 ## Interaction questions
 
@@ -141,8 +141,8 @@ Celeste 1 / Light Eater · cast delay 0.3s, range 10m, cooldown 20s, duration 8s
   AbilityLifestealPercentHero (base 18) scales with healing x 1 [file ability-cards.json#hero_unicorn.1.Info1]
   FlareDamage (base 40) scales with spirit x 0.47 [file ability-cards.json#hero_unicorn.1.Info1]
   Damage (base 15) scales with spirit x 0.34 [file ability-cards.json#hero_unicorn.1.Info2]
-  applies spirit lifesteal on self 18% +1x healing for 8s +0.05/SP (extended by duration items) [T1 33%] — attacking blasted heroes [text english.json#ability_unicorn_radiantblast_desc +3]
-  applies spirit damage on enemy 15 damage +0.34/SP for 8s +0.05/SP (extended by duration items) [T3 37 damage +0.54/SP] — each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +4]
+  applies spirit lifesteal on self 18% (+1x healing) for 8s (+0.05/SP) (extended by duration items) [T1 33%] — attacking blasted heroes [text english.json#ability_unicorn_radiantblast_desc +3]
+  applies spirit damage on enemy 15 (+0.34/SP) damage for 8s (+0.05/SP) (extended by duration items) [T3 37 (+0.54/SP) damage] — each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +4]
   applies spirit damage on enemy — triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts [wiki Celeste#Abilities]
   T1 upgrade: +15% Spirit Lifesteal [file ability-cards.json#hero_unicorn.1.Upgrades.0]
   T2 upgrade: -10s Cooldown and +3m Cast Range (AbilityCastRange +3, AbilityCooldown -10) [file ability-cards.json#hero_unicorn.1.Upgrades.1 +1]
@@ -151,7 +151,7 @@ Celeste 1 / Light Eater · cast delay 0.3s, range 10m, cooldown 20s, duration 8s
   blocks (wiki): Plated Armor — its on-hit prevention stops the bonus spirit damage [wiki Celeste#Abilities]
 Celeste 2 / Dazzling Trick · cooldown 38s [file ability-cards.json#hero_unicorn.2]
   CombatBarrier (base 100) scales with spirit x 0.8 [file ability-cards.json#hero_unicorn.2.Info1]
-  applies barrier on self 100 HP +0.8/SP for 4s (extended by duration items) [T2 170HP +1.56/SP] [text english.json#ability_unicorn_prismaticguard_desc +3]
+  applies barrier on self 100 HP (+0.8/SP) for 4s (extended by duration items) [T2 170HP (+1.56/SP)] [text english.json#ability_unicorn_prismaticguard_desc +3]
   applies silence on enemy (size: none: on or off) for 1.75s (extended by duration items) [T3 2.5s] — barrier destroyed, nearby enemies [text english.json#ability_unicorn_prismaticguard_desc +2]
   T3 applies extra bounce on self (Shining Wonder) (size: an event, no size) (duration: instant) — allows a bounce [text english.json#ability_unicorn_prismaticguard_t3_desc]
   T1 applies move speed on self 3.5 m/s [file ability-cards.json#hero_unicorn.2.Upgrades.0 +1]
@@ -194,16 +194,16 @@ Haze 1 / Sleep Dagger · cast delay 0.2s, cooldown 30s [file ability-cards.json#
   confirmed (wiki): Dispel Magic removes this (from T1) [wiki Dispel_Magic#Hero abilities removed by Dispel Magic]
 Haze 2 / Smoke Bomb · cooldown 33s, charge delay 7s, duration 8s [file ability-cards.json#hero_haze.2]
   AbilityDuration (base 8) scales with spirit x 0.1 [file ability-cards.json#hero_haze.2.Headers]
-  applies invisibility on self for 8s +0.1/SP (extended by duration items) — attack breaks it, item use does not, visible up close [text english.json#ability_smoke_bomb_desc +1]
+  applies invisibility on self for 8s (+0.1/SP) (extended by duration items) — attack breaks it, item use does not, visible up close [text english.json#ability_smoke_bomb_desc +1]
   T3 applies bullet lifesteal on self 50% for 5s [text english.json#ability_smoke_bomb_t3_desc +2]
   T3 removes non-ultimate debuffs on self except from ultimates · wiki: 0 named confirmations; does not remove ultimate debuffs [text english.json#ability_smoke_bomb_t3_desc]
   T1 upgrade: +7m Invis Sprint Speed [file ability-cards.json#hero_haze.2.Upgrades.0]
   T2 upgrade: Enable 2 Ability Charges (AbilityCharges +2) [file ability-cards.json#hero_haze.2.Upgrades.1 +1]
   T3 upgrade: Dispels non-ult debuffs. Grants +50% Bullet Lifesteal for 5s (BulletLifesteal +50, PostInvisBuffDuration +5, DispelOnUse +1) [file ability-cards.json#hero_haze.2.Upgrades.2 +1]
 Haze 3 / Fixation · duration 6s [file ability-cards.json#hero_haze.3]
-  applies outgoing damage amp on self 0.2 bullet damage up to 40 stacks for 6s (extended by duration items) [T2 11s; T3 0.31 bullet damage ] — per stack against target, one per bullet or three per headshot [text english.json#ability_stacking_damage_desc +5]
+  applies outgoing damage amp on self 0.2 bullet damage up to 40 stacks for 6s (extended by duration items) [T2 11s; T3 0.31 bullet damage] — per stack against target, one per bullet or three per headshot [text english.json#ability_stacking_damage_desc +5]
   T1 applies slow on enemy 12% for 2s — every 20 stacks [text english.json#ability_stacking_damage_t1_desc +2]
-  T1 applies spirit damage on enemy 40 damage +0.8/SP (duration: instant) — every 20 stacks [text english.json#ability_stacking_damage_t1_desc +2]
+  T1 applies spirit damage on enemy 40 (+0.8/SP) damage (duration: instant) — every 20 stacks [text english.json#ability_stacking_damage_t1_desc +2]
   T1 upgrade: 40 Spirit damage and 12% slow for 2s to target every 20 stacks (ProcDamage +40, ProcDamageStackCount +20, SlowPercent +12, SlowDuration +2) [file ability-cards.json#hero_haze.3.Upgrades.0 +1]
   T2 upgrade: +40 Max Stacks and +5s Duration (AbilityDuration +5, MaxStacks +40) [file ability-cards.json#hero_haze.3.Upgrades.1 +1]
   T3 upgrade: +0.11 / per Stack. Scales with Weapon Damage (DamageBonusFixedPerStack +0.11) [file ability-cards.json#hero_haze.3.Upgrades.2 +1]
@@ -212,9 +212,9 @@ Haze 3 / Fixation · duration 6s [file ability-cards.json#hero_haze.3]
   does not block (wiki): Metal Skin — stacks still build and the T1 spirit damage still lands [wiki Metal_Skin#Notes]
 Haze ult / Bullet Dance · cast delay 0.4s, cooldown 165s, duration 3.5s, radius 16m [file ability-cards.json#hero_haze.4]
   AbilityDuration (base 3.5) scales with spirit x 0.03 [file ability-cards.json#hero_haze.4.Headers]
-  applies fire rate on self 25% for 3.5s +0.03/SP (extended by duration items) [T2 35%] [file ability-cards.json#hero_haze.4.Info1 +3]
-  applies bullet evasion on self 30% for 3.5s +0.03/SP (extended by duration items) [T3 70%] [file ability-cards.json#hero_haze.4.Info1 +3]
-  applies bullet damage on enemy 7 bonus damage for 3.5s +0.03/SP (extended by duration items) [T1 14 bonus damage] — added to weapon fire against nearby enemies [text english.json#ability_bullet_flurry_desc +3]
+  applies fire rate on self 25% for 3.5s (+0.03/SP) (extended by duration items) [T2 35%] [file ability-cards.json#hero_haze.4.Info1 +3]
+  applies bullet evasion on self 30% for 3.5s (+0.03/SP) (extended by duration items) [T3 70%] [file ability-cards.json#hero_haze.4.Info1 +3]
+  applies bullet damage on enemy 7 bonus damage for 3.5s (+0.03/SP) (extended by duration items) [T1 14 bonus damage] — added to weapon fire against nearby enemies [text english.json#ability_bullet_flurry_desc +3]
   T1 upgrade: +7 Bullet Damage [file ability-cards.json#hero_haze.4.Upgrades.0]
   T2 upgrade: +10% Fire Rate . +3m Movespeed (BonusFireRate +10, ChannelMoveSpeed +3) [file ability-cards.json#hero_haze.4.Upgrades.1 +1]
   T3 upgrade: +40% Evasion . -65s Cooldown (EvasionPercent +40, AbilityCooldown -65) [file ability-cards.json#hero_haze.4.Upgrades.2 +1]
@@ -236,9 +236,9 @@ Warden 1 / Alchemical Flask · cast delay 0.1s, cooldown 12s, radius 5.5m [file 
   confirmed (wiki): Dispel Magic removes this [wiki Dispel_Magic#Hero abilities removed by Dispel Magic]
 Warden 2 / Willpower · cooldown 40s, duration 5s [file ability-cards.json#hero_warden.2]
   CombatBarrier (base 125) scales with spirit x 0.8 [file ability-cards.json#hero_warden.2.Info1]
-  applies barrier on self 125 HP +0.8/SP for 5s (extended by duration items) [T1 175HP; T2 7s; T3 175HP +2.9/SP] [text english.json#ability_warden_high_alert_desc +5]
+  applies barrier on self 125 HP (+0.8/SP) for 5s (extended by duration items) [T1 175HP; T2 7s; T3 175HP (+2.9/SP)] [text english.json#ability_warden_high_alert_desc +5]
   applies move speed on self 20% for 5s (extended by duration items) [T1 40%; T2 7s] [text english.json#ability_warden_high_alert_desc +4]
-  T3 reduces debuff duration on self 30% for 7s (extended by duration items) [text english.json#ability_warden_high_alert_t3_desc +3]
+  T3 reduces debuff duration on self 30% for 7s (extended by duration items) · wiki: 0 named confirmations; not Knockdown (stun); not Static Charge (static charge) [text english.json#ability_warden_high_alert_t3_desc +3]
   T1 upgrade: +20% Move Speed and +50 Barrier (MoveSpeedBonusPct +20, CombatBarrier +50) [file ability-cards.json#hero_warden.2.Upgrades.0 +1]
   T2 upgrade: -24s Cooldown and +2s Duration (AbilityCooldown -24, AbilityDuration +2) [file ability-cards.json#hero_warden.2.Upgrades.1 +1]
   T3 upgrade: +30% Debuff Resistance and improved Barrier scaling (StatusResistancePercent +30, CombatBarrier +0) [file ability-cards.json#hero_warden.2.Upgrades.2 +1]
@@ -255,7 +255,7 @@ Warden ult / Last Stand · cast delay 2s, cooldown 180s, duration 6s, radius 11m
   PulseDPS (base 65) scales with spirit x 1.3 [file ability-cards.json#hero_warden.4.Info1]
   HealthStealPctHero (base 70) scales with healing x 1 [file ability-cards.json#hero_warden.4.Info1]
   HealthStealPct (base 15) scales with healing x 1 [file ability-cards.json#hero_warden.4.Info1]
-  applies healing on self 70% +1x healing for 6s (extended by duration items) [T2 90%; T3 10s] — of pulse damage to heroes [text english.json#ability_warden_riot_protocol_desc +4]
+  applies healing on self 70% (+1x healing) for 6s (extended by duration items) [T2 90%; T3 10s] — of pulse damage to heroes [text english.json#ability_warden_riot_protocol_desc +4]
   applies bullet resist on self 50% [T3 80%] — channeling [text english.json#ability_warden_riot_protocol_desc +2]
   applies spirit resist on self 50% [T3 80%] — channeling [text english.json#ability_warden_riot_protocol_desc +2]
   blocks fear on self — active [text english.json#ability_warden_riot_protocol_desc]
@@ -280,7 +280,7 @@ Dispel Magic · vitality, T3, 3,200 souls, InstantCast, cooldown 52s, spirit res
 ```text
 Healbane · vitality, T2, 1,600 souls, Passive, spirit power 7 [file item-data.json#upgrade_healbane +1]
   passive applies healing reduction on enemy 35% for 8s — spirit damage [text english.json#upgrade_healbane_desc +2]
-  passive applies healing on self 170 HP +3x power increase (duration: instant) — enemy hero dies under its healing reduction [text english.json#upgrade_healbane_desc +1]
+  passive applies healing on self 170 HP (+3x power increase) (duration: instant) — enemy hero dies under its healing reduction [text english.json#upgrade_healbane_desc +1]
   stacks with Healbane on self — several players' Healbane stacks with diminishing returns; other same-source anti-heal does not stack [wiki Healing#Incoming Healing]
   confirmed (wiki): Dispel Magic removes this [wiki Dispel_Magic#Items that are removed by Dispel Magic]
   stacks with (wiki): Healbane — several players' Healbane stacks with diminishing returns; other same-source anti-heal does not stack [wiki Healing#Incoming Healing]

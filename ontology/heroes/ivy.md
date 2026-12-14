@@ -155,9 +155,9 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **bullet lifesteal** · Kudzu Connection (slot 2): ally+self, 15% +0.15 x SP, 12s, base, T2 23%, T3 -1s, linked with line of sight, healing replicated [text english.json#citadel_ability_tangotether_desc +4]
-- **fire rate** · Kudzu Connection (slot 2): ally+self, 10% +0.18 x SP, 12s, base, T2 18%, T3 -1s, linked with line of sight, healing replicated [text english.json#citadel_ability_tangotether_desc +4]
-- **healing** · Kudzu Connection (slot 2): ally+self, 35%, 12s, base, T3 -1s, linked with line of sight, healing replicated [text english.json#citadel_ability_tangotether_desc +3]
+- **bullet lifesteal** · Kudzu Connection (slot 2): ally+self, 15% +0.15 x SP, 12s, base, T2 23%, T3 , linked with line of sight, healing replicated [text english.json#citadel_ability_tangotether_desc +4]
+- **fire rate** · Kudzu Connection (slot 2): ally+self, 10% +0.18 x SP, 12s, base, T2 18%, T3 , linked with line of sight, healing replicated [text english.json#citadel_ability_tangotether_desc +4]
+- **healing** · Kudzu Connection (slot 2): ally+self, 35%, 12s, base, T3 , linked with line of sight, healing replicated [text english.json#citadel_ability_tangotether_desc +3]
 - **move speed** · Kudzu Connection (slot 2): ally+self, 2 m/s, T1, linked [file ability-cards.json#hero_tengu.2.Upgrades.0 +1]
 - **healing** · Stone Form (slot 3): self, 6%, base, T1 12%, of maximum health [text english.json#citadel_ability_tengu_stone_form_desc +2]
 - **invulnerability** · Stone Form (slot 3): self, base, stone form [inferred english.json#citadel_ability_tengu_stone_form_desc]

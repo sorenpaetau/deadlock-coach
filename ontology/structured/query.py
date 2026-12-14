@@ -149,9 +149,7 @@ def _describe(r):
     if q.get("related_ability"):
         bits.append(f"({_name(q['related_ability'])})")
     if "magnitude" in q:
-        bits.append(_amount(q))
-        if _scaling_text(q.get("scaling"), spirit_only=False):
-            bits.append(_scaling_text(q.get("scaling"), spirit_only=False))
+        bits.append(_amount_short(q, scaling=q.get("scaling"), spirit_only=False, short=False))
     elif q.get("magnitude_note"):
         bits.append(f"(size: {q['magnitude_note']})")
     if q.get("max_stacks"):
@@ -159,11 +157,9 @@ def _describe(r):
     if "delay_s" in q:
         bits.append(f"after {q['delay_s']:g}s")
     if "duration_s" in q:
-        bits.append(f"for {q['duration_s']:g}s")
+        bits.append("for " + _duration_text(q["duration_s"], q.get("scaling"), spirit_only=False))
         if "extension_s" in q:
             bits.append(f"(+{q['extension_s']:g}s)")
-        if _scaling_text(q.get("scaling"), "duration"):
-            bits.append(_scaling_text(q.get("scaling"), "duration"))
         if "duration_scales" in q:
             bits.append("(extended by duration items)" if q["duration_scales"] else f"({NO_DURATION_SCALING})")
     elif q.get("duration_note"):
@@ -209,22 +205,35 @@ def _scaling_text(scaling, of="magnitude", spirit_only=True):
     return " ".join(parts)
 
 
-def _amount_short(q, magnitude=None):
+def _amount_short(q, magnitude=None, scaling=None, spirit_only=True, short=True):
+    """A magnitude with its unit and, directly on the number, its scaling: "22 (+0.6/SP) spirit DPS",
+    "25% (+0.5/SP)", "250HP (+1.5/SP)", so a coefficient cannot be read as belonging to another value."""
     q = q if magnitude is None else {**q, "magnitude": magnitude}
-    return _amount(q).replace(" ", "", 1) if q.get("unit") in ("m/s", "HP", "s") else _amount(q)
+    unit = q.get("unit", "")
+    sc = _scaling_text(scaling, "magnitude", spirit_only)
+    sc = f" ({sc})" if sc else ""
+    num = f"{q['magnitude']:g}"
+    if unit.startswith("%") or unit in ("m/s", "HP", "s", "m"):
+        return num + ("" if short or unit.startswith("%") else " ") + unit + sc
+    return num + sc + (" " + unit if unit else "")
+
+
+def _duration_text(seconds, scaling, spirit_only=True):
+    sc = _scaling_text(scaling, "duration", spirit_only)
+    return f"{seconds:g}s" + (f" ({sc})" if sc else "")
 
 
 def _tier_text(q):
-    """Later upgrade tiers that change this effect, e.g. "T3 2s" or "T2 40% +0.5/SP"."""
+    """Later upgrade tiers that change this effect, e.g. "T3 2s" or "T2 40% (+0.5/SP)"."""
     out = []
     for t in q.get("tiers", []):
         bits = []
         if "magnitude" in t:
-            bits.append(_amount_short(q, t["magnitude"]))
-            if t.get("scaling"):
-                bits.append(_scaling_text(t["scaling"]))
+            bits.append(_amount_short(q, t["magnitude"], t.get("scaling")))
         if "duration_s" in t:
             bits.append(f"{t['duration_s']:g}s")
+        elif t.get("duration_note"):
+            bits.append(t["duration_note"].split(" (")[0])
         out.append(f"T{t['tier']} " + " ".join(bits))
     return "; ".join(out)
 
@@ -239,15 +248,11 @@ def _compact(r):
     extra = "+self" if q.get("also_self") else "/self" if q.get("can_self_cast") else ""
     bits.append("→ " + q["target"] + extra)
     if "magnitude" in q:
-        bits.append(_amount_short(q))
-        if _scaling_text(q.get("scaling")):
-            bits.append(_scaling_text(q.get("scaling")))
+        bits.append(_amount_short(q, scaling=q.get("scaling")))
     if q.get("max_stacks"):
         bits.append(f"x{q['max_stacks']}")
     if "duration_s" in q:
-        bits.append(f"{q['duration_s']:g}s")
-        if _scaling_text(q.get("scaling"), "duration"):
-            bits.append(_scaling_text(q.get("scaling"), "duration"))
+        bits.append(_duration_text(q["duration_s"], q.get("scaling")))
         if q.get("duration_scales") is False:
             bits.append(f"({NO_DURATION_SCALING})")
     elif q.get("duration_note") and q["duration_note"] not in ROUTINE_NOTES:
@@ -340,7 +345,8 @@ def _head_timing(e):
         if not t or (field == "AbilityCharges" and t["value"] <= 1 and not t.get("tiers")):
             continue
         text = f"{label} {t['value']:g}{unit}"
-        text += "".join(f", T{x['tier']} {x['value']:g}{unit}" for x in t.get("tiers", []))
+        text += "".join(f", T{x['tier']} " + ("no limit" if x["value"] == -1 else f"{x['value']:g}{unit}")
+                        for x in t.get("tiers", []))
         if field == "AbilityDuration" and "duration" not in t["scales"]:
             text += f" ({NO_DURATION_SCALING})"
         out.append(text)
@@ -869,65 +875,106 @@ def _timer_table(rows):
     return "\n".join(out)
 
 
-# How each step of ability_numbers is known (see ontology/mechanics/timers.md).
+# How each step of ability_numbers is known (see ontology/mechanics/timers.md and wiki_lookups.md section 13).
 STEP_TAGS = {
-    "base": "file", "tiers": "file", "spirit": "inferred", "duration": "inferred", "cooldown": "inferred",
-    "charge_cooldown": "inferred", "max_charges": "inferred", "range": "inferred", "radius": "inferred",
-    "resist": "inferred", "no_marker": "file", "unknown_marker": "unknown",
+    "base": "file", "tiers": "file", "spirit": "wiki", "combine": "wiki", "duration": "inferred",
+    "cooldown": "wiki", "charge_cooldown": "inferred", "max_charges": "inferred", "range": "inferred",
+    "radius": "inferred", "resist": "wiki", "resist_combine": "inferred", "item_duration": "wiki",
 }
+# Items that heal a fixed total: Ability Duration does not lengthen their heal [wiki, Superior Duration notes].
+FIXED_TOTAL_HEALS = {"item:healing_rite", "item:healing_nova", "item:rescue_beam"}
+HEAL_EFFECTS = {"effect:healing", "effect:health_regen"}
+
+
+def _total(x):
+    """A stat given as one total or as a list of sources -> (total %, list of sources)."""
+    if isinstance(x, (list, tuple)):
+        sources = [float(v) for v in x if v]
+    else:
+        sources = [float(x)] if x else []
+    keep = 1.0
+    for v in sources:
+        keep *= 1 - v / 100
+    return (1 - keep) * 100, sources
+
+
+def _resist_exempt(source_id, effect_id):
+    """The wiki rule (an exception entry on a debuff-resist rule) that says debuff resist does not shorten this
+    effect from this source, or None. Static Charge's delay and Knockdown's stun are the recorded cases."""
+    for r in rules:
+        if r["p"] != "reduces" or r["o_class"]["kind"] != "debuff":
+            continue
+        for entry in r.get("exceptions", []):
+            if entry.get("o") == source_id and entry.get("effect") in (None, effect_id):
+                return entry
+    return None
 
 
 def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, range_pct=0.0, radius_pct=None,
-                    bonus_charges=0, charge_delay_pct=0.0, target_resist_pct=0.0):
-    """An ability's numbers for one state, each with the steps used.
+                    bonus_charges=0, charge_delay_pct=0.0, target_resist_pct=0.0, item_cdr_pct=0.0):
+    """An ability's or item's numbers for one state, each with the steps used.
 
-    State: spirit (Spirit Power), tier (upgrades owned: 0 base, 1-3; upgrades are bought in order),
-    duration_pct / cdr_pct / range_pct / radius_pct (total bonus on the caster; radius defaults to range),
-    bonus_charges, charge_delay_pct (faster time between charges), target_resist_pct (the target's total
-    debuff resist). Pass totals: how several sources of one stat combine is unknown (diminishing per patch
-    notes, curve not in the files), so each step that relies on that says so.
+    State: spirit (Spirit Power), tier (ability upgrades owned: 0 base, 1-3, bought in order), duration_pct /
+    cdr_pct / range_pct / radius_pct (caster's ability duration, ability cooldown reduction, range, radius;
+    radius defaults to range), bonus_charges, charge_delay_pct (faster time between charges), target_resist_pct
+    (target's debuff resist), item_cdr_pct (item cooldown reduction, items only). Each percentage stat takes one
+    total or a list of sources; a list combines as total = 1 - (1-a)(1-b)... [wiki] for duration, cooldown
+    reduction and range; for debuff resist the wiki does not say, so the same formula is used [inferred].
 
-    Returns {"ability", "state", "properties": [...], "effects": [...], "uptime": [...]}. Every number is a
-    dict with value, unit, steps (list of {step, value, tag}) and notes. Tags: file / inferred / unknown."""
-    aid = _find(name, "ability")
-    e = entities[aid]
-    radius_pct = range_pct if radius_pct is None else radius_pct
+    Applied as: Spirit base + coefficient x SP [wiki]; duration x (1 + total) [inferred]; cooldown x (1 - total)
+    [wiki]; ability cooldown reduction does not change time between charges or item cooldowns [wiki]; range and
+    radius x (1 + total) [inferred]; target's debuff resist: duration x (1 - resist) [wiki], except where a wiki
+    exception says it is not shortened (Static Charge's delay, Knockdown's stun). Ability Duration also lengthens
+    item effect durations [wiki], except fixed-total heals (Healing Rite, Healing Nova, Rescue Beam).
+
+    Returns {"ability", "kind", "state", "properties", "effects", "uptime"}. Every number is a dict with value,
+    unit, steps (list of {step, value, tag}) and notes. Tags: file / wiki / inferred / unknown."""
+    sid = _find(name, "ability", "item")
+    e = entities[sid]
+    is_item = e["type"] == "item"
+    if radius_pct is None:
+        radius_pct = range_pct
+    totals, combine_steps = {}, {}
+    for key, raw in (("duration", duration_pct), ("cooldown", cdr_pct), ("range", range_pct),
+                     ("radius", radius_pct), ("charge_cooldown", charge_delay_pct), ("resist", target_resist_pct),
+                     ("item_cooldown", item_cdr_pct)):
+        total, sources = _total(raw)
+        totals[key] = total
+        if len(sources) > 1:
+            tag = STEP_TAGS["resist_combine"] if key in ("resist", "charge_cooldown", "radius", "item_cooldown") \
+                else STEP_TAGS["combine"]
+            combine_steps[key] = dict(step="sources " + " and ".join(f"{v:g}%" for v in sources)
+                                      + f" combine as 1 - (1-a)(1-b)... = {total:.4g}%", value=None, tag=tag)
     state = dict(spirit=spirit, tier=tier, duration_pct=duration_pct, cdr_pct=cdr_pct, range_pct=range_pct,
                  radius_pct=radius_pct, bonus_charges=bonus_charges, charge_delay_pct=charge_delay_pct,
-                 target_resist_pct=target_resist_pct)
-    many = "if a total comes from several items, how they combine is unknown (diminishing, curve not in files)"
+                 target_resist_pct=target_resist_pct, item_cdr_pct=item_cdr_pct)
 
-    def mods(value, scales, steps, notes, enemy_debuff=False):
-        """Apply the caster's modifiers for the markers in `scales`, then the target's debuff resist."""
-        if "duration" in scales and duration_pct:
-            value *= 1 + duration_pct / 100
-            steps.append(dict(step=f"x (1 + {duration_pct:g}% ability duration)", value=round(value, 3),
-                              tag=STEP_TAGS["duration"]))
-        if "cooldown" in scales and cdr_pct:
-            value *= 1 - cdr_pct / 100
-            steps.append(dict(step=f"x (1 - {cdr_pct:g}% cooldown reduction)", value=round(value, 3),
-                              tag=STEP_TAGS["cooldown"]))
-        if "charge_cooldown" in scales and charge_delay_pct:
-            value *= 1 - charge_delay_pct / 100
-            steps.append(dict(step=f"x (1 - {charge_delay_pct:g}% time between charges)", value=round(value, 3),
-                              tag=STEP_TAGS["charge_cooldown"]))
+    def scale(value, key, steps, sign, label, tag=None):
+        total = totals[key]
+        if not total:
+            return value
+        if key in combine_steps:
+            steps.append(dict(combine_steps[key]))
+        value *= 1 + sign * total / 100
+        steps.append(dict(step=f"x (1 {'+' if sign > 0 else '-'} {total:.4g}% {label})", value=round(value, 3),
+                          tag=tag or STEP_TAGS[key]))
+        return value
+
+    def mods(value, scales, steps):
+        """The caster's modifiers for the markers in `scales` (cooldown only on AbilityCooldown-type fields)."""
+        if "duration" in scales:
+            value = scale(value, "duration", steps, 1, "ability duration")
+        if "cooldown" in scales:
+            value = scale(value, "cooldown", steps, -1, "cooldown reduction")
+        if "charge_cooldown" in scales:
+            value = scale(value, "charge_cooldown", steps, -1, "faster time between charges")
         if "max_charges" in scales and bonus_charges:
             value += bonus_charges
             steps.append(dict(step=f"+ {bonus_charges:g} bonus charges", value=value, tag=STEP_TAGS["max_charges"]))
-        if "range" in scales and range_pct:
-            value *= 1 + range_pct / 100
-            steps.append(dict(step=f"x (1 + {range_pct:g}% ability range)", value=round(value, 3),
-                              tag=STEP_TAGS["range"]))
-        if "radius" in scales and radius_pct:
-            value *= 1 + radius_pct / 100
-            steps.append(dict(step=f"x (1 + {radius_pct:g}% ability radius)", value=round(value, 3),
-                              tag=STEP_TAGS["radius"]))
-        if enemy_debuff and target_resist_pct:
-            value *= 1 - target_resist_pct / 100
-            steps.append(dict(step=f"x (1 - {target_resist_pct:g}% target debuff resist)", value=round(value, 3),
-                              tag=STEP_TAGS["resist"]))
-        if any(s["tag"] == "inferred" and s["step"].startswith("x (") for s in steps):
-            notes.append(many)
+        if "range" in scales:
+            value = scale(value, "range", steps, 1, "ability range")
+        if "radius" in scales:
+            value = scale(value, "radius", steps, 1, "ability radius")
         return value
 
     def spirit_step(value, scaling, steps, of=None):
@@ -939,7 +986,7 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                 steps.append(dict(step=f"+ {s['coefficient']:g} x {spirit:g} Spirit Power", value=round(value, 3),
                                   tag=STEP_TAGS["spirit"]))
             elif s["stat"] != "spirit":
-                steps.append(dict(step=f"scales with {s['stat']} x {s['coefficient']:g}: formula not in files",
+                steps.append(dict(step=f"scales with {s['stat']} x {s['coefficient']:g}: stat not in this state",
                                   value=value, tag="unknown"))
         return value
 
@@ -951,18 +998,31 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
             if x["tier"] <= tier:
                 value = x["value"]
                 steps.append(dict(step=f"T{x['tier']} upgrade", value=value, tag="file"))
+        if value == -1:
+            props.append(dict(field=t["field"], label=t["label"], value=None, note="no limit (game value -1)",
+                              unit="", scales=t["scales"], steps=steps, notes=[]))
+            continue
         value = spirit_step(value, t.get("scaling"), steps)
-        value = mods(value, t["scales"], steps, notes)
-        if t.get("type") in ("duration", "cast") and duration_pct and "duration" not in t["scales"]:
+        value = mods(value, t["scales"], steps)
+        if t["field"] == "AbilityCooldownBetweenCharge" and totals["cooldown"]:
+            notes.append("cooldown reduction does not change the time between charges [wiki]")
+        if t.get("type") in ("duration", "cast") and totals["duration"] and "duration" not in t["scales"]:
             notes.append(f"no duration marker in the files: {NO_DURATION_SCALING}")
-        unit = "s" if t.get("type") in TIME_UNITS or t["field"] in ("AbilityCooldown", "AbilityCooldownBetweenCharge") \
+        unit = "" if t["field"] == "AbilityCharges" or "max_charges" in t["scales"] \
+            else "s" if t.get("type") in TIME_UNITS or t["field"] in ("AbilityCooldown", "AbilityCooldownBetweenCharge") \
             else "m" if t.get("type") in ("range", "distance") else ""
         props.append(dict(field=t["field"], label=t["label"], value=round(value, 3), unit=unit,
                           scales=t["scales"], steps=steps, notes=notes))
+    if is_item and e["props"].get("cooldown_s"):
+        steps = [dict(step="base", value=e["props"]["cooldown_s"], tag="file")]
+        value = scale(e["props"]["cooldown_s"], "item_cooldown", steps, -1, "item cooldown reduction", tag="wiki")
+        notes = ["ability cooldown reduction does not change item cooldowns [wiki]"] if totals["cooldown"] else []
+        props.append(dict(field="AbilityCooldown", label="Cooldown", value=round(value, 3), unit="s",
+                          scales=["item_cooldown"], steps=steps, notes=notes))
 
     effects = []
-    for r in relations + rules:
-        if r["s"] != aid or "o_class" in r or r["p"] != "applies" or r["tag"] == "wiki":
+    for r in relations:
+        if r["s"] != sid or r["p"] != "applies" or r["tag"] == "wiki":
             continue
         q = r["q"]
         if q.get("at_tier", 0) > tier:
@@ -974,40 +1034,51 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
         for x in q.get("tiers", []):
             if x["tier"] <= tier:
                 current.update({k: v for k, v in x.items() if k in ("magnitude", "duration_s")})
+                if x.get("duration_note"):
+                    current["duration_s"], current["duration_note"] = None, x["duration_note"]
                 if x.get("scaling"):
                     current["scaling"] = [s for s in (current["scaling"] or []) if s.get("of") != "magnitude"] \
                         + x["scaling"]
                 reached.append(x["tier"])
+        start = "base" if not q.get("at_tier") else f"from T{q['at_tier']}"
         if current["magnitude"] is not None:
-            steps = [dict(step="base" if not q.get("at_tier") else f"from T{q['at_tier']}",
-                          value=q["magnitude"], tag="file")]
-            steps += [dict(step=f"T{t} upgrade", value=x["magnitude"], tag="file")
-                      for x in q.get("tiers", []) for t in [x["tier"]] if t in reached and "magnitude" in x]
-            notes = []
+            steps = [dict(step=start, value=q["magnitude"], tag="file")]
+            steps += [dict(step=f"T{x['tier']} upgrade", value=x["magnitude"], tag="file")
+                      for x in q.get("tiers", []) if x["tier"] in reached and "magnitude" in x]
             value = spirit_step(current["magnitude"], current["scaling"], steps, "magnitude")
-            row["magnitude"] = dict(value=round(value, 3), unit=q.get("unit", ""), steps=steps, notes=notes)
+            row["magnitude"] = dict(value=round(value, 3), unit=q.get("unit", ""), steps=steps, notes=[])
         elif q.get("magnitude_note"):
             row["magnitude"] = dict(value=None, note=q["magnitude_note"])
         if current["duration_s"] is not None:
-            steps = [dict(step="base" if not q.get("at_tier") else f"from T{q['at_tier']}",
-                          value=q["duration_s"], tag="file")]
-            steps += [dict(step=f"T{t} upgrade", value=x["duration_s"], tag="file")
+            steps = [dict(step=start, value=q["duration_s"], tag="file")]
+            steps += [dict(step=f"T{x['tier']} upgrade", value=x["duration_s"], tag="file")
                       for x in q.get("tiers", []) for t in [x["tier"]] if t in reached and "duration_s" in x]
             notes = []
             value = spirit_step(current["duration_s"], current["scaling"], steps, "duration")
             marker = q.get("duration_scales")
-            if marker is None and duration_pct:
-                steps.append(dict(step="duration items: no marker recorded for this field (item, or field "
-                                       "added by an upgrade)", value=value, tag="unknown"))
-                scales = []
-            else:
-                scales = ["duration"] if marker else []
-                if marker is False and duration_pct:
-                    notes.append(f"no duration marker in the files: {NO_DURATION_SCALING}")
-            value = mods(value, scales, steps, notes, enemy_debuff=enemy_debuff)
+            if is_item:
+                if sid in FIXED_TOTAL_HEALS and r["o"] in HEAL_EFFECTS:
+                    notes.append("fixed-total heal: Ability Duration does not lengthen it [wiki]")
+                else:
+                    value = scale(value, "duration", steps, 1, "ability duration, which also lengthens items [wiki]")
+                    if sid == "item:knockdown" and totals["duration"]:
+                        notes.append("the bonus stun against airborne targets is not lengthened [wiki]")
+            elif marker is None and totals["duration"]:
+                steps.append(dict(step="duration items: no marker recorded for this field (added by an upgrade)",
+                                  value=value, tag="unknown"))
+            elif marker:
+                value = scale(value, "duration", steps, 1, "ability duration")
+            elif totals["duration"]:
+                notes.append(f"no duration marker in the files: {NO_DURATION_SCALING}")
+            if enemy_debuff and totals["resist"]:
+                exempt = _resist_exempt(sid, r["o"])
+                if exempt:
+                    notes.append(f"debuff resist does not shorten it: {exempt.get('note', '')} [wiki]")
+                else:
+                    value = scale(value, "resist", steps, -1, "target debuff resist")
             row["duration"] = dict(value=round(value, 3), unit="s", steps=steps, notes=notes)
-        elif q.get("duration_note"):
-            row["duration"] = dict(value=None, note=q["duration_note"])
+        elif current.get("duration_note") or q.get("duration_note"):
+            row["duration"] = dict(value=None, note=current.get("duration_note") or q["duration_note"])
         effects.append(row)
 
     cooldown = next((p for p in props if p["field"] == "AbilityCooldown"), None)
@@ -1020,8 +1091,12 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                                    cooldown=cooldown["value"], uptime=round(d / cooldown["value"], 3),
                                    tag="inferred", note="duration / cooldown for one cast; ignores cast time, "
                                                         "charges and when the effect is applied"))
-    return dict(ability=_label(aid), state=state, properties=props, effects=effects, uptime=uptime)
+    return dict(ability=_label(sid), kind=e["type"], state=state, properties=props, effects=effects, uptime=uptime)
 
+
+def item_numbers(name, **state):
+    """Same as ability_numbers, for an item (cooldown, effect magnitudes and durations)."""
+    return ability_numbers(name, **state)
 
 TIME_UNITS = ("duration", "cast", "cooldown", "charge_cooldown")
 
@@ -1029,12 +1104,15 @@ TIME_UNITS = ("duration", "cast", "cooldown", "charge_cooldown")
 def ability_numbers_text(name, **state):
     """ability_numbers as readable lines."""
     res = ability_numbers(name, **state)
-    lines = [f"{res['ability']} · state: " + ", ".join(f"{k} {v:g}" for k, v in res["state"].items() if v)]
+    def show(v):
+        return "+".join(f"{x:g}" for x in v) if isinstance(v, (list, tuple)) else f"{v:g}"
+    lines = [f"{res['ability']} · state: " + ", ".join(f"{k} {show(v)}" for k, v in res["state"].items() if v)]
 
     def fmt(label, num):
         if num.get("value") is None:
             return f"  {label}: blank ({num.get('note')})"
-        path = " → ".join(f"{s['step']} = {s['value']:g} [{s['tag']}]" for s in num["steps"])
+        path = " → ".join(f"{s['step']} = {s['value']:g} [{s['tag']}]" if s["value"] is not None
+                          else f"{s['step']} [{s['tag']}]" for s in num["steps"])
         extra = "".join(f"; {n}" for n in dict.fromkeys(num.get("notes", [])))
         unit = num.get("unit", "")
         unit = " " + unit if unit[:1].isalpha() and unit not in ("s", "m") else unit
@@ -1261,12 +1339,15 @@ def main():
     team.add_argument("--full", dest="compact", action="store_false")
     mods = commands.add_parser("timer_modifiers", help="items and abilities that change timers, as a table")
     mods.set_defaults(fn=lambda name=None: _timer_table(timer_modifiers()), name=None)
-    nums = commands.add_parser("ability_numbers", help="an ability's numbers for a state, with the steps")
+    nums = commands.add_parser("ability_numbers", help="an ability's or item's numbers for a state, with the steps; percentages take one total or comma-separated sources")
     nums.set_defaults(fn=ability_numbers_text)
     nums.add_argument("name")
-    for flag, kind in (("spirit", float), ("tier", int), ("duration_pct", float), ("cdr_pct", float),
-                       ("range_pct", float), ("radius_pct", float), ("bonus_charges", int),
-                       ("charge_delay_pct", float), ("target_resist_pct", float)):
+    def pcts(text):
+        vals = [float(v) for v in text.split(",") if v.strip()]
+        return vals[0] if len(vals) == 1 else vals
+    for flag, kind in (("spirit", float), ("tier", int), ("duration_pct", pcts), ("cdr_pct", pcts),
+                       ("range_pct", pcts), ("radius_pct", pcts), ("bonus_charges", int),
+                       ("charge_delay_pct", pcts), ("target_resist_pct", pcts), ("item_cdr_pct", pcts)):
         nums.add_argument("--" + flag.replace("_", "-"), dest=flag, type=kind,
                           default=None if flag == "radius_pct" else 0)
     table = commands.add_parser("effects_table")

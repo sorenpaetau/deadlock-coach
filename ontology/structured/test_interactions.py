@@ -190,7 +190,7 @@ class InteractionTests(unittest.TestCase):
 
     # Fix 4: effects named as missing in COMPARISON.md.
     def test_missing_effects(self):
-        self.assertIn("applies spirit damage on enemy 15 damage", query.ability("Light Eater"))
+        self.assertIn("applies spirit damage on enemy 15 (+0.34/SP) damage", query.ability("Light Eater"))
         self.assertIn("damage resist on self 30%", query.ability("Naptime"))
         self.assertIn("max health on self", query.item("Siphon Bullets"))
         self.assertIn("spirit resist on self 15%", query.item("Spirit Shielding"))
@@ -413,8 +413,26 @@ class InteractionTests(unittest.TestCase):
         self.assertEqual(props["ShockDelay"]["value"], 3.5)
         stun = next(e for e in res["effects"] if e["effect"] == "stun")
         self.assertAlmostEqual(stun["duration"]["value"], 2.0 * 1.22 * 0.75, places=3)
-        self.assertEqual([s["tag"] for s in stun["duration"]["steps"]], ["file", "file", "inferred", "inferred"])
+        self.assertEqual([s["tag"] for s in stun["duration"]["steps"]], ["file", "file", "inferred", "wiki"])
         self.assertTrue(res["uptime"])
+        # Wiki (Debuff Resist): only Static Charge's stun is shortened, never the 3.5 s delay.
+        delay = next(e for e in res["effects"] if e["effect"] == "static charge")
+        self.assertEqual(delay["duration"]["value"], 3.5)
+        # Wiki (Ability Duration / Cooldown): sources combine as 1 - (1-a)(1-b); 15% + 15% -> 27.75%.
+        two = query.ability_numbers("Static Charge", tier=3, duration_pct=[15, 15], cdr_pct=[20, 5])
+        stun2 = next(e for e in two["effects"] if e["effect"] == "stun")["duration"]
+        self.assertAlmostEqual(stun2["value"], 2.0 * 1.2775, places=3)
+        self.assertIn("wiki", [s["tag"] for s in stun2["steps"]])
+        cd2 = next(p for p in two["properties"] if p["field"] == "AbilityCooldown")
+        self.assertAlmostEqual(cd2["value"], 22 * 0.76, places=3)
+        # Cooldown reduction leaves the time between charges alone.
+        ball = query.ability_numbers("Lightning Ball", tier=1, cdr_pct=20)
+        self.assertEqual(next(p for p in ball["properties"] if p["field"] == "AbilityCooldownBetweenCharge")["value"], 6)
+        # Items: Ability Duration lengthens Knockdown's stun; debuff resist does not shorten it (wiki).
+        knock = query.ability_numbers("Knockdown", duration_pct=28, target_resist_pct=25)
+        self.assertAlmostEqual(next(e for e in knock["effects"] if e["effect"] == "stun")["duration"]["value"], 0.64)
+        # The game's -1 duration means no limit, not -1 s (Kudzu Connection T3 "Ability is always active").
+        self.assertIn("T3 no time limit", query.hero_card("Ivy", compact=True))
         # Base state returns the file values unchanged; Spirit adds coefficient x SP.
         base = query.ability_numbers("Static Charge")
         self.assertEqual(next(e for e in base["effects"] if e["effect"] == "stun")["duration"]["value"], 0.9)
@@ -424,7 +442,7 @@ class InteractionTests(unittest.TestCase):
         card = query.hero_card("Seven", compact=True)
         self.assertIn("cd 42s, T1 22s", card)
         self.assertIn("stun → enemy 0.9s [T3 2s]", card)
-        self.assertIn("95 DPS +0.6/SP", card)
+        self.assertIn("95 (+0.6/SP) DPS", card)
 
     # Fix 8: an alternative output folder, and determinism.
     def test_build_out_is_deterministic(self):

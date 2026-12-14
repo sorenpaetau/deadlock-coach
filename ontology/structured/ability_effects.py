@@ -92,6 +92,10 @@ def extract(add, rule, data, cards):
                                       for k, v in coefficients(amount, t).items()]
             if duration and duration in ups[t - 1]:
                 row["duration_s"] = value_at(duration, t)
+                if row["duration_s"] == -1:
+                    # The game's -1 means no time limit (Kudzu Connection T3 "Ability is always active").
+                    del row["duration_s"]
+                    row["duration_note"] = "no time limit (game value -1)"
             if row:
                 later.append({"tier": t, **row})
                 refs.append(f"@card.Upgrades.{t - 1}")

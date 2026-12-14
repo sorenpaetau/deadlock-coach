@@ -19164,7 +19164,8 @@
         "tiers": [
           {
             "tier": 3,
-            "value": -1
+            "value": -1,
+            "note": "no limit (game value -1)"
           }
         ]
       }
