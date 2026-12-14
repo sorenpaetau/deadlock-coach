@@ -387,3 +387,146 @@ at minute 13, split equally; Sinner's Sacrifice 310 + 4.65/min; haunts 43 / 85 /
 | `ontology/mechanics/macro.md` #10 | full-refund window unknown | full refund if sold before leaving the shop area `[wiki]` | Items |
 | `ontology/heroes/celeste.md` l.146, 151 | Light Eater per-hit count unknown; headshot unsettled | per bullet hit (and melee) during the 8 s debuff; headshot ×1.4875 confirmed `[wiki]` | Celeste, Weapon Damage |
 | `AGENTS.md` known gap #5 | 9 vs 12 slots conflict | 9 base + 3 from enemy Walkers = 12 `[wiki]` (agrees with `economy_and_slots.md`) | Items |
+
+---
+
+## 13. How timer and damage modifiers combine (read 2026-12-13)
+
+Second round, for the [inferred] / [unknown] rules in `timers.md` §2, §3, §5 and the `formulas.md` sandbox
+list. 18 page views, one new tab in the built-in browser, no scripts, no bot check. Paraphrased. Log:
+`logs/2026-12-13_wiki_timer_rules.md`. "Confidence" says what the page itself offers: a stated formula, a
+worked example, an editor's note, a list entry, or nothing.
+
+### 13.1 Several sources of duration, cooldown reduction and range
+
+**Answer.** All three combine the same way: total bonus = 1 − (1 − x₁)(1 − x₂)… `[wiki]`. Examples on the
+pages: duration 15% + 15% → 27.75%; CDR 20% + 5% → 24%; range 30% + 10% → 37%. The range page adds that the
+bonus can never reach +100% (range at most doubles) `[wiki]`. This is the "diminishing" of the patch notes.
+- Applied as: duration × (1 + total), cooldown × (1 − total), range × (1 + total). The CDR page says CDR is a
+  percentage of the base cooldown `[wiki]`; the duration and range pages give only the combining rule, so
+  the "× (1 + total)" step stays `[inferred]` (it is the obvious reading of a "% bonus").
+- Imbued sources (Duration Extender 22%, Compress Cooldown 18%, Mystic Expansion 20%) are in the same lists
+  as the global ones; no page says they combine differently `[wiki, by omission]`. Note: Duration Extender is
+  the component of Superior Duration, Compress Cooldown of Superior Cooldown, so in practice an imbue and
+  its own upgrade are never owned together `[wiki]` (item pages, "Upgrades to").
+- Ultimate-only (Diviner's Kevlar 10%) and charged-only (Rapid Recharge 14%) CDR are listed as separate stats
+  ("Ultimate Cooldown Reduction", "Charge Cooldown Reduction"); how they combine with general CDR is not
+  stated `[wiki silent]`.
+- CDR gained or lost applies at once to abilities already on cooldown, proportionally `[wiki]` (*Ability
+  Cooldown*, *Compress Cooldown* notes).
+- Ability CDR does not reduce item cooldowns since 2025-07-04; items have a separate "Item Cooldown Reduction"
+  stat, today only from Transcendent Cooldown (25%); charge-up items (Tankbuster, Mercurial Magnum) ignore it
+  `[wiki]`.
+- Time between charges is not affected by CDR, only by "Faster Time Between Charges" (Rapid Recharge)
+  `[wiki]`. Bonus charges (Extra Charge, Rapid Recharge) cannot be added to an ability that has no charges
+  `[wiki]`. Echo Shard restores one charge, Refresher all; both reset the between-charges delay `[wiki]`.
+- Radius: no page states a separate radius stat or rule `[wiki silent]`.
+- Pages: *Ability Cooldown* (reached via Cooldown_Reduction), https://deadlock.wiki/Ability_Cooldown,
+  "Calculating Cooldown Reduction", "Item Cooldown"; *Ability Duration*, https://deadlock.wiki/Ability_Duration,
+  "Calculation"; *Ability Range*, https://deadlock.wiki/Ability_Range, "Calculation"; *Charges*,
+  https://deadlock.wiki/Charges; *Compress Cooldown*, *Duration Extender*, *Superior Duration* item pages.
+- Confidence: stated formula plus a worked example on each of the three stat pages. The Ability Duration
+  formula block renders garbled, but its example is unambiguous. The Ability Range intro uses an old
+  Mystic Expansion value (35% vs 20% in its own list).
+
+### 13.2 Debuff resist on the target
+
+**Answer (partly).** Debuff resist shortens a negative effect by its percentage: 30% turns a 10 s debuff into
+7 s `[wiki]` (*Debuff Resist*, a stated example). The page keeps a curated list of abilities whose CC it
+shortens, with qualifiers `[wiki]`:
+- Seven's Static Charge: **stun duration only**, so the 3.5 s delay is not shortened.
+- Warden's Binding Word: immobilize only; the escape timer is not affected.
+- Parry stun cannot be reduced. Knockdown's stun is **not** reduced by debuff resist (editor's note: possibly
+  unintended; repeated on the *Knockdown* page).
+- Abrams' Shoulder Charge stun ignores the part of debuff resist that comes from CC diminishing returns
+  (*Abrams* page), which suggests the game treats CC diminishing returns as extra debuff resist.
+- CC diminishing returns: stun, sleep, immobilize, chain and silence landing within 9 s of another such CC
+  are shortened, 15% rising to 35% with the number of recent CCs; one action applying several CCs counts
+  once `[wiki]` (*Crowd Control*).
+- Slow resist is a different stat: it shrinks the slow's size, speed × (1 − slow × (1 − slow resist)), with
+  a worked example `[wiki]` (*Crowd Control*).
+- **Not on any page read:** how several debuff-resist sources combine, how debuff resist and CC diminishing
+  returns combine, and whether debuff resist acquired mid-debuff shortens it.
+- Pages: *Debuff Resist*, https://deadlock.wiki/Debuff_Resist; *Debuff Reducer*; *Crowd Control*,
+  https://deadlock.wiki/Crowd_Control, "Diminishing Returns", "Slow Resistance"; *Knockdown* notes; *Abrams*
+  (Shoulder Charge notes). Confidence: stated example for the basic rule; list entries and editor notes for
+  the exceptions; nothing for stacking.
+
+### 13.3 Do duration items lengthen item effects?
+
+**Answer.** Yes. Ability Duration lengthens ability, item, buff and debuff durations, except healing items that
+heal a fixed total (Healing Rite, Healing Nova, Rescue Beam) `[wiki]` (*Superior Duration* notes; the *Ability
+Duration* page opens with "abilities and items"). Named case: Ability Duration lengthens Knockdown's base 0.5 s
+stun, but not its bonus stun against airborne targets `[wiki]` (*Knockdown* notes). Ability Range likewise
+covers abilities and items (*Ability Range*). Ability CDR, in contrast, does not touch items (13.1).
+Confidence: item-page notes written by editors; one named example.
+
+### 13.4 Weapon damage from items and from the investment bonus
+
+**Still not stated.** Re-read *Weapon Damage* (https://deadlock.wiki/Weapon_Damage): it describes one "Bonus
+Weapon Damage" stat "granted by items and Weapon shop investments", which weapon-scaled abilities read, and
+the bullet formula has one DMG multiplier. That points to one summed bonus, but the page never says "add".
+New facts `[wiki]`: weapon-scaled abilities (Chimera Mk1, Fixation from T3, Scrap Grenade, Gutshot, Ira
+Domini...) scale on the bonus only, not on base weapon damage; Paradox's Kinetic Carbine is the exception
+(scales on base weapon damage, deals spirit damage). Ability crits replace the +65%: Kinetic Carbine 14%, Ira
+Domini 30%, Assassinate 20%. "Increased bullet damage" debuffs on the target multiply at the very end, so
+they also boost flat weapon damage. Confidence: formula without a stacking statement.
+
+### 13.5 Bullet / spirit resist stacking and shred
+
+Already settled on 2026-12-12 (§2: resists multiply, shreds multiply separately, then are subtracted, can go
+below 0). Not re-read. *Spirit Power* and *Weapon Damage* both repeat "these stats stack multiplicatively"
+`[wiki]`.
+
+### 13.6 Headshot multiplier
+
+Already settled on 2026-12-12 (§4: 1.65 for heroes, troopers, neutrals, guardians). Re-read today: unchanged.
+New: ability crit values (13.4).
+
+### 13.7 Spirit power scaling
+
+**Answer.** Scaled value = base + Spirit Power × coefficient, linear; same for items (Tesla Bullets 33 +
+76 × 0.19) `[wiki]` (*Spirit Power*, stated formula with two worked examples). Coefficients shown in game are
+rounded to one decimal, so exact checks should use the file values `[wiki]`. All scaling types (boon, Spirit
+Power, weapon damage, melee) work the same way: coefficient × the stat, added to the base `[wiki]` (*Scaling*,
+stated with an example); weapon-damage scaling reads the bonus weapon damage stat (13.4); boon scaling grows
+with boon level (*Boon*, no formula beyond that).
+- Bonus Spirit Power %: % sources (Boundless Spirit) multiply with each other and apply to the player's
+  **current total** Spirit Power at all times; flat Spirit Power from all sources goes into one pool `[wiki]`
+  (*Spirit Power*, "Bonus Spirit Power"; stated, no example). This answers our S6 as "total".
+- **Not stated:** whether an upgrade that "improves Spirit scaling" adds its coefficient to the base one or
+  replaces it. Hero pages show only "improved Spirit scaling" with no number (checked *Abrams*, Siphon Life
+  T3). Also not stated: whether upgrade deltas are added before scaling (the formula has one "base damage").
+
+### 13.8 Other items from the sandbox lists
+
+- **Lifesteal stacking (S11):** sources multiply, 1 − Π(1 − Lᵢ); bullet and spirit computed separately; vs
+  non-heroes 60% (bullet) / 40% (spirit); Rat King 75% effectiveness `[wiki]` (*Lifesteal*,
+  https://deadlock.wiki/Lifesteal, stated formula with worked example; the example's Fury Trance value is
+  older than the list).
+- **Extra Charge on an uncharged ability:** no, bonus charges need an ability that already has charges
+  `[wiki]` (*Charges*).
+- **Unmarked durations (Static Charge delay):** the Debuff Resist page limits debuff resist to the stun; the
+  wiki says nothing on whether duration items lengthen the delay (our file marker says no).
+- **Flat cooldown cuts (Living Ink, Witchmail) vs CDR:** not stated.
+- **Retroactive debuff resist:** not stated.
+- **Clip rounding (S10), barrier vs resist (S12), Drifter pellets (S13), Light Eater and items (S14),
+  trooper headshots (S15), investment step vs interpolation (S5c):** not looked up this round.
+
+### 13.9 Compared with ours
+
+| our page | ours | wiki | result |
+|---|---|---|---|
+| timers.md §2 duration | × (1 + D), stacking curve unknown | 1 − Π(1 − Dᵢ) | settled |
+| timers.md §2 CDR | × (1 − C), curve unknown, pools unknown | 1 − Π(1 − Cᵢ); ultimate-only and charge-only pools not stated | settled for general CDR |
+| timers.md §2 range | × (1 + R), curve unknown | 1 − Π(1 − Rᵢ), cap +100% | settled; radius still open |
+| timers.md §2 charges | Extra Charge on uncharged ability unknown | not possible | settled |
+| timers.md §1 items carry no markers | which item timers Superior Duration reaches unknown | all item durations except fixed heals; ability CDR does not reach items | settled |
+| timers.md §3 resist stacking | unknown | not stated | open |
+| timers.md §4 A Static Charge delay | query applies resist to the delay [inferred] | stun only | **contradicts** our calculator's step |
+| timers.md §4 C Knockdown | 0.64 s with Superior Duration unknown | base stun lengthened (0.5 → 0.64 s); not reduced by debuff resist | settled |
+| timers.md §5 tests 1-2 | Extender + Superior; Compress + Superior | each pair is component + upgrade, cannot be owned together | test design was wrong |
+| formulas.md S6 | SP % applies to total or items only | total | settled |
+| formulas.md S11 | lifesteal curve unknown | multiplicative | settled |
+| formulas.md S1 | items + investment add? | implied, not stated | open |
+| formulas.md S8 | upgrade scale delta add vs replace | not stated | open |

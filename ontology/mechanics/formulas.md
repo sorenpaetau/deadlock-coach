@@ -11,7 +11,8 @@ implements every formula here. Tags:
 - `[file-matched]` an inferred formula that reproduces a number the game files compute themselves (for example
   the hero `DPS` field), so it is as good as `[file]` for the cases checked.
 - `[wiki: Page]` stated on that Deadlock Wiki page (CC BY-NC-SA 4.0, paraphrased; read 2026-12-12, see
-  [wiki_lookups.md](wiki_lookups.md)). Not tested in game; a sandbox test can still confirm it.
+  [wiki_lookups.md](wiki_lookups.md); a second round on 2026-12-13, §13 there). Not tested in game; a
+  sandbox test can still confirm it.
 
 Notation: `boons` = number of level-ups (see section 6); `SP` = Spirit Power; percentages are written as
 fractions inside formulas (30% = 0.30).
@@ -42,7 +43,7 @@ weapon_mult = 1 + (Σ item Weapon Damage % + Weapon investment %) / 100        (
 |---|---|---|
 | item Weapon Damage % | item-cards.json, Innate block, key `BaseAttackDamagePercent` (label "Weapon Damage", postfix "%") | [file] |
 | Weapon investment % | item-investment-data.json `Weapon[].Bonus`; unit "%" from patch notes 2025-10-02, 2026-04-30 ("Weapon Investments bonus rescaled ... to 9/12/15/18/46/55/70/85/100/115%") | [file] value, [text] unit |
-| items and investment **add** | still open. The wiki's formula `Final = [(base bullet × DMG multiplier) + flat bonus] × falloff × resists × crit` feeds one "Bonus Weapon Damage" multiplier from items and Weapon investment, which implies adding, but it does not say "additive" `[wiki: Weapon Damage]`. Alternative: multiply. Setting `WEAPON_DAMAGE_STACKING`. Sandbox test S1 | [unknown] |
+| items and investment **add** | still open. The wiki's formula `Final = [(base bullet × DMG multiplier) + flat bonus] × falloff × resists × crit` feeds one "Bonus Weapon Damage" multiplier from items and Weapon investment, which implies adding, but it does not say "additive" `[wiki: Weapon Damage]`. Re-read 2026-12-13: the page also calls items + investment one "Bonus Weapon Damage" stat that weapon-scaled abilities read, which again points to adding, still without saying so. Alternative: multiply. Setting `WEAPON_DAMAGE_STACKING`. Sandbox test S1 | [unknown] |
 | flat weapon damage (Headshot Booster, Headhunter, Lucky Shot) | added after the % multiplier; still reduced by falloff and resist, multiplied by crit. Not modelled | [wiki: Weapon Damage] |
 | hero `BaseWeaponDamageIncrease` and `WeaponPowerScale` | 0 and 1 for every hero; not used | [file] |
 
@@ -156,7 +157,7 @@ SP = (boons × LevelScaling.TechPower + Σ item Spirit Power + Spirit investment
 | base Spirit Power | no hero field; taken as 0 | [inferred] |
 | item Spirit Power | Innate keys `TechPower`, `SpiritPower`, `SpiritPowerInnate` (Extra Spirit 10, Improved Spirit 18, Boundless Spirit 30) | [file] |
 | Spirit investment | item-investment-data.json `Spirit[].Bonus` (7, 11, 15, 19, **38** at 4,800, ... 100); flat SP per patch 2025-11-21 "+20 Spirit Power at 4800 souls spent" and localization "Spirit Power Increases" | [file] value, [text] unit |
-| Spirit Power % | Innate key `TechPowerPercent` (Boundless Spirit 15). Multiplies the total or only item SP? Setting `SPIRIT_PERCENT_APPLIES_TO`. Test S6 | [unknown] |
+| Spirit Power % | Innate key `TechPowerPercent` (Boundless Spirit 15) [file]. Multiplies the **total** current Spirit Power (boons + items + investment), at all times; several % sources multiply with each other; flat SP from all sources goes into one pool. Setting `SPIRIT_PERCENT_APPLIES_TO` should be "total". S6 can confirm | [wiki: Spirit Power] (read 2026-12-13) |
 
 ### 2.2 Damage per cast
 
@@ -166,20 +167,29 @@ damage = (Value + Σ upgrade Value deltas) + (k + Σ upgrade Scale deltas) × SP
 
 - ability-cards.json: each ability's `Info*` props with `Type: "tech_damage"` carry `Value` and
   `Scale: {Type: "spirit", Value: k}` [file]. The tooltip form "(+k×Spirit Power)" [text] says the scaling is
-  `k × SP` added to the base.
+  `k × SP` added to the base; the wiki states the same linear formula with worked examples, for items too
+  (Tesla Bullets 33 + 0.19 × SP), and warns the in-game coefficient is rounded to one decimal `[wiki: Spirit
+  Power]`. Every scaling type (boon, Spirit Power, weapon damage, melee) is coefficient × stat added to the
+  base `[wiki: Scaling]`.
 - Upgrades: ability-cards.json `Upgrades[0..2]` = T1..T3 [file]. A number is added to the base
   (Infernus Concussive Combustion 125, T1 `Damage: 100` → 225) `[inferred]`. A
   `{Value, Scale}` delta adds to the base and **adds** to `k` (Concussive Combustion T3 "+0.4" → k 1.375)
-  `[inferred]`, setting `UPGRADE_SCALE_DELTA`, test S8.
+  `[inferred]`, setting `UPGRADE_SCALE_DELTA`, test S8. The wiki does not settle this: hero pages say only
+  "improved Spirit scaling" with no number (checked 2026-12-13).
 - Props named "Damage Per Second" / `DPS` are per second (Seven Lightning Ball 75 + 0.5×SP per second); total
   damage depends on duration and how long the target stays in the effect: not modelled.
 - `Scale Type: "power_increase"` adds `k × boons` [file] (used by some item and ability numbers).
 - Abilities whose damage scales with weapon damage (`Scale Type` `weapon_damage_increase`, e.g. Haze Fixation)
-  are listed as "not modelled".
+  are listed as "not modelled". The wiki: they scale on the **bonus** weapon damage stat (items + Weapon
+  investment), not on base weapon damage; Paradox's Kinetic Carbine is the exception (scales on base weapon
+  damage, deals spirit damage). Ability crits use their own bonus instead of +65%: Kinetic Carbine 14%, Ira
+  Domini 30%, Assassinate 20% `[wiki: Weapon Damage]`.
 - Spirit amps (Mystic Vulnerability-type debuffs on the target excepted, see 3.3), Spirit damage % on the
   attacker, Mystic Burst, Spirit Burn, Echo Shard etc.: not modelled.
 - Cooldown: `Headers.AbilityCooldown` [file] plus upgrade `AbilityCooldown` deltas `[inferred]`. Cooldown
-  reduction stacks diminishingly (patch 2024-07-18) [text], curve `[unknown]`; not applied.
+  reduction stacks diminishingly (patch 2024-07-18) [text]; the curve is `1 − Π(1 − Cᵢ)` `[wiki: Ability
+  Cooldown]` (same form for ability duration and range; rules in `timers.md` §2). Not applied by the
+  calculator.
 
 ## 3. Effective health
 
@@ -272,8 +282,11 @@ vs non-heroes:      × lifesteal_bullet_non_hero_multiplier 0.6 / lifesteal_abil
 - Lifesteal %: Innate keys `BulletLifestealPercent`, `AbilityLifestealPercentHero` [file] (Leech 30/30).
 - `HeroBulletLifestealEffectiveness` / `HeroSpiritLifestealEffectiveness` per hero [file] (Rat King 0.75).
 - Non-hero multipliers: convars.json [file].
-- Multiple sources stack "diminishingly" (patches 2024-10-10, 2025-04-04) [text]; the curve is `[unknown]`.
-  The calculator sums them (`LIFESTEAL_STACKING`), which overstates two or more sources. Test S11.
+- Multiple sources stack "diminishingly" (patches 2024-10-10, 2025-04-04) [text]; the curve is
+  `total = 1 − Π(1 − Lᵢ)`, bullet and spirit lifesteal computed separately `[wiki: Lifesteal]` (worked
+  example: 22% + 30% → 45.4%). The calculator sums them (`LIFESTEAL_STACKING`), which overstates two or more
+  sources; the setting should become multiplicative. The wiki's non-hero rates (60% bullet, 40% spirit) and
+  Rat King's 75% agree with the file values above.
 - Regen: hero `BaseHealthRegen` + item `BonusHealthRegen` [file]; out-of-combat regen listed separately.
 - Anti-heal: magnitudes are in `healing_and_antiheal.md` [text/file]. Different sources multiply
   (`1 − Π(1 − Rᵢ)`), the same source does not stack, Healbane from several players diminishes; net incoming =
@@ -337,7 +350,8 @@ stat(boons) = base stat + boons × LevelScaling.<stat>
 Conditional, triggered, active and proc effects of items (shown per item as "not modelled: ..."); Enhanced and
 Corrupted item variants; ability durations, DoT totals, CC; cooldown reduction, ability range/duration;
 weapon-scaled ability damage; melee; move speed; team auras; healing over a fight; anti-heal; the
-diminishing curves for lifesteal, CDR, move speed, damage amps; resist cap; spin-up time; burst-fire timing
+diminishing curves for move speed and damage amps (lifesteal and CDR now have a wiki formula, not yet in the
+calculator); resist cap; spin-up time; burst-fire timing
 within a clip; Armor Piercer / Tankbuster ignoring resists.
 
 ---
@@ -358,7 +372,7 @@ by the wiki" means the wiki states the answer and the calculator uses it (the te
 
 **S1. Weapon Damage % from items vs investment: add or multiply?** (`WEAPON_DAMAGE_STACKING`)
 Status: still worth doing. The wiki formula implies "additive" (one Bonus Weapon Damage multiplier) but does
-not say so.
+not say so (re-checked 2026-12-13).
 Hero: Holliday (single bullet, 19.7 base, no spirit scaling). With no items, shoot a dummy's body and note the
 damage number D0. Buy only Glass Cannon (Weapon T4, 6,400: +85% Weapon Damage, and 6,400 spent → +54%
 investment). Shoot again: D1. Do not level between the two shots.
@@ -405,7 +419,9 @@ H1 − H0 ≈ 317 → 9% of base with boons; ≈ 277 → 9% of level-1 base; ≈
 investment bar / stats show +18% (step) or about +32% (interpolated).
 
 **S6. Spirit Power % (Boundless Spirit)** (`SPIRIT_PERCENT_APPLIES_TO`)
-Status: still worth doing (not in wiki_lookups.md).
+Status: settled by the wiki (2026-12-13: "total"; % sources multiply each other and apply to current total
+SP; *Spirit Power*). The test would only confirm it. Calculator setting not yet changed (calc/ is owned by
+another job).
 Hero: any. Note SP0 (boons only). Buy Boundless Spirit (+30 SP, +15%, and 6,400 Spirit → +45 SP). Read SP1.
 SP1 = (SP0 + 75) × 1.15 → "total"; SP1 = SP0 + 75 × 1.15 → "items_only".
 
@@ -421,7 +437,8 @@ Hero: Vyper (14.29 shots/s). Buy Rapid Rounds (+9%) and Frenzy (+15%). Read shot
 panel: 17.71 → additive; 17.91 → multiplicative.
 
 **S8. Ability upgrade that adds spirit scaling** (`UPGRADE_SCALE_DELTA`)
-Status: still worth doing.
+Status: still worth doing; the wiki shows only "improved Spirit scaling" without numbers (checked
+2026-12-13). Same as `timers.md` §5 test 2.
 Hero: Infernus with Concussive Combustion T1 and T2. Buy Extra Spirit + Improved Spirit for some SP (read it).
 Hit a dummy with the ultimate: expect 225 + 0.975 × SP. Take T3 ("+0.4" scaling) and repeat:
 225 + 1.375 × SP → "add"; 225 + 0.4 × SP → "replace".
@@ -437,9 +454,10 @@ Status: still worth doing.
 Hero: Apollo (clip 15). Buy Extended Magazine (+30% → 19.5). Ammo counter 20 → "round"; 19 → "floor".
 
 **S11. Two lifesteal sources** (`LIFESTEAL_STACKING`)
-Status: still worth doing (the curve is on no page read).
-Buy Bullet Lifesteal (15%) and Frenzy (10%). Read Bullet Lifesteal in the stat panel. 25% → additive (the
-calculator's default); less than 25% → diminishing; record the number (it gives one point on the curve).
+Status: settled by the wiki (2026-12-13: multiplicative, 1 − Π(1 − Lᵢ); *Lifesteal*). The test would only
+confirm it; the calculator's additive default should change.
+Buy Bullet Lifesteal (15%) and Frenzy (10%). Read Bullet Lifesteal in the stat panel. 25% → additive;
+23.5% → multiplicative (the wiki's rule; the panel may round to 23 or 24).
 
 **S12. Barriers and resist** (`BARRIER_REDUCED_BY_RESIST`, needs a second player)
 Status: still worth doing.
