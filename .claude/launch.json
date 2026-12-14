@@ -1,1 +1,1 @@
-{"version": "0.0.1", "configurations": [{"name": "hub", "runtimeExecutable": "C:\\Users\\Soren\\AppData\\Local\\Programs\\Python\\Python313\\python.exe", "runtimeArgs": ["hub/server.py", "--port", "8765"], "port": 8765}]}
+{"version": "0.0.1", "configurations": [{"name": "hub", "runtimeExecutable": "python", "runtimeArgs": ["hub/server.py", "--port", "8765"], "port": 8765}]}

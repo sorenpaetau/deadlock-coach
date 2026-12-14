@@ -7,8 +7,8 @@ web fonts). It reads the repo's files on every request, so there is no build ste
 ## Start it
 
 ```powershell
-C:\Users\Soren\AppData\Local\Programs\Python\Python313\python.exe hub\server.py            # http://127.0.0.1:8765/
-C:\Users\Soren\AppData\Local\Programs\Python\Python313\python.exe hub\server.py --port 8799
+python hub\server.py            # http://127.0.0.1:8765/
+python hub\server.py --port 8799
 ```
 
 Or start the `hub` configuration in `.claude/launch.json` as a preview server. Stop it with Ctrl+C.
@@ -64,11 +64,12 @@ is visible to the local network (Windows may ask to allow Python through the fir
 
 ## What the server will and won't serve
 
-Only files inside the repo; never `.git`. From the gitignored `data/` folder only `data/reviews/*.md`,
-`data/screens/readings/timeline.md` and images under `data/icons/` (the rest of `data/` contains other players'
-names). Everything else under `data/` answers 403. `/api/live` reads exactly one file, `data/live/latest.json`
-(hero names only), and is not a way into the rest of `data/live/`. GET/HEAD only, bound to 127.0.0.1 unless
-`--lan` is given.
+An allow-list (`allowed()` in `server.py`): only the project folders named in `SERVE_DIRS` and README.md,
+AGENTS.md and CLAUDE.md at the root, and only text and image file types. Dotfiles and dot-folders at any depth
+(`.git`, `.env`, `.claude`) and anything outside the repo answer 403. From the gitignored `data/` folder only
+`data/reviews/*.md` and images under `data/icons/` (the rest of `data/` contains other players' names).
+`/api/live` reads exactly one file, `data/live/latest.json` (hero names only), and is not a way into the rest of
+`data/live/`. GET/HEAD only, bound to 127.0.0.1 unless `--lan` is given.
 
 API: `/api/status`, `/api/overview`, `/api/tree`, `/api/file?path=<repo path>.md`, `/api/graph/index`,
 `/api/graph?kind=...`, `/api/live`.

@@ -8,7 +8,7 @@ Prompt template: `coach/snapshot_prompt.md`.
 ## Run it (three PowerShell windows, from the repo folder)
 
 ```powershell
-$PY = "C:\Users\Soren\AppData\Local\Programs\Python\Python313\python.exe"
+$PY = "python"     # or the full path to python.exe
 
 # 1. capture: saves data\screens\tab_<HHMMSS>_<n>.png while Tab is held in the Deadlock window
 powershell -ExecutionPolicy Bypass -File live\capture_tab.ps1

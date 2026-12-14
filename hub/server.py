@@ -7,15 +7,16 @@ current with no build step. Standard library only.
     python hub/server.py --port 8799
     python hub/server.py --lan           # also reachable from other devices on the local network
 
-Safety rules (enforced in allowed()):
-  * only paths inside the repo; .git is never served;
-  * from the gitignored data/ folder only data/reviews/*.md, data/screens/readings/timeline.md and
-    images under data/icons/ (other files there contain other players' names);
+Safety rules (enforced in allowed()), an allow-list:
+  * only the project folders in SERVE_DIRS, README.md / AGENTS.md / CLAUDE.md at the root, and only text and image
+    file types; dotfiles and dot-folders at any depth are refused, and so is anything outside the repo;
+  * from the gitignored data/ folder only data/reviews/*.md and images under data/icons/ (other files there contain
+    other players' names);
   * GET and HEAD only, bound to 127.0.0.1 (``--lan`` binds all interfaces; opt-in, off by default);
   * /api/live reads exactly one file, data/live/latest.json (written by live/coach_live.py).
 
 Graph previews come from ontology/structured/query.py (graph_for), imported once and reloaded when its JSON
-files change; viz/build_data.py is no longer used by the hub.
+files change.
 """
 import argparse
 import json
@@ -60,7 +61,7 @@ LAYERS = [
      "The raw opinion inputs (videos, Reddit threads, written guides), indexed in playbook/sources_fetched.md.",
      ["sources"]),
     ("eval", "Coach tests and reviews",
-     "Test cases, the coach's answers, scores, post-mortems and match reviews.", ["eval", "data/reviews"]),
+     "The tests, the theorycraft runs and match reviews.", ["eval", "data/reviews"]),
     ("live", "Live reading",
      "Reading the match from the screen (scoreboard, shop) by screen capture and icon matching.", ["live"]),
     ("calc", "Calculator",
@@ -69,6 +70,13 @@ LAYERS = [
 
 
 # ------------------------------------------------------------------ path rules
+# Allow-list: only these repo folders and root files, only these file types. Anything else is refused: dotfiles and
+# dot-folders at any depth, data/ apart from the two exceptions below, and anything outside the repo.
+SERVE_DIRS = {"audit", "calc", "coach", "data_tools", "eval", "hub", "live", "logs", "ontology", "out", "playbook",
+              "stats"}
+SERVE_ROOT_FILES = {"readme.md", "agents.md", "claude.md"}
+
+
 def allowed(rel):
     """Return the absolute path for a repo-relative path if it may be served, else None."""
     if rel is None or "\x00" in rel:
@@ -76,19 +84,21 @@ def allowed(rel):
     rel = rel.replace("\\", "/").lstrip("/")
     full = os.path.realpath(os.path.join(ROOT, rel))
     root_l = ROOT.lower()
-    if not (full.lower() == root_l or full.lower().startswith(root_l + os.sep)):
+    if not full.lower().startswith(root_l + os.sep):
         return None
-    parts = os.path.relpath(full, ROOT).replace("\\", "/").split("/")
-    low = [p.lower() for p in parts]
-    if low[0] in (".git", ".."):
+    low = [p.lower() for p in os.path.relpath(full, ROOT).replace("\\", "/").split("/")]
+    if any(p.startswith(".") or p in SKIP_DIRS for p in low):
         return None
+    ext = os.path.splitext(low[-1])[1]
+    if ext not in TEXT_EXT and ext not in IMAGE_EXT:
+        return None
+    if len(low) == 1:
+        return full if low[0] in SERVE_ROOT_FILES else None
     if low[0] == "data":
-        ok = ((len(low) == 3 and low[1] == "reviews" and low[2].endswith(".md"))
-              or low == ["data", "screens", "readings", "timeline.md"]
-              or (len(low) >= 3 and low[1] == "icons" and os.path.splitext(low[-1])[1] in IMAGE_EXT))
-        if not ok:
-            return None
-    return full
+        ok = ((len(low) == 3 and low[1] == "reviews" and ext == ".md")
+              or (len(low) >= 3 and low[1] == "icons" and ext in IMAGE_EXT))
+        return full if ok else None
+    return full if low[0] in SERVE_DIRS else None
 
 
 def rel_of(full):

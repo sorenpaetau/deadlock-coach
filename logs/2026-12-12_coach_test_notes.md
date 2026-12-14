@@ -1,5 +1,8 @@
 # Coach notes: closed-book test over 12 Eternus cases (2026-12-12)
 
+_Moved from `eval/` on 2026-12-14. The experiment files it names (`eval/cases/`, `eval/answers/`, `answers.json`,
+`labels.json`, `make_cases.py`, `score.py`, `postmortem_v1_facts.*`) were deleted then and are in git history._
+
 Knowledge used: `out/items.md`, the 12 advised heroes' `out/heroes/*.md`, `ontology/mechanics/*.md` (6 files),
 `playbook/itemization.md`, `playbook/counter_buying.md`. Answers in `eval/answers/`, picks in `eval/answers.json`.
 Overall confidence: 0 high, 2 medium (11, 12), the rest medium-low or low.

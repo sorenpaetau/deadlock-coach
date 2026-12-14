@@ -27,7 +27,7 @@ Per-item notes (what each line becomes, with which assumption, and what has no n
 Formulas and sources: `ontology/mechanics/formulas.md`, `timers.md`, `wiki_lookups.md` section 13.
 
 ```powershell
-$py = "C:\Users\Soren\AppData\Local\Programs\Python\Python313\python.exe"
+$py = "python"     # or the full path to python.exe
 & $py -I calc\deadlock_calc.py Seven --souls 18000 --items "Extra Spirit" "Mystic Burst" "Extra Charge" --tiers 1,2,1,0 `
       --imbue "Duration Extender:2" --target Haze --target-items "Debuff Reducer" `
       --compare "Superior Cooldown" "Duration Extender" "Improved Spirit"
