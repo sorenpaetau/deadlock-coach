@@ -13,11 +13,36 @@ SLOT_NAME = {"Weapon": "Weapon", "Armor": "Vitality", "Tech": "Spirit"}
 BASE_SLOTS, FLEX_SLOTS = 9, 3
 
 
+def held_components(item, held, components_of):
+    """The held items the shop consumes when `item` is bought: every held item in its component tree, at any
+    depth. A held component's own components are not looked at (buying it already consumed them).
+    `components_of(x)`: x's direct components; `held`: the items held now (any iterable)."""
+    held = set(held)
+    out, todo, seen = [], list(components_of(item) or ()), set()
+    while todo:
+        c = todo.pop(0)
+        if c in seen:
+            continue
+        seen.add(c)
+        if c in held:
+            out.append(c)
+        else:
+            todo.extend(components_of(c) or ())
+    return out
+
+
 def upgrade_price(list_price, held_components, cost):
     """Souls a player pays for an item: its list price less the list price of each component they hold, which the
-    shop consumes. `held_components`: the held items under it (the caller decides how deep it looks); `cost(x)`:
-    a component's list price."""
+    shop consumes. `held_components`: the held items under it (held_components() finds them at any depth);
+    `cost(x)`: a component's list price."""
     return list_price - sum(cost(x) for x in held_components)
+
+
+def price_for(item, held, components_of, cost):
+    """(souls paid, held items consumed) for buying `item` while holding `held`: the one rule for what an upgrade
+    costs [record: calc/record_check.py --upgrades: the difference over every held component]."""
+    comps = held_components(item, held, components_of)
+    return upgrade_price(cost(item), comps, cost), comps
 
 
 def spent_by_slot(pairs, slots=()):

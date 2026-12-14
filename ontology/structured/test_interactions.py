@@ -466,7 +466,7 @@ class InteractionTests(unittest.TestCase):
                 continue
             hkey, slot = e["src"].split("#")[1].split(".")[:2]
             for tier in range(4):
-                c = calc.ability_numbers(D, hkey, slot, tier, 30, 0, mods, 10, 1.0, 0.0, set())
+                c = calc.ability_numbers(D, hkey, slot, tier, 30, 0, mods, 1.0, 0.0, set())
                 if not c or not any(r["scaled"] for r in c["damage"]):
                     continue
                 ours = query.ability_numbers(aid, spirit=30, tier=tier, weapon_pct=37.0, light_melee=90.0,
@@ -502,7 +502,7 @@ class InteractionTests(unittest.TestCase):
             hkey, slot = e["src"].split("#")[1].split(".")[:2]
             for tier in range(4):
                 for sp in (0, 22, 80):
-                    c = calc.ability_numbers(D, hkey, slot, tier, sp, 0, mods, 10, 1.0, 0.0, set())
+                    c = calc.ability_numbers(D, hkey, slot, tier, sp, 0, mods, 1.0, 0.0, set())
                     if not c:
                         continue
                     h = D.heroes[hkey]   # melee-scaled lines: the hero's own melee at 0 boons, as the calculator

@@ -182,15 +182,19 @@ class CalculatorTests(unittest.TestCase):
                     self.assertAlmostEqual(damage[field], base + scale * spirit, places=4)
 
     def test_health_purchase_cannot_change_either_hotel_guest_hit(self):
-        # hero_doorman.4 has two fields with the same display name, Damage.
-        # --compare prints only changed metrics. Exercise that final join.
+        # hero_doorman.4 has two fields with the same display name, Damage. A candidate lists only what it
+        # changes: Extra Health moves max health and neither Hotel Guest hit.
+        from calc import shop
+        st = shop.state(self.data, "hero_doorman", [], 20, (0, 0, 0, 2))
+        c = shop.candidate(self.data, st, "Extra Health")
+        self.assertIn("max_health", c["panel"])
+        self.assertEqual([a for a in c["abilities"] if a[0] == "Hotel Guest"], [])
+        # the scenario's compare table (fight model) still runs and still leaves the ability out
+        from calc import scenario
         out = StringIO()
         with redirect_stdout(out):
-            calc.print_compare(self.data, "hero_doorman", [], 20, (0, 0, 0, 2),
-                               ["Extra Health"], {})
-        text = out.getvalue()
-        self.assertIn("max health", text.lower())
-        self.assertNotIn("Hotel Guest", text)
+            scenario.print_compare(self.data, "hero_doorman", [], 20, (0, 0, 0, 2), ["Extra Health"], {"A": {}})
+        self.assertNotIn("Hotel Guest", out.getvalue())
 
     def test_passive_health_upgrade_counts_once(self):
         # hero_atlas.3.Upgrades[0].BonusMaxHealth with no vitality investment.

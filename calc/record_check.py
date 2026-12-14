@@ -139,19 +139,6 @@ def spent_by_slot(D, AS, p, t):
     return Counter(ECON.spent_by_slot((D.shop[k]["Slot"], D.shop[k]["Cost"]) for k in keys if k in D.shop))
 
 
-def full_value(e, A):
-    """An effect's value when its condition holds: the counted value divided by the share it was weighted by."""
-    sh = 1.0
-    for u in e["uses"]:
-        a = A.get(u)
-        if isinstance(a, (int, float)) and 0 < a < 1:
-            sh *= a
-    m = re.search(r"x (0\.\d+)", e["text"])
-    if sh == 1.0 and m:
-        sh = float(m.group(1))
-    return e["val"] / sh if sh else e["val"]
-
-
 def classify(D, AS, r, key, slot, tol):
     """(cause, detail) for one stat of one sample."""
     p, R, (cv, mv) = r["p"], r["R"], r[key]
@@ -162,8 +149,9 @@ def classify(D, AS, r, key, slot, tol):
         return ("exact" if int(cv + 1e-6) == mv or abs(d) < 0.5 else "within rounding"), ""
     own = []
     for e in R["effects"]:
-        if e["ch"] in EFFECT_CH[key] and isinstance(e["val"], (int, float)) and not set(e["uses"]) & TARGET_SIDE:
-            fv = full_value(e, R["A"])
+        if e.get("cond") and e["ch"] in EFFECT_CH[key] and isinstance(e["val"], (int, float)) \
+                and not set(e["uses"]) & TARGET_SIDE:
+            fv = e["full"]
             if e["ch"] == "health_pct_base":
                 fv = fv / 100 * r["vit_base"]
             if key == "sp" and C.SPIRIT_PERCENT_APPLIES_TO == "total":
@@ -252,7 +240,8 @@ def rows_for(D, AS, path, hero_filter=None, use_pickups=True, legacy=False):
             names, imbue, tiers, pick = inputs_at(AS, p, t)
             keys = [k for k in names if k in D.shop]
             boons = boons_at_level(D, s["level"])
-            R = C.compute(D, hcls, keys, boons, tuple(tiers), imbue=imbue, pickups=pick if use_pickups else None)
+            R = C.compute(D, hcls, keys, boons, tuple(tiers), imbue=imbue, pickups=pick if use_pickups else None,
+                          scenario={} if legacy else None)
             ls = h.get("LevelScaling") or {}
             src = R if legacy else R["panel"]
             out.append(dict(match=os.path.basename(path).split(".")[0], hero=h["Name"], hcls=hcls, slot=p["player_slot"], t=t,
@@ -265,6 +254,25 @@ def rows_for(D, AS, path, hero_filter=None, use_pickups=True, legacy=False):
                                                               if C.VITALITY_BASE == "with_boons" else 0),
                             **{k: (src[ck], s.get(mk)) for k, _, mk, ck, _, _ in STATS}))
     return out
+
+
+def sample_count(paths=None):
+    """(player-samples, records) the stat panel check covers in these records (default: every local one): stats
+    samples with tech_power and level, of heroes the game files know. Counted, never written down."""
+    paths = REC.local_records() if paths is None else paths
+    paths = [p for p in paths if os.path.exists(p)]
+    if not paths or not os.path.exists(os.path.join(ASSETS, "items.json")):
+        return 0, 0
+    heroes = catalog.get(api_dir=ASSETS).heroes_by_id
+    known = set(catalog.get().heroes)
+    n = 0
+    for path in paths:
+        m = load(path)
+        m = m.get("match_info", m)
+        for p in m.get("players") or []:
+            if heroes.get(p["hero_id"], {}).get("class_name") in known:
+                n += sum(1 for s in p.get("stats") or [] if s.get("tech_power") is not None and s.get("level") is not None)
+    return n, len(paths)
 
 
 def summarize(D, AS, rows, tol=1.0):
@@ -304,9 +312,9 @@ def upgrade_payment(AS, paths):
                     if b["game_time_s"] > t:
                         break
                     c = cost.get(b["item_id"], 0)
-                    comps = [x for x in AS.comp.get(b["item_id"], []) if x in held]
+                    pay, comps = ECON.price_for(b["item_id"], held, AS.comp.get, lambda x: cost.get(x, 0))
                     paid_f += c
-                    paid_d += ECON.upgrade_price(c, comps, cost.__getitem__)
+                    paid_d += pay
                     held -= set(comps)
                     held.add(b["item_id"])
                 refund = sum(cost.get(b["item_id"], 0) // (1 if b["sold_time_s"] - b["game_time_s"] <= 15 else 2)

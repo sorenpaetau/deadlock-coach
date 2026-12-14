@@ -99,6 +99,10 @@ def card_props(card):
     return out
 
 
+# Assumptions that say where an item sits, not how a fight goes: a line that uses only these is a plain stat.
+STRUCTURAL = {"imbue_slot"}
+
+
 def is_generic_innate(key, prop, btype):
     return btype == "Innate" and prop.get("UsageFlags") not in CONDITIONAL_FLAGS and num(prop.get("Value")) is not None
 
@@ -132,6 +136,9 @@ class Ctx:
         for k, p, bn, bt, cd, cu in card_props(self.card):
             self.props.setdefault(k, (p, bn, bt, cd, cu))
         self.reads, self.nvs, self.used, self.rules, self.effects = set(), [], set(), set(), []
+        # True for a model whose lines hold only part of the time without naming an assumption (a buff's
+        # duration over its cooldown, a ramp over a clip): such lines are conditions, not panel stats
+        self.conditional = False
 
     def held(self, u):
         """An uptime share, or 1.0 when the caller asks for the debuff held on the target (compute's
@@ -226,13 +233,16 @@ class Ctx:
     def rule(self, name):
         self.rules.add(name)
 
-    def add(self, ch, val, text, peak=None):
+    def add(self, ch, val, text, peak=None, full=None):
+        """One line's contribution. `full`: its value while its condition holds (a health-gated passive's own
+        number), when the model knows it; otherwise compute() recovers it from the shares the text names."""
         if PHASE[ch] != self.phase or val is None:
             return
         if isinstance(val, (int, float)) and abs(val) < 1e-12 and ch not in ("info",):
             return
+        cond = self.conditional or bool(self.used - STRUCTURAL) or self.phase == 3
         self.effects.append({"item": self.name, "ch": ch, "val": val, "text": text, "peak": peak,
-                             "uses": sorted(self.used), "rules": sorted(self.rules)})
+                             "uses": sorted(self.used), "rules": sorted(self.rules), "cond": cond, "full": full})
 
     # ---- hero helpers usable before phase 3
     def base_rps(self):
@@ -273,7 +283,7 @@ def _hp_gated(c, share_name, lines, cond_text):
     s = c.a(share_name)
     for k, ch, u in lines:
         v = c.v(k)
-        c.add(ch, v * s, f"{u} {v:g} {cond_text}, counted x {s:.2f} ({share_name})")
+        c.add(ch, v * s, f"{u} {v:g} {cond_text}, counted x {s:.2f} ({share_name})", full=v)
 
 
 def _barrier(c, k, cd, trigger=None, text=""):
@@ -1195,6 +1205,7 @@ def _(c):
 @model("upgrade_intensifying_clip")
 def _(c):
     c.rule("INTENSIFY_RAMP")
+    c.conditional = True     # a ramp while firing: not on the stat panel
     w = c.env["hero_weapon"]
     t = (w.get("ClipSize") or 0) / c.base_rps() if c.base_rps() else 0
     tm = c.v("ShootDurationForMax")
@@ -1357,6 +1368,7 @@ def _(c):
     cd = c.block_cd("BaseAttackDamagePercent")
     s = min(1.0, c.v("AbilityDuration") / cd)
     c.rule("CULTIST_UPTIME (buff share = duration / cooldown over a game, not a fight)")
+    c.conditional = True     # a buff after eating an NPC: not on the stat panel
     c.add("weapon_pct", c.v("BaseAttackDamagePercent") * s, f"+{c.v('BaseAttackDamagePercent'):.1f}% weapon damage buff {c.v('AbilityDuration'):g}s/{cd:g}s, x {s:.2f}")
     c.add("health", c.v("BonusHealth") * s, f"+{c.v('BonusHealth'):.0f} HP buff, x {s:.2f}")
     c.add("range_pct", c.v("TechRangeMultiplier") * s, "ability range buff, same share")
