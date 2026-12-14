@@ -1,5 +1,19 @@
 # Audit: the calculator and the coach's tools (2026-12-14)
 
+**Status after the redesign's step 5 (2026-12-14).** The audit below is unchanged; this table says what became of
+its order of work (section 6.6).
+
+| # | Change | Status | Where it stands |
+|---|---|---|---|
+| 1 | Exact two-halves EHP for health-gated resist | done | `ehp_health_bar`; the Bebop 3,706 case is a test |
+| 2 | Thresholds as break-evens, enemy at its real states | done | `calc/shop.py` `thresholds` (Storm Cloud 168.9 / 177.5) |
+| 3 | Default output is the panel; conditionals "when on" | done | `calc/shop.py`; footing legend once per result, tags only where a line differs (step 5) |
+| 4 | Fight model only behind a switch | done | `calc/scenario.py`, the `scenario` argument |
+| 5 | Re-run the buy tests with the scenario off | not done | needs a real model call |
+| 6 | One ability-number kernel | done | `ontology/structured/numbers.py` |
+| 7 | One build shape, one legend, `interaction` into `counters`, no aliases | done | five tools; bound to the moment at step 5; old names gone |
+| 8 | Item models to a table of conditions | not done | `calc/item_models.py` unchanged |
+
 Read-only audit. No code or page was changed and nothing was committed (`git status --short` empty before and
 after). Scope: `calc/`, `coach/tools.py`, the number routine in `ontology/structured/query.py`, the tests that
 pin them. Game data: build 6913, `data/deadlock-data/data/json/`.

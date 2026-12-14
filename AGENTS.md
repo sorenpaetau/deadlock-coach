@@ -138,19 +138,23 @@ README.md, AGENTS.md, CLAUDE.md, requirements.txt (screen reader only)
 ontology/   mechanics/ (rules and formulas, hand-written, cited), structured/ (effect entities, relations, rules
             built from the game files; build.py, query.py, tests), heroes/ (generated hero sheets),
             build_corpus.py (writes out/), QUESTIONS.md, COMPARISON.md and REDTEAM_codex.md (earlier reviews)
-out/        items.md and heroes/*.md: the two generated inputs every prompt uses (nothing else is tracked here)
+out/        items.md (every shop item, for people: the hub serves it) and heroes/*.md (raw stat dumps, read by the
+            calculator's --selfcheck and linked from ontology/heroes/); no prompt reads them since step 5
 game/       shared by every tool: catalog.py (the one reader of data/deadlock-data and data/api_assets), text.py
             (clocks, slugs, edit distance), economy.py (upgrade price, souls per slot, steps, slots), record.py
-            (match record path, polite fetch, inventory at a time), errors.py (InputError; main() turns it into exit)
+            (match record path, polite fetch; a player at a time: items, net worth, tiers, deaths, Walkers down,
+            damage taken), item_text.py (shop text and the items page), errors.py (InputError -> exit)
 calc/       deadlock_calc.py (the calculator, --selfcheck), shop.py (what a player computes at the shop),
             scenario.py (the fight model, off by default), item_models.py, record_check.py, MODEL_NOTES.md
-coach/      tools.py (the model's five tools), loop.py (tool loop), api.py (Messages API client, prices),
+coach/      tools.py (the model's five tools; bind(snapshot) fills what the model leaves out from the moment),
+            loop.py (tool loop), api.py (Messages API client, prices),
             prompt.py (prompt pieces and hero block shared by live and review), review.py (post-match review),
-            snapshot.py (one moment as a plain JSON-able dict of facts, built from the reader and match memory),
+            snapshot.py (one moment as a plain JSON-able dict of facts: from_screen, from the reader and match
+            memory; from_record, from a match record at a game time),
             sections.py (named context blocks: a function from the snapshot to text, with a kind and a 'says'
             line; a mode is a list of names), request.py (the live request from a mode's sections, cache-ordered,
-            --with/--without/--list-sections), briefs/live_buy.md (the live brief), snapshot_prompt.md and
-            review_prompt.md (the review's templates)
+            --with/--without/--list-sections), briefs/live_buy.md (the live brief), review_prompt.md (the
+            review's template)
 live/       capture_tab.ps1, read_*.py + glyphs*/ (the reader), match_state.py, buy_memory.py, buy_moment.py,
             state_read.py, coach_live.py (live loop), buy_session.py (offline buy requests), score_*.py
             (reader against match records), fetch_icons.py, NOTES.md (the reader's lab notebook)
@@ -161,11 +165,14 @@ stats/      generated behaviour pages from deadlock-api; matchups.json (hero-vs-
             off-by-default measured.matchups section)
 playbook/   opinion pages by situation, per hero, sources lists
 hub/        the local web page (server.py, app.js)
-eval/       the test modules, check_snapshot_moments.py (old buy-moment blocks vs new snapshots, fact by fact),
+eval/       the test modules, make_buy_cases.py (any match record -> one Snapshot + request per shop visit, the
+            purchase kept apart: the eval source from step 5 on), compare_screen_record.py (screen Snapshot vs
+            record Snapshot, field by field), check_snapshot_moments.py (step 3's old-vs-new check),
             fixtures/snapshots/ (anonymised snapshots for test_sections.py) and theorycraft/ (first rules-only runs)
 audit/      the 2026-12-14 audits: approach, code health, calculator and tools
 logs/       one log per job
-data/       gitignored: deadlock-data/, api_assets/, icons/, matches/, screens/, sources/, reviews/, buy_tests/
+data/       gitignored: deadlock-data/, api_assets/, icons/, matches/, screens/, sources/, reviews/, buy_tests/,
+            buy_cases/ (from make_buy_cases.py), goldens/ (make.sh: the regeneration baseline)
 ```
 Every folder is a package: modules import each other by package path (`from calc import deadlock_calc`), scripts
 run from the repo root by path or with `python -m`; only scripts run by path carry a guarded two-line bootstrap.
@@ -206,13 +213,21 @@ The model call itself has still not been run end to end (`hub/status.json`); eve
   checked against 672 match-record samples (`record_check.py`). Ability numbers come from one kernel,
   `ontology/structured/numbers.py`. Its audit (`audit/2026-12-14_calculator_and_tools.md`) says what is
   measured and what is only modelled.
-- **Coach tools** (`coach/tools.py`): build, ability, lookup, counters, opinion (the old six names still map
-  onto them, with a deprecation line, until the live request moves).
+- **Coach tools** (`coach/tools.py`): build, ability, lookup, counters, opinion. The live loop binds them to
+  the press's Snapshot (`tools.bind`): the model names candidates and an enemy hero; the moment fills the rest.
+  The review uses them unbound (it passes builds itself, from the facts page's "Build at mm:ss" lines).
 - **Screen reader**: see "Live match data" below and `live/NOTES.md`.
-- **Buy requests**: 14 saved shop moments from three matches regenerate byte for byte (`data/buy_tests/`).
-- **Tests**: 105 in four modules, about 10 s; they skip without the gitignored data. One fails on purpose:
-  the record check's unexplained limit with the fourth record (open item,
-  `logs/2026-12-14_step4_calculator_tools.md`).
+- **Buy requests**: the baseline is `data/goldens/base` (step 5, HEAD at its end): the 14 live requests of
+  `data/buy_tests/`, the 3 review dry-runs and the 3 match-facts pages, made by `bash data/goldens/make.sh base`;
+  a change that is not meant to move them must leave `diff -r data/goldens/base data/goldens/<new>` empty.
+  `data/buy_tests/sections_v2/` holds the 14 requests with their Snapshots as of step 5.
+- **Buy cases from records** (`eval/make_buy_cases.py`): 49 cases from five records (11 / 8 / 9 / 11 / 10), no
+  screenshots. The screen-vs-record check (`eval/compare_screen_record.py`, 14 moments): own items, slots, enemy
+  tiers and deaths agree; souls differ only within the record's 3-5 minute sampling; the own ultimate's tier
+  is misread on the screen (log `logs/2026-12-14_step5_bind_and_records.md`).
+- **Tests**: 128 in five modules, about 10 s; they skip without the gitignored data. One is an expected
+  failure: the record check's unexplained limit with the fourth record (the late investment-step question,
+  open item in `calc/README.md`).
 - Day-one measurements (corpus sizes, the graph and claim checker, the playbook check, the training-data volume,
   build adherence "builds are menus") are in `logs/2026-12-12_day_one_measurements.md`.
 
@@ -278,7 +293,7 @@ The model call itself has still not been run end to end (`hub/status.json`); eve
     on 11 of 11 readings taken next to a record sample (the board rounds to 1k); kills 252/254, deaths 248/254;
     death-panel killer 6 of 6 and attacker 30 of 32 rows, with about a quarter of damage hidden behind "Show
     More"; hero names 297/300 by text. On top of the reader: `live/state_read.py` (one reading -> facts),
-    `coach/snapshot_prompt.md` and `live/coach_live.py` (Tab capture -> model -> the hub's Live tab; BYO key,
+    `coach/request.py` and `live/coach_live.py` (Tab capture -> model -> the hub's Live tab; BYO key,
     the model call itself untested as of this date). deadlock-api had the match about 2h15m after it ended.
   - *Nothing else live:* no evidence of Valve Game State Integration for Deadlock; `-condebug` console log has
     nothing known to be useful. Post-match: replays download from match history, deadlock-api has the match.

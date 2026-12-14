@@ -1,5 +1,26 @@
 # Code health audit, 2026-12-14
 
+**Status after the redesign's step 5 (2026-12-14).** The audit below is unchanged; this table says what became of
+its five worst problems and its cleanup plan (section 5).
+
+| Item | Status | Where it stands |
+|---|---|---|
+| 1. Text as the interface between modules | partly | the live request, cards and tools run on rows and the Snapshot; the review still trims text |
+| 2. `match_facts.py` not a module | partly | importable `build(record, hero)`; its helpers are nested and not shared (`game/record.py` repeats a few) |
+| 3. Copy-paste helpers | partly | catalogue and record helpers shared; `mmss` is still defined in 11 places |
+| 4. Imports and error plumbing | partly | packages, `InputError`; `coach/` still imports `live/` (snapshot); `SystemExit` remains in 25 places |
+| 5. Hidden setup | done | `data_tools/fetch_api_assets.py`, tests skip without data, `requirements.txt` |
+| Step 0. Privacy | done | build titles and adherence file removed; hub refuses dotfiles (history rewrite: owner's call) |
+| Step 1. Delete | done | |
+| Step 2. Archive | done differently | deleted (git history keeps them), no `archive/` |
+| Step 3. Fresh clone works | done | |
+| Step 4. One shared module | partly | see 3 |
+| Step 5. `match_facts.py` a module | partly | see 2 |
+| Step 6. Stop parsing own text | done | tools call `calc/shop.py`; counters on rows; item index from the catalogue |
+| Step 7. Split `coach_live.py` | done | `coach/api.py`, `coach/prompt.py`, sections and request |
+| Step 8. Layout | not done | folders unchanged (optional in the audit) |
+| Step 9. Documentation | partly | AGENTS.md layout and README current; no licence chosen |
+
 Read-only audit of HEAD `f917acb`. Nothing in the repo was changed; this file is the only output. Everything below
 was checked by reading the file, by grep, by an AST scan, or by running it. Where I ran something, the command and
 the result are given. Match ids, player names and build titles are deliberately not repeated here.

@@ -34,24 +34,25 @@ Options: `--model claude-sonnet-5-5` (default), `claude-haiku-5-5` (fastest, che
 `claude-fable-5-2`; `--think` allows adaptive thinking (slower, more tokens); `--dry-run` does everything but
 the model call (and prints the request outline: blocks in render order, sizes, cache breakpoints;
 `--print-request` adds the whole JSON); `--replay F1.png F2.png ...` runs given frames in order (testing);
-`--tool-rounds N` (default 2; 0 = no tools, the earlier single call); `--items full|index` (default full: all
-of `out/items.md` in the cached prompt; index = one line per item); `--out-dir` (default `data\live`, which the
+`--tool-rounds N` (default 2; 0 = no tools, the earlier single call); `--with` / `--without NAME` and
+`--list-sections` (the request's context blocks, `coach/sections.py`); `--out-dir` (default `data\live`, which the
 hub reads; point tests elsewhere). Without `ANTHROPIC_API_KEY` the script says so once and runs as a dry run.
 The key is only read from that variable; it is never printed, logged or written to a file.
 
-## Tools (added 2026-12-13)
+## Tools (since 2026-12-14: five, bound to the moment)
 
-The model can call six tools (`coach/tools.py`; the loop is `coach/loop.py`): `calculator` (compare candidate
-items for a hero, souls and items, optionally against a named enemy; prints the assumptions and "no number for"
-lines), `ability_numbers` (one ability's real numbers for a build), `lookup` (full hero / item / ability / effect
-card), `what_answers` (an enemy hero's or one effect's shop answers, with how each is known), `interaction` (one
-item against one ability) and `opinion` (a section or matching principles of a `playbook/situations/` page,
-with its opinion header). Every result starts with a `[kind: ...]` line (game fact, wiki rule, our inference,
-fight assumption, opinion). A tool error goes back to the model as an error result; the loop never crashes on it.
-After `--tool-rounds` rounds the last result carries "no tool calls are left"; if the model still asks, it is
-answered with errors and made to answer (`tool_choice: none`). Each tool round is one more model request:
-seconds on a key press (not measured yet). `python -X utf8 coach/tools.py --list` shows them;
-`python -X utf8 -m unittest -v eval.test_coach_tools` is the offline test (fake model, real tools).
+The model can call five tools (`coach/tools.py`; the loop is `coach/loop.py`): `build` (the stat panel and what
+each candidate item changes, against a named enemy if asked), `ability` (one ability's real numbers for a
+holder), `lookup` (full hero / item / ability / effect card), `counters` (what answers an enemy hero, ability or
+effect, or how one item meets one source) and `opinion` (a playbook page or a chapter of `playbook/BUYING.md`).
+Each press binds them to its Snapshot (`tools.bind(snapshot)`): the model passes only what it wants to change
+(`{"candidates": ["Silencer", "Spellbreaker"], "enemy": "Seven"}`) and the runner fills your build, the enemy's
+items, souls and tiers, free slots and the damage mix from the moment; each result says in one line what it took.
+Every result starts with a `[kind: ...]` line and the footing legend once. A tool error goes back to the model as
+an error result; the loop never crashes on it. After `--tool-rounds` rounds the last result carries "no tool calls
+are left"; if the model still asks, it is answered with errors and made to answer (`tool_choice: none`).
+`python -X utf8 coach/tools.py --list` shows them; `python -X utf8 -m unittest -v eval.test_coach_tools` is the
+offline test (fake model, real tools).
 
 What it writes (all under the gitignored `data\`): `data\live\latest.json` (what the hub shows: clock, the
 message and its four parts, the state read, model, token usage summed over the requests of the press, time per
@@ -72,8 +73,9 @@ API error or a timeout shows up as a short status in the Live tab; the loop keep
 match: hero block ~10.0k; new every press: enemy items + state read ~2.7k (with tools on it is a 5-minute cache
 write, so a tool round reads it back cheaply). Estimates: first press ~$0.177, a press within the cache lifetime
 with no tool call ~$0.013, each tool round ~$0.010 more (assumes ~150 tokens of calls and ~1.5k tokens of
-results). The same prompt without tools (`--tool-rounds 0`) is ~$0.166 / ~$0.012. With `--items index` the
-system part is ~23.8k tokens (first press ~$0.153). The older measurements below predate the tools.
+results). The same prompt without tools (`--tool-rounds 0`) is ~$0.166 / ~$0.012. The older measurements below
+predate the tools. **Since step 3 (2026-12-14)** the request is built from sections: a dry run of match 3's shop
+frame is ~37k chars (~9.3k tokens) with the bound tools' ~11k chars (~2.8k tokens), first press ~$0.035.
 
 Measured in dry run on three frames of the test match (chars / 4 as the token estimate, not a real count;
 commands and per-frame numbers in `logs/2026-12-12_coach_structured_cards.md`):

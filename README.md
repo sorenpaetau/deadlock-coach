@@ -25,6 +25,7 @@ python calc/deadlock_calc.py Seven --souls 18000 --items "Extra Spirit" "Mystic 
 python ontology/structured/query.py interaction "Dispel Magic" "Static Charge"
 python coach/tools.py --list               # the tools the coach model gets
 python coach/review.py <match id> --hero <Hero> --dry-run     # post-match review request, no model call
+python eval/make_buy_cases.py <match id> --hero <Hero>       # buy cases from a match record (data/buy_cases/)
 python live/coach_live.py --list-sections  # the live request's context blocks; --with / --without NAME edit one run
 python -m unittest eval.test_coach_tools eval.test_gameplay_regressions eval.test_match_facts ontology.structured.test_interactions eval.test_sections
 ```
@@ -44,16 +45,16 @@ borderless window, `pip install -r requirements.txt`, and the icons (`python liv
 | Folder | What it holds |
 |---|---|
 | `ontology/` | Facts: `mechanics/` (rules, formulas, hand-written and cited), `structured/` (effect relations built from the game files, with the query tool), `heroes/` (generated hero sheets) |
-| `out/` | Two generated inputs every prompt uses: `items.md` and `heroes/` (from `ontology/build_corpus.py`) |
+| `out/` | Generated pages for people: `items.md` (every shop item) and `heroes/` (raw stat dumps, also the calculator's self-check), from `ontology/build_corpus.py` |
 | `game/` | What every tool shares: the catalogue of the game files and api assets (`catalog.py`), clock and name helpers (`text.py`), upgrade price, souls per slot and spending steps (`economy.py`), match records: path, polite fetch, inventory at a time (`record.py`), the input error (`errors.py`) |
 | `calc/` | The calculator: a hero's numbers for a list of items, comparisons, the self-check, the check against match records |
-| `coach/` | What talks to a model: the tools, the tool loop, the API client (`api.py`), the prompt pieces the live coach and the review share (`prompt.py`), the post-match review, prompt templates; the live request: one moment as a dict of facts (`snapshot.py`), named context blocks built from it (`sections.py`) and the builder that puts a mode's blocks in cache order (`request.py`) |
+| `coach/` | What talks to a model: the tools (bound to the moment in the live loop), the tool loop, the API client (`api.py`), the prompt pieces the live coach and the review share (`prompt.py`), the post-match review; the live request: one moment as a dict of facts (`snapshot.py`, from the screen or from a match record), named context blocks built from it (`sections.py`) and the builder that puts a mode's blocks in cache order (`request.py`) |
 | `live/` | Screen reading: capture, the readers and their glyph templates, match memory, the state read, the live loop |
 | `stats/` | What top-rank players did since the patch (deadlock-api), generated; `matchups.json` holds hero-vs-hero win rates for an optional context block |
 | `playbook/` | What strong players say and why, paraphrased and cited, by game situation |
 | `data_tools/` | Generators of the tracked pages, fetchers, the post-match facts (`match_facts.py`) |
 | `hub/` | The local web page |
-| `eval/` | The tests, anonymised snapshot fixtures, the old-vs-new buy-moment check (`check_snapshot_moments.py`) and the first rules-only theorycraft runs |
+| `eval/` | The tests, anonymised snapshot fixtures, buy cases from any match record (`make_buy_cases.py`), the screen-vs-record check (`compare_screen_record.py`), the old-vs-new buy-moment check and the first rules-only theorycraft runs |
 | `audit/`, `logs/` | Reviews of the approach and code; one log per job, saying how each page was produced |
 
 ## Fair play

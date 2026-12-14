@@ -26,8 +26,9 @@ on={"hp_above_65"})` counts the lines of one state at full value, which is how a
 `coach/tools.py` serves these to the model as five tools: `build` (my state, candidates, an optional sale, an
 optional enemy, a damage mix), `ability`, `lookup`, `counters`, `opinion`. Each returns one short form and a
 `detail` form, starts with its kind and the footing legend once, and refuses an unknown argument by naming the
-valid ones. The old names (`calculator`, `ability_numbers`, `what_answers`, `interaction`) still work as thin
-wrappers with a deprecation line, until the live request moves to the new names.
+valid ones. In the live loop they are bound to the moment (`tools.bind(snapshot)`): what the model leaves out
+(its build, an enemy named by hero, owned items, budget, damage mix) comes from the Snapshot, and each result says
+in one line what it took. The old names are gone (step 5).
 
 ## The scenario switch (off by default)
 
