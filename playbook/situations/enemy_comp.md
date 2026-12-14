@@ -438,7 +438,7 @@ Read this page against one scoreboard: the enemy hero picks, their items, souls 
 ### Don't stack a second item against the same threat
 - **Principle**: one item solves one threat; a second resist or counter against the same hero adds little.
 - **Reason**: resists combine multiplicatively, so stacking gives less than the sum (ten 10% items give about 65%).
-- **Checkable facts**: resist stacking assumed multiplicative but unconfirmed: not in our pages (`formulas.md` 3.2, rule [unknown]); the 65% figure is consistent with the multiplicative model.
+- **Checkable facts**: resist stacking is multiplicative, settled from the wiki (`ontology/mechanics/wiki_lookups.md` section 2, `damage_and_stacking.md`); ten 10% items give 1 - 0.9^10 = 65%, so the figure holds.
 - **Who says it**: some: 3 named creators (3 after 2026-11-26, 1 state a rank): pot_dl [yt-J_4lqe2WleQ], Midknight
   [yt-3vrr5wzCAbQ], WhichWireDL [yt-7LJTu0xNcIw].
 - **Who disagrees**: GuyWitaMustache [counter-guywita]: buy several defensive items if needed.

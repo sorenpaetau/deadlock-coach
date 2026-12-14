@@ -12,8 +12,10 @@ Steps:
    says so and stops. The player's starting build is fetched too if it is not local (one request).
 2. data_tools/match_facts.py -> data/reviews/<id>_<hero>_facts.md (numbers only).
 3. One Messages API request with the tools (coach/tools.py), looped by coach/loop.py up to --tool-rounds rounds:
-   system = coach/review_prompt.md's prompt block + mechanics pages + item list + opinion block (breakpoint 1);
-   user = the heroes in the match (same block as the live coach) + the match facts (breakpoint 2).
+   system = coach/review_prompt.md's prompt block + mechanics pages + the review sections of macro.md (objective
+   rewards, unsecured souls, Rift, Mid Boss, respawn / bounty / comeback) + item list + opinion block (breakpoint 1);
+   user = the heroes in the match (same block as the live coach, damage-profile labels marked "base kit, no items")
+   + the match facts (breakpoint 2).
 4. data/reviews/<id>_<hero>_review.md (the review, then the tool calls it made) and _review_transcript.json.
 
 The API key is read only from ANTHROPIC_API_KEY at call time; it is never printed or written. Standard library only.
@@ -21,6 +23,7 @@ The API key is read only from ANTHROPIC_API_KEY at call time; it is never printe
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -139,12 +142,50 @@ def run_facts(match_path, hero, out):
         return f.read()
 
 
+MACRO = "ontology/mechanics/macro.md"
+# The macro sections a post-match review leans on: what objectives pay, unsecured souls, the Rift and Mid Boss
+# rewards, respawn time, kill bounty and comeback. The opinion block quotes these numbers; without them in the
+# request the coach cannot tell they are facts (data/reviews/154070738_context_gaps.md, section 3).
+MACRO_SECTIONS = ["What destroying each objective gives", "Unsecured souls", "Unstable Rift", "Mid Boss and Rejuvenator",
+                  "Death, kill bounty and comeback"]
+
+
+def md_heading_section(text, title):
+    """A section from its heading (any level) to the next heading of the same or a higher level."""
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        m = re.match(r"(#+) (.*)", ln)
+        if m and m.group(2).startswith(title):
+            lvl = len(m.group(1))
+            j = next((k for k in range(i + 1, len(lines))
+                      if re.match(r"#{1,%d} " % lvl, lines[k])), len(lines))
+            return "\n".join(lines[i:j]).strip()
+    return None
+
+
+def macro_block():
+    text = LV.read_text(MACRO)
+    secs = [s for s in (md_heading_section(text, t) for t in MACRO_SECTIONS) if s]
+    head = text.split("\n## ", 1)[0].split("\nConventions:", 1)[0].strip()   # title + tag legend
+    return f"=== {MACRO} (sections: {', '.join(MACRO_SECTIONS)}) ===\n{head}\n\n" + "\n\n".join(secs)
+
+
 def system_text(items):
     op, which = LV.opinion_layer()
-    parts = [LV.template_prompt(True, TEMPLATE), LV.rules_block(items),
+    rules = LV.rules_block(items)
+    rules = rules.replace("\n</rules_and_numbers>", "\n\n" + macro_block() + "\n</rules_and_numbers>", 1)
+    parts = [LV.template_prompt(True, TEMPLATE), rules,
              f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
              f'source="{LV.SITUATIONS}, section {which}">\n{op}\n</opinion>']
     return "\n\n".join(parts)
+
+
+def label_profiles(sheets):
+    """The hero cards' 'damage profile gun/spirit/hybrid' is computed for the base kit with no items; in a review it
+    sits next to what the record measured, so say what it is (gap report, 154070738: Lash read 'gun' and did 96%
+    of his damage to the focus player with spirit)."""
+    return sheets.replace("damage profile ", "base-kit damage profile (no items; the match record has what each "
+                                            "enemy actually dealt) ")
 
 
 def request_body(a, system, sheets, facts, hero, mid):
@@ -255,6 +296,7 @@ def main():
     facts = run_facts(mpath, hero, facts_path)
     print(f"facts: {os.path.relpath(facts_path, PROJECT)} ({len(facts):,} chars)", flush=True)
     sheets, board, missing = LV.hero_sheets(R)
+    sheets = label_profiles(sheets)
     if missing:
         print("no hero sheet for: " + ", ".join(missing), flush=True)
     body = request_body(a, system_text(a.items), sheets, facts, hero, mid)

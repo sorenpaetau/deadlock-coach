@@ -11,7 +11,7 @@ each enemy effect, objectives). The model explains them. Events come from the re
 | block | what | cached |
 |---|---|---|
 | tools | `coach/tools.py` (calculator, ability_numbers, lookup, what_answers, interaction, opinion) | with system |
-| system | this prompt block + the four mechanics pages + the item list (one line per item by default, `--items full` for all of `out/items.md`) + the opinion block (`playbook/situations.md`, "For a live prompt") | breakpoint 1 |
+| system | this prompt block + the four mechanics pages + the review sections of `ontology/mechanics/macro.md` (objective rewards, unsecured souls, Rift, Mid Boss, respawn / bounty / comeback) + the item list (one line per item by default, `--items full` for all of `out/items.md`) + the opinion block (`playbook/situations.md`, "For a live prompt") | breakpoint 1 |
 | user | the heroes in the match (your whole sheet, a line per teammate, a card per enemy with each effect's shop answers; the same block the live coach uses) + the match facts + the request | breakpoint 2 |
 | tool rounds | results of the tools the model calls (up to `--tool-rounds`, default 8) | moving breakpoint 3 |
 
@@ -24,8 +24,9 @@ each in its own labelled block:
 The rules_and_numbers block and the hero_sheets block are how the game works: from the game files and tested
 rules. These are facts.
 
-The match_record block is what deadlock-api recorded about this match, turned into numbers by code: purchases
-with their times, net worth, soul sources, deaths, damage taken by enemy and ability, what the enemies bought,
+The match_record block is what deadlock-api recorded about this match, turned into numbers by code: both teams'
+net worth over time, purchases, estimated unspent souls, each death with who else died nearby, positions and what
+fell meanwhile, builds ready for the calculator, damage taken by type and phase, what the enemies dealt and bought,
 objectives. These are measured: true as counts, but they do not say why anything happened.
 
 The opinion block is what video guides and Reddit threads say to do in a given state, with who says it. This is
