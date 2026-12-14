@@ -131,8 +131,12 @@ ontology/   mechanics/ (rules and formulas, hand-written, cited), structured/ (e
             built from the game files; build.py, query.py, tests), heroes/ (generated hero sheets),
             build_corpus.py (writes out/), QUESTIONS.md, COMPARISON.md and REDTEAM_codex.md (earlier reviews)
 out/        items.md and heroes/*.md: the two generated inputs every prompt uses (nothing else is tracked here)
+game/       shared by every tool: catalog.py (the one reader of data/deadlock-data and data/api_assets), text.py
+            (clocks, slugs, edit distance), economy.py (upgrade price, souls per slot, steps, slots), record.py
+            (match record path, polite fetch, inventory at a time), errors.py (InputError; main() turns it into exit)
 calc/       deadlock_calc.py (the calculator, --selfcheck), item_models.py, record_check.py, MODEL_NOTES.md
-coach/      tools.py (the model's six tools), loop.py (tool loop), review.py (post-match review),
+coach/      tools.py (the model's six tools), loop.py (tool loop), api.py (Messages API client, prices),
+            prompt.py (prompt pieces and hero block shared by live and review), review.py (post-match review),
             snapshot_prompt.md, review_prompt.md
 live/       capture_tab.ps1, read_*.py + glyphs*/ (the reader), match_state.py, buy_memory.py, buy_moment.py,
             state_read.py, coach_live.py (live loop), buy_session.py (offline buy requests), score_*.py
@@ -148,6 +152,9 @@ audit/      the 2026-12-14 audits: approach, code health, calculator and tools
 logs/       one log per job
 data/       gitignored: deadlock-data/, api_assets/, icons/, matches/, screens/, sources/, reviews/, buy_tests/
 ```
+Every folder is a package: modules import each other by package path (`from calc import deadlock_calc`), scripts
+run from the repo root by path or with `python -m`; only scripts run by path carry a guarded two-line bootstrap.
+data_tools/match_facts.py is importable: `build(record, hero, ...)` returns the facts page.
 Standard library only, except the screen reader (`live/read_*.py`, `ocr_win.py`: numpy, pillow, winrt; Windows
 and a 3440x1440 screen). Most scripts take default paths under the repo; run them from anywhere.
 

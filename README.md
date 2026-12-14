@@ -28,6 +28,9 @@ python coach/review.py <match id> --hero <Hero> --dry-run     # post-match revie
 python -m unittest eval.test_coach_tools eval.test_gameplay_regressions eval.test_match_facts ontology.structured.test_interactions
 ```
 
+Run everything from the repo root. Each folder is a package, so a script also runs as a module
+(`python -m calc.deadlock_calc --selfcheck`, `python -m coach.review ...`).
+
 Tests that need data you do not have (the game dump, the api assets, the owner's match records) skip and say why.
 `data/` is gitignored: nothing downloaded or captured is committed.
 
@@ -41,8 +44,9 @@ borderless window, `pip install -r requirements.txt`, and the icons (`python liv
 |---|---|
 | `ontology/` | Facts: `mechanics/` (rules, formulas, hand-written and cited), `structured/` (effect relations built from the game files, with the query tool), `heroes/` (generated hero sheets) |
 | `out/` | Two generated inputs every prompt uses: `items.md` and `heroes/` (from `ontology/build_corpus.py`) |
+| `game/` | What every tool shares: the catalogue of the game files and api assets (`catalog.py`), clock and name helpers (`text.py`), upgrade price, souls per slot and spending steps (`economy.py`), match records: path, polite fetch, inventory at a time (`record.py`), the input error (`errors.py`) |
 | `calc/` | The calculator: a hero's numbers for a list of items, comparisons, the self-check, the check against match records |
-| `coach/` | What talks to a model: the tools, the tool loop, the post-match review, prompt templates |
+| `coach/` | What talks to a model: the tools, the tool loop, the API client (`api.py`), the prompt pieces the live coach and the review share (`prompt.py`), the post-match review, prompt templates |
 | `live/` | Screen reading: capture, the readers and their glyph templates, match memory, the state read, the live loop |
 | `stats/` | What top-rank players did since the patch (deadlock-api), generated |
 | `playbook/` | What strong players say and why, paraphrased and cited, by game situation |

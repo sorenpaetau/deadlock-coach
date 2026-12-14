@@ -1448,7 +1448,7 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
             match_c += fm; extra_c += fx; miss_c += fmi; unk_c += fu
             rows_out.append(f"| {mmss(t)} | {d.get('file')} | {fm} | {fmi} | {fx} | {fu} |")
         w(f"{len(frames)} scoreboard frames with a readable game clock. Record inventory at the frame's clock "
-          "(same rules as build_examples.py). Unknown = items the reader flagged low-confidence (not counted as "
+          "(same rules as game/record.py held_buys). Unknown = items the reader flagged low-confidence (not counted as "
           "match or mismatch). Reader item names come from the same deadlock-api item list as the record's.\n")
         if fixed:
             w("Clock corrections: " + "; ".join(fixed) + ".\n")

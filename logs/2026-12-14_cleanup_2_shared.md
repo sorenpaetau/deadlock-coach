@@ -153,3 +153,38 @@ still writes data/reviews/<id>_<hero>_facts.md the same way; on a hero missing f
 The `build_examples.py` sentence is printed only with `--screens` (not in any golden): fixed in step 5.
 
 Result `g4`: IDENTICAL to base; 91 tests OK; self-check 0; structured identical; extras IDENTICAL.
+
+## 5. Docs (commit "docs")
+
+README.md: a `game/` row in "Where things live", api.py / prompt.py in the coach row, and a line that every folder is
+a package (`python -m calc.deadlock_calc ...` works from the root). AGENTS.md layout: a `game/` entry, api.py and
+prompt.py under coach/, and three lines under the block on package imports, the bootstrap and `match_facts.build`.
+match_facts.py's `--screens` sentence now names game/record.py held_buys instead of the deleted build_examples.py.
+That sentence is in no golden; the extras show exactly that one line changed in facts_screens.md.
+
+Result `g5`: IDENTICAL to base; 91 tests OK; self-check 0; structured identical; extras identical but for that line.
+
+## Line counts (tracked .py files)
+
+Before (1f96ec4): 27,361. After: 27,792 (+431). New: game/ 484 lines (catalog 242, record 92, text 67, economy 59,
+errors 22, __init__ 2), coach/api.py 144 and coach/prompt.py 392 (moved out of coach_live, 1,399 -> 883), eight
+one-line `__init__.py`. Shrunk: coach_live -516 (moved), state_read -29, match_state -26, deadlock_calc -21,
+review -14, fetch_match_record -10, score_reader -9. match_facts +22 (build/main wrapper).
+
+## Questions for the owner (duplicate copies that disagreed; each caller kept its own behaviour)
+
+1. Clock format: rounded and signed (match_facts), rounded without sign handling (build_stats, score_reader,
+   match_state with None -> 'n/a', buy_memory / buy_moment with None -> '?'), truncated without sign
+   (record_check, state_read's clock line), truncated and signed (state_read's other durations). One form?
+2. Parsing m:ss: state_read / score_* / match_facts raise on junk; match_state returns None. One rule?
+3. Upgrade price: which held components count. The calculator and buy_moment count every held item under the
+   upgrade at any depth; record_check counts direct components only. Which matches the shop? (The shared rule
+   is only the subtraction.)
+4. Spending step: the calculator stops at the first threshold not reached (and can interpolate); state_read takes
+   the last reached row of all rows. Same while the table is sorted; is it always?
+5. Record fetch: review takes one try and writes `_fetch_error.json`; fetch_match_record tries 3 times and writes
+   nothing on failure. Now both send disable_steam=true (the brief); fetch_match_record gained --steam.
+6. Inventory: match_facts and score_reader read `sold_time_s` with `[]`, record_check with `.get`; now all `.get`
+   (only differs on a record without the key, where the old code raised). match_facts' `unspent_before` counts by
+   buy index, not time: a separate rule, left alone.
+7. Slug: coach_live strips a trailing '?' and accepts None; structured/build uses '_'. Kept as parameters.
