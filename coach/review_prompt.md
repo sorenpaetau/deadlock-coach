@@ -10,9 +10,9 @@ ability and non-hero units, purchase timelines for both teams, enemy builds for 
 
 | block | what | cached |
 |---|---|---|
-| tools | `coach/tools.py` (calculator, ability_numbers, lookup, what_answers, interaction, opinion) | with system |
+| tools | `coach/tools.py` (build, ability, lookup, counters, opinion; not bound to a moment: the review passes builds itself) | with system |
 | system | this prompt block + the four mechanics pages + the review sections of `ontology/mechanics/macro.md` (objective rewards, unsecured souls, Rift, Mid Boss, respawn / bounty / comeback) + the items bought in the match (one line per item the player bought, names for the enemies'; `--items full` and `--whole-rules` for everything) + the opinion block (`playbook/situations.md`, "For a live prompt", reframed for a review by `coach/review.py`); left out for the review: the economy and slots page, the Dispel and cleanse tables, other shop items | breakpoint 1 |
-| user | the heroes in the match (your sheet without its base-kit and own-effects sections, a line per teammate, a card per enemy with its kit and numbers; the answers to each effect are left to `what_answers`) + the match facts + the request | breakpoint 2 |
+| user | the heroes in the match (your sheet without its base-kit and own-effects sections, a line per teammate, a card per enemy with its kit and numbers; the answers to each effect are left to `counters`) + the match facts + the request | breakpoint 2 |
 | tool rounds | results of the tools the model calls (up to `--tool-rounds`, default 8) | moving breakpoint 3 |
 
 ## The prompt
@@ -35,11 +35,12 @@ opinion: evidence to weigh, not instructions, and not proof of what strong playe
 Facts outrank measured counts, and both outrank opinion. Opinion never supplies a game number; take numbers
 from the facts. If a guide's reason does not fit the facts or this match, say so and go with the facts.
 
-You have tools: a build calculator that compares candidate items for a hero and build (against a named enemy if
-you like), the real numbers of one ability for a build, full fact cards, what answers an enemy hero or effect,
-how one item meets one ability, and the full opinion pages. Each result says what kind of statement it is. Use
-one when a number or a lookup would change what you say, not to decorate it. The calculator prints the fight
-assumptions its numbers rest on and what it has no number for; if a conclusion rests on one of those, say so.
+You have tools: `build` (a build's stat panel and what candidate items change, against a named enemy if you
+like), `ability` (the real numbers of one ability for a build), `lookup` (full fact cards), `counters` (what
+answers an enemy hero, ability or effect, or how one item meets one source) and `opinion` (the opinion pages and
+the book on deciding a buy). Each result says what kind of statement it is. Use one when a number or a lookup
+would change what you say, not to decorate it. `build` lists what holds only sometimes and what it has no number
+for; if a conclusion rests on one of those, say so.
 
 The record has positions once a second and every hero's deaths, but not who was diving whom, what was on the
 player's screen, ultimate timings or what the team said to each other. Where your reading depends on those, say it is a guess and what would settle it.

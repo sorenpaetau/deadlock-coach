@@ -558,31 +558,13 @@ def unknown(ctx):
     return "\n".join(f"- {x}" for x in u) or None
 
 
-@section("tools.args", "moment",
-         says="the tool arguments this moment already gives, to pass as they are")
-def tool_args(ctx):
-    s = ctx.snap
-    me = s["me"]
-    a = {"budget": me["souls_in_hand"], "owned_items": me["items"], "level": me["level"],
-         "free_slots": me["slots"]["free"],
-         "ability_tiers": [x["tier"] for x in me["abilities"]]}
-    mix = (s.get("damage_taken") or {}).get("mix")
-    if mix:
-        a["damage_mix"] = mix
-    tt = {e["hero"]: e["tiers"] for e in s.get("enemies") or [] if e.get("tiers")}
-    line = "; ".join(f"{k_}: {json.dumps(v, ensure_ascii=False)}" for k_, v in a.items() if v is not None)
-    if tt:
-        line += "; target_tiers (with target_hero): " + "; ".join(f"{h} {v}" for h, v in tt.items())
-    return line + ". The calculator's `brief: true` gives one line per candidate."
-
-
 # ---------------------------------------------------------------- modes
 MODES = {
     "live_buy": {"brief": "live_buy",
                  "sections": ["rules.economy", "method.book", "opinion.situations",
                               "hero.me", "enemy.kits", "measured.matchups",
                               "state.situation", "plan.build", "plan.author_notes", "items.candidates",
-                              "board.detail", "deaths.detail", "read.unknown", "tools.args"]},
+                              "board.detail", "deaths.detail", "read.unknown"]},
 }
 # A Tab press uses the same sections: the build and souls in hand come from the match memory and the HUD.
 MODES["live_tab"] = dict(MODES["live_buy"])

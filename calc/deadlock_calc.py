@@ -1979,6 +1979,7 @@ def main(argv=None):
         from calc import shop
         level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
         st = shop.state(D, hk, keys, boons, tiers, souls=souls, level=level, free_slots=a.free_slots, **kw)
+        print("footing: " + shop.FOOTING)
         print(shop.render_state(st))
         enemy = None
         if a.target:

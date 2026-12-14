@@ -267,13 +267,13 @@ def review_rules_block(match, hero=None):
     koth = custom_stat(match, "Comeback Gold Koth")
     parts.append(macro_block(include_rift=bool(koth)))
     parts.append("Left out of this request, one tool call away: the Dispel Magic, item-cleanse and hero-cleanse "
-                 "tables and other heroes' healing rows (`interaction`, `what_answers`, `lookup`); the economy and "
-                 "slots page (investment steps, slots, level thresholds: the calculator applies them; the page is "
+                 "tables and other heroes' healing rows (`counters`, `lookup`); the economy and "
+                 "slots page (investment steps, slots, level thresholds: the `build` tool applies them; the page is "
                  "ontology/mechanics/economy_and_slots.md); upgrade paths, headshot and falloff numbers, open "
                  "questions (`lookup`; ontology/mechanics/); full item entries and every shop item nobody in this "
                  "match bought (`lookup`); the effects the player's own kit applies, and the items that answer each "
-                 "enemy effect (`what_answers`, `interaction`); hero sheets' base-kit damage profile and kit-lean "
-                 "sections (`ability_numbers`, `calculator`)"
+                 "enemy effect (`counters`); hero sheets' base-kit damage profile and kit-lean "
+                 "sections (`ability`, `build`)"
                  + ("" if koth else "; the Unstable Rift section of macro.md (no Rift trace in this record)") + ".")
     parts.append("</rules_and_numbers>")
     return "\n\n".join(parts)
@@ -337,13 +337,13 @@ def system_text(items, match=None, hero=None):
 
 ENEMY_LEGEND = ("Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade tier): "
                 "the kit, each effect with its numbers, damage numbers with their scaling, upgrade lines. The shop "
-                "items that block, remove or reduce each effect are left out of the review request: `what_answers` "
-                "(hero) and `interaction` (item, ability) return them.")
+                "items that block, remove or reduce each effect are left out of the review request: `counters` "
+                "returns them (a hero, an ability or an effect as target; 'by' for one item against one source).")
 
 
 def trim_enemy_cards(sheets):
     """Enemy cards down to the kit and its numbers (test-3 gap reports: the per-effect answer lists were ~6k tokens
-    and are what `what_answers` returns; the base-kit damage profile was never used): drop each effect's
+    and are what `counters` returns; the base-kit damage profile was never used): drop each effect's
     `| answers: ...`, the answer legends, and the base-kit damage-profile clause of each card's first line."""
     i = sheets.find("=== Enemies ===")
     if i < 0:

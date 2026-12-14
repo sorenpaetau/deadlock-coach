@@ -146,6 +146,17 @@ every rule about damage taken (resists, barriers).
 For an imbued ability, trust the calculator's per-ability Spirit Power (the `ability` tool prints it as stat
 panel + imbue, and names the conditional lines left out), not the record's `tech_power`, which never contains the imbue.
 
+## Open items
+
+- **Late investment steps (record 154141192).** Four records give 22 unexplained Spirit Power and 22 max-health
+  samples (limit 20; the first three alone: 12 and 14). The new misses are late: on every late max-health miss the
+  measured value lacks exactly the investment step of the player's last purchase, still missing 83-121 s after the
+  buy, and none of those heroes gained a level in between (four were at 36). "The step applies at the next
+  level-up" fits those six but lowers agreement as a general rule. Ruled out: levels past the souls table, the step
+  thresholds, unmapped pickups, Mid Boss, a frozen final sample, a longer plain lag. Open: what makes the game apply
+  a purchase's investment step late, or not at all, late in a match? Test:
+  `eval.test_coach_tools.RecordCheckTests.test_unexplained_within_limit_with_fourth_record` (expected failure).
+
 ## What is still not a number
 
 - Movement, stealth and vision, aim (bullet speed, zoom), regen out of combat, souls and economy, NPC-only

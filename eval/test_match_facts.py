@@ -82,45 +82,43 @@ class MatchFactsTests(unittest.TestCase):
         # 21:00-24:00: Bullet group 54% of the damage Celeste took (the coach test's own figure)
         self.assertRegex(self.t, r"\| 21:00-24:00 \| 3,578 \| 54% \|")
 
-    def test_build_json_runs_in_the_calculator(self):
+    def test_build_json_runs_in_the_tools(self):
         from coach import tools as CT
-        blobs = [json.loads(m) for m in re.findall(r"`(\{\"(?:hero|target_hero)\".*?\})`", self.t)]
-        focus = [b for b in blobs if "hero" in b]
-        target = [b for b in blobs if "target_hero" in b]
+        target = [json.loads(m) for m in re.findall(r"Killer: `(\{\"hero\".*?\})`", self.t)]
+        focus = [json.loads(m) for m in re.findall(r"(?<!Killer: )`(\{\"hero\".*?\})`", self.t)]
         self.assertGreater(len(focus), 5)
         self.assertGreater(len(target), 5)
         self.assertTrue(any("pickups" in b for b in focus))
+        self.assertTrue(all("imbue" not in b and "pickups" not in b for b in target))
         self.assertNotIn("does not take", self.t)
-        # enemy tool lines: one per enemy per snapshot, turned into what_answers / ability_numbers arguments
+        # enemy tool lines: one per enemy per snapshot, turned into build objects
         sec = self.t.split("### Enemy builds for the tools")[1].split("### Purchase times")[0]
-        answers, holders = [], []
+        enemies, holders = [], []
         for hero, body in re.findall(r"\*\*([^*]+)\*\* \(abilities:.*?\n\n((?:- .*\n)+)", sec):
             for ln in body.splitlines():
                 m = re.match(r"- [\d:]+: souls (\d+); tiers (\[[^]]*\]); items (\[[^]]*\])(?:; imbue (\[[^]]*\]))?"
                              r"(?:; pickups (\{[^}]*\}))?; measured at [\d:]+: SP (\w+)", ln)
                 self.assertTrue(m, ln)
                 souls, tiers, items, imb, pk, sp = m.groups()
-                a = {"hero": hero, "hero_items": json.loads(items), "hero_souls": int(souls), "ability_tiers": json.loads(tiers)}
-                if not imb and sp != "None":
-                    a["spirit_power"] = int(sp)
-                h = {"holder_hero": hero, "holder_items": json.loads(items), "holder_souls": int(souls)}
-                if imb: h["holder_imbue"] = json.loads(imb)
-                if pk: h["holder_pickups"] = json.loads(pk)
-                answers.append(a); holders.append(h)
-        self.assertEqual(len(answers), 24)                          # 6 enemies x 4 times
-        self.assertTrue(any("holder_pickups" in h for h in holders))
-        for b in focus[:3] + [{**focus[-1], **target[-1]}]:
-            r = CT.run_tool("calculator", b)
+                e = {"hero": hero, "items": json.loads(items), "souls": int(souls), "tiers": json.loads(tiers)}
+                h = dict(e)
+                if imb: h["imbue"] = json.loads(imb)
+                if pk: h["pickups"] = json.loads(pk)
+                enemies.append(e); holders.append(h)
+        self.assertEqual(len(enemies), 24)                          # 6 enemies x 4 times
+        self.assertTrue(any("pickups" in h for h in holders))
+        for b in focus[:3]:
+            r = CT.run_tool("build", {"me": b})
             self.assertFalse(r["is_error"], r["content"][:300])
-        for b in answers[:2]:
-            r = CT.run_tool("what_answers", b)
+        r = CT.run_tool("build", {"me": focus[-1], "enemy": target[-1], "candidates": ["Spellbreaker"]})
+        self.assertFalse(r["is_error"], r["content"][:300])
+        for e in enemies[:2]:
+            r = CT.run_tool("counters", {"target": e["hero"], "enemy": e})
             self.assertFalse(r["is_error"], r["content"][:300])
-        for b in [h for h in holders if h["holder_hero"] in ("Lash", "Victor")][:3]:
-            ab = {"Lash": "Ground Strike", "Victor": "Pain Battery", "Paige": "Conjured Fortress", "Shiv": "Serrated Knives",
-                  "Haze": "Sleep Dagger", "Graves": "Grasping Hands"}.get(b["holder_hero"])
-            if ab:
-                r = CT.run_tool("ability_numbers", {"name": ab, "tier": 1, **b})
-                self.assertFalse(r["is_error"], r["content"][:300])
+        for h in [h for h in holders if h["hero"] in ("Lash", "Victor")][:3]:
+            ab = {"Lash": "Ground Strike", "Victor": "Pain Battery"}[h["hero"]]
+            r = CT.run_tool("ability", {"name": ab, "tier": 1, "holder": h})
+            self.assertFalse(r["is_error"], r["content"][:300])
 
     def test_aimed_damage(self):
         # Haze -> Celeste: taken 4,589 (stat_type 0 groups, target slot 7); prevented 8,951 (stat_type 7, dealer 7,

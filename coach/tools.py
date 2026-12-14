@@ -12,8 +12,14 @@ ontology, the opinion pages), rendered here in one short form with an optional `
 One way to describe a build everywhere: {"hero", "level" or "souls", "items", "tiers", "imbue", "pickups"}. `me`
 is always the player asking; `enemy` is always the other side. A result starts with its kind and one footing legend.
 `run_tool(name, input)` never raises: a bad name or argument comes back as {"content": "error: ...", "is_error":
-True}, naming the valid arguments. The old tool names (calculator, ability_numbers, what_answers, interaction) still
-work for now, mapped onto these with one deprecation line.
+True}, naming the valid arguments.
+
+Bound to a moment: `bind(snapshot)` -> (definitions, run). The runner fills what the model leaves out from the
+Snapshot (coach/snapshot.py): build's `me` (hero, level or souls, items, tiers), `free_slots`, `damage_mix`, and an
+`enemy` given as a hero name (their souls, items, tiers as of the moment); counters' `owned`, `budget` and the
+enemy's build when the target is an enemy hero; lookup's `owned`; ability's `holder` (the player, or the enemy or
+ally whose ability it is, or one named). Anything the model passes explicitly wins. Each result names, in one line,
+what it took from the moment.
 
     python coach/tools.py --list
     python coach/tools.py build '{"me": {"hero": "Celeste", "souls": 20000, "items": ["Extra Spirit"]},
@@ -296,7 +302,8 @@ def _pay(own, name):
 
 
 # ------------------------------------------------------------------ build
-def t_build(inp):
+def t_build(inp, ctx=None):
+    ctx = ctx or {}
     D, S = data(), shop()
     me = _parse_build(inp.get("me"), "me")
     cands = _list(inp, "candidates")
@@ -314,6 +321,8 @@ def t_build(inp):
         head.append(f"note: {n}")
     if not me["tiers_given"]:
         head.append("note: ability tiers not given: 0,0,0,0 assumed (ability numbers read as T0)")
+    elif ctx.get("me_tiers_unread"):
+        head.append(f"note: tiers not read for {', '.join(ctx['me_tiers_unread'])}: 0 assumed")
     for k in me["keys"]:
         if D.shop[k].get("IsImbue") and k not in me["imbue"]:
             head.append(f"note: imbue target not given for {D.shop[k]['Name']}: ability 1 assumed ('imbue': "
@@ -335,14 +344,17 @@ def t_build(inp):
                   target_hp=es["R"]["max_health"])
         named = ", ".join(f"{n} {t} {v:g}%" for t in ("bullet", "spirit") for n, v, _ in sh[t])
         head.append(f"enemy: {_enemy_line(es)}. Its items' resist shred applied to yours (it is taken to be who "
-                    f"hits you): {named or 'none'}" + (f"; plus given {shred_fig}" if shred_fig else "") + " [file]")
+                    f"hits you): {named or 'none'}" + (f"; plus given {shred_fig}" if shred_fig else ""))
     if inp.get("scenario"):
         return "\n".join(head + [_scenario_build(inp, me, cands, kw, free, sell, es)])
     st = S.state(D, me["hk"], me["keys"], me["boons"], me["tiers"], souls=me["souls"], level=me["level"],
                  free_slots=free, **{k: v for k, v in kw.items() if v is not None})
-    out = head + [S.render_state(st)]
+    who = None
+    if ctx.get("me"):
+        who = (f"{me['hero']} as in this moment: level {me['level']}, {me['boons']} boons, tiers "
+               f"{calc().tier_text(me['tiers'])}, the {len(me['keys'])} items held")
+    out = head + [S.render_state(st, who=who, steps=not ctx.get("me"))]
     if cands:
-        out.append(S.render_steps(S.next_steps(D, st, cands)))
         sh = S.shared_components(D, st, cands)
         if sh:
             out.append(sh)
@@ -398,7 +410,7 @@ HOLDER_STATS = (("spirit_power", "spirit", False), ("weapon_pct", "weapon_pct", 
 HOLDER_KEYS = BUILD_KEYS + tuple(k for k, _, _ in HOLDER_STATS)
 
 
-def t_ability(inp):
+def t_ability(inp, ctx=None):
     q = query()
     name = _str(inp, "name", True)
     try:
@@ -430,7 +442,7 @@ def t_ability(inp):
     head = []
     slot = q.slots.get(sid)
     if any(k in holder for k in BUILD_KEYS):
-        head.append(_holder_state(q, sid, slot, holder, kw))
+        head.append(_holder_state(q, sid, slot, holder, kw, short=bool((ctx or {}).get("holder"))))
     elif "tier" not in kw:
         head.append("tier not given: 0 assumed (no upgrades)")
     add = _obj(inp, "add", ("spirit_power", "weapon_pct"), "{\"spirit_power\": N, \"weapon_pct\": N}")
@@ -445,7 +457,7 @@ def t_ability(inp):
     return "\n".join(head + [text])
 
 
-def _holder_state(q, sid, slot, holder, kw):
+def _holder_state(q, sid, slot, holder, kw, short=False):
     """Fill the holder's Spirit Power, weapon %, melee and timer bonuses from its build (the stat panel, plus imbues on
     this ability); say what was used and which conditional Spirit Power lines are not in it."""
     D, c = data(), calc()
@@ -492,7 +504,9 @@ def _holder_state(q, sid, slot, holder, kw):
                 used.append(f"range +{r:.1f}%")
     cond = [x for x in R["conditions"] if x["ch"] in ("sp", "sp_pct")]
     unimb = [D.shop[k]["Name"] for k in p["keys"] if D.shop[k].get("IsImbue") and k not in p["imbue"]]
-    return (f"holder: {p['hero']}, level {p['level']}, items {', '.join(D.shop[k]['Name'] for k in p['keys']) or 'none'}"
+    items = (f"the {len(p['keys'])} items of this moment" if short else
+             f"items {', '.join(D.shop[k]['Name'] for k in p['keys']) or 'none'}")
+    return (f"holder: {p['hero']}, level {p['level']}, {items}"
             f" -> {'; '.join(used)}" + ("" if "tier" in kw else "; tier not given: 0 assumed")
             + (". NOT in it, holds only while: " + "; ".join(f"{x['item']} +{x['on']:g} {x['when']}" for x in cond)
                + " (use 'add' for that state)" if cond else "")
@@ -525,7 +539,7 @@ def _added(q, name, kw, add):
 
 
 # ------------------------------------------------------------------ lookup
-def t_lookup(inp):
+def t_lookup(inp, ctx=None):
     q = query()
     name = _str(inp, "name", True)
     detail = bool(inp.get("detail"))
@@ -542,10 +556,8 @@ def t_lookup(inp):
         if fn is q.item_card:
             md = items_md_entry(name) or items_md_entry(text.split(" · ", 1)[0])
             if md:
-                text += "\n\nShop text [file] ('Enhanced' / 'Corrupted' lines are changes on top of the base):\n" + md
+                text += "\n\nShop text ('Enhanced' / 'Corrupted' lines are changes on top of the base):\n" + md
             text += "\n\n" + _upgrade_path(name, _list(inp, "owned"))
-        elif inp.get("owned"):
-            text += "\n('owned' prices an item; ignored here)"
         return text
     raise ToolError(f"unknown item, hero, ability, effect or hero gun '{name}'. Give a shop item, a hero, one of a "
                     f"hero's abilities or guns (e.g. 'Busted Flush'), or an effect such as 'stun'.")
@@ -563,7 +575,7 @@ def _upgrade_path(name, owned):
     into = sorted((x for x in D.builds_into.get(k, ()) if x in D.shop), key=lambda x: D.shop[x]["Cost"])
     nm = lambda x: f"{D.shop[x]['Name']} ({D.shop[x]['Cost']:,})"  # noqa: E731
     lines = [f"Price: {it['Cost']:,} list; {c.SLOT_NAME.get(it['Slot'], it['Slot'])} slot; selling returns "
-             f"{int(it['Cost'] * c.SELL_RATIO):,} ({c.SELL_RATIO:.0%}) [file]",
+             f"{int(it['Cost'] * c.SELL_RATIO):,} ({c.SELL_RATIO:.0%})",
              "  builds from: " + (", ".join(nm(x) for x in direct) or "nothing (a base item)")
              + (f"; which builds from {', '.join(nm(x) for x in chain)}" if chain else ""),
              "  builds into: " + (", ".join(nm(x) for x in into) or "nothing")]
@@ -613,7 +625,7 @@ def _weapon(name):
 MINOR = re.compile(r"\bslow\b")
 
 
-def t_counters(inp):
+def t_counters(inp, ctx=None):
     q = query()
     target = _str(inp, "target", True)
     by = _str(inp, "by")
@@ -729,6 +741,7 @@ def _hero_counters(q, hero, enemy, budget, own, detail):
     out.append(f"{hname}: what its kit does to me, and the shop answers to each [answers' footing in brackets]"
                + (f"; priced for my items, budget {budget:,.0f}" if budget is not None else
                   "; priced for my items" if own else ""))
+    blocks = {}                  # the same answers under several effects are listed once, the effects joined
     for n, group in facts.items():
         r0 = group[0]
         head = f"{r0['ability']} · {r0['fact']}"
@@ -738,17 +751,21 @@ def _hero_counters(q, hero, enemy, budget, own, detail):
         shown = [x for x in group if x["group"] != "debuff_resist"]
         resist = [x for x in group if x["group"] == "debuff_resist"]
         if detail or budget is not None or own:
-            out.append(_rows_text(shown, head, budget, own, detail) if shown else head + ": debuff resist only")
+            body = _rows_text(shown, "", budget, own, detail).split("\n", 1)[1:] if shown else []
+            body = body[0] if body else "  debuff resist only"
         else:
-            out.append(f"{head} → {q._short_answers(shown) if shown else 'no shop answer'}")
+            body = f"  → {q._short_answers(shown) if shown else 'no shop answer'}"
         if resist:
-            out.append(f"  debuff resist shortens it ({len(resist)} items)")
+            body += f"\n  debuff resist shortens it ({len(resist)} items)"
+        blocks.setdefault(body, []).append(head)
+    for body, heads in blocks.items():
+        out.append("; ".join(heads) + ":\n" + body)
     for ab, names in minor.items():
         out.append(f"{ab} · slow → " + ", ".join(dict.fromkeys(names)) if names else f"{ab} · slow → no shop answer")
     # damage: what the kit deals by type, the threshold items at the enemy's real states
     hid = q._find(hero, "hero")
     kit = q._kit_damage(hid)
-    out.append("Damage its abilities deal [file; base kit]:")
+    out.append("Damage its abilities deal (base kit):")
     for kind in ("spirit", "bullet", "melee"):
         if kit.get(kind):
             out.append(f"  {kind}: " + "; ".join(f"{a} {t}" for a, t, _ in kit[kind]))
@@ -887,7 +904,7 @@ OPINION_LEGEND = ("How to read: 'Who says it' counts named creators (videos, wri
 SECTION_FULL = 4500     # characters: a longer opinion section comes back in short form
 
 
-def t_opinion(inp):
+def t_opinion(inp, ctx=None):
     return _strip_ids(_opinion(inp))
 
 
@@ -1117,105 +1134,181 @@ FUNCS = {d["name"]: f for d, f in TOOLS}
 SCHEMA_KEYS = {d["name"]: list(d["input_schema"]["properties"]) for d, _ in TOOLS}
 
 
-# ------------------------------------------------------------------ the old names (until the live request moves)
-def _drop(inp, keys):
-    return {k: inp[k] for k in keys if inp.get(k) is not None}
+# ------------------------------------------------------------------ bound to a moment (coach/snapshot.py)
+BOUND_SAYS = {
+    "build": "Bound to this moment: leave out 'me' for your build as it is now; 'enemy' may be just a hero name; "
+             "free_slots and damage_mix default to this moment's.",
+    "counters": "Bound to this moment: 'owned' and 'budget' default to your items and souls in hand, and an enemy "
+                "hero as target gets their build as of now.",
+    "lookup": "Bound to this moment: 'owned' defaults to your items.",
+    "ability": "Bound to this moment: 'holder' defaults to whoever has the ability in this match (you, or the enemy "
+               "or teammate); a hero name as 'holder' takes that player's build as of now.",
+    "opinion": "page 'buying' is the book the brief's questions come from: open a chapter when you want its reasoning.",
+}
 
 
-def w_calculator(inp):
-    me = {"hero": inp.get("hero"), **_drop(inp, ("souls", "level", "items", "imbue", "pickups"))}
-    tiers = inp.get("ability_tiers")
-    if tiers is not None or inp.get("locked_abilities"):
-        tiers = list(tiers or [0, 0, 0, 0])
-        for s in inp.get("locked_abilities") or []:
-            tiers[int(s) - 1] = -1
-        me["tiers"] = tiers
-    new = {"me": me, **_drop(inp, ("candidates", "sell", "free_slots", "damage_mix", "detail"))}
-    if inp.get("target_hero"):
-        new["enemy"] = {"hero": inp["target_hero"], **{a: inp[b] for b, a in (("target_souls", "souls"),
-                        ("target_items", "items"), ("target_tiers", "tiers"), ("enemy_shred", "shred"))
-                        if inp.get(b) is not None}}
-    if inp.get("assume"):
-        new["scenario"] = inp["assume"]
-    return "build", new
+def _tiers_of(abilities):
+    """Snapshot ability tiers -> (tool tiers, names not read). Snapshot: None = not read, -1 = not unlocked."""
+    if not abilities or all(a.get("tier") is None for a in abilities):
+        return None, []
+    return [0 if a["tier"] is None else a["tier"] for a in abilities], [a["name"] for a in abilities if a["tier"] is None]
 
 
-def w_ability_numbers(inp):
-    holder = {a: inp[b] for b, a in (("holder_items", "items"), ("holder_souls", "souls"), ("holder_level", "level"),
-                                     ("holder_hero", "hero"), ("holder_imbue", "imbue"), ("holder_pickups", "pickups"))
-              if inp.get(b) is not None}
-    holder.update({k: inp[k] for k, _, _ in HOLDER_STATS if inp.get(k) is not None})
-    new = {"name": inp.get("name"), **_drop(inp, ("tier",))}
-    if holder:
-        new["holder"] = holder
-    tr = {a: inp[b] for b, a in (("target_spirit_resist_pct", "spirit"), ("target_bullet_resist_pct", "bullet"),
-                                 ("target_debuff_resist_pct", "debuff")) if inp.get(b) is not None}
-    if tr:
-        new["target_resist"] = tr
-    return "ability", new
+def _player(snap, hero):
+    """(side, build dict) for a hero in the Snapshot: me, an enemy or an ally; (None, None) when not in it."""
+    me = snap.get("me") or {}
+    h = (hero or "").lower().strip()
+    if h == (me.get("hero") or "").lower():
+        b = {"hero": me["hero"], "items": list(me.get("items") or [])}
+        if me.get("level"):
+            b["level"] = me["level"]
+        elif me.get("net_worth") is not None:
+            b["souls"] = max(0, me["net_worth"] - START_SOULS)
+        tiers, _ = _tiers_of(me.get("abilities"))
+        if tiers:
+            b["tiers"] = tiers
+        return "me", b
+    for side, rows in (("enemy", snap.get("enemies") or []), ("ally", snap.get("allies") or [])):
+        for r in rows:
+            if r["hero"].lower() == h:
+                b = {"hero": r["hero"]}
+                if r.get("items") is not None:
+                    b["items"] = list(r["items"])
+                if r.get("souls") is not None:
+                    b["souls"] = max(0, r["souls"] - START_SOULS)
+                if r.get("tiers") and all(t is not None for t in r["tiers"]):
+                    b["tiers"] = list(r["tiers"])
+                return side, b
+    return None, None
 
 
-def w_what_answers(inp):
-    target = inp.get("hero") or inp.get("effect")
-    if inp.get("effect") and inp.get("source"):
-        target = inp["source"]
-    new = {"target": target, **_drop(inp, ("budget", "detail"))}
-    if inp.get("owned_items"):
-        new["owned"] = inp["owned_items"]
-    enemy = {a: inp[b] for b, a in (("hero_items", "items"), ("hero_souls", "souls"), ("hero_level", "level"),
-                                    ("ability_tiers", "tiers")) if inp.get(b) is not None}
-    if enemy and inp.get("hero"):
-        new["enemy"] = enemy
-    return "counters", new
+START_SOULS = 600   # the screen and the record show net worth; the tools' 'souls' count from 0 (economy_and_slots.md)
 
 
-def w_interaction(inp):
-    return "counters", {"target": inp.get("source"), "by": inp.get("answer"), **_drop(inp, ("detail",))}
+def _fill_build(snap, given, keys):
+    """A build argument filled from the Snapshot: a hero name, or an object whose missing keys come from that
+    player's build as of the moment. -> (build, side or None, filled keys)."""
+    if isinstance(given, str):
+        given = {"hero": given}
+    side, b = _player(snap, given.get("hero"))
+    if b is None:
+        return given, None, []
+    out = {k: v for k, v in b.items() if k in keys}
+    if "level" in given or "souls" in given:
+        out.pop("level", None)
+        out.pop("souls", None)
+    out.update(given)
+    return out, side, sorted(k for k in out if k not in given and k != "hero")
 
 
-OLD = {"calculator": (w_calculator, ("hero", "souls", "level", "items", "pickups", "candidates", "ability_tiers",
-                                     "locked_abilities", "imbue", "damage_mix", "target_hero", "target_souls",
-                                     "free_slots", "sell", "target_tiers", "target_items", "attacker_items",
-                                     "enemy_shred", "assume", "brief", "detail", "full_report")),
-       "ability_numbers": (w_ability_numbers, ("name", "tier", "locked", "holder_items", "holder_souls", "holder_level",
-                                               "holder_hero", "holder_imbue", "holder_pickups",
-                                               "target_debuff_resist_pct", "target_spirit_resist_pct",
-                                               "target_bullet_resist_pct") + tuple(k for k, _, _ in HOLDER_STATS)),
-       "what_answers": (w_what_answers, ("hero", "effect", "source", "hero_items", "hero_souls", "hero_level",
-                                         "ability_tiers", "spirit_power", "budget", "owned_items", "detail")),
-       "interaction": (w_interaction, ("answer", "source", "detail"))}
-OLD_LOOKUP = {"owned_items": "owned", "kind": None}      # lookup's old arguments
+def fill(name, inp, snap):
+    """-> (input with this moment's defaults, ctx): ctx says what was taken from the moment."""
+    inp, ctx, took = dict(inp), {}, []
+    me = snap.get("me") or {}
+    hero = me.get("hero")
+    if name == "build":
+        given = inp.get("me")
+        if given is None or (isinstance(given, dict) and given.get("hero", hero) == hero):
+            b, _, keys = _fill_build(snap, dict(given or {}, hero=hero), BUILD_KEYS)
+            inp["me"] = b
+            if given is None:
+                ctx["me"] = True
+                took.append(f"your build ({hero}: level, items, tiers)")
+                ctx["me_tiers_unread"] = _tiers_of(me.get("abilities"))[1]
+            elif keys:
+                took.append("your " + ", ".join(keys))
+        if inp.get("enemy") is not None:
+            if not isinstance(inp["enemy"], (str, dict)):
+                raise ToolError("'enemy' is a hero name or a build object")
+            e, side, keys = _fill_build(snap, inp["enemy"], ENEMY_KEYS)
+            inp["enemy"] = e
+            if keys:
+                took.append(f"{e['hero']}'s " + ", ".join(keys))
+        if inp.get("free_slots") is None and (me.get("slots") or {}).get("free") is not None:
+            inp["free_slots"] = me["slots"]["free"]
+            took.append("free_slots")
+        mix = (snap.get("damage_taken") or {}).get("mix")
+        if inp.get("damage_mix") is None and mix:
+            inp["damage_mix"] = mix
+            took.append("damage_mix (your death panels)")
+    elif name == "counters":
+        if not inp.get("by"):
+            if inp.get("owned") is None and me.get("items") is not None:
+                inp["owned"] = list(me["items"])
+                took.append("owned")
+            if inp.get("budget") is None and me.get("souls_in_hand") is not None:
+                inp["budget"] = me["souls_in_hand"]
+                took.append("budget (souls in hand)")
+            tgt = inp.get("target")
+            if isinstance(inp.get("enemy"), str):
+                inp["enemy"] = {"hero": inp["enemy"]}
+            if isinstance(tgt, str) and (inp.get("enemy") is None or isinstance(inp["enemy"], dict)):
+                side, _ = _player(snap, tgt)
+                if side == "enemy":
+                    e, _, keys = _fill_build(snap, dict(inp.get("enemy") or {}, hero=tgt), ENEMY_KEYS)
+                    inp["enemy"] = e
+                    if keys:
+                        took.append(f"{e['hero']}'s " + ", ".join(keys))
+    elif name == "lookup":
+        if inp.get("owned") is None and me.get("items") is not None:
+            inp["owned"] = list(me["items"])
+    elif name == "ability":
+        holder = inp.get("holder")
+        if holder is None:
+            owner = _owner(inp.get("name"))
+            holder = owner or hero
+        if isinstance(holder, str) or (isinstance(holder, dict) and holder.get("hero")
+                                       and not any(k in holder for k in BUILD_KEYS if k != "hero")):
+            hd = {"hero": holder} if isinstance(holder, str) else holder
+            b, side, keys = _fill_build(snap, hd, BUILD_KEYS)
+            if side is None and isinstance(holder, str):
+                raise ToolError(f"holder '{holder}' is not a hero in this match: give a build object")
+            inp["holder"] = b
+            ctx["holder"] = bool(keys)
+            if keys:
+                took.append(f"holder {b['hero']}'s " + ", ".join(keys))
+    ctx["took"] = took
+    return inp, ctx
 
 
-def definitions():
-    """Tool definitions for the request (a fresh copy, sorted by name, so the cached prefix is byte-stable)."""
-    return json.loads(json.dumps([d for d, _ in TOOLS]))
+def _owner(name):
+    """The hero whose ability `name` is, or None (an item, or not found)."""
+    if not isinstance(name, str):
+        return None
+    q = query()
+    try:
+        slot = q.slots.get(q._find(name, "ability", "item"))
+    except (ValueError, KeyError):
+        return None
+    return q._name(slot["s"]) if slot else None
 
 
-def run_tool(name, inp, cap=RESULT_CAP):
-    """-> {"content": str, "is_error": bool}. Never raises."""
+def definitions(bound=False):
+    """Tool definitions for the request (a fresh copy, sorted by name, so the cached prefix is byte-stable). Bound:
+    each description gains one line on what this moment fills in, and build's 'me' is no longer required."""
+    defs = json.loads(json.dumps([d for d, _ in TOOLS]))
+    if bound:
+        for d in defs:
+            d["description"] += " " + BOUND_SAYS[d["name"]]
+            if d["name"] == "build":
+                d["input_schema"]["required"] = []
+                d["input_schema"]["properties"]["enemy"] = {"anyOf": [{"type": "string"}, ENEMY]}
+            if d["name"] == "counters":
+                d["input_schema"]["properties"]["enemy"] = {"anyOf": [{"type": "string"}, ENEMY]}
+            if d["name"] == "ability":
+                d["input_schema"]["properties"]["holder"] = {"anyOf": [{"type": "string"}, HOLDER]}
+    return defs
+
+
+def bind(snap):
+    """-> (definitions, run): the five tools with this moment's facts as defaults. `run(name, input)` as run_tool."""
+    return definitions(bound=True), (lambda name, inp, cap=RESULT_CAP: run_tool(name, inp, cap, snap=snap))
+
+
+def run_tool(name, inp, cap=RESULT_CAP, snap=None):
+    """-> {"content": str, "is_error": bool}. Never raises. With `snap`, missing arguments come from the moment."""
     if not isinstance(inp, dict):
         return {"content": "error: the tool input must be a JSON object", "is_error": True}
-    note = ""
-    if name in OLD:
-        fn, keys = OLD[name]
-        bad = [k for k in inp if k not in keys]
-        if bad:
-            return {"content": f"error from {name}: unknown argument(s) {', '.join(bad)}; this tool takes: "
-                               f"{', '.join(keys)}", "is_error": True}
-        if name == "ability_numbers" and inp.get("locked"):
-            return {"content": f"NOT UNLOCKED: {inp.get('name')} is not learned yet: it has no numbers now.",
-                    "is_error": False}
-        old, (name, inp) = name, fn(inp)
-        note = f"(deprecated tool name '{old}': answered by '{name}' with {json.dumps(inp, ensure_ascii=False)})\n"
-    elif name == "lookup" and any(k in inp for k in OLD_LOOKUP):
-        inp = dict(inp)
-        for k, v in OLD_LOOKUP.items():
-            if k in inp:
-                x = inp.pop(k)
-                if v:
-                    inp[v] = x
-        note = f"(deprecated lookup arguments {', '.join(k for k in OLD_LOOKUP)}: read as 'owned')\n"
     fn = FUNCS.get(name)
     if fn is None:
         return {"content": f"error: no tool named '{name}'. Tools: {', '.join(FUNCS)}", "is_error": True}
@@ -1224,15 +1317,24 @@ def run_tool(name, inp, cap=RESULT_CAP):
     if bad:
         return {"content": f"error from {name}: unknown argument(s) {', '.join(bad)}; this tool takes: "
                            f"{', '.join(known)}", "is_error": True}
+    ctx = {}
     try:
-        text = fn(inp)
+        if snap is not None:
+            inp, ctx = fill(name, inp, snap)
+        elif name == "build" and inp.get("me") is None:
+            raise ToolError("'me' is required")
+        text = fn(inp, ctx)
     except ToolError as e:
         return {"content": f"error from {name}: {e}", "is_error": True}
     except Exception as e:                                   # a bug in the underlying code: report, do not crash
         return {"content": f"error from {name} (internal, {type(e).__name__}): {e}. Try other arguments or answer "
                            "without this tool.", "is_error": True}
     head = KIND[name] + ("" if name == "opinion" else "\n" + LEGEND)
-    text = f"{head}\n{note}{text.strip()}"
+    if name == "build":
+        head += "\nhere: " + shop().FOOTING
+    if ctx.get("took"):
+        head += "\nfrom this moment: " + "; ".join(ctx["took"])
+    text = f"{head}\n{text.strip()}"
     if len(text) > cap:
         cut = text[:cap].rsplit("\n", 1)[0].rstrip()
         text = (cut + f"\n[RESULT CUT: {len(text) - len(cut):,} of {len(text):,} characters not shown. For the rest: "

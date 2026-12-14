@@ -5,9 +5,11 @@ goes: no fight length, hit rate, uptime or share of time at low health (that is 
 A line that holds only while something is true (below 50% health, at full stacks, while a buff is up) is listed with
 its value while it holds and is counted in no number.
 
-Footing tags on every number: [file] the game files (stats, tooltip values) and arithmetic on them; [record] a rule
-or number checked against match records (calc/record_check.py: the stat panel, what an upgrade costs); [wiki] a rule
-from deadlock.wiki (resists stack by multiplying); [inferred] our reading, not confirmed; [unknown] not established.
+Footing: a number without a tag is [file] (the game files and arithmetic on them); the stat panel's Spirit Power,
+weapon damage % and max health, and what an upgrade costs, are also checked against match records [record]
+(calc/record_check.py). FOOTING says this once per result. A line carries a tag only where its footing differs:
+[wiki] a rule from deadlock.wiki (resists stack by multiplying); [inferred] our reading, not confirmed; [unknown]
+not established.
 
   state(D, hero, items, boons, tiers, ...)       the build's stat panel, effective health, spending steps
   candidate(D, st, name, sell=..., enemy=...)    one item added: price, slot, sale, what changes, its conditions
@@ -22,6 +24,9 @@ from game import economy
 
 LEGEND = ("[file] game files (stats, tooltip text) and arithmetic on them · [record] checked against match records · "
           "[wiki] deadlock.wiki · [inferred] our reading or rule, not confirmed · [unknown] not established")
+# the block's own footing, said once: what an untagged line rests on
+FOOTING = ("untagged = [file]; the stat panel's Spirit Power, weapon %, max health and every upgrade price are also "
+           "[record]; selling returns half the price (all of it if sold before leaving the shop [wiki])")
 
 # the stat panel numbers record_check compares with match records [record]; the rest of the panel is [file]
 RECORD_CHECKED = {"spirit_power", "weapon_pct", "max_health"}
@@ -85,24 +90,27 @@ def ehp_rows(R):
     return out
 
 
-def render_state(st):
+def render_state(st, who=None, steps=True):
+    """`who`: a short line in place of the build's own (when the build is the one the request already shows);
+    `steps`: the spending-steps line (left out when the request already shows it)."""
     R = st["R"]
     p = panel(R)
     lv = f", level {st['level']}" if st.get("level") else ""
     so = f"souls {st['souls']:,}{lv}, " if st.get("souls") is not None else ""
-    out = [f"{R['hero']}: {so}{st['boons']} boons, ability tiers {C.tier_text(st['tiers'])}; items "
-           + (", ".join(st["D"].shop[k]["Name"] for k in st["items"]) or "none")]
-    out.append(f"stat panel [record: SP, weapon %, max health; rest file]: Spirit Power {_n(p['spirit_power'], 1)}, "
+    out = [who or (f"{R['hero']}: {so}{st['boons']} boons, ability tiers {C.tier_text(st['tiers'])}; items "
+                   + (", ".join(st["D"].shop[k]["Name"] for k in st["items"]) or "none"))]
+    out.append(f"stat panel: Spirit Power {_n(p['spirit_power'], 1)}, "
                f"weapon damage +{_n(p['weapon_pct'])}%, max health {_n(p['max_health'])}, bullet resist "
                f"{_n(p['bullet_resist'], 1)}%, spirit resist {_n(p['spirit_resist'], 1)}%, debuff resist "
                f"{_n(p['debuff_resist'])}%")
-    out.append(f"gun [file]: {_n(p['bullet'], 2)} per bullet, {_n(p['rps'], 2)} shots/s, clip {_n(p['clip'])}, reload "
+    out.append(f"gun: {_n(p['bullet'], 2)} per bullet, {_n(p['rps'], 2)} shots/s, clip {_n(p['clip'])}, reload "
                f"{_n(p['reload'], 2)} s -> {_n(p['sustained_dps'], 1)} DPS sustained ({_n(p['burst_dps'], 1)} "
                f"without reloads); no headshots, falloff or target resist in it")
     out.append("effective health [wiki: HP / (1 - resist)]: " + "; ".join(_ehp_text(r) for r in ehp_rows(R)))
-    out.append("spending steps [file]: " + "; ".join(_step_text(cat, s) for cat, s in st["steps"].items()))
+    if steps:
+        out.append("spending steps: " + "; ".join(_step_text(cat, s) for cat, s in st["steps"].items()))
     if R["conditions"]:
-        out.append("only while a condition holds, counted in no number above [file]: "
+        out.append("only while a condition holds, counted in no number above: "
                    + "; ".join(_cond_text(c) for c in R["conditions"]))
     if R["rules"]:
         out.append("unsettled rules these numbers use: " + ", ".join(sorted(R["rules"])) + " (calc/README.md)")
@@ -221,8 +229,8 @@ def render_candidate(c, detail=False):
     if c.get("skip"):
         return f"+ {c['name']}: {c['skip']}"
     pay = f"you pay {c['pay']:,}" + (f" (consumes {', '.join(c['consumes'])})" if c["consumes"] else "")
-    head = (f"+ {c['name']}: {c['category']} T{c['tier']}, {c['price']:,} souls, {pay} [record]; {c['slot']}; "
-            f"sells back for {c['sale_return']:,} [file: half price; full if sold before leaving the shop: wiki]")
+    head = (f"+ {c['name']}: {c['category']} T{c['tier']}, {c['price']:,} souls, {pay}; {c['slot']}; "
+            f"sells for {c['sale_return']:,}")
     out = [head]
     if c.get("sell"):
         s = c["sell"]
@@ -237,19 +245,19 @@ def render_candidate(c, detail=False):
                 t += f" ({'+' if part > 0 else ''}{_n(part, nd)} of it from the step)"
             ch.append(t)
     if ch:
-        out.append("  changes [file; SP, weapon %, max health record]: " + ", ".join(ch))
+        out.append("  changes: " + ", ".join(ch))
     else:
         out.append("  no panel number changes")
     if c.get("step"):
         s = c["step"]
         out.append(f"  crosses a {s['category']} step: spent {s['spent'][0]:,} -> {s['spent'][1]:,}, bonus "
-                   f"+{s['bonus'][0]:g} -> +{s['bonus'][1]:g}{_unit(s['category'])} [file]")
+                   f"+{s['bonus'][0]:g} -> +{s['bonus'][1]:g}{_unit(s['category'])}")
     for t, (a, b) in c.get("health_bar", {}).items():
         out.append(f"  EHP vs {t} over the health bar (resist below 50% applies to the lower half) {_n(a)} -> {_n(b)}")
     if c.get("mix"):
         out.append(f"  EHP vs your damage mix {_n(c['mix'][0])} -> {_n(c['mix'][1])}")
     for nm, what, a, b in c["abilities"][: None if detail else 3]:
-        out.append(f"  {nm} {what} {_n(a, 2)} -> {_n(b, 2)} [file]")
+        out.append(f"  {nm} {what} {_n(a, 2)} -> {_n(b, 2)}")
     if c["conditions"]:
         out.append("  only while: " + "; ".join(_cond_text(x, False) for x in c["conditions"])
                    + " (counted in no number above)")
@@ -388,4 +396,4 @@ def threshold_text(t):
         verdict = "clears it only " + " and ".join(lab for (lab, _, _), c in zip(t["values"], t["clears"]) if c)
     need = f"; clears at {t['sp_needed']:.0f}+ Spirit Power" if t["sp_needed"] else ""
     return (f"{t['item']} threshold {t['threshold']:g} vs {t['hero']}'s {t['ability']} {t['line']}: {vals}: "
-            f"{verdict}{need} [file; {t['said']}]")
+            f"{verdict}{need}" + ("" if t["said"] == "tiers as given" else f" [{t['said']}]"))

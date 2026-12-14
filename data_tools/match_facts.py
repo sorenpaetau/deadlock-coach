@@ -212,7 +212,7 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
               "fire rate": "fire_rate_pct", "cooldown reduction": "cdr", "range": "range_pct", "bullet resist": "bullet_resist",
               "spirit resist": "spirit_resist", "move speed": "move_speed", "ammo": "clip_pct"}
     def pu_args(p, t):
-        """Permanent pickups taken up to t as the calculator's `pickups` / ability_numbers' `holder_pickups` object."""
+        """Permanent pickups taken up to t as the tools' `pickups` object (a build's or a holder's)."""
         c = pickups(p, t)[0]     # move speed and ammo are left out: the tools accept them and do nothing with them
         return {PU_KEY[k]: (int(v) if float(v).is_integer() else round(v, 2)) for k, v in sorted(c.items())
                 if k in PU_KEY and v and k not in ("move speed", "ammo")}
@@ -472,7 +472,7 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
       "stat panel at the nearest sample, rounded down: they include permanent pickups and item bonuses that depend on "
       "the hero's own state and are on at that moment; they exclude imbue bonuses (those apply to one ability) and "
       "bonuses conditional on a target or distance, and can lag a purchase's investment step by up to about a minute "
-      "(calc/record_check.py). For an imbued ability use the per-ability Spirit Power `ability_numbers` gives.")
+      "(calc/record_check.py). For an imbued ability use the per-ability Spirit Power the `ability` tool gives.")
     w("- **Tool arguments.** `souls` = net worth - 600 starting souls (with it the calculator's boon count equals the "
       "record's `level` - 1 at 311 of 324 player-samples in 3 matches). Ability tiers 0-3 in the hero's ability order "
       "1-4 (locked = 0). Imbues as 'Item:ability number'. `pickups` = permanent map pickups taken so far, in the "
@@ -936,14 +936,13 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
     w("")
 
     # ---------------------------------------------------------------- build snapshots
-    def snap_args(p, t, prefix=""):
+    def snap_args(p, t, enemy=False):
+        """A build object for the tools at t: `me` / `holder` form, or `enemy` form (no imbue, no pickups)."""
         nw = stat_at(p, "net_worth", t)
         tiers = tiers_at(p, t)
-        d = {f"{prefix}hero" if prefix else "hero": HN[p["player_slot"]],
-             f"{prefix}souls": max(0, int(round(nw)) - START_SOULS),
-             f"{prefix}items": [iname(i) for i in inventory(p, t)]}
-        if not prefix:
-            d["ability_tiers"] = [x or 0 for x in tiers]
+        d = {"hero": HN[p["player_slot"]], "souls": max(0, int(round(nw)) - START_SOULS),
+             "items": [iname(i) for i in inventory(p, t)], "tiers": [x or 0 for x in tiers]}
+        if not enemy:
             im = imbues_at(p, t)
             if im:
                 d["imbue"] = im
@@ -957,19 +956,19 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
         return s.get("level"), s.get("time_stamp_s", 0)
 
     SNAP_T = [t for t in range(600, DUR, 600)] + [DUR]
-    w("## Build at mm:ss (calculator arguments)\n")
+    w("## Build at mm:ss (tool arguments)\n")
     w("Items held (record inventory rules), ability tiers in the order "
       f"{', '.join(f'{n}. {nm}' for n, (_, nm) in enumerate(ability_slots(F), 1))}, imbues, pickups; conventions and what "
-      "'measured' is: 'How these numbers are made'. The JSON is the calculator tool's input as is. A line that says "
-      "'build as at m:ss' has the same items, tiers and imbues as that line: copy it and change `souls`. At a death the "
-      "killer's build follows as `target_*` arguments.\n")
+      "'measured' is: 'How these numbers are made'. The JSON is a build object as the tools take it (`build`'s `me`, "
+      "`ability`'s `holder`). A line that says 'build as at m:ss' has the same items, tiers and imbues as that line: "
+      "copy it and change `souls`. At a death the killer's build follows, as `build`'s or `counters`' `enemy`.\n")
     def cj(d): return json.dumps(d, ensure_ascii=False, separators=(", ", ": "))
     prev_build = {}
     for t, why in sorted([(d["game_time_s"], f"death {n}") for n, d in enumerate(deaths, 1)] + [(t, "") for t in SNAP_T]):
         d, nw, tiers = snap_args(F, t)
         lk = [nm for (_, nm), x in zip(ability_slots(F), tiers) if x is None]
         lv, lt = level_near(F, t)
-        key = json.dumps([d["items"], d["ability_tiers"], d.get("imbue")])
+        key = json.dumps([d["items"], d["tiers"], d.get("imbue")])
         u = unspent(F, t)[0]
         st_, mh, sp, wp = sample_stats(F, t)
         head = (f"- {mmss(t)}{' (' + why + ')' if why else ''}: net worth {nw:,.0f}, unspent est. {u:,}, record level {lv} "
@@ -980,7 +979,7 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
         if why:
             dd = next(x for x in deaths if x["game_time_s"] == t); k = SLOT.get(dd.get("killer_player_slot"))
             if k:
-                kd, _, _ = snap_args(k, t, prefix="target_"); kd = {"target_hero": HN[k["player_slot"]], **kd}
+                kd, _, _ = snap_args(k, t, enemy=True)
                 body += f" Killer: `{cj(kd)}`"
         w(head + body)
 
@@ -1266,20 +1265,19 @@ def build(record, hero, source="", builds=DEFAULT_BUILDS, assets=DEFAULT_ASSETS,
           + " | ".join(held_by_slot(e, t) for t in SNAP_T) + " |")
     w("\n### Enemy builds for the tools\n")
     w("One line per enemy per time, for every enemy: souls (= net worth - 600), ability tiers in ability order 1-4, items "
-      "held, imbues, pickups, and the measured stat panel at the nearest sample. To use them: `what_answers` takes "
-      "`hero`, `hero_items`, `hero_souls`, `ability_tiers` and, only when the line has no imbue, `spirit_power` = the "
-      "measured SP (with an imbue leave it out: the measured value excludes the imbue and the tool works it out); "
-      "`ability_numbers` takes `holder_hero`, `holder_items`, `holder_souls`, `holder_imbue`, `holder_pickups` (plus "
-      "`name` and `tier`); the calculator takes `target_hero`, `target_souls`, `target_items`.\n")
+      "held, imbues, pickups, and the measured stat panel at the nearest sample. To use them: a line is a build "
+      "object {\"hero\", \"souls\", \"tiers\", \"items\", \"imbue\", \"pickups\"}: `ability` takes it whole as `holder` "
+      "(plus `name`); `counters` (with the hero as `target`) and `build` take it as `enemy`, without imbue and "
+      "pickups. The measured SP excludes an imbue; the tools work the imbue out.\n")
     for e in sorted(ENEMIES, key=lambda e: -sum(type_tot[e["player_slot"]].values())):
         w(f"**{HN[e['player_slot']]}** (abilities: " + ", ".join(f"{n}. {nm}" for n, (_, nm) in enumerate(ability_slots(e), 1))
           + f"; damage to {FN} {sum(type_tot[e['player_slot']].values()):,}, kills {e.get('kills')})\n")
         for t in SNAP_T:
-            d, nw, tiers = snap_args(e, t, prefix="target_")
+            d, nw, tiers = snap_args(e, t, enemy=True)
             st_, mh, sp, wp = sample_stats(e, t)
             im = imbues_at(e, t); pk = pu_args(e, t)
-            w(f"- {mmss(t)}: souls {d['target_souls']}; tiers {json.dumps([x or 0 for x in tiers])}; items "
-              f"{json.dumps(d['target_items'], ensure_ascii=False)}" + (f"; imbue {json.dumps(im, ensure_ascii=False)}" if im else "")
+            w(f"- {mmss(t)}: souls {d['souls']}; tiers {json.dumps(d['tiers'])}; items "
+              f"{json.dumps(d['items'], ensure_ascii=False)}" + (f"; imbue {json.dumps(im, ensure_ascii=False)}" if im else "")
               + (f"; pickups {cj(pk)}" if pk else "") + f"; measured at {mmss(st_)}: SP {sp}, weapon {wp}%, HP {mh}"
               + (" (SP excludes the imbue)" if im else ""))
         w("")

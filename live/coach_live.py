@@ -299,7 +299,7 @@ def print_buy_request(a, out=None):
     """--buy-request: the whole request a model would get for one saved shop frame, as plain text (or JSON with
     --print-request). With `out` (a folder), the Snapshot is saved there as <frame>.snapshot.json."""
     snap, _ = offline_buy_snapshot(a.buy_request, a.hero, a.history, None, a.icons)
-    tools = CT.definitions() if a.tool_rounds > 0 else None
+    tools = CT.bind(snap)[0] if a.tool_rounds > 0 else None
     req, body = build_request(snap, "live_buy", a, tools)
     if out:
         SNAP.save(os.path.join(out, os.path.basename(a.buy_request)[:-4] + ".snapshot.json"), snap)
@@ -326,7 +326,7 @@ class Coach:
             print("ANTHROPIC_API_KEY is not set: running as --dry-run (no model call).", flush=True)
         self.match_id = None
         t = time.perf_counter()
-        self.tools = CT.definitions() if a.tool_rounds > 0 else None
+        self.tools = CT.definitions(bound=True) if a.tool_rounds > 0 else None   # the same every press: cached
         tchars = len(json.dumps(self.tools, ensure_ascii=False)) if self.tools else 0
         print(f"tools {tchars:,} chars (~{est_tokens(tchars):,} tokens), tool rounds {a.tool_rounds}; sections: "
               f"{', '.join(SEC.mode_sections('live_buy', a.with_, a.without))}", flush=True)
@@ -495,7 +495,7 @@ class Coach:
             return
         t3 = time.perf_counter()
         rounds_t = []
-        res = CL.tool_loop(body, lambda b: call_api(self.key, b, self.a.timeout), CT.run_tool,
+        res = CL.tool_loop(body, lambda b: call_api(self.key, b, self.a.timeout), CT.bind(snap)[1],
                            max_tool_rounds=self.a.tool_rounds, tail_ttl="5m" if self.tools else None,
                            on_round=lambda n, s, r, e: rounds_t.append(s))
         tm["model_s"] = round(time.perf_counter() - t3, 2)

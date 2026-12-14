@@ -3,7 +3,8 @@
 One Tab press = one screenshot = one short message (Read / Buy / Play / Can't see, at most 110 words) in the
 hub's Live tab. Each press is read on its own; the only history is what `live/state_read.py` takes from earlier
 readings of the same match (the soul gap's trend, an earlier death panel). Details of the reader: `live/NOTES.md`.
-Prompt template: `coach/snapshot_prompt.md`.
+The request: `coach/request.py` (brief `coach/briefs/live_buy.md`, sections `coach/sections.py`, one Snapshot
+per press from `coach/snapshot.py`); the tools are bound to that Snapshot (`coach/tools.py` `bind`).
 
 ## Run it (three PowerShell windows, from the repo folder)
 
