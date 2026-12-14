@@ -11,16 +11,15 @@ from game.errors import InputError
 
 PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-RULES_PAGES = [  # coach/snapshot_prompt.md "Always" list (healing page always loaded so the cached prefix is stable)
+RULES_PAGES = [  # the review's rules pages (healing page always loaded so the cached prefix is stable)
     "ontology/mechanics/economy_and_slots.md",
     "ontology/mechanics/damage_and_stacking.md",
     "ontology/mechanics/removal_and_immunity.md",
     "ontology/mechanics/healing_and_antiheal.md",
 ]
-ITEMS = "out/items.md"
+ITEMS = "out/items.md"      # the name the item list goes by in a request; its text comes from the catalogue
 STRUCTURED = "ontology/structured"
 SITUATIONS = "playbook/situations.md"
-TEMPLATE = "coach/snapshot_prompt.md"
 
 ITEMS_HEAD = {"full": f"=== {ITEMS} (every shop item; Enhanced / Corrupted lines are deltas) ===",
               "index": f"=== {ITEMS}, one line per item (the `lookup` tool gives the full entry) ==="}
@@ -42,8 +41,8 @@ def slug(hero):
 
 
 # ------------------------------------------------------------------ static context (cached)
-def template_prompt(tools=True, path=TEMPLATE):
-    """The prompt block of a template (coach/snapshot_prompt.md), without its placeholder lines and the
+def template_prompt(tools=True, path="coach/review_prompt.md"):
+    """The prompt block of a template (coach/review_prompt.md), without its placeholder lines and the
     Working-notes part; without tools, also without the paragraph about tools ("You have tools...")."""
     md = read_text(path)
     m = re.search(r"## The prompt\s*```\n(.*?)\n```", md, re.S)
@@ -84,7 +83,11 @@ def rules_block(items="full"):
     parts = ["<rules_and_numbers>"]
     for p in RULES_PAGES:
         parts.append(f"=== {p} ===\n{read_text(p).strip()}")
-    body = read_text(ITEMS).strip() if items == "full" else CT.item_index()
+    if items == "full":
+        from game import catalog, item_text
+        body = item_text.page(catalog.get()).strip()
+    else:
+        body = CT.item_index()
     parts.append(f"{ITEMS_HEAD[items]}\n{body}")
     parts.append("</rules_and_numbers>")
     return "\n\n".join(parts)
@@ -243,7 +246,7 @@ def render_answers(ans):
 
 def enemy_card(q, hero, sheet_text, legend, answers_on=True):
     """Compact structured card + damage numbers + upgrade lines, each enemy-facing effect with its answers
-    (answers_on=False: without the answers, which `what_answers` gives)."""
+    (answers_on=False: without the answers, which `counters` gives)."""
     compact = q.hero_card(hero, compact=True).splitlines()
     extras = ability_extras(q.hero_card(hero), hero)
     answers, leg = parse_answers(q.answers_for_hero_rows(hero))
@@ -384,7 +387,7 @@ def hero_sheets(R, answers_on=True, full_enemies=None):
         parts.append("=== Enemies ===\n" + (legend_text(legend) if answers_on else
                      "Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade "
                      "tier), damage numbers with their scaling and upgrade lines. The shop answers to each effect are "
-                     "one `what_answers` call away."))
+                     "one `counters` call away."))
     parts += foes
     if short:
         parts.append("=== Other enemies (one line each: not in a death panel read this match and not among the two "

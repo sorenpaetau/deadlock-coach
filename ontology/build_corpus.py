@@ -1,11 +1,13 @@
-"""Build an LLM-readable Deadlock corpus from deadlock-wiki/deadlock-data.
+"""The two generated pages under out/, for people and for the calculator's self-check.
 
 Usage: python ontology/build_corpus.py <path-to-deadlock-data/data> <out-dir>
 Outputs:
-  items.md            every normal-mode shop item (always-in-context bundle)
-  heroes/<slug>.md    one file per playable hero (looked up per match)
-  patches_recent.md   raw patch notes, last ~2 months
-  sizes.txt           char counts + token estimates
+  items.md            every normal-mode shop item as people read it (game/item_text.py page; the coach's tools read
+                      the same text from the catalogue, nothing parses this page back)
+  heroes/<slug>.md    one raw stat dump per playable hero: read by `calc/deadlock_calc.py --selfcheck` and linked as
+                      the "raw stat dump" from each ontology/heroes/ sheet
+  patches_recent.md   raw patch notes, last ~2 months (gitignored; provenance only)
+  sizes.txt           char counts + token estimates (gitignored)
 """
 import json, os, re, sys, glob
 
@@ -122,21 +124,10 @@ def card_stats(card):
             parts.append(f"{info.get('Type') or 'Stats'}: " + ", ".join(stats))
     return parts
 
-lines = [f"# Deadlock items — game build {vnum} ({vdate})",
-         "Slots: Weapon (gun/melee), Vitality (health/resists/mobility; internal name Armor), Spirit (ability power/cooldowns; internal name Tech).",
-         "Format: Name — Slot Tier · Cost · Activation. 'Enhanced:' lists CHANGES added on top of base stats when the item is enhanced. "
-         "'Corrupted' = the Broker's offer: a high-tier owned item made stronger but with a randomized per-match downside; its line also lists changes vs base.", ""]
-# The item entries come from game/item_text.py (the same text the coach's tools read from the catalogue): this page
-# is a view for people, nothing parses it back.
-cur = None
-for e in item_text.entries(catalog.get(DATA)):
-    hdr = f"## {e['slot']} T{e['tier']} ({e['cost']} souls)"
-    if hdr != cur:
-        lines += ["", hdr]
-        cur = hdr
-    lines += e["lines"]
-items_md = "\n".join(lines) + "\n"
-open(os.path.join(OUT, "items.md"), "w").write(items_md)
+# The page comes from game/item_text.py (the text the coach's tools read from the catalogue): a view for people,
+# nothing parses it back.
+items_md = item_text.page(catalog.get(DATA))
+open(os.path.join(OUT, "items.md"), "w", encoding="utf-8", newline="\n").write(items_md)
 
 # ---------------- HEROES ----------------
 SKIP = {"TargetDummy", "Generic Person"}
@@ -183,7 +174,7 @@ for hkey, h in HEROES.items():
             out.append(f"T{i} upgrade: {txt}")
     md = "\n".join(out) + "\n"
     slug = re.sub(r"[^a-z0-9]+", "-", h["Name"].lower()).strip("-")
-    open(os.path.join(OUT, "heroes", f"{slug}.md"), "w").write(md)
+    open(os.path.join(OUT, "heroes", f"{slug}.md"), "w", encoding="utf-8", newline="\n").write(md)
     hero_sizes[h["Name"]] = len(md)
 
 # ---------------- PATCH NOTES ----------------
@@ -192,7 +183,7 @@ pn = [f"# Recent Deadlock patch notes (raw, {os.path.basename(raw[0])[:10]} → 
 for p in raw:
     pn += ["", f"## {os.path.basename(p)[:-4]}", open(p, encoding="utf-8").read().strip()]
 patches_md = "\n".join(pn) + "\n"
-open(os.path.join(OUT, "patches_recent.md"), "w").write(patches_md)
+open(os.path.join(OUT, "patches_recent.md"), "w", encoding="utf-8", newline="\n").write(patches_md)
 
 # ---------------- SIZES ----------------
 tok = lambda n: round(n / 3.6)  # rough chars→tokens for mixed English + numbers
@@ -201,5 +192,5 @@ rep = [f"items.md: {len(items_md)} chars ≈ {tok(len(items_md))} tokens ({len(s
        f"heroes: {len(hs)} files, median {hs[len(hs)//2]} chars ≈ {tok(hs[len(hs)//2])} tok, max ≈ {tok(hs[-1])} tok, all ≈ {tok(sum(hs))} tok",
        f"patches_recent.md: {len(patches_md)} chars ≈ {tok(len(patches_md))} tokens",
        f"per-match bundle (items + 12 heroes + patches) ≈ {tok(len(items_md) + 12*hs[len(hs)//2] + len(patches_md))} tokens"]
-open(os.path.join(OUT, "sizes.txt"), "w").write("\n".join(rep) + "\n")
+open(os.path.join(OUT, "sizes.txt"), "w", encoding="utf-8", newline="\n").write("\n".join(rep) + "\n")
 print("\n".join(rep))

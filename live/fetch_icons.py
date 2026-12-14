@@ -54,7 +54,8 @@ def download(url, dest):
     return "downloaded"
 
 # ---- targets ----
-names = re.findall(r"^### (.+?) —", open(P("out", "items.md"), encoding="utf-8").read(), re.M)
+from game import item_text  # noqa: E402
+names = [e["name"] for e in item_text.entries(catalog.get())]
 by_name = {}
 for e in items_json:
     if e["type"] == "upgrade":
@@ -73,8 +74,7 @@ for n in names:
         else:
             nomatch.append(("item-no-" + f, n))
 hero_by_slug = {slug(h["name"]): h for h in heroes_json}
-for fn in sorted(os.listdir(P("out", "heroes"))):
-    st = fn[:-3]
+for st in sorted(slug(h["Name"]) for h in catalog.get().heroes.values()):
     h = hero_by_slug.get(st)
     if not h: nomatch.append(("hero", st)); continue
     for var, f in HERO_FIELDS:

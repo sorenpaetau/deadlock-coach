@@ -4,9 +4,12 @@ Enhanced / Corrupted deltas and what it builds into. The coach's tools and the g
 
     entries(cat)          [{name, key, slot, tier, cost, act, desc, stats, into, lines}] in page order
     entry(cat, name)      one of them, by item name (case-insensitive), or None
+    page(cat)             the whole page as text (out/items.md, and the review's `--items full`)
 
 Standard library only. Text cleaning: game/catalog.py clean_text; descriptions: Catalog.item_text.
 """
+import re
+
 from game.catalog import clean_text, camel
 
 SLOT = {"Weapon": "Weapon", "Armor": "Vitality", "Tech": "Spirit"}
@@ -119,6 +122,26 @@ def entries(cat):
                     "cost": str(v["Cost"]), "act": act, "desc": d, "stats": [x.strip() for x in stats],
                     "into": ", ".join(into.get(key, [])), "lines": lines})
     return out
+
+
+def page(cat):
+    """The whole item page (what ontology/build_corpus.py writes to out/items.md, for people): a header, then every
+    entry under its slot and tier heading."""
+    vdate = re.search(r"VersionDate=(.*)", cat.version_text).group(1).strip()
+    lines = [f"# Deadlock items — game build {cat.version} ({vdate})",
+             "Slots: Weapon (gun/melee), Vitality (health/resists/mobility; internal name Armor), Spirit (ability "
+             "power/cooldowns; internal name Tech).",
+             "Format: Name — Slot Tier · Cost · Activation. 'Enhanced:' lists CHANGES added on top of base stats when "
+             "the item is enhanced. 'Corrupted' = the Broker's offer: a high-tier owned item made stronger but with a "
+             "randomized per-match downside; its line also lists changes vs base.", ""]
+    cur = None
+    for e in entries(cat):
+        hdr = f"## {e['slot']} T{e['tier']} ({e['cost']} souls)"
+        if hdr != cur:
+            lines += ["", hdr]
+            cur = hdr
+        lines += e["lines"]
+    return "\n".join(lines) + "\n"
 
 
 def entry(cat, name):

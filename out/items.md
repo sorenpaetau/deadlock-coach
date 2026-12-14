@@ -282,7 +282,7 @@ Passive: Ammo +15%, Bullet Resist -5%, Max Stacks 6, Stun Duration 0.75s, Debuff
 Enhanced: Heavy Melee Distance +40%; Bullet Resist 12%; Melee Damage 15%; Bullet Resist -4%; Bonus Heavy Damage +15%
 Corrupted: Heavy Melee Distance +40%; Melee Damage 18%; Bullet Resist 13%; Bonus Heavy Damage +5%; Bullet Resist -2%; Ammo +10%; Stun Duration 0.5s
 ### Frenzy — Passive
-While you are below % health, you gain stat bonuses for a duration and existing debuffs on you are reduced.
+While you are below 50% health, you gain stat bonuses for a duration and existing debuffs on you are reduced.
 Innate: Bonus Health 160, Fire Rate 15%, Bullet Lifesteal 10%
 Passive: Move Speed 4m, Fire Rate 40%, Debuff Resist 40%, Duration 10s, Cooldown 16s
 Enhanced: Bonus Health 125; Fire Rate 20%; Move Speed 3m; Debuff Resist 15%
@@ -419,7 +419,7 @@ Innate: Out of Combat Regen 1.0
 Passive: Vex Barrier Combat Barrier 325.0 (+1.8×Spirit Power), Duration 10s, Cooldown 55s
 Enhanced: Vex Barrier Combat Barrier 375; Cooldown -15s
 ### Restorative Locket — InstantCast
-When an enemy uses an ability within m range from you, store one Restoration Stack. Consume all stacks to heal yourself and replenish up to stamina based on how many stacks you have.
+When an enemy uses an ability within 32m range from you, store one Restoration Stack. Consume all stacks to heal yourself and replenish up to 3 stamina based on how many stacks you have.
 Innate: Spirit Resist 8%
 Active: Heal Per Stack 16 (+0.45/boon), Max Stacks 25, Max Stamina Restore 3, Cooldown 20.0s
 Enhanced: Spirit Resist 10%; Heal Per Stack 30; Cooldown -8s; Max Stamina Restore 2; Min Stamina Restore 2
@@ -577,7 +577,7 @@ Enhanced: Health Regen Boost 10%; Outgoing Healing 10%; Spirit Resist 10%; Move 
 Corrupted: Out of Combat Regen 6; Fire Rate 25%; Outgoing Healing 20%; Spirit Resist 5%; Health Regen 4; Move Speed 1.25m
 ### Indomitable — Passive
 Upgrades from: Reactive Barrier
-The next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed. When this happens, you gain a barrier and all your ability cooldowns get reduced by %.
+The next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed. When this happens, you gain a barrier and all your ability cooldowns get reduced by 20%.
 Innate: Bullet Resist 10%, Spirit Resist 10%, Out of Combat Regen 2.0
 Stats: Vex Barrier Combat Barrier 325.0 (+2.0×Spirit Power), Duration 10s, Cooldown 55s
 Enhanced: Bullet Resist 14%; Spirit Resist 14%; Cooldown -35s; Vex Barrier Combat Barrier 450

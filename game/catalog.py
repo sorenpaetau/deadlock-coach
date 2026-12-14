@@ -229,13 +229,24 @@ class Catalog:
         "the next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed" lives only there)."""
         v = self.items_raw.get(key) or {}
         L = self.L
-        d = clean_text(v.get("Description"))
+
+        def own(text):
+            """The game's `{s:Name}` placeholders filled from the item's own value of that name (Frenzy's
+            LowHealthThreshold 50, Indomitable's CooldownReductionOnProc 20, Restorative Locket's Radius 32m and
+            MaxStaminaRestore 3); a name the item does not carry is left for clean_text to drop."""
+            def sub(m):
+                x = v.get(m.group(1))
+                x = x.get("Value") if isinstance(x, dict) else x
+                num = re.match(r"-?\d+(?:\.\d+)?", str(x)) if x is not None else None
+                return num.group(0) if num else m.group(0)
+            return clean_text(re.sub(r"\{s:(\w+)\}", sub, text or ""))
+        d = own(v.get("Description"))
         if not d:
-            d = " ".join(clean_text(L[k]) for k in sorted(L) if k.startswith(f"{key}_desc") or k == f"{key}_active_desc")
+            d = " ".join(own(L[k]) for k in sorted(L) if k.startswith(f"{key}_desc") or k == f"{key}_active_desc")
         if not d:
             card = self.icards.get(key) or {}
             keys = [(card[ik] or {}).get("DescKey") for ik in sorted(k for k in card if k.startswith("Info"))]
-            d = " ".join(clean_text(L.get(k.lstrip("#"), "")) for k in keys if k).strip()
+            d = " ".join(own(L.get(k.lstrip("#"), "")) for k in keys if k).strip()
         return d
 
     def signature_classes(self, hero):
