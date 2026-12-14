@@ -504,7 +504,7 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     if unread:
         cannot.append(f"{len(unread)} own item cell(s) not read on this frame")
     out.append("This read cannot show: " + '; '.join(cannot) + '.')
-    # tool arguments: what the tools accept and this block already knows (round 5)
+    # tool arguments: what the tools accept and this block already knows
     owned_all = inv + [t['item'] for c in s.get('categories') or [] for t in c['tiles']
                        if t.get('owned_mark') and t['item'] not in owned and t['item'] not in held_comps]
     S = BMM.B(st)['slots']
@@ -586,38 +586,6 @@ def author_notes(build, hero_id, owned=()):
 
 
 # ---------------------------------------------------------------- offline driver (saved frames)
-def clock_from_tab(shop_rd, tab_rd):
-    c = MS.clock_s((tab_rd.get('clock') or {}).get('value'))
-    if c is None:
-        return None, None
-    gap = MS.cap_abs(shop_rd) - MS.cap_abs(tab_rd)
-    if gap < -43200:
-        gap += 86400
-    return c + gap, gap
-
-
-def clock_from_history(hist, captured_s, last=10):
-    """Game time of a capture from the Tab readings before it: median of (capture - clock) over the last `last`
-    of them, so one misread clock (27:45 read as 23:45 happened) does not move it. Returns (clock_s, n)."""
-    offs = []
-    for f in glob.glob(os.path.join(hist or '', 'tab_*.json')):
-        try:
-            d = json.load(open(f, encoding='utf-8'))
-        except (OSError, ValueError):
-            continue
-        c = MS.clock_s((d.get('clock') or {}).get('value'))
-        if d.get('kind') != 'tab' or c is None or not d.get('captured'):
-            continue
-        cs = MS.cap_abs(d)
-        if cs <= captured_s:
-            offs.append((cs, cs - c))
-    if not offs:
-        return None, 0
-    offs = [o for _, o in sorted(offs)[-last:]]
-    offs.sort()
-    return captured_s - offs[len(offs) // 2], len(offs)
-
-
 def latest_tab(hist, captured_s, hero=None):
     """The last Tab reading captured at or before captured_s with a clock read (and, given the local hero, with
     that hero read on the board: a frame half covered by a banner can lose the names)."""

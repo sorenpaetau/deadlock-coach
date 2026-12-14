@@ -150,11 +150,6 @@ def cap_of(q):
     return q['captured_epoch'] if q.get('captured_epoch') is not None else cap_of(q)
 
 
-def cap_sec(c):
-    h, m, s = map(int, c.split(':'))
-    return h * 3600 + m * 60 + s
-
-
 def val(field):
     return field.get('value') if isinstance(field, dict) else None
 
@@ -417,7 +412,7 @@ def gap_of(d, D, mine, theirs):
     return ts, a, sa, b, sb
 
 
-# Soul-gap plausibility (round 6). Each on-screen souls figure is rounded (to 1k at 10k and up), so a header and
+# Soul-gap plausibility. Each on-screen souls figure is rounded (to 1k at 10k and up), so a header and
 # the sum of its six players agree within ROUND_EACH per figure. Between two reads a team total can rise by at
 # most TEAM_RATE souls a minute plus one lump (objective bounties arrive at once: a Walker pays 3,675 [file],
 # plus kill bounties), and can fall only by death losses (the record's per-player death loss was under 1.3k for

@@ -388,9 +388,6 @@ def read(img, item_names, item_slot, a=None):
     if state == 'dimmed':
         popups.append('shop dimmed by a dialog')
     out['popups'] = sorted(set(popups))
-    # backwards-compatible flat list (build_timeline.py)
-    out['items'] = [{'item': t['item'], 'x': t['cx'], 'y': t['cy'], 'owned_mark': t['owned_mark'],
-                     'owned_by': ' '.join(t['owned_by'])} for c in cats for t in c['tiles']]
     return out
 
 

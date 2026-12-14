@@ -11,7 +11,7 @@ version at match time). Effects and their answers come from ontology/structured/
 not obvious from the names come from the API's own notes ("Reading the data" in `/openapi.json`). Standard
 library only.
 """
-import argparse, bisect, glob, json, math, os, re, sys
+import argparse, glob, json, math, os, re, sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -129,10 +129,6 @@ def unspent(p, t, before_buy=False):
     held = sum(icost(i) for i in inventory(p, t, strict=before_buy))
     lo, hi = bracket(p, "net_worth", t)
     return max(0, round(stat_at(p, "net_worth", t) - held)), max(0, lo - held), max(0, hi - held)
-
-def first_owned(p, iid):
-    ts = [b["game_time_s"] for b in shop_buys(p) if b["item_id"] == iid]
-    return min(ts) if ts else None
 
 def gone(p, b):
     """How a bought item left the inventory: '' (kept), 'upgraded into X m:ss' or 'sold m:ss'. The record sets
@@ -794,13 +790,6 @@ def dm_series(stat_type, target=None, dealer=None):
                 arr = tp["damage"] or []
                 full = [0] * (n - len(arr)) + list(arr)
                 yield d["dealer_player_slot"], tp["target_player_slot"], SD["source_name"][k], full
-
-def at_sample(series, t):
-    """Cumulative value at the last sample <= t."""
-    v = 0
-    for st, x in zip(ST, series):
-        if st <= t: v = x
-    return v
 
 def window_of(t):
     wi = next((i for i, st in enumerate(ST) if st >= t), len(ST) - 1)

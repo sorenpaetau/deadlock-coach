@@ -78,7 +78,7 @@ class MatchFactsTests(unittest.TestCase):
         self.assertIn("| Mystic Expansion | spirit | T1 | 800 | Radiant Daggers (ability 3) |", self.t)
         self.assertIn('"imbue": ["Mystic Expansion:3"]', self.t)
         # before an upgrade its component is still held: net worth 21:24 = 16,233 + (18,601-16,233)... interpolated
-        # 17,254; held 12,000 (incl. Mystic Burst) -> 5,254 (round 1 printed 6,054, the component's 800 counted spent)
+        # 17,254; held 12,000 (incl. Mystic Burst) -> 5,254 (a first version printed 6,054, the component's 800 counted spent)
         self.assertIn("| 21:24 | Tankbuster | spirit | T3 | 3,200 |  | 5,254 |", self.t)
         # Extra Charge bought and upgraded into Rapid Recharge in the same second: paid for once
         self.assertIn("| 9:33 | Rapid Recharge | spirit | T3 | 3,200 |  | 3,367 |", self.t)
@@ -157,7 +157,7 @@ class MatchFacts2Tests(unittest.TestCase):
         # Rem's path has 2045 samples for a 2008 s match: +36 at the end
         self.assertRegex(self.t, r"\| Rem \| 2045 \| \+36 \| 5 of 5 \|")
         d5 = self.t.split("**Death 5 at 22:04**")[1].split("**Death 6")[0]
-        # killer_pos 5.5 m from death_pos; round 1 printed "enemies none" within 30 m
+        # killer_pos 5.5 m from death_pos; a first version printed "enemies none" within 30 m
         self.assertIn("Killer 6 m from the death point", d5)
         self.assertIn("| +0 s 22:04 | own half 81 m, lane 4 | 9% | Victor 64 m, Holliday 90 m | Drifter 2 m, Rem 7 m,", d5)
         d6 = self.t.split("**Death 6 at 25:57**")[1].split("**Death 7")[0]

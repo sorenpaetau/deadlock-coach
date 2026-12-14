@@ -442,16 +442,6 @@ def item_lines(D, key):
     return gen, gnv, hidden, rest
 
 
-def prop_value(p, sp, boons):
-    v = IM.num(p.get("Value")) or 0.0
-    for s in scales(p.get("Scale")):
-        if s.get("Type") == "spirit":
-            v += (num(s.get("Value")) or 0) * sp
-        elif s.get("Type") == "power_increase":
-            v += (num(s.get("Value")) or 0) * boons
-    return v
-
-
 def coverage(D, key):
     """Run the item's model in all phases on a reference state; return (unaccounted keys, model reads, nvs)."""
     gen, gnv, hidden, rest = item_lines(D, key)
@@ -1826,12 +1816,6 @@ def _query():
     return _QUERY[0]
 
 
-def ehp_vs_mix(R, mix):
-    """Effective health in a fight against a damage split {bullet, spirit, melee} (shares)."""
-    inv = sum(mix.get(t, 0.0) / R[f"ehp_{t}_fight"] for t in ("bullet", "spirit", "melee") if R[f"ehp_{t}_fight"])
-    return 1 / inv if inv > 0 else float("inf")
-
-
 def _hit_text(a):
     """'Static Charge 191' / 'Lightning Ball 145/s': an enemy ability's largest damage line."""
     if not a["rows"]:
@@ -2006,23 +1990,6 @@ def gain_brief(an, cols, A):
     st = an["step"].get(n, 0) if an["step"] else 0
     if abs(st) > 0.5:
         t += f" [{'+' if st > 0 else ''}{f(st, 0)} of it is the spending step, not the item]"
-    return t
-
-
-def gain_text(an, n, short, A):
-    """'+414 (+39%)' with its conditions: the investment-step part, the assumption it rests on and the gain at
-    that assumption's low end, an unsettled rule."""
-    d, v0 = an["gains"].get(n, 0), an["old"].get(n, 0)
-    if abs(d) < 1e-9:
-        return ""
-    t = f"{short} {'+' if d > 0 else ''}{f(d, 0)}" + (f" ({d / v0 * 100:+.0f}%)" if v0 else "")
-    st = an["step"].get(n, 0) if an["step"] else 0
-    if abs(st) > 0.5:
-        t += f" [of which {'+' if st > 0 else ''}{f(st, 0)} from the spending step, not the item]"
-    lo = an["low"].get(n) if an["low"] else None
-    if lo is not None and abs(lo - d) > max(1.0, 0.1 * abs(d)):
-        t += (f" [IF {', '.join(f'{u}={A[u]:g}' for u in an['low_at'][n])}; at the worse end, "
-              f"{', '.join(f'{u}={v:g}' for u, v in an['low_at'][n].items())}: {'+' if lo > 0 else ''}{f(lo, 0)}]")
     return t
 
 

@@ -140,7 +140,7 @@ class ToolLoopTests(unittest.TestCase):
         self.assertEqual(res["tool_rounds"], 2)
         self.assertEqual(res["requests"], 4)
         self.assertTrue(res["forced_final"])
-        # after round 2 the results carry the "no tool calls left" note
+        # after the second round the results carry the "no tool calls left" note
         self.assertEqual(fake.requests[2]["messages"][-1]["content"][-1]["text"], CL.LAST_ROUND_NOTE)
         # the third call was refused by the cap, not run
         self.assertTrue(res["calls"][-1].get("refused_by_cap"))
@@ -270,7 +270,7 @@ class ToolTests(unittest.TestCase):
         self.assertIn("[text", run("interaction", {"answer": "Unstoppable", "source": "Death Slam", "detail": True}))
 
     def test_pickups_and_imbued_spirit_breakdown(self):
-        """Round 3: pickups are an input; ability_numbers splits an imbued ability's Spirit Power into the stat
+        """Pickups are an input; ability_numbers splits an imbued ability's Spirit Power into the stat
         panel (what a match record's tech_power measures), the conditional average and the imbue."""
         def run(name, inp):
             r = CT.run_tool(name, inp)
@@ -313,7 +313,7 @@ class ToolTests(unittest.TestCase):
                "candidates": ["Suppressor", "Spirit Shielding", "Spirit Lifesteal", "Battle Vest", "Rusted Barrel"],
                "brief": True}
         out = run("calculator", inp)
-        self.assertLess(len(out), 1800)     # 1,600 until round 7 added the debuff line and fight damage
+        self.assertLess(len(out), 1800)     # budget includes the debuff line and fight damage
         self.assertIn("do not add rows", out)
         rows = {ln[2:].split(" 1,")[0].split(" 800")[0]: ln for ln in out.splitlines() if ln.startswith("- ")}
         self.assertIn("debuff_uptime=1", rows["Suppressor"])
@@ -618,7 +618,7 @@ def run(name, inp):
 
 
 class CalculatorRound7Tests(unittest.TestCase):
-    """Match 3 round 3 (Venator vs Seven, data/buy_tests/match3_round3/gaps.md, 2026-12-14): items valued for what
+    """Match 3 (Venator vs Seven, data/buy_tests/match3_round3/gaps.md, 2026-12-14): items valued for what
     they deny, silence vs channel, melee in the fight, upgrade families."""
 
     M5 = {"hero": "Venator", "level": 30,

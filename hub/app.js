@@ -89,7 +89,7 @@ async function viewTracker() {
 
 /* turn repo paths mentioned in status text into reader links (only .md that look like repo paths) */
 function linkPaths(text) {
-  return esc(text).replace(/\b((?:ontology|playbook|stats|eval|logs|live|calc|viz|coach|hub|data\/reviews|data\/screens\/readings)\/[\w\-./]+\.md)\b/g,
+  return esc(text).replace(/\b((?:ontology|playbook|stats|eval|logs|live|calc|coach|hub|audit|data\/reviews)\/[\w\-./]+\.md)\b/g,
     m => `<a href="${readerHref(m)}">${m}</a>`);
 }
 
@@ -558,7 +558,6 @@ async function viewGraphs(arg) {
   $app.innerHTML = `
     <div class="gbar">
       ${PRESETS.map(p => `<a class="preset ${p.hash === curHash ? "on" : ""}" href="#/graphs/${p.hash.split("/").map(encodeURIComponent).join("/")}">${esc(p.label)}</a>`).join("")}
-      <a class="preset" href="/viz/index.html" target="_blank" title="Built from the earlier prose table on 2026-12-12; these previews are the current view">Old explorer (prose table) ↗</a>
     </div>
     <div class="gbar picker">
       <label>Hero <select id="pkHero">${opt(GI.heroes, kind === "hero" ? parts[1] || "Celeste" : "Celeste")}</select></label><button id="goHero">Show</button>

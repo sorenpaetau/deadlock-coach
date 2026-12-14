@@ -7,7 +7,7 @@ Reddit tags give comment ids, e.g. `[reddit-counter-thread c:phgw4zz]`.
 ## 1. Read so far
 
 ### `itemize-video`
-- Title: "How to Itemize Correctly | Eternus Deadlock Guide" (title is from `ontology/playbook_seed.json`; the transcript file itself has none)
+- Title: "How to Itemize Correctly | Eternus Deadlock Guide" (title is from `ontology/playbook_seed.json`, deleted 2026-12-14 and in git history; the transcript file itself has none)
 - Video id: `fg7HpLxL80A` (https://www.youtube.com/watch?v=fg7HpLxL80A)
 - File: `sources/yt_fg7HpLxL80A_eternus_itemize.txt`
 - Date: not stated in the source file. Transcript retrieved 2026-12-12 (per the seed file).
@@ -36,7 +36,7 @@ Reddit tags give comment ids, e.g. `[reddit-counter-thread c:phgw4zz]`.
 These tags appear in the playbook files but match no file in `sources/`. They look like internal, non-source tags, listed here so the labels are defined:
 - `game-files@6913`: appears to be the parsed game files (deadlock-data, build 6913), per `AGENTS.md`. Not in `sources/`.
 - `eternus-25`: appears to be our own measurements from 25 Eternus ranked matches (300 players), per the note in `itemization.md`. Not in `sources/`; the data is in `data/` and `out/`.
-- `build-adherence`: appears to be `out/build_adherence.json` from `data_tools/analyze_builds.py`. Not in `sources/`.
+- `build-adherence`: our own measurement, `data_tools/analyze_builds.py` -> `out/build_adherence.json` (both deleted 2026-12-14, in git history); the result is summarised in `logs/2026-12-12_day_one_measurements.md`. Not in `sources/`.
 
 ## 1b. Read in v2 (2026-12-12)
 

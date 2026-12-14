@@ -1,8 +1,7 @@
 # Postmortem v1: what did the player know that the coach didn't? (2026-12-12)
 
 _Moved from `eval/` on 2026-12-14. The experiment files it names (`eval/cases/`, `eval/answers/`, `answers.json`,
-`labels.json`, `make_cases.py`, `score.py`, `postmortem_v1_facts.*`) were deleted then and are in git history. Build
-titles replaced by letters._
+`labels.json`, `make_cases.py`, `score.py`, `postmortem_v1_facts.*`) were deleted then and are in git history._
 
 Question: for each of the 12 eval cases, what information did the Eternus player have at the moment of the purchase
 that the coach (`eval/cases/case_NN.md`) did not, and where does it live? Facts per case come from
@@ -44,7 +43,7 @@ Two bookkeeping findings for the eval itself:
 ## Cases
 
 ### case_01 Bebop, Fortitude at 9:47 (won) — **unexplained**
-- Build A (title not kept) (updated 11-28, before the match): Fortitude **not in build**. Next two: Slowing
+- Build "Goober Solved Tankbop" (updated 11-28, before the match): Fortitude **not in build**. Next two: Slowing
   Bullets not in build, Sprint Boots yes (component of Enduring Speed, "Mid Game Core"). Coach picks: Titanic Magazine
   no, Battle Vest yes ("Early Game Core"), Healbane no. This player bought only 6 of 13 items from the build.
 - Bought Extra Health at 9:46 and upgraded at 9:47, i.e. Fortitude from scratch (3,200), not an upgrade of a held item.
@@ -69,7 +68,7 @@ Two bookkeeping findings for the eval itself:
   #3 in mid game (37% pick) vs Tankbuster #13 (15%). The order between two equal-cost upgrades is the open question.
 
 ### case_03 Drifter, Bullet Resist Shredder at 8:21 (won) — **clear** (label is noise)
-- Build B (title not kept) (updated 11-29): BRS listed in the left-to-right core with the annotation **"this or slowing
+- Build "adofan11" (updated 11-29): BRS listed in the left-to-right core with the annotation **"this or slowing
   hex"**. Next two: Spirit Snatch (core, next in list), Slowing Hex (listed, "buy if needed"). Coach: Titanic Magazine
   no, Enchanter's Emblem yes (3rd section), Spirit Snatch yes. 11 of 12 buys in build.
 - **BRS sold 2 s later (8:23)**; Slowing Hex bought at 9:14 instead. Same minute: Spirit Strike 8:20 → Spirit Snatch
@@ -96,7 +95,7 @@ Two bookkeeping findings for the eval itself:
   that needed it. Item-popularity has both in Holliday's late top 11. Why not defense while 27k behind: not visible.
 
 ### case_05 Haze, Recharging Rush at 20:15 (won) — **clear**
-- Build C (title not kept) (updated 11-25): Mid Game = Surge of Power, BRS, Burst Fire, **Recharging Rush**, Lucky Shot,
+- Build "Top 1 Haze EU" (updated 11-25): Mid Game = Surge of Power, BRS, Burst Fire, **Recharging Rush**, Lucky Shot,
   Silencer. The player bought exactly that sequence; next two (Lucky Shot, Silencer) are the next two in the list.
   16 of 16 buys in build. Coach: Slowing Hex yes ("BRS Alternative"), Silence Wave no, Spirit Resilience yes.
 - Shopping spree: BRS 20:11, Burst Fire 20:12, Recharging Rush 20:15. At the 20:00 snapshot, NW 19,429 minus spent
@@ -107,7 +106,7 @@ Two bookkeeping findings for the eval itself:
 - Explanation: the player was walking the build's mid-game list with a full wallet. Build order + unspent souls.
 
 ### case_06 Abrams, Stalker at 9:05 (lost) — **clear**
-- Build D (title not kept) (updated 11-24): Early Game = R. Shot, Close Quarters, Melee Lifesteal, Battle Vest, Melee Charge,
+- Build "lystic" (updated 11-24): Early Game = R. Shot, Close Quarters, Melee Lifesteal, Battle Vest, Melee Charge,
   **Stalker** (annotation: "skip stalker if u can rush hunter's aura instead"), Hunter's Aura, Warp Stone. Next two:
   BRS (Core), Battle Vest (Early). Coach: Battle Vest yes, Point Blank no, Healbane no. 10 of 11 buys in build.
 - **Died at 9:03 (Lash, ttk 9.9 s) and bought 2 s later**, while dead.
@@ -119,7 +118,7 @@ Two bookkeeping findings for the eval itself:
   the weapon 4.8K spike.
 
 ### case_07 Silver, Greater Expansion at 19:19 (won) — **clear**
-- Build E (title not kept) (updated 12-06): Mid Game = Warp Stone, Mystic Expansion, **Greater Expansion**, Berserker,
+- Build "hoot silver" (updated 12-06): Mid Game = Warp Stone, Mystic Expansion, **Greater Expansion**, Berserker,
   Tankbuster, Weighted Shots. Player: Warp Stone 17:00 → GE 19:19 → Mystic Burst/Tankbuster 20:53-55 → Weighted
   Shots 23:13. Next two in build (Mystic Burst as Tankbuster's component). 16 of 16 buys in build.
   Coach: Point Blank no, Weighted Shots yes, Unstoppable yes ("Lategame green optionals").
@@ -133,7 +132,7 @@ Two bookkeeping findings for the eval itself:
   GE, so popularity alone would have missed it.
 
 ### case_08 Billy, Rapid Recharge at 22:44 (won) — **clear**
-- Build F (title not kept) (updated 11-15): Rapid Recharge in Mid Game (Healbane, **Rapid Recharge**,
+- Build "ttvcrayon_fps punchy compy donkey" (updated 11-15): Rapid Recharge in Mid Game (Healbane, **Rapid Recharge**,
   Spirit Resilience, ...). No later purchases. Coach: Point Blank no, Rapid Recharge yes (pick 2), Cultist Sacrifice yes.
 - **Bought Extra Charge at 21:38 and upgraded it 66 s later.** Est. unspent ~2.4k = the 2,400 upgrade price.
 - Game state: enemy Titan fell at 22:24, Core at 24:24 (match end). Team +51.1k NW; all 3 enemy Walkers down.
@@ -143,7 +142,7 @@ Two bookkeeping findings for the eval itself:
   the final push. The coach saw Extra Charge in inventory but not that it was a fresh, deliberate stepping stone.
 
 ### case_09 Mo & Krill, Cold Front at 16:22 (lost) — **clear**
-- Build G (title not kept) (v202, updated 11-29): Early Stuff = Mystic Burst, Monster Rounds, Quicksilver Reload, Sprint
+- Build "Prenut Build 1" (v202, updated 11-29): Early Stuff = Mystic Burst, Monster Rounds, Quicksilver Reload, Sprint
   Boots, Torment Pulse, Enduring Speed, Healbane, Enchanter's Emblem, **Cold Front**, Warp Stone. The player bought
   this list item for item (plus Slowing Hex from "Situational"). Next two: Warp Stone (next in list), Phantom Strike
   ("Vit Items"). 14 of 14 in build. Coach: Spirit Resilience, Tankbuster, Spirit Sap: all in optional sections.
@@ -155,7 +154,7 @@ Two bookkeeping findings for the eval itself:
 - Explanation: next line of a scripted build, at the price the wallet allowed.
 
 ### case_10 Venator, Dispel Magic at 22:26 (lost) — **plausible**
-- Build H (title not kept) (updated 11-03): Dispel Magic in "OPTIONAL ITEMS" (one of 28). Next: Debuff Reducer (optional;
+- Build "cosmetical" (updated 11-03): Dispel Magic in "OPTIONAL ITEMS" (one of 28). Next: Debuff Reducer (optional;
   component of Spellbreaker/Unstoppable in the T4 list). Coach: Point Blank no, Crippling Headshot yes, Juggernaut yes.
   15 of 15 buys in build. The build says *what kind*, not *which*.
 - Last 5 min: 0 deaths (last at 15:12 to Warden; next at 23:15), 1 kill (Silver 20:56). +6.8k damage taken 15:00→20:00.

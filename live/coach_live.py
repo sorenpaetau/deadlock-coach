@@ -188,15 +188,14 @@ def rules_block(items="full"):
     return "\n\n".join(parts)
 
 
-# Buy requests (round 2): the four mechanics pages (~45k chars) and the whole item list (~62k) were mostly unread by
+# Buy requests: the four mechanics pages (~45k chars) and the whole item list (~62k) were mostly unread by
 # the test coaches. A buy request gets these sections verbatim instead, the one-line item index, and full entries
 # only for the items that bear on this moment; the tools give the rest.
 RULES_SECTIONS = [
     ("ontology/mechanics/economy_and_slots.md", ("Tiers and costs", "Investment bonuses")),
 ]
-# round 6: the slot history (the buy block's Slots line states the rule), Damage types and the all-items name index
-# went unused in the match-3 tests; `lookup` finds any item by name.
-# round 4: the match-3 test coach used none of the healing / removal sections, the stacking rules or the item
+# Left out: the slot history (the buy block's Slots line states the rule), Damage types and the all-items name
+# index went unused in the match-3 tests; `lookup` finds any item by name. The match-3 test coach used none of the healing / removal sections, the stacking rules or the item
 # descriptions in the index; those are one tool call away (`interaction`, `lookup`).
 
 
@@ -219,27 +218,6 @@ def rules_summary():
                  f"`lookup` gives any other item by name (stats, what it does, Enhanced / Corrupted lines) ===")
     parts.append("</rules_and_numbers>")
     return "\n\n".join(parts)
-
-
-def grouped_item_index():
-    """Names grouped by slot and tier: 'Weapon T1 (800): A, B, ...'."""
-    groups = {}
-    for e in CT._items_md_entries():
-        groups.setdefault((e["slot"], e["tier"], e["cost"]), []).append(e["name"])
-    return "\n".join(f"{sl} T{t} ({c}): " + ", ".join(sorted(v)) for (sl, t, c), v in
-                     sorted(groups.items(), key=lambda kv: (kv[0][0], int(kv[0][1] or 0), int(kv[0][2] or 0))))
-
-
-def short_item_index(desc_chars=80):
-    lines = []
-    for e in CT._items_md_entries():
-        bits = [e["name"], f"{e['slot']} T{e['tier']} {e['cost']}" + (f" {e['act']}" if e["act"] and e["act"] != "passive" else "")]
-        if e["desc"]:
-            bits.append(clip(e["desc"], desc_chars))
-        if e["into"]:
-            bits.append("into " + e["into"])
-        lines.append(" | ".join(bits))
-    return "\n".join(lines)
 
 
 BUY_OPINION = False      # --buy-opinion: put the opinion block in buy requests (for with-and-without comparisons)
@@ -271,7 +249,7 @@ def relevant_items(build, inv, R, D):
     names = []
     for c in (build or {}).get("categories") or []:
         names += [t["item"] for t in c["tiles"] if t["item"] not in owned]
-    # round 4: your own items and enemy-held items dropped (the test coach used 4-6 entries per moment, all build
+    # your own items and enemy-held items are left out (the test coach used 4-6 entries per moment, all build
     # candidates; enemy items' effects are in <enemy_items_in_play>, any entry is one `lookup` away)
     for e in CT._items_md_entries():
         if any(x in owned for x in I.comps(e["name"])):
@@ -574,7 +552,7 @@ def hero_sheets(R, answers_on=True, full_enemies=None):
                 if answers_on:
                     full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
                 else:
-                    # buy requests (round 6): section 3 (damage profile, an [inferred] no-item rotation table) also
+                    # buy requests: section 3 (damage profile, an [inferred] no-item rotation table) also
                     # goes; the calculator gives the same numbers for the actual build
                     full.append(f"=== {h} (you), sheet without section 3 (damage profile; the calculator has it for "
                                 f"your build) and section 4 (effects you apply and the enemy shop answers to them): "
@@ -839,8 +817,8 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
         finally:
             SR.CLOCK_AT = None
         # the Tab read's own slots and souls-in-hand lines are older than the shop's HUD: leave them to buy_moment
-        # and its own-item list is older than the shop HUD read in <buy_moment>: dropped (round 4: the coach was
-        # reading two lists of its own items)
+        # and its own-item list is older than the shop HUD read in <buy_moment>: dropped (otherwise the coach
+        # reads two lists of its own items)
         state = "\n".join(ln for ln in state.splitlines() if not re.match(r"\s+(Slots|Souls in hand|Items \()", ln))
         state = trim_state_for_buy(state)
         tab_t, _ = BMM.game_time(st, tab[2])
@@ -876,7 +854,7 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
 
 
 def own_items_since(state, tab_rd, hero, inv, I):
-    """Round 7: the state read's 'You' section is built from the older Tab read. Items held then and gone at this
+    """The state read's 'You' section is built from the older Tab read. Items held then and gone at this
     shop read without an upgrade holding them (sold) are taken out of its conditional-effects list, and the
     section says so."""
     me = next((p for p in tab_rd.get("players") or [] if ((p.get("hero") or {}).get("value") or "").lower()
@@ -900,7 +878,7 @@ def own_items_since(state, tab_rd, hero, inv, I):
 
 
 def trim_state_for_buy(state):
-    """Round 6: inside a buy request the state read drops what the buy block already has: the souls ranking (the
+    """Inside a buy request the state read drops what the buy block already has: the souls ranking (the
     block lists each enemy's souls with the FED / POOR marks) and the per-enemy item lists under 'Enemy builds'
     (the block lists every enemy's items with read times); spend shares and steps stay."""
     out, skip = [], False
@@ -921,11 +899,6 @@ def trim_state_for_buy(state):
 def MS_cap(rec):
     import match_state as MS
     return MS.cap_abs(rec) if rec and rec.get("captured") else None
-
-
-def MS_secs(hms):
-    import match_state as MS
-    return MS.secs(hms) if hms else None
 
 
 def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=True):

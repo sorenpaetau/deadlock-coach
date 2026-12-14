@@ -157,13 +157,6 @@ def column_truth(readings, R):
     return GT
 
 
-def kda_value(p, memory):
-    v = (p.get('kda') or {}).get('value')
-    if v is None and memory:
-        return None, False      # K/D/A changes during a match: memory never fills it
-    return v, False
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('record')

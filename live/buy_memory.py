@@ -1,4 +1,4 @@
-"""Match memory for buy moments (2026-12-13, round 2): what a shop frame cannot show, carried from Tab frames.
+"""Match memory for buy moments: what a shop frame cannot show, carried from Tab frames.
 
 The shop covers the scoreboard, so a buy moment needs what earlier Tab frames read. This module keeps, in the same
 match-state dict as live/match_state.py (key 'buy'), only values that are labelled with the game time they were

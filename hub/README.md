@@ -39,7 +39,7 @@ is visible to the local network (Windows may ask to allow Python through the fir
 
 **Graph previews** (`#/graphs/...`)
 - Drawn from `ontology/structured/` through `query.graph_for` (the module is imported once and reloaded with
-  `query.load()` when entities/relations/rules.json change). `viz/build_data.py` is no longer used by the hub.
+  `query.load()` when entities/relations/rules.json change).
 - Hero: hero → abilities → effects and rules → items that answer (the hero graph plus the item answers that
   `graph_for("matchup", H, H)` gives). Item: built from / upgrades into → item → effects, rules, wiki-named
   abilities. Matchup: two bands, each side's kit and what the other side answers with (its own abilities that
@@ -53,7 +53,7 @@ is visible to the local network (Windows may ask to allow Python through the fir
 - Under each graph: graph_for's node and relation counts, the drawn counts, and any relation that could not be
   drawn (none, for every hero, every item with relations, and a sample of matchups, on 2026-12-12).
 - API: `/api/graph/index` (picker lists, counts), `/api/graph?kind=hero&name=X`, `?kind=item&name=X`,
-  `?kind=matchup&a=X&b=Y`. The old explorer `/viz/index.html` (prose table, 2026-12-12) is linked but outdated.
+  `?kind=matchup&a=X&b=Y`.
 
 **Live** (`#/live`)
 - The latest message from `live/coach_live.py` (see `live/README.md`), polled from `/api/live` every 2 seconds:

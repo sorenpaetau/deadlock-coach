@@ -158,8 +158,7 @@ The path is optional for the repo's usual layout. [build.py](build.py) writes th
 The game facts come solely from the local [deadlock-data](https://github.com/deadlock-wiki/deadlock-data) dump.
 [ability_effects.py](ability_effects.py) and [item_effects.py](item_effects.py) map reviewed game entries to effects and fetch values from the dump.
 Rebuilding updates field values. Review changed text and new abilities or items by hand.
-The keyword scan only flags possible gaps. [audit.py](audit.py) uses the existing Markdown as a comparison.
-The legacy graph, claim checker and coach context remain independent.
+The keyword scan only flags possible gaps. [audit.py](audit.py) writes REPORT.md (counts, checks, the gaps, the QUESTIONS.md answers).
 
 To extend the index, add a real question and expected evidence to [questions.py](questions.py).
 Include a plausible wrong answer to reject. Check the exact card, modifier and tooltip for the player and tier.

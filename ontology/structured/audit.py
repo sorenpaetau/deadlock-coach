@@ -1,121 +1,8 @@
-"""Compare the generated interactions with local prose. Nothing here creates facts."""
+"""Write REPORT.md for the structured build: counts, checks, tooltip gaps, the QUESTIONS.md answers. Nothing here
+creates facts."""
 
 from collections import Counter, defaultdict
 import re
-
-
-# The prose groups several distinct effects in a single table.
-FAMILIES = {
-    "Stun": "stun",
-    "Silence": "silence",
-    "Movement silence": "movement_silence",
-    "Disarm": "disarm",
-    "Immobilize / root": "root",
-    "Sleep": "sleep",
-    "Fear": "fear",
-    "Hex / transform, petrify, freeze, time stop": "hex petrify freeze time_stop banish",
-    "Curse": "curse",
-    "Displacement": "knockup knockback pull lift swap drag",
-    "Movement slow": "slow",
-    "Fire-rate slow": "fire_rate_slow",
-    "Damage over time / bleed": "damage_over_time periodic_damage bleed burn",
-    "Resist shred": "bullet_resist_shred spirit_resist_shred",
-    "Damage-taken amp on target": "damage_amp spirit_damage_amp bullet_damage_amp",
-    "Outgoing damage reduction on target": "damage_reduction spirit_damage_reduction weapon_damage_reduction",
-    "Buff removal on enemies": "buff",
-}
-
-
-def source_rows(path):
-    """Return one check per source in each table row, preserving the original line number."""
-    aliases = {"Uppercut": "Exploding Uppercut", "Swap": "Paradoxical Swap"}
-    heading = ""
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if line.startswith("## "):
-            heading = line[3:].split(" (")[0]
-        if not line.startswith("| ") or not ("| hero ability" in line or "| item (" in line):
-            continue
-        label, _, owner, detail, *_ = (x.strip() for x in line.strip("|").split("|"))
-        names = label.removesuffix(" / toxic mess").split(" / ")
-        owners = owner.split(" / ")
-        for i, name in enumerate(names):
-            tier = re.search(r" T([123])\b", name)
-            base = re.split(r" T[123]\b| \(", name)[0]
-            key = (owners[i] if len(owners) > 1 else owner, aliases.get(base, base))
-            effects = FAMILIES.get(heading, "").split()
-            if heading == "Resist shred":
-                known = [e for e in effects if e.split("_")[0] in detail.split(",")[0]]
-                effects = known or effects
-            action, target = ("applies",), "enemy"
-            if heading == "Buff removal on enemies":
-                action = ("removes", "reduces")
-            elif "DisabledStateMask" in line:
-                action, target = ("blocks",), "self"
-            elif "pull an ally" in line:
-                target = "ally"
-            yield number, heading, key, action, target, effects, int(tier[1]) if tier else None
-
-
-def compare(path, names, links):
-    """Match on source, effect family, direction, target and any tier named in the row."""
-    index = defaultdict(list)
-    for i, r in enumerate(links):
-        index[names[r["s"]]].append(i)
-
-    checked, missed, matched = set(), [], set()
-    checks = 0
-    for n, heading, key, actions, target, effects, tier in source_rows(path):
-        checks += 1
-        checked.add(n)
-        found = False
-        for i in index[key]:
-            r = links[i]
-            q = r.get("q", {})
-            if (r["p"] in actions and effect(r) in effects and q.get("target") == target
-                    and (tier is None or q.get("at_tier") == tier)):
-                found = True
-                matched.add(i)
-        if not found:
-            who = " / ".join(filter(None, key))
-            level = f" T{tier}" if tier else ""
-            missed.append(f"- [L{n}](../mechanics/effects.md#L{n}) {who}{level} — {heading}")
-
-    extra = defaultdict(list)
-    for i, r in enumerate(links):
-        if i in matched:
-            continue
-        q = r.get("q", {})
-        label = " / ".join(filter(None, names[r["s"]]))
-        if q.get("at_tier"):
-            label += f" T{q['at_tier']}"
-        if q.get("part"):
-            label += " " + q["part"]
-        extra[r["p"], effect(r), q.get("target", "?")].append(label)
-
-    yield "## Comparison with [effects.md](../mechanics/effects.md)"
-    yield ""
-    yield (f"Matched {checks - len(missed)} of {checks} sources in {len(checked)} rows after splitting grouped names. "
-           "A match needs the same owner, source, effect family, action, target and any explicit tier in "
-           "the source name. Pulls and lifts both count under displacement. Values, timing and other "
-           "conditions still need review. The prose can also be wrong.")
-    yield ""
-    yield (f"Compared {len(links)} effect relations and class rules. {len(matched)} have a row. "
-           "Ownership, scaling and upgrades fall outside these tables. The summary counts are skipped, "
-           "so healing reduction has no source table here.")
-    yield ""
-    yield f"### Unmatched prose sources ({len(missed)})"
-    yield ""
-    yield from missed or ["None."]
-    yield ""
-    yield f"### Relations and rules without a row ({len(links) - len(matched)})"
-    yield ""
-    yield "Grouped by action, effect or class, and target. Many benefits and defenses have no table."
-    yield ""
-    for (verb, obj, target), labels in sorted(extra.items()):
-        grouped = [f"{k} ×{n}" if n > 1 else k for k, n in sorted(Counter(labels).items())]
-        yield f"- **{verb} {obj} ({target})** — " + ", ".join(grouped)
-    if not extra:
-        yield "None."
 
 
 # Tooltip words reviewed by hand (2026-12-12) and judged not to be a missing effect relation.
@@ -289,17 +176,12 @@ def report(root, version, entities, relations, rules, mentions, checks):
         "From `REVIEWED` in audit.py. Remove an entry if a patch changes the tooltip.", "",
         *(reviewed or ["None."]),
     ])
-    for filename, section, args in [
-        ("mechanics/effects.md", compare, (names, links + rules)),
-        ("QUESTIONS.md", questions, (entities, relations, rules)),
-    ]:
-        if (root / filename).exists():
-            if section is compare and "GENERATED by" in (root / filename).read_text(encoding="utf-8")[:300]:
-                # effects.md is now generated from these files (data_tools/build_effects_page.py): comparing
-                # them with it would be circular.
-                rows.extend(["", "## Comparison with [effects.md](../mechanics/effects.md)", "",
-                             "Skipped: effects.md is generated from these files by "
-                             "`data_tools/build_effects_page.py`, so the comparison would be circular."])
-                continue
-            rows.extend(["", *section(root / filename, *args)])
+    if (root / "mechanics/effects.md").exists():
+        # effects.md is generated from these files (data_tools/build_effects_page.py): comparing them with it
+        # would be circular.
+        rows.extend(["", "## Comparison with [effects.md](../mechanics/effects.md)", "",
+                     "Skipped: effects.md is generated from these files by "
+                     "`data_tools/build_effects_page.py`, so the comparison would be circular."])
+    if (root / "QUESTIONS.md").exists():
+        rows.extend(["", *questions(root / "QUESTIONS.md", entities, relations, rules)])
     return "\n".join(rows) + "\n"

@@ -67,3 +67,61 @@ path, so that one line differs by design).
   The absolute user path is also gone from `calc/README.md`, `hub/README.md`, `live/README.md` (now `python`).
   Logs left as they are.
 - Baseline after this group (`after1`): identical to `base` (`bash data/goldens/compare.sh base after1`).
+
+### Owner change mid-step (2026-12-14, relayed by the lead agent)
+Build titles, creators' handles and Reddit usernames are public by their authors' choice and are not a privacy
+concern; no scrubbing. So: the 8 build titles in `logs/2026-12-12_postmortem_v1_result.md` are restored (the file is
+again the original `eval/postmortem_v1.md` plus the "moved" header). The deletions in the safety commit stand, but
+on the ground that the files are dead (nothing reads them), not for privacy. Still out of the repo: raw
+transcripts, game art, names or account ids of ordinary players from match records. Match ids are fine.
+
+## 2. Dead code (commit "deletions")
+
+Evidence command, per name: `git grep -l "<name>" -- ':!logs' ':!audit'` (imports, command lines in docs, tests,
+hub routes and pages). Results:
+
+| Deleted | Only references outside logs/audit |
+|---|---|
+| `ontology/build_graph.py`, `check_claims.py`, `check_playbook.py`, `wiki_seed.json`, `playbook_seed.json` | each other, AGENTS.md layout/setup, `coach/rationale_prompt.md`, a title note in `playbook/sources.md:10` (now says deleted) |
+| `coach/render_state.py`, `scenario.json`, `rationale_prompt.md` | each other, AGENTS.md |
+| `viz/` (4 files) | `hub/app.js:561` link (removed), `hub/README.md` (two lines, removed), `ontology/COMPARISON.md` (historical report, left) |
+| `live/build_timeline.py`, `live/glyph_labels/` (5 JSON) | each other, AGENTS.md, `live/NOTES.md` (lab notebook, left), `data_tools/REDTEAM.md` (historical, left), the comment on `live/read_shop.py:391` |
+| `prompts/` (2 Codex briefs) | none in code; GitHub issue 2 links `blob/main/prompts/codex_break_ontology.md` and issue 1 refers to the other brief: those links now 404; the files stay readable at commit 5c91d14 |
+| `data_tools/fetch_matches.py`, `fetch_builds.py`, `build_examples.py`, `analyze_builds.py` | AGENTS.md; `match_facts.py` names `build_examples.py` in a docstring and in one output sentence ("same rules as build_examples.py", only under `--screens`); the docstring is left too (no behaviour change), noted as stale. `build_stats.py` and the tests do not use them (they mention `data/sample_matches.json`, a data file, in a sentence) |
+| `out/graph.json`, `rationales.json`, `sample_examples.jsonl` (4.3 MB), `sizes.txt`, `state_bundle.txt`, `patches_recent.md` | dead scripts above, AGENTS.md, `build_corpus.py` (writes `sizes.txt` and `patches_recent.md`; left writing them, now gitignored instead of changing the generator) |
+
+Kept although an audit named it:
+- `data_tools/fetch_pages.py`, `fetch_transcripts.py`, `save_firecrawl_reddit.py`, `save_firecrawl_yt.py`:
+  `playbook/sources_fetched.md` cites them as how the sources were gathered (a document's method stays readable).
+- `data_tools/fetch_match_record.py` (approach audit: duplicate of the fetch in `review.py`): merging is a code
+  change, not hygiene.
+- `ontology/build_corpus.py`, `out/items.md`, `out/heroes/`: read by `coach/tools.py`, `coach_live.py`,
+  `review.py`, `fetch_icons.py`, the calculator self-check.
+- `eval/theorycraft/`: cited by AGENTS.md.
+
+Day-one results kept readable: the AGENTS.md section "What exists and what we measured" moved verbatim to
+`logs/2026-12-12_day_one_measurements.md` (the playbook cites its build-adherence result); `playbook/sources.md:39`
+points there.
+
+Unreachable code removed:
+- `live/read_shop.py`: the `out['items']` flat list "for build_timeline.py". No reader of `shop.items` anywhere
+  (grep of live/, coach/, hub/). Check: two shop frames read before and after with `read_frame.py`; the JSON is equal
+  apart from the missing key.
+- `ontology/structured/audit.py`: `FAMILIES`, `source_rows`, `compare` (about 115 lines) and the loop that could
+  only reach them when `effects.md` is hand-written (it is generated). The "Skipped" note is still written, so
+  REPORT.md is byte-identical (rebuilt into scratch and cmp'd). README line about audit.py corrected.
+- The 12 functions the code-health audit lists. `git grep -nw <name>` outside logs/audit: each appears only at its
+  `def` (no `getattr` / `globals()` lookups in those files): `deadlock_calc.py` prop_value, ehp_vs_mix, gain_text;
+  `match_facts.py` first_owned, at_sample; `buy_moment.py` clock_from_tab, clock_from_history; `coach_live.py`
+  grouped_item_index, short_item_index, MS_secs; `score_reader.py` kda_value; `state_read.py` cap_sec. Removed with
+  an AST span script (def to end line plus trailing blanks); 114 lines. Import scan after: no import left unused by
+  the removal (`bisect` in `match_facts.py` was already unused at HEAD; removed too).
+
+History comments: every comment or docstring that narrates a test round ("round 2", "Round 7: ...") in Python now
+says what the code does (17 places: `coach_live.py` 7, `buy_moment.py`, `state_read.py`, `buy_memory.py` module
+docstring, `test_coach_tools.py` 4, `test_match_facts.py` 2). Comments carrying a date with a measured reason
+("2026-12-14: Colossus's bullet EHP printed ...") and source dates ("[wiki] read 2026-12-12") were left: they are
+the reason, and the audit's ~250 count includes those and "was / no longer" lines that are not all narration. Not
+done: renaming `CalculatorRound6Tests` / `CalculatorRound7Tests` (a code change, not a comment).
+
+Baseline after this group (`after2`): identical to `base`.
