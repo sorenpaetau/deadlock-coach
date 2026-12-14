@@ -9,6 +9,10 @@ Outputs:
 """
 import json, os, re, sys, glob
 
+if __name__ == "__main__" and not __package__:   # run by path: the repo root on the path, for the packages
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from game import catalog, item_text  # noqa: E402
+
 DATA, OUT = sys.argv[1], sys.argv[2]
 os.makedirs(os.path.join(OUT, "heroes"), exist_ok=True)
 
@@ -122,31 +126,15 @@ lines = [f"# Deadlock items — game build {vnum} ({vdate})",
          "Slots: Weapon (gun/melee), Vitality (health/resists/mobility; internal name Armor), Spirit (ability power/cooldowns; internal name Tech).",
          "Format: Name — Slot Tier · Cost · Activation. 'Enhanced:' lists CHANGES added on top of base stats when the item is enhanced. "
          "'Corrupted' = the Broker's offer: a high-tier owned item made stronger but with a randomized per-match downside; its line also lists changes vs base.", ""]
-order = sorted(shop.values(), key=lambda v: (["Weapon", "Armor", "Tech"].index(v["Slot"]), v["Tier"], v["Name"]))
+# The item entries come from game/item_text.py (the same text the coach's tools read from the catalogue): this page
+# is a view for people, nothing parses it back.
 cur = None
-for v in order:
-    hdr = f"## {SLOT[v['Slot']]} T{v['Tier']} ({v['Cost']} souls)"
+for e in item_text.entries(catalog.get(DATA)):
+    hdr = f"## {e['slot']} T{e['tier']} ({e['cost']} souls)"
     if hdr != cur:
         lines += ["", hdr]
         cur = hdr
-    key = next(k for k, x in shop.items() if x is v)
-    card = ICARDS.get(key, {})
-    tag = " · Imbue (applies to one chosen ability)" if v.get("IsImbue") else ""
-    lines.append(f"### {v['Name']} — {v.get('Activation')}{tag}")
-    if v.get("Components"):
-        lines.append("Upgrades from: " + ", ".join(name_of.get(c, c) for c in v["Components"]))
-    if upgrades_into.get(key):
-        lines.append("Upgrades into: " + ", ".join(upgrades_into[key]))
-    d = clean(v.get("Description"))
-    if not d:  # fall back to any localized description keys for this item
-        d = " ".join(clean(L[k]) for k in sorted(L) if k.startswith(f"{key}_desc") or k == f"{key}_active_desc")
-    if d:
-        lines.append(d)
-    lines += card_stats(card)
-    if v.get("PropertyUpgrades"):
-        lines.append("Enhanced: " + deltas(v["PropertyUpgrades"]))
-    if v.get("CorruptedUpgrades"):
-        lines.append("Corrupted: " + deltas(v["CorruptedUpgrades"]))
+    lines += e["lines"]
 items_md = "\n".join(lines) + "\n"
 open(os.path.join(OUT, "items.md"), "w").write(items_md)
 

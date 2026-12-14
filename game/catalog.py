@@ -223,12 +223,43 @@ class Catalog:
     def item_name(self, iid):
         return self.items_by_id.get(iid, {}).get("name", f"id{iid}")
 
+    def item_text(self, key):
+        """An item's description as the shop shows it [file]: its Description; else the localisation keys
+        `<key>_desc*` / `<key>_active_desc`; else the text its card's Info sections point at (DescKey: Indomitable's
+        "the next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed" lives only there)."""
+        v = self.items_raw.get(key) or {}
+        L = self.L
+        d = clean_text(v.get("Description"))
+        if not d:
+            d = " ".join(clean_text(L[k]) for k in sorted(L) if k.startswith(f"{key}_desc") or k == f"{key}_active_desc")
+        if not d:
+            card = self.icards.get(key) or {}
+            keys = [(card[ik] or {}).get("DescKey") for ik in sorted(k for k in card if k.startswith("Info"))]
+            d = " ".join(clean_text(L.get(k.lstrip("#"), "")) for k in keys if k).strip()
+        return d
+
     def signature_classes(self, hero):
         """A hero's api record (by name, any case) and the class names of its abilities 1-4, or (None, [])."""
         h = next((x for x in self.api_heroes if x["name"].lower() == hero.lower()), None)
         if not h:
             return None, []
         return h, [(h.get("items") or {}).get(f"signature{k}") for k in range(1, 5)]
+
+
+def camel(s):
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", s)
+
+
+def clean_text(text):
+    """Localisation text as people read it: inline attributes as words, key bindings as [key], no markup."""
+    if not text:
+        return ""
+    t = re.sub(r"\{g:citadel_inline_attribute:'([^']+)'\}", lambda m: camel(m.group(1)), text)
+    t = re.sub(r"\{g:citadel_binding:'([^']+)'\}", lambda m: f"[{m.group(1).lower()}]", t)
+    t = re.sub(r"\{[^}]*\}", "", t)
+    t = re.sub(r"<br\s*/?>", " ", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    return re.sub(r"\s+", " ", t).strip()
 
 
 _CATALOGS = {}

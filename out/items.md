@@ -225,6 +225,7 @@ Enhanced: Weapon Damage 40%; Weapon Fall-off Range 10%; Bullet Velocity 45%; Wea
 Corrupted: Weapon Damage 20%; Bullet Velocity 60%; Sprint Speed 3m; Weapon Fall-off Range 10%; Weapon Zoom 5%; Weapon Damage 40%
 ### Spirit Rend — Passive
 Upgrades from: Spirit Shredder
+Your bullets apply a debuff that reduces the Spirit Resist of the target and grants you and your allies Spirit Lifesteal against them. Landing headshots against the target reduces their Spirit Resist further.
 Innate: Bonus Health 75
 Stats: Spirit Resist -8%, Spirit Lifesteal 10%
 Passive: Spirit Resist -7%, Debuff Duration 8s, Max Stacks 4, Cooldown 2s
@@ -267,6 +268,7 @@ Enhanced: Proc Chance 5%; Fire Rate 15%; Shock Damage 25; Cooldown -32s; Damage 
 Corrupted: Fire Rate 15%; Jump Radius 5m; Shock Damage 37; Damage on Jump 37; Max Jumps 2; Max Frequency -0.03s; Cooldown -15s; Slow Duration 1s; Damage 100
 ### Crippling Headshot — Passive
 Upgrades from: Weakening Headshot
+Landing a Headshot will reduce their Bullet, Spirit Resist, and Incoming Healing.
 Innate: Bonus Health 125
 Passive: Bullet Resist -16%, Spirit Resist -16%, Incoming Healing -40%, Debuff Duration 12s
 Enhanced: Spirit Resist -12%; Bullet Resist -12%; Incoming Healing -25%; Bonus Health 150
@@ -280,6 +282,7 @@ Passive: Ammo +15%, Bullet Resist -5%, Max Stacks 6, Stun Duration 0.75s, Debuff
 Enhanced: Heavy Melee Distance +40%; Bullet Resist 12%; Melee Damage 15%; Bullet Resist -4%; Bonus Heavy Damage +15%
 Corrupted: Heavy Melee Distance +40%; Melee Damage 18%; Bullet Resist 13%; Bonus Heavy Damage +5%; Bullet Resist -2%; Ammo +10%; Stun Duration 0.5s
 ### Frenzy — Passive
+While you are below % health, you gain stat bonuses for a duration and existing debuffs on you are reduced.
 Innate: Bonus Health 160, Fire Rate 15%, Bullet Lifesteal 10%
 Passive: Move Speed 4m, Fire Rate 40%, Debuff Resist 40%, Duration 10s, Cooldown 16s
 Enhanced: Bonus Health 125; Fire Rate 20%; Move Speed 3m; Debuff Resist 15%
@@ -477,6 +480,7 @@ Enhanced: Restore Delay -6s; Bonus Health 375; Move Speed 1m; Max Health Regen 1
 Corrupted: Bonus Health 625; Move Speed 1.5m; Max Health Regen 2%; Restore Delay -3s; Health Threshold -15
 ### Fury Trance — InstantCast
 Upgrades from: Bullet Lifesteal
+Grants Fire Rate, Spirit Resistance and Move Speed, and removes the Move Speed penalty while shooting, but Silences you and disables stamina usage and regeneration.
 Innate: Bullet Lifesteal 15%, Bonus Health 100, Weapon Damage 10%
 Active: Fire Rate 32%, Move Speed 1.5m, Spirit Resist 40%, Duration 6.5s, Cooldown 18.0s
 Enhanced: Bullet Lifesteal 28%; Fire Rate 25%; Spirit Resist 20%; Bonus Health 110
@@ -521,6 +525,7 @@ Enhanced: Spirit Resist 10%; Tech Resist Below Threshold 10
 Corrupted: Out of Combat Regen 15; Spirit Resist 15%; Tech Resist Below Threshold 5; Health Threshold 15
 ### Stamina Mastery — Passive
 Upgrades from: Extra Stamina
+Allows an additional use of Air Jump or Air Dash before landing.
 Innate: Stamina 2, Stamina Recovery 18%, Air Jump/Dash Distance +23%
 Enhanced: Stamina 2; Air Jump/Dash Distance +40%; Stamina Recovery 15%
 Corrupted: Stamina 2; Stamina Recovery 27%; Air Jump/Dash Distance +27%
@@ -538,6 +543,7 @@ Corrupted: Bullet Resist 20%; Buff Duration 2s; Cast Range 2m; Cooldown -8s
 
 ## Vitality T4 (6400 souls)
 ### Cheat Death — Passive
+When you would take lethal damage, instead become temporarily death immune and remove all non-stun debuffs. While death immune, you deal reduced damage and have reduced healing.
 Innate: Bonus Health 200, Bullet Resist 15%
 Passive: Death Immunity Duration 4.5s, Damage Reduction -60%, Incoming Healing -60%, Cooldown 105.0s
 Enhanced: Damage Reduction 90%; Incoming Healing 90%; Death Immunity Duration 0.5s; Cooldown -20s
@@ -571,6 +577,7 @@ Enhanced: Health Regen Boost 10%; Outgoing Healing 10%; Spirit Resist 10%; Move 
 Corrupted: Out of Combat Regen 6; Fire Rate 25%; Outgoing Healing 20%; Spirit Resist 5%; Health Regen 4; Move Speed 1.25m
 ### Indomitable — Passive
 Upgrades from: Reactive Barrier
+The next Stun, Chain, Immobilize, Sleep, Silence or Fear is automatically cleansed. When this happens, you gain a barrier and all your ability cooldowns get reduced by %.
 Innate: Bullet Resist 10%, Spirit Resist 10%, Out of Combat Regen 2.0
 Stats: Vex Barrier Combat Barrier 325.0 (+2.0×Spirit Power), Duration 10s, Cooldown 55s
 Enhanced: Bullet Resist 14%; Spirit Resist 14%; Cooldown -35s; Vex Barrier Combat Barrier 450
@@ -590,6 +597,7 @@ Enhanced: Damage Penalty -20%; Incoming Healing -20%; Bonus Health 125; Weapon D
 Corrupted: Bonus Health 300; Weapon Damage 15%; Damage Penalty -15%; Incoming Healing -15%; Build Up Duration 4
 ### Juggernaut — Passive
 Upgrades from: Enduring Speed
+Enemies that shoot you have their Fire Rate slowed.
 Innate: Slow Resist 50%, Move Speed 2.5m, Melee Resist 25%, Health Regen 15
 Stats: Fire Rate 40%, Duration 4s
 Enhanced: Move Speed 3.5m; Melee Resist 15%; Fire Rate 20%; Slow Resist 15%; Health Regen 8
@@ -634,6 +642,7 @@ Enhanced: Duration 1.25s; Bonus Health 75; Cooldown -35s; Debuff Resist 15%
 Corrupted: Bonus Health 175; Debuff Resist 10%; Cooldown -30s; Duration 1s
 ### Vampiric Burst — InstantCast
 Upgrades from: Bullet Lifesteal
+Grants Lifesteal, Fire Rate, and Ammo. This added Ammo is not limited by your max magazine size.
 Innate: Bullet Lifesteal 15%, Bullet Resist 10%, Bonus Health 100, Weapon Damage 10%
 Active: Bullet Lifesteal 75%, Fire Rate 34%, Ammo +75%, Duration 5s, Cooldown 30.0s
 Enhanced: Fire Rate 25%; Cooldown -10s; Bullet Resist 10%; Bullet Lifesteal 16%; Bonus Health 110
@@ -863,6 +872,7 @@ Active: Status Effect EMP None, Status Effect Disarmed None, Duration 3.25s, Cas
 Enhanced: Cooldown -40s; Duration 0.25s
 Corrupted: Skip Frames 2; Cast Range 15m; Cooldown -30s; Duration 0.25s
 ### Echo Shard — InstantCast · Imbue (applies to one chosen ability)
+Reset the cooldown of the imbued non-ultimate ability. This item's cooldown is increased by the cooldown of the imbued ability.
 Innate: Spirit Resist 5%, Bullet Resist 5%
 Active: Imbued Ability Cooldown 100%, Cooldown 30.0s
 Enhanced: Bullet Resist 5%; Spirit Resist 5%; Cooldown -10s
@@ -908,6 +918,7 @@ Passive: Base Bullet Damage +20.0% (+0.38×Spirit Power), Damage 60.0 (+0.16×Sp
 Enhanced: Fire Rate 20%; Max Ammo 60%; Damage 120; Base Bullet Damage +20%; Spirit Power 15
 Corrupted: Fire Rate 28%; Max Ammo 40%; Spirit Power 23
 ### Mystic Reverb — Passive · Imbue (applies to one chosen ability)
+Imbue an ability with Lifesteal and to apply slow on a hit target and deal an additional percentage of the damage dealt to enemies around the target after a short delay.
 Innate: Spirit Lifesteal 8%
 Passive: Damage 50, Imbued Lifesteal 22%, Move Speed 32%, Radius 16m, Delay Duration 3, Cooldown 6.25s
 Enhanced: Spirit Lifesteal 25%; Damage 20
@@ -938,6 +949,7 @@ Enhanced: Item Cooldown Reduction 10%; Out of Combat Regen 10; Ability Cooldown 
 Corrupted: Ability Cooldown Reduction 12%; Item Cooldown Reduction 15%; Out of Combat Regen 6
 ### Vortex Web — Press
 Upgrades from: Slowing Hex
+Throw a vacuum grenade, pulling all enemies into a small area and applying Slowing Hex. Alt Cast to Target Unit Directly.
 Innate: Ability Range 8%, Sprint Speed 0.75m
 Active: Tether Duration 0.5s, Capture Radius 12m, Move Speed 28%, Duration 4.0s, Tether Duration 0.5s, Dash Distance -36%, Cooldown 42.0s
 Enhanced: Sprint Speed 9m; Cooldown -22s; Radius 10%; Ability Range 10%; Move Speed 12%
