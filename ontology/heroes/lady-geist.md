@@ -90,7 +90,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [2] Life Drain (cd 34 s): Damage Per Second 42.7/s x 5 s (Duration header 5 s) = **213**
 - [3] Malice (cd 3 s): 0 counted
   - not counted: Health Cost 9%: damage as a percent of something else, not modelled
-  - not counted: Damage 58.0: per hit/stack/metre, the count is not in the files
+  - not counted: Damage 58.0 (= 48.2 + 0.558 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [4] Soul Exchange (cd 170 s): 0 counted
   - not counted: no damage number on the card
 - Gun: 49.4 sustained DPS x 10 s = **494**
@@ -183,7 +183,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Malice: Health Cost 9%: damage as a percent of something else, not modelled
-- Malice: Damage 58.0: per hit/stack/metre, the count is not in the files
+- Malice: Damage 58.0 (= 48.2 + 0.558 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Life Drain: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

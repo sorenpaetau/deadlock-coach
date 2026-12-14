@@ -180,7 +180,7 @@ class ToolTests(unittest.TestCase):
             self.assertTrue(r["content"].startswith("[kind: "), name)
         op = CT.run_tool("opinion", cases["opinion"])["content"]
         self.assertIn("OPINION, not fact", op)
-        self.assertIn("How to read the source lines", op)      # the page's own header is kept
+        self.assertIn("How to read:", op)      # a one-line legend instead of the page's long header
 
     def test_bad_inputs_are_readable_errors(self):
         for name, inp in [("calculator", {}), ("calculator", {"hero": "Haze", "ability_tiers": [5]}),
@@ -214,7 +214,7 @@ class ToolTests(unittest.TestCase):
         # spirit-damage answers for Lash; Spellbreaker's proc against Ground Strike
         la = run("what_answers", {"hero": "Lash"})
         self.assertIn("Spirit Resilience", la)
-        self.assertIn("left out", la)
+        self.assertIn("what_answers effect 'spirit damage'", la)
         self.assertIn("Spirit Power", run("interaction", {"answer": "Spellbreaker", "source": "Ground Strike"}))
         # a hero's gun by its display name
         self.assertIn("Shiv's gun", run("lookup", {"name": "Busted Flush"}))
@@ -289,6 +289,59 @@ class ToolTests(unittest.TestCase):
         bad = CT.run_tool("calculator", {"hero": "Bebop", "level": 21, "pickups": {"armor": 1}})
         self.assertTrue(bad["is_error"])
         self.assertIn("'pickups' is an object", bad["content"])
+
+    def test_gap_report_calls_round4(self):
+        """The tool calls that went wrong in data/reviews/*_context_gaps_test3.md (2026-12-13)."""
+        def run(name, inp):
+            r = CT.run_tool(name, inp)
+            self.assertFalse(r["is_error"], r["content"])
+            return r["content"]
+        base = {"hero": "Celeste", "souls": 16460, "items": ["Spirit Shielding"], "ability_tiers": [1, 1, 1, 0],
+                "candidates": ["Spirit Resilience", "Metal Skin"], "damage_mix": {"bullet": 40, "spirit": 52, "melee": 8}}
+        # no enemy shred given: said; given as items or a figure: applied by the settled rule (12% - 8% = 4%)
+        self.assertIn("NONE ASSUMED", run("calculator", base))
+        att = run("calculator", dict(base, attacker_items=["Mystic Vulnerability"]))
+        self.assertIn("spirit 8% -> your spirit resist 12.0% -> 4.0%", att)
+        fig = run("calculator", dict(base, enemy_shred={"spirit": 8}))
+        self.assertIn("-> 4.0%", fig)
+        # an immunity candidate is flagged on its row and not ranked on EHP
+        self.assertIn("Metal Skin", att)
+        self.assertIn("[IMMUNITY: not ranked on EHP]", att)
+        self.assertIn("immune to bullets 5.0 of 10 s", att)
+        # equal EHP columns are printed once with why
+        eq = run("calculator", {"hero": "Celeste", "souls": 18400, "items": ["Metal Skin"], "candidates": ["Fortitude"],
+                                "ability_tiers": [1, 1, 1, 0]})
+        self.assertIn("(the same: equal resist against these types)", eq)
+        # what_answers by hero: no generic bullet list, no 'left out' line; the ranked lists behind the effect query
+        sh = run("what_answers", {"hero": "Shiv"})
+        self.assertLess(len(sh), 4000)
+        self.assertNotIn("left out", sh)
+        self.assertIn("Spellbreaker", sh)
+        sd = run("what_answers", {"effect": "spirit damage"})
+        self.assertIn("Mystic Vulnerability 8% (T2) — also shreds enemies' spirit resist", sd)
+        self.assertNotIn("Warden", sd)                       # heroes' own resist is not a shop answer
+        # interaction lists the source's damage even when the answer does nothing to it
+        ds = run("interaction", {"answer": "Unstoppable", "source": "Death Slam"})
+        self.assertIn("105", ds)
+        self.assertIn("Unstoppable has no resist, immunity or damage cut against this spirit damage", ds)
+        # argument names: aliases and a missing '_pct' are read and said
+        self.assertIn("'target' read as 'source'", run("interaction", {"answer": "Metal Skin", "target": "Fixation"}))
+        self.assertIn("'target_spirit_resist' read as 'target_spirit_resist_pct'",
+                      run("ability_numbers", {"name": "Sticky Bomb", "tier": 2, "spirit_power": 100,
+                                              "target_spirit_resist": 16}))
+        # opinion: one section, near matches by title, names on every principle, no source tags of any shape
+        op = run("opinion", {"page": "enemy_comp", "section": "spirit"})
+        self.assertIn("section 'Enemy leans spirit'", op)
+        self.assertLess(len(op), 6000)
+        self.assertNotRegex(op, r"\[[a-z0-9]+(?:-[a-z0-9]+)+[^\]]*\](?!\()")
+        un = run("opinion", {"page": "economy_ahead_items", "section": "unspent souls"})
+        whos = [ln for ln in un.splitlines() if ln.startswith("- **Who says it**")]
+        self.assertTrue(whos)
+        self.assertTrue(all("named:" in ln or "no named creator" in ln for ln in whos), whos)
+        self.assertNotIn("names: 'find'", un)
+        for page in CT.OPINION_PAGES:
+            text = CT._strip_ids(CT._read(os.path.join(CT.SITUATIONS, page + ".md")))
+            self.assertNotRegex(text, r"\[\s*(?:yt-|rd-|c:|reddit-|[a-z0-9]+-[a-z0-9-]+\s*[,\]])", page)
 
     def test_definitions_are_deterministic(self):
         self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))

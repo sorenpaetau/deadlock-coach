@@ -89,7 +89,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Barrage (cd 16 s): 0 counted
-  - not counted: Damage Per Projectile 56.2: per hit/stack/metre, the count is not in the files
+  - not counted: Damage Per Projectile 56.2 (= 48 + 0.465 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [2] Flying Cloak (cd 26 s): Damage 152.9 (130 + 1.3 x SP) = **153**
 - [3] Enchanter's Satchel (cd 12 s): Damage 174.4 (155 + 1.1 x SP) = **174**
 - [4] Affliction (cd 135 s): Damage Per Second 35.7/s x 10 s (card stat Debuff Duration 13 s, capped at the 10 s window) = **357**
@@ -175,7 +175,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Barrage: Damage Per Projectile 56.2: per hit/stack/metre, the count is not in the files
+- Barrage: Damage Per Projectile 56.2 (= 48 + 0.465 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

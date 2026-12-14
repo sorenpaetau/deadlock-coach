@@ -90,7 +90,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [2] Sanguine Retreat (cd 22 s): 0 counted
   - not counted: no damage number on the card
 - [3] Love Bites (no cooldown): 0 counted
-  - not counted: Spirit Damage Per Bullet 8.6: per hit/stack/metre, the count is not in the files
+  - not counted: Spirit Damage Per Bullet 8.6 (= 7 + 0.09 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
   - not counted: Bonus Damage 122.6: passive (no cooldown), not part of a rotation
 - [4] Nox Nostra (cd 105 s): Damage 8.2 (6.5 + 0.094 x SP) = **8**
 - Gun: 31.1 sustained DPS x 10 s = **311**
@@ -171,7 +171,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Rake: Missing Health Damage 6%: damage as a percent of something else, not modelled
-- Love Bites: Spirit Damage Per Bullet 8.6: per hit/stack/metre, the count is not in the files
+- Love Bites: Spirit Damage Per Bullet 8.6 (= 7 + 0.09 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Love Bites: Bonus Damage 122.6: passive (no cooldown), not part of a rotation
 - Sanguine Retreat: channel time missing in the files
 - Nox Nostra: channel time missing in the files

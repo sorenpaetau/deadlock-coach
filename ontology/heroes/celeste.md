@@ -87,7 +87,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Light Eater (cd 10 s): Flare Damage 48.3 (40 + 0.47 x SP) = **48**
-  - not counted: Damage 21.0 (On Bullet Hit): per hit/stack/metre, the count is not in the files
+  - not counted: Damage 21.0 (= 15 + 0.34 x SP, at the mid-game point's Spirit Power) (On Bullet Hit): per hit/stack/metre, the count is not in the files
 - [2] Dazzling Trick (cd 38 s): 0 counted
   - not counted: Barrier Damage 50%: damage as a percent of something else, not modelled
   - not counted: no damage number on the card
@@ -179,7 +179,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Light Eater: Damage 21.0 (On Bullet Hit): per hit/stack/metre, the count is not in the files
+- Light Eater: Damage 21.0 (= 15 + 0.34 x SP, at the mid-game point's Spirit Power) (On Bullet Hit): per hit/stack/metre, the count is not in the files
 - Dazzling Trick: Barrier Damage 50%: damage as a percent of something else, not modelled
 - Shining Wonder: Bounces 8: bounces; only one hit on one target is counted
 - Light Eater (from the wiki, not the files): the on-hit Damage (15 + 0.34 x SP) is dealt each time Celeste's bullet hits a flared enemy, and on her light and heavy melee, for the 8 s debuff; how many hits land depends on the fight. Plated Armor's on-hit prevention blocks it [wiki: Celeste]. Whether item damage (Torment Pulse and the like) triggers it is not known (formulas.md sandbox test S14).

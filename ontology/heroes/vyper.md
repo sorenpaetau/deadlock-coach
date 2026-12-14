@@ -88,7 +88,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Screwjab Dagger (cd 10 s): Damage 64.1 (50 + 0.8 x SP) = **64**
-  - not counted: Damage per Stack 32.0 (On Stack): per hit/stack/metre, the count is not in the files
+  - not counted: Damage per Stack 32.0 (= 25 + 0.4 x SP, at the mid-game point's Spirit Power) (On Stack): per hit/stack/metre, the count is not in the files
 - [2] Lethal Venom (cd 16 s): Max Venom Damage 220.6 (171.5 + 2.79 x SP) = **221**
   - not counted: Minimum Venom Damage 31.5: a second hit row; only the largest hit is counted (can't tell if both land)
 - [3] Slither (no cooldown): 0 counted
@@ -197,7 +197,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Screwjab Dagger: Damage per Stack 32.0 (On Stack): per hit/stack/metre, the count is not in the files
+- Screwjab Dagger: Damage per Stack 32.0 (= 25 + 0.4 x SP, at the mid-game point's Spirit Power) (On Stack): per hit/stack/metre, the count is not in the files
 - Lethal Venom: Minimum Venom Damage 31.5: a second hit row; only the largest hit is counted (can't tell if both land)
 - Petrifying Bola: Damage 63.1: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

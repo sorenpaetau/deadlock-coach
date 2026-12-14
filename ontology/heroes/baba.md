@@ -90,7 +90,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Threadsap (cd 14 s): Damage 50 (50 + 0 x SP) = **50**
-  - not counted: Spirit Damage Per Bullet 31.3: per hit/stack/metre, the count is not in the files
+  - not counted: Spirit Damage Per Bullet 31.3 (= 26 + 0.3 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [2] Granny Long Legs (cd 23 s): Heavy Melee Damage 90.8 (75 + 0.9 x SP) = **91**
   - not counted: Light Melee Spirit Damage 31.6: a second hit row; only the largest hit is counted (can't tell if both land)
 - [3] Baba's Brew (cd 14 s): Burn DPS 14.3/s x 1 s (channel time 1 s) = **14**
@@ -209,7 +209,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Threadsap: Spirit Damage Per Bullet 31.3: per hit/stack/metre, the count is not in the files
+- Threadsap: Spirit Damage Per Bullet 31.3 (= 26 + 0.3 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Granny Long Legs: Light Melee Spirit Damage 31.6: a second hit row; only the largest hit is counted (can't tell if both land)
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

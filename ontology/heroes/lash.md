@@ -88,8 +88,8 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Ground Strike (cd 8 s): Stomp Damage 73.9 (60 + 0.7905 x SP) = **74**
-  - not counted: Damage Per Meter 6.2: per hit/stack/metre, the count is not in the files
-  - not counted: Damage Per Meter (25m+) 4.3: per hit/stack/metre, the count is not in the files
+  - not counted: Damage Per Meter 6.2 (= 5.5 + 0.04 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
+  - not counted: Damage Per Meter (25m+) 4.3 (= 4.2 + 0.008137 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [2] Grapple (cd 18 s): 0 counted
   - not counted: no damage number on the card
 - [3] Flog (cd 10 s): Damage 80.0 (65 + 0.85 x SP) = **80**
@@ -203,8 +203,8 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Ground Strike: Damage Per Meter 6.2: per hit/stack/metre, the count is not in the files
-- Ground Strike: Damage Per Meter (25m+) 4.3: per hit/stack/metre, the count is not in the files
+- Ground Strike: Damage Per Meter 6.2 (= 5.5 + 0.04 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
+- Ground Strike: Damage Per Meter (25m+) 4.3 (= 4.2 + 0.008137 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

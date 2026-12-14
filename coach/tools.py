@@ -60,34 +60,28 @@ KIND = {
     "lookup": ("[kind: GAME FACTS from the structured ontology (ontology/structured). Tags: [file] = game data, "
                "[text] = in-game tooltip text, [wiki] = deadlock.wiki row, [inferred] = our reading of a stat or "
                "text. `Tn` = needs that ability upgrade tier.]"),
-    "what_answers": ("[kind: GAME FACTS about counters, each answer with how it is known: 'confirmed' = the game text "
-                     "names this effect; 'confirmed (wiki)' = a general rule plus a wiki row naming this pair; 'by "
+    "what_answers": ("[kind: GAME FACTS about counters. How each answer is known: 'confirmed' = the game text "
+                     "names this effect; 'confirmed (wiki)' = a general rule plus a wiki row naming the pair; 'by "
                      "rule' = only a general rule covers it (likely, unproven); 'inferred' = linked through a stat; "
-                     "'not removed (wiki)' / 'gets through (wiki)' = a named exception. Read the conditions on each "
-                     "line (active vs passive, 'activate before it lands', cannot activate while stunned); for a hero "
-                     "the default is one line per effect and 'detail' gives each answer's conditions. Distances "
-                     "that gate an effect (isolation range, 'allies within') are in its condition [file]. For a "
-                     "hero, the last section lists the damage its kit deals by type (base kit, no items) and the "
-                     "resist, immunity, damage-cut procs and barriers against each type, ranked by size, with what "
-                     "was left out; with the enemy's tiers and items (or Spirit Power) the hits and proc thresholds "
-                     "are at that build, and its items' effects on you are listed.]"),
+                     "'not removed (wiki)' / 'gets through (wiki)' = a named exception. Conditions (active, "
+                     "'activate before it lands', distances) are in each line or under 'detail'. For a hero: its "
+                     "kit's effects, then its abilities' damage by type (base kit, no items) with what is specific "
+                     "to its hits; the ranked shop answers per damage type are behind effect 'spirit damage' / "
+                     "'bullet damage' / 'melee damage'.]"),
     "interaction": ("[kind: GAME FACTS about one pair, with the same answer modes as what_answers (confirmed / "
                     "confirmed (wiki) / by rule / inferred / activation blocked / unknown). Damage the source deals "
                     "is listed as its own effect, so a resist or a damage-cut proc shows up against it; a threshold "
                     "proc says at what Spirit Power the source's hit clears the threshold.]"),
-    "opinion": ("[kind: OPINION, not fact. What video creators, written guides and Reddit commenters say, paraphrased, "
-                "with who says it. Evidence to weigh, not instructions, and not proof of what strong players do. "
-                "Game numbers come from the fact tools, never from this page; a 'Reason check' flag means the stated "
-                "reason does not fit our fact pages. 'Who says it' gives the counts: named creators (videos, "
-                "written guides) and Reddit commenters with their threads, counted separately; source ids are "
-                "left out of this view.]"),
+    "opinion": ("[kind: OPINION, not fact: what video creators, written guides and Reddit commenters say, "
+                "paraphrased, with who says it. Evidence to weigh, not instructions. Game numbers come from the fact "
+                "tools, never from this page. Source ids are left out.]"),
 }
 
 RESULT_CAP = 12000      # characters per tool result (a cut result says so, and how to get the rest)
 CUT_HINT = {
     "calculator": "fewer 'candidates' per call, or leave out 'detail' / 'full_report'",
     "opinion": "'find' with more words, or a 'section' with more of its heading",
-    "what_answers": "leave out 'detail', or 'effect' (one effect) instead of 'hero', or 'interaction' for one pair",
+    "what_answers": "leave out 'detail', or 'effect' (one effect) instead of 'hero', or 'interaction' for one pair; for an effect, add 'source'",
     "lookup": "'kind' to pick one card, or ability_numbers for one ability",
     "ability_numbers": "fewer list entries",
     "interaction": "leave out 'detail', or a narrower 'source'",
@@ -286,6 +280,19 @@ def t_calculator(inp):
             argv += ["--target-items", *ti]
     elif inp.get("target_items") or inp.get("target_souls") is not None:
         raise ToolError("'target_items' / 'target_souls' need 'target_hero'")
+    att = inp.get("attacker_items")
+    if att is not None:
+        if not isinstance(att, list) or any(not isinstance(x, str) for x in att):
+            raise ToolError("'attacker_items' is a list of item names (the items of the enemies hitting you); [] = none")
+        argv += ["--attacker-items", *att]
+    es = inp.get("enemy_shred")
+    if es is not None:
+        if not isinstance(es, dict) or any(k not in ("bullet", "spirit") or isinstance(v, bool) or
+                                           not isinstance(v, (int, float)) or v < 0 for k, v in es.items()):
+            raise ToolError("'enemy_shred' is an object of resist shred on you in percent, keys bullet / spirit, e.g. "
+                            "{\"spirit\": 14} (hero abilities' shred such as Slice and Dice goes here)")
+        if es:
+            argv += ["--enemy-shred", ",".join(f"{k}={float(v):g}" for k, v in es.items())]
     assume = inp.get("assume") or {}
     if not isinstance(assume, dict):
         raise ToolError("'assume' must be an object of name: number")
@@ -459,7 +466,10 @@ def t_ability_numbers(inp):
                 + (f", imbued on this ability: {', '.join(imb)}" if imb else "")
                 + f" -> used: {'; '.join(used)}. Conditional items averaged over a 10 s fight [assumption]. The stat "
                   f"panel is what a match record's tech_power measures (it never includes imbues, which apply to one "
-                  f"ability; for this ability use the total)."
+                  f"ability; for this ability use the total). A record sample can read lower than this panel when "
+                  f"items were bought in the last ~60 s (their investment step shows later [record: "
+                  f"calc/record_check.py]) or when owned items are counted that were bought after the sample: check "
+                  f"the purchase times against the record's time."
                 + (f" NOT COUNTED on this ability: {', '.join(unimb)} (imbue item with no target given: "
                    f"'holder_imbue', e.g. '{unimb[0]}:{q._name(sid)}')" if unimb else "")
                 + ("" if "tier" in kw else " Tier not given: 0 assumed.")
@@ -552,6 +562,11 @@ def t_what_answers(inp):
                 said.append("tiers given" if tiers else "tiers not given: 0 assumed")
                 build = {"tiers": tiers or [0, 0, 0, 0], "spirit": round(sp, 1), "said": "; ".join(said)}
             return q.answers_for_hero(hero, compact=not inp.get("detail"), build=build, items=items)
+        kind = re.sub(r"\s+", " ", effect.lower().strip()).replace("weapon", "bullet").replace("gun", "bullet")
+        kind = kind[:-len(" damage")] if kind.endswith(" damage") else kind
+        if kind in ("bullet", "spirit", "melee") and not source and not inp.get("detail"):
+            # the damage types: the ranked shop list (the row list is long and unranked; 'detail' gives it)
+            return q.damage_type_text(kind)
         return q.answers_for_effect(effect, source=source)
     except (ValueError, KeyError) as e:
         raise ToolError(str(e).strip("'\""))
@@ -579,15 +594,17 @@ def _page_parts(page):
     return header, sections
 
 
-_SRC_TAG = re.compile(r"\s*\[(?:(?:yt|rd)-[^\]]*|[a-z0-9]+(?:-[a-z0-9]+){2,}(?:,\s*[^\]]*)?)\](?!\()")
+# A source id: a video (yt-...), a Reddit thread (rd-..., reddit-...) or comment (c:...), or a slug-named guide
+# (counter-video, farm-danscara, lane-guide-paz). A bracket holding only ids, comma-separated, is dropped whole;
+# links ([x.md](...)) and kind tags ([inferred], [text], [wiki]) are not ids (no hyphen, or followed by a link).
+_ID = r"(?:yt-[A-Za-z0-9_-]+|rd-[a-z0-9]+(?:\s+c:[a-z0-9]+)?|c:[a-z0-9]+|reddit(?:-[a-z0-9]+)+(?:\s+c:[a-z0-9]+)?|[a-z0-9]+(?:-[a-z0-9]+)+)"
+_SRC_TAG = re.compile(r"\s*\[\s*" + _ID + r"(?:\s*,\s*" + _ID + r")*\s*,?\s*\](?!\()")
 
 
 def _strip_ids(text):
-    """Drop internal source ids ([yt-...], [rd-... c:...], [lane-guide-paz]) a model cannot use; the counts and
-    names in 'Who says it' stay."""
+    """Drop internal source ids ([yt-...], [rd-... c:...], [lane-guide-paz], [farm-danscara, yt-...]) a model cannot
+    use; the counts and names in 'Who says it' stay."""
     text = _SRC_TAG.sub("", text)
-    # bare ids outside brackets: comment ids, thread ids, video ids, and slug-named threads ("reddit-x-y commenter")
-    text = re.sub(r"\[\s*(?:c:|reddit-)[^\]]*\]", "", text)
     text = re.sub(r"\b(?:rd-[a-z0-9]+|reddit(?:-[a-z0-9]+)+)\s+commenter", "Reddit commenter", text)
     text = re.sub(r"\(\s*all\s+(?:rd|yt)-[^)]*\)", "", text)
     text = re.sub(r",?\s*\bc:[a-z0-9]{6,}\b", "", text)
@@ -598,13 +615,58 @@ def _strip_ids(text):
     return re.sub(r"[ \t]{2,}", " ", text)
 
 
-SECTION_FULL = 9000     # characters: a longer opinion section comes back in short form
+def _who_short(block):
+    """'Who says it' in one line: the counts, the named creators by name, Reddit commenters as a count. Each
+    principle carries its own names (a short form without them led to a line credited to a creator cited on a
+    different page)."""
+    m = re.search(r"- \*\*Who says it\*\*:(.*?)(?=\n- \*\*|\Z)", block, re.S)
+    if not m:
+        return None
+    text = " ".join(m.group(1).split())
+    head, _, rest = text.partition("):") if "):" in text else (text, "", "")
+    counts = (head + ")") if rest else head
+    names = []
+    rest = re.sub(r"\([^()]*\)", "", rest)          # notes in brackets after a name
+    for nm in re.findall(r"(?:^|\])\s*[,;]?\s*(?:and\s+)?([^\[\],;]+?)\s*\[", rest):
+        nm = nm.strip(" ,;.")
+        if not nm or "reddit" in nm.lower() or "commenter" in nm.lower():
+            continue
+        if re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)+\s+author", nm):
+            nm = "an unnamed guide author"
+        if nm not in names:
+            names.append(nm)
+    out = f"- **Who says it**: {counts.strip()}"
+    if names:
+        out += f"; named: {', '.join(names)}"
+    return out
+
+
+OPINION_LEGEND = ("How to read: 'Who says it' counts named creators (videos, written guides; how many published "
+                  "after the 2026-11-26 patch; how many state a rank, unverified) and Reddit commenters (with their "
+                  "threads) separately; a thread counts once. 'Reason check' = the stated reason is not supported by "
+                  "our fact pages.")
+SECTION_FULL = 4500     # characters: a longer opinion section comes back in short form
 
 
 def t_opinion(inp):
-    # the page header's note on source-tag formats describes ids this view drops
-    text = re.sub(r"Opinion layer\. Paraphrased from .*?older tags[^)]*\)\.\s*", "", _opinion(inp), flags=re.S)
-    return _strip_ids(text)
+    return _strip_ids(_opinion(inp))
+
+
+def _title(header):
+    m = re.search(r"^# (.*)$", header, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def _short_principles(blocks):
+    parts = []
+    for title, block in blocks:
+        keep = [ln for ln in re.split(r"\n(?=- \*\*)", block) if ln.startswith(("### ", "- **Principle**",
+                                                                              "- **Reason check**"))]
+        who = _who_short(block)
+        if who:
+            keep.append(who)
+        parts.append("\n".join(keep))
+    return parts
 
 
 def _opinion(inp):
@@ -615,49 +677,60 @@ def _opinion(inp):
     find = _str(inp, "find")
     header, sections = _page_parts(page)
     src = f"playbook/situations/{page}.md"
+    head = f"{_title(header)}\n{OPINION_LEGEND}"
     if section:
-        hits = [s for s in sections if section.lower() in s[0].lower()]
-        if not hits:
+        ql = section.lower().strip()
+        words = re.findall(r"[a-z0-9]+", ql)
+
+        def score(name):
+            n = name.lower()
+            if n == ql:
+                return 3
+            if n.startswith(ql) or re.search(r"\b" + re.escape(ql) + r"\b", n):
+                return 2
+            if ql in n or (words and all(w in n for w in words)):
+                return 1
+            return 0
+        scored = sorted(((score(s[0]), i) for i, s in enumerate(sections) if score(s[0])), key=lambda x: (-x[0], x[1]))
+        if not scored:
             raise ToolError(f"no section matching '{section}' on {src}; sections: " + "; ".join(s[0] for s in sections))
-        body = "\n\n".join(s[1] for s in hits[:2])
+        best = scored[0][0]
+        top = [sections[i] for sc, i in scored if sc == best]
+        hit, near = top[0], [s[0] for s in top[1:]] + [sections[i][0] for sc, i in scored if sc < best]
+        sname, body, blocks = hit
+        more = (f"\n\nOther sections matching '{section}' (ask for one by its heading): " + "; ".join(near)) if near else ""
         if len(_strip_ids(body)) > SECTION_FULL:
-            # too long to send whole: each principle's title, principle and source count; 'find' opens one in full
-            parts = []
-            for sname, text, blocks in hits[:2]:
-                intro = text.split("\n### ", 1)[0]
-                parts.append(intro)
-                for title, block in blocks:
-                    keep = [ln for ln in re.split(r"\n(?=- \*\*)", block) if ln.startswith(("### ", "- **Principle**",
-                                                                                      "- **Who says it**"))]
-                    who = [ln for ln in keep if ln.startswith("- **Who says it**")]
-                    keep = [ln for ln in keep if not ln.startswith("- **Who says it**")]
-                    if who:
-                        m = re.match(r"(- \*\*Who says it\*\*:[^:]*(?::[^:]*?\)(?=:))?)", who[0].replace("\n", " "))
-                        keep.append((m.group(1) if m else who[0][:200]) + " (names: 'find')")
-                    parts.append("\n".join(keep))
-            return (f"{src}, section(s) matching '{section}', SHORT FORM: the whole section is {len(_strip_ids(body)):,} "
-                    f"characters, so each principle shows its statement and source count only. Reasons, checkable facts, "
-                    f"names and who disagrees: call again with 'find' and words from a principle's title.\n\n"
-                    f"{header}\n\n" + "\n\n".join(parts))
-        return f"{src}, section(s) matching '{section}'\n\n{header}\n\n{body}"
+            intro = body.split("\n### ", 1)[0]
+            return (f"{src}, section '{sname}', SHORT FORM ({len(_strip_ids(body)):,} characters in full): each "
+                    f"principle with its statement and who says it. Reasons, checkable facts and who disagrees: call "
+                    f"again with 'find' and words from a principle's title.\n{head}\n\n{intro}\n\n"
+                    + "\n\n".join(_short_principles(blocks)) + more)
+        return f"{src}, section '{sname}'\n{head}\n\n{body}{more}"
     if find:
         words = [w.lower() for w in find.split()]
         hits = []
         for sname, _, blocks in sections:
             for title, block in blocks:
                 if all(w in block.lower() for w in words):
-                    hits.append(f"(under: {sname})\n{block}")
+                    hits.append((sname, title, block))
         if not hits:
             raise ToolError(f"no principle on {src} contains all of {words}; try fewer words, a 'section', or no "
                             "argument for the contents")
-        more = f"\n\n({len(hits) - 5} more principles match; narrow 'find')" if len(hits) > 5 else ""
-        return f"{src}, principles containing {words}\n\n{header}\n\n" + "\n\n".join(hits[:5]) + more
+        # principles whose title has the words first
+        hits.sort(key=lambda h: not all(w in h[1].lower() for w in words))
+        more = (f"\n\n{len(hits) - 3} more principles contain these words (narrow 'find'): "
+                + "; ".join(t for _, t, _ in hits[3:])) if len(hits) > 3 else ""
+        return (f"{src}, principles containing {words}\n{head}\n\n"
+                + "\n\n".join(f"(under: {s})\n{b}" for s, _, b in hits[:3]) + more)
     toc = []
     for sname, _, blocks in sections:
         toc.append(f"## {sname}")
         toc += [f"   - {t}" for t, _ in blocks]
+    # the page's own header (how to recognise the states) on the contents call only
+    hdr = re.sub(r"> \*\*How to read the source lines\*\*.*?(?=\n\n)", OPINION_LEGEND, header, flags=re.S)
+    hdr = re.sub(r"Opinion layer\. Paraphrased from .*?older tags[^)]*\)\.\s*", "", hdr, flags=re.S)
     return (f"{src}: contents (call again with 'section' for a whole section or 'find' for principles containing "
-            f"words)\n\n{header}\n\n" + "\n".join(toc))
+            f"words)\n\n{hdr}\n\n" + "\n".join(toc))
 
 
 # ------------------------------------------------------------------ definitions (sorted by name: deterministic)
@@ -740,7 +813,16 @@ TOOLS = [
                                         "adds effective HP against that mix ('other' is left out and said so)"},
           "target_hero": {"type": "string", "description": "the enemy to measure damage against"},
           "target_souls": {"type": "integer", "description": "the enemy's souls (default: same as yours)"},
-          "target_items": {"type": "array", "items": {"type": "string"}, "description": "the enemy's items"},
+          "target_items": {"type": "array", "items": {"type": "string"}, "description": (
+              "the enemy's items. Unless 'attacker_items' is given, their resist shred is also applied to YOUR "
+              "resists (the target is assumed to be who hits you; the result says so)")},
+          "attacker_items": {"type": "array", "items": {"type": "string"}, "description": (
+              "items of the enemies hitting you (pooled): their resist shred (Mystic Vulnerability, Hollow Point...) "
+              "lowers your resists before effective HP. [] = none. Not given and no target_items: no enemy shred "
+              "is assumed and the result says so")},
+          "enemy_shred": {"type": "object", "additionalProperties": {"type": "number"}, "description": (
+              "resist shred on you in percent, keys bullet / spirit, e.g. {\"spirit\": 14}: for hero abilities' "
+              "shred (Slice and Dice) or a known total; added to the attacker items' shred")},
           "assume": {"type": "object", "additionalProperties": {"type": "number"},
                      "description": "override fight assumptions, e.g. {\"fight_s\": 20, \"hs_rate\": 0.4}; the "
                                     "report lists the names in use"},
@@ -810,7 +892,10 @@ TOOLS = [
           "spirit_power": {"type": "number", "description": "with 'hero': the enemy's Spirit Power, if known (wins "
                                                             "over the one worked out from 'hero_items')"},
           "detail": {"type": "boolean", "description": "with 'hero': every answer on its own line with conditions "
-                                                       "and holder costs (default: one line per effect)"}},
+                                                       "and holder costs (default: one line per effect); with "
+                                                       "effect 'spirit damage' / 'bullet damage' / 'melee damage': "
+                                                       "every row with its citation, heroes' own abilities included "
+                                                       "(default: the shop answers ranked by size)"}},
           "additionalProperties": False}},
      t_what_answers),
 ]
@@ -818,8 +903,16 @@ TOOLS.sort(key=lambda t: t[0]["name"])
 FUNCS = {d["name"]: f for d, f in TOOLS}
 SCHEMA_KEYS = {d["name"]: list(d["input_schema"]["properties"]) for d, _ in TOOLS}
 # names a model reaches for that mean an argument under another name: accepted, mapped
-ALIASES = {"ability_numbers": {"target_resist_pct": "target_debuff_resist_pct", "spirit": "spirit_power"},
-           "calculator": {"tiers": "ability_tiers"}}
+ALIASES = {"ability_numbers": {"target_resist_pct": "target_debuff_resist_pct", "spirit": "spirit_power",
+                                "ability": "name", "item": "name", "tiers": "tier"},
+           "calculator": {"tiers": "ability_tiers", "target": "target_hero", "enemy": "target_hero",
+                          "enemy_items": "target_items", "imbues": "imbue", "mix": "damage_mix"},
+           "interaction": {"target": "source", "ability": "source", "against": "source", "item": "answer",
+                           "counter": "answer"},
+           "what_answers": {"items": "hero_items", "tiers": "ability_tiers", "souls": "hero_souls",
+                            "level": "hero_level", "enemy": "hero"},
+           "lookup": {"type": "kind"},
+           "opinion": {"heading": "section", "query": "find", "search": "find"}}
 
 
 def definitions():
@@ -837,7 +930,15 @@ def run_tool(name, inp, cap=RESULT_CAP):
     known = SCHEMA_KEYS[name]
     inp = dict(inp)
     mapped = []
-    for alias, right in ALIASES.get(name, {}).items():
+    aliases = dict(ALIASES.get(name, {}))
+    for k in list(inp):
+        if k not in known and k not in aliases:
+            # a missing or extra '_pct' ('target_spirit_resist' for 'target_spirit_resist_pct')
+            for cand in (k + "_pct", k[:-4] if k.endswith("_pct") else None, k.replace("_percent", "_pct")):
+                if cand and cand != k and cand in known:
+                    aliases[k] = cand
+                    break
+    for alias, right in aliases.items():
         if alias in inp and right not in inp:
             inp[right] = inp.pop(alias)
             mapped.append(f"'{alias}' read as '{right}'")

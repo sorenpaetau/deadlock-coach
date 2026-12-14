@@ -91,7 +91,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Scrap Grenade (cd 18 s): 0 counted
   - not counted: Detonation Damage: scales with weapon damage, calculator does not model it
 - [2] Rat Swarm (cd 24 s): 0 counted
-  - not counted: Damage per Bite 9.4: per hit/stack/metre, the count is not in the files
+  - not counted: Damage per Bite 9.4 (= 8 + 0.08 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [3] Royal Pestments (cd 14 s): 0 counted
   - not counted: no damage number on the card
 - [4] Rule, Ratannia! (cd 155 s): 0 counted
@@ -199,7 +199,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Scrap Grenade: Detonation Damage: scales with weapon damage, calculator does not model it
-- Rat Swarm: Damage per Bite 9.4: per hit/stack/metre, the count is not in the files
+- Rat Swarm: Damage per Bite 9.4 (= 8 + 0.08 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Rule, Ratannia!: Damage: scales with weapon damage, calculator does not model it
 - Rule, Ratannia!: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.

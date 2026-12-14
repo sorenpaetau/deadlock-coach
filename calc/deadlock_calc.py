@@ -841,9 +841,45 @@ def parse_pickups(text):
     return out
 
 
+def parse_enemy_shred(D, a, hk, souls, A):
+    """--attacker-items / --enemy-shred (and --target-items as the default attacker) -> compute's enemy_shred,
+    with a note saying where it came from. None when nothing was given."""
+    src = a.attacker_items if a.attacker_items is not None else (a.target_items if a.target and a.target_items else None)
+    es, said = None, []
+    if src is not None:
+        ah = D.find_hero(a.target) if a.target else hk
+        keys = [D.find_item(n) for n in src]
+        ts = a.target_souls if a.target_souls is not None else souls
+        found = shred_of(D, ah, keys, D.boons_from_souls(ts), A)
+        es = {t: [x[1] for x in v] for t, v in found.items()}
+        items = "; ".join(f"{n} {t} {fv:g}%" + (f" (peak {pv:g}%)" if abs(pv - fv) > 1e-9 else "")
+                          for t, v in found.items() for n, fv, pv in v)
+        which = "attacker items" if a.attacker_items is not None else "TARGET ITEMS USED AS THE ATTACKER'S (assumed: the target is who hits you)"
+        said.append(f"{which}: {items or 'no resist shred'}")
+    if a.enemy_shred:
+        es = es or {"bullet": [], "spirit": []}
+        for part in a.enemy_shred.replace(" ", "").split(","):
+            n, _, v = part.partition("=")
+            if n not in ("bullet", "spirit"):
+                raise SystemExit(f"enemy shred takes bullet and spirit, e.g. bullet=10,spirit=8+10 (got '{part}')")
+            try:
+                es[n] += [float(x) for x in v.split("+") if x]
+            except ValueError:
+                raise SystemExit(f"enemy shred for {n} is not a number: '{v}'")
+        said.append(f"shred figure given: {a.enemy_shred}")
+    if es is not None:
+        print("note: enemy shred on you from " + "; ".join(said) + ". Fight-average values (uptime assumptions of the "
+              "item models); hero abilities' shred is not modelled, add it as a figure.")
+    return es
+
+
 def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=0.0, target_sr=0.0, barrier=0.0,
             target_crit=0.0, A=None, imbue=None, target_hp=None, target_dr=0.0, no_invest=False, damage_mix=None,
-            pickups=None):
+            pickups=None, enemy_shred=None):
+    """enemy_shred: {"bullet": [pct, ...], "spirit": [pct, ...]} (positive percent numbers): resist shred the
+    enemies put on this hero, applied to its own resists for effective health by the settled rule (resists stack
+    multiplicatively, shreds stack the same way separately, then subtract [wiki: wiki_lookups.md section 2]).
+    None = no enemy shred (the report says so). See shred_of() for an enemy build's shred."""
     h = D.heroes[hkey]
     w = h.get("Weapon") or {}
     ls = h.get("LevelScaling") or {}
@@ -1073,7 +1109,13 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
               (boons * ls.get("BulletResist", 0) + sp * ss.get("BulletResist", 0)) / 100] + [v / 100 for v in lists["bullet_resist"]]
     sr_src = [(h.get("TechResist", 0) or 0) / 100,
               (boons * ls.get("TechResist", 0) + sp * ss.get("TechResist", 0)) / 100] + [v / 100 for v in lists["spirit_resist"]]
-    br, sr = stack_resists(br_src), stack_resists(sr_src)
+    br_own, sr_own = stack_resists(br_src), stack_resists(sr_src)
+    # enemy shred on this hero [wiki: resists multiply, shreds multiply separately, then subtract]
+    es = enemy_shred or {}
+    br = resist_vs_shred(br_src, [-x / 100 for x in es.get("bullet", []) if x]) if es.get("bullet") else br_own
+    sr = resist_vs_shred(sr_src, [-x / 100 for x in es.get("spirit", []) if x]) if es.get("spirit") else sr_own
+    R["bullet_resist_own"], R["spirit_resist_own"] = br_own, sr_own
+    R["enemy_shred"] = {k: list(v) for k, v in es.items() if v} if enemy_shred is not None else None
     # Melee resist is a second layer after bullet resist [file: damage_and_stacking.md; wiki: Damage Resistance];
     # several melee resist sources stack like other resists [inferred].
     mr = stack_resists([v / 100 for v in lists["melee_resist"]])
@@ -1211,6 +1253,36 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     R["dur_total"] = env["dur_total"]
     R["item_cdr"] = env["item_cdr"]
     return R
+
+
+def shred_of(D, hkey, item_keys, boons=0, A=None):
+    """The resist shred an enemy build's items put on whoever it hits: {"bullet": [(item, fight pct, peak pct)],
+    "spirit": [...]}, positive percent numbers. 'fight' = the item model's average over the fight (its uptime
+    assumption, e.g. 'above 65% HP x 0.5'); 'peak' = while applied. Hero abilities' shred (Slice and Dice, Sleep
+    Dagger...) is not here: the calculator does not model enemy abilities; give it as a figure."""
+    R = compute(D, hkey, list(item_keys), boons, A=A)
+    out = {"bullet": [], "spirit": []}
+    for e in R["effects"]:
+        if e["ch"] in ("bullet_shred", "spirit_shred") and isinstance(e["val"], (int, float)) and e["val"]:
+            pk = e.get("peak")
+            out[e["ch"].split("_")[0]].append((e["item"], abs(e["val"]), abs(pk) if pk else abs(e["val"])))
+    return out
+
+
+def shred_words(R):
+    """One line: the enemy shred applied to this hero's resists, or that none was assumed."""
+    es = R.get("enemy_shred")
+    if es is None:
+        return ("enemy shred on you: NONE ASSUMED (no attacker items or shred figure given): against a team carrying "
+                "resist shred your resist, and every EHP gain from resist, reads too high")
+    if not es:
+        return "enemy shred on you: none (given as 0 / attacker items carry none)"
+    parts = []
+    for t in ("bullet", "spirit"):
+        if es.get(t):
+            own, now = R[f"{t}_resist_own"] * 100, R[f"{t}_resist"] * 100
+            parts.append(f"{t} {' + '.join(f'{x:g}%' for x in es[t])} -> your {t} resist {own:.1f}% -> {now:.1f}%")
+    return "enemy shred on you [wiki: resists and shreds each stack multiplicatively, then subtract]: " + "; ".join(parts)
 
 
 # ----------------------------------------------------------------------------------------- output
@@ -1351,6 +1423,7 @@ def print_report(D, R, item_keys, souls, tiers):
     print(f"  max health {f(R['max_health'], 0)}   regen {f(R['regen'], 1)}/s   bullet resist {R['bullet_resist']*100:.1f}%   "
           f"spirit resist {R['spirit_resist']*100:.1f}%   debuff resist {R['debuff_resist']*100:.0f}%"
           + (f"   barrier {f(R['barrier'], 0)}" if R["barrier"] else ""))
+    print("  " + shred_words(R))
     print(f"  effective HP   vs bullet {f(R['ehp_bullet'], 0)}   vs spirit {f(R['ehp_spirit'], 0)}   vs melee "
           f"{f(R['ehp_melee'], 0)} (bullet resist, then melee resist {R['melee_resist'] * 100:.0f}%)")
     for line in conditional_lines(R):
@@ -1488,12 +1561,30 @@ def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
     print(f"\nCOMPARE for {base['hero']} at {boons} boons (souls held fixed) | current items: "
           + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none"))
     print("  " + target_words(kw))
-    print("  now: " + "; ".join(f"{short} {f(old[n], 0)}" for n, short in COMPACT_COLS if n in old)
+    # equal EHP columns (two resists that happen to match) are printed once, with why, not as four equal numbers
+    groups = {}
+    for n, short in COMPACT_COLS:
+        if n in old:
+            key = round(old[n]) if short.startswith("EHP") else (n,)
+            groups.setdefault(key, []).append(short)
+    now = []
+    for key, shorts in groups.items():
+        n = next(n for n, sh in COMPACT_COLS if sh == shorts[0])
+        if len(shorts) > 1:
+            kinds = " = ".join(sh.replace("EHP ", "").replace(" fight", "") for sh in shorts)
+            now.append(f"EHP {kinds} fight {f(old[n], 0)} (the same: equal resist against these types)")
+        else:
+            now.append(f"{shorts[0]} {f(old[n], 0)}")
+    print("  now: " + "; ".join(now)
           + f"; bullet resist {base['bullet_resist'] * 100:.1f}%, spirit resist {base['spirit_resist'] * 100:.1f}%, "
-            f"melee resist {base['melee_resist'] * 100:.0f}% (after bullet)")
+            f"melee resist {base['melee_resist'] * 100:.0f}% on top of bullet resist (bullet resist also reduces melee "
+            f"[wiki]; bullet immunity does not)")
+    if base["bullet_immune_s"] > 1e-9 or base["all_immune_s"] > 1e-9:
+        print(f"  now, owned immunity (not in the EHP numbers): {immune_words(base)}")
+    print("  " + shred_words(base))
     for line in conditional_lines(base):
         print("  now, " + line)
-    results, used_all = [], set()
+    results, used_all, any_immune = [], set(), []
     for cname in cands:
         ck, res = _candidate(D, item_keys, cname)
         if isinstance(res, str):
@@ -1520,24 +1611,30 @@ def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
             d = v1 - v0
             cells.append(f"{'+' if d > 0 else ''}{f(d, 0)}" + (f" ({d / v0 * 100:+.0f}%)" if v0 and abs(d) > 1e-9 else "")
                          if abs(d) > 1e-9 else "-")
+        immune = (abs(R["bullet_immune_s"] - base["bullet_immune_s"]) > 1e-9
+                  or abs(R["all_immune_s"] - base["all_immune_s"]) > 1e-9)
         print(f"  + {name[:24]:24} {cost:>7,} " + " ".join(f"{c:>17}" for c in cells)
-              + (f"  (replaces {', '.join(D.shop[c]['Name'] for c in comps)})" if comps else ""))
+              + (f"  (replaces {', '.join(D.shop[c]['Name'] for c in comps)})" if comps else "")
+              + ("  [IMMUNITY: not ranked on EHP]" if immune else ""))
+        if immune:
+            any_immune.append(name)
+            print(f"      IMMUNITY, NOT IN THESE EHP NUMBERS: {immune_words(R)}. Damage that lands inside the window "
+                  f"is avoided whole; EHP cannot price seconds, so the EHP cells above show only its other stats and "
+                  f"this row does not compare with resist rows on EHP. Weigh it by when the enemy's damage lands "
+                  f"(burst inside the window vs steady damage).")
         # the other numbers it moves, largest first (percent rows in points)
         shown = {n for n, _ in cols}
         other = []
         for n, v1 in new.items():
             v0 = old.get(n, 0)
-            if n in shown or n.startswith("EHP vs") or abs(v1 - v0) < 1e-9 or n.endswith(" vs target") and n[:-10] in new \
+            if n in shown or n.startswith(("EHP vs", "seconds immune")) or abs(v1 - v0) < 1e-9 or n.endswith(" vs target") and n[:-10] in new \
                     and abs(new[n[:-10]] - old.get(n[:-10], 0)) > 1e-9:
                 continue
             size = abs(v1 - v0) / abs(v0) if v0 and "%" not in n else abs(v1 - v0) / 100 if "%" in n else 1.0
             other.append((size, f"{n} {f(v0, nd.get(n, 1))} -> {f(v1, nd.get(n, 1))}"))
         other.sort(key=lambda x: -x[0])
         bits = [t for _, t in other[:3]] + ([f"+{len(other) - 3} more"] if len(other) > 3 else [])
-        imm = ""
-        if abs(R["bullet_immune_s"] - base["bullet_immune_s"]) > 1e-9 or abs(R["all_immune_s"] - base["all_immune_s"]) > 1e-9:
-            imm = immune_words(R) + " (not in EHP)"
-        notes = [x for x in (("also: " + "; ".join(bits)) if bits else "", imm,
+        notes = [x for x in (("also: " + "; ".join(bits)) if bits else "",
                              ("rests on: " + ", ".join(used)) if used else "",
                              ("no number for: " + "; ".join(cannot_value(D, ck))) if cannot_value(D, ck) else "",
                              ("unsettled rules: " + ", ".join(sorted(R["rules"] - base["rules"]))) if R["rules"] - base["rules"] else "")
@@ -1553,6 +1650,9 @@ def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
     if used_all:
         print("  assumptions behind the rows (default, low..high; change with assume): " + ", ".join(
             f"{n}={A0[n]:g} ({ASSUMPTIONS[n][1]:g}..{ASSUMPTIONS[n][2]:g})" for n in sorted(used_all)))
+    if any_immune:
+        print(f"  ranking: {', '.join(any_immune)} give immunity for seconds; compare them with the resist rows by "
+              f"the enemy's damage timing, not by the EHP columns")
     print("  detail: per-number rows, the low..high range per row and each effect's own line are in the long form")
 
 
@@ -1563,6 +1663,7 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
     print(f"\nCOMPARE for {base['hero']} at {boons} boons (boons held fixed: you spend souls you already have)")
     print("  current items: " + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none"))
     print("  " + target_words(kw))
+    print("  " + shred_words(base))
     for line in conditional_lines(base):
         print("  now, " + line)
     for cname in cands:
@@ -1959,6 +2060,12 @@ def main(argv=None):
     ap.add_argument("--target", help="enemy hero: its max HP, resists, debuff resist and headshot reduction are used")
     ap.add_argument("--target-souls", type=int, help="enemy souls (default: yours)")
     ap.add_argument("--target-items", nargs="*", default=[], help="enemy items")
+    ap.add_argument("--attacker-items", nargs="*", default=None,
+                    help="items of the enemies hitting you: their resist shred is applied to your resists (default: "
+                         "--target-items when given, said so; give with no names for none)")
+    ap.add_argument("--enemy-shred", default=None,
+                    help="resist shred on you as a figure, e.g. bullet=10,spirit=18 (several sources: spirit=8+10); "
+                         "added to the attacker items' shred")
     ap.add_argument("--target-bullet-resist", type=float, default=None, help="enemy bullet resist %% (overrides --target)")
     ap.add_argument("--target-spirit-resist", type=float, default=None, help="enemy spirit resist %% (overrides --target)")
     ap.add_argument("--target-debuff-resist", type=float, default=None, help="enemy debuff resist %% (overrides --target)")
@@ -2070,8 +2177,9 @@ def main(argv=None):
     if a.target_hp is not None: t_hp = a.target_hp
     if a.target_crit is not None: t_cr = a.target_crit
     pk = parse_pickups(a.pickups)
+    es = parse_enemy_shred(D, a, hk, souls, A)
     kw = dict(dist=a.dist, target_br=t_br, target_sr=t_sr, barrier=a.barrier, target_crit=t_cr, A=A, imbue=imbue,
-              target_hp=t_hp, target_dr=t_dr, damage_mix=mix, pickups=pk)
+              target_hp=t_hp, target_dr=t_dr, damage_mix=mix, pickups=pk, enemy_shred=es)
     R = compute(D, hk, keys, boons, tiers, **kw)
     if a.compare and a.compact:
         level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)

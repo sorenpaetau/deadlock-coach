@@ -93,7 +93,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [3] Jettison Fuel (cd 14 s): Burst Damage 111.7 (95 + 0.95 x SP) = **112**
   - not counted: Damage Per Second: scales with weapon damage, calculator does not model it
 - [4] Close The Deal (cd 100 s): Damage 177.6 (160 + 1 x SP) = **178**
-  - not counted: Falling Damage 4.6: per hit/stack/metre, the count is not in the files
+  - not counted: Falling Damage 4.6 (= 3 + 0.09 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Gun: 47.3 sustained DPS x 10 s = **473**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -185,7 +185,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 - Strix Salvo: Damage 67.9: a second hit row; only the largest hit is counted (can't tell if both land)
 - Chimera Mk1: Explosion Damage: scales with weapon damage, calculator does not model it
 - Jettison Fuel: Damage Per Second: scales with weapon damage, calculator does not model it
-- Close The Deal: Falling Damage 4.6: per hit/stack/metre, the count is not in the files
+- Close The Deal: Falling Damage 4.6 (= 3 + 0.09 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Strix Salvo: channel time missing in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.

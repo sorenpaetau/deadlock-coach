@@ -93,7 +93,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Full Auto (cd 25 s): 0 counted
   - not counted: boosts the hero's own gun (Fire Rate 20): not modelled by the calculator
-  - not counted: Spirit Damage Per Bullet 2.8: per hit/stack/metre, the count is not in the files
+  - not counted: Spirit Damage Per Bullet 2.8 (= 2 + 0.045 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [4] Telekinesis (cd 105 s): Damage 217.6 (200 + 1 x SP) = **218**
 - Gun: 53.0 sustained DPS x 10 s = **530**
 
@@ -219,7 +219,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 - Card Trick: Bonus Damage 60%: damage as a percent of something else, not modelled
 - Full Auto: boosts the hero's own gun (Fire Rate 20): not modelled by the calculator
-- Full Auto: Spirit Damage Per Bullet 2.8: per hit/stack/metre, the count is not in the files
+- Full Auto: Spirit Damage Per Bullet 2.8 (= 2 + 0.045 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

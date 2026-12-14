@@ -87,7 +87,7 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Serrated Knives (cd 16 s): 0 counted
   - not counted: Current Health Damage 4%: damage as a percent of something else, not modelled
-  - not counted: Bleed DPS Per Knife 12.3: per hit/stack/metre, the count is not in the files
+  - not counted: Bleed DPS Per Knife 12.3 (= 10 + 0.13 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [2] Slice and Dice (cd 10 s): Impact Damage 146.1 (125 + 1.2 x SP) = **146**
 - [3] Bloodletting (cd 10 s): 0 counted
   - not counted: no damage number on the card
@@ -166,7 +166,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Serrated Knives: Current Health Damage 4%: damage as a percent of something else, not modelled
-- Serrated Knives: Bleed DPS Per Knife 12.3: per hit/stack/metre, the count is not in the files
+- Serrated Knives: Bleed DPS Per Knife 12.3 (= 10 + 0.13 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

@@ -91,7 +91,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Spectral Wall (cd 30 s): Damage 72.9 (60 + 0.731203 x SP) = **73**
 - [4] Heavy Barrage (cd 155 s): 0 counted
-  - not counted: Damage Per Rocket 24.5: per hit/stack/metre, the count is not in the files
+  - not counted: Damage Per Rocket 24.5 (= 21 + 0.2 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Gun: 68.7 sustained DPS x 10 s = **687**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -190,7 +190,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Heavy Barrage: Damage Per Rocket 24.5: per hit/stack/metre, the count is not in the files
+- Heavy Barrage: Damage Per Rocket 24.5 (= 21 + 0.2 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

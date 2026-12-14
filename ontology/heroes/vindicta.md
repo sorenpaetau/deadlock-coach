@@ -88,12 +88,12 @@ No items. Gun = sustained DPS x 10 s (reloads included). Rotation = one cast of 
 Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Stake (cd 18 s): Damage 93.8 (85 + 0.5 x SP) = **94**
 - [2] Flight (cd 42 s): 0 counted
-  - not counted: Spirit Damage Per Bullet 13.2: per hit/stack/metre, the count is not in the files
+  - not counted: Spirit Damage Per Bullet 13.2 (= 10 + 0.18 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [3] Crow Familiar (cd 16 s): Impact Damage 53.1 (40 + 0.744 x SP) = **53**
   - not counted: Bleed Damage 2.2%: damage as a percent of something else, not modelled
 - [4] Assassinate (cd 40 s): Damage 106.4 (90 + 0.93 x SP) = **106**
   - not counted: boosts the hero's own gun (Headshot Damage 20): not modelled by the calculator
-  - not counted: Max Bonus Damage 210.5: per hit/stack/metre, the count is not in the files
+  - not counted: Max Bonus Damage 210.5 (= 170 + 2.3 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Gun: 53.7 sustained DPS x 10 s = **537**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -187,10 +187,10 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Flight: Spirit Damage Per Bullet 13.2: per hit/stack/metre, the count is not in the files
+- Flight: Spirit Damage Per Bullet 13.2 (= 10 + 0.18 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Crow Familiar: Bleed Damage 2.2%: damage as a percent of something else, not modelled
 - Assassinate: boosts the hero's own gun (Headshot Damage 20): not modelled by the calculator
-- Assassinate: Max Bonus Damage 210.5: per hit/stack/metre, the count is not in the files
+- Assassinate: Max Bonus Damage 210.5 (= 170 + 2.3 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

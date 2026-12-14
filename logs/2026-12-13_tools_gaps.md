@@ -231,3 +231,50 @@ Actions and outcomes.
 - Tests: eval/test_coach_tools.py RecordCheckTests (skip without records) and a pickups/imbue tool test.
 - Checks: unittest 4 modules 72 tests OK; selfcheck failures 0, structured cross-check 0 differ; both dry runs
   exit 0. ontology/structured untouched (no rebuild or page regeneration needed).
+
+## Round 4 (test-3 gap reports: data/reviews/154070738_context_gaps_test3.md, 153174882_context_gaps_test3.md)
+
+Re-ran the 12 complained-about calls through `coach/tools.py` run_tool (script and before/after outputs in the
+session scratchpad, not kept). Sizes before -> after: calculator vs Shiv 4,657 -> 5,570 (shred and immunity lines
+added); what_answers Shiv 5,696 -> 3,088, Lash 6,713 -> 4,105, Haze (build) 6,870 -> 4,431; opinion 'spirit'
+10,397 -> 4,516, 'unspent souls' 6,925 -> 5,844, 'dying to one hero' 5,325 -> 4,098; interaction Unstoppable vs
+Death Slam 1,505 -> 1,739 (damage line added); `target` / `target_spirit_resist` argument errors -> read as
+`source` / `target_spirit_resist_pct` and said.
+
+1. Enemy shred on the holder: `compute(..., enemy_shred={"bullet": [..], "spirit": [..]})` applies it to the
+   holder's resists with `resist_vs_shred` (subtract_stacked, the settled wiki rule); `R["bullet_resist_own"]`,
+   `R["spirit_resist_own"]`, `R["enemy_shred"]` kept. `shred_of()` reads an enemy build's item shred (fight
+   averages). CLI `--attacker-items`, `--enemy-shred`; target items used as the attacker's when neither is given
+   (said loudly); none given -> "NONE ASSUMED" line. Tool args `attacker_items`, `enemy_shred`. Shiv case:
+   Celeste spirit resist 12.0% -> 4.0% (Mystic Vulnerability 8%); Spirit Resilience spirit EHP +57% -> +50%.
+2. Immunity candidates: compact compare row tagged "[IMMUNITY: not ranked on EHP]" with the seconds in words and
+   a ranking line at the end; owned immunity printed on the "now" line.
+3. what_answers by hero: compact damage part now `damage_section_short` (hits, threshold procs at the build,
+   top 3 answers by name, pointer to the ranked list); no generic bullet list, no barrier list, no "left out".
+   New `damage_type_text(kind)` behind what_answers effect 'spirit damage' / 'bullet damage' / 'melee damage':
+   shop answers only, ranked, shred-carrying items marked ("also shreds enemies' spirit resist").
+4. Escalating Exposure: the files carry both: `TechArmorDamageReduction -8` (label "Spirit Resist On Spirit
+   Damage", the shred inherited from Mystic Vulnerability) and `MagicIncreasePerStack 4.5` x 12 stacks (spirit
+   amp on the holder's damage) plus the holder's own `TechResist 17`. structured/ already has both rows
+   (spirit resist shred 8, damage amp 4.5/stack) and the calculator both channels. The tester was half right:
+   the record side's item-debuff section shows it under shred only. Scan of every shred/amp row against its stat
+   key and tooltip: no confusion found; Warden's Binding Word key is `BulletArmorReduction` but the T1 text says
+   "+20% more Bullet Damage" from Warden: filed as an outgoing amp per the text (correct).
+5. opinion: section matching scored (exact > whole word / prefix > substring), one section returned, other
+   matches listed by heading; short form above 4,500 characters; every principle's 'Who says it' keeps its
+   counts and the named creators by name (Reddit as a count); the page's long header replaced by a one-line
+   legend (full header only on the contents call); KIND line shortened. Source-tag regex now drops any bracket
+   holding only ids, 2-part slugs included ([farm-danscara], [counter-video], [ashires-macro, yt-...]); test
+   scans all 10 pages after stripping.
+6. interaction: a source's damage line with no answer from the tool is listed with "X has no resist, immunity
+   or damage cut against this spirit damage in the files". Compact compare: equal EHP columns printed once with
+   why; melee column note says bullet resist also reduces melee. Aliases per tool (interaction target/ability ->
+   source, item/counter -> answer; calculator target -> target_hero; what_answers items/tiers/souls; opinion
+   heading/query) and a generic missing/extra `_pct` mapping; the result says how each argument was read.
+7. Hero sheets: "Light Eater: Damage 21.0" now shows "(= 15 + 0.34 x SP, at the mid-game point's Spirit
+   Power)" (build_hero_sheets.py; 15 sheets regenerated). ability_numbers holder text: a record sample can read
+   lower than the stat panel after a purchase in the last ~60 s (investment lag) or when later items are counted.
+- Tests: eval/test_coach_tools.py test_gap_report_calls_round4; two older assertions updated (legend, 'left out').
+- Checks: unittest 4 modules 75 tests OK; selfcheck failures 0, structured cross-check 0 differ; record_check
+  unchanged (exact 260/199/251, unexplained 12/12/14); both dry runs exit 0. ontology/structured JSON untouched
+  (query.py only), so no rebuild or effects-page regeneration.

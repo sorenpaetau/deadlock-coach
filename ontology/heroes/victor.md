@@ -92,7 +92,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
   - not counted: no damage number on the card
 - [3] Aura of Suffering (cd 2 s): Damage 19.4 (0.0 + 1.1 x SP) + Max DPS 104.7/s x 8 s (Duration header 8 s) = **857**
 - [4] Shocking Reanimation (cd 240 s): Damage 235.2 (200 + 2 x SP) = **235**
-  - not counted: Damage per Bullet 7.1: per hit/stack/metre, the count is not in the files
+  - not counted: Damage per Bullet 7.1 (= 6 + 0.06 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Gun: 62.2 sustained DPS x 10 s = **622**
 
 What +10 spirit power and +10% weapon damage add (no items otherwise; investment bonus unchanged):
@@ -212,7 +212,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 ## 6. Not known from the files
 
 - Jumpstart: Current Health 15%: damage as a percent of something else, not modelled
-- Shocking Reanimation: Damage per Bullet 7.1: per hit/stack/metre, the count is not in the files
+- Shocking Reanimation: Damage per Bullet 7.1 (= 6 + 0.06 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

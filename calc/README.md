@@ -65,6 +65,15 @@ Two views of the target's resist: "after shred" assumes every shred you own is o
 used for "sustained DPS vs target"); "fight average" multiplies each conditional shred by its uptime
 assumption and is used for every "in a fight" number.
 
+Enemy shred on you (2026-12-13): `--attacker-items ...` (the items of the enemies hitting you) and/or
+`--enemy-shred bullet=10,spirit=8+10` lower your own resists before effective HP, by the settled rule (resists
+multiply, shreds multiply separately, then subtract [wiki: `ontology/mechanics/wiki_lookups.md` section 2]).
+With `--target` and `--target-items` but no attacker flag, the target's items are used as the attacker's and the
+note says so; with neither, the report says "enemy shred on you: NONE ASSUMED". Item shred uses the item models'
+fight averages (`shred_of()`); hero abilities' shred (Slice and Dice) is not modelled: give it as a figure.
+In `--compare`, a candidate that gives immunity (Metal Skin, Ethereal Shift) is flagged on its row with the
+seconds in words and is not ranked against resist on EHP, which cannot price seconds.
+
 ## Checks (`--selfcheck`, 2026-12-13)
 
 - 45 of 45 heroes: burst and sustained DPS, per-boon gains, health and SP per boon match `hero-data.json`,

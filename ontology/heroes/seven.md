@@ -91,7 +91,7 @@ Rotation at mid (10,100 souls, tiers 2,2,2,2), the arithmetic:
 - [1] Lightning Ball (cd 26 s): Damage Per Second 83.8/s x 6 s (card stat Lifetime 6 s) = **503**
 - [2] Static Charge (cd 22 s): Damage 48.9 (35 + 0.792137 x SP) = **49**
 - [3] Power Surge (cd 32 s): 0 counted
-  - not counted: Shock Damage 24.5: per hit/stack/metre, the count is not in the files
+  - not counted: Shock Damage 24.5 (= 18 + 0.37 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - [4] Storm Cloud (cd 205 s): Strike Damage 83.8 (75 + 0.5 x SP) + Damage Per Second 105.6/s x 10 s (channel time 14 s, capped at the 10 s window) = **1,139**
 - Gun: 60.4 sustained DPS x 10 s = **604**
 
@@ -174,7 +174,7 @@ Each line: the lean, the rule (see README), and the number that triggered it.
 
 ## 6. Not known from the files
 
-- Power Surge: Shock Damage 24.5: per hit/stack/metre, the count is not in the files
+- Power Surge: Shock Damage 24.5 (= 18 + 0.37 x SP, at the mid-game point's Spirit Power): per hit/stack/metre, the count is not in the files
 - Ability damage against more than one target, bounces, and how many ticks of a damage-per-second effect really land.
 - Cooldown reduction, ability range and duration items are not applied anywhere on this page.
 - Headshot multiplier: x1.65 with the hero crit bonus scaling the +0.65 part, as the calculator uses, is from the wiki, not the files (a convar says 1.25, which the wiki says is not the hero multiplier) [wiki: Weapon Damage].

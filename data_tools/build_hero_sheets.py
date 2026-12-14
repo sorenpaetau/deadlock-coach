@@ -260,7 +260,10 @@ def rotation(D, hk, R, tiers):
         for d in dmg:
             title = prop_title(card, d["key"])
             if COUNT_RE.search(d["key"]) or COUNT_TITLE_RE.search(title):
-                e["skipped"].append(f"{d['name']} {fmt(d['value'])}" + (f" ({title.strip(':')})" if title else "")
+                e["skipped"].append(f"{d['name']} {fmt(d['value'])}"
+                                    + (f" (= {fmt(d['base'])} + {g(d['k'])} x SP, at the mid-game point's Spirit Power)"
+                                       if d.get("k") else "")
+                                    + (f" ({title.strip(':')})" if title else "")
                                     + ": per hit/stack/metre, the count is not in the files")
             elif d["other_scaling"]:
                 e["skipped"].append(f"{d['name']}: also scales with {', '.join(d['other_scaling'])}, not applied")

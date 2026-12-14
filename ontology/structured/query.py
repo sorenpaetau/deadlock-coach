@@ -874,7 +874,7 @@ def answers_for_hero(name, compact=False, build=None, items=()):
                 seen.setdefault(line, head.split(" · ")[0] + " " + g[0]["fact_effect"])
             out.append(f"{head} → {line}")
         out += item_threat_lines(items)
-        out += damage_section(hid, top=4, build=build)
+        out += damage_section_short(hid, build=build)
         return "\n".join(out)
     out = [f"{_name(hid)}: answers per effect that works against enemies (items only)"]
     groups, seen = {}, {}
@@ -1117,6 +1117,87 @@ def _build_hits(hid, build):
     return out
 
 
+def _shred_items(kind):
+    """Item ids that put resist shred of this damage kind on enemies (for marking them in answer lists)."""
+    eff = f"effect:{'bullet' if kind == 'melee' else kind}_resist_shred"
+    return {r["s"] for r in applications if r["o"] == eff and r["s"].startswith("item:")}
+
+
+def damage_type_text(kind):
+    """Every shop answer to one damage type, ranked by size, short lines ('what_answers' with effect 'spirit
+    damage'): immunity, resist (innate and conditional), damage-cut procs, cuts on the enemy, barriers. Hero
+    abilities' own resist is left out (not a shop answer)."""
+    rows = damage_answer_rows(kind)
+    shred = _shred_items(kind)
+    out = [f"Shop answers to {kind} damage, ranked by size (game files for each number; 'inferred' = linked through "
+           f"a stat). Resists multiply with your other resist [wiki]."]
+    if kind == "melee":
+        out.append("  " + MELEE_NOTE)
+    if rows["immune"]:
+        out.append("  immune: " + "; ".join(f"{x['item']} ({_item_tag(x['item_id'])})"
+                                            + (f" {x['magnitude']:g}{x['unit']}" if x["magnitude"] else "")
+                                            + (f" — {_short_cond(x['condition'], 60)}" if x["condition"] else "")
+                                            for x in rows["immune"]))
+    if rows["resist"]:
+        out.append("  resist (innate % / + conditional %):")
+        for x in rows["resist"]:
+            bits = [f"{x['innate']:g}%"] if x["innate"] else []
+            bits += [f"+{m:g}% {_short_cond(c, 40)}" for m, c in x["conditional"]]
+            note = (f" — also shreds enemies' {'bullet' if kind == 'melee' else kind} resist: on an enemy's build it is "
+                    f"a threat to you; the resist is the holder's" if x["item_id"] in shred else "")
+            out.append(f"    {x['item']} {' '.join(bits)} ({_item_tag(x['item_id'])}){note}")
+    for x in rows["proc"]:
+        th = (f", threshold {x['threshold']:g} per hit" if x.get("threshold") and "threshold" not in x["condition"]
+              else "")
+        out.append(f"  {x['how']} · {x['item']} ({_item_tag(x['item_id'])}) {x['magnitude']:g}{x['unit']} off "
+                   f"{_short_cond(x['condition'], 60)}{th}")
+    if rows["enemy"]:
+        out.append("  on the enemy (cuts their outgoing damage while applied): " + ", ".join(
+            f"{x['item']} {x['magnitude']:g}{x['unit']}" + (f" {_short_cond(x['condition'], 30)}" if x["condition"] else "")
+            for x in rows["enemy"]))
+    if rows["barrier"]:
+        out.append("  " + barrier_line(rows["barrier"]))
+    if kind == "spirit":
+        out.append("  not an answer: Metal Skin and Plated Armor stop bullets only [wiki 12]")
+    out.append("  (each item's conditions and citations: lookup the item; the per-row source list: 'detail')")
+    return "\n".join(out)
+
+
+def damage_section_short(hid, build=None):
+    """The compact damage part of a hero's answers: per damage type the kit's abilities deal, the hits and only
+    what is specific to this hero (threshold procs against its hits, at the build), plus the top answers by name;
+    the full ranked lists sit behind what_answers 'spirit damage' / 'bullet damage' / 'melee damage'."""
+    kit = _kit_damage(hid)
+    out = [f"Damage the kit's abilities deal (game files; base kit, no items: what this enemy actually dealt is in the "
+           f"match record):"]
+    bh = _build_hits(hid, build) if build else None
+    if build:
+        out.append(f"  build used for the hits and thresholds: tiers {','.join(str(t) for t in build.get('tiers') or [0] * 4)}, "
+                   f"Spirit Power {build.get('spirit') or 0:g} ({build.get('said') or 'given'})")
+    for kind in ("spirit", "bullet", "melee"):
+        srcs = kit.get(kind, [])
+        if not srcs:
+            continue
+        out.append(f"  {kind}: " + "; ".join(f"{a} {t}" for a, t, _ in srcs))
+        hits = [h for _, _, h in srcs if h]
+        if bh is not None:
+            hits = [(a, max(v for _, v, _ in bh[a]), 0, bh[a][0][2]) for a in dict.fromkeys(h[0] for h in hits) if a in bh]
+        rows = damage_answer_rows(kind)
+        for line in damage_answer_lines(kind, hits, top=0, barriers=False):
+            if line.startswith(("confirmed · ", "inferred · ")) and " over " in line:
+                out.append("    " + line)
+        top = []
+        if rows["immune"] and kind != "melee":
+            top.append("immune " + ", ".join(x["item"] for x in rows["immune"][:3]))
+        if rows["resist"]:
+            top.append("resist " + ", ".join(
+                f"{x['item']} {x['innate'] + max([c[0] for c in x['conditional']] or [0]):g}%" for x in rows["resist"][:3]))
+        out.append(f"    top answers: {'; '.join(top)} (ranked list with conditions: what_answers effect '{kind} damage')")
+    out.append("  gun: bullet damage (every hero shoots" + ("" if kit.get("bullet") else "; no ability deals bullet damage")
+               + "); answers: what_answers effect 'bullet damage'. Barriers absorb every type (in each type's list).")
+    return out
+
+
 def damage_section(hid, top=DAMAGE_TOP, build=None):
     """Lines: per damage type the kit deals (card damage lines, base kit with no items), its sources and the
     ranked shop answers (damage_answer_lines); the gun is always listed as bullet damage. With a build
@@ -1302,7 +1383,7 @@ def interaction(answer, source, compact=False):
     pair = {tool, sid}
     source_keys = {r["o"][7:] for r in applications if r["s"] == sid}
     lines = list(_modifiers(tool, sid))
-    blocks = []
+    blocks, undamped = [], []
     for r in relations:
         if r["s"] in pair and (r["q"].get("related_ability") in pair
                                or r["p"] == "upgrades_into" and r["o"] in pair):
@@ -1342,6 +1423,16 @@ def interaction(answer, source, compact=False):
                 blocks[-1][0].append(head)
             else:
                 blocks.append(([head], matches))
+        elif eid[7:] in DAMAGE_KEYS:
+            undamped.append((fact, _damage_types(eid[7:], [fact])))
+    # the source's damage with no line from this answer: listed anyway, so its absence reads as "does not reduce"
+    # and not as "the source deals no damage"
+    dmg_lines = []
+    for fact, types in undamped:
+        t = "/".join(types) or "untyped"
+        dmg_lines.append(f"- {_compact(fact) if compact else _answer_line('', fact)}\n    {_label(tool)} has no "
+                         f"resist, immunity or damage cut against this {t} damage in the files; the answers to {t} "
+                         f"damage: what_answers effect '{types[0] if types else 'spirit'} damage'")
     if compact and blocks:
         merged = []
         for heads, matches in blocks:
@@ -1372,15 +1463,14 @@ def interaction(answer, source, compact=False):
         for effs, short in merged:
             lines.append("- " + " | ".join(effs))
             lines.extend("    " + m for m in short)
-        return "\n".join(lines)
+        return "\n".join(lines + dmg_lines)
     for heads, matches in blocks:
         lines.append(heads[0])
         lines.extend("  also: " + h.split(" applies spirit damage on enemy ", 1)[-1] for h in heads[1:])
         lines.extend("  " + line for line in matches)
-    if blocks:
-        pass
-    else:
+    if not blocks:
         lines += _type_mismatch(tool, sid)
+    lines += dmg_lines
     if not lines:
         return f"Unknown interaction between {_label(tool)} and {_label(sid)}. {_cite(entities[tool])} {_cite(entities[sid])}"
     return "\n".join(lines)
