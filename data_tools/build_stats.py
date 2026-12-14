@@ -3,7 +3,11 @@
 Writes stats/heroes/<slug>.md, stats/baselines.md, stats/README.md. Evidence to weigh, never instruction.
 Kept apart from ontology/ (game facts) and playbook/ (opinion) so the coach can run with or without it.
 
+Also writes stats/matchups.json: every hero-vs-enemy pair (whole match, and same lane), as counts, for the coach's
+off-by-default `measured.matchups` section (coach/sections.py).
+
 Usage: python data_tools/build_stats.py [--log logs/2026-12-12_behaviour_stats.md]
+       python data_tools/build_stats.py --matchups-only     (only stats/matchups.json; cached responses only)
 Stdlib only. Every response is cached in data/api_cache/ (sha1 of URL); re-runs reuse the cache, so to refresh,
 delete the cache or move the window. Window and rank filter are the constants below.
 """
@@ -361,9 +365,36 @@ def main():
             header("see silver.md") + "\n# Silver (transformed)\n\nSame hero id (80) as Silver; the API does not split "
             "the forms. All behaviour stats are in [silver.md](silver.md).\n")
 
+    matchups_json(heroes, hs, counters, lane_counters)
     baselines(heroes, shop, matches, player_rows)
     readme(matches, player_rows, hero_pages)
     return hero_pages
+
+
+def matchups_json(heroes, hs=None, counters=None, lane_counters=None):
+    """stats/matchups.json: {about, window, build, badge, heroes: {name: {matches, wins, vs: {enemy: [wins,
+    matches]}, vs_lane: {enemy: [wins, matches]}}}} at >= 101 (the badge the hero pages rank matchups on), every
+    pair kept with its count (the reader decides what is thin). Counts, not reasons."""
+    if hs is None:
+        hs = {ASC: {r["hero_id"]: r for r in api("/v1/analytics/hero-stats", **F(ASC))}}
+        counters = {ASC: api("/v1/analytics/hero-counter-stats", same_lane_filter="false", min_matches=1, **F(ASC)) or []}
+        lane_counters = api("/v1/analytics/hero-counter-stats", same_lane_filter="true", min_matches=1, **F(ASC)) or []
+    name = lambda i: heroes.get(i, {}).get("name")
+    out = {}
+    for hid, h in sorted(heroes.items(), key=lambda kv: kv[1]["name"]):
+        a = hs[ASC].get(hid)
+        out[h["name"]] = {"matches": a["matches"] if a else 0, "wins": a["wins"] if a else 0,
+                          "vs": {name(r["enemy_hero_id"]): [r["wins"], r["matches_played"]]
+                                 for r in counters[ASC] if r["hero_id"] == hid and name(r["enemy_hero_id"])},
+                          "vs_lane": {name(r["enemy_hero_id"]): [r["wins"], r["matches_played"]]
+                                      for r in lane_counters if r["hero_id"] == hid and name(r["enemy_hero_id"])}}
+    doc = {"about": "deadlock-api /v1/analytics/hero-counter-stats (vs: enemy team, any lane; vs_lane: "
+                    "same_lane_filter=true) and hero-stats; [wins, matches] of the hero in matches against that "
+                    "enemy. Behaviour counts, not reasons. Built by data_tools/build_stats.py.",
+           "window": WINDOW, "build": BUILD, "badge": f">= {ASC}", "thin_below": THIN, "heroes": out}
+    with open(os.path.join(STATS, "matchups.json"), "w", encoding="utf-8", newline="\n") as f:
+        json.dump(doc, f, ensure_ascii=False, indent=0, sort_keys=True)
+        f.write("\n")
 
 
 # ---- baselines ----------------------------------------------------------------------------------------
@@ -577,6 +608,10 @@ def readme(matches, player_rows, hero_pages):
 
 
 if __name__ == "__main__":
+    if "--matchups-only" in sys.argv:
+        matchups_json(load_assets()[0])
+        print(f"stats/matchups.json; calls: {len(CALLS)} ({sum(1 for c in CALLS if not c[3])} live)")
+        sys.exit(0)
     n = main()
     live = [c for c in CALLS if not c[3]]
     fails = [c for c in CALLS if isinstance(c[1], str) and c[1] != "cache"]
