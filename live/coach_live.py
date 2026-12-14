@@ -9,13 +9,17 @@ of the same match -> state read) -> one Anthropic Messages API call -> publish d
 to data/live/session_<match_id>.jsonl. The hub's Live tab (hub/server.py, /api/live) shows latest.json.
 
 Prompt (coach/snapshot_prompt.md is the template; its prompt block is read at start):
-  system  = instructions + rules pages + out/items.md + the opinion layer        (cache breakpoint 1)
+  tools   = coach/tools.py definitions (calculator, ability_numbers, lookup, what_answers, interaction, opinion)
+  system  = instructions + rules pages + out/items.md (or its one-line index, --items index) + the opinion layer
+                                                                                 (cache breakpoint 1: tools+system)
   user    = hero block (same all match)                                          (cache breakpoint 2)
               your whole sheet (ontology/heroes/); teammates one line each, with what they give allies;
               per enemy the compact card from ontology/structured/query.py, damage numbers and upgrade lines,
               each enemy-facing effect with its shop answers (answers_for_hero), the sheet's damage profile
             + enemy items in play (structured item cards, de-duplicated, at most 25 lines)
             + the state read (both change every press)
+Then a tool loop (coach/loop.py): the model may call tools for up to --tool-rounds rounds (default 2), then
+answers; --tool-rounds 0 sends no tools (the earlier single call).
 The API key is read only from the ANTHROPIC_API_KEY environment variable; it is never printed or written.
 Without it the script says so once and runs as --dry-run. The only network call is to api.anthropic.com.
 
@@ -35,6 +39,10 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
+if PROJECT not in sys.path:
+    sys.path.insert(1, PROJECT)
+from coach import tools as CT          # noqa: E402  (coach/tools.py, coach/loop.py)
+from coach import loop as CL           # noqa: E402
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2026-10-21"
@@ -65,11 +73,17 @@ TEMPLATE = "coach/snapshot_prompt.md"
 LIVE_ADDENDUM = """LIVE MODE (this overrides the template above where they differ):
 - Output only the four labelled parts, each starting on its own line exactly as **Read**:, **Buy**:, **Play**:,
   **Can't see**: . Nothing before or after them, no "Working notes". At most 110 words in total.
-- No calculator output is attached; the numbers in the state read (spend, steps, max HP / EHP, souls in hand
-  against tier prices) are the arithmetic you have. Item prices and stats are in the item list.
+{tools_line}
 - The hero block in the user message covers the heroes on the board: the player's whole sheet (marked you),
   one line per teammate with what it gives allies, and a card per enemy with each effect's shop answers.
   The enemy items in play (actives and effects on enemies) sit next to the state read."""
+TOOLS_LINE = """- The player is waiting in a match: each tool round costs them seconds. Answer straight away when the item list,
+  the cards and the state read settle it; call tools (several in one round if you need several) only when a
+  number or a lookup would change the pick. Tool rounds are capped; a note says when none are left."""
+NO_TOOLS_LINE = """- No tools and no calculator output in this mode; the numbers in the state read (spend, steps, max HP / EHP,
+  souls in hand against tier prices) are the arithmetic you have. Item prices and stats are in the item list."""
+ITEMS_HEAD = {"full": f"=== {ITEMS} (every shop item; Enhanced / Corrupted lines are deltas) ===",
+              "index": f"=== {ITEMS}, one line per item (the `lookup` tool gives the full entry) ==="}
 
 
 # ------------------------------------------------------------------ small helpers
@@ -119,16 +133,19 @@ def write_json_atomic(path, obj):
 
 
 # ------------------------------------------------------------------ static context (cached)
-def template_prompt():
-    """The prompt block of coach/snapshot_prompt.md, without its placeholder lines and the Working-notes part."""
-    md = read_text(TEMPLATE)
+def template_prompt(tools=True, path=TEMPLATE):
+    """The prompt block of a template (coach/snapshot_prompt.md), without its placeholder lines and the
+    Working-notes part; without tools, also without the paragraph about tools ("You have tools...")."""
+    md = read_text(path)
     m = re.search(r"## The prompt\s*```\n(.*?)\n```", md, re.S)
     if not m:
-        raise SystemExit(f"{TEMPLATE}: prompt block not found")
+        raise SystemExit(f"{path}: prompt block not found")
     paras = re.split(r"\n\s*\n", m.group(1))
     keep = []
     for p in paras:
         if p.lstrip().startswith("Then, under a"):
+            continue
+        if not tools and p.lstrip().startswith("You have tools"):
             continue
         lines = [ln for ln in p.splitlines() if not re.search(r"\{[^}]+\}", ln)
                  and not re.match(r"\s*</?(rules_and_numbers|opinion|state_read)\b", ln)]
@@ -153,12 +170,20 @@ def opinion_layer():
     return sec or "", which
 
 
-def static_system():
-    parts = [template_prompt(), LIVE_ADDENDUM, "<rules_and_numbers>"]
+def rules_block(items="full"):
+    """<rules_and_numbers>: the four mechanics pages and the item list (whole, or the one-line index)."""
+    parts = ["<rules_and_numbers>"]
     for p in RULES_PAGES:
         parts.append(f"=== {p} ===\n{read_text(p).strip()}")
-    parts.append(f"=== {ITEMS} (every shop item; Enhanced / Corrupted lines are deltas) ===\n{read_text(ITEMS).strip()}")
+    body = read_text(ITEMS).strip() if items == "full" else CT.item_index()
+    parts.append(f"{ITEMS_HEAD[items]}\n{body}")
     parts.append("</rules_and_numbers>")
+    return "\n\n".join(parts)
+
+
+def static_system(tools=True, items="full"):
+    addendum = LIVE_ADDENDUM.format(tools_line=TOOLS_LINE if tools else NO_TOOLS_LINE)
+    parts = [template_prompt(tools), addendum, rules_block(items)]
     op, which = opinion_layer()
     parts.append(f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
                  f'source="{SITUATIONS}, section {which}">\n{op}\n</opinion>')
@@ -477,30 +502,39 @@ def enemy_items(q, R):
 
 
 # ------------------------------------------------------------------ the model call (raw HTTPS, urllib)
-def request_body(model, system_text, sheets, state, think, ttl="1h", items=""):
+def request_body(model, system_text, sheets, state, think, ttl="1h", items="", tools=None):
     # Both breakpoints get the same TTL (a longer TTL may not follow a shorter one; shared/prompt-caching.md).
+    # Tools render before system, so breakpoint 1 caches tools + system together.
     cc = {"type": "ephemeral", "ttl": "1h"} if ttl == "1h" else {"type": "ephemeral"}
     fresh = (items + "\n\n" if items else "") + f"<state_read>\n{state}\n</state_read>\n\nWrite the message now."
-    body = {
-        "model": model,
+    body = {"model": model}
+    if tools:
+        body["tools"] = tools
+    body.update({
         "system": [{"type": "text", "text": system_text, "cache_control": dict(cc)}],
         "messages": [{"role": "user", "content": [
             {"type": "text", "text": sheets, "cache_control": dict(cc)},
             {"type": "text", "text": fresh},
         ]}],
-    }
+    })
+    if tools:
+        # Breakpoint 3 (5 min): the press's own state, so a tool round re-reads it from cache instead of paying
+        # full input again. The loop adds breakpoint 4 on the newest tool results. 1h entries come first.
+        body["messages"][0]["content"][1]["cache_control"] = {"type": "ephemeral"}
     if think:
         body["thinking"] = {"type": "adaptive"}
         body["output_config"] = {"effort": "medium"}
         body["max_tokens"] = 8000
     else:
         # Thinking off where the model allows it; Opus 5.5 / Fable 5.2 always think, so effort low + more room.
+        # With tools, the tool calls themselves are output tokens: a little more room per request.
+        room = 1000 if tools else 600
         if model == "claude-sonnet-5-5":
             body["thinking"] = {"type": "between_tools"}
-            body["max_tokens"] = 600
+            body["max_tokens"] = room
         elif model == "claude-haiku-5-5":
             body["thinking"] = {"type": "disabled"}
-            body["max_tokens"] = 600
+            body["max_tokens"] = room
         else:
             body["max_tokens"] = 3000
         body["output_config"] = {"effort": "low"}
@@ -557,14 +591,32 @@ def cost_usd(model, u, ttl="1h"):
                   + u.get("output_tokens", 0) * o) / 1e6, 5)
 
 
-def press_costs(model, size, ttl, out_tokens=250):
+def press_costs(model, size, ttl, out_tokens=250, tool_out=150, tool_result_tokens=1500):
     """Rough USD per press from the dry-run sizes: (first press of the session, a press while both cache entries
-    are alive, a press after they expired). Equal for the first and the expired case: both rewrite everything."""
-    cached = size["system_tokens_est"] + size["hero_sheets_tokens_est"]
-    fresh = {"input_tokens": size["state_tokens_est"], "output_tokens": out_tokens}
-    cold = cost_usd(model, dict(fresh, cache_creation_input_tokens=cached), ttl)
-    warm = cost_usd(model, dict(fresh, cache_read_input_tokens=cached), ttl)
-    return {"first_press": cold, "within_ttl": warm, "after_ttl": cold, "ttl": ttl, "assumed_output_tokens": out_tokens}
+    are alive, a press after they expired). Equal for the first and the expired case: both rewrite everything.
+    `per_tool_round` = what one extra round adds while the cache is warm: the cached prefix read again, the state
+    read, the tool call (tool_out tokens, written then re-read as input) and its results (tool_result_tokens, an
+    assumption: one or two calls of 3-6k characters) as uncached input."""
+    cached = size["system_tokens_est"] + size.get("tools_tokens_est", 0) + size["hero_sheets_tokens_est"]
+    st = size["state_tokens_est"]
+    if size.get("tools_tokens_est"):
+        # with tools the state block is a 5-minute cache write (breakpoint 3), and so are the tool results
+        five = {"ephemeral_5m_input_tokens": st}
+        one = {"ephemeral_1h_input_tokens": cached} if ttl == "1h" else {"ephemeral_5m_input_tokens": cached + st}
+        cold = cost_usd(model, {"output_tokens": out_tokens, "cache_creation": dict(five, **one)
+                                if ttl == "1h" else one}, ttl)
+        warm = cost_usd(model, {"output_tokens": out_tokens, "cache_read_input_tokens": cached,
+                                "cache_creation": five}, ttl)
+        extra = cost_usd(model, {"cache_read_input_tokens": cached + st, "output_tokens": tool_out,
+                                 "cache_creation": {"ephemeral_5m_input_tokens": tool_out + tool_result_tokens}}, ttl)
+    else:
+        fresh = {"input_tokens": st, "output_tokens": out_tokens}
+        cold = cost_usd(model, dict(fresh, cache_creation_input_tokens=cached), ttl)
+        warm = cost_usd(model, dict(fresh, cache_read_input_tokens=cached), ttl)
+        extra = None
+    return {"first_press": cold, "within_ttl": warm, "after_ttl": cold, "per_tool_round": extra, "ttl": ttl,
+            "assumed_output_tokens": out_tokens, "assumed_tool_call_tokens": tool_out,
+            "assumed_tool_result_tokens": tool_result_tokens}
 
 
 def split_parts(text):
@@ -586,7 +638,7 @@ def split_parts(text):
 class Coach:
     def __init__(self, a):
         self.a = a
-        self.live_dir = rel("data/live")
+        self.live_dir = os.path.abspath(a.out_dir)
         self.readings_dir = os.path.abspath(a.readings)
         os.makedirs(self.live_dir, exist_ok=True)
         os.makedirs(self.readings_dir, exist_ok=True)
@@ -596,9 +648,12 @@ class Coach:
             print("ANTHROPIC_API_KEY is not set: running as --dry-run (no model call).", flush=True)
         self.match_id = None
         t = time.perf_counter()
-        self.system_text, self.opinion_section = static_system()
-        print(f"static context: {len(self.system_text):,} chars (~{est_tokens(len(self.system_text)):,} tokens), "
-              f"opinion section '{self.opinion_section}'", flush=True)
+        self.tools = CT.definitions() if a.tool_rounds > 0 else None
+        self.system_text, self.opinion_section = static_system(bool(self.tools), a.items)
+        tchars = len(json.dumps(self.tools, ensure_ascii=False)) if self.tools else 0
+        print(f"static context: {len(self.system_text):,} chars (~{est_tokens(len(self.system_text)):,} tokens) + "
+              f"tools {tchars:,} chars (~{est_tokens(tchars):,} tokens), items {a.items}, tool rounds "
+              f"{a.tool_rounds}, opinion section '{self.opinion_section}'", flush=True)
         structured()                       # the structured ontology, loaded once
         import read_frame as RF            # pillow / numpy / winrt OCR (the existing reader)
         import read_scoreboard as SB
@@ -678,16 +733,19 @@ class Coach:
         t2 = time.perf_counter()
         sheets, board, missing = hero_sheets(R)
         items = enemy_items(structured(), R)
-        body = request_body(self.a.model, self.system_text, sheets, state, self.a.think, self.a.cache_ttl, items)
+        body = request_body(self.a.model, self.system_text, sheets, state, self.a.think, self.a.cache_ttl, items,
+                            self.tools)
         user_state = body["messages"][0]["content"][1]["text"]
-        size = {"system_chars": len(self.system_text), "hero_sheets_chars": len(sheets),
+        tchars = len(json.dumps(self.tools, ensure_ascii=False)) if self.tools else 0
+        size = {"system_chars": len(self.system_text), "tools_chars": tchars, "hero_sheets_chars": len(sheets),
                 "state_chars": len(user_state), "enemy_items_chars": len(items)}
         size.update({"system_tokens_est": est_tokens(size["system_chars"]),
+                     "tools_tokens_est": est_tokens(tchars),
                      "hero_sheets_tokens_est": est_tokens(size["hero_sheets_chars"]),
                      "state_tokens_est": est_tokens(size["state_chars"]),
-                     "note": "tokens ~ chars/4; system is cached for the session, hero sheets for the match, "
-                             "the enemy items in play and the state read are new every press (state_chars "
-                             "counts both)"})
+                     "note": "tokens ~ chars/4; tools + system are cached for the session, hero sheets for the "
+                             "match, the enemy items in play and the state read are new every press "
+                             "(state_chars counts both); each tool round adds one more request"})
         size["est_cost_usd"] = press_costs(self.a.model, size, self.a.cache_ttl)
         T["prompt_s"] = round(time.perf_counter() - t2, 3)
         warnings = list(R.get("flags", []))
@@ -703,43 +761,64 @@ class Coach:
             T["total_s"] = round(time.perf_counter() - t0, 2)
             if mtime and live:
                 T["frame_to_publish_s"] = round(time.time() - mtime, 2)
-            self.publish(dict(base, status="dry_run", message=None, parts={}, usage=None, timings=T))
+            self.publish(dict(base, status="dry_run", message=None, parts={}, usage=None, timings=T,
+                              tool_rounds_cap=self.a.tool_rounds))
             print(f"{name} [{clock}] dry run: read {T['read_s']} s, state {T['state_s']} s, prompt "
-                  f"{T['prompt_s']} s; system ~{size['system_tokens_est']:,} tok (cached), hero sheets "
-                  f"~{size['hero_sheets_tokens_est']:,} tok (cached per match), enemy items + state "
-                  f"~{size['state_tokens_est']:,} tok (items {size['enemy_items_chars']:,} chars)",
+                  f"{T['prompt_s']} s; tools ~{size['tools_tokens_est']:,} + system ~{size['system_tokens_est']:,} "
+                  f"tok (cached), hero sheets ~{size['hero_sheets_tokens_est']:,} tok (cached per match), enemy "
+                  f"items + state ~{size['state_tokens_est']:,} tok (items {size['enemy_items_chars']:,} chars)",
                   flush=True)
             c = size["est_cost_usd"]
             print(f"  est. cost at {self.a.model}, cache TTL {c['ttl']}: first press ${c['first_press']}, within TTL "
-                  f"${c['within_ttl']}, after TTL ${c['after_ttl']} (~{c['assumed_output_tokens']} output tokens)",
+                  f"${c['within_ttl']}, after TTL ${c['after_ttl']} (~{c['assumed_output_tokens']} output tokens)"
+                  + (f"; each tool round adds ~${c['per_tool_round']} (cap {self.a.tool_rounds} rounds)"
+                     if c["per_tool_round"] is not None else "; no tools"), flush=True)
+            print("  request outline (render order):\n    " + CL.describe_request(body).replace("\n", "\n    "),
                   flush=True)
+            if self.a.print_request:
+                print(json.dumps(body, ensure_ascii=False, indent=1), flush=True)
             return
         t3 = time.perf_counter()
-        resp, err = call_api(self.key, body, self.a.timeout)
+        rounds_t = []
+        res = CL.tool_loop(body, lambda b: call_api(self.key, b, self.a.timeout), CT.run_tool,
+                           max_tool_rounds=self.a.tool_rounds, tail_ttl="5m" if self.tools else None,
+                           on_round=lambda n, s, r, e: rounds_t.append(s))
         T["model_s"] = round(time.perf_counter() - t3, 2)
+        T["model_rounds_s"] = rounds_t
         T["total_s"] = round(time.perf_counter() - t0, 2)
         if mtime and live:
             T["frame_to_publish_s"] = round(time.time() - mtime, 2)
-        if err:
-            self.publish(dict(base, status="error", error=err, timings=T))
-            print(f"{name} [{clock}] {err} ({T['model_s']} s)", flush=True)
+        calls = [{k: c[k] for k in ("round", "name", "input", "is_error", "chars", "seconds")} for c in res["calls"]]
+        if res["error"] and not res["text"]:
+            self.publish(dict(base, status="error", error=res["error"], timings=T, tool_calls=calls,
+                              requests=res["requests"]))
+            print(f"{name} [{clock}] {res['error']} ({T['model_s']} s, {res['requests']} request(s))", flush=True)
             return
-        usage = resp.get("usage") or {}
-        stop = resp.get("stop_reason")
-        text = "\n".join(b.get("text", "") for b in resp.get("content", []) if b.get("type") == "text").strip()
+        usage = res["usage"]
+        stop = res["stop_reason"]
+        text = res["text"]
         status = "ok"
-        if stop == "refusal":
+        if res["status"] == "refused":
             status = "refused"
-            sd = resp.get("stop_details") or {}
+            sd = (res["last_response"] or {}).get("stop_details") or {}
             base["error"] = f"the model declined (category {sd.get('category')})"
-        elif stop == "max_tokens":
+        elif res["status"] == "max_tokens":
             warnings.append("message cut off at the max-tokens cap")
-        usd = cost_usd(resp.get("model", self.a.model), usage, self.a.cache_ttl)
+        if res["forced_final"]:
+            warnings.append("the model asked for more tools than the cap; it was made to answer without them")
+        if res["error"]:
+            warnings.append(res["error"])
+        served = res["served_by"] or self.a.model
+        usd = sum(cost_usd(served, u, self.a.cache_ttl) or 0 for u in res["usages"])
         self.publish(dict(base, status=status, message=text, parts=split_parts(text), usage=usage,
-                          served_by=resp.get("model"), stop_reason=stop, cost_usd_est=usd, timings=T))
-        print(f"{name} [{clock}] {self.a.model}: {T['model_s']} s model, {T['total_s']} s total; tokens in "
-              f"{usage.get('input_tokens')} + cache write {usage.get('cache_creation_input_tokens')} + cache read "
-              f"{usage.get('cache_read_input_tokens')}, out {usage.get('output_tokens')}; ~${usd}", flush=True)
+                          usage_per_request=res["usages"], requests=res["requests"], tool_rounds=res["tool_rounds"],
+                          tool_rounds_cap=self.a.tool_rounds, tool_calls=calls, served_by=served, stop_reason=stop,
+                          cost_usd_est=round(usd, 5), timings=T))
+        print(f"{name} [{clock}] {self.a.model}: {T['model_s']} s model ({res['requests']} request(s), "
+              f"{len(calls)} tool call(s): {', '.join(c['name'] for c in calls) or 'none'}), {T['total_s']} s total; "
+              f"tokens in {usage.get('input_tokens')} + cache write {usage.get('cache_creation_input_tokens')} + "
+              f"cache read {usage.get('cache_read_input_tokens')}, out {usage.get('output_tokens')}; ~${usd:.4f}",
+              flush=True)
         print(text + "\n", flush=True)
 
     # ---- modes
@@ -799,6 +878,13 @@ def main():
     ap.add_argument("--history", default=None,
                     help="folder of earlier readings of the same match (default: the --readings folder)")
     ap.add_argument("--timeout", type=float, default=60.0, help="seconds per API request")
+    ap.add_argument("--tool-rounds", type=int, default=2,
+                    help="rounds of tool calls the model may make before it must answer (default 2; 0 = no tools)")
+    ap.add_argument("--items", choices=("full", "index"), default="full",
+                    help="item list in the cached prompt: the whole out/items.md (default) or one line per item")
+    ap.add_argument("--out-dir", default=rel("data/live"),
+                    help="where latest.json, session_<match>.jsonl and last_request.json go (the hub reads data/live)")
+    ap.add_argument("--print-request", action="store_true", help="with --dry-run: print the whole request JSON")
     ap.add_argument("--poll", type=float, default=0.3, help="seconds between folder checks")
     a = ap.parse_args()
     if a.model not in MODELS:

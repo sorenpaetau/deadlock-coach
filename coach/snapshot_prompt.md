@@ -63,6 +63,12 @@ unknown.
 Facts outrank measured counts, and both outrank opinion. Opinion never supplies a game number; take numbers
 from the facts. If a guide's reason does not fit the facts or this match, say so and go with the facts.
 
+You have tools: a build calculator that compares candidate items for a hero and build (against a named enemy if
+you like), the real numbers of one ability for a build, full fact cards, what answers an enemy hero or effect,
+how one item meets one ability, and the full opinion pages. Each result says what kind of statement it is. Use
+one when a number or a lookup would change your answer, not to decorate it. The calculator prints the fight
+assumptions its numbers rest on and what it has no number for; if your pick rests on one of those, say so.
+
 You are smart. Tell the player what to buy or do next and why, in a few plain lines: how the game is leaning,
 the pick and its reason, what would change it, and what this snapshot cannot show you that matters. If you
 lean on a guide or Reddit view, say whose view it is, as its source line gives it. No player names.
@@ -75,5 +81,7 @@ lean on a guide or Reddit view, say whose view it is, as its source line gives i
   unknown"; the slots line is often a range because an unlocked empty flex cell and a missed padlock look alike.
 - Ults, waves and objectives are not in the read, so map advice can only be conditional; the opinion block puts
   that advice in a separate part and says so.
-- `live/coach_live.py` adds a short live-mode note of its own (output shape and length for the hub's Live tab).
+- `live/coach_live.py` adds a short live-mode note of its own (output shape and length for the hub's Live tab,
+  and that tool rounds cost the player seconds). With `--tool-rounds 0` it sends no tools and leaves out the
+  paragraph that starts "You have tools". The tools are `coach/tools.py`; the loop is `coach/loop.py`.
 - All 25 test reads come from one match, so how often each opinion line fires is measured on one game only.

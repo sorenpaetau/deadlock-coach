@@ -1,0 +1,230 @@
+"""Offline test of the coach's tool loop: a scripted fake model, the real tools.
+
+    python -X utf8 -m unittest -v eval.test_coach_tools          (from the repo root)
+
+No network and no API key: `call` is a fake that returns Messages-API-shaped responses from a script and records
+every request it was sent. The tools are the real ones (coach/tools.py over calc/deadlock_calc.py and
+ontology/structured/query.py), so the tool results checked here are real calculator and ontology output.
+"""
+import copy
+import json
+import os
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+from coach import loop as CL      # noqa: E402
+from coach import tools as CT     # noqa: E402
+
+
+def tool_use(id_, name, inp):
+    return {"type": "tool_use", "id": id_, "name": name, "input": inp}
+
+
+def response(content, stop, usage=None):
+    return {"id": "msg_fake", "type": "message", "role": "assistant", "model": "fake-model", "content": content,
+            "stop_reason": stop, "usage": usage or {"input_tokens": 10, "output_tokens": 5,
+                                                    "cache_read_input_tokens": 100,
+                                                    "cache_creation_input_tokens": 0}}
+
+
+class FakeModel:
+    """Returns scripted responses in order; a callable script entry gets the request and builds the response."""
+
+    def __init__(self, script):
+        self.script = list(script)
+        self.requests = []
+
+    def __call__(self, body):
+        self.requests.append(copy.deepcopy(body))
+        step = self.script.pop(0)
+        return (step(body) if callable(step) else step), None
+
+
+def base_body():
+    return {"model": "fake-model", "max_tokens": 1000, "tools": CT.definitions(),
+            "system": [{"type": "text", "text": "You are a Deadlock coach.",
+                        "cache_control": {"type": "ephemeral", "ttl": "1h"}}],
+            "messages": [{"role": "user", "content": [
+                {"type": "text", "text": "<hero_sheets>...</hero_sheets>", "cache_control": {"type": "ephemeral", "ttl": "1h"}},
+                {"type": "text", "text": "<state_read>Celeste 20k souls vs Drifter</state_read>",
+                 "cache_control": {"type": "ephemeral"}}]}]}
+
+
+def breakpoints(body):
+    n = sum(1 for t in body.get("tools") or [] if "cache_control" in t)
+    n += sum(1 for b in body.get("system") or [] if "cache_control" in b)
+    for m in body["messages"]:
+        if isinstance(m["content"], list):
+            n += sum(1 for b in m["content"] if "cache_control" in b)
+    return n
+
+
+class ToolLoopTests(unittest.TestCase):
+    def test_two_real_tools_then_answer(self):
+        fake = FakeModel([
+            response([{"type": "thinking", "thinking": "", "signature": "sig-1"},
+                      tool_use("t1", "calculator", {"hero": "Celeste", "souls": 20000,
+                                                    "items": ["Extra Spirit", "Mystic Burst"],
+                                                    "candidates": ["Improved Spirit", "Spirit Resilience"],
+                                                    "target_hero": "Drifter"}),
+                      tool_use("t2", "ability_numbers", {"name": "Static Charge", "tier": 3, "duration_pct": 22,
+                                                         "target_debuff_resist_pct": 25})], "tool_use"),
+            response([{"type": "text", "text": "**Read**: x\n**Buy**: Improved Spirit\n**Play**: y\n**Can't see**: z"}],
+                     "end_turn"),
+        ])
+        res = CL.tool_loop(base_body(), fake, CT.run_tool, max_tool_rounds=2, tail_ttl="5m")
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["requests"], 2)
+        self.assertEqual(res["tool_rounds"], 1)
+        self.assertIn("Improved Spirit", res["text"])
+        self.assertEqual([c["name"] for c in res["calls"]], ["calculator", "ability_numbers"])
+        self.assertFalse(any(c["is_error"] for c in res["calls"]))
+        second = fake.requests[1]
+        # the assistant turn goes back unchanged, thinking block and signature included
+        self.assertEqual(second["messages"][1]["content"][0]["signature"], "sig-1")
+        results = second["messages"][2]["content"]
+        self.assertEqual([b["tool_use_id"] for b in results if b["type"] == "tool_result"], ["t1", "t2"])
+        calc_text, ab_text = results[0]["content"], results[1]["content"]
+        # real calculator output: labelled, the compare section, the assumptions it rests on
+        self.assertTrue(calc_text.startswith("[kind: GAME FACTS + ARITHMETIC"))
+        self.assertIn("+ Improved Spirit", calc_text)
+        self.assertIn("+ Spirit Resilience", calc_text)
+        self.assertIn("target: Drifter", calc_text)
+        self.assertIn("assumptions used (default, low..high)", calc_text)
+        self.assertIn("no number for:", calc_text)
+        # real ontology numbers: timers.md's worked example (2.44 s, 1.83 s after 25% debuff resist)
+        self.assertIn("Stun Duration: 2.44s", ab_text)
+        self.assertIn("= 1.83 [wiki]", ab_text)
+        # one tail breakpoint on the newest tool results, never more than four in all
+        self.assertIn("cache_control", results[-1])
+        self.assertLessEqual(breakpoints(second), 4)
+        self.assertNotIn("_tail", json.dumps(second))
+
+    def test_tool_error_goes_back_to_the_model(self):
+        fake = FakeModel([
+            response([tool_use("t1", "calculator", {"hero": "Celestee", "items": ["Extra Spirit"]}),
+                      tool_use("t2", "lookup", {"name": "Nonexistent Item", "kind": "item"}),
+                      tool_use("t3", "no_such_tool", {})], "tool_use"),
+            response([tool_use("t4", "calculator", {"hero": "Celeste", "items": ["Extra Spirit"],
+                                                    "candidates": ["Improved Spirit"]})], "tool_use"),
+            response([{"type": "text", "text": "answer"}], "end_turn"),
+        ])
+        res = CL.tool_loop(base_body(), fake, CT.run_tool, max_tool_rounds=3)
+        self.assertEqual(res["status"], "ok")
+        self.assertEqual(res["text"], "answer")
+        errs = [c for c in res["calls"] if c["is_error"]]
+        self.assertEqual([c["name"] for c in errs], ["calculator", "lookup", "no_such_tool"])
+        sent = fake.requests[1]["messages"][2]["content"]
+        self.assertTrue(all(b.get("is_error") for b in sent))
+        self.assertIn("Unknown hero 'Celestee'", sent[0]["content"])
+        self.assertIn("Unknown item", sent[1]["content"])
+        self.assertIn("no tool named", sent[2]["content"])
+        self.assertFalse(res["calls"][-1]["is_error"])          # the retry with the right name worked
+
+    def test_round_cap_forces_an_answer(self):
+        def greedy(n):
+            return response([tool_use(f"g{n}", "lookup", {"name": "Metal Skin"})], "tool_use")
+
+        def answer_only_if_no_tools(body):
+            # the fake obeys tool_choice none, as the API does
+            assert body.get("tool_choice") == {"type": "none"}, body.get("tool_choice")
+            return response([{"type": "text", "text": "final without tools"}], "end_turn")
+
+        fake = FakeModel([greedy(1), greedy(2), greedy(3), answer_only_if_no_tools])
+        res = CL.tool_loop(base_body(), fake, CT.run_tool, max_tool_rounds=2, tail_ttl="5m")
+        self.assertEqual(res["text"], "final without tools")
+        self.assertEqual(res["tool_rounds"], 2)
+        self.assertEqual(res["requests"], 4)
+        self.assertTrue(res["forced_final"])
+        # after round 2 the results carry the "no tool calls left" note
+        self.assertEqual(fake.requests[2]["messages"][-1]["content"][-1]["text"], CL.LAST_ROUND_NOTE)
+        # the third call was refused by the cap, not run
+        self.assertTrue(res["calls"][-1].get("refused_by_cap"))
+        self.assertEqual(fake.requests[3]["messages"][-1]["content"][0]["content"], CL.CAP_ERROR)
+        for r in fake.requests:
+            self.assertLessEqual(breakpoints(r), 4)
+
+    def test_zero_rounds_sends_tool_choice_none(self):
+        fake = FakeModel([lambda body: response([{"type": "text", "text": "ok " + body["tool_choice"]["type"]}],
+                                                "end_turn")])
+        res = CL.tool_loop(base_body(), fake, CT.run_tool, max_tool_rounds=0)
+        self.assertEqual(res["text"], "ok none")
+        self.assertEqual(res["requests"], 1)
+
+    def test_api_error_and_refusal(self):
+        res = CL.tool_loop(base_body(), lambda b: (None, "API error 529 overloaded_error: busy"), CT.run_tool)
+        self.assertEqual(res["status"], "error")
+        self.assertIn("529", res["error"])
+        fake = FakeModel([response([], "refusal")])
+        self.assertEqual(CL.tool_loop(base_body(), fake, CT.run_tool)["status"], "refused")
+
+
+class ToolTests(unittest.TestCase):
+    def test_every_tool_labels_its_kind(self):
+        cases = {
+            "calculator": {"hero": "Haze", "souls": 20000, "items": ["Swift Striker"], "candidates": ["Toxic Bullets"]},
+            "ability_numbers": {"name": "Sleep Dagger", "tier": 2},
+            "lookup": {"name": "Metal Skin"},
+            "what_answers": {"effect": "stun", "source": "Static Charge"},
+            "interaction": {"answer": "Dispel Magic", "source": "Static Charge"},
+            "opinion": {"page": "enemy_comp", "find": "Spellbreaker"},
+        }
+        self.assertEqual(sorted(cases), sorted(CT.FUNCS))
+        for name, inp in cases.items():
+            r = CT.run_tool(name, inp)
+            self.assertFalse(r["is_error"], (name, r["content"][:300]))
+            self.assertTrue(r["content"].startswith("[kind: "), name)
+        op = CT.run_tool("opinion", cases["opinion"])["content"]
+        self.assertIn("OPINION, not fact", op)
+        self.assertIn("How to read the source lines", op)      # the page's own header is kept
+
+    def test_bad_inputs_are_readable_errors(self):
+        for name, inp in [("calculator", {}), ("calculator", {"hero": "Haze", "ability_tiers": [5]}),
+                          ("ability_numbers", {"name": "Static Charge", "tier": "three"}),
+                          ("what_answers", {"hero": "Haze", "effect": "stun"}), ("opinion", {"page": "nope"}),
+                          ("lookup", "not an object")]:
+            r = CT.run_tool(name, inp)
+            self.assertTrue(r["is_error"], name)
+            self.assertTrue(r["content"].startswith("error"), r["content"])
+
+    def test_definitions_are_deterministic(self):
+        self.assertEqual(json.dumps(CT.definitions()), json.dumps(CT.definitions()))
+        self.assertEqual([d["name"] for d in CT.definitions()], sorted(CT.FUNCS))
+
+
+MATCH = os.path.join(ROOT, "data", "matches", "153174882.json")
+
+
+@unittest.skipUnless(os.path.exists(MATCH), "match 153174882 record not local (data/ is gitignored)")
+class ReviewRequestTests(unittest.TestCase):
+    def test_review_request_and_loop_offline(self):
+        from types import SimpleNamespace
+        import json as _json
+        from coach import review as RV
+        with open(MATCH, encoding="utf-8") as f:
+            match = _json.load(f)
+        F, R, hero = RV.roster(match, "celeste")
+        self.assertEqual(hero, "Celeste")
+        self.assertEqual(sum(1 for p in R["players"] if p.get("you")), 1)
+        sheets, board, missing = RV.LV.hero_sheets(R)
+        self.assertEqual(missing, [])
+        a = SimpleNamespace(model="claude-opus-5-5", max_tokens=16000, effort="high", cache_ttl="5m")
+        body = RV.request_body(a, RV.system_text("index"), sheets, "## Result\n- facts here", hero, "153174882")
+        self.assertEqual(breakpoints(body), 2)
+        self.assertNotIn("tool_choice", body)
+        fake = FakeModel([
+            response([tool_use("r1", "what_answers", {"hero": "Drifter"}),
+                      tool_use("r2", "opinion", {"page": "enemy_comp", "section": "Heavy healing"})], "tool_use"),
+            response([{"type": "text", "text": "# Review\nfine"}], "end_turn")])
+        res = CL.tool_loop(body, fake, CT.run_tool, max_tool_rounds=8, tail_ttl="5m")
+        self.assertEqual(res["text"], "# Review\nfine")
+        self.assertFalse(any(c["is_error"] for c in res["calls"]), res["calls"])
+        self.assertEqual(breakpoints(fake.requests[1]), 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
