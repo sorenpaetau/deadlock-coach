@@ -436,3 +436,13 @@ loaded build's title".
 - Records 154153943 / 154159841: HTTP 429 (hourly quota) on 4 single tries spread over the round; stopped.
 - Checks: dry runs OK; unittest 84 of 85, the failure is test_buy_moment_calls_round5 (coach/tools.py output
   length 1,727 > 1,600), coach/tools.py is being changed by the tools side right now.
+
+# Round 7 (2026-12-14): requests regenerated on the landed tools round
+- Code: coach_live.own_items_since: the state read's "You" section (from the older Tab read) drops items gone at
+  the shop read without an upgrade from its conditional-effects list and says "Not held any more at this shop
+  read" (44:16: Restorative Shot).
+- Regenerated: data/buy_tests/match3_round5 (6), match3b_round2 (4), match3c_round2 (4); 47-71k chars. Tool list
+  and current hero sheets checked; a calculator call with the 34:25 block's arguments shows the DEBUFF ON SEVEN and
+  DENIES lines.
+- Records 154153943 / 154159841: one try each, HTTP 429 (hourly quota); stopped.
+- unittest: all pass.

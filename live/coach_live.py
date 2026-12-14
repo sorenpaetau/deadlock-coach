@@ -854,6 +854,8 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
     BMM.fold_slots(st, rec, clock)            # the HUD under the shop is the player's own
     notes += BM.fold_shop(st, rec, clock)
     block, snap, inv = BM.render(rec, st, R, D, clock, clock_note, tab_note, hero)
+    if tab and state:
+        state = own_items_since(state, tab[2], hero, inv, BM.Items(D))
     BM.moment(st, rec, R, clock, snap, inv)
     build = BM.settled_build(st["shop"])
     I = BM.Items(D)
@@ -871,6 +873,30 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
     full |= {p["hero"].rstrip("?") for p in rich}
     return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo,
                   "inv": inv, "build": build, "full_enemies": full}
+
+
+def own_items_since(state, tab_rd, hero, inv, I):
+    """Round 7: the state read's 'You' section is built from the older Tab read. Items held then and gone at this
+    shop read without an upgrade holding them (sold) are taken out of its conditional-effects list, and the
+    section says so."""
+    me = next((p for p in tab_rd.get("players") or [] if ((p.get("hero") or {}).get("value") or "").lower()
+               == (hero or "").lower()), None)
+    then = [x for x in ((me or {}).get("items") or {}).get("value") or [] if x and x != "?hidden"]
+    holds = set(inv) | {c for x in inv for c in I.comps(x)}
+    gone = [x for x in dict.fromkeys(then) if x not in holds]
+    if not gone or not inv:
+        return state
+    out = []
+    for ln in state.splitlines():
+        m = re.match(r"(\s+Calculator .*conditional effects not modelled: )(.*)$", ln)
+        if m:
+            keep = [x.strip() for x in m.group(2).split(",") if x.strip() not in gone]
+            ln = m.group(1) + (", ".join(keep) or "none")
+        out.append(ln)
+        if ln.startswith("You ("):
+            out.append(f"  Not held any more at this shop read (sold; the numbers in this section still count them): "
+                       f"{', '.join(gone)}")
+    return "\n".join(out)
 
 
 def trim_state_for_buy(state):
