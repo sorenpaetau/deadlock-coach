@@ -1,11 +1,12 @@
 {
-  "updated": "2026-12-13 (evening)",
+  "updated": "2026-12-13 20:40",
   "note": "Kept by the lead agent. The hub page shows this as-is, so nobody has to ask what is going on. The repo is public at github.com/sorenpaetau/deadlock-coach.",
   "running": [
-    "Timers: cooldowns, durations and the items that change them, plus the effects that had no number (Opus)",
-    "Red team of the playbook: is the consensus real, are the facts in the advice right (Opus)",
-    "Red team of the match-data tools: where the reader and the match-facts script crash or are silently wrong (Opus)",
-    "Waiting on Codex: break-the-ontology brief is GitHub issue 2"
+    "Calculator: model every item and how abilities respond to a build (Opus)",
+    "Playbook fixes: honest source counts, rebuilt live summary, shorter coach brief (Opus)",
+    "Wiki lookups: how duration, cooldown, resist and damage modifiers combine (Opus, browser pane)",
+    "Capture running for a second normal match (data/screens/match2)",
+    "Codex: break-the-ontology audit, GitHub issue 2 (was cut off by the restart)"
   ],
   "next": [
     {
@@ -74,9 +75,8 @@
     }
   ],
   "settled_today": [
-    {
-      "title": "The ontology is split by kind of fact",
-      "detail": "ontology/structured/ (rebuilt from the game files: 481 entities, 1,937 relations, 28 rules, 161 wiki-confirmed rows) is the source for who applies, removes, blocks and reduces what. The effects page, the effects section of the hero sheets, the hub graphs and the live coach's hero cards are generated from it. Rules, formulas, wiki answers and open questions stay in the prose pages. See ontology/COMPARISON.md"
-    }
+    "Timers and scaling are in the structured ontology: upgrade tiers, spirit coefficients, which timers items change, ability_numbers() for a given build",
+    "Match-data tools audited and fixed (data_tools/REDTEAM.md)",
+    "Opinion layer audited (playbook/REDTEAM.md); fixes in progress"
   ]
 }
