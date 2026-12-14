@@ -133,3 +133,131 @@ out/items.md; the `%` placeholders; new goldens; docs. Start: HEAD `85db741`, tr
   status table at the top of each audit file.
 - Python after step 5 (tracked, lines / files): calc 5,391/6, coach 4,205/9, data_tools 5,148/13, eval 1,854/8,
   game 808/7, hub 815/2, live 6,497/19, ontology 5,939/12; total 30,657 in 76 files.
+
+# Trial fixes (2026-12-14, after data/buy_tests/trial_2026-12-14)
+
+Brief (from the lead): six bugs the stand-in trial found; bug fixes only, no new modelling. Start: HEAD `2eea150`.
+Written as I go.
+
+## 1. `build` crashed with several candidates
+- Reproduced at match3_round5/shop_000608_079 with the trial's list (Fortitude, Silencer, Fury Trance, Inhibitor,
+  Colossus, Counterspell): `TypeError: sequence item 1: expected str instance, dict found`. Pairs one by one: only
+  Fortitude + Colossus fails. Cause: `calc/shop.shared_components` returned `shared_component_words`' dict (per
+  candidate, for the fight model's table) and `t_build` (and `deadlock_calc --compare`) joined / printed it as
+  text. It fires only when two candidates upgrade the same owned component, so "one candidate per call worked".
+- Fix: `shared_components` returns text, one line per shared component ("Fortitude and Colossus both upgrade your
+  Extra Health: ...").
+- Tests: `StatPanelTests.test_candidates_sharing_a_component` (fails on the old code); `SavedMomentToolTests`
+  calls bound `build` with the first three rows of each saved moment's candidates section (plain, `together`,
+  with `enemy`), 14 moments. Note: that sweep passes on the old code too: none of the 14 moments' first three
+  candidates share a component.
+- Found on the way: `BoundToolTests` had never run. Its `setUpClass` stored the bound runner as `cls.run`, which
+  replaced `TestCase.run`, so unittest called the runner instead of the tests and counted nothing (44 tests ran,
+  not 49). Renamed to `cls.runner` (a staticmethod). One of its tests then failed on its own argument (`counters`
+  with target "stun" and `by`: `by` needs an ability or item); it now uses an enemy ability.
+
+## 2. `together`
+- `build {"candidates": [...], "together": true}`: `calc/shop.package` buys them in the order given against the
+  current inventory (`_candidate` per item on the running item list, so a later upgrade of an earlier buy or a
+  shared component is priced as the shop would), sums list prices and what is paid, counts slots (an item that
+  consumes a component takes its slot), checks them against free slots (+1 with `sell`), and computes the stat
+  panel after, the spending steps crossed, the damage-mix EHP and ability changes. Same arithmetic as
+  `candidate`; nothing new modelled. Rendered as one block ("= together: A + B: list prices ..., you pay ...").
+- Example (match3_round5/shop_234822_035, Venator): Fortitude + Hollow Point: list 6,400, pay 5,600, needs 1 of
+  5 slots, max health 2,136 -> 2,812, weapon +66% -> +82%, crosses the weapon (+46 -> +62) and vitality
+  (+15 -> +38) steps.
+- Test: `StatPanelTests.test_together_one_purchase`.
+
+## 3. Own ability tiers
+- Scoring setup: data/screens/match3 holds three matches; score_abilities needs one match per readings folder.
+  Split readings_r4's Tab readings by the match id read on screen (unread ids: the neighbour's; the frames between
+  the Seven match's end and the Bebop match's first id, tab_0042xx-0046xx, go to Bebop) into a scratch folder.
+  `python -X utf8 -I live/score_abilities.py data/matches/<id>.json data/screens/match3 <split>/<id> --hero <H>`;
+  matches 1 and 2 as before (data/screens + data/screens/readings, data/screens/match2 + its readings).
+- What the frames show (crops of the panel, bottom centre):
+  - Bebop, tab_004734_181: an opaque green item tooltip lies over the ultimate's column. Its green is within
+    the bought-pill tolerance, so the column read as three bought pills: T3, unlocked. The memory keeps the
+    highest read per ability ("tiers only go up"), so that one frame made the ult T3 for the rest of the match
+    (7:13, 16:30, 19:31, 31:07). Reader error.
+  - Seven: not a misread. The ult column was read once at 5:51 as locked (a white "UNLOCK" block; the record
+    unlocks it at 5:50), then never again until 17:15: at 7:53 a translucent tooltip covered it, on other frames
+    no panel, and at 17:15 the next pill was drawn white (affordable, recommended), which the reader did not know.
+    The memory stamped every column with the latest panel read's time, so a 5:51 "locked" was shown as fresh.
+    Lightning Ball T1 likewise came from the 7:53 read (T2 at 7:54 in the record).
+  - Bebop's "Grapple Arm T1" at 16:30: read 15:26, the record's T2 at 15:23: clock-model timing.
+- Fix in live/read_abilities.py (no frame-specific numbers): a column is read only when the panel background
+  shows in the gaps below T1, between the pills and above T3 (y 1263, 1234, 1205, 1175, same x band as the pill
+  sample); a cover does not leave those gaps. A bright pill (mean > 150, green >= red: pale green, light green,
+  white) is the affordable next tier. One white block over the whole column (pills and gaps) is a locked,
+  unlockable column: tier 0, unlocked False.
+- live/buy_memory.py: each own column keeps its own read time (`t_col`); a column not readable on a frame keeps
+  its older value and older time.
+- coach/snapshot.py: each ability carries `age_s` (its column's read). The second source, your column's
+  scoreboard bars (max-kept in the memory), is compared: when both are read and differ (a locked ability counts
+  as 0 on the board), the tier is None with an `unknown` line naming both reads. On the 14 moments this fired on
+  none (after the reader fix the two agree).
+- Readings: `data/screens/match3_out/readings_r5` = r4 with `ability_panel` and the board `ability_tiers`
+  recomputed by the fixed reader (script in the session scratch: copy, then `RA.own_panel` / `RA.board` per Tab
+  reading, as read_frame does); 144 Tab readings, 24 panel reads changed, every change from None to a value or
+  the tooltip column from T3 to None.
+- Scores, own upgrade panel tiers, right / wrong / unread (score_abilities, its clock model):
+
+  | match | before | after |
+  |---|---|---|
+  | 153174882 Celeste (m1) | 83 / 0 / 11 | 89 / 0 / 5 |
+  | 154070738 Celeste (m2) | 159 / 0 / 14 | 170 / 0 / 3 |
+  | 154141192 Venator (3a) | 221 / 0 / 15 | 231 / 0 / 5 |
+  | 154153943 Seven (3b) | 33 / 0 / 22 | 39 / 0 / 16 |
+  | 154159841 Bebop (3c) | 167 / 24 / 46 | 186 / 25 / 26 |
+
+  Unlocked: the same right / unread as the tiers in m1, m2, 3a, 3b (0 wrong); 3c 183 / 8 / 46 -> 203 / 8 / 26.
+  Board bars unchanged (that code did not change): m1 1148/0/32, m2 2093/0/44, 3a 2766/1/139, 3b 705/10/31,
+  3c 2457/187/238.
+  3c's "wrong" (and its board's 187) are the scorer's clock, not the reader: the on-screen clock stood at 10:00
+  for about a minute of captures (00:54:24-00:55:20), so one capture-to-clock offset for the match is up to a
+  minute off before that. Scored with each frame's own clock read instead (frames with no clock read left out,
+  including the tooltip frame): 3c 175/0/35 -> 190/0/20; 3b 27/0/21 -> 33/0/15; 3a 194/0/15 -> 204/0/5;
+  m2 139/0/13 -> 149/0/3; m1 82/1/11 -> 88/1/5 (the same one cell wrong before and after). Nothing got worse.
+- eval/compare_screen_record.py: own tiers now compared at each column's own read time, plus "own tier, each"
+  (one ability at a time); default input sections_v3. On sections_v2 (before): own tiers 5 agree / 1 timing /
+  8 differ; each 42 / 6 timing / 8 differ. On sections_v3 (after): own tiers 8 / 6 timing / 0 differ / 0 not
+  read; each 46 / 10 timing / 0 differ. The timing rows are reads that were right when made and are labelled
+  with their age in the request (Seven's ult "locked (as of 5:51, 7 min ago)").
+- Tests: `OwnPanelReader` in eval/test_sections.py (a drawn panel: tiers, a column under a green tooltip is not
+  read, the UNLOCK block, a white next pill); both fail on the old reader.
+
+## 4. Ages on old reads
+- coach/sections.py `as_of(now, age)`: " (as of 5:10, 7 min ago)" for a read older than 60 s; several ages give
+  "as of 4:54-11:06, up to 8 min ago". Used once per line: Score, You (K/D/A, net worth), Rich, Your side brings
+  (teammates' items), Enemies bring (their items), and per ability when the columns were read at different times.
+- Death summary (screen panels): "(deaths 3, 5 of your 7, panels read 7:09, 9:10, the last 7 min ago; deaths 6,
+  7 since have no panel, so who killed you then is not known; ...)" before the list of who did the damage.
+- Bound tools: the "from this moment" line names the age of the enemy build it filled in, e.g. "Drifter's items,
+  souls, tiers (items as of 5:51, 7 min ago; souls and tiers as of 11:06, 2 min ago)" (build, counters, ability
+  holder).
+- Tests: `AgesAndCounts` (eval/test_sections.py), `BoundToolTests.test_age_of_the_enemy_build_it_filled`.
+
+## 5. K/D/A against the shop's death
+- When the shop frame proves more deaths than the board's K/D/A: "K/D/A 5/0/0 and net worth 15,000 on the board
+  read at 16:03; you have died since: 1 death now". Test in `AgesAndCounts`.
+- Level 21 (request) vs 20 (record) at shop_234822_035: the HUD read 20 (the souls-table level is HUD + 1 = 21);
+  the board read net worth 15k at 16:03 (14.5-15.5k: level 21-22). The record has samples at 15:00 (11,810,
+  level 18) and 20:00 (18,279, level 24); from_record's 20 is the straight line between them. Record estimate,
+  not a reader error.
+- Consecrating Grenade T0 (request) vs T1 (record): the record's T1 point is at 16:03, the second of the last
+  panel read. Timing, not a reader error.
+
+## 6. The brief's block paragraph
+- coach/request.py: "The blocks below, in order. They are ordered for caching (what stays the same comes first),
+  not by importance: start from state.situation, plan.build and items.candidates and treat the rest as
+  reference." Section order unchanged. Test `AgesAndCounts.test_brief_says_where_to_start`.
+
+## Verify
+- Tests: 143 in five modules OK (1 expected failure). Selfcheck 0 failures. Structured rebuild identical.
+- Dry runs: match 3 (`--hero Venator --history data/screens/match3_out/readings_r5 --replay tab_000446_078
+  shop_000608_079`) ~37.8k chars, tools 11,225; match 2 (`--hero Celeste --history data/screens/match2/readings
+  --replay tab_203709_046 shop_203924_048`) ~37.9k chars. Both build.
+- data/buy_tests/sections_v3/: the 14 requests with snapshots (buy_session over readings_r5), 22,578-31,343
+  chars (mean 26,673; v2 26,368).
+- Goldens: data/goldens/make.sh now reads readings_r5; `bash data/goldens/make.sh base` (55 s): buy requests
+  identical to sections_v3, tests 143 OK, selfcheck 0, structured identical. New baseline.

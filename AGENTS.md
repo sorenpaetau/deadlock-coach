@@ -215,17 +215,20 @@ The model call itself has still not been run end to end (`hub/status.json`); eve
   measured and what is only modelled.
 - **Coach tools** (`coach/tools.py`): build, ability, lookup, counters, opinion. The live loop binds them to
   the press's Snapshot (`tools.bind`): the model names candidates and an enemy hero; the moment fills the rest.
+  `build` adds each candidate alone, or with `together` prices them as one purchase (slots, panel, steps).
   The review uses them unbound (it passes builds itself, from the facts page's "Build at mm:ss" lines).
 - **Screen reader**: see "Live match data" below and `live/NOTES.md`.
-- **Buy requests**: the baseline is `data/goldens/base` (step 5, HEAD at its end): the 14 live requests of
+- **Buy requests**: the baseline is `data/goldens/base` (remade 2026-12-14 after the trial fixes): the 14 live requests of
   `data/buy_tests/`, the 3 review dry-runs and the 3 match-facts pages, made by `bash data/goldens/make.sh base`;
   a change that is not meant to move them must leave `diff -r data/goldens/base data/goldens/<new>` empty.
-  `data/buy_tests/sections_v2/` holds the 14 requests with their Snapshots as of step 5.
+  `data/buy_tests/sections_v3/` holds the 14 requests with their Snapshots after the trial fixes (readings
+  `data/screens/match3_out/readings_r5`: r4 with the ability panel and board bars re-read).
 - **Buy cases from records** (`eval/make_buy_cases.py`): 49 cases from five records (11 / 8 / 9 / 11 / 10), no
   screenshots. The screen-vs-record check (`eval/compare_screen_record.py`, 14 moments): own items, slots, enemy
-  tiers and deaths agree; souls differ only within the record's 3-5 minute sampling; the own ultimate's tier
-  is misread on the screen (log `logs/2026-12-14_step5_bind_and_records.md`).
-- **Tests**: 128 in five modules, about 10 s; they skip without the gitignored data. One is an expected
+  tiers and deaths agree; souls differ only within the record's 3-5 minute sampling; own tiers agree or differ
+  only by timing since the upgrade-panel reader skips columns under a tooltip and each column keeps its own read
+  time (log `logs/2026-12-14_step5_bind_and_records.md`, "Trial fixes").
+- **Tests**: 143 in five modules, about 10 s; they skip without the gitignored data. One is an expected
   failure: the record check's unexplained limit with the fourth record (the late investment-step question,
   open item in `calc/README.md`).
 - Day-one measurements (corpus sizes, the graph and claim checker, the playbook check, the training-data volume,
