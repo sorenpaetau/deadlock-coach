@@ -8,7 +8,7 @@ import sys
 
 if __name__ == "__main__" and not __package__:   # run by path (test_interactions.py does): the repo root
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from ontology.structured import ability_effects, item_effects, audit, upgrade_ops  # noqa: E402
+from ontology.structured import ability_effects, item_effects, audit, upgrade_ops, numbers  # noqa: E402
 from game import catalog  # noqa: E402
 from game import text as T  # noqa: E402
 
@@ -351,14 +351,11 @@ def upgrade_scaling(card, field, stype, base, coefficient):
     return rows
 
 
-# Ability damage lines (2026-12-13, logs/2026-12-13_tools_gaps.md). The same selection as calc/deadlock_calc.py
-# (ability_props + the damage filter in ability_numbers): every card field whose display type is tech_damage, that
-# is not a percentage, a duration or a Spirit Power grant. test_interactions checks that both pick the same fields
-# and agree on the numbers. tech_damage is the game's Spirit damage icon [file], so the effect is spirit damage.
-DAMAGE_BLOCKS = ("Headers", "Duration", "Range", "Damage", "Debuff", "Health", "Cooldown", "Cast", "Buff", "Other")
-NOT_A_HIT = re.compile(r"Duration|SpiritPower|TechPower|SpiritBonus")
-TIMER_FIELDS = {"AbilityCooldown", "AbilityCharges", "AbilityCooldownBetweenCharge", "AbilityCastRange",
-                "AbilityDuration", "AbilityCastDelay", "AbilityChannelTime"}
+# Ability damage lines (2026-12-13, logs/2026-12-13_tools_gaps.md). Which card fields are damage lines is decided
+# once, in numbers.py (the one routine for ability numbers, also used by calc/deadlock_calc.py and query.py): a
+# damage display type, not a percentage, a duration or a Spirit Power grant. tech_damage is the game's Spirit damage
+# icon [file], so the effect is spirit damage.
+DAMAGE_BLOCKS, NOT_A_HIT, TIMER_FIELDS = numbers.DAMAGE_BLOCKS, numbers.NOT_A_HIT, numbers.TIMER_FIELDS
 # A damage line that only counts against a target in some health state: the condition, filled from the card's own
 # fields ({Field} = its base value, with later tiers that change it) [file + text: the ability's tooltip says when].
 DAMAGE_CONDITIONS = {
@@ -371,33 +368,18 @@ DAMAGE_CONDITIONS = {
 }
 
 
-def card_fields(card):
-    """{field: (prop, block)} in the calculator's order: Info blocks (Main props, then Alt), then DAMAGE_BLOCKS.
-    The first occurrence of a field wins, as in calc ability_props."""
-    out = {}
-    for ik in sorted(k for k in card if k.startswith("Info")):
-        sec = card[ik] or {}
-        for p in properties(sec):
-            k = p.get("Key") if isinstance(p, dict) else None
-            if k and k not in out and upgrade_ops.number(p.get("Value")) is not None:
-                out[k] = (p, ik)
-    for b in DAMAGE_BLOCKS:
-        for k, p in (card.get(b) or {}).items():
-            if k and k not in out and isinstance(p, dict) and upgrade_ops.number(p.get("Value")) is not None:
-                out[k] = (p, b)
-    return out
+card_fields = numbers.card_fields
 
 
 # Card display types that are a hit of damage, and the damage type each is [file: ability-cards.json Props Type].
-DAMAGE_CARD_TYPES = {"tech_damage": "spirit", "bullet_damage": "bullet", "melee_damage": "melee"}
+DAMAGE_CARD_TYPES = numbers.DAMAGE_CARD_TYPES
 # Scale types that change an ability's damage other than Spirit Power, boons and timers [file: Scale.Type]:
 # weapon_damage_increase / weapon_damage = the game's Weapon Damage % modifier, melee / heavy_melee = the hero's
 # melee damage, weapon_power = Kinetic Carbine's base-weapon-damage scaling [wiki].
 # ability-data BehaviourBits about channels and interrupts, kept on the ability entity (prefix 'Behavior' dropped)
 CHANNEL_BITS = ("Channelled", "CannotCancelDuringChannel", "NotSilencable", "CooldownOnChannelEnd",
                 "RefundHalfCooldownOnChannelInterrupt", "RefundFullCooldownOnChannelInterrupt", "HoldsAtMaxChannel")
-GUN_BUFF_KEY = re.compile(r"(Bonus)?(Weapon|Bullet)Damage(Bonus)?")
-OTHER_DAMAGE_SCALES = ("weapon_damage_increase", "weapon_damage", "weapon_power", "melee", "heavy_melee")
+GUN_BUFF_KEY, OTHER_DAMAGE_SCALES = numbers.GUN_BUFF_KEY, numbers.OTHER_DAMAGE_SCALES
 
 
 def damage_rows(hk, slot, card, loc):
@@ -421,14 +403,11 @@ def damage_rows(hk, slot, card, loc):
         return re.sub(r"\{(\w+)\}", fill, template)
 
     for field, (prop, block) in fields.items():
-        dtype = DAMAGE_CARD_TYPES.get(prop.get("Type"))
-        if field in TIMER_FIELDS or not dtype or field.endswith("Percent") \
-                or (loc.get(field + "_postfix") or "").strip() == "%" or NOT_A_HIT.search(field):
+        other = any(s.get("Type") in OTHER_DAMAGE_SCALES and upgrade_ops.number(s.get("Value"))
+                    for s in upgrade_ops.scales(prop))
+        dtype = numbers.damage_type(field, prop.get("Type"), loc.get(field + "_postfix"), other)
+        if not dtype:
             continue
-        if dtype == "bullet" and GUN_BUFF_KEY.fullmatch(field) and not any(
-                s.get("Type") in OTHER_DAMAGE_SCALES and upgrade_ops.number(s.get("Value"))
-                for s in upgrade_ops.scales(prop)):
-            continue   # a bonus on the hero's own bullets (Lash Grapple, Haze Bullet Dance), not an ability hit
         value = upgrade_ops.number(prop.get("Value"))
         keep = ("spirit",) + OTHER_DAMAGE_SCALES
         coeffs = {t: 0.0 for t in keep}

@@ -1543,7 +1543,7 @@ def interaction(answer, source, compact=False):
         t = "/".join(types) or "untyped"
         dmg_lines.append(f"- {_compact(fact) if compact else _answer_line('', fact)}\n    {_label(tool)} has no "
                          f"resist, immunity or damage cut against this {t} damage in the files; the answers to {t} "
-                         f"damage: what_answers effect '{types[0] if types else 'spirit'} damage'")
+                         f"damage: counters target '{types[0] if types else 'spirit'} damage'")
     if compact and blocks:
         merged = []
         for heads, matches in blocks:
@@ -1769,13 +1769,10 @@ def _timer_table(rows):
     return "\n".join(out)
 
 
-# How each step of ability_numbers is known (see ontology/mechanics/timers.md and wiki_lookups.md section 13).
-STEP_TAGS = {
-    "base": "file", "tiers": "file", "spirit": "wiki", "combine": "wiki", "duration": "inferred",
-    "cooldown": "wiki", "charge_cooldown": "inferred", "max_charges": "inferred", "range": "inferred",
-    "radius": "inferred", "resist": "wiki", "resist_combine": "inferred", "item_duration": "wiki",
-    "spirit_resist": "wiki", "bullet_resist": "wiki",
-}
+# How each step of ability_numbers is known (see ontology/mechanics/timers.md and wiki_lookups.md section 13): the
+# tags and the arithmetic live in numbers.py, the one routine for ability numbers (calc/deadlock_calc.py uses it too).
+from ontology.structured import numbers as N  # noqa: E402
+from ontology.structured.numbers import STEP_TAGS, WEAPON_STATS, OTHER_STAT_WORDS, OTHER_STAT_ARG  # noqa: E402,F401
 # Items that heal a fixed total: Ability Duration does not lengthen their heal [wiki, Superior Duration notes].
 FIXED_TOTAL_HEALS = {"item:healing_rite", "item:healing_nova", "item:rescue_beam"}
 HEAL_EFFECTS = {"effect:healing", "effect:health_regen"}
@@ -1809,16 +1806,6 @@ def _resist_exempt(source_id, effect_id):
     return None
 
 
-WEAPON_STATS = ("weapon_damage_increase", "weapon_damage")
-# the unit one coefficient step is per: "+1 per 1% bonus weapon damage", not "x bonus weapon damage %"
-OTHER_STAT_WORDS = {"weapon_damage_increase": "1% bonus weapon damage", "weapon_damage": "1% bonus weapon damage",
-                    "weapon_power": "point of base weapon damage (Kinetic Carbine [wiki])",
-                    "melee": "point of light melee damage", "heavy_melee": "point of heavy melee damage",
-                    "power_increase": "boon"}
-OTHER_STAT_ARG = {"weapon_damage_increase": "the holder's weapon damage % or build",
-                  "weapon_damage": "the holder's weapon damage % or build",
-                  "melee": "the holder's light melee or build", "heavy_melee": "the holder's heavy melee or build",
-                  "power_increase": "the holder's boons or build"}
 
 
 def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, range_pct=0.0, radius_pct=None,
@@ -1877,64 +1864,14 @@ def ability_numbers(name, spirit=0.0, tier=0, duration_pct=0.0, cdr_pct=0.0, ran
                  target_spirit_resist_pct=target_spirit_resist_pct, target_bullet_resist_pct=target_bullet_resist_pct)
 
     def scale(value, key, steps, sign, label, tag=None):
-        total = totals[key]
-        if not total:
-            return value
-        if key in combine_steps:
-            steps.append(dict(combine_steps[key]))
-        value *= 1 + sign * total / 100
-        steps.append(dict(step=f"x (1 {'+' if sign > 0 else '-'} {total:.4g}% {label})", value=round(value, 3),
-                          tag=tag or STEP_TAGS[key]))
-        return value
+        return N.scale_step(value, totals[key], sign, label, tag or STEP_TAGS[key], steps, combine_steps.get(key))
 
     def mods(value, scales, steps):
         """The caster's modifiers for the markers in `scales` (cooldown only on AbilityCooldown-type fields)."""
-        if "duration" in scales:
-            value = scale(value, "duration", steps, 1, "ability duration")
-        if "cooldown" in scales:
-            value = scale(value, "cooldown", steps, -1, "cooldown reduction")
-        if "charge_cooldown" in scales:
-            value = scale(value, "charge_cooldown", steps, -1, "faster time between charges")
-        if "max_charges" in scales and bonus_charges:
-            value += bonus_charges
-            steps.append(dict(step=f"+ {bonus_charges:g} bonus charges", value=value, tag=STEP_TAGS["max_charges"]))
-        if "range" in scales:
-            value = scale(value, "range", steps, 1, "ability range")
-        if "radius" in scales:
-            value = scale(value, "radius", steps, 1, "ability radius")
-        return value
+        return N.apply_markers(value, scales, totals, bonus_charges, steps, combine_steps)
 
     def spirit_step(value, scaling, steps, of=None):
-        for s in scaling or []:
-            if of and s.get("of", of) != of:
-                continue
-            if s["stat"] == "spirit" and spirit:
-                value += s["coefficient"] * spirit
-                steps.append(dict(step=f"+ {s['coefficient']:g} x {spirit:g} Spirit Power", value=round(value, 3),
-                                  tag=STEP_TAGS["spirit"]))
-            elif s["stat"] in WEAPON_STATS and weapon_pct is not None:
-                value += s["coefficient"] * weapon_pct
-                steps.append(dict(step=f"+ {s['coefficient'] * weapon_pct:g} ({s['coefficient']:g} damage per 1% "
-                                       f"bonus weapon damage, at {weapon_pct:g}%)",
-                                  value=round(value, 3), tag="inferred"))
-            elif s["stat"] == "power_increase" and boons is not None:
-                value += s["coefficient"] * boons
-                steps.append(dict(step=f"+ {s['coefficient']:g} x {boons:g} boons", value=round(value, 3), tag="file"))
-            elif s["stat"] in ("melee", "heavy_melee") and \
-                    (light_melee if s["stat"] == "melee" else heavy_melee) is not None:
-                m = light_melee if s["stat"] == "melee" else heavy_melee
-                value += s["coefficient"] * m
-                steps.append(dict(step=f"+ {s['coefficient'] * m:g} ({s['coefficient']:g} per point of "
-                                       f"{'light melee' if s['stat'] == 'melee' else 'heavy melee'} damage, at {m:g})",
-                                  value=round(value, 3), tag="inferred"))
-            elif s["stat"] != "spirit":
-                what = OTHER_STAT_WORDS.get(s["stat"], s["stat"])
-                steps.append(dict(step=f"NOT INCLUDED: +{s['coefficient']:g} per {what}"
-                                       + (f" (give {OTHER_STAT_ARG[s['stat']]})" if s["stat"] in OTHER_STAT_ARG
-                                          else ": not modelled, formula not in the files")
-                                       + "; the number is without it",
-                                  value=value, tag="unknown"))
-        return value
+        return N.add_scaling(value, scaling, state, steps, of)
 
     props = []
     for t in e.get("timing", []):
