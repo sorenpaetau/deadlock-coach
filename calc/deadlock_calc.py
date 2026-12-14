@@ -241,11 +241,13 @@ PROJECT = os.path.dirname(HERE)
 if PROJECT not in sys.path:
     sys.path.insert(0, PROJECT)
 from game import catalog          # noqa: E402
+from game import text as T        # noqa: E402
+from game import economy          # noqa: E402
 DEFAULT_DATA = catalog.GAME_DATA
 DEFAULT_API = catalog.API_ASSETS
 DEFAULT_SHEETS = os.path.join(PROJECT, "out", "heroes")
 
-SLOT_NAME = {"Weapon": "Weapon", "Armor": "Vitality", "Tech": "Spirit"}
+SLOT_NAME = economy.SLOT_NAME
 
 # Item stat keys (in the card's "Innate" block) that feed the computed numbers. [file] keys, labels from
 # localization: BaseAttackDamagePercent = "Weapon Damage %", TechPower = "Spirit Power", etc.
@@ -387,17 +389,8 @@ class Data:
         return self.souls_rows[level - 1]["RequiredSouls"]
 
     def investment_bonus(self, slot, spent):
-        rows = self.invest[SLOT_NAME.get(slot, slot)]   # file uses Weapon / Vitality / Spirit
-        bonus, prev_t, prev_b = 0.0, 0, 0.0
-        for r in rows:
-            t, b = r["GoldThreshold"], float(r["Bonus"])
-            if spent >= t:
-                bonus, prev_t, prev_b = b, t, b
-            else:
-                if INVESTMENT_INTERPOLATE and spent > prev_t:
-                    bonus = prev_b + (b - prev_b) * (spent - prev_t) / (t - prev_t)
-                break
-        return bonus
+        # the step table uses Weapon / Vitality / Spirit
+        return economy.investment_bonus(self.invest[SLOT_NAME.get(slot, slot)], spent, INVESTMENT_INTERPOLATE)
 
 
 # ----------------------------------------------------------------------------------------- items
@@ -1689,7 +1682,8 @@ def _candidate(D, item_keys, cname):
     if owned_up:
         return ck, f"already part of {D.shop[owned_up[0]]['Name']}"
     comps = [c for c in item_keys if ck in D.builds_into.get(c, ())]
-    return ck, ([k for k in item_keys if k not in comps] + [ck], D.shop[ck]["Cost"] - sum(D.shop[c]["Cost"] for c in comps), comps)
+    pay = economy.upgrade_price(D.shop[ck]["Cost"], comps, lambda c: D.shop[c]["Cost"])
+    return ck, ([k for k in item_keys if k not in comps] + [ck], pay, comps)
 
 
 COMPACT_COLS = (("EHP vs this damage mix in a fight", "EHP mix fight"), ("EHP vs bullet in a fight", "EHP bullet fight"),
@@ -2221,7 +2215,7 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
             print(f"\n+ {it['Name']}: already part of {D.shop[owned_up[0]]['Name']}"); continue
         comps = [c for c in item_keys if ck in D.builds_into.get(c, ())]
         new_items = [k for k in item_keys if k not in comps] + [ck]
-        cost = it["Cost"] - sum(D.shop[c]["Cost"] for c in comps)      # pay the difference [record: record_check --upgrades]
+        cost = economy.upgrade_price(it["Cost"], comps, lambda c: D.shop[c]["Cost"])  # pay the difference [record: record_check --upgrades]
         R = compute(D, hkey, new_items, boons, tiers, **kw)
         rows = metric_rows(R)
         rep = f" (replaces {', '.join(D.shop[c]['Name'] for c in comps)})" if comps else ""
@@ -2359,7 +2353,7 @@ def selfcheck(D, sheets_dir):
                            a["standard_level_up_upgrades"].get("MODIFIER_VALUE_BASE_HEALTH_FROM_LEVEL")))
             checks.append(("api SP/boon", r1["spirit_power"] - r0["spirit_power"],
                            a["standard_level_up_upgrades"].get("MODIFIER_VALUE_TECH_POWER")))
-        slug = re.sub(r"[^a-z0-9]+", "-", h["Name"].lower()).strip("-")
+        slug = T.slug(h["Name"])
         sp = os.path.join(sheets_dir, slug + ".md")
         if os.path.exists(sp):
             m = re.search(r"DPS ([\d.]+) \(sustained ([\d.]+)\)", open(sp, encoding="utf-8", errors="replace").read())
@@ -2448,7 +2442,7 @@ def structured_crosscheck(D, verbose=True):
         for tiers in ((0, 0, 0, 0), (3, 3, 3, 3)):
             R = compute(D, hk, items, 0, tiers=tiers, no_invest=True)    # 0 boons: query has no boon scaling
             for a in R["abilities"]:
-                slug = lambda x: re.sub(r"[^a-z0-9]+", "_", x.lower()).strip("_")
+                slug = lambda x: T.slug(x, "_")
                 try:
                     res = Q.ability_numbers(a["name"], spirit=a["sp_eff"], tier=a["tier"], **state)
                 except ValueError:      # a name two heroes share (Silver's forms): use the entity id

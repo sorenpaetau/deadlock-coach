@@ -34,16 +34,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
+from game import record as REC  # noqa: E402
 
 
-def load(p):
-    with open(p, encoding='utf-8') as f:
-        return json.load(f)
+load = REC.load
 
 
 def mmss(t):
-    t = int(round(t))
-    return f'{t // 60}:{t % 60:02d}'
+    return T.mmss(t, signed=False)
 
 
 class Record:
@@ -55,6 +54,7 @@ class Record:
         H = cat.hero_names_by_id
         self.ITEMS = cat.items_by_id
         self.COMP = cat.components_by_id
+        self.is_shop = cat.is_shop
         self.players = sorted(self.M['players'], key=lambda p: (p['team'], p['player_slot']))
         self.hero = {p['player_slot']: H.get(p['hero_id'], f"hero{p['hero_id']}") for p in self.players}
         self.by_hero = {self.hero[p['player_slot']]: p for p in self.players}
@@ -71,14 +71,7 @@ class Record:
         return self.ITEMS.get(iid, {}).get('name', f'id{iid}')
 
     def inventory(self, p, t):
-        shop = [b for b in sorted(p.get('items') or [], key=lambda x: x['game_time_s'])
-                if self.ITEMS.get(b['item_id'], {}).get('type') == 'upgrade']
-        owned = [b['item_id'] for b in shop if b['game_time_s'] <= t
-                 and not (b['sold_time_s'] and b['sold_time_s'] <= t)]
-        consumed = set()
-        for i in owned:
-            consumed.update(self.COMP.get(i, []))
-        return Counter(self.iname(i) for i in owned if i not in consumed)
+        return Counter(self.iname(b['item_id']) for b in REC.held_buys(p, t, self.is_shop, self.COMP))
 
     def count_at(self, times, t):
         return sum(1 for x in times if x <= t)
@@ -102,17 +95,12 @@ def board_round(v):
 
 
 def frame_clocks(readings):
-    def secs(hms):
-        h, m, s = (int(x) for x in hms.split(':'))
-        return h * 3600 + m * 60 + s
-    def capd(d):          # file write time orders captures across midnight (read_frame keeps it)
-        return d['captured_epoch'] if d.get('captured_epoch') is not None else secs(d['captured'])
+    capd = T.capture_s
     raw = []
     for d in readings:
         c = (d.get('clock') or {}).get('value')
         if c:
-            mm, ss = c.split(':')
-            raw.append((int(mm) * 60 + int(ss), capd(d)))
+            raw.append((T.clock_to_s(c), capd(d)))
     offs = sorted(cap - t for t, cap in raw)
     off = offs[len(offs) // 2] if offs else 0
     out = {}
@@ -121,8 +109,7 @@ def frame_clocks(readings):
         c = (d.get('clock') or {}).get('value')
         t = None
         if c:
-            mm, ss = c.split(':')
-            t = int(mm) * 60 + int(ss)
+            t = T.clock_to_s(c)
         if t is None or abs((cap - off) - t) > 30:
             t = cap - off
         out[d['file']] = t

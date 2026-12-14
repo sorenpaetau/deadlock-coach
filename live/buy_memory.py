@@ -29,14 +29,16 @@ import match_state as MS          # noqa: E402
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
+from game import economy as ECON  # noqa: E402
 
 FLEX_CELLS = ((0, 5), (1, 4), (1, 5))
-BASE_SLOTS, FLEX_SLOTS = 9, 3
+BASE_SLOTS, FLEX_SLOTS = ECON.BASE_SLOTS, ECON.FLEX_SLOTS
 SLOT_WINDOW = 3                     # own-HUD reads the padlock count is taken over
 
 
 def mmss(t):
-    return MS.mmss(t) if t is not None else '?'
+    return T.mmss(t, signed=False, none='?')
 
 
 def new_buy():
@@ -54,7 +56,7 @@ def B(st):
 # ---------------------------------------------------------------- clock
 def note_clock(st, rd):
     """Record (capture, capture - clock) of a Tab read whose clock was read."""
-    c = MS.clock_s((rd.get('clock') or {}).get('value'))
+    c = T.parse_clock((rd.get('clock') or {}).get('value'))
     if rd.get('kind') != 'tab' or c is None or not rd.get('captured'):
         return
     cap = MS.cap_abs(rd)
@@ -68,7 +70,7 @@ def game_time(st, rd, last=10):
     """(game time in s, number of Tab reads used) of a reading (or a capture time 'HH:MM:SS'), or (None, 0)."""
     if not rd:
         return None, 0
-    cap = MS.cap_abs(rd) if isinstance(rd, dict) else MS.secs(rd)
+    cap = MS.cap_abs(rd) if isinstance(rd, dict) else T.hms_to_s(rd)
     offs = [o for c, o in B(st)['clock_offs'] if c <= cap][-last:]
     if not offs:
         return None, 0

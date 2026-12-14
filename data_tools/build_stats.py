@@ -8,13 +8,14 @@ Stdlib only. Every response is cached in data/api_cache/ (sha1 of URL); re-runs 
 delete the cache or move the window. Window and rank filter are the constants below.
 """
 import datetime as dt
-import hashlib, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+import hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
 CACHE = os.path.join(ROOT, "data", "api_cache")
 STATS = os.path.join(ROOT, "stats")
 API = "https://api.deadlock-api.com"
@@ -109,12 +110,10 @@ def pct1(x):
 
 
 def mmss(s):
-    s = int(round(s))
-    return f"{s//60}:{s%60:02d}"
+    return T.mmss(s, signed=False)
 
 
-def slug(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+slug = T.slug
 
 
 def header(sample):

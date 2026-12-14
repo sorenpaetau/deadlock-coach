@@ -17,6 +17,8 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
+from game import record as REC  # noqa: E402
 ap = argparse.ArgumentParser()
 ap.add_argument("match")
 ap.add_argument("--hero", required=True)
@@ -52,8 +54,7 @@ def itier(iid):
     try: return int(ITEMS[iid].get("item_tier") or 0)
     except (KeyError, ValueError): return 0
 def islot(iid): return ITEMS.get(iid, {}).get("item_slot_type") or "?"
-def mmss(t):
-    t = int(round(t)); s = "-" if t < 0 else ""; t = abs(t); return f"{s}{t // 60}:{t % 60:02d}"
+mmss = T.mmss
 def k1(v): return f"{v / 1000:.1f}k"
 
 def src_kind(cls):
@@ -94,18 +95,12 @@ def buys(p):
     return sorted(p.get("items") or [], key=lambda x: x["game_time_s"])
 
 def shop_buys(p):
-    return [b for b in buys(p) if is_shop(b["item_id"])]
+    return REC.shop_buys(p, is_shop)
 
 def inventory(p, t, strict=False):
-    """Shop items owned at time t (same rules as build_examples.py: bought <= t, not sold <= t,
-    components consumed by an owned upgrade). strict: the inventory just before t, i.e. bought before t and not
-    gone before t (a component consumed by an upgrade bought at t is still held)."""
-    owned = [b["item_id"] for b in shop_buys(p) if (b["game_time_s"] < t if strict else b["game_time_s"] <= t)
-             and not (b["sold_time_s"] and (b["sold_time_s"] < t if strict else b["sold_time_s"] <= t))]
-    consumed = set()
-    for i in owned:
-        consumed.update(COMP.get(i, []))
-    return [i for i in owned if i not in consumed]
+    """Ids of the shop items held at time t (game/record.py held_buys: bought <= t, not sold <= t, components
+    consumed by a held upgrade). strict: the inventory just before t."""
+    return [b["item_id"] for b in REC.held_buys(p, t, is_shop, COMP, strict)]
 
 def stat_at(p, key, t):
     """Linear interpolation of a cumulative stats series (0 at t=0; net worth starts at the 600 starting souls)."""
@@ -1385,16 +1380,13 @@ if A.screens:
     w("## Screen reading vs match record\n")
     # Every frame in the folder is assumed to be this match (the OCR'd match id is often garbled).
     # A clock that disagrees by > 30 s with the capture time (median offset) is replaced by the capture estimate.
-    def secs(hms):
-        h, m, s = (int(x) for x in hms.split(":")); return h * 3600 + m * 60 + s
     raw_frames = []
     for f in sorted(glob.glob(os.path.join(A.screens, "tab_*.json"))):
         d = load(f)
         c = (d.get("clock") or {}).get("value")
         if not c:
             continue
-        mm, ss = c.split(":")
-        raw_frames.append((int(mm) * 60 + int(ss), secs(d["captured"]), d))
+        raw_frames.append((T.clock_to_s(c), T.hms_to_s(d["captured"]), d))
     offs = sorted(cap - t for t, cap, _ in raw_frames)
     off = offs[len(offs) // 2] if offs else 0
     frames, fixed = [], []

@@ -24,13 +24,13 @@ import copy
 import glob
 import json
 import os
-import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
 
 VERSION = 1
 NEW_MATCH_GAP_S = 3600          # captures more than an hour apart: a new session
@@ -43,34 +43,8 @@ def col_key(p):
     return f"{p['team']}{p['index']}"
 
 
-def secs(hms):
-    h, m, s = (int(x) for x in hms.split(':'))
-    return h * 3600 + m * 60 + s
-
-
-def clock_s(c):
-    if not c:
-        return None
-    m = re.fullmatch(r'(\d+):(\d\d)', c)
-    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
-
-
 def mmss(t):
-    if t is None:
-        return 'n/a'
-    t = int(round(t))
-    return f'{t // 60}:{t % 60:02d}'
-
-
-def edits(a, b):
-    """Levenshtein distance."""
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    return prev[-1]
+    return T.mmss(t, signed=False, none='n/a')
 
 
 def load(path):
@@ -98,10 +72,7 @@ def new_state():
 
 
 # ---------------------------------------------------------------- same match?
-def cap_abs(rd):
-    """Capture time in seconds that keeps its order across midnight: the reading's 'captured_epoch' (file write
-    time, set by read_frame when it agrees with the file name), else the name's time of day."""
-    return rd.get('captured_epoch') if rd.get('captured_epoch') is not None else secs(rd['captured'])
+cap_abs = T.capture_s
 
 
 def same_match(st, rd, components=None):
@@ -117,7 +88,7 @@ def same_match(st, rd, components=None):
         gap += 86400                     # past midnight
     if gap > NEW_MATCH_GAP_S or gap < 0:
         return False, f'captures {gap} s apart'
-    c = clock_s((rd.get('clock') or {}).get('value'))
+    c = T.parse_clock((rd.get('clock') or {}).get('value'))
     lc = st['last_clock_s']
     if c is not None and lc is not None and c < CLOCK_RESET_TO_S and lc > CLOCK_RESET_FROM_S:
         return False, f'clock back from {mmss(lc)} to {mmss(c)}'
@@ -131,7 +102,7 @@ def same_match(st, rd, components=None):
     if len(contra) >= ROSTER_CHANGE_SLOTS:
         return False, 'roster changed (' + '; '.join(contra) + ')'
     mid = (rd.get('match_id') or {}).get('value')
-    if mid and st['match_id'] and edits(mid, st['match_id']) > 2 and c is not None and lc is not None and c < lc - 60:
+    if mid and st['match_id'] and T.edits(mid, st['match_id']) > 2 and c is not None and lc is not None and c < lc - 60:
         return False, f"match id {mid} (settled {st['match_id']}) and clock back from {mmss(lc)} to {mmss(c)}"
     return True, f'same match ({gap} s after the last frame)'
 
@@ -159,7 +130,7 @@ def update(st, rd, components=None):
             flags.append(f'new match: {why}')
         st = new_state()
     cap = cap_abs(rd)
-    c = clock_s((rd.get('clock') or {}).get('value'))
+    c = T.parse_clock((rd.get('clock') or {}).get('value'))
     # clock sanity against capture time (a misread like 27:45 -> 23:45)
     clock_used, clock_note = c, 'read'
     if st['last_clock_s'] is not None and st.get('last_clock_capture_s') is not None:

@@ -23,6 +23,7 @@ import deadlock_calc as dc  # noqa: E402
 sys.path.insert(0, PROJECT)
 from ontology.structured import query as Q  # noqa: E402
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
 
 MECH = os.path.join(PROJECT, "ontology", "mechanics")
 
@@ -84,8 +85,7 @@ def ordinal(n):
     return f"{n}{suf}"
 
 
-def slug(name):
-    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+slug = T.slug
 
 
 def clean(D, text):

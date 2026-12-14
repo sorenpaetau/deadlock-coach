@@ -64,3 +64,32 @@ Interim: the live modules and match_facts got a `ROOT` path insert so `from game
 
 Result `g1`: IDENTICAL to base (40 s instead of 79 s: the calculator's `Data` no longer re-reads the dump per tool
 call). Extras: IDENTICAL to the HEAD worktree.
+
+## 2. Shared rules, one home each (commit "shared rules")
+
+New modules: `game/text.py` (`mmss`, `clock_to_s`, `parse_clock`, `hms_to_s`, `capture_s`, `slug`, `edits`),
+`game/economy.py` (`SLOT_NAME`, `BASE_SLOTS`/`FLEX_SLOTS`, `upgrade_price`, `spent_by_slot`, `step_reached`,
+`investment_bonus`, `tier_prices`), `game/record.py` (`record_path`, `local_records`, `load`, `http_get`,
+`record_url`, `fetch_record`, `shop_buys`, `held_buys`).
+
+| rule | old copies | now |
+|---|---|---|
+| seconds -> m:ss | match_facts, build_stats, record_check, match_state, buy_memory, buy_moment, score_reader, state_read.fmt_sec, state_read clock line | `text.mmss` with `signed`/`trunc`/`none` keeping each caller's form (checked against all five old bodies on 5,006 values incl. -0.5, 59.5: 0 mismatches) |
+| m:ss -> seconds | state_read.clock_sec, match_state.clock_s, inline splits in match_facts, buy_moment, score_reader (2), score_shop | `text.clock_to_s` (raises on junk, as the split did) / `text.parse_clock` (regex, None on junk, as match_state did) |
+| hh:mm:ss -> s, capture order | match_state.secs/cap_abs, match_facts.secs, score_reader.secs/capd, score_shop.secs/cap, coach_live (MS.secs) | `text.hms_to_s`, `text.capture_s` |
+| slug | coach_live, fetch_icons, build_hero_sheets, build_stats, state_read, deadlock_calc (2 inline), structured/build (`_`) | `text.slug(name, sep)`; coach_live keeps its rstrip('?')/None wrapper |
+| edit distance | coach_live, match_state, state_read | `text.edits` |
+| upgrade price | deadlock_calc `_candidate` and report, record_check `--upgrades`, buy_moment | `economy.upgrade_price(list, held components, cost)`; which components count stays with the caller |
+| souls per slot, step reached | record_check.spent_by_slot, state_read.spend, state_read.step_now, Data.investment_bonus | `economy.spent_by_slot`, `step_reached`, `investment_bonus` |
+| slot names/counts, tier prices | deadlock_calc, state_read (SLOT_OF, 9+3, tier_prices), buy_memory 9+3, buy_moment (via state_read) | `economy` |
+| inventory at t | match_facts.inventory (strict), record_check.held_at, score_reader.Record.inventory | `record.held_buys(p, t, is_shop, components, strict)` |
+| record path/load/fetch | review (path, get, fetch with disable_steam), fetch_match_record (own urllib loop), record_check (glob, load), score_reader load | `record.*`; review and fetch_match_record both call `fetch_record` |
+
+`fetch_match_record.py` now sends `disable_steam=true` by default (the brief: one fetch, the polite one) and gained
+`--steam`; its tries, waits and messages are otherwise as before (a network error now reads `network error:
+<reason>` rather than the exception's repr). Not exercised against the network in this step.
+
+Left as is (different rules, not copies): match_facts `unspent_before` (inventory by buy index, not by time),
+match_facts `held_by_slot` (already uses `inventory`), score_shop's closure of components.
+
+Result `g2`: IDENTICAL to base; 91 tests OK; self-check 0 failures; structured identical; extras IDENTICAL.

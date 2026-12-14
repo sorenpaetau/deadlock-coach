@@ -36,6 +36,8 @@ import buy_memory as BMM          # noqa: E402
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
+from game import economy as ECON  # noqa: E402
 
 SAME_PLACE = 15          # px: a tile read at the same place in two frames
 SWITCH_MIN_TILES = 6     # a build switch needs at least this many lattice tiles in the frame ...
@@ -44,7 +46,7 @@ BUILD_DIRS = ('data/matches/builds', 'data/matches/build_versions')
 
 
 def mmss(t):
-    return MS.mmss(t) if t is not None else '?'
+    return T.mmss(t, signed=False, none='?')
 
 
 def clean_title(t):
@@ -316,8 +318,7 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
         out.append("Alive at the shop as far as the screen shows (no respawn timer) [shop screen].")
     tab_t = None
     if R and R.get('clock') and re.match(r'^\d+:\d\d$', str(R['clock'])):
-        mm, ss = R['clock'].split(':')
-        tab_t = int(mm) * 60 + int(ss)
+        tab_t = T.clock_to_s(R['clock'])
     if tab_t is not None and clock_s is not None and clock_s - tab_t > 60:
         out.insert(1 if dead_line else 0, f"Last scoreboard read {(clock_s - tab_t) / 60:.0f} min ago ({R['clock']}): deaths, enemy "
                              f"items and the soul gap may have changed since.")
@@ -330,8 +331,7 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     # souls and slots
     prices = {1: 800, 2: 1600, 3: 3200, 4: 6400}
     try:
-        import state_read as SR
-        prices = {t: v[0] for t, v in SR.tier_prices(D).items()}
+        prices = {t: v[0] for t, v in ECON.tier_prices(D.shop).items()}
     except Exception:
         pass
     lv = ((rd.get('hud') or {}).get('level') or {}).get('value')
@@ -404,7 +404,7 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
                         if pm else '? (not read)'
                 if mark is None or mark.startswith('?') or mark.startswith('sold'):
                     have = [x for x in I.comps(it) if x in owned]
-                    pay = cost - sum(I.cost(x) or 0 for x in have) if cost else None
+                    pay = ECON.upgrade_price(cost, have, lambda x: I.cost(x) or 0) if cost else None
                     m2 = (f"comp {', '.join(have)} held, pays {pay:,}" if have else f"{cost:,}") if cost else ''
                     share = [y for y in unowned_b if y != it and set(I.comps(y)) & set(have)]
                     if share:
@@ -510,7 +510,7 @@ def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
     owned_all = inv + [t['item'] for c in s.get('categories') or [] for t in c['tiles']
                        if t.get('owned_mark') and t['item'] not in owned and t['item'] not in held_comps]
     S = BMM.B(st)['slots']
-    free = (BMM.BASE_SLOTS + BMM.FLEX_SLOTS - S['locked'] - len(inv) - len(unread)) \
+    free = (ECON.BASE_SLOTS + ECON.FLEX_SLOTS - S['locked'] - len(inv) - len(unread)) \
         if S.get('locked') is not None and ncells else None
     q = lambda xs: '[' + ', '.join(f'"{x}"' for x in xs) + ']'
     args = [f"budget: {souls if souls is not None else 'null'} (souls in hand)",

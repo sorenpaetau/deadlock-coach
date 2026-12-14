@@ -32,14 +32,10 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import score_reader as SR      # noqa: E402  (Record, frame_clocks, mmss)
+from game import text as T     # noqa: E402  (score_reader puts the repo root on the path)
 
 IN_FLUX = 3
 NEAR_SAMPLE = 20
-
-
-def secs(hms):
-    h, m, s = (int(x) for x in hms.split(':'))
-    return h * 3600 + m * 60 + s
 
 
 def clock_offset(tab_readings):
@@ -47,8 +43,7 @@ def clock_offset(tab_readings):
     for d in tab_readings:
         c = (d.get('clock') or {}).get('value')
         if d.get('kind') == 'tab' and c and d.get('captured'):
-            mm, ss = c.split(':')
-            offs.append(cap(d) - (int(mm) * 60 + int(ss)))
+            offs.append(cap(d) - T.clock_to_s(c))
     offs.sort()
     if not offs:
         return None, []
@@ -57,9 +52,7 @@ def clock_offset(tab_readings):
     return med, good
 
 
-def cap(d):
-    # file write time (kept by read_frame when it agrees with the name) orders captures across midnight
-    return d['captured_epoch'] if d.get('captured_epoch') is not None else secs(d['captured'])
+cap = T.capture_s
 
 
 def game_time(d, off):

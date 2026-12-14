@@ -50,6 +50,7 @@ if PROJECT not in sys.path:
     sys.path.insert(1, PROJECT)
 from coach import tools as CT          # noqa: E402  (coach/tools.py, coach/loop.py)
 from coach import loop as CL           # noqa: E402
+from game import text as T             # noqa: E402
 
 API_URL = "https://api.anthropic.com/v1/messages"
 API_VERSION = "2026-10-21"
@@ -112,18 +113,8 @@ def est_tokens(chars):
 
 
 def slug(hero):
-    return re.sub(r"[^a-z0-9]+", "-", (hero or "").rstrip("?").lower()).strip("-")
-
-
-def edits(a, b):
-    """Levenshtein distance (match ids are OCR'd and lose or swap digits)."""
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    return prev[-1]
+    """Hero name as read (a trailing '?' marks a portrait-only read) -> the hero page's file name."""
+    return T.slug((hero or "").rstrip("?"))
 
 
 def write_json_atomic(path, obj):
@@ -942,7 +933,7 @@ def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=Tr
             ev.append((MS.cap_abs(rec), rec.get("seq", 0), "shop", rec))
     if any(e[3].get("captured_epoch") is None for e in ev):
         # readings from an older reader without the file time: order them all by the name's time of day
-        ev = [(MS.secs(e[3]["captured"]), e[1], e[2], {k: v for k, v in e[3].items() if k != "captured_epoch"})
+        ev = [(T.hms_to_s(e[3]["captured"]), e[1], e[2], {k: v for k, v in e[3].items() if k != "captured_epoch"})
               for e in ev]
     ev.sort(key=lambda e: (e[0], e[1]))
     st = MS.new_state()
@@ -1094,7 +1085,7 @@ class Coach:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
     def resolve_match(self, mid):
-        if mid and self.match_id and edits(mid, self.match_id) <= 2:
+        if mid and self.match_id and T.edits(mid, self.match_id) <= 2:
             return self.match_id
         if mid:
             self.match_id = mid

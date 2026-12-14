@@ -58,6 +58,8 @@ sys.path.insert(0, os.path.join(PROJECT, 'calc'))
 import deadlock_calc as C  # noqa: E402
 sys.path.insert(0, PROJECT)
 from ontology.structured import query as Q  # noqa: E402
+from game import text as T  # noqa: E402
+from game import economy as ECON  # noqa: E402
 
 GAP_PCT = 5.0
 FED_PCT = 25.0
@@ -66,12 +68,12 @@ TEAM_SUM_PCT = 20.0
 CLOCK_SLACK = 45
 SRC_MATCH = 0.6
 MATCH_EDITS = 2
-BASE_SLOTS, FLEX_SLOTS = 9, 3
+BASE_SLOTS, FLEX_SLOTS = ECON.BASE_SLOTS, ECON.FLEX_SLOTS
 # HUD item grid is 2 rows x 6 (row, col). Flex slots are the cells seen padlocked in match 153174882's HUD frames
 # (13:39, 14:41, 20:56, 23:15: (0,5), (1,4), (1,5)); at 32:01 (1,4) held an item and the other two were padlocked.
 FLEX_CELLS = ((0, 5), (1, 4), (1, 5))
 SLOTS = ('Weapon', 'Vitality', 'Spirit')
-SLOT_OF = {'Weapon': 'Weapon', 'Armor': 'Vitality', 'Tech': 'Spirit'}
+SLOT_OF = ECON.SLOT_NAME
 INV_UNIT = {'Weapon': '% weapon dmg', 'Vitality': '% base HP', 'Spirit': ' spirit power'}
 MECH = os.path.join(PROJECT, 'ontology', 'mechanics')
 HEROES_DIR = os.path.join(PROJECT, 'ontology', 'heroes')
@@ -132,19 +134,6 @@ def signed_k(v):
     return ('+' if v > 0 else '-' if v < 0 else '') + k(abs(v))
 
 
-def clock_sec(c):
-    if not c:
-        return None
-    m, s = c.split(':')
-    return int(m) * 60 + int(s)
-
-
-def fmt_sec(s):
-    sign = '-' if s < 0 else ''
-    s = abs(int(s))
-    return f'{sign}{s // 60}:{s % 60:02d}'
-
-
 def cap_of(q):
     """Capture time of a reading that keeps its order across midnight (file time when read_frame kept it)."""
     return q['captured_epoch'] if q.get('captured_epoch') is not None else cap_of(q)
@@ -152,17 +141,6 @@ def cap_of(q):
 
 def val(field):
     return field.get('value') if isinstance(field, dict) else None
-
-
-def edits(a, b):
-    """Levenshtein distance."""
-    prev = list(range(len(b) + 1))
-    for i, ca in enumerate(a, 1):
-        cur = [i]
-        for j, cb in enumerate(b, 1):
-            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-        prev = cur
-    return prev[-1]
 
 
 def effect_cat(effect, kind):
@@ -247,7 +225,7 @@ def profile(hero):
     """Damage-profile label from ontology/heroes/<hero>.md ('gun' / 'hybrid' / 'spirit'), or None."""
     h = (hero or '').rstrip('?')
     if h not in _PROFILE:
-        slug = re.sub(r'[^a-z0-9]+', '-', h.lower()).strip('-')
+        slug = T.slug(h)
         lab = None
         p = os.path.join(HEROES_DIR, slug + '.md')
         if os.path.exists(p):
@@ -275,13 +253,6 @@ def card_type(card):
     return f'unknown ({"+".join(sorted(types))} on the card)' if types else 'unknown (no damage row on the card)'
 
 
-def tier_prices(D):
-    out = {}
-    for it in D.shop.values():
-        out.setdefault(it.get('Tier'), set()).add(it['Cost'])
-    return {t: sorted(c) for t, c in sorted(out.items()) if t is not None}
-
-
 # ------------------------------------------------------------------ earlier readings
 # Optional clock model, set by a caller that has one (the buy request: game time = capture time - the median
 # (capture - clock) of the last Tab reads). When set, every reading's clock is replaced by the model's value, so a
@@ -296,7 +267,7 @@ def load(path):
         t = CLOCK_AT(d)
         if t is not None:
             c = d.get('clock') or {}
-            d['clock'] = {'value': f'{int(t) // 60}:{int(t) % 60:02d}', 'frame_value': c.get('value'),
+            d['clock'] = {'value': T.mmss(t, signed=False, trunc=True), 'frame_value': c.get('value'),
                           'method': 'median of (capture - clock) over the last Tab reads'}
     return d
 
@@ -326,7 +297,7 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
                 # not across a match boundary: the game clock went back by > 5 min, or > 1 h between captures (a
                 # new match whose first frame had no id took the previous match's id and its readings as history:
                 # "gap change +55k" over "658:45")
-                c0, c1 = clock_sec(val(lastq.get('clock'))), clock_sec(val(q.get('clock')))
+                c0, c1 = T.clock_to_s(val(lastq.get('clock'))), T.clock_to_s(val(q.get('clock')))
                 if (c0 is not None and c1 is not None and c1 < c0 - 300) or \
                         cap_of(q) - cap_of(lastq) > 3600:
                     last = None
@@ -343,7 +314,7 @@ def earlier_readings(cur, prev_paths, hist_dir, notes):
             n = 0
             for q in tabs:
                 if q['_path'] != cur['_path'] and q['_mid'] and cap_of(q) < cap_of(cur) \
-                        and edits(q['_mid'], me['_mid']) <= MATCH_EDITS:
+                        and T.edits(q['_mid'], me['_mid']) <= MATCH_EDITS:
                     got.setdefault(q['_path'], q)
                     n += 1
             notes.append(f'history: {n} earlier readings of match {me["_mid"]} (ids within {MATCH_EDITS} OCR '
@@ -524,8 +495,9 @@ def item_info(D, name):
 
 
 def spend(D, items):
-    by = {s: 0 for s in SLOTS}
+    """(souls spent per slot, item names per slot, cells hidden, names not in the shop) for the items read."""
     names = {s: [] for s in SLOTS}
+    known = []
     hidden = unknown = 0
     for n in items:
         if n is None or n == '?hidden':
@@ -535,9 +507,9 @@ def spend(D, items):
         if not ii:
             unknown += 1
             continue
-        by[ii['slot']] += ii['cost']
+        known.append((ii['slot'], ii['cost']))
         names[ii['slot']].append(n)
-    return by, names, hidden, unknown
+    return ECON.spent_by_slot(known, SLOTS), names, hidden, unknown
 
 
 def lean(by):
@@ -556,10 +528,7 @@ def pct_str(by):
 
 
 def step_now(D, slot, spent):
-    rows = D.invest[slot]
-    reached = [r for r in rows if spent >= r['GoldThreshold']]
-    nxt = next((r for r in rows if spent < r['GoldThreshold']), None)
-    return (reached[-1] if reached else None), nxt
+    return ECON.step_reached(D.invest[slot], spent)
 
 
 def step_str(D, slot, spent):
@@ -840,7 +809,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
     # plausibility: two sources must agree, and the change since the previous read must be possible
     el = None
     if pv:
-        c0, c1 = clock_sec(val(pv['clock'])), clock_sec(val(d['clock']))
+        c0, c1 = T.clock_to_s(val(pv['clock'])), T.clock_to_s(val(d['clock']))
         dc = cap_of(d) - cap_of(pv)
         el = (c1 - c0) if c0 is not None and c1 is not None and abs((c1 - c0) - dc) <= CLOCK_SLACK else dc
     _, why, gnotes = gap_check(d, D, mine, theirs, pv, el)
@@ -859,12 +828,12 @@ def build(reading, hero, prevs=None, hist_dir=None):
         F.append(f'soul gap not reliable on this read: {why}')
     if pv:
         pts, pa, psa, pb, psb = gap_of(pv, D, mine, theirs)
-        c0, c1 = clock_sec(val(pv['clock'])), clock_sec(val(d['clock']))
+        c0, c1 = T.clock_to_s(val(pv['clock'])), T.clock_to_s(val(d['clock']))
         dcap = cap_of(d) - cap_of(pv)
         dclock = (c1 - c0) if c0 is not None and c1 is not None else None
         clock_ok = dclock is not None and abs(dclock - dcap) <= CLOCK_SLACK
         if dclock is not None and not clock_ok:
-            F.append(f'clock change {fmt_sec(dclock)} vs capture-time change {fmt_sec(dcap)}: one clock is misread '
+            F.append(f'clock change {T.mmss(dclock, trunc=True)} vs capture-time change {T.mmss(dcap, trunc=True)}: one clock is misread '
                      f'(>{CLOCK_SLACK}s apart); using capture time')
         R['since_prev'] = {'file': os.path.basename(pv['_path']), 'clock': val(pv['clock']),
                            'elapsed_s': dclock if clock_ok else dcap,
@@ -1040,7 +1009,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
             F.append(f'HUD: {stray} padlock(s) read outside the flex cells (implausible; slots range kept)')
     loc['slots'] = slots
     if loc['souls_in_hand'] is not None:
-        loc['tier_prices'] = tier_prices(D)
+        loc['tier_prices'] = ECON.tier_prices(D.shop)
         if loc['souls'] is not None and loc['souls_in_hand'] > loc['souls'] - sum(by.values()) + 1000:
             F.append(f'souls in hand {loc["souls_in_hand"]:,} is more than your souls minus visible spend '
                      f'({loc["souls"] - sum(by.values()):,}, +1k for rounding) (implausible)')
@@ -1061,10 +1030,10 @@ def render_damage(P):
         fs = P.get('first_seen')
         head = f'Incoming damage, {title} panel in this snapshot' + \
             (f' (same panel already in the reading at clock {fs["clock"] or "not read"}, captured '
-             f'{fmt_sec(fs["captured_before_s"])} earlier)' if fs else '')
+             f'{T.mmss(fs["captured_before_s"], trunc=True)} earlier)' if fs else '')
     else:
         head = (f'Incoming damage, {title} panel from an earlier snapshot ({P["source_file"]}, clock '
-                f'{P["clock"] or "not read"}, captured {fmt_sec(P["captured_before_s"])} before this one; not on screen now)')
+                f'{P["clock"] or "not read"}, captured {T.mmss(P["captured_before_s"], trunc=True)} before this one; not on screen now)')
     if P.get('death_no') is not None:
         head += f'; it belongs to your death no. {P["death_no"]} (read at clock {P.get("panel_clock") or "not read"})'
     if P.get('deaths_now') is not None and P.get('death_no') is not None and P['deaths_now'] > P['death_no']:
@@ -1117,7 +1086,7 @@ def render(R, D):
     if g and g.get('disputed'):
         la = g.get('last_agreed')
         W(f'  Gap: soul gap not reliable on this read ({g["disputed"]}); '
-          + (f'last agreed value {signed_k(la["souls"])} at clock {la["clock"]} ({fmt_sec(la["age_s"])} earlier)'
+          + (f'last agreed value {signed_k(la["souls"])} at clock {la["clock"]} ({T.mmss(la["age_s"], trunc=True)} earlier)'
              if la else 'no earlier agreed value'))
     elif g:
         lo, hi = g['range']
@@ -1129,7 +1098,7 @@ def render(R, D):
         W('  Gap: not read (a team total is missing or implausible and its player sum is incomplete)')
     sp = R.get('since_prev')
     if sp:
-        line = f'  Since {sp["file"]} (clock {sp["clock"] or "not read"}, {fmt_sec(sp["elapsed_s"])} earlier by {sp["elapsed_source"]}): '
+        line = f'  Since {sp["file"]} (clock {sp["clock"] or "not read"}, {T.mmss(sp["elapsed_s"], trunc=True)} earlier by {sp["elapsed_source"]}): '
         if 'gap_was' in sp:
             line += f'gap was {signed_k(sp["gap_was"])}, change {signed_k(sp["gap_change"])}'
             if sp['elapsed_s'] >= 60:

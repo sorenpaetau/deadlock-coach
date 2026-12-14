@@ -13,6 +13,7 @@ else:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     import ability_effects, item_effects, audit, upgrade_ops
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 DATA = HERE.parents[1] / "data/deadlock-data/data"
@@ -186,7 +187,7 @@ def range_text(rows):
 
 
 def slug(text):
-    return re.sub("[^a-z0-9]+", "_", text.lower()).strip("_")
+    return T.slug(text, "_")
 
 
 def sections(card):

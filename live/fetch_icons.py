@@ -12,6 +12,7 @@ HERO_FIELDS = [("sm", "icon_image_small"), ("vert", "top_bar_vertical_image"), (
 
 sys.path.insert(0, ROOT)
 from game import catalog  # noqa: E402
+from game import text as T  # noqa: E402
 items_json = catalog.get().api_items
 heroes_json = catalog.get().api_heroes
 
@@ -28,8 +29,7 @@ print("allowed hosts:", allowed)
 def safe(name):
     return re.sub(r"_+", "_", re.sub(r"[^A-Za-z0-9]+", "_", name)).strip("_")
 
-def slug(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+slug = T.slug
 
 def img_info(path):
     b = open(path, "rb").read(32)

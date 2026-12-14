@@ -34,7 +34,7 @@ Inputs from the record use data_tools/match_facts.py's rules (bought <= t, not s
 held upgrade); level = the sample's `level`; ability tiers from `upgrade_info >> 16`; pickups = permanent
 `power_up_buffs` taken <= t. Standard library only; no network. Without a local record it says so and exits 0.
 """
-import argparse, ast, glob, itertools, json, os, re, sys
+import argparse, ast, itertools, json, os, re, sys
 from collections import Counter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,6 +42,9 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import deadlock_calc as C          # noqa: E402
 from game import catalog           # noqa: E402
+from game import text as T         # noqa: E402
+from game import economy as ECON   # noqa: E402
+from game import record as REC     # noqa: E402
 
 ASSETS = catalog.API_ASSETS
 STEP_TIER = {1: 0, 3: 1, 7: 2, 15: 3}
@@ -60,9 +63,7 @@ TARGET_SIDE = {"close_share", "target_above_50", "target_hp_frac"}
 STACKING = {"stack_share", "heroes_hit"}
 
 
-def load(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+load = REC.load
 
 
 class Assets:
@@ -85,12 +86,7 @@ class Assets:
 
 
 def held_at(AS, p, t):
-    shop = [b for b in sorted(p.get("items") or [], key=lambda b: b["game_time_s"]) if AS.is_shop(b["item_id"])]
-    owned = [b for b in shop if b["game_time_s"] <= t and not (b.get("sold_time_s") and b["sold_time_s"] <= t)]
-    consumed = set()
-    for b in owned:
-        consumed.update(AS.comp.get(b["item_id"], []))
-    return [b for b in owned if b["item_id"] not in consumed]
+    return REC.held_buys(p, t, AS.is_shop, AS.comp)
 
 
 def pickups_at(p, t, after=None):
@@ -137,12 +133,8 @@ def IM_INNATE_PCT(D, k):
 
 
 def spent_by_slot(D, AS, p, t):
-    out = Counter()
-    for b in held_at(AS, p, t):
-        k = AS.items[b["item_id"]]["class_name"]
-        if k in D.shop:
-            out[D.shop[k]["Slot"]] += D.shop[k]["Cost"]
-    return out
+    keys = [AS.items[b["item_id"]]["class_name"] for b in held_at(AS, p, t)]
+    return Counter(ECON.spent_by_slot((D.shop[k]["Slot"], D.shop[k]["Cost"]) for k in keys if k in D.shop))
 
 
 def full_value(e, A):
@@ -312,7 +304,7 @@ def upgrade_payment(AS, paths):
                     c = cost.get(b["item_id"], 0)
                     comps = [x for x in AS.comp.get(b["item_id"], []) if x in held]
                     paid_f += c
-                    paid_d += c - sum(cost[x] for x in comps)
+                    paid_d += ECON.upgrade_price(c, comps, cost.__getitem__)
                     held -= set(comps)
                     held.add(b["item_id"])
                 refund = sum(cost.get(b["item_id"], 0) // (1 if b["sold_time_s"] - b["game_time_s"] <= 15 else 2)
@@ -328,7 +320,7 @@ def upgrade_payment(AS, paths):
 
 
 def mmss(t):
-    return f"{int(t) // 60}:{int(t) % 60:02d}"
+    return T.mmss(t, signed=False, trunc=True)
 
 
 def main(argv=None):
@@ -357,8 +349,7 @@ def main(argv=None):
         setattr(C, name, val)
     paths = list(a.records)
     if a.all:
-        paths += sorted(p for p in glob.glob(os.path.join(ROOT, "data", "matches", "*.json"))
-                        if os.path.basename(p).split(".")[0].isdigit())
+        paths += REC.local_records()
     paths = [p for p in paths if os.path.exists(p)]
     if not paths or not os.path.exists(os.path.join(ASSETS, "items.json")):
         print("record_check: no local match record or data/api_assets (data/ is not in git); nothing to check.")

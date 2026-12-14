@@ -31,8 +31,6 @@ import re
 import subprocess
 import sys
 import time
-import urllib.error
-import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJECT = os.path.dirname(HERE)
@@ -44,9 +42,9 @@ import coach_live as LV                 # noqa: E402  (prompt pieces, hero block
 from coach import loop as CL            # noqa: E402
 from coach import tools as CT           # noqa: E402
 from game import catalog                # noqa: E402
+from game import record as REC          # noqa: E402
 
-API = "https://api.deadlock-api.com"
-UA = "deadlock-ontology-hobby/0.1"
+API = REC.API
 TEMPLATE = "coach/review_prompt.md"
 DEFAULT_MODEL = "claude-opus-5-5"
 NOT_YET = ("deadlock-api does not have match {mid} yet ({why}). Matches usually appear some time after they end "
@@ -57,28 +55,13 @@ def rel(p):
     return os.path.join(PROJECT, p.replace("/", os.sep))
 
 
-def get(url, timeout=120):
-    """-> (status, parsed JSON or None, text, headers). Never raises for HTTP or network errors."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json"})
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            raw, status, headers = r.read(), r.status, dict(r.headers)
-    except urllib.error.HTTPError as e:
-        raw, status, headers = e.read(), e.code, dict(e.headers or {})
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        return None, None, f"network error: {getattr(e, 'reason', e)}", {}
-    text = raw.decode("utf-8", "replace")
-    try:
-        obj = json.loads(text)
-    except ValueError:
-        obj = None
-    return status, obj, text, headers
+get = REC.http_get
 
 
 def fetch_match(mid, path, steam=False):
-    url = f"{API}/v1/matches/{mid}/metadata" + ("" if steam else "?disable_steam=true")
+    url = REC.record_url(mid, steam)
     print(f"fetching {url}", flush=True)
-    status, obj, text, headers = get(url)
+    status, obj, text, headers = REC.fetch_record(mid, steam)
     if status == 200 and isinstance(obj, dict) and "match_info" in obj:
         with open(path, "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False)
@@ -474,7 +457,7 @@ def main():
         raise SystemExit("the match id is a number, e.g. 153174882 (shown as MATCH: n on the scoreboard)")
     os.makedirs(rel("data/matches"), exist_ok=True)
     os.makedirs(rel("data/reviews"), exist_ok=True)
-    mpath = rel(f"data/matches/{mid}.json")
+    mpath = REC.record_path(mid)
     match = None
     if os.path.exists(mpath) and not a.refetch:
         with open(mpath, encoding="utf-8") as f:

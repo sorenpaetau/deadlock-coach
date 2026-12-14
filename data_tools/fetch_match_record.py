@@ -1,44 +1,33 @@
 """Fetch one match record from deadlock-api (stdlib only, polite).
 
-    python data_tools/fetch_match_record.py MATCH_ID [--out data/matches/MATCH_ID.json] [--tries 3]
+    python data_tools/fetch_match_record.py MATCH_ID [--out data/matches/MATCH_ID.json] [--tries 3] [--steam]
 
-GET https://api.deadlock-api.com/v1/matches/{id}/metadata (all includes) with User-Agent
-deadlock-ontology-hobby/0.1. A few tries at most, waiting for Retry-After (capped at 60 s) or 20 s between them;
-gives up with a message when the API does not have the match yet (it has taken from 13 minutes to 2 hours after a
-match ended). Writes the file only on success.
+GET https://api.deadlock-api.com/v1/matches/{id}/metadata?disable_steam=true (all includes) with User-Agent
+deadlock-ontology-hobby/0.1, through game/record.py (the same fetch coach/review.py uses). disable_steam=true: the
+API answers from its own database and does not spend its Steam quota (3 per hour); --steam asks it to fetch from
+Steam. A few tries at most, waiting for Retry-After (capped at 60 s) or 20 s between them; gives up with a message
+when the API does not have the match yet (it has taken from 13 minutes to 2 hours after a match ended). Writes the
+file only on success.
 """
 import argparse
 import json
 import os
 import sys
-import time
-import urllib.error
-import urllib.request
 
-UA = "deadlock-ontology-hobby/0.1"
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if __name__ == "__main__" and not __package__:      # run by path: the repo root, for the game package
+    sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from game import record as REC  # noqa: E402
 
 
-def fetch(mid, tries=3):
-    url = f"https://api.deadlock-api.com/v1/matches/{int(mid)}/metadata"
-    last = None
-    for k in range(tries):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=120) as r:
-                return json.load(r), None
-        except urllib.error.HTTPError as e:
-            body = e.read()[:300].decode("utf-8", "replace")
-            last = f"HTTP {e.code}: {body}"
-            if e.code == 404:
-                return None, last + " (not in the API yet)"
-            wait = e.headers.get("retry-after")
-            wait = min(float(wait), 60) if wait and wait.replace(".", "", 1).isdigit() else 20
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
-            last, wait = f"network error: {e}", 20
-        if k < tries - 1:
-            print(f"try {k + 1}: {last}; waiting {wait:.0f} s", flush=True)
-            time.sleep(wait)
-    return None, last
+def fetch(mid, tries=3, steam=False):
+    """-> (record, None) or (None, why)."""
+    status, obj, text, _ = REC.fetch_record(int(mid), steam, tries, log=lambda m: print(m, flush=True))
+    if status == 200 and obj is not None:
+        return obj, None
+    if status is None:
+        return None, text
+    why = f"HTTP {status}: {text[:300]}"
+    return None, why + (" (not in the API yet)" if status == 404 else "")
 
 
 def main():
@@ -46,9 +35,10 @@ def main():
     ap.add_argument("match_id")
     ap.add_argument("--out")
     ap.add_argument("--tries", type=int, default=3)
+    ap.add_argument("--steam", action="store_true", help="let deadlock-api fetch the match from Steam if it lacks it")
     a = ap.parse_args()
-    out = a.out or os.path.join(ROOT, "data", "matches", f"{int(a.match_id)}.json")
-    data, err = fetch(a.match_id, a.tries)
+    out = a.out or REC.record_path(int(a.match_id))
+    data, err = fetch(a.match_id, a.tries, a.steam)
     if data is None:
         print(f"{a.match_id}: not fetched: {err}")
         sys.exit(1)
