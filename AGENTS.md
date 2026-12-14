@@ -100,6 +100,14 @@ Two pieces that stand on their own:
 - **The calculator stays small** (owner, 2026-12-14). Lookups and stated formulas by default. Anything that assumes how a fight goes (hit rates, fight length, uptime) is off by default behind an explicit scenario switch. No new modelling to close a test coach's gap list.
 - **No gap-list loop.** A stand-in coach's complaints are evidence to weigh, not a work queue. Test when a context source is added or removed. One real model call is worth more than another round of stand-ins.
 - **Method over verdicts** (owner, 2026-12-14: "orient more towards his way of thinking, not a specific fix... like we analyze chess decisions based on the macro of the game they're trying to forward, not 'his knight is here, I move my bishop there'"). The coach is oriented around how strong players reason toward a purchase: what is my hero's strength and job, what is this game asking of me, how do I weigh these facts, how do I stop building left to right. Those methods, written per creator in `playbook/creators/` (first: Poshypop, a pro team's coach) and checked against the game files, shape the coach's brief, attributed. Specific verdicts (typical counter-buys, "buy X on Y") are still worth collecting, but as a separate, labelled lookup the coach compares against, never the driver.
+- **One book, and forks for what cannot be seen** (owner, 2026-12-14: "I kind of want to create like a beautiful
+  Bible"; "I'm not asking for an LLM to take all this context in and give me one perfect answer. It's supposed
+  to be a coach"). The method lives in one document, `playbook/BUYING.md`, organised by the decision and
+  synthesised from all the creators; the per-creator pages in `playbook/creators/` are its source notes. When
+  the choice hinges on something the coach was not shown, it gives the fork ("if this, then that") or asks the
+  player one short question; it does not guess and does not hedge everything. Each chapter of the book ends
+  with what a coach would need to see to answer it: that list is the spec for what context to gather. The
+  coach's brief for a buy is `coach/briefs/live_buy.md`.
 
 ## Design decisions already made (don't relitigate without asking)
 - **Judgment in the model, facts in the graph.** The LLM reasons; the ontology holds facts. Facts are never
