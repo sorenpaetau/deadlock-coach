@@ -146,6 +146,41 @@ class Rules(unittest.TestCase):
         self.assertEqual(SNAP.richer_extra_s(600, 20), 6)         # 10:00: the smallest
 
 
+RECORD = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "matches", "154141192.json")
+
+
+@unittest.skipUnless(os.path.exists(RECORD), "match record not on disk (data/ is not in git)")
+class FromRecord(unittest.TestCase):
+    """The second producer: the same Snapshot shape from a match record at a time, nothing after it."""
+
+    @classmethod
+    def setUpClass(cls):
+        from game import record as REC
+        cls.raw = REC.load(RECORD)
+        cls.snap = SNAP.from_record(cls.raw, "Venator", 2065)
+
+    def test_same_shape_as_the_screen(self):
+        scr = load("venator_shop_alive.json")
+        self.assertEqual(set(scr) - {"version"}, set(self.snap) - {"version"})
+        self.assertLessEqual(set(scr["me"]) - {"max_health_read"}, set(self.snap["me"]))
+        self.assertEqual(self.snap["at"]["source"], "record")
+        json.dumps(self.snap)
+
+    def test_as_of_t(self):
+        s = self.snap
+        self.assertNotIn("Silencer", s["me"]["items"])          # bought at 34:27, two seconds later
+        self.assertEqual(s["deaths"]["count"], 5)
+        self.assertTrue(all(p["rows"] is None and p["killer"] for p in s["deaths"]["panels"]))
+        self.assertEqual(s["damage_taken"]["window"]["to_s"], 1980)  # the last damage sample before 34:25
+
+    def test_renders(self):
+        req = RQ.build("live_buy", S.Ctx(self.snap))
+        text = RQ.text(req)
+        self.assertIn("Cut from the match record", text)
+        self.assertIn("killer only", text)
+        self.assertNotIn("screen rounds", text)
+
+
 class CoverageClasses(unittest.TestCase):
     """What a player means by each class (step 5): lockdown stops an enemy acting or moving; cleanse or protection
     removes or blocks it on yourself or allies; sustain is healing or lifesteal in a fight."""

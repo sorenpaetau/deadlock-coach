@@ -204,7 +204,11 @@ def situation(ctx):
     s = ctx.snap
     at, me, sc = s["at"], s["me"], s["score"]
     L = []
+    rec = at.get("source") == "record"
     when = f"Game time {mmss(at['clock_s'])} ({'at the shop' if at['kind'] == 'shop' else 'Tab press'})."
+    if rec:
+        when += " Cut from the match record at this time, not read from a screen: souls are net worth (exact at " \
+                "the record's samples, on a straight line between them), every player's items and tiers as of now."
     if at.get("board_clock_s") is not None:
         when += f" The scoreboard figures (score, souls, items, tiers) are from the board read at " \
                 f"{mmss(at['board_clock_s'])}, {at['board_age_s']} s before."
@@ -212,7 +216,8 @@ def situation(ctx):
     if sc.get("gap") is not None:
         lean = sc["lean"] + ("" if sc.get("lean_settled", True) else ", within rounding of the line")
         g = f"Score: souls {k(sc['souls'][0])} vs {k(sc['souls'][1])}, gap {sc['gap']:+,} ({sc['gap_pct']:+.1f}% " \
-            f"of theirs; the screen rounds, so {sc['gap_range'][0]:+,} to {sc['gap_range'][1]:+,}): {lean}"
+            f"of theirs" + ("" if sc["gap_range"][0] == sc["gap_range"][1] else
+                            f"; the screen rounds, so {sc['gap_range'][0]:+,} to {sc['gap_range'][1]:+,}") + f"): {lean}"
         if sc.get("gap_was") is not None:
             g += f"; it was {sc['gap_was']:+,} at {mmss(sc['gap_was_s'])}"
         L.append(g + (f". Kills {sc['kills'][0]}-{sc['kills'][1]}." if sc.get("kills") else "."))
@@ -254,9 +259,14 @@ def situation(ctx):
                           for h, v in by[:4])
         mix = ", ".join(f"{ty} {p}%" for ty, p in sorted((t["mix"] or {}).items(), key=lambda x: -x[1]))
         kb = ", ".join(f"{h} {n}" for h, n in sorted(t["killing_blows"].items(), key=lambda x: -x[1]))
-        L.append(f"What has killed you ({t['panels']} of your {k(d['count'])} deaths have a damage panel; "
-                 f"{t['hidden']:,} of {t['total']:,} damage in them was behind 'Show More'): {enemy}. "
-                 f"Typed mix {mix}. Killing blows: {kb or 'not read'}.")
+        if t.get("window"):
+            L.append(f"What has killed you (damage from enemy heroes in about the 40 s before each of {t['panels']} of "
+                     f"your {k(d['count'])} deaths, match record to {mmss(t['window']['to_s'])}; typed by "
+                     f"{t['typed_by']}): {enemy}. Typed mix {mix}. Killing blows: {kb or 'none'}.")
+        else:
+            L.append(f"What has killed you ({t['panels']} of your {k(d['count'])} deaths have a damage panel; "
+                     f"{t['hidden']:,} of {t['total']:,} damage in them was behind 'Show More'): {enemy}. "
+                     f"Typed mix {mix}. Killing blows: {kb or 'not read'}.")
     elif d.get("count"):
         L.append(f"Deaths: {d['count']}; no damage panel read, so what killed you is not known.")
     es = s.get("enemies") or []
@@ -322,7 +332,9 @@ def plan_build(ctx):
     if not p.get("build_read"):
         return None
     me = ctx.snap["me"]
-    L = ["Categories in screen order, items left to right. A price is what you pay now (less any component you "
+    order = "the build file's order (the build the record names)" if ctx.snap["at"].get("source") == "record" \
+        else "screen order"
+    L = [f"Categories in {order}, items left to right. A price is what you pay now (less any component you "
          "hold); affordable unless marked short."]
     for c in p["categories"]:
         name = c["name"] or "(name not read)"
@@ -512,8 +524,12 @@ def board_detail(ctx):
     if not (es or al):
         return None
     board_age = s["at"].get("board_age_s")
-    L = ["Items as of the last board read unless a line says otherwise; enemy ability tiers in slot order "
-         "(0 = locked or not upgraded; the board does not tell them apart)."]
+    if s["at"].get("source") == "record":
+        L = ["Items, souls (net worth) and K/D/A as of now from the match record; enemy ability tiers in slot order "
+             "(0 = locked or not upgraded)."]
+    else:
+        L = ["Items as of the last board read unless a line says otherwise; enemy ability tiers in slot order "
+             "(0 = locked or not upgraded; the board does not tell them apart)."]
 
     def items(x):
         if x["items"] is None:
@@ -544,6 +560,9 @@ def deaths_detail(ctx):
     d = ctx.snap["deaths"]
     if not d.get("panels"):
         return None
+    if all(p.get("rows") is None for p in d["panels"]):        # from a match record: the killer of each death
+        return "Your deaths so far (match record: killer only; what hit you is in the situation block): " + "; ".join(
+            f"{p['no']}. {mmss(p['at_s'])} {p['killer'] or 'no hero'}" for p in d["panels"]) + "."
     L = []
     for p in d["panels"]:
         rows = sorted(p["rows"], key=lambda r: -r["amount"])[:5]

@@ -1,15 +1,16 @@
 """One record of a moment: the facts a coach takes in at the shop (or at a Tab press), as a plain dict.
 
-Built by code from what the screen reader and the match memory hold (live/match_state.py, live/buy_memory.py,
-live/buy_moment.py, live/state_read.py). Facts only: no prose, no advice. JSON round-trippable. A value that was
+Two producers: from_screen, from what the screen reader and the match memory hold (live/match_state.py,
+live/buy_memory.py, live/buy_moment.py, live/state_read.py); from_record, from a match record at a game time (every
+value as of that time; deaths carry their killer, panels no rows). Facts only: no prose, no advice. JSON round-trippable. A value that was
 not read is None and has one entry in `unknown`. Times are game seconds; an `*_age_s` is seconds before
 `at.clock_s`. Slot names are weapon / vitality / spirit. Hero names are kept; player names, match ids and the
 loaded build's title are not.
 
 Snapshot = {
   "version": 1,
-  "at":      {clock_s, source: "screen", kind: "shop" | "tab", frame, clock_reads (Tab reads in the clock model),
-              board_clock_s (the last scoreboard read), board_age_s},
+  "at":      {clock_s, source: "screen" | "record", kind: "shop" | "tab", frame, clock_reads (Tab reads in the
+              clock model), board_clock_s (the last scoreboard read), board_age_s; record: stats_sample_s},
   "me":      {hero, level (the souls table's level: HUD + 1), souls_in_hand, net_worth (board souls at the board
               read), kda [k, d, a], alive (bool), respawn_in_s, items [name], items_unread (HUD cells not read),
               items_not_in_build, new_since_last_shop, sold_since_last_shop, last_shop_s,
@@ -56,6 +57,7 @@ STEP_UNIT = {"weapon": "% weapon damage", "vitality": "% base health", "spirit":
 GAP_PCT = SR.GAP_PCT            # ahead / behind: team gap >= 5% of the enemy team's souls (reader convention)
 FED_PCT = SR.FED_PCT            # fed / poor: souls 25% above / below the lobby median (reader convention)
 FIX_NOTE = "the reader's own convention, not a game rule"
+ECON_START_SOULS = 600          # net worth includes the 600 starting souls; boons count the souls after them
 
 # Respawn time [ontology/mechanics/macro.md, "Respawn time"]: rows of (game time s, respawn s), straight lines
 # between rows [inferred], the 90 s cap [file].
@@ -392,7 +394,8 @@ def from_screen(st, rd, hero, R=None, D=None, tab=None, hero_id=None):
         try:
             C = SR.C
             keys = [f[0] for f in (item_facts(D, n) for n in inv) if f]
-            Rc = C.compute(D, D.find_hero(hero), keys, D.boons_from_souls(me["net_worth"]))
+            # boons count souls earned after the 600 starting souls (economy_and_slots.md; the tools' `souls`)
+            Rc = C.compute(D, D.find_hero(hero), keys, D.boons_from_souls(me["net_worth"] - ECON_START_SOULS))
             me["max_health"] = round(Rc["max_health"])
             me["resists"] = {"bullet": round(Rc["bullet_resist"] * 100, 1), "spirit": round(Rc["spirit_resist"] * 100, 1)}
             me["ehp"] = {"bullet": round(Rc["ehp_bullet"]), "spirit": round(Rc["ehp_spirit"])}
@@ -582,6 +585,288 @@ def from_screen(st, rd, hero, R=None, D=None, tab=None, hero_id=None):
     U("your role on this team (front or back line, diving or being dived): not read")
     if any((query_item_props(x) or {}).get("imbue") for x in inv):
         U("the imbue target of your imbue item(s): not shown on the screens read")
+    snap["unknown"] = unknown
+    return snap
+
+
+# ---------------------------------------------------------------- the second producer: a match record
+RECORD_INCOME_S = 180          # income over the last 3 minutes of net worth
+BUILDS_DIR = None              # data/matches/builds (set on first use)
+
+
+def _comps(D, name):
+    """Every component under an item, recursively (names)."""
+    k = D.item_by_name.get((name or "").lower())
+    out, todo = [], list(D.shop[k].get("Components") or []) if k else []
+    while todo:
+        c = todo.pop()
+        if c in D.shop:
+            out.append(D.shop[c]["Name"])
+            todo.extend(D.shop[c].get("Components") or [])
+    return out
+
+
+def _record_build(raw, p, names):
+    """The build the player loaded, from data/matches/builds/<id>.json when the record names one and it is on disk
+    and for this hero; else None. Its title is not kept."""
+    import json
+    import os
+    from game import record as REC
+    bid = (raw.get("hero_build_ids") or {}).get(str(p.get("account_id")))
+    path = os.path.join(REC.MATCHES, "builds", f"{bid}.json") if bid else None
+    if not path or not os.path.exists(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        b = json.load(f)
+    hb = b.get("hero_build") if isinstance(b, dict) else None
+    if not hb or hb.get("hero_id") not in (None, p["hero_id"]):
+        return None
+    return {"version": hb.get("version"),
+            "categories": [{"index": i, "name": (c.get("name") or "").strip(), "optional": bool(c.get("optional")),
+                            "description": (c.get("description") or "").strip(),
+                            "items": [{"item": names.get(m["ability_id"], str(m["ability_id"])),
+                                       "note": (m.get("annotation") or "").strip()} for m in c.get("mods") or []]}
+                           for i, c in enumerate(hb["details"].get("mod_categories") or [], 1)]}
+
+
+def _record_plan(D, hb, inv, souls, rate):
+    """The plan from a build file, marked against the items held (the same tile fields as plan_of)."""
+    if not hb:
+        return {"build_read": False, "shop_reads": None, "tiles_seen_now": None, "categories": [], "next": None,
+                "next_any": None, "author_notes": None}
+    owned = set(inv)
+    held_comps = {c: x for x in inv for c in _comps(D, x)}
+    names_b = [x["item"] for c in hb["categories"] for x in c["items"]]
+    unowned_b = [x for x in names_b if x not in owned and x not in held_comps]
+    cost = lambda x: (item_facts(D, x) or (0, 0))[1]
+    cats, next_req, next_any = [], None, None
+    for c in hb["categories"]:
+        tiles = []
+        for x in c["items"]:
+            it = x["item"]
+            f = item_facts(D, it)
+            row = {"item": it, "tier": f[2] if f else None, "slot": f[3] if f else None, "cost": f[1] if f else None,
+                   "mark": "owned" if it in owned else "inside" if it in held_comps else None}
+            if row["mark"] == "inside":
+                row["inside"] = held_comps[it]
+            if row["mark"] is None and row["cost"]:
+                have = [y for y in _comps(D, it) if y in owned]
+                row["pay"] = ECON.upgrade_price(row["cost"], have, cost)
+                row["held_components"] = have
+                row["missing_components"] = [] if have else [y for y in _comps(D, it)
+                                                             if y not in owned and y not in held_comps]
+                row["shares_component_with"] = [y for y in unowned_b if y != it and set(_comps(D, y)) & set(have)]
+                if souls is not None:
+                    row["affordable"] = row["pay"] <= souls
+                    row["short"] = max(0, row["pay"] - souls)
+                    row["short_min"] = round((row["pay"] - souls) / rate, 1) if rate and row["pay"] > souls else None
+                if next_any is None:
+                    next_any = {"item": it, "category": c["index"]}
+                if next_req is None and not c["optional"]:
+                    next_req = {"item": it, "category": c["index"]}
+            tiles.append(row)
+        cats.append({"index": c["index"], "name": c["name"], "optional": c["optional"], "tiles": tiles})
+    return {"build_read": True, "shop_reads": None, "tiles_seen_now": None, "categories": cats, "next": next_req,
+            "next_any": next_any, "author_notes": {"version": hb["version"], "order_check": "same",
+                                                   "categories": hb["categories"]}}
+
+
+def from_record(record, hero, t, D=None):
+    """The Snapshot of game time t cut from a match record (deadlock-api metadata, data/matches/<id>.json), for
+    `hero`: the same shape as from_screen, `at.source` "record". Nothing after t is used, except that net worth
+    between two stats samples is read on the straight line to the next one (the game showed the true value at t).
+    Items are those held just before t (a buy at t is not yet made). What only the screen shows is None with an
+    `unknown` entry; what the record holds beyond the screen (every death's killer, the damage before each death)
+    fills the same fields."""
+    from game import catalog
+    from game import record as REC
+    if D is None:
+        D = SR.C.Data(SR.C.DEFAULT_DATA)
+    CAT = catalog.get()
+    ITEMS = CAT.items_by_id
+    COMP = CAT.components_by_id
+    HERO = CAT.hero_names_by_id
+    M = record["match_info"]
+    is_shop = lambda i: ITEMS.get(i, {}).get("type") == "upgrade"
+    is_ability = lambda i: ITEMS.get(i, {}).get("type") == "ability"
+    iname = lambda i: ITEMS.get(i, {}).get("name", f"id{i}")
+    icost = lambda i: int(ITEMS.get(i, {}).get("cost") or 0)
+    players = sorted(M["players"], key=lambda p: (p["team"], p["player_slot"]))
+    HN = {p["player_slot"]: HERO.get(p["hero_id"], f"hero{p['hero_id']}") for p in players}
+    F = next((p for p in players if HN[p["player_slot"]].lower() == hero.lower()), None)
+    if F is None:
+        raise KeyError(f"hero {hero!r} not in the match; heroes: {sorted(HN.values())}")
+    hero = HN[F["player_slot"]]
+    FT = F["team"]
+    unknown = []
+    U = unknown.append
+
+    def held(p, strict=True):
+        return [iname(b["item_id"]) for b in REC.held_buys(p, t, is_shop, COMP, strict)]
+
+    def nw(p, at=t):
+        return round(REC.stat_at(p, "net_worth", at))
+
+    def slot_ids(p):
+        its = CAT.heroes_by_id.get(p["hero_id"], {}).get("items") or {}
+        return [(CAT.items_by_class.get(its.get(f"signature{k}", "")) or {}).get("id") for k in range(1, 5)]
+
+    def kills_of(p):
+        return sum(1 for q in players for d in REC.deaths_before(q, t) if d.get("killer_player_slot") == p["player_slot"]
+                   and q["team"] != p["team"])
+
+    def kda(p):
+        return [kills_of(p), len(REC.deaths_before(p, t)), REC.stat_before(p, "assists", t)[1]]
+
+    sample_s = REC.stat_before(F, "net_worth", t)[0]
+    snap = {"version": VERSION,
+            "at": {"clock_s": t, "source": "record", "kind": "shop", "frame": None, "clock_reads": None,
+                   "board_clock_s": None, "board_age_s": 0, "stats_sample_s": sample_s}}
+
+    # ---- me
+    inv = held(F)
+    worth = nw(F)
+    souls = max(0, worth - sum(icost(b["item_id"]) for b in REC.held_buys(F, t, is_shop, COMP, True)))
+    level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= worth - ECON_START_SOULS)
+    me = {"hero": hero, "level": level, "souls_in_hand": souls, "net_worth": worth, "kda": kda(F), "items": inv,
+          "items_unread": 0}
+    dead = next((d for d in REC.deaths_before(F, t) if t < d["game_time_s"] + (d.get("death_duration_s") or 0)), None)
+    me["alive"] = dead is None
+    me["respawn_in_s"] = (dead["game_time_s"] + dead["death_duration_s"] - t) if dead else None
+    down = REC.walkers_down(M, 1 - FT, t)
+    flex = min(ECON.FLEX_SLOTS, down)
+    usable = ECON.BASE_SLOTS + flex
+    me["slots"] = {"usable": usable, "filled": len(inv), "free": usable - len(inv), "flex_locked": ECON.FLEX_SLOTS - flex}
+    tiers = REC.tiers_at(F, t, slot_ids(F), is_ability)
+    me["abilities"] = [{"name": n, "tier": -1 if x is None else x} for n, x in zip(BMM.ability_names(hero), tiers)]
+    me["abilities_age_s"] = 0
+    me["spend"] = spend_of(D, inv)
+    me["next_step"] = steps_of(D, me["spend"])
+    t0 = max(0, t - RECORD_INCOME_S)
+    rate = (worth - nw(F, t0)) * 60 / (t - t0) if t > t0 else None
+    me["income_per_min"] = round(rate, -1) if rate and rate > 0 else None
+    me["income_span_s"] = (t - t0) if rate and rate > 0 else None
+    me["last_shop_s"] = None
+    me["new_since_last_shop"] = me["sold_since_last_shop"] = None
+    me.update(max_health=None, max_health_read=None, resists=None, ehp=None)
+    try:
+        keys = [f[0] for f in (item_facts(D, n) for n in inv) if f]
+        Rc = SR.C.compute(D, D.find_hero(hero), keys, D.boons_from_souls(worth - ECON_START_SOULS),
+                          tuple(max(0, x or 0) for x in tiers))
+        me["max_health"] = round(Rc["max_health"])
+        me["resists"] = {"bullet": round(Rc["bullet_resist"] * 100, 1), "spirit": round(Rc["spirit_resist"] * 100, 1)}
+        me["ehp"] = {"bullet": round(Rc["ehp_bullet"]), "spirit": round(Rc["ehp_spirit"])}
+    except Exception:                                   # a calculator gap must not stop the record
+        U("your max health and resists: the calculator could not run on these items")
+    hb = _record_build(record, F, {i: x["name"] for i, x in ITEMS.items()})
+    plan = _record_plan(D, hb, inv, souls, rate if rate and rate > 0 else None)
+    if plan["build_read"]:
+        in_build = {x["item"] for c in plan["categories"] for x in c["tiles"]}
+        me["items_not_in_build"] = [x for x in inv if x not in in_build]
+    else:
+        me["items_not_in_build"] = None
+        U("loaded build: the record names no build for this player, or its file is not on disk")
+    snap["me"], snap["plan"] = me, plan
+
+    # ---- players, as of t
+    allies, enemy_rows = [], []
+    worths = [nw(p) for p in players]
+    med = sorted(worths)[len(worths) // 2] if len(worths) % 2 else sum(sorted(worths)[len(worths) // 2 - 1:
+                                                                                   len(worths) // 2 + 1]) / 2
+    for p in players:
+        if p is F:
+            continue
+        w = nw(p)
+        row = {"hero": HN[p["player_slot"]], "souls": w, "kda": kda(p), "items": held(p), "items_age_s": 0,
+               "items_unsure": [], "hidden_cells": 0}
+        if p["team"] == FT:
+            allies.append(row)
+            continue
+        row["rich"] = "fed" if w >= med * (1 + FED_PCT / 100) else "poor" if w <= med * (1 - FED_PCT / 100) else None
+        row["new_items"], row["new_since_s"] = None, None
+        row["tiers"] = [x or 0 for x in REC.tiers_at(p, t, slot_ids(p), is_ability)]
+        row["tiers_age_s"] = 0
+        row["spend"] = spend_of(D, row["items"])
+        row["next_step"] = steps_of(D, row["spend"])
+        enemy_rows.append(row)
+    snap["allies"], snap["enemies"] = allies, enemy_rows
+
+    # ---- score
+    ours = sum(nw(p) for p in players if p["team"] == FT)
+    theirs = sum(nw(p) for p in players if p["team"] != FT)
+    gap = ours - theirs
+    pct = round(100 * gap / theirs, 1) if theirs else None
+    call = lambda g: None if not theirs else "ahead" if 100 * g / theirs >= GAP_PCT else \
+        "behind" if 100 * g / theirs <= -GAP_PCT else "even"
+    tw = max(0, t - RECORD_INCOME_S)
+    was = sum(nw(p, tw) for p in players if p["team"] == FT) - sum(nw(p, tw) for p in players if p["team"] != FT)
+    kills = [sum(len(REC.deaths_before(p, t)) for p in players if p["team"] != FT),
+             sum(len(REC.deaths_before(p, t)) for p in players if p["team"] == FT)]
+    es = [r["souls"] for r in enemy_rows]
+    snap["score"] = {"board_clock_s": None, "kills": kills, "souls": [ours, theirs], "gap": gap, "gap_pct": pct,
+                     "gap_range": [gap, gap], "lean": call(gap), "lean_settled": True, "gap_disputed": None,
+                     "gap_was": was if t > tw else None, "gap_was_s": tw if t > tw else None,
+                     "gap_change": (gap - was) if t > tw else None,
+                     "enemy_avg_souls": round(sum(es) / len(es)) if es else None, "lobby_median_souls": med,
+                     "enemy_walkers_destroyed": down}
+
+    # ---- deaths and the damage before them
+    mine = REC.deaths_before(F, t)
+    snap["deaths"] = {"count": len(mine), "first_seen": [{"no": i, "s": d["game_time_s"]} for i, d in enumerate(mine, 1)],
+                      "panels": [{"no": i, "at_s": d["game_time_s"], "read_at_s": None, "total": None, "hidden": None,
+                                  "killer": HN.get(d.get("killer_player_slot")), "rows": None}
+                                 for i, d in enumerate(mine, 1)],
+                      "without_panel": [], "dead_now_read": True if dead else None}
+    if mine:
+        U("your death panels' rows (attacker, ability, amount as the screen lists them): not in the record; the "
+          "killer of each death and the damage of the ~40 s before it are")
+    weapons = {c for c, i in CAT.items_by_class.items() if i.get("type") == "weapon"}
+    s_at, by = REC.damage_to(M, F["player_slot"], 4, t, weapons)
+    covered = [d for d in mine if s_at is not None and d["game_time_s"] <= s_at]
+    tally = None
+    if covered:
+        by_enemy, by_type = {}, {}
+        for slot, c in by.items():
+            if slot not in HN or next(p for p in players if p["player_slot"] == slot)["team"] == FT:
+                continue
+            by_enemy[HN[slot]] = dict(c)
+            for ty, n in c.items():
+                by_type[ty] = by_type.get(ty, 0) + n
+        typed = {k: by_type.get(k, 0) for k in ("bullet", "spirit", "melee")}
+        tot = sum(typed.values())
+        kb = {}
+        for d in covered:
+            h = HN.get(d.get("killer_player_slot"))
+            if h:
+                kb[h] = kb.get(h, 0) + 1
+        tally = {"panels": len(covered), "deaths": [mine.index(d) + 1 for d in covered],
+                 "total": sum(by_type.values()), "by_type": by_type, "by_enemy": by_enemy, "hidden": 0,
+                 "killing_blows": kb, "kb_not_read": 0, "mix": {k: round(100 * v / tot) for k, v in typed.items()}
+                 if tot else None, "window": {"kind": "lethal", "to_s": s_at},
+                 "typed_by": "source class (gun bullet, melee, ability spirit, item untyped) [inferred]"}
+        if len(covered) < len(mine):
+            U(f"damage before your last {len(mine) - len(covered)} death(s): after the record's last damage sample "
+              f"before now ({s_at // 60}:{s_at % 60:02d}); the killer is known")
+    snap["damage_taken"] = tally
+
+    # ---- coverage and stakes
+    ecov, acov = {}, {}
+    for rows, cov, kit in ((enemy_rows, ecov, True), (allies, acov, False)):
+        for r in rows:
+            for job, srcs in coverage_of(r["items"], r["hero"] if kit else None).items():
+                cov.setdefault(job, []).extend({"hero": r["hero"], "source": x} for x in srcs)
+    espend = {sl: sum(r["spend"].get(sl, 0) for r in enemy_rows) for sl in SLOTS}
+    snap["coverage"] = {"mine": coverage_of(inv, hero), "allies": {j: acov[j] for j in JOBS if j in acov},
+                        "enemies": {j: ecov[j] for j in JOBS if j in ecov}, "enemy_spend": espend}
+    avg = snap["score"]["enemy_avg_souls"]
+    rp = round(100 * (worth - avg) / avg, 1) if avg else None
+    snap["stakes"] = {"respawn_s": respawn_s(t), "richer_pct": rp, "richer_extra_s": richer_extra_s(t, rp)}
+
+    U("souls and net worth between the record's stats samples: read on a straight line between them")
+    U("enemy ultimates: whether each is up or on cooldown is not in the record at a time")
+    U("Mid Boss: alive, respawning or being taken is not read here")
+    U("where the next fight is, and whether your team groups or splits: not read here")
+    U("your role on this team (front or back line, diving or being dived): not read here")
     snap["unknown"] = unknown
     return snap
 
