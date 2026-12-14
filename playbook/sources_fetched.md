@@ -274,3 +274,24 @@ Fetched 2026-12-12 with the same Firecrawl providers and helper scripts as Run 4
 - Lane-phase trading: two or three videos (AV-XutD2kfE pre-patch, wXBAL_3rMNw, lgHen5ZtxOk), no Eternus-level trading explanation after the patch.
 - Coaching with a stated high rank after the patch: Midknight coaching videos (8XLFl4vcks0 Phantom Shiv, mxn9MlOiYBg Ritualist Graves, mcJWvKxgTy0 Pocket lead conversion) were skipped only because Midknight already had 3 sources; the channel cap could be lifted for these.
 - Several Run 5 hero videos are build showcases with some reasoning; check before relying on them.
+
+## Run 6 (Firecrawl, one coach's method: POSHYPOP, 2026-12-14)
+
+Fetched 2026-12-14 for `playbook/creators/poshypop.md`. Listings by scrapecreators `youtube/channel-videos`, transcripts by fiber-ai `youtube/transcript`, metadata by scrapecreators `youtube/video` (log: `logs/2026-12-14_poshypop.md`). Chosen for method (itemization, macro, coaching), not for current numbers: 11 of 12 pre-date the 2026-11-26 patch.
+
+| id | title | author | publish date | claimed rank | topic / hero | words | file | quality note |
+|---|---|---|---|---|---|---|---|---|
+| db5xHNrSTQc | The 4 PILLARS of Itemization in Deadlock... | POSHYPOP | 2026-07-24 | says rank 1 NA leaderboard several times (not verified) | itemization: 4.8k spikes, carry pillars (Wraith) | 3256 | data/sources/yt_db5xHNrSTQc.md | pre-patch; auto-captioned; 15:18; method, chaptered |
+| Y-8mS664ZnE | How to BUILD like a PRO in Deadlock | POSHYPOP | 2026-02-08 | not stated | itemization: how to think about builds, counter items | 6330 | data/sources/yt_Y-8mS664ZnE.md | pre-patch (old items/numbers); auto-captioned; 29:07; method |
+| gei-xJstqRY | Stop letting the map dictate your gameplay. | POSHYPOP | 2026-10-25 | not stated | macro: resources, radius of play, stakes | 5135 | data/sources/yt_gei-xJstqRY.md | pre-patch; auto-captioned; 22:12; macro method |
+| iHtDyn6VstM | Deadlock isn't Overwatch. | POSHYPOP | 2026-10-29 | not stated | macro: deathball vs split push, kill splits | 4238 | data/sources/yt_iHtDyn6VstM.md | pre-patch; auto-captioned; 19:44; kill-split numbers predate patch |
+| alPBaXuNfnk | How to play Wraith like a pro. | POSHYPOP | 2026-11-09 | not stated | hero: Wraith (build reasoning, timeline) | 9304 | data/sources/yt_alPBaXuNfnk.md | pre-patch; auto-captioned; 40:02; hero guide with method |
+| c1im8DSQOts | The Seven Game That Got Me to Eternus | MORE POSHYPOP | 2026-12-10 | Eternus (from title) | gameplay chatter | 1664 | data/sources/yt_c1im8DSQOts.md | post-patch; little usable content |
+| 5_ZzqKVxrks | Coaching an Infernus Player on the Window Method | MORE POSHYPOP | 2026-05-01 | not stated | coaching VOD: Infernus, ability windows, spikes | 5815 | data/sources/yt_5_ZzqKVxrks.md | pre-patch; auto-captioned; 33:38; coaching method |
+| CfIG4V4Q0GU | Coaching a Graves Player on the "Getting Ahead Method" | MORE POSHYPOP | 2026-04-20 | not stated | coaching VOD: Graves, matchup analysis | 4648 | data/sources/yt_CfIG4V4Q0GU.md | pre-patch; auto-captioned; 25:43; coaching method |
+| LB-AlgYZfao | You don't know how to carry in Deadlock. | POSHYPOP | 2026-06-18 | not stated | macro: carry economy, responsibility when rich | 3056 | data/sources/yt_LB-AlgYZfao.md | pre-patch; auto-captioned; 14:11 |
+| kccopDsv6uQ | CARRY HARDER (even from behind) in Deadlock | POSHYPOP | 2026-01-03 | not stated | macro/itemization from behind; matchup reasoning | 2979 | data/sources/yt_kccopDsv6uQ.md | pre-patch (old numbers); auto-captioned; 14:07 |
+| -zv3oUwYn70 | Why I do what I do in a PRO Deadlock game | POSHYPOP | 2026-02-23 | pro player at the time (self) | pro game commentary: tempo buys, rotations, Mid Boss | 7008 | data/sources/yt_-zv3oUwYn70.md | pre-patch; auto-captioned; 30:59; metadata call 404, header from channel listing |
+| vq2qR926h9o | Losing lane ≠ losing game in Deadlock | POSHYPOP | 2025-12-20 | not stated | macro from behind: comeback mechanics | 3294 | data/sources/yt_vq2qR926h9o.md | pre-patch (old comeback numbers); auto-captioned; 14:50 |
+
+`playbook/sources_index.*` is generated: regenerate with `python data_tools/build_source_index.py` (do not hand-edit).
