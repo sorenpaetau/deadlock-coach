@@ -58,6 +58,13 @@ Two pieces that stand on their own:
   numbers cannot see (teammates, tempo, positioning, who is diving whom), weigh the situations layer alongside
   the arithmetic, and say what would change its mind. We are not aiming for a perfect answer; we are aiming for
   a knowledge layer good enough that the reasoning is sound and teaches the player how to think.
+- **Precedence when layers disagree** (owner, 2026-12-13, after `playbook/REDTEAM.md`). Three kinds of statement,
+  in this order of weight. (1) *Objective:* what the game files and tested rules say (an ability's damage, what an
+  objective pays). (2) *Measured:* what deadlock-api records (win rates, pick rates, matchups); true as a count,
+  not as a reason. (3) *Opinion:* what guides, videos and Reddit say. Opinion never supplies a game number; numbers
+  come from layer 1. If an opinion's stated reason contradicts layer 1, the opinion is flagged on its page and the
+  coach says so rather than repeating it. Source counts are reported as named creators and Reddit commenters
+  separately, never as "strong players agree", and a Reddit thread counts once.
 - **Where this is going** (owner, 2026-12-12): two tools on one knowledge layer, something to share in a public
   GitHub repo and post on the game's subreddit ("use this if you want to improve; this is how it works").
   *During a game:* one snapshot in, a short state-based suggestion out. *After a game:* a review from the match
