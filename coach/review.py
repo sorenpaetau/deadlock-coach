@@ -12,10 +12,13 @@ Steps:
    says so and stops. The player's starting build is fetched too if it is not local (one request).
 2. data_tools/match_facts.py -> data/reviews/<id>_<hero>_facts.md (numbers only).
 3. One Messages API request with the tools (coach/tools.py), looped by coach/loop.py up to --tool-rounds rounds:
-   system = coach/review_prompt.md's prompt block + mechanics pages + the review sections of macro.md (objective
-   rewards, unsecured souls, Rift, Mid Boss, respawn / bounty / comeback) + item list + opinion block (breakpoint 1);
-   user = the heroes in the match (same block as the live coach, damage-profile labels marked "base kit, no items")
-   + the match facts (breakpoint 2).
+   system = coach/review_prompt.md's prompt block + the mechanics pages cut to this match (table rows for its heroes
+   only; upgrade paths, headshot / falloff tables and open questions left out) + items (the player's in full, the
+   enemies' and the rest by name) + the review sections of macro.md (objective rewards, unsecured souls, Mid Boss,
+   respawn / bounty / comeback; the Rift only when the record has a Rift trace) + an index line of what was left
+   out and which tool gives it + opinion block (breakpoint 1); --whole-rules sends the live coach's whole block;
+   user = the heroes in the match (same block as the live coach, without the focus sheet's base-kit sections 3
+   and 5, damage-profile labels marked "base kit, no items") + the match facts (breakpoint 2).
 4. data/reviews/<id>_<hero>_review.md (the review, then the tool calls it made) and _review_transcript.json.
 
 The API key is read only from ANTHROPIC_API_KEY at call time; it is never printed or written. Standard library only.
@@ -163,17 +166,134 @@ def md_heading_section(text, title):
     return None
 
 
-def macro_block():
+def macro_block(include_rift=True):
     text = LV.read_text(MACRO)
-    secs = [s for s in (md_heading_section(text, t) for t in MACRO_SECTIONS) if s]
+    titles = [t for t in MACRO_SECTIONS if include_rift or t != "Unstable Rift"]
+    secs = [s for s in (md_heading_section(text, t) for t in titles) if s]
     head = text.split("\n## ", 1)[0].split("\nConventions:", 1)[0].strip()   # title + tag legend
-    return f"=== {MACRO} (sections: {', '.join(MACRO_SECTIONS)}) ===\n{head}\n\n" + "\n\n".join(secs)
+    return f"=== {MACRO} (sections: {', '.join(titles)}) ===\n{head}\n\n" + "\n\n".join(secs)
 
 
-def system_text(items):
+SHEET_DROP = ["## 3. Damage profile", "## 5. What the kit leans on"]
+
+
+def trim_sheets(sheets):
+    """Drop the focus hero's whole-sheet sections 3 (base-kit damage profile) and 5 (kit leans): both are arithmetic
+    on the base kit with no items, and the match record measures what happened (gap reports: never used)."""
+    for h in SHEET_DROP:
+        while True:
+            i = sheets.find("\n" + h)
+            if i < 0:
+                break
+            j = sheets.find("\n## ", i + 1)
+            k = sheets.find("\n=== ", i + 1)
+            ends = [x for x in (j, k) if x > 0]
+            sheets = sheets[:i] + sheets[min(ends) if ends else len(sheets):]
+    return sheets
+
+
+# ------------------------------------------------------------------ the request, cut to this match
+# Two review tests (data/reviews/*_context_gaps_test2.md) listed what of the ~105k-char system block they never
+# used. With a match given, the rules block keeps the general rule pages but drops those parts, keeps table rows only
+# for the heroes in the match, and lists items bought in the match in full and the rest by name; everything cut
+# is one tool call away (named in the index line).
+PAGE_DROP = {   # page -> level-2 sections dropped (their "### Settled from the wiki" subsection is kept)
+    "ontology/mechanics/economy_and_slots.md": ["Upgrade paths", "Not in the game files"],
+    "ontology/mechanics/damage_and_stacking.md": ["Headshots / crits", "Falloff", "Not in the game files"],
+    "ontology/mechanics/removal_and_immunity.md": ["Not in the game files"],
+    "ontology/mechanics/healing_and_antiheal.md": ["Not in the game files"],
+}
+
+
+def custom_stat(match, name):
+    """Sum over players of a named `custom_user_stats` entry (undocumented names in match_info), or None."""
+    M = match["match_info"]
+    ids = {c["id"] for c in M.get("custom_user_stats") or [] if c.get("name") == name}
+    vals = [c["value"] for p in M["players"] for c in ((p.get("stats") or [{}])[-1].get("custom_user_stats") or [])
+            if c.get("id") in ids]
+    return sum(vals) if vals else None
+
+
+def match_scope(match, hero=None):
+    """(hero names in the match, every hero name, shop items the focus hero bought, shop items the other team
+    bought; without a hero: none, everyone's)."""
+    with open(rel("data/api_assets/heroes.json"), encoding="utf-8") as f:
+        allh = {h["name"] for h in json.load(f)}
+    with open(rel("data/api_assets/items.json"), encoding="utf-8") as f:
+        items = {int(i["id"]): i["name"] for i in json.load(f) if i.get("type") == "upgrade"}
+    names = load_assets()
+    M = match["match_info"]
+    heroes = {names.get(p["hero_id"], "") for p in M["players"]}
+    me = [p for p in M["players"] if hero and names.get(p["hero_id"], "").lower() == hero.lower()]
+    fteam = me[0]["team"] if me else None
+    def bought(ps):
+        return {items[b["item_id"]] for p in ps for b in p.get("items") or [] if b["item_id"] in items}
+    return heroes, allh, bought(me), bought([p for p in M["players"] if p["team"] != fteam])
+
+
+def trim_page(path, text, heroes, allh):
+    """Drop the PAGE_DROP sections (keeping their 'Settled from the wiki' subsection) and, in every table, rows that
+    name a hero who is not in the match (rows naming no hero stay)."""
+    for title in PAGE_DROP.get(path, []):
+        sec = md_heading_section(text, title)
+        if not sec:
+            continue
+        settled = md_heading_section(sec, "Settled from the wiki")
+        text = text.replace(sec, ("## " + title + " (cut for the review)\n\n" + settled) if settled else "")
+    other = allh - heroes
+    keep = []
+    for ln in text.splitlines():
+        if ln.startswith("|") and not ln.startswith("|---"):
+            cells = {c.strip() for c in ln.strip("|").split("|")}
+            if cells & other and not cells & heroes:
+                continue
+        keep.append(ln)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(keep)).strip()
+
+
+def item_block(mine, enemy):
+    """Items the player bought: one index line each. Items the enemies bought, and every other shop item: name
+    (slot tier cost) only; `lookup` gives the full entry. (Review tests used about ten item lines.)"""
+    lines = CT.item_index().splitlines()
+    head, rows = lines[0], lines[1:]
+    full = [r for r in rows if r.split(" | ")[0] in mine]
+    def names(sel):
+        return "; ".join(f"{r[0]} ({r[1]})" for r in (x.split(" | ") for x in rows) if sel(r[0]))
+    return (f"=== {LV.ITEMS}: the {len(full)} items the player bought, one line each ===\n"
+            + head.split(": ", 1)[1] + "\n" + "\n".join(full)
+            + "\n\nItems the enemies bought (name, slot tier cost; `lookup` for the entry): "
+            + names(lambda n: n in enemy and n not in mine)
+            + "\n\nEvery other shop item: " + names(lambda n: n not in enemy and n not in mine))
+
+
+def review_rules_block(match, hero=None):
+    heroes, allh, mine, enemy = match_scope(match, hero)
+    parts = ["<rules_and_numbers>"]
+    for p in LV.RULES_PAGES:
+        parts.append(f"=== {p} (cut to this match's heroes; see the index line at the end) ===\n"
+                     + trim_page(p, LV.read_text(p).strip(), heroes, allh))
+    parts.append(item_block(mine, enemy))
+    koth = custom_stat(match, "Comeback Gold Koth")
+    parts.append(macro_block(include_rift=bool(koth)))
+    parts.append("Left out of this request, one tool call away: other heroes' rows of the Dispel Magic / cleanse / "
+                 "healing tables (`lookup`, `interaction`, `what_answers`); upgrade paths, headshot and falloff "
+                 "numbers, open questions (`lookup` on the item or ability; the mechanics pages in "
+                 "ontology/mechanics/); full item entries (`lookup`); hero sheets' base-kit damage profile and "
+                 "kit-lean sections (`ability_numbers`, `calculator`)"
+                 + ("" if koth else "; the Unstable Rift section of macro.md (no Rift trace in this record)") + ".")
+    parts.append("</rules_and_numbers>")
+    return "\n\n".join(parts)
+
+
+def system_text(items, match=None, hero=None):
+    """The system block. With the match record, the rules part is cut to the match (review_rules_block); without
+    it, the live coach's whole rules block plus the macro sections."""
     op, which = LV.opinion_layer()
-    rules = LV.rules_block(items)
-    rules = rules.replace("\n</rules_and_numbers>", "\n\n" + macro_block() + "\n</rules_and_numbers>", 1)
+    if match is not None:
+        rules = review_rules_block(match, hero)
+    else:
+        rules = LV.rules_block(items)
+        rules = rules.replace("\n</rules_and_numbers>", "\n\n" + macro_block() + "\n</rules_and_numbers>", 1)
     parts = [LV.template_prompt(True, TEMPLATE), rules,
              f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
              f'source="{LV.SITUATIONS}, section {which}">\n{op}\n</opinion>']
@@ -256,6 +376,8 @@ def main():
     ap.add_argument("--tool-rounds", type=int, default=8, help="rounds of tool calls before it must answer (default 8)")
     ap.add_argument("--items", choices=("full", "index"), default="index",
                     help="item list in the prompt: one line per item (default; details by the lookup tool) or all of out/items.md")
+    ap.add_argument("--whole-rules", action="store_true",
+                    help="send the live coach's whole rules block (all heroes, all items) instead of the cut to this match")
     ap.add_argument("--cache-ttl", choices=("5m", "1h"), default="5m",
                     help="cache lifetime (default 5m: the rounds of one review are seconds apart)")
     ap.add_argument("--max-tokens", type=int, default=16000)
@@ -296,10 +418,10 @@ def main():
     facts = run_facts(mpath, hero, facts_path)
     print(f"facts: {os.path.relpath(facts_path, PROJECT)} ({len(facts):,} chars)", flush=True)
     sheets, board, missing = LV.hero_sheets(R)
-    sheets = label_profiles(sheets)
+    sheets = label_profiles(trim_sheets(sheets))
     if missing:
         print("no hero sheet for: " + ", ".join(missing), flush=True)
-    body = request_body(a, system_text(a.items), sheets, facts, hero, mid)
+    body = request_body(a, system_text(a.items, None if a.whole_rules else match, hero), sheets, facts, hero, mid)
     rpath = rel(f"data/reviews/{mid}_{slug}_request.json")
     with open(rpath, "w", encoding="utf-8") as f:
         json.dump(body, f, ensure_ascii=False, indent=1)           # the request body only; no key
