@@ -112,8 +112,8 @@ Caution, not counted in full: Plot Armor (reasons listed above). The rotation an
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **periodic damage** · Bookwyrm (slot 1): 30 DPS, base, in burning trail [text english.json#ability_bookworm_dragonfire_desc +1]
-- **root** · Captivating Read (slot 3): 1s, base, delayed detonation [text english.json#ability_bookworm_aoemagic_desc +1]
+- **periodic damage** · Bookwyrm (slot 1): 30 DPS +0.3 x SP, base, T3 60 DPS, in burning trail [text english.json#ability_bookworm_dragonfire_desc +2]
+- **root** · Captivating Read (slot 3): 1s, base, T2 2s, delayed detonation [text english.json#ability_bookworm_aoemagic_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -139,18 +139,18 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Rallying Charge (ultimate): 1s, base [file ability-cards.json#hero_bookworm.4.Info1 +1]
+- **stun** · Rallying Charge (ultimate): 1s, base, T3 1.5s [file ability-cards.json#hero_bookworm.4.Info1 +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **barrier** · Plot Armor (slot 2): ally, 125 HP, 5s, base [text english.json#ability_bookworm_knightbarrier_desc +2]
-- **fire rate** · Plot Armor (slot 2): ally, 14%, T1, while barrier holds [text english.json#ability_bookworm_knightbarrier_t1_desc +1]
-- **outgoing damage amp** · Plot Armor (slot 2): ally, 25%, base, weapon damage while barrier holds [text english.json#ability_bookworm_knightbarrier_desc +1]
+- **barrier** · Plot Armor (slot 2): ally, 125 HP +1.5 x SP, 5s, base, T2 225 HP 7s, T3 225 HP [text english.json#ability_bookworm_knightbarrier_desc +4]
+- **fire rate** · Plot Armor (slot 2): ally, 14% +0.16 x SP, T1, while barrier holds [text english.json#ability_bookworm_knightbarrier_t1_desc +2]
+- **outgoing damage amp** · Plot Armor (slot 2): ally, 25% +0.3 x SP, base, weapon damage while barrier holds [text english.json#ability_bookworm_knightbarrier_desc +1]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **healing** · Rallying Charge (ultimate): ally, 125 HP, base, increases with distance traveled [text english.json#ability_bookworm_knightcharge_desc +1]
+- **healing** · Rallying Charge (ultimate): ally, 125 HP +1.6 x SP, base, T1 275 HP, increases with distance traveled [text english.json#ability_bookworm_knightcharge_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Plot Armor (slot 2): channel — s; CannotCancel

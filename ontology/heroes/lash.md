@@ -116,7 +116,6 @@ On enemies:
 - **knockup** · Ground Strike (slot 1): 1s, T2 [text english.json#citadel_ability_lash_down_strike_t2_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **slow** · Ground Strike (slot 1): 40%, 3s, T2 [text english.json#citadel_ability_lash_down_strike_t2_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
@@ -128,7 +127,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **fire rate slow** · Flog (slot 3): 30%, T2 [text english.json#ability_lash_flog_t2_desc +1]
+- **fire rate slow** · Flog (slot 3): 30%, 3s, T2 [text english.json#ability_lash_flog_t2_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -146,7 +145,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **lift** · Death Slam (ultimate): base, latched in sight and range through channel [text english.json#citadel_ability_lash_ultimate_desc]
+- **lift** · Death Slam (ultimate): duration: while lifted, until the slam, base, latched in sight and range through channel [text english.json#citadel_ability_lash_ultimate_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -162,7 +161,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Death Slam (ultimate): base, latched in sight and range through channel [text english.json#citadel_ability_lash_ultimate_desc]
+- **stun** · Death Slam (ultimate): duration: while lifted, until the slam, base, latched in sight and range through channel [text english.json#citadel_ability_lash_ultimate_desc]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
@@ -175,7 +174,7 @@ On enemies:
 
 On self and allies:
 - **weapon damage** · Grapple (slot 2): self, 7 weapon damage, 6s, T2 [text english.json#citadel_ability_lash_t2_desc +2]
-- **healing** · Flog (slot 3): self, 40%, base, of damage dealt to heroes [text english.json#ability_lash_flog_desc +1]
+- **healing** · Flog (slot 3): self, 40%, base, T3 55%, of damage dealt to heroes [text english.json#ability_lash_flog_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Death Slam (slot ult): channel 2.3 s; Channelled

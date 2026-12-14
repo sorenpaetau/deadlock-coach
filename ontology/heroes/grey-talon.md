@@ -112,7 +112,7 @@ Caution, not counted in full: Rain of Arrows, Guided Owl (reasons listed above).
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **spirit damage** · Charged Shot (slot 1): 80 damage, base, piercing shot [file ability-cards.json#hero_orion.1.Info1 +2]
+- **spirit damage** · Charged Shot (slot 1): 80 damage +1 x SP, base, T2 134 damage, T3 134 damage, piercing shot [file ability-cards.json#hero_orion.1.Info1 +4]
   - confirmed · Spellbreaker reduces (passive)
 - **slow** · Rain of Arrows (slot 2): 24%, 1.5s, T1, airborne weapon damage [text english.json#ability_power_jump_t1_desc +2]
   - inferred · Unstoppable blocks (active)
@@ -132,14 +132,14 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **curse** · Spirit Snare (slot 3): 2.25s, base, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +1]
+- **curse** · Spirit Snare (slot 3): 2.25s, base, T3 3.25s, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **disarm** · Spirit Snare (slot 3): 2.25s, base, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +1]
+- **disarm** · Spirit Snare (slot 3): 2.25s, base, T3 3.25s, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -148,7 +148,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **interrupt** · Spirit Snare (slot 3): base, trap triggers [text english.json#ability_immobilize_trap_desc]
   - no shop answer
-- **silence** · Spirit Snare (slot 3): 2.25s, base, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +1]
+- **silence** · Spirit Snare (slot 3): 2.25s, base, T3 3.25s, trap triggers, interrupts and prevents item use [text english.json#ability_immobilize_trap_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -156,7 +156,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Spirit Snare (slot 3): 24%, base, trap triggers [text english.json#ability_immobilize_trap_desc +1]
+- **slow** · Spirit Snare (slot 3): 24%, duration: not stated in files; probably the curse duration, base, trap triggers [text english.json#ability_immobilize_trap_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -178,7 +178,7 @@ On self and allies:
 - **bullet evasion** · Rain of Arrows (slot 2): self, 30%, T3, airborne [text english.json#ability_power_jump_t3_desc +1]
 - **bullet lifesteal** · Rain of Arrows (slot 2): self, 30%, T3, airborne [text english.json#ability_power_jump_t3_desc +1]
 - **spirit lifesteal** · Rain of Arrows (slot 2): self, 30%, T3, airborne [text english.json#ability_power_jump_t3_desc +1]
-- **weapon damage** · Rain of Arrows (slot 2): self, 3 weapon damage, base, airborne [text english.json#ability_power_jump_desc +1]
+- **weapon damage** · Rain of Arrows (slot 2): self, 3 weapon damage, base, T1 6 weapon damage, airborne [text english.json#ability_power_jump_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Charged Shot (slot 1): channel ∞ s; Channelled

@@ -115,14 +115,14 @@ Caution, not counted in full: Card Trick, Full Auto (reasons listed above). The 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **bullet resist shred** · Card Trick (slot 1): 7%, 5s, base, diamond or joker [file ability-cards.json#hero_wraith.1.Info2 +3]
+- **bullet resist shred** · Card Trick (slot 1): 7%, 5s, base, T3 11%, diamond or joker [file ability-cards.json#hero_wraith.1.Info2 +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Card Trick (slot 1): 24%, 3s, base, club or joker [file ability-cards.json#hero_wraith.1.Info3 +3]
+- **slow** · Card Trick (slot 1): 24%, 3s, base, T3 36%, club or joker [file ability-cards.json#hero_wraith.1.Info3 +4]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -133,39 +133,39 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit resist shred** · Card Trick (slot 1): 7%, 5s, base, diamond or joker [file ability-cards.json#hero_wraith.1.Info2 +3]
+- **spirit resist shred** · Card Trick (slot 1): 7%, 5s, base, T3 11%, diamond or joker [file ability-cards.json#hero_wraith.1.Info2 +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **disarm** · Telekinesis (ultimate): base, lift modifier [file ability-data.json#citadel_ability_psychic_lift.LiftModifier.DisarmModifier]
+- **disarm** · Telekinesis (ultimate): duration: during the lift, base, lift modifier [file ability-data.json#citadel_ability_psychic_lift.LiftModifier.DisarmModifier]
   - confirmed · Unstoppable blocks (active)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **lift** · Telekinesis (ultimate): 2s, base [text english.json#citadel_ability_psychic_lift_desc +1]
+- **lift** · Telekinesis (ultimate): 2s (not extended by duration items), base [text english.json#citadel_ability_psychic_lift_desc +1]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **movement silence** · Telekinesis (ultimate): base, on slam [text english.json#citadel_ability_psychic_lift_slam_desc]
+- **movement silence** · Telekinesis (ultimate): 2.25s, base, T3 3.75s, on slam [text english.json#citadel_ability_psychic_lift_slam_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **silence** · Telekinesis (ultimate): base, lift modifier [file ability-data.json#citadel_ability_psychic_lift.LiftModifier.SilenceModifier]
+- **silence** · Telekinesis (ultimate): duration: during the lift, base, lift modifier [file ability-data.json#citadel_ability_psychic_lift.LiftModifier.SilenceModifier]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Telekinesis (ultimate): 32%, base, on slam [text english.json#citadel_ability_psychic_lift_slam_desc +1]
+- **slow** · Telekinesis (ultimate): 32%, 2.25s, base, T3 3.75s, on slam [text english.json#citadel_ability_psychic_lift_slam_desc +4]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -175,22 +175,22 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stamina lock** · Telekinesis (ultimate): base, on slam [text english.json#citadel_ability_psychic_lift_slam_desc]
+- **stamina lock** · Telekinesis (ultimate): 2.25s, base, T3 3.75s, on slam [text english.json#citadel_ability_psychic_lift_slam_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Telekinesis (ultimate): base, lifted [file ability-data.json#citadel_ability_psychic_lift.LiftModifier]
+- **stun** · Telekinesis (ultimate): 1.25s, base, lifted [file ability-data.json#citadel_ability_psychic_lift.LiftModifier +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Card Trick (slot 1): self, 45 HP, base, heart or joker hits hero [inferred ability-cards.json#hero_wraith.1.Info3 +2]
-- **barrier** · Project Mind (slot 2): self, 300 HP, 5s, T2 [text english.json#citadel_ability_projectmind_t2_desc +2]
-- **fire rate** · Full Auto (slot 3): self, 20%, 5s, base [text english.json#citadel_ability_wraith_rapidfire_desc +2]
+- **healing** · Card Trick (slot 1): self, 45 HP +0.5 x SP, base, T3 120 HP, heart or joker hits hero [inferred ability-cards.json#hero_wraith.1.Info3 +3]
+- **barrier** · Project Mind (slot 2): self, 300 HP +1.7 x SP, 5s, T2 [text english.json#citadel_ability_projectmind_t2_desc +3]
+- **fire rate** · Full Auto (slot 3): self, 20%, 5s, base, T2 30% 8s [text english.json#citadel_ability_wraith_rapidfire_desc +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Telekinesis (slot ult): channel 1.25 s; Channelled

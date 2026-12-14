@@ -113,7 +113,7 @@ Caution, not counted in full: Kinetic Carbine (reasons listed above). The rotati
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **damage amp** · Pulse Grenade (slot 1): 4%, 8s, base, per pulse, Paradox only [text english.json#citadel_ability_chrono_pulse_grenade_desc +2]
+- **damage amp** · Pulse Grenade (slot 1): 4%, 8s, base, T3 8%, per pulse, Paradox only [text english.json#citadel_ability_chrono_pulse_grenade_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -139,7 +139,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Time Wall (slot 2): 64%, base, touch wall [text english.json#citadel_ability_chrono_time_wall_desc +1]
+- **slow** · Time Wall (slot 2): 64%, duration: brief; not stated in files, base, touch wall [text english.json#citadel_ability_chrono_time_wall_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -150,7 +150,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **time stop** · Kinetic Carbine (slot 3): 0.4s, base, maximum on charged shot [text english.json#citadel_ability_chrono_kinetic_carbine_desc +1]
+- **time stop** · Kinetic Carbine (slot 3): 0.4s, base, T1 0.8s, maximum on charged shot [text english.json#citadel_ability_chrono_kinetic_carbine_desc +2]
   - gets through (wiki) · Metal Skin does_not_block — spirit damage, not bullets
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -161,12 +161,11 @@ On enemies:
 - **swap** · Paradoxical Swap (ultimate): base, projectile hits hero [text english.json#citadel_ability_chrono_swap_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **weapon damage** · Time Wall (slot 2): ally+self, 30%, base, friendly bullets through the wall [text english.json#citadel_ability_chrono_time_wall_desc +1]
+- **weapon damage** · Time Wall (slot 2): ally+self, 30%, base, T2 65%, friendly bullets through the wall [text english.json#citadel_ability_chrono_time_wall_desc +2]
 - **move speed** · Kinetic Carbine (slot 3): self, base, charging [text english.json#citadel_ability_chrono_kinetic_carbine_desc]
-- **barrier** · Paradoxical Swap (ultimate): self, 200 HP, 8s, T1 [text english.json#citadel_ability_chrono_swap_t1_desc +2]
+- **barrier** · Paradoxical Swap (ultimate): self, 200 HP +1.5 x SP, 8s, T1 [text english.json#citadel_ability_chrono_swap_t1_desc +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel

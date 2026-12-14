@@ -140,7 +140,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **healing reduction** · Lethal Venom (slot 2): 40%, T2 [text english.json#ability_viper_venom_t2_desc +1]
+- **healing reduction** · Lethal Venom (slot 2): 40%, duration: not stated in files, T2 [text english.json#ability_viper_venom_t2_desc +1]
   - confirmed · Leech reduces (innate)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -148,13 +148,13 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **petrify** · Petrifying Bola (ultimate): 2.2s, base, direct hit, blocks damage except Lethal Venom [text english.json#ability_viper_petrifybola_desc +2]
+- **petrify** · Petrifying Bola (ultimate): 2.2s, base, T3 3.2s, direct hit, blocks damage except Lethal Venom [text english.json#ability_viper_petrifybola_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **petrify** · Petrifying Bola (ultimate): T3, all enemies in area [text english.json#ability_viper_petrifybola_t3_desc]
+- **petrify** · Petrifying Bola (ultimate): 3.2s, T3, all enemies in area [text english.json#ability_viper_petrifybola_t3_desc +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -172,7 +172,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **barrier** · Slither (slot 3): self, 180 HP, 4s, T3, on slide [text english.json#ability_viper_snakedash_t3_desc +2]
+- **barrier** · Slither (slot 3): self, 180 HP +0.8 x SP, 4s, T3, on slide [text english.json#ability_viper_snakedash_t3_desc +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel

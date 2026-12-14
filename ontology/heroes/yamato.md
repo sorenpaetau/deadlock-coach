@@ -144,14 +144,14 @@ On enemies:
 On self and allies:
 - **bullet resist** · Power Slash (slot 1): self, 60%, base [file ability-cards.json#hero_yamato.1.Info1 +1]
 - **spirit power** · Flying Slash (slot 2): self, 35 Spirit, 6s, T2 [text english.json#citadel_ability_flying_strike_t2_desc +2]
-- **healing** · Crimson Slash (slot 3): self, 55 HP, base, hit hero [text english.json#citadel_ability_healing_slash_desc +1]
+- **healing** · Crimson Slash (slot 3): self, 55 HP +1.03587 x SP, base, T3 55 HP, hit hero [text english.json#citadel_ability_healing_slash_desc +2]
 - **healing** · Crimson Slash (slot 3): self, 6%, T2, of max health on hero hit [text english.json#citadel_ability_healing_slash_t2_desc +1]
-- **melee damage bonus** · Crimson Slash (slot 3): self, 30%, 4s, T1, on hit [text english.json#citadel_ability_healing_slash_t1_desc +2]
-- **bullet resist** · Shadow Transformation (ultimate): self, 30%, 5s, base [text english.json#citadel_ability_infinity_slash_desc +2]
+- **melee damage bonus** · Crimson Slash (slot 3): self, 30%, 4s, T1, on hit [text english.json#citadel_ability_healing_slash_t1_desc +3]
+- **bullet resist** · Shadow Transformation (ultimate): self, 30%, 5s, base, T3 60% 8s [text english.json#citadel_ability_infinity_slash_desc +3]
 - **healing** · Shadow Transformation (ultimate): self, 15% max HP, base, hero kill [text english.json#citadel_ability_infinity_slash_desc +1]
 - **invulnerability** · Shadow Transformation (ultimate): self, base, initial transformation only [text english.json#citadel_ability_infinity_slash_desc]
 - **move speed** · Shadow Transformation (ultimate): self, 4 m/s, T2 [text english.json#citadel_ability_infinity_slash_t2_desc +1]
-- **spirit resist** · Shadow Transformation (ultimate): self, 30%, 5s, base [text english.json#citadel_ability_infinity_slash_desc +2]
+- **spirit resist** · Shadow Transformation (ultimate): self, 30%, 5s, base, T3 60% 8s [text english.json#citadel_ability_infinity_slash_desc +3]
 - **weapon damage** · Shadow Transformation (ultimate): self, 7 weapon damage, T1 [file ability-cards.json#hero_yamato.4.Upgrades.0 +1]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

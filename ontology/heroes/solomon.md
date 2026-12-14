@@ -112,7 +112,7 @@ Caution, not counted in full: Setup Bishop (reasons listed above). The rotation 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **slow** · Setup Bishop (slot 1): 30%, 3s, base, fading on move through enemy [text english.json#ability_chessmaster_throwbishop_desc +2]
+- **slow** · Setup Bishop (slot 1): 30%, 3s, base, T1 55%, fading on move through enemy [text english.json#ability_chessmaster_throwbishop_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -123,7 +123,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit resist shred** · Setup Bishop (slot 1): 5%, 10s, T3, per impact, stacks five times [text english.json#ability_chessmaster_throwbishop_t3_desc +2]
+- **spirit resist shred** · Setup Bishop (slot 1): 5%, 10s, T3, per impact, stacks five times [text english.json#ability_chessmaster_throwbishop_t3_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -137,7 +137,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **root** · Rook Battery (slot 3): 1s, base [text english.json#ability_chessmaster_forkpiece_desc +1]
+- **root** · Rook Battery (slot 3): 1s, base, T3 1.5s [text english.json#ability_chessmaster_forkpiece_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -145,7 +145,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Develop Queen (ultimate): 15%, 1.5s, base [file ability-data.json#ability_chessmaster_queen.SlowPercent +1]
+- **slow** · Develop Queen (ultimate): 15%, 1.5s, base, T2 30% [file ability-data.json#ability_chessmaster_queen.SlowPercent +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -162,7 +162,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **barrier** · Kingside Knight (slot 2): ally, 80 HP, 7s, base [text english.json#ability_chessmaster_knightbuff_desc +2]
+- **barrier** · Kingside Knight (slot 2): ally, 80 HP +0.8 x SP, 7s, base, T2 160 HP [text english.json#ability_chessmaster_knightbuff_desc +3]
 - **barrier** · Kingside Knight (slot 2): self, 7s, base, double ally barrier, no stamina [text english.json#ability_chessmaster_knightbuff_desc +1]
 - **invulnerability** · Kingside Knight (slot 2): ally/self, base, piece moving before landing [text english.json#ability_chessmaster_knightbuff_desc]
 

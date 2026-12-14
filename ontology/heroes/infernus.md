@@ -111,7 +111,7 @@ Caution, not counted in full: Afterburn (reasons listed above). The rotation and
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **damage amp** · Napalm (slot 1): 16%, 8s, base, from Infernus only [file ability-data.json#ability_incendiary_projectile.IncomingDamagePercentFromCaster +1]
+- **damage amp** · Napalm (slot 1): 16%, 8s, base, T3 33%, from Infernus only [file ability-data.json#ability_incendiary_projectile.IncomingDamagePercentFromCaster +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -137,22 +137,22 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Flame Dash (slot 2): 30 spirit DPS, base, in flame trail [text english.json#ability_flame_dash_desc +1]
-- **damage over time** · Afterburn (slot 3): 14 spirit DPS, 3s, base, weapon buildup, abilities refresh and weapon hits extend [text english.json#ability_afterburn_desc +2]
+- **periodic damage** · Flame Dash (slot 2): 30 spirit DPS +0.7 x SP, base, T2 50 spirit DPS, in flame trail [text english.json#ability_flame_dash_desc +2]
+- **damage over time** · Afterburn (slot 3): 14 spirit DPS +0.66 x SP, 3s (not extended by duration items), base, T1 30 spirit DPS, weapon buildup, abilities refresh and weapon hits extend [text english.json#ability_afterburn_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit damage reduction** · Afterburn (slot 3): 35%, 3s, T2, burning [text english.json#ability_afterburn_t2_desc +2]
+- **spirit damage reduction** · Afterburn (slot 3): 35%, 3s (not extended by duration items), T2, burning [text english.json#ability_afterburn_t2_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - confirmed (wiki) · Unstoppable blocks (active) — suppresses the burn's spirit damage reduction while active
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Concussive Combustion (ultimate): 1.25s, base, delayed explosion, cannot interrupt once cast [text english.json#ability_fire_bomb_desc +1]
+- **stun** · Concussive Combustion (ultimate): 1.25s, base, T3 2.15s, delayed explosion, cannot interrupt once cast [text english.json#ability_fire_bomb_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)

@@ -32,6 +32,12 @@ def extract(add, rule, items, cards):
             q["duration_s"] = item[duration]
         if value:
             raw = item[value]
+            scales = raw.get("Scale") if isinstance(raw, dict) else None
+            scales = scales if isinstance(scales, list) else [scales] if scales else []
+            scaling = [{"of": "magnitude", "stat": s["Type"], "coefficient": s["Value"]}
+                       for s in scales if s.get("Value")]
+            if scaling:
+                q["scaling"] = scaling
             if isinstance(raw, dict):
                 raw = raw["Value"]
             if isinstance(raw, str) and raw.endswith("m"):
@@ -141,7 +147,7 @@ def extract(add, rule, items, cards):
          extra_src="localizations/english.json#upgrade_ultimate_burst_hint")
     mark("Arctic Blast", "freeze", duration="FreezeDuration")
     mark("Arctic Blast", "slow", "SlowPercent", "SlowDuration", condition="after freeze")
-    mark("Arctic Blast", "stamina_regen_lock", condition="while slowed after freeze")
+    mark("Arctic Blast", "stamina_regen_lock", duration="SlowDuration", condition="while slowed after freeze")
     mark("Silence Wave", "silence", duration=time, condition="does not interrupt channeled abilities")
     mark("Focus Lens", "silence", duration=time,
          condition="{PercentDamage}% of damage dealt during silence reapplied when it ends")
@@ -149,7 +155,7 @@ def extract(add, rule, items, cards):
          condition="bullet buildup, immune to more buildup for {ImmunityDuration}s after silence")
     mark("Silencer", "damage_reduction", "TechDamageReduction", debuff, condition="bullets, outgoing spirit only")
     mark("Disarming Hex", "disarm", duration=time)
-    mark("Phantom Strike", "disarm")
+    mark("Phantom Strike", "disarm", duration_note="not stated in files")
     mark("Phantom Strike", "pull", condition="to ground")
     mark("Phantom Strike", "slow", "SlowPercent", "SlowDuration")
     for effect in ("curse", "silence", "disarm", "item_lock"):
@@ -161,17 +167,19 @@ def extract(add, rule, items, cards):
     mark("Slowing Hex", "movement_silence", duration=time,
          condition="movement items and abilities, does not affect stamina usage")
     mark("Capacitor", "slow", "MaxSlowPercent", "SlowDuration", info=3, condition="decays from maximum")
-    mark("Capacitor", "stamina_lock", info=3)
-    mark("Capacitor", "movement_silence", info=3, condition="movement items and abilities")
+    mark("Capacitor", "stamina_lock", info=3, duration_note="not stated in files")
+    mark("Capacitor", "movement_silence", info=3, condition="movement items and abilities", duration_note="not stated in files")
     mark("Vortex Web", "pull", condition="enemies in capture area")
     mark("Vortex Web", "root", duration="TetherDuration", tag="file")
-    mark("Vortex Web", "movement_silence", tag="inferred", condition="if applied Slowing Hex inherits its silence",
+    mark("Vortex Web", "movement_silence", duration=time, tag="inferred",
+         condition="if applied Slowing Hex inherits its silence",
          extra_src="localizations/english.json#upgrade_containment_desc")
     mark("Rescue Beam", "pull", target="ally", condition="optional, once while healing")
     mark("Cold Front", "slow", "MovementSpeedSlow", time)
-    mark("Mystic Reverb", "slow", "MovementSpeedSlow", condition="imbued ability hit")
+    mark("Mystic Reverb", "slow", "MovementSpeedSlow", condition="imbued ability hit", duration_note="not stated in files")
     mark("Lightning Scroll", "slow", "MovementSpeedSlow", info=1, tag="file",
-         condition="spirit damage", extra_src="localizations/english.json#LightningScrollMysticSlow_label")
+         condition="spirit damage", extra_src="localizations/english.json#LightningScrollMysticSlow_label",
+         duration_note="not stated on the card")
     mark("Point Blank", "slow", "SlowPercent", "SlowDuration",
          condition="bullet hits within {CloseRangeBonusDamageRange}")
     mark("Lifestrike", "slow", "SlowPercent", "SlowDuration", condition="melee hit")
@@ -190,7 +198,8 @@ def extract(add, rule, items, cards):
     mark("Rusted Barrel", "fire_rate_slow", "FireRateSlow", time)
     mark("Suppressor", "fire_rate_slow", "FireRateSlow", time, condition="spirit damage")
     for effect, field in (("fire_rate_slow", "FireRateSlow"), ("bullet_resist_shred", "BulletArmorReduction")):
-        mark("Hunter's Aura", effect, field, condition="within {Radius}, doubled vs a lone hero")
+        mark("Hunter's Aura", effect, field, condition="within {Radius}, doubled vs a lone hero",
+             duration_note="while within the aura")
 
     # Outgoing damage, healing, resistance and periodic effects. The area
     # durations below belong to their aura, not a lingering hero debuff.
@@ -226,7 +235,8 @@ def extract(add, rule, items, cards):
          condition="when charged, abilities over {MinimumDamage} damage. Adds {CurrentHealthDamage}% current HP and ignores spirit resist")
     mark("Alchemical Fire", "periodic_damage", "DPS", time, unit="spirit damage/s",
          condition="increases while in the area")
-    mark("Alchemical Fire", "bullet_resist_shred", "BulletArmorReduction", condition="while in the burning area")
+    mark("Alchemical Fire", "bullet_resist_shred", "BulletArmorReduction", condition="while in the burning area",
+         duration_note="while in the burning area")
     mark("Crushing Fists", "bullet_resist_shred", "BulletResistReduction", debuff, info=3,
          condition="per melee stack up to {MaxStacks}, heavy melee applies two")
     mark("Hollow Point", "bullet_resist_shred", "BulletArmorReduction", debuff,
@@ -242,7 +252,8 @@ def extract(add, rule, items, cards):
     mark("Mystic Vulnerability", "spirit_resist_shred", "TechArmorDamageReduction", time,
          condition="spirit damage")
     mark("Focus Lens", "spirit_resist_shred", "MagicResistReduction", "ResistReductionDuration", tag="file")
-    mark("Focus Lens", "spirit_power_reduction", "TechPowerReduction", tag="file", unit="power")
+    mark("Focus Lens", "spirit_power_reduction", "TechPowerReduction", tag="file", unit="power",
+         duration_note="not stated: silence (AbilityDuration) or resist (ResistReductionDuration) timer")
     mark("Spirit Sap", "spirit_resist_shred", "MagicResistReduction", time)
     mark("Spirit Sap", "spirit_power_reduction", "TechPowerReduction", time, unit="power")
     mark("Spirit Strike", "spirit_resist_shred", "TechArmorDamageReduction", time, info=1,
@@ -263,7 +274,8 @@ def extract(add, rule, items, cards):
          condition="only your spirit damage, per spirit hit stack up to {MaxStacks}")
     mark("Escalating Exposure", "spirit_resist_shred", "TechArmorDamageReduction", info=1,
          tag="file", condition="spirit damage",
-         extra_src="localizations/english.json#EscalatingExposureTechArmorDamageReduction_label")
+         extra_src="localizations/english.json#EscalatingExposureTechArmorDamageReduction_label",
+         duration_note="not stated in files")
     for name, info in (("Tesla Bullets", 1), ("Capacitor", 2)):
         mark(name, "chain_lightning", "DamagePerChain", info=info, unit="damage",
              condition="{ProcChance}% chance on bullet hit, jumps to nearby enemies")
@@ -377,9 +389,58 @@ def extract(add, rule, items, cards):
         ("Ballistic Enchantment", "ability_range", "TechRangeMultiplier"),
     ):
         own(name, slug, key, info=1, ability_scope="imbued", condition="imbued ability only")
+    # Timer modifiers on the holder (non-imbued). "abilities and items" is the tooltip's own scope;
+    # each item has one field for both, so the item-side row repeats the field.
+    for name, slug, key in (
+        ("Superior Duration", "ability_duration", "BonusAbilityDurationPercent"),
+        ("Superior Duration", "item_duration", "BonusAbilityDurationPercent"),
+        ("Superior Cooldown", "cooldown_reduction", "CooldownReduction"),
+        ("Transcendent Cooldown", "cooldown_reduction", "CooldownReduction"),
+        ("Transcendent Cooldown", "item_cooldown_reduction", "ItemCooldownReduction"),
+        ("Greater Expansion", "ability_range", "TechRangeMultiplier"),
+        ("Greater Expansion", "ability_radius", "TechRadiusMultiplier"),
+        ("Greater Expansion", "item_range", "TechRangeMultiplier"),
+    ):
+        own(name, slug, key, info=2, ability_scope="all")
+    # Innate card stats (no tooltip sentence): tag file.
+    for name, slug, key, condition in (
+        ("Diviner's Kevlar", "ability_duration", "BonusAbilityDurationPercent", None),
+        ("Diviner's Kevlar", "cooldown_reduction", "UltimateCooldownReduction", "ultimate only"),
+        ("Magic Carpet", "ability_duration", "BonusAbilityDurationPercent", None),
+        ("Spiritual Overflow", "ability_duration", "BonusAbilityDurationPercent", None),
+        ("Spellslinger", "cooldown_reduction", "CooldownReduction", None),
+        ("Rapid Recharge", "cooldown_reduction", "CooldownReductionOnChargedAbilities", "abilities with charges"),
+        ("Rapid Recharge", "charge_cooldown_reduction", "CooldownBetweenChargeReduction", "time between charges"),
+        ("Knockdown", "ability_range", "TechRangeMultiplier", None),
+        ("Vortex Web", "ability_range", "TechRangeMultiplier", None),
+        ("Divine Barrier", "ability_range", "TechRangeMultiplier", None),
+        ("Guardian Ward", "ability_range", "TechRangeMultiplier", None),
+        ("Healing Nova", "ability_range", "TechRangeMultiplier", None),
+        ("Rescue Beam", "ability_range", "TechRangeMultiplier", None),
+        ("Spirit Burn", "ability_range", "TechRangeMultiplier", None),
+    ):
+        own(name, slug, key, info=1, tag="file", condition=condition)
+    for name, count in (("Extra Charge", "one"), ("Rapid Recharge", "two")):
+        own(name, "ability_charges", "BonusAbilityCharges", info=1, unit="charges",
+            tag="text" if name == "Extra Charge" else "file",
+            condition="max charges; abilities the files mark as charge-scaled (max_charges)")
+    own("Arcane Surge", "ability_range", "TechRangeMultiplierBuff", info=2,
+        condition="next ability within {AbilityDuration}s of dash-jump")
+    own("Cultist Sacrifice", "ability_range", "TechRangeMultiplier", "AbilityDuration", info=2,
+        condition="after consuming an enemy NPC")
+    own("Trophy Collector", "ability_range", "StackingTechRangeMultiplier", info=2, unit="per stack",
+        condition="per kill or assist, up to {MaxStacks} stacks, kept through death",
+        magnitude_note="the files give no unit for this number")
+    own("Indomitable", "cooldown_reduction", "CooldownReductionOnProc", info=2,
+        condition="all ability cooldowns, once, when it cleanses")
+    own("Witchmail", "cooldown_reduction", "CooldownReductionPerHit", info=2, unit="s",
+        condition="one random ability, per {DamageThreshold}+ spirit damage hit from an enemy")
+    for name in ("Divine Barrier", "Guardian Ward"):
+        own(name, "cooldown_reduction", "CooldownReductionPctOnOthers", info=2,
+            condition="this item, when cast on another hero")
 
     # Bullet, ability and item triggers. Resist bypass is not a debuff on the target.
-    mark("Armor Piercer", "bullet_damage", ignores_resist=True,
+    mark("Armor Piercer", "bullet_damage", ignores_resist=True, magnitude_note="a chance per bullet, not a size",
          condition="{ProcChance}% chance for a bullet to be unavoidable, pierce and ignore bullet resistance")
     mark("Ricochet", "bullet_damage", "RicochetDamagePercent", unit="% original damage",
          condition="up to {RicochetTargets} nearby targets within {RicochetRadius}, applies bullet procs")

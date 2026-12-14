@@ -115,7 +115,7 @@ Caution, not counted in full: Splatter (reasons listed above). The rotation and 
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **slow** · Splatter (slot 1): 28%, base, in goo puddle [text english.json#viscous_goo_grenade_desc +1]
+- **slow** · Splatter (slot 1): 28%, duration: while in a goo puddle, base, in goo puddle [text english.json#viscous_goo_grenade_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -126,11 +126,10 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockup** · Puddle Punch (slot 3): 0.6s, base, can be parried [text english.json#viscous_telepunch_desc +1]
+- **knockup** · Puddle Punch (slot 3): 0.6s (not extended by duration items), base, can be parried [text english.json#viscous_telepunch_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Puddle Punch (slot 3): 24%, base, can be parried [text english.json#viscous_telepunch_desc +1]
+- **slow** · Puddle Punch (slot 3): 24%, 3s, base, can be parried [text english.json#viscous_telepunch_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -141,20 +140,20 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Goo Ball (ultimate): 0.5s, base, impact [text english.json#viscous_goo_bowling_ball_desc +1]
+- **stun** · Goo Ball (ultimate): 0.5s, base, T3 0.8s, impact [text english.json#viscous_goo_bowling_ball_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · The Cube (slot 2): ally/self, 40 HP/s, 3s, base, while cubed [text english.json#viscous_restorative_goo_desc +2]
-- **invulnerability** · The Cube (slot 2): ally/self, 3s, base, damage protection, cannot act, can exit early [inferred english.json#viscous_restorative_goo_desc +1]
+- **healing** · The Cube (slot 2): ally/self, 40 HP/s +0.3 x SP, 3s, base, T2 65 HP/s 4s, while cubed [text english.json#viscous_restorative_goo_desc +3]
+- **invulnerability** · The Cube (slot 2): ally/self, 3s, base, T2 4s, damage protection, cannot act, can exit early [inferred english.json#viscous_restorative_goo_desc +2]
 - **move speed** · The Cube (slot 2): ally/self, 2.5 m/s, 8s, T1, on exit [text english.json#viscous_restorative_goo_buff_desc +3]
 - **knockup** · Puddle Punch (slot 3): ally+self, base, within punch area [text english.json#viscous_telepunch_desc]
 - **lifesteal** · Puddle Punch (slot 3): self, 60%, T2 [text english.json#viscous_telepunch_t2_desc +1]
-- **bullet resist** · Goo Ball (ultimate): self, 35%, 11s, base [text english.json#viscous_goo_bowling_ball_desc +2]
-- **spirit resist** · Goo Ball (ultimate): self, 35%, 11s, base [text english.json#viscous_goo_bowling_ball_desc +2]
+- **bullet resist** · Goo Ball (ultimate): self, 35%, 11s, base, T2 55%, T3 18s [text english.json#viscous_goo_bowling_ball_desc +4]
+- **spirit resist** · Goo Ball (ultimate): self, 35%, 11s, base, T2 55%, T3 18s [text english.json#viscous_goo_bowling_ball_desc +4]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Goo Ball (slot ult): channel — s; CannotCancel

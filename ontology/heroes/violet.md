@@ -122,33 +122,33 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage reduction** · Still Life (slot 3): 35%, T2, subject while drawing [text english.json#ability_artist_tether_t2_desc +1]
+- **damage reduction** · Still Life (slot 3): 35%, duration: while being drawn, T2, subject while drawing [text english.json#ability_artist_tether_t2_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Still Life (slot 3): 30 spirit DPS, base, looking at subject [text english.json#ability_artist_tether_desc +1]
-- **stun** · Still Life (slot 3): 0.9s, base, sketch completed [text english.json#ability_artist_tether_desc +1]
+- **periodic damage** · Still Life (slot 3): 30 spirit DPS +0.7 x SP, base, looking at subject [text english.json#ability_artist_tether_desc +1]
+- **stun** · Still Life (slot 3): 0.9s, base, T3 1.35s, sketch completed [text english.json#ability_artist_tether_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **reveal** · Abstract Landscape (ultimate): base, inside [text english.json#ability_artist_bamboogrove_desc]
+- **reveal** · Abstract Landscape (ultimate): duration: while inside the ink, base, inside [text english.json#ability_artist_bamboogrove_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **silence** · Abstract Landscape (ultimate): 2s, base, leaving [text english.json#ability_artist_bamboogrove_desc +1]
+- **silence** · Abstract Landscape (ultimate): 2s, base, T3 3.25s, leaving [text english.json#ability_artist_bamboogrove_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Abstract Landscape (ultimate): 30%, base, leaving [text english.json#ability_artist_bamboogrove_desc +1]
+- **slow** · Abstract Landscape (ultimate): 30%, duration: not stated in files, base, leaving [text english.json#ability_artist_bamboogrove_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -160,13 +160,14 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
+- **cooldown reduction** · Living Ink (slot 1): self, 1.5 s, base, T3 2.5 s, per empowered bullet hit on a hero, all ability cooldowns; half as much for item cooldowns [text english.json#ability_artist_homingbrush_desc_active +2]
 - **fire rate** · Living Ink (slot 1): self, 10%, 10s, T2, per Empower stack, up to five [text english.json#ability_artist_homingbrush_t2_desc +2]
 - **outgoing damage amp** · Flow State (slot 2): self, 20%, 6s, T3, maximum on slide [text english.json#ability_artist_rollingprojectile_t3_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **healing** · Still Life (slot 3): self, 15 HP/s, 4s, T1, while drawing [text english.json#ability_artist_tether_t1_desc +2]
+- **healing** · Still Life (slot 3): self, 15 HP/s +0.15 x SP, 4s, T1, while drawing [text english.json#ability_artist_tether_t1_desc +3]
 - **move speed** · Still Life (slot 3): self, 20%, T3 [text english.json#ability_artist_tether_t3_desc +1]
 - **spirit lifesteal** · Abstract Landscape (ultimate): ally, 25%, T2, buffed [text english.json#ability_artist_bamboogrove_t2_desc +1]
-- **spirit power** · Abstract Landscape (ultimate): ally, 25 Spirit, base, inside [text english.json#ability_artist_bamboogrove_desc +1]
+- **spirit power** · Abstract Landscape (ultimate): ally, 25 Spirit, base, T2 40 Spirit, inside [text english.json#ability_artist_bamboogrove_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Still Life (slot 3): channel 2.6 s; Channelled

@@ -418,12 +418,22 @@ def effect_line(r, slot):
     bits = []
     if r["target"] != "enemy":
         bits.append(r["target"])
+    unit = r["unit"] or ""
     if r["magnitude"] is not None:
-        unit = r["unit"] or ""
-        bits.append(f"{r['magnitude']:g}" + ("" if unit.startswith("%") or not unit else " ") + unit)
+        bits.append(f"{r['magnitude']:g}" + ("" if unit.startswith("%") or not unit else " ") + unit
+                    + "".join(f" +{s['coefficient']:g} x SP" for s in r.get("scaling", [])
+                              if s["stat"] == "spirit" and s.get("of") == "magnitude"))
     if r["duration"] is not None:
-        bits.append(f"{r['duration']:g}s")
+        bits.append(f"{r['duration']:g}s" + (" (not extended by duration items)"
+                                             if r.get("duration_scales") is False else ""))
+    elif r.get("duration_note") and r["duration_note"] != "instant":
+        bits.append(f"duration: {r['duration_note']}")
     bits.append(f"T{r['tier']}" if r["tier"] else "base")
+    for t in r.get("tiers", []):
+        later = [f"{t['magnitude']:g}" + ("" if unit.startswith("%") or not unit else " ") + unit] \
+            if "magnitude" in t else []
+        later += [f"{t['duration_s']:g}s"] if "duration_s" in t else []
+        bits.append(f"T{t['tier']} " + " ".join(later))
     if r["condition"]:
         bits.append(r["condition"])
     where = f"slot {slot}" if slot != "4" else "ultimate"

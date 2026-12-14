@@ -125,11 +125,10 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockup** · Chimera Mk1 (slot 2): 0.9s, base, dive impact [text english.json#ability_deadpack_rocketeer_desc +1]
+- **knockup** · Chimera Mk1 (slot 2): 0.9s (not extended by duration items), base, dive impact [text english.json#ability_deadpack_rocketeer_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bullet resist shred** · Jettison Fuel (slot 3): 15%, 7s, base [text english.json#ability_deadpack_flamethrower_desc +2]
+- **bullet resist shred** · Jettison Fuel (slot 3): 15%, 7s, base, T3 25% [text english.json#ability_deadpack_flamethrower_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -137,22 +136,22 @@ On enemies:
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **periodic damage** · Jettison Fuel (slot 3): 30 weapon DPS, base, in fuel spray [text english.json#ability_deadpack_flamethrower_desc +1]
-- **lift** · Close The Deal (ultimate): base, grabbed enemy [text english.json#ability_deadpack_ultimate_desc]
+- **lift** · Close The Deal (ultimate): duration: until the crash landing, base, grabbed enemy [text english.json#ability_deadpack_ultimate_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Close The Deal (ultimate): base, both heroes take Spirit damage while falling [text english.json#ability_deadpack_ultimate_desc]
-- **stun** · Close The Deal (ultimate): 0.5s, base [file ability-data.json#ability_deadpack_ultimate.StunDuration]
+- **periodic damage** · Close The Deal (ultimate): 3 damage per m fallen +0.09 x SP, duration: while falling, base, T3 11 damage per m fallen, both heroes take Spirit damage while falling [text english.json#ability_deadpack_ultimate_desc +2]
+- **stun** · Close The Deal (ultimate): 0.5s, base, T3 1s [file ability-data.json#ability_deadpack_ultimate.StunDuration +1]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Chimera Mk1 (slot 2): self, 125 HP, T2, on hero hit [text english.json#ability_deadpack_rocketeer_t2_desc +1]
-- **stun** · Chimera Mk1 (slot 2): self, 1.3s, base, dive misses all heroes [text english.json#ability_deadpack_rocketeer_desc +1]
+- **healing** · Chimera Mk1 (slot 2): self, 125 HP +1.7 x SP, T2, on hero hit [text english.json#ability_deadpack_rocketeer_t2_desc +2]
+- **stun** · Chimera Mk1 (slot 2): self, 1.3s (not extended by duration items), base, dive misses all heroes [text english.json#ability_deadpack_rocketeer_desc +1]
 - **fire rate** · Jettison Fuel (slot 3): self, 18%, 7s, T2, backblast hits [text english.json#ability_deadpack_flamethrower_t2_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

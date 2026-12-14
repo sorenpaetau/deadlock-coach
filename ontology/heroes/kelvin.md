@@ -136,14 +136,14 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **fire rate slow** · Arctic Beam (slot 3): 20%, 0.6s, base, maximum after sustained beam [text english.json#ability_icebeam_desc +2]
+- **fire rate slow** · Arctic Beam (slot 3): 20%, 0.6s, base, T1 45%, maximum after sustained beam [text english.json#ability_icebeam_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Arctic Beam (slot 3): 16%, 0.6s, base, maximum after sustained beam [text english.json#ability_icebeam_desc +2]
+- **slow** · Arctic Beam (slot 3): 16%, 0.6s, base, T1 36%, maximum after sustained beam [text english.json#ability_icebeam_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -154,13 +154,13 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **fire rate slow** · Frozen Shelter (ultimate): 20%, T2, inside dome [text english.json#ability_ice_dome_t2_desc +1]
+- **fire rate slow** · Frozen Shelter (ultimate): 20%, duration: while inside the dome, T2, inside dome [text english.json#ability_ice_dome_t2_desc +1]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Frozen Shelter (ultimate): 28%, base, inside dome [text english.json#ability_ice_dome_desc +1]
+- **slow** · Frozen Shelter (ultimate): 28%, duration: while inside the dome, base, inside dome [text english.json#ability_ice_dome_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -172,12 +172,12 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Frost Grenade (slot 1): ally, 60 HP, base [text english.json#ability_ice_grenade_desc +1]
+- **healing** · Frost Grenade (slot 1): ally, 60 HP +0.8 x SP, base, T1 90 HP, T3 90 HP [text english.json#ability_ice_grenade_desc +3]
 - **bullet resist** · Ice Path (slot 2): self, 35%, T1, on path [text english.json#ability_icepath_t1_desc +1]
-- **move speed** · Ice Path (slot 2): ally+self, 2 m/s, base, on path [text english.json#ability_icepath_desc +1]
+- **move speed** · Ice Path (slot 2): ally+self, 2 m/s, base, T1 4 m/s, on path [text english.json#ability_icepath_desc +2]
 - **spirit power** · Ice Path (slot 2): self, 20 Spirit, T3, Kelvin on Ice Path [text english.json#ability_icepath_t3_desc +1]
 - **spirit power** · Ice Path (slot 2): self, 30%, T3, Kelvin on Ice Path [text english.json#ability_icepath_t3_desc +1]
-- **healing** · Frozen Shelter (ultimate): ally, 90 HP/s, base, inside dome [text english.json#ability_ice_dome_desc +1]
+- **healing** · Frozen Shelter (ultimate): ally, 90 HP/s +0.2 x SP, base, T3 165 HP/s, inside dome [text english.json#ability_ice_dome_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel

@@ -114,13 +114,13 @@ Caution, not counted in full: Light Eater, Shining Wonder (reasons listed above)
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **spirit damage** · Light Eater (slot 1): 15 damage, 8s, base, each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +3]
+- **spirit damage** · Light Eater (slot 1): 15 damage +0.34 x SP, 8s, base, T3 37 damage, each Celeste attack on a blasted enemy [text english.json#ability_unicorn_radiantblast_desc +4]
   - confirmed · Spellbreaker reduces (passive)
   - confirmed (wiki) · Plated Armor blocks — its on-hit prevention stops the bonus spirit damage
 - **spirit damage** · Light Eater (slot 1): base, triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts [wiki Celeste#Abilities]
   - confirmed · Spellbreaker reduces (passive)
   - confirmed (wiki) · Plated Armor blocks — its on-hit prevention stops the bonus spirit damage
-- **silence** · Dazzling Trick (slot 2): 1.75s, base, barrier destroyed, nearby enemies [text english.json#ability_unicorn_prismaticguard_desc +1]
+- **silence** · Dazzling Trick (slot 2): 1.75s, base, T3 2.5s, barrier destroyed, nearby enemies [text english.json#ability_unicorn_prismaticguard_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -128,13 +128,13 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **dash reduction** · Shining Wonder (ultimate): 22%, 1.5s, base, orb impact [text english.json#ability_unicorn_dazzlingorb_desc +2]
+- **dash reduction** · Shining Wonder (ultimate): 22%, 1.5s, base, T1 36%, orb impact [text english.json#ability_unicorn_dazzlingorb_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Shining Wonder (ultimate): 28%, 1.5s, base, orb impact [text english.json#ability_unicorn_dazzlingorb_desc +2]
+- **slow** · Shining Wonder (ultimate): 28%, 1.5s, base, T1 42%, orb impact [text english.json#ability_unicorn_dazzlingorb_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -146,12 +146,12 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **spirit lifesteal** · Light Eater (slot 1): self, 18%, 8s, base, attacking blasted heroes [text english.json#ability_unicorn_radiantblast_desc +2]
-- **barrier** · Dazzling Trick (slot 2): self, 100 HP, 4s, base [text english.json#ability_unicorn_prismaticguard_desc +2]
+- **spirit lifesteal** · Light Eater (slot 1): self, 18%, 8s, base, T1 33%, attacking blasted heroes [text english.json#ability_unicorn_radiantblast_desc +3]
+- **barrier** · Dazzling Trick (slot 2): self, 100 HP +0.8 x SP, 4s, base, T2 170 HP [text english.json#ability_unicorn_prismaticguard_desc +3]
 - **extra bounce** · Dazzling Trick (slot 2): self, T3, allows a bounce [text english.json#ability_unicorn_prismaticguard_t3_desc]
 - **move speed** · Dazzling Trick (slot 2): self, 3.5 m/s, T1 [file ability-cards.json#hero_unicorn.2.Upgrades.0 +1]
 - **fire rate** · Radiant Daggers (slot 3): self, 9%, 30s, T3, per stack on hero hit [file ability-cards.json#hero_unicorn.3.Upgrades.2 +2]
-- **spirit damage amp** · Radiant Daggers (slot 3): self, 6%, 30s, base, Spirit damage per enemy hero hit [text english.json#ability_unicorn_luminousstrike_desc +3]
+- **spirit damage amp** · Radiant Daggers (slot 3): self, 6%, 30s, base, T3 11%, Spirit damage per enemy hero hit [text english.json#ability_unicorn_luminousstrike_desc +4]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **spirit damage amp** · Radiant Daggers (slot 3): self, base, the amp also covers flat spirit damage from items such as Stalker [wiki Celeste#Abilities]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)

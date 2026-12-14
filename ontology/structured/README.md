@@ -58,7 +58,9 @@ folder. Names accept display names or full ids. All are on the command line too
 | `answers_for_hero_rows(name)` | List of dicts: per effect of the kit that works against enemies (applied to an enemy, or a damage bonus on the caster's side against them, e.g. Fixation, Bloodscent), the shop items that answer it. The `ROW_KEYS` plus `hero`, `ability`, `ability_id`, `ability_label`, `fact` (the compact card line), `fact_effect`, `fact_effect_id`, `fact_target`, `fact_tier`, `fact_src`, `fact_n` and `group` (`debuff_resist` for duration-only resist rules). A fact with no item answer has one row with `how` = `no shop answer`. |
 | `answers_for_effect(effect, source=None)` | Text over `answers_for_effect_rows`: same as `what_answers`; each line starts with its mode. |
 | `answers_for_hero(name)` | Text over `answers_for_hero_rows`: a head line per effect, then each item answer marked confirmed / confirmed (wiki) / by rule / inferred / not removed (wiki), with its scope note and holder costs. Debuff-resist rules share one line; `no shop answer` when there is none. |
-| `effects_table()` | List of dicts, keys `effect, source, ability, target, magnitude, unit, duration, tier, condition, tag, src`, sorted on effect, source, ability, tier, target. Every `applies` row (enemy, self and ally). `source` is the hero or item name; `ability` is empty for items. |
+| `effects_table()` | List of dicts, keys `effect, source, ability, target, magnitude, unit, duration, tier, condition, tag, src`, plus (2026-12-13) `scaling, tiers, duration_scales, duration_note, magnitude_note`, sorted on effect, source, ability, tier, target. Every `applies` row (enemy, self and ally). `source` is the hero or item name; `ability` is empty for items. |
+| `timer_modifiers()` | List of dicts (`holder, holder_id, kind, effect, magnitude, unit, scope, condition, part, tier, target, tag, src`): every item and ability that changes ability or item duration, cooldown, charges, time between charges, range or radius, plus every debuff-resist source (rules and the hero-data stat). CLI: `timer_modifiers` prints a table. |
+| `ability_numbers(name, spirit=0, tier=0, duration_pct=0, cdr_pct=0, range_pct=0, radius_pct=None, bonus_charges=0, charge_delay_pct=0, target_resist_pct=0)` | Dict `{ability, state, properties, effects, uptime}`: every timing property and every effect's magnitude and duration for that state, each with `steps` (`step, value, tag`: file / inferred / unknown) and `notes`; `uptime` = duration / cooldown where both exist. Pass totals; combination rules are in `ontology/mechanics/timers.md`. `ability_numbers_text` and the CLI `ability_numbers "Static Charge" --tier 3 --duration-pct 22` print it. |
 | `graph_for(kind, name, opponent=None)` | Dict `{"nodes": [...], "edges": [...]}` for kind `hero`, `item` or `matchup` (`graph_for("matchup", "Seven", "Haze")` or `"Seven vs Haze"`). Nodes: `id, type, label, kind` (hero, ability, item, effect, rule), `slot` on items, `target_side` (sorted subset of enemy / own / defended, from the graph's edges) and `effect_kind` on effects. Edges: `s, p, o, tag, src` plus qualifiers (`effect` on a scoped wiki row). A general rule is one node (`rule:...`) with one `has_rule` edge from its holder, carrying `at_tier` when the rule sits on an ability (0 = base); wiki confirmations add `confirmed_on` / `exception_for` edges from the rule node only to nodes already in the graph. A hero graph (and each side of a matchup) includes the shop items that answer the kit: the rows of `answers_for_hero_rows` without inferred links and debuff-resist rules. |
 
 `build.py --out <dir>` writes the three JSON files and REPORT.md into `<dir>` (default: this folder), so a rebuild
@@ -101,6 +103,22 @@ instantaneous and never answered by a removal rule.
 9. [rules.json](rules.json) records each class statement once, with `q.scope` in the tooltip's terms, `except`, `o_class.covers`, and the wiki `confirmed` / `exceptions` lists. Effects use buff, debuff, crowd_control or event. Events such as completed hits and heal ticks stay outside purge rules.
 10. `tag` describes the evidence for each fact. `file` denotes structured data, `text` a tooltip, `inferred` an interpretation, `wiki` a row from wiki_facts.json. `src` lists relative file paths and keys separated by ` + ` (list positions are numbers, e.g. `Upgrades.2`); wiki sources start with `deadlock.wiki/`.
 
+Timing (2026-12-13, rules in [timers.md](../mechanics/timers.md)):
+- Ability entities carry `timing`: every time, charge, range or radius property the card shows (`field, label,
+  value, type, scales, src`, optional `tiers` = cumulative value per upgrade tier that changes it, optional
+  `scaling` = non-modifier coefficients). `scales` lists the ability-data `Scale.Type` markers among duration,
+  cooldown, charge_cooldown, max_charges, range, radius: the item stats the game applies to that property.
+  Headers add `cast_delay_s` to `props`.
+- `applies` rows carry `tiers` (later tiers' cumulative `magnitude` / `duration_s`, plus `scaling` when a tier
+  changes the coefficient), `duration_scales` (true / false from the duration marker of the duration field;
+  absent for items and fields the base card lacks), `scaling` (`of`, `stat`, `coefficient`), and
+  `duration_note` / `magnitude_note` saying why a blank is blank. Reviewed rows state their own reason;
+  `build.blank_notes` fills the class-wide ones ("instant" for events and displacements, "none: on or off"
+  for crowd control and reveal, "distance not recorded" for displacements).
+- `scales_with` rows carry `tiers: [{tier, base, coefficient}]` when an upgrade changes the field or its
+  coefficient (coefficient deltas add, [inferred], see timers.md).
+- Hero entities carry `debuff_resist_pct` when hero-data has one.
+
 Ability entities also carry `upgrades`: one entry per tier with the changed card fields (`field`, `label`, `delta`, optional `scale` and `unit`), the tooltip text, and `src`.
 Abilities and items with an active carry `summary`: `{text, tag: "text", src}`, the first sentence or two of the
 in-game description the card shows (`english.json`, markup stripped, `{s:Field}` filled from the entry's values),
@@ -141,6 +159,6 @@ and adapts the [W3C pattern for relation attributes](https://www.w3.org/TR/swbp-
 ### Three weak areas
 
 - **Exact purge and immunity exceptions.** Most tools name effect classes. The wiki confirms Dispel Magic's list and a few others; every other pair is "by rule". Keep observations separate from file evidence.
-- **Conditional and multi-stage effects.** Upgrade deltas are printed per tier on the cards, but an effect's magnitude is stored at the tier that introduces it; later deltas are not folded into it. Interactions with other abilities and unresolved modifier triggers are incomplete. Review the [unmatched sources](REPORT.md#comparison-with-effectsmd) before promoting any.
+- **Conditional and multi-stage effects.** An effect's magnitude and duration are stored at the tier that introduces it, with the deltas of the tiers up to it folded in, and later tiers in `q.tiers` (fixed 2026-12-13; before that, Stalker's Mark's T3 anti-heal read 5 s instead of 8 s). Interactions with other abilities and unresolved modifier triggers are incomplete. Review the [unmatched sources](REPORT.md#comparison-with-effectsmd) before promoting any.
 - **Stacking and final values.** Coefficients and base effects do not establish stacking order, caps, or enhanced and corrupted variants. No final damage or net healing result is implied.
 

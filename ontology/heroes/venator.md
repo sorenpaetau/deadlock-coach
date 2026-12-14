@@ -116,7 +116,7 @@ Caution, not counted in full: Consecrating Grenade, Gutshot, Ira Domini (reasons
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **healing reduction** · Consecrating Grenade (slot 1): 30%, 3.5s, base, burning target [text english.json#ability_priest_flashbang_desc +2]
+- **healing reduction** · Consecrating Grenade (slot 1): 30%, 3.5s, base, T2 4.5s, T3 50%, burning target [text english.json#ability_priest_flashbang_desc +4]
   - confirmed · Leech reduces (innate)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -128,13 +128,12 @@ On enemies:
 - **knockback** · Gutshot (slot 2): base [text english.json#ability_priest_knockback_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Gutshot (slot 2): 0.6s, base, enemy near wall [text english.json#ability_priest_knockback_desc +1]
+- **stun** · Gutshot (slot 2): 0.6s, base, T2 1s, enemy near wall [text english.json#ability_priest_knockback_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage amp** · Hex-Lined Snap Trap (slot 3): 30%, T3, revealed target, Venator only [text english.json#ability_priest_beartrap_t3_desc +1]
+- **damage amp** · Hex-Lined Snap Trap (slot 3): 30%, duration: while the target is revealed, T3, revealed target, Venator only [text english.json#ability_priest_beartrap_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -148,7 +147,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **root** · Hex-Lined Snap Trap (slot 3): 1.25s, base, first enemy after arming [text english.json#ability_priest_beartrap_desc +1]
+- **root** · Hex-Lined Snap Trap (slot 3): 1.25s, base, T2 2.25s, first enemy after arming [text english.json#ability_priest_beartrap_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)

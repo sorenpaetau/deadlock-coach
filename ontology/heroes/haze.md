@@ -130,14 +130,14 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **fixation stacks** · Sleep Dagger (slot 1): 15 stacks, T2 [text english.json#ability_sleep_dagger_t2_desc +1]
+- **fixation stacks** · Sleep Dagger (slot 1): 15 stacks, duration: the stacks keep Fixation's own duration, T2 [text english.json#ability_sleep_dagger_t2_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **sleep** · Sleep Dagger (slot 1): 2.75s, base, damage wakes after a delay, does not interrupt channels or break Haze's invisibility [text english.json#ability_sleep_dagger_desc +1]
+- **sleep** · Sleep Dagger (slot 1): 2.75s, base, T2 3.75s, damage wakes after a delay, does not interrupt channels or break Haze's invisibility [text english.json#ability_sleep_dagger_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Divine Barrier removes (active)
@@ -166,20 +166,20 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit damage** · Fixation (slot 3): 40 damage, T1, every 20 stacks [text english.json#ability_stacking_damage_t1_desc +1]
+- **spirit damage** · Fixation (slot 3): 40 damage +0.8 x SP, T1, every 20 stacks [text english.json#ability_stacking_damage_t1_desc +2]
   - confirmed · Spellbreaker reduces (passive)
-- **bullet damage** · Bullet Dance (ultimate): 7 bonus damage, 3.5s, base, added to weapon fire against nearby enemies [text english.json#ability_bullet_flurry_desc +2]
+- **bullet damage** · Bullet Dance (ultimate): 7 bonus damage, 3.5s, base, T1 14 bonus damage, added to weapon fire against nearby enemies [text english.json#ability_bullet_flurry_desc +3]
   - confirmed · Metal Skin blocks (active) (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
   - confirmed · Plated Armor blocks (passive)
 
 On self and allies:
 - **bullet lifesteal** · Smoke Bomb (slot 2): self, 50%, 5s, T3 [text english.json#ability_smoke_bomb_t3_desc +2]
 - **invisibility** · Smoke Bomb (slot 2): self, 8s, base, attack breaks it, item use does not, visible up close [text english.json#ability_smoke_bomb_desc +1]
-- **outgoing damage amp** · Fixation (slot 3): self, 0.2 bullet damage, 6s, base, per stack against target, one per bullet or three per headshot [text english.json#ability_stacking_damage_desc +3]
+- **outgoing damage amp** · Fixation (slot 3): self, 0.2 bullet damage, 6s, base, T2 11s, T3 0.31 bullet damage, per stack against target, one per bullet or three per headshot [text english.json#ability_stacking_damage_desc +5]
   - confirmed (wiki) · Metal Skin blocks — blocks the bullet damage, including Fixation's bonus; gets through (wiki): stacks still build and the T1 spirit damage still lands (holder cost: slow 1.5 m/s 5s; dash reduction 20% 5s)
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **bullet evasion** · Bullet Dance (ultimate): self, 30%, 3.5s, base [file ability-cards.json#hero_haze.4.Info1 +2]
-- **fire rate** · Bullet Dance (ultimate): self, 25%, 3.5s, base [file ability-cards.json#hero_haze.4.Info1 +2]
+- **bullet evasion** · Bullet Dance (ultimate): self, 30%, 3.5s, base, T3 70% [file ability-cards.json#hero_haze.4.Info1 +3]
+- **fire rate** · Bullet Dance (ultimate): self, 25%, 3.5s, base, T2 35% [file ability-cards.json#hero_haze.4.Info1 +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - none of this hero's slot abilities is a channel

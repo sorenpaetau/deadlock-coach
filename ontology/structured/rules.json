@@ -42,11 +42,18 @@
       "at_tier": 0,
       "magnitude": 25,
       "unit": "%",
-      "duration_s": 10
+      "duration_s": 10,
+      "duration_scales": true,
+      "tiers": [
+        {
+          "tier": 3,
+          "magnitude": 40
+        }
+      ]
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.StatusResistancePercent + json/ability-data.json#ability_baba_bench_run.AbilityDuration",
+    "src": "localizations/english.json#ability_baba_bench_run_desc + json/ability-data.json#ability_baba_bench_run.StatusResistancePercent + json/ability-data.json#ability_baba_bench_run.AbilityDuration + json/ability-cards.json#hero_baba.2.Upgrades.2",
     "confirmed": [],
     "exceptions": []
   },
@@ -327,11 +334,12 @@
       "at_tier": 3,
       "magnitude": 30,
       "unit": "%",
-      "duration_s": 5
+      "duration_s": 7,
+      "duration_scales": true
     },
     "except": [],
     "tag": "text",
-    "src": "localizations/english.json#ability_warden_high_alert_t3_desc + json/ability-cards.json#hero_warden.2.Upgrades.2.StatusResistancePercent + json/ability-data.json#ability_warden_high_alert.AbilityDuration",
+    "src": "localizations/english.json#ability_warden_high_alert_t3_desc + json/ability-cards.json#hero_warden.2.Upgrades.2.StatusResistancePercent + json/ability-data.json#ability_warden_high_alert.AbilityDuration + json/ability-cards.json#hero_warden.2.Upgrades.1.AbilityDuration",
     "confirmed": [],
     "exceptions": []
   },

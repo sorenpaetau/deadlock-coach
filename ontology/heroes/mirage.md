@@ -111,14 +111,14 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **damage over time** · Fire Scarabs (slot 1): 8 DPS, 5s, base [file ability-data.json#mirage_fire_beetles.DPS +1]
+- **damage over time** · Fire Scarabs (slot 1): 8 DPS +0.1 x SP, 5s, base, T1 15 DPS, T2 7s, T3 15 DPS [file ability-data.json#mirage_fire_beetles.DPS +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage reduction** · Fire Scarabs (slot 1): 20%, 5s, base [text english.json#mirage_fire_beetles_desc +2]
+- **damage reduction** · Fire Scarabs (slot 1): 20%, 5s, base, T2 7s, T3 35% [text english.json#mirage_fire_beetles_desc +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -171,8 +171,8 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **bullet evasion** · Dust Devil (slot 2): self, 30%, 4s, base, after emerging [text english.json#mirage_tornado_desc +2]
-- **barrier** · Traveler (ultimate): self, 400 HP, base, after teleport [text english.json#mirage_teleport_desc +1]
+- **bullet evasion** · Dust Devil (slot 2): self, 30%, 4s, base, T2 60%, after emerging [text english.json#mirage_tornado_desc +3]
+- **barrier** · Traveler (ultimate): self, 400 HP, base, T3 400 HP, after teleport [text english.json#mirage_teleport_desc +2]
 - **fire rate** · Traveler (ultimate): self, 20%, T1 [text english.json#mirage_teleport_t1_desc +1]
 - **move speed** · Traveler (ultimate): self, 3 m/s, T1 [text english.json#mirage_teleport_t1_desc +1]
 - **teleport** · Traveler (ultimate): self, base, during the wait, damage, stun, root, sleep or movement silence interrupts it [text english.json#mirage_teleport_desc]

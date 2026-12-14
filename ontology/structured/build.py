@@ -56,6 +56,7 @@ KINDS = {
         untargetable spirit_damage_amp outgoing_damage_amp bullet_evasion invisibility
         damage_deferral self_cast_redirect item_range item_duration barrier_amp
         ability_duration ability_range ability_radius cooldown_reduction
+        ability_charges charge_cooldown_reduction item_cooldown_reduction
         damage_resist max_health bullet_deflect damage_cap incoming_healing_amp action_speed melee_resist""",
     "event": """bullet_damage spirit_damage melee_damage healing interrupt cooldown_reset
         chain_lightning stamina_loss bullet_on_hit health_swap charge_restore
@@ -70,7 +71,8 @@ STATS = {
     "stamina_loss": "stamina", "max_health_steal": "max_health",
     "barrier_amp": "barrier_effectiveness", "item_range": "item_range", "item_duration": "item_duration",
     "ability_duration": "duration", "ability_range": "range", "ability_radius": "radius",
-    "cooldown_reduction": "cooldown",
+    "cooldown_reduction": "cooldown", "ability_charges": "max_charges",
+    "charge_cooldown_reduction": "charge_cooldown", "item_cooldown_reduction": "item_cooldown",
     "spirit_power_reduction": "spirit_power", "shooting_penalty": "move_speed",
     "weapon_damage_reduction": "weapon_damage", "spirit_damage_reduction": "spirit_damage",
     "accuracy_reduction": "accuracy", "bullet_evasion": "bullet_evasion", "vision_reduction": "vision",
@@ -94,7 +96,15 @@ for stat in ("bullet_resist spirit_resist melee_resist move_speed fire_rate spir
 HEADERS = {"AbilityCooldown": "cooldown_s", "AbilityCastRange": "range_m",
            "AbilityDuration": "duration_s", "AbilityChannelTime": "channel_s",
            "AbilityCharges": "charges", "Radius": "radius_m",
-           "AbilityCooldownBetweenCharge": "charge_delay_s"}
+           "AbilityCooldownBetweenCharge": "charge_delay_s", "AbilityCastDelay": "cast_delay_s"}
+# Scale types in ability-data that mark a property as changed by timer and reach modifiers
+# (Duration Extender, cooldown reduction, Extra Charge, Mystic Expansion ...).
+TIMER_SCALES = ("duration", "cooldown", "charge_cooldown", "max_charges", "range", "radius")
+# Card display types that are times.
+TIME_TYPES = ("duration", "cast", "cooldown", "charge_cooldown")
+# Why a magnitude or duration is blank, for whole classes of effect. A reviewed row can state its own
+# reason (`duration_note` / `magnitude_note` in the *_effects modules), which wins.
+INSTANT_NOTE = "instant"
 SLOTS = {"Armor": "vitality", "Tech": "spirit", "Weapon": "weapon"}
 
 
@@ -173,6 +183,82 @@ def upgrade_rows(card, loc, src):
             row["text"] = clean(loc[up["DescKey"]], loc)
             row["src"] += " + localizations/english.json#" + up["DescKey"]
         rows.append(row)
+    return rows
+
+
+def timing_rows(card, data, src):
+    """Every time, charge, range or radius property the card shows, with the modifier scales ability-data
+    gives it and its value at each upgrade tier that changes it (deltas add to the base).
+
+    `scales` lists the TIMER_SCALES types on the property: "duration" means the game marks it as extended by
+    ability-duration modifiers; an empty list means the files give it no such marker."""
+    ups = card.get("Upgrades") or []
+    seen, rows = set(), []
+
+    def number(val):
+        val = val.get("Value") if isinstance(val, dict) else val
+        if isinstance(val, str):
+            val = float(re.sub(r"[^\d.\-]", "", val) or 0)
+        return val
+
+    fields = [(k, h, "Headers") for k, h in (card.get("Headers") or {}).items()]
+    for part, sec in sections(card):
+        fields += [(p["Key"], p, part) for p in properties(sec)]
+    for field, prop, part in fields:
+        if field in seen or prop.get("Hidden"):
+            continue
+        raw = data.get(field, prop)
+        scales = raw.get("Scale") if isinstance(raw, dict) else None
+        scales = scales if isinstance(scales, list) else [scales] if scales else []
+        types = sorted({s.get("Type") for s in scales} & set(TIMER_SCALES))
+        if not types and prop.get("Type") not in TIME_TYPES and field not in HEADERS:
+            continue
+        base = number(prop.get("Value"))
+        if not isinstance(base, (int, float)):
+            continue
+        tiers, value = [], base
+        for i, up in enumerate(ups):
+            if field in up and isinstance(number(up[field]), (int, float)):
+                value += number(up[field])
+                tiers.append({"tier": i + 1, "value": round(value, 4)})
+        if base in (-1, None) or (not base and not tiers):
+            continue
+        seen.add(field)
+        row = {"field": field, "label": prop.get("Name") or field, "value": base, "scales": types,
+               "src": f"{src}.{part}"}
+        other = {s.get("Type"): s.get("Value") for s in scales
+                 if s.get("Type") not in TIMER_SCALES and s.get("Value")}
+        if other:
+            row["scaling"] = [{"stat": k, "coefficient": v} for k, v in sorted(other.items())]
+        if prop.get("Type"):
+            row["type"] = prop["Type"]
+        if tiers:
+            row["tiers"] = tiers
+        rows.append(row)
+    return rows
+
+
+def upgrade_scaling(card, field, stype, base, coefficient):
+    """Upgrade tiers that change a scaled field's base or its coefficient, cumulative. Upgrade entries
+    are deltas; a `Scale` on an upgrade entry is read as a delta on the coefficient too (Siphon Life T3
+    "improved Spirit scaling": 0.6 base, +0.12) [inferred from the tooltip wording]."""
+    rows = []
+    if not isinstance(base, (int, float)):
+        return rows
+    for i, up in enumerate(card.get("Upgrades") or []):
+        val = up.get(field)
+        if val is None:
+            continue
+        sc = val.get("Scale") if isinstance(val, dict) else None
+        sc = [s for s in (sc if isinstance(sc, list) else [sc] if sc else []) if s.get("Type") == stype]
+        num = val.get("Value") if isinstance(val, dict) else val
+        if isinstance(num, str):
+            num = float(re.sub(r"[^\d.\-]", "", num) or 0)
+        if isinstance(num, (int, float)):
+            base = round(base + num, 4)
+        if sc:
+            coefficient = round(coefficient + sum(s.get("Value") or 0 for s in sc), 6)
+        rows.append({"tier": i + 1, "base": base, "coefficient": coefficient})
     return rows
 
 
@@ -298,6 +384,25 @@ def merge_wiki(path, entities, relations, rules):
                 raise ValueError(f"{path.name}: {row['o']} has no recorded application of {row['effect']}")
 
 
+def blank_notes(relations):
+    """Say why an `applies` row has no duration or no magnitude, for the classes where the reason follows
+    from the kind of effect. Reviewed rows that already carry a note keep it; other blanks stay blank."""
+    for r in relations:
+        if r["p"] != "applies" or r["tag"] == "wiki" or not r["o"].startswith("effect:"):
+            continue
+        q, key = r["q"], r["o"][7:]
+        kind = KIND[key]
+        if "duration_s" not in q and "duration_note" not in q and (kind == "event" or key in INSTANT):
+            q["duration_note"] = INSTANT_NOTE
+        if "magnitude" not in q and "magnitude_note" not in q:
+            if key in INSTANT:
+                q["magnitude_note"] = "distance not recorded"
+            elif kind == "crowd_control" or key == "reveal":
+                q["magnitude_note"] = "none: on or off"
+            elif kind == "event":
+                q["magnitude_note"] = "an event, no size"
+
+
 def build(data):
     def load(name):
         return json.loads((data / (name + ".json")).read_text(encoding="utf-8"))
@@ -323,8 +428,10 @@ def build(data):
         if not hero.get("IsSelectable") or hero.get("IsDisabled") or hero["Name"] in ("TargetDummy", "Generic Person"):
             continue
         hid = "hero:" + slug(hero["Name"])
-        entity(hid, hero["Name"], dict(max_health=hero["MaxHealth"], stamina=hero["Stamina"],
-               move_speed_mps=hero["MaxMoveSpeed"]), "json/hero-data.json#" + hk)
+        hprops = dict(max_health=hero["MaxHealth"], stamina=hero["Stamina"], move_speed_mps=hero["MaxMoveSpeed"])
+        if hero.get("DebuffResist"):
+            hprops["debuff_resist_pct"] = hero["DebuffResist"]
+        entity(hid, hero["Name"], hprops, "json/hero-data.json#" + hk)
         for slot in "1234":
             card = cards[hk][slot]
             name, key = card["Name"], card["Key"]
@@ -341,6 +448,7 @@ def build(data):
             if text:
                 entities[aid]["summary"] = text
             entities[aid]["upgrades"] = upgrade_rows(card, loc, src)
+            entities[aid]["timing"] = timing_rows(card, abilities.get(key, {}), src)
             link(hid, "has_ability", aid, src, slot=int(slot), is_ultimate=slot == "4")
             mentions[aid] = tooltip_mentions(card, loc)
             # The same scaled stat can appear in both a header and the body.
@@ -356,8 +464,12 @@ def build(data):
                         if signature in seen:
                             continue
                         seen.add(signature)
+                        extra = {}
+                        tiers = upgrade_scaling(card, field, sc["Type"], prop["Value"], sc["Value"])
+                        if tiers:
+                            extra["tiers"] = tiers
                         link(aid, "scales_with", "stat:" + sc["Type"], src + "." + part,
-                             field=field, base=prop["Value"], coefficient=sc["Value"])
+                             field=field, base=prop["Value"], coefficient=sc["Value"], **extra)
 
     for key, item in shop.items():
         card = shop_cards[key]
@@ -439,6 +551,7 @@ def build(data):
     reviewed("ability", ability_effects, abilities, cards)
     reviewed("item", item_effects, shop, shop_cards)
     merge_wiki(WIKI, entities, relations, rules)
+    blank_notes(relations)
     for r in sorted(relations, key=lambda row: row["p"] != "applies"):
         eid = r["o"]
         if eid.startswith("effect:") and eid not in entities:

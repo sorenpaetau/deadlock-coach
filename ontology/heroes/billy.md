@@ -109,36 +109,32 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **knockup** · Bashdown (slot 1): 0.4s, base, shockwave [text english.json#ability_punkgoat_ult_desc +1]
+- **knockup** · Bashdown (slot 1): 0.4s (not extended by duration items), base, shockwave [text english.json#ability_punkgoat_ult_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **pull** · Bashdown (slot 1): 0.75s, base, slam pulls down [text english.json#ability_punkgoat_ult_desc +1]
+- **pull** · Bashdown (slot 1): 0.75s (not extended by duration items), base, slam pulls down [text english.json#ability_punkgoat_ult_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **knockup** · Rising Ram (slot 2): base, charge impacts [text english.json#ability_punkgoat_goatflip_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage amp** · Blasted (slot 3): 10%, 7s, base, Wrecked on melee hit, bullets only [text english.json#ability_punkgoat_blasted_desc +2]
+- **damage amp** · Blasted (slot 3): 10%, 7s (not extended by duration items), base, T2 17%, Wrecked on melee hit, bullets only [text english.json#ability_punkgoat_blasted_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **movement silence** · Chain Gang (ultimate): base, tether intact [text english.json#ability_punkgoat_tether_desc]
+- **movement silence** · Chain Gang (ultimate): duration: while chained, until the yank, base, tether intact [text english.json#ability_punkgoat_tether_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **pull** · Chain Gang (ultimate): 0.8s, base, delayed, broken by losing line of sight [text english.json#ability_punkgoat_tether_desc +1]
+- **pull** · Chain Gang (ultimate): 0.8s (not extended by duration items), base, delayed, broken by losing line of sight [text english.json#ability_punkgoat_tether_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Chain Gang (ultimate): 35%, base, maximum when straining chain [text english.json#ability_punkgoat_tether_desc +1]
+- **slow** · Chain Gang (ultimate): 35%, duration: while chained, until the yank, base, maximum when straining chain [text english.json#ability_punkgoat_tether_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)

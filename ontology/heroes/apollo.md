@@ -126,8 +126,7 @@ On enemies:
 - **knockback** · Riposte (slot 2): base, counterattack hits [text english.json#ability_fencer_riposte_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Riposte (slot 2): 50%, 2s, base, counterattack hits [text english.json#ability_fencer_riposte_desc +2]
+- **slow** · Riposte (slot 2): 50%, 2s, base, T2 3.25s, counterattack hits [text english.json#ability_fencer_riposte_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -138,31 +137,31 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stamina lock** · Riposte (slot 2): base, counterattack hits [text english.json#ability_fencer_riposte_desc]
+- **stamina lock** · Riposte (slot 2): duration: not stated in files, base, counterattack hits [text english.json#ability_fencer_riposte_desc]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **curse** · Itani Lo Sahn (ultimate): 1.8s, base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
+- **curse** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage resist** · Itani Lo Sahn (ultimate): 70%, 1.8s, base, struck enemies take less damage while in slow motion [text english.json#ability_fencer_ultimate_desc +2]
-- **disarm** · Itani Lo Sahn (ultimate): 1.8s, base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
+- **damage resist** · Itani Lo Sahn (ultimate): 70%, 1.8s (not extended by duration items), base, struck enemies take less damage while in slow motion [text english.json#ability_fencer_ultimate_desc +2]
+- **disarm** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
   - confirmed · Unstoppable blocks (active)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **movement silence** · Itani Lo Sahn (ultimate): 1.8s, base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
+- **movement silence** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **silence** · Itani Lo Sahn (ultimate): 1.8s, base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
+- **silence** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, during slow motion [file ability-data.json#ability_fencer_ultimate.TargetModifier +1]
   - confirmed · Unstoppable blocks (active)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **time stop** · Itani Lo Sahn (ultimate): 1.8s, base, cannot act during slow motion [text english.json#ability_fencer_ultimate_desc +2]
+- **time stop** · Itani Lo Sahn (ultimate): 1.8s (not extended by duration items), base, cannot act during slow motion [text english.json#ability_fencer_ultimate_desc +2]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
@@ -172,7 +171,7 @@ On self and allies:
 - **invulnerability** · Riposte (slot 2): self, base, after successful deflection [text english.json#ability_fencer_riposte_desc]
 - **lifesteal** · Riposte (slot 2): self, 75%, 13s, T3, against Riposte target [text english.json#ability_fencer_riposte_t3_desc +2]
 - **bullet resist** · Flawless Advance (slot 3): self, 60%, T2, during lunge [text english.json#ability_fencer_lunge_t2_desc +1]
-- **healing** · Flawless Advance (slot 3): self, 35 HP, T1, perfect hit on hero [text english.json#ability_fencer_lunge_t1_desc +1]
+- **healing** · Flawless Advance (slot 3): self, 35 HP +1.3 x SP, T1, perfect hit on hero [text english.json#ability_fencer_lunge_t1_desc +2]
 - **invulnerability** · Itani Lo Sahn (ultimate): self, base, during slow motion [text english.json#ability_fencer_ultimate_desc]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

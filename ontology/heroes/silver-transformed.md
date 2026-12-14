@@ -114,28 +114,28 @@ Caution, not counted in full: Lycan Curse (reasons listed above). The rotation a
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **bullet resist shred** · Mauling Leap (slot 2): 8%, 6s, base [text english.json#ability_werewolf_maulingleap_desc +2]
+- **bullet resist shred** · Mauling Leap (slot 2): 8%, 6s, base, T3 20% [text english.json#ability_werewolf_maulingleap_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage over time** · Mauling Leap (slot 2): 15 spirit DPS, 6s, base [text english.json#ability_werewolf_maulingleap_desc +2]
+- **damage over time** · Mauling Leap (slot 2): 15 spirit DPS +0.15 x SP, 6s, base, T1 25 spirit DPS [text english.json#ability_werewolf_maulingleap_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **disarm** · Tail Whack (slot 3): 2s, base [text english.json#ability_werewolf_cripplingslash_desc +1]
+- **disarm** · Tail Whack (slot 3): 2s, base, T3 3.5s [text english.json#ability_werewolf_cripplingslash_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Tail Whack (slot 3): 24%, 2s, base [text english.json#ability_werewolf_cripplingslash_desc +2]
+- **slow** · Tail Whack (slot 3): 24%, 2s, base, T2 56%, T3 3.5s [text english.json#ability_werewolf_cripplingslash_desc +4]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -148,12 +148,12 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Go For The Throat (slot 1): self, 40%, base, of damage dealt [text english.json#ability_werewolf_frenzy_desc +1]
+- **healing** · Go For The Throat (slot 1): self, 40%, base, T2 65%, of damage dealt [text english.json#ability_werewolf_frenzy_desc +2]
 - **bullet resist** · Lycan Curse (ultimate): self, 15%, T1, in wolf form [text english.json#ability_werewolf_transformation_t1_desc +1]
-- **fire rate** · Lycan Curse (ultimate): self, 60%, base, maximum, stacking on enemy heroes in wolf form [text english.json#ability_werewolf_transformation_desc +1]
+- **fire rate** · Lycan Curse (ultimate): self, 60% +0.45 x SP, base, maximum, stacking on enemy heroes in wolf form [text english.json#ability_werewolf_transformation_desc +1]
 - **healing** · Lycan Curse (ultimate): self, 30%, base, of missing health on transform [file ability-cards.json#hero_werewolf_transformed.4.Info1 +1]
-- **max health** · Lycan Curse (ultimate): self, 125 HP, base, in wolf form [text english.json#ability_werewolf_transformation_desc +1]
-- **move speed** · Lycan Curse (ultimate): self, 1.5 m/s, base, in wolf form [file ability-cards.json#hero_werewolf_transformed.4.Info1 +1]
+- **max health** · Lycan Curse (ultimate): self, 125 HP, base, T2 325 HP, in wolf form [text english.json#ability_werewolf_transformation_desc +2]
+- **move speed** · Lycan Curse (ultimate): self, 1.5 m/s, base, T2 5.5 m/s, in wolf form [file ability-cards.json#hero_werewolf_transformed.4.Info1 +2]
 - **spirit resist** · Lycan Curse (ultimate): self, 15%, T1, in wolf form [text english.json#ability_werewolf_transformation_t1_desc +1]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

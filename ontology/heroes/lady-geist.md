@@ -114,8 +114,8 @@ Generated from `ontology/structured/` through `query.py`: `effects_table()` rows
 
 On enemies:
 - **periodic damage** · Essence Bomb (slot 1): 30% original damage/s, 6s, T3, in spill [text english.json#ability_blood_bomb_t3_desc +2]
-- **periodic damage** · Life Drain (slot 2): 24 HP/s, 2.5s, base, in range with line of sight [text english.json#ability_life_drain_desc +2]
-- **damage amp** · Malice (slot 3): 7%, 9s, base, per stack, from Lady Geist only [text english.json#ability_blood_shards_desc +2]
+- **periodic damage** · Life Drain (slot 2): 24 HP/s +0.3225 x SP, 2.5s, base, T1 37 HP/s, T2 5s, T3 37 HP/s, in range with line of sight [text english.json#ability_life_drain_desc +5]
+- **damage amp** · Malice (slot 3): 7%, 9s, base, T3 15%, per stack, from Lady Geist only [text english.json#ability_blood_shards_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)

@@ -6,6 +6,9 @@ or a mention of a teammate's debuff into a new enemy application.
 """
 
 
+TIMER_SCALES = ("duration", "cooldown", "charge_cooldown", "max_charges", "range", "radius")
+
+
 def extract(add, rule, data, cards):
     by_name = {c["Name"]: c for kit in cards.values() for c in kit.values()
                if isinstance(c, dict) and "Name" in c and "Key" in c}
@@ -24,24 +27,76 @@ def extract(add, rule, data, cards):
                 src = f"@card.Upgrades.{tier - 1}"
                 tag = tag or "file"
         refs = [src]
+        ups = card.get("Upgrades") or []
+
+        def number(val):
+            val = val["Value"] if isinstance(val, dict) else val
+            # Victor's Pain Battery upgrade includes the unit in its value.
+            return float(val.removesuffix("s")) if isinstance(val, str) else (val or 0)
+
+        def value_at(key, t):
+            """Base value plus every upgrade delta up to tier t (card deltas add to the base:
+            "+1.1s Stun Duration" on Static Charge T3 is StunDuration 1.1 over a 0.9 base)."""
+            return number(base.get(key)) + sum(number(ups[i][key]) for i in range(t) if key in ups[i])
 
         def stat(key):
-            if key in upgrade:
-                # New effects only. An existing nonzero stat plus a delta
-                # cannot be treated as an absolute value.
-                val = upgrade[key]
-                refs.append(f"@card.Upgrades.{tier - 1}.{key}")
-            else:
-                val = base[key]
+            if key not in base and not any(key in ups[i] for i in range(tier)):
+                raise KeyError(f"{name}: no field {key} at tier {tier}")
+            if key in base:
                 refs.append("@data." + key)
-            return val["Value"] if isinstance(val, dict) else val
+            for i in range(tier):
+                if key in ups[i]:
+                    refs.append(f"@card.Upgrades.{i}.{key}")
+            return value_at(key, tier)
 
+        def scale_types(key):
+            val = base.get(key)
+            scales = val.get("Scale") if isinstance(val, dict) else None
+            scales = scales if isinstance(scales, list) else [scales] if scales else []
+            return {s.get("Type") for s in scales}
+
+        def coefficients(key, t):
+            """Non-modifier scalings of a field (Spirit Power and the like) at tier t. Upgrade entries give
+            a coefficient change that adds to the base one: Siphon Life T3 "improved Spirit scaling" is
+            0.12 over a 0.6 base [inferred from the tooltip wording]."""
+            out = {}
+            for i, val in [(-1, base.get(key))] + [(j, ups[j].get(key)) for j in range(t)]:
+                scales = val.get("Scale") if isinstance(val, dict) else None
+                for sc in scales if isinstance(scales, list) else [scales] if scales else []:
+                    if sc.get("Type") not in TIMER_SCALES and sc.get("Value"):
+                        out[sc["Type"]] = round(out.get(sc["Type"], 0) + sc["Value"], 6)
+            return out
+
+        scaling = []
+        for of, key in (("magnitude", amount), ("duration", duration)):
+            if key:
+                scaling += [{"of": of, "stat": k, "coefficient": v} for k, v in coefficients(key, tier).items()]
+        if scaling:
+            q["scaling"] = scaling
         if amount:
             q.update(magnitude=abs(stat(amount)), unit=unit)
         if duration:
-            value = stat(duration)
-            # Victor's Pain Battery upgrade includes the unit in its value.
-            q["duration_s"] = float(value.removesuffix("s")) if isinstance(value, str) else value
+            q["duration_s"] = stat(duration)
+            # Whether the game marks this duration as one that duration items extend. Only stated
+            # when ability-data has the field at base; a field that only an upgrade adds has no marker.
+            if duration in base:
+                q["duration_scales"] = "duration" in scale_types(duration)
+        # Later tiers that change this effect's number (cumulative values, as the card shows them).
+        later = []
+        for t in range(tier + 1, len(ups) + 1):
+            row = {}
+            if amount and amount in ups[t - 1]:
+                row["magnitude"] = abs(value_at(amount, t))
+                if coefficients(amount, t) != coefficients(amount, t - 1):
+                    row["scaling"] = [{"of": "magnitude", "stat": k, "coefficient": v}
+                                      for k, v in coefficients(amount, t).items()]
+            if duration and duration in ups[t - 1]:
+                row["duration_s"] = value_at(duration, t)
+            if row:
+                later.append({"tier": t, **row})
+                refs.append(f"@card.Upgrades.{t - 1}")
+        if later:
+            q["tiers"] = later
         if when:
             q["condition"] = when
         src = " + ".join(dict.fromkeys(refs))
@@ -60,7 +115,7 @@ def extract(add, rule, data, cards):
     # Abrams
     effect("Siphon Life", "periodic_damage", "DPS", "AbilityDuration", "nearby enemies", unit="spirit DPS")
     buff("Siphon Life", "healing", "HealingFactor", "AbilityDuration", "of damage to heroes")
-    effect("Shoulder Charge", "pull", when="during charge")
+    effect("Shoulder Charge", "pull", when="during charge", duration_note="while carried by the charge")
     effect("Shoulder Charge", "stun", duration="StunDuration", when="drive hero into wall")
     effect("Shoulder Charge", "slow", "SlowPercent", "SlowDuration", tier=1)
     buff("Shoulder Charge", "weapon_damage", "WeaponDamageBonus", "WeaponPowerIncreaseDuration", "on hero collide",
@@ -82,7 +137,7 @@ def extract(add, rule, data, cards):
     buff("Riposte", "invulnerability", when="after successful deflection")
     effect("Riposte", "knockback", when="counterattack hits")
     effect("Riposte", "slow", "SlowPercent", "SlowDuration", "counterattack hits")
-    effect("Riposte", "stamina_lock", when="counterattack hits")
+    effect("Riposte", "stamina_lock", when="counterattack hits", duration_note="not stated in files")
     buff("Riposte", "lifesteal", "TargetLifesteal", "TargetLifestealDuration", "against Riposte target", tier=3)
     buff("Flawless Advance", "healing", "HealFixedHealth", when="perfect hit on hero", tier=1, unit="HP")
     buff("Flawless Advance", "bullet_resist", "BulletResist", when="during lunge", tier=2)
@@ -98,7 +153,7 @@ def extract(add, rule, data, cards):
 
     # Baba
     effect("Threadsap", "spirit_power_reduction", "TechPowerGain", "DebuffDuration", "steal Spirit", unit="Spirit")
-    effect("Threadsap", "pull", "PullDistance", when="on hit", tier=3, unit="m")
+    effect("Threadsap", "pull", "PullDistance", "PullDuration", "on hit", tier=3, unit="m")
     buff("Granny Long Legs", "debuff_resist", "StatusResistancePercent", "AbilityDuration")
     buff("Granny Long Legs", "move_speed", "BonusMoveSpeed", "AbilityDuration", unit="m/s")
     buff("Granny Long Legs", "melee_lifesteal", "MeleeLifesteal", tier=3)
@@ -110,7 +165,8 @@ def extract(add, rule, data, cards):
     effect("Baba's Brew", "silence", duration="SilenceDuration", when="silence brew")
     effect("Baba's Brew", "damage_over_time", "DamagePerSecond", "BurnDuration", "burn brew", unit="spirit DPS")
     effect("Baba's Brew", "spirit_resist_shred", "SpiritResistReduction", "BurnDuration", "burn brew")
-    effect("Feed The Birds", "slow", "MaxSlow", when="maximum while stacking bread")
+    effect("Feed The Birds", "slow", "MaxSlow", when="maximum while stacking bread",
+           duration_note="builds during the channel")
     effect("Feed The Birds", "hex", duration="HexDuration", when="maximum at end of channel, scales with bread count")
 
     # Bebop
@@ -139,8 +195,9 @@ def extract(add, rule, data, cards):
     buff("Rising Ram", "max_health", "MaxHealthBuffPct", "MaxHealthBuffDuration", tier=3)
     effect("Blasted", "damage_amp", "BulletDamageAmp", "BulletDamageAmpDuration", "Wrecked on melee hit, bullets only")
     buff("Blasted", "charge_restore", "GainSlamOnUse", when="on use", tier=2, unit="charge", related_ability="Bashdown")
-    effect("Chain Gang", "movement_silence", when="tether intact")
-    effect("Chain Gang", "slow", "MoveSpeedSlowMaxPct", when="maximum when straining chain")
+    effect("Chain Gang", "movement_silence", when="tether intact", duration_note="while chained, until the yank")
+    effect("Chain Gang", "slow", "MoveSpeedSlowMaxPct", when="maximum when straining chain",
+           duration_note="while chained, until the yank")
     effect("Chain Gang", "pull", duration="PullDuration", when="delayed, broken by losing line of sight")
     buff("Chain Gang", "unstoppable", duration="UnstoppablePerHero", when="per hero pulled", tier=3)
     buff("Chain Gang", "bullet_resist", "BulletResist", when="during Chain Gang", tier=1)
@@ -178,8 +235,9 @@ def extract(add, rule, data, cards):
     effect("Jettison Fuel", "bullet_resist_shred", "BulletResistReduction", "DebuffDuration")
     effect("Jettison Fuel", "periodic_damage", "DPS", when="in fuel spray", unit="weapon DPS")
     buff("Jettison Fuel", "fire_rate", "BonusFireRate", "BuffDuration", "backblast hits", tier=2)
-    effect("Close The Deal", "lift", when="grabbed enemy")
-    effect("Close The Deal", "periodic_damage", when="both heroes take Spirit damage while falling")
+    effect("Close The Deal", "lift", when="grabbed enemy", duration_note="until the crash landing")
+    effect("Close The Deal", "periodic_damage", "DamagePerMeter", when="both heroes take Spirit damage while falling",
+           unit="damage per m fallen", duration_note="while falling")
     effect("Close The Deal", "stun", duration="StunDuration", src="@data.StunDuration", tag="file")
 
 
@@ -213,16 +271,19 @@ def extract(add, rule, data, cards):
          unit="% max HP/s", also_self=True)
     for slug in ["pull", "stun"]:
         effect("Singularity", slug, when="within channel radius", uncleanseable=True,
-               src="@text_desc + @data.VacuumAuraModifier.ProvidedByAura")
+               src="@text_desc + @data.VacuumAuraModifier.ProvidedByAura",
+               duration_note="while inside the radius during the channel")
     effect("Singularity", "periodic_damage", "DPS", "AbilityChannelTime", "within channel radius", unit="spirit DPS")
 
     # Graves
     buff("Jar of Dead", "healing", "HealPerPickup", when="per death pickup", unit="HP", tier=1)
     effect("Jar of Dead", "slow", "SlowPercent", "SlowDuration", "on hit", tier=2)
     effect("Grasping Hands", "root", duration="ImmobilizeDuration", when="passes through rift")
-    effect("Essence Theft", "spirit_resist_shred", "MaxStolenSpiritResist", when="maximum stolen per target")
+    effect("Essence Theft", "spirit_resist_shred", "MaxStolenSpiritResist", when="maximum stolen per target",
+           duration_note="not stated on the card")
     effect("Essence Theft", "weapon_damage_reduction", "MaxStolenAttackDamage",
-           when="maximum weapon damage stolen per target, over time", unit="weapon damage")
+           when="maximum weapon damage stolen per target, over time", unit="weapon damage",
+           duration_note="not stated on the card")
     effect("Borrowed Decree", "slow", "SlowPercent", "SlowDuration", "innate ghoul explosion", src="@text_desc_1")
 
     # Grey Talon
@@ -238,7 +299,8 @@ def extract(add, rule, data, cards):
     for slug in ["curse", "silence", "disarm"]:
         effect("Spirit Snare", slug, duration="TetherDuration", when="trap triggers, interrupts and prevents item use")
     effect("Spirit Snare", "interrupt", when="trap triggers")
-    effect("Spirit Snare", "slow", "SlowPercent", when="trap triggers")
+    effect("Spirit Snare", "slow", "SlowPercent", when="trap triggers",
+           duration_note="not stated in files; probably the curse duration")
     effect("Spirit Snare", "bullet_resist_shred", "BulletArmorReduction", "DebuffDuration", tier=2)
     effect("Guided Owl", "stun", duration="StunDuration", when="explosion")
 
@@ -246,10 +308,12 @@ def extract(add, rule, data, cards):
     effect("Sleep Dagger", "sleep", duration="SleepDuration",
            when="damage wakes after a delay, does not interrupt channels or break Haze's invisibility")
     effect("Sleep Dagger", "bullet_resist_shred", "BulletResistReduction", "BulletResistReductionDuration", "wake-up", tier=1)
-    effect("Sleep Dagger", "fixation_stacks", "FixationStacks", tier=2, unit="stacks", related_ability="Fixation")
+    effect("Sleep Dagger", "fixation_stacks", "FixationStacks", tier=2, unit="stacks", related_ability="Fixation",
+           duration_note="the stacks keep Fixation's own duration")
     effect("Sleep Dagger", "slow", "SlowPercent", "DebuffDuration", "wake-up", tier=3)
     effect("Sleep Dagger", "dash_reduction", duration="DebuffDuration",
-           when="wake-up, text and field differ on magnitude", tier=3)
+           when="wake-up, text and field differ on magnitude", tier=3,
+           magnitude_note="text says -40%, the card field says -45%")
     buff("Smoke Bomb", "invisibility", duration="AbilityDuration", when="attack breaks it, item use does not, visible up close")
     buff("Smoke Bomb", "bullet_lifesteal", "BulletLifesteal", "PostInvisBuffDuration", tier=3)
     rule("Smoke Bomb", "smoke_bomb_removes_debuffs", "debuff", target="self", p="removes", at_tier=3,
@@ -295,7 +359,7 @@ def extract(add, rule, data, cards):
     buff("Concussive Combustion", "lifesteal", "LifeStealPercentOnHit", when="explosion", tier=2)
 
     # Ivy
-    effect("Entangling Thorns", "slow", "SlowPercent", when="inside thorns")
+    effect("Entangling Thorns", "slow", "SlowPercent", when="inside thorns", duration_note="while inside the thorns")
     effect("Entangling Thorns", "periodic_damage", "DPS", when="inside thorns", unit="DPS")
     effect("Entangling Thorns", "root", duration="EntangleDuration", when="2s in thorns", tier=3)
     for slug, key in [("fire_rate", "BonusFireRate"), ("bullet_lifesteal", "BulletLifestealPercent"), ("healing", "TetherSharedHealPct")]:
@@ -309,6 +373,7 @@ def extract(add, rule, data, cards):
     effect("Air Drop", "slow", "SlowPercent", "DebuffDuration", "on hit", tier=1)
     ally("Air Drop", "barrier", "AirDropBulletShield", when="flight ends", tier=2, unit="HP", also_self=True)
     effect("Air Drop", "silence", duration="SilenceDuration", when="on hit", tier=3)
+    buff("Air Drop", "cooldown_reduction", "CooldownReductionPctOnOthers", when="this ability, when used on an ally")
 
     # Kelvin
     ally("Frost Grenade", "healing", "HealAmount", unit="HP")
@@ -323,9 +388,10 @@ def extract(add, rule, data, cards):
     effect("Arctic Beam", "fire_rate_slow", "MaxFireRateSlowPercent", "SlowDuration", "maximum after sustained beam")
     effect("Arctic Beam", "dash_reduction", "MaxGroundDashReductionPercent", "SlowDuration",
            "maximum after sustained beam", src="@card.Info1", tag="file")
-    effect("Frozen Shelter", "slow", "SlowPercent", when="inside dome")
+    effect("Frozen Shelter", "slow", "SlowPercent", when="inside dome", duration_note="while inside the dome")
     ally("Frozen Shelter", "healing", "BonusHealthRegen", when="inside dome", unit="HP/s")
-    effect("Frozen Shelter", "fire_rate_slow", "FireRateSlow", when="inside dome", tier=2)
+    effect("Frozen Shelter", "fire_rate_slow", "FireRateSlow", when="inside dome", tier=2,
+           duration_note="while inside the dome")
     rule("Frozen Shelter", "frozen_shelter_removes_debuffs", "debuff", target="ally", also_self=True,
          p="removes", at_tier=3, scope="non-ultimate debuffs", exceptions=("from ultimates",),
          src="@text_t3_desc")
@@ -337,7 +403,8 @@ def extract(add, rule, data, cards):
     ally("Life Drain", "healing", when="alternate cast")
     effect("Malice", "slow", "MoveSpeedPenaltyPerStack", "SlowDuration", "fading per stack")
     effect("Malice", "damage_amp", "VulnerabilityPerStack", "DebuffDuration", "per stack, from Lady Geist only")
-    effect("Soul Exchange", "health_swap", when="enemy and caster floors apply")
+    effect("Soul Exchange", "health_swap", when="enemy and caster floors apply",
+           magnitude_note="swaps health levels, with floors")
     effect("Soul Exchange", "silence", duration="SilenceDuration", when="within 25m", tier=2)
     buff("Soul Exchange", "spirit_resist", "TechResist", "SelfBuffDuration", "on cast", tier=3)
     buff("Soul Exchange", "fire_rate", "BonusFireRate", "SelfBuffDuration", "on cast", tier=3)
@@ -350,9 +417,10 @@ def extract(add, rule, data, cards):
     buff("Grapple", "weapon_damage", "WeaponDamageBonus", "WeaponDamageBonusDuration", tier=2, unit="weapon damage")
     buff("Flog", "healing", "HealPctVsHeroes", when="of damage dealt to heroes")
     effect("Flog", "slow", "EnemySlowPct", "EnemySlowDuration", tier=1)
-    effect("Flog", "fire_rate_slow", "FireRateSlow", tier=2)
+    effect("Flog", "fire_rate_slow", "FireRateSlow", "EnemySlowDuration", tier=2)
     for slug in ["lift", "stun"]:
-        effect("Death Slam", slug, when="latched in sight and range through channel")
+        effect("Death Slam", slug, when="latched in sight and range through channel",
+               duration_note="while lifted, until the slam")
     effect("Death Slam", "slow", "SlowPercent", "SlowDuration", "victims and landing zone")
     effect("Death Slam", "stun", duration="StunDuration", when="landing radius", tier=3)
 
@@ -430,12 +498,15 @@ def extract(add, rule, data, cards):
          "specter crash after the rush, all actions slower", can_self_cast=True)
     ally("Wretched Vapors", "incoming_healing_amp", "HealingEffectivenessPercent", tier=2, can_self_cast=True)
     ally("Healing Needles", "healing", "HealRegen", when="per syringe hit", unit="HP")
-    effect("Lurking Terrors", "movement_silence", when="looking at Harrow")
+    effect("Lurking Terrors", "movement_silence", when="looking at Harrow",
+           duration_note="while looking at Harrow during the channel")
     effect("Lurking Terrors", "periodic_damage", "DPS", when="in front, half damage facing away unless feared", unit="spirit DPS")
-    effect("Lurking Terrors", "stamina_lock", when="looking at Harrow")
+    effect("Lurking Terrors", "stamina_lock", when="looking at Harrow",
+           duration_note="while looking at Harrow during the channel")
     effect("Lurking Terrors", "fear", duration="DebuffDuration", when="maximum terror, longer with more leeches")
-    effect("Lurking Terrors", "slow", "SlowPercent", src="@card.Info1", tag="file")
-    effect("Lurking Terrors", "fire_rate_slow", "FireRateSlow", src="@card.Info1", tag="file")
+    effect("Lurking Terrors", "slow", "SlowPercent", src="@card.Info1", tag="file", duration_note="not stated in files")
+    effect("Lurking Terrors", "fire_rate_slow", "FireRateSlow", src="@card.Info1", tag="file",
+           duration_note="not stated in files")
     buff("Lurking Terrors", "damage_resist", "DamageResistPctWhileChanneling", when="while channeling", tier=3)
 
     # Paige
@@ -452,7 +523,7 @@ def extract(add, rule, data, cards):
     # Paradox
     effect("Pulse Grenade", "damage_amp", "DamageAmplificationPerStack", "DebuffDuration", "per pulse, Paradox only")
     effect("Pulse Grenade", "slow", "SlowPercent", "MovementSlowDuration", "time slow per pulse")
-    effect("Time Wall", "slow", "MovementSlowPct", when="touch wall")
+    effect("Time Wall", "slow", "MovementSlowPct", when="touch wall", duration_note="brief; not stated in files")
     effect("Time Wall", "silence", duration="DebuffDuration", when="touch wall", tier=2)
     ally("Time Wall", "weapon_damage", "FriendlyBulletDamageBonus", when="friendly bullets through the wall",
          also_self=True)
@@ -488,7 +559,8 @@ def extract(add, rule, data, cards):
     ally("Rule, Ratannia!", "move_speed", "BonusMoveSpeed", when="near banner", unit="m/s")
     ally("Rule, Ratannia!", "fire_rate", when="planted banner", src="@text_flag_desc")
     effect("Rule, Ratannia!", "knockup", duration="TossDuration", when="banner slam", src="@text_slam_desc")
-    effect("Rule, Ratannia!", "slow", "SlowPercent", when="banner slam", src="@text_slam_desc")
+    effect("Rule, Ratannia!", "slow", "SlowPercent", when="banner slam", src="@text_slam_desc",
+           duration_note="not stated in files")
     effect("Rule, Ratannia!", "ability_trigger", when="rats from the banner slam hit enemies",
            related_ability="Rat Swarm", src="@text_slam_desc")
 
@@ -510,29 +582,31 @@ def extract(add, rule, data, cards):
     ally("Lil Helpers", "spirit_resist", "TechArmorGain", "PlayerInfestDuration",
          "following hero, can be cast during Tag Along", related_ability="Tag Along")
     ally("Lil Helpers", "move_speed", "BonusMoveSpeed", "PlayerInfestDuration", "fading on followed hero", unit="m/s")
-    effect("Naptime", "slow", "MoveSpeedAndDashSlowPct", when="in gaze")
-    effect("Naptime", "dash_reduction", "MoveSpeedAndDashSlowPct", when="in gaze")
-    effect("Naptime", "movement_silence", when="in gaze")
+    effect("Naptime", "slow", "MoveSpeedAndDashSlowPct", when="in gaze", duration_note="while in the gaze")
+    effect("Naptime", "dash_reduction", "MoveSpeedAndDashSlowPct", when="in gaze", duration_note="while in the gaze")
+    effect("Naptime", "movement_silence", when="in gaze", duration_note="while in the gaze")
     effect("Naptime", "sleep", duration="SleepDuration", when="channel ends")
-    effect("Naptime", "stamina_regen_lock", when="asleep", tier=1)
+    effect("Naptime", "stamina_regen_lock", duration="SleepDuration", when="asleep", tier=1)
     buff("Naptime", "unstoppable", when="channeling", tier=3)
     buff("Naptime", "damage_resist", "DamageResistPctWhileChanneling", when="while channeling",
          src="@card.Info1", tag="file")
     effect("Naptime", "stamina_loss", "ConsumeStaminaOnWake", when="on waking", tier=1, unit="stamina")
 
     # Seven
-    effect("Lightning Ball", "slow", "SlowPercent", when="on hit", tier=2)
-    effect("Static Charge", "static_charge", duration="ShockDelay", when="on initial target before detonation")
+    effect("Lightning Ball", "slow", "SlowPercent", when="on hit", tier=2, duration_note="not stated in files")
+    effect("Static Charge", "static_charge", duration="ShockDelay", when="on initial target before detonation",
+           magnitude_note="a timer, no size")
     effect("Static Charge", "stun", duration="StunDuration", when="within radius at detonation")
     buff("Power Surge", "move_speed", "BonusMoveSpeed", tier=2, unit="m/s")
-    effect("Power Surge", "spirit_resist_shred", "TechResistDebuff", tier=3)
+    effect("Power Surge", "spirit_resist_shred", "TechResistDebuff", tier=3, duration_note="not stated in files")
     effect("Storm Cloud", "periodic_damage", "DPS", "AbilityChannelTime", "in radius and line of sight", unit="DPS")
     effect("Storm Cloud", "knockback", when="lightning strike during channel", src="@text_lightning_strike_desc")
     buff("Storm Cloud", "bullet_resist", "BulletResistOnActive", when="channeling", tier=1)
 
     # Shiv
     effect("Serrated Knives", "bleed", "BleedDPSPerStack", "BleedDuration", "per stack, hits refresh", unit="DPS")
-    effect("Serrated Knives", "slow", "MovementSlow", when="ultimate unlocked, full rage, bleeding target", src="@text_max_rage_desc")
+    effect("Serrated Knives", "slow", "MovementSlow", when="ultimate unlocked, full rage, bleeding target",
+           src="@text_max_rage_desc", duration_note="while the target bleeds")
     effect("Slice and Dice", "spirit_resist_shred", "TechArmorDamageReduction", "DebuffDuration", "stacking on hit")
     buff("Bloodletting", "damage_deferral", "DamagePctDeferred", "DeferredDamageDuration", "activation clears a portion")
     buff("Killing Blow", "outgoing_damage_amp", "BuffDamage", when="full rage", src="@text_passive_desc")
@@ -581,8 +655,8 @@ def extract(add, rule, data, cards):
     effect("Develop Queen", "slow", "SlowPercent", "SlowDuration", src="@data.SlowPercent", tag="file")
 
     # The Doorman
-    effect("Call Bell", "slow", "SlowPercent", when="explosion")
-    effect("Call Bell", "accuracy_reduction", "DebuffAccuracy", when="explosion")
+    effect("Call Bell", "slow", "SlowPercent", "AbilityDuration", "explosion", src="@text_desc + @card.Info2")
+    effect("Call Bell", "accuracy_reduction", "DebuffAccuracy", "AbilityDuration", "explosion", src="@text_desc + @card.Info2")
     buff("Doorway", "barrier", "CombatBarrier", "BarrierDuration", "first trip through doors", unit="HP", tier=2, tag="inferred")
     effect("Luggage Cart", "pull", when="along cart path")
     ally("Luggage Cart", "pull", when="alternate cast")
@@ -598,7 +672,8 @@ def extract(add, rule, data, cards):
     effect("Gutshot", "stun", duration="StunDuration", when="enemy near wall")
     effect("Hex-Lined Snap Trap", "root", duration="ImmobilizeDuration", when="first enemy after arming")
     effect("Hex-Lined Snap Trap", "reveal", duration="RevealDuration", when="trap springs")
-    effect("Hex-Lined Snap Trap", "damage_amp", "IncomingDamagePercentFromCaster", when="revealed target, Venator only", tier=3)
+    effect("Hex-Lined Snap Trap", "damage_amp", "IncomingDamagePercentFromCaster", when="revealed target, Venator only", tier=3,
+           duration_note="while the target is revealed")
     buff("Ira Domini", "move_speed", "BonusMoveSpeed", when="while active", tier=1, unit="m/s")
 
 
@@ -611,9 +686,11 @@ def extract(add, rule, data, cards):
     effect("Aura of Suffering", "periodic_damage", "MaxDPS", when="maximum while channeling", unit="spirit DPS")
     buff("Aura of Suffering", "periodic_damage", "SelfDamagePercentage", when="self damage during channel",
          unit="% of the aura DPS")
-    effect("Aura of Suffering", "slow", "SlowPercent", when="in aura", tier=1)
-    effect("Aura of Suffering", "dash_reduction", "EnemyDashSlowPercent", when="in aura", tier=1)
-    effect("Aura of Suffering", "damage_amp", "IncomingDamagePercent", when="in aura", tier=3)
+    effect("Aura of Suffering", "slow", "SlowPercent", when="in aura", tier=1, duration_note="while in the aura")
+    effect("Aura of Suffering", "dash_reduction", "EnemyDashSlowPercent", when="in aura", tier=1,
+           duration_note="while in the aura")
+    effect("Aura of Suffering", "damage_amp", "IncomingDamagePercent", when="in aura", tier=3,
+           duration_note="while in the aura")
     effect("Shocking Reanimation", "slow", "SlowPercent", "SlowDuration", "diminishing, after lethal damage")
     effect("Shocking Reanimation", "stun", duration="StunDuration", when="nearby upon reanimation")
     buff("Shocking Reanimation", "invulnerability", when="reviving", src="@data.RevivingModifier", tag="file")
@@ -623,7 +700,8 @@ def extract(add, rule, data, cards):
 
     # Vindicta
     effect("Stake", "tether", duration="ChainDuration", when="movement limited to tether length")
-    effect("Stake", "slow", "SlowPercent", src="@card.Info1", tag="file")
+    effect("Stake", "slow", "SlowPercent", src="@card.Info1", tag="file",
+           duration_note="not stated in files; shares the card section with the tether")
     buff("Flight", "bullet_on_hit", "MagicDamagePerBullet", "AbilityDuration", "in flight", unit="spirit damage")
     effect("Crow Familiar", "bleed", "DotHealthPercent", "DebuffDuration", unit="% current HP")
     effect("Crow Familiar", "bullet_resist_shred", "BulletResistReduction", "DebuffDuration")
@@ -633,21 +711,24 @@ def extract(add, rule, data, cards):
 
     # Violet
     buff("Living Ink", "fire_rate", "BonusFireRatePerStack", "StackDuration", "per Empower stack, up to five", tier=2)
+    buff("Living Ink", "cooldown_reduction", "CooldownReductionPerHit", unit="s", src="@text_desc_active",
+         when="per empowered bullet hit on a hero, all ability cooldowns; half as much for item cooldowns")
     effect("Flow State", "slow", "FadingSlowPercent", "SlowDuration", "fading on brush contact")
     buff("Flow State", "outgoing_damage_amp", "OutgoingDamagePercent", "DamageAmpDuration", "maximum on slide", tier=3)
     effect("Still Life", "periodic_damage", "DPS", when="looking at subject", unit="spirit DPS")
     effect("Still Life", "stun", duration="StunDuration", when="sketch completed")
-    effect("Still Life", "damage_reduction", "OutgoingDamagePercent", when="subject while drawing", tier=2)
+    effect("Still Life", "damage_reduction", "OutgoingDamagePercent", when="subject while drawing", tier=2,
+           duration_note="while being drawn")
     buff("Still Life", "healing", "HealthRegen", "BuffDuration", "while drawing", tier=1, unit="HP/s")
     buff("Still Life", "move_speed", "BonusMoveSpeedPercent", tier=3)
-    effect("Abstract Landscape", "reveal", when="inside")
+    effect("Abstract Landscape", "reveal", when="inside", duration_note="while inside the ink")
     effect("Abstract Landscape", "silence", duration="SilenceDuration", when="leaving")
-    effect("Abstract Landscape", "slow", "SlowPercent", when="leaving")
+    effect("Abstract Landscape", "slow", "SlowPercent", when="leaving", duration_note="not stated in files")
     ally("Abstract Landscape", "spirit_power", "TechPower", when="inside", unit="Spirit")
     ally("Abstract Landscape", "spirit_lifesteal", "AbilityLifestealPercentHero", when="buffed", tier=2)
 
     # Viscous
-    effect("Splatter", "slow", "SlowPercent", when="in goo puddle")
+    effect("Splatter", "slow", "SlowPercent", when="in goo puddle", duration_note="while in a goo puddle")
     ally("The Cube", "invulnerability", duration="AbilityDuration", when="damage protection, cannot act, can exit early",
          can_self_cast=True, tag="inferred")
     ally("The Cube", "healing", "BonusHealthRegen", "AbilityDuration", "while cubed", can_self_cast=True, unit="HP/s")
@@ -657,7 +738,7 @@ def extract(add, rule, data, cards):
          at_tier=3, scope="all non-ultimate debuffs", exceptions=("from ultimates",), src="@text_t3_desc")
     effect("Puddle Punch", "knockup", duration="TossDuration", when="can be parried")
     ally("Puddle Punch", "knockup", when="within punch area", also_self=True)
-    effect("Puddle Punch", "slow", "SlowPercent", when="can be parried")
+    effect("Puddle Punch", "slow", "SlowPercent", "ImpactDuration", "can be parried", src="@text_desc + @card.Info1")
     buff("Puddle Punch", "lifesteal", "LifeStealPercentOnHit", tier=2)
     effect("Goo Ball", "stun", duration="StunDuration", when="impact")
     buff("Goo Ball", "bullet_resist", "BulletResist", "AbilityDuration")
@@ -669,18 +750,19 @@ def extract(add, rule, data, cards):
            tier=2)
     effect("Screwjab Dagger", "bullet_resist_shred", "BulletResistReductionPerStack", "StackDuration",
            "per stack", tier=2)
-    effect("Lethal Venom", "healing_reduction", "HealAmpReceivePenaltyPercent", tier=2)
+    effect("Lethal Venom", "healing_reduction", "HealAmpReceivePenaltyPercent", tier=2, duration_note="not stated in files")
     buff("Slither", "barrier", "CombatBarrier", "BuffDuration", "on slide", tier=3, unit="HP")
     effect("Petrifying Bola", "slow", "SlowPercent", "SlowDuration", "explosion without direct hit, before T3")
     effect("Petrifying Bola", "petrify", duration="PetrifyDuration", when="direct hit, blocks damage except Lethal Venom",
            related_ability="Lethal Venom", src="@text_desc + localizations/english.json#ability_viper_venom_desc")
-    effect("Petrifying Bola", "petrify", when="all enemies in area", tier=3)
+    effect("Petrifying Bola", "petrify", duration="PetrifyDuration", when="all enemies in area", tier=3)
 
     # Warden. The T1 wording overrides the misleading BulletArmorReduction key.
     effect("Alchemical Flask", "slow", "MoveSpeedSlowPct", "SlowDuration")
     effect("Alchemical Flask", "weapon_damage_reduction", "WeaponPowerDebuff", "DebuffDuration")
     effect("Alchemical Flask", "stamina_loss", "StaminaReduction", tier=1, unit="stamina")
-    effect("Alchemical Flask", "fire_rate_slow", "FireRateSlow", tier=3)
+    effect("Alchemical Flask", "fire_rate_slow", "FireRateSlow", tier=3,
+           duration_note="not stated: slow (SlowDuration) or weapon debuff (DebuffDuration) timer")
     buff("Willpower", "barrier", "CombatBarrier", "AbilityDuration", unit="HP")
     buff("Willpower", "move_speed", "MoveSpeedBonusPct", "AbilityDuration")
     buff("Willpower", "debuff_resist", "StatusResistancePercent", "AbilityDuration", tier=3)
@@ -688,7 +770,8 @@ def extract(add, rule, data, cards):
            delay_s=data[by_name["Binding Word"]["Key"]]["EscapeTime"], src="@text_desc + @data.EscapeTime")
     buff("Binding Word", "outgoing_damage_amp", "BulletArmorReduction", "BulletArmorReductionDuration",
          "Warden's bullets against trapped heroes only", tier=1)
-    effect("Binding Word", "silence", when="until escape or immobilization", tier=3)
+    effect("Binding Word", "silence", when="until escape or immobilization", tier=3,
+           duration_note="until the target escapes or is rooted")
     buff("Last Stand", "healing", "HealthStealPctHero", "AbilityDuration", "of pulse damage to heroes")
     buff("Last Stand", "bullet_resist", "BulletResist", when="channeling")
     buff("Last Stand", "spirit_resist", "TechResist", when="channeling")
@@ -706,12 +789,15 @@ def extract(add, rule, data, cards):
     buff("Project Mind", "barrier", "CombatBarrier", "BarrierDuration", tier=2, unit="HP")
     buff("Full Auto", "fire_rate", "BonusFireRate", "AbilityDuration")
     effect("Telekinesis", "lift", duration="LiftDuration")
-    effect("Telekinesis", "stun", when="lifted", src="@data.LiftModifier", tag="file")
-    effect("Telekinesis", "silence", when="lift modifier", src="@data.LiftModifier.SilenceModifier", tag="file")
-    effect("Telekinesis", "disarm", when="lift modifier", src="@data.LiftModifier.DisarmModifier", tag="file")
-    effect("Telekinesis", "slow", "SlowPercent", when="on slam", src="@text_slam_desc")
+    effect("Telekinesis", "stun", duration="AbilityChannelTime", when="lifted", src="@data.LiftModifier + @card.Info1",
+           tag="file")
+    effect("Telekinesis", "silence", when="lift modifier", src="@data.LiftModifier.SilenceModifier", tag="file",
+           duration_note="during the lift")
+    effect("Telekinesis", "disarm", when="lift modifier", src="@data.LiftModifier.DisarmModifier", tag="file",
+           duration_note="during the lift")
+    effect("Telekinesis", "slow", "SlowPercent", "AbilityDuration", "on slam", src="@text_slam_desc + @card.Info2")
     for slug in ["movement_silence", "stamina_lock"]:
-        effect("Telekinesis", slug, when="on slam", src="@text_slam_desc")
+        effect("Telekinesis", slug, duration="AbilityDuration", when="on slam", src="@text_slam_desc + @card.Info2")
 
     # Yamato
     buff("Power Slash", "bullet_resist", "BulletResist", src="@card.Info1", tag="file")

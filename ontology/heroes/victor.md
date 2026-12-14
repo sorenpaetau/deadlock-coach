@@ -124,22 +124,22 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage amp** · Aura of Suffering (slot 3): 16%, T3, in aura [text english.json#ability_frank_painaura_t3_desc +1]
+- **damage amp** · Aura of Suffering (slot 3): 16%, duration: while in the aura, T3, in aura [text english.json#ability_frank_painaura_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active) — one damage tick and the T1 debuffs
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **dash reduction** · Aura of Suffering (slot 3): 22%, T1, in aura [text english.json#ability_frank_painaura_t1_desc +1]
+- **dash reduction** · Aura of Suffering (slot 3): 22%, duration: while in the aura, T1, in aura [text english.json#ability_frank_painaura_t1_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active) — one damage tick and the T1 debuffs
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Aura of Suffering (slot 3): 58 spirit DPS, base, maximum while channeling [text english.json#ability_frank_painaura_desc +1]
-- **slow** · Aura of Suffering (slot 3): 20%, T1, in aura [text english.json#ability_frank_painaura_t1_desc +1]
+- **periodic damage** · Aura of Suffering (slot 3): 58 spirit DPS +0.72 x SP, base, T2 92 spirit DPS, maximum while channeling [text english.json#ability_frank_painaura_desc +2]
+- **slow** · Aura of Suffering (slot 3): 20%, duration: while in the aura, T1, in aura [text english.json#ability_frank_painaura_t1_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -160,18 +160,18 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Shocking Reanimation (ultimate): 1.5s, base, nearby upon reanimation [text english.json#ability_frank_revive_desc +1]
+- **stun** · Shocking Reanimation (ultimate): 1.5s, base, T3 3s, nearby upon reanimation [text english.json#ability_frank_revive_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Pain Battery (slot 1): self, 15%, T3, missing health on hero hit [text english.json#ability_frank_shocktarget2_t3_desc +1]
-- **healing** · Jumpstart (slot 2): self, 100 HP total, 4.5s, base, decaying regen after self damage [text english.json#ability_frank_selfzap_desc +2]
-- **move speed** · Jumpstart (slot 2): self, 3 m/s, 4.5s, base, decaying [text english.json#ability_frank_selfzap_desc +2]
+- **healing** · Pain Battery (slot 1): self, 15%, T3, missing health on hero hit [text english.json#ability_frank_shocktarget2_t3_desc +2]
+- **healing** · Jumpstart (slot 2): self, 100 HP total +1.2 x SP, 4.5s, base, T2 170 HP total, T3 170 HP total, decaying regen after self damage [text english.json#ability_frank_selfzap_desc +4]
+- **move speed** · Jumpstart (slot 2): self, 3 m/s, 4.5s, base, T1 6 m/s, decaying [text english.json#ability_frank_selfzap_desc +3]
 - **periodic damage** · Aura of Suffering (slot 3): self, 70% of the aura DPS, base, self damage during channel [text english.json#ability_frank_painaura_desc +1]
-- **bullet on hit** · Shocking Reanimation (ultimate): self, 6 spirit damage, T1, while on cooldown [text english.json#ability_frank_revive_t1_desc +1]
+- **bullet on hit** · Shocking Reanimation (ultimate): self, 6 spirit damage +0.06 x SP, T1, while on cooldown [text english.json#ability_frank_revive_t1_desc +2]
 - **fire rate** · Shocking Reanimation (ultimate): self, 15%, T1, on cooldown [text english.json#ability_frank_revive_t1_desc +1]
 - **invulnerability** · Shocking Reanimation (ultimate): self, base, reviving [file ability-data.json#ability_frank_revive.RevivingModifier]
 

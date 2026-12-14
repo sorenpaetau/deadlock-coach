@@ -118,10 +118,9 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockup** · Kinetic Pulse (slot 1): 1s, base [text english.json#citadel_ability_stomp_desc +1]
+- **knockup** · Kinetic Pulse (slot 1): 1s (not extended by duration items), base [text english.json#citadel_ability_stomp_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **slow** · Kinetic Pulse (slot 1): 24%, 4s, T2, on hit [text english.json#citadel_ability_stomp_t2_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
@@ -133,19 +132,18 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Singularity (ultimate): 75 spirit DPS, 2.75s, base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +2]
-- **pull** · Singularity (ultimate): base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]
+- **periodic damage** · Singularity (ultimate): 75 spirit DPS +0.28 x SP, 2.75s, base, T2 3.5s, within channel radius [text english.json#citadel_ability_self_vacuum_desc +3]
+- **pull** · Singularity (ultimate): duration: while inside the radius during the channel, base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Singularity (ultimate): base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]
+- **stun** · Singularity (ultimate): duration: while inside the radius during the channel, base, within channel radius [text english.json#citadel_ability_self_vacuum_desc +1]
   - confirmed · Unstoppable blocks (active)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
 - **untargetable** · Quantum Entanglement (slot 2): self, base, teleporting [text english.json#citadel_ability_void_sphere_desc]
-- **healing** · Rejuvenating Aurora (slot 3): ally+self, 30 HP/s, 5s, base, nearby [text english.json#citadel_ability_nikuman_desc +2]
+- **healing** · Rejuvenating Aurora (slot 3): ally+self, 30 HP/s +0.4 x SP, 5s, base, T2 6s, nearby [text english.json#citadel_ability_nikuman_desc +3]
 - **healing** · Rejuvenating Aurora (slot 3): ally+self, 2.5% max HP/s, T3, nearby, per second [text english.json#citadel_ability_nikuman_t3_desc +1]
 - **move speed** · Rejuvenating Aurora (slot 3): ally, 4 m/s, T1, aura during channel [text english.json#citadel_ability_nikuman_t1_desc +1]
 

@@ -112,7 +112,7 @@ Caution, not counted in full: Heavy Barrage (reasons listed above). The rotation
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **spirit damage** · Mini Turret (slot 1): 24 DPS, base, turret shoots the target [text english.json#citadel_ability_shieldedsentry_desc +1]
+- **spirit damage** · Mini Turret (slot 1): 24 DPS +0.42 x SP, base, T1 34 DPS, turret shoots the target [text english.json#citadel_ability_shieldedsentry_desc +2]
   - confirmed · Spellbreaker reduces (passive)
 - **damage amp** · Spectral Wall (slot 3): 20%, 7s, T1, from McGinnis only [text english.json#citadel_ability_fissure_wall_t1_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -121,7 +121,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Spectral Wall (slot 3): 16%, 2.5s, base, wall passes through [text english.json#citadel_ability_fissure_wall_desc +2]
+- **slow** · Spectral Wall (slot 3): 16%, 2.5s, base, T3 40%, wall passes through [text english.json#citadel_ability_fissure_wall_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -150,7 +150,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Medicinal Specter (slot 2): ally, 25 HP/s, base, nearby [text english.json#citadel_ability_mobile_resupply_desc +1]
+- **healing** · Medicinal Specter (slot 2): ally, 25 HP/s +0.3 x SP, base, nearby [text english.json#citadel_ability_mobile_resupply_desc +1]
 - **healing** · Medicinal Specter (slot 2): ally, 2% max HP/s, T3, nearby, per second [text english.json#citadel_ability_mobile_resupply_t3_desc +1]
 - **spirit resist** · Medicinal Specter (slot 2): ally, 40%, T3, nearby [text english.json#citadel_ability_mobile_resupply_t3_desc +1]
 - **slow** · Heavy Barrage (ultimate): self, base, during barrage, can still use stamina [text english.json#citadel_ability_rocket_barrage_desc]

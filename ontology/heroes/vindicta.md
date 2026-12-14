@@ -114,7 +114,7 @@ Caution, not counted in full: Flight, Crow Familiar, Assassinate (reasons listed
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **slow** · Stake (slot 1): 40%, base [file ability-cards.json#hero_hornet.1.Info1 +1]
+- **slow** · Stake (slot 1): 40%, duration: not stated in files; shares the card section with the tether, base [file ability-cards.json#hero_hornet.1.Info1 +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -125,28 +125,28 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **tether** · Stake (slot 1): 1.75s, base, movement limited to tether length [text english.json#citadel_ability_hornet_chain_desc +1]
+- **tether** · Stake (slot 1): 1.75s, base, T3 2.5s, movement limited to tether length [text english.json#citadel_ability_hornet_chain_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bleed** · Crow Familiar (slot 3): 2.2% current HP, 5s, base [text english.json#citadel_ability_hornet_sting_desc +2]
+- **bleed** · Crow Familiar (slot 3): 2.2% current HP, 5s, base, T2 2.7% current HP, T3 7s [text english.json#citadel_ability_hornet_sting_desc +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bullet resist shred** · Crow Familiar (slot 3): 6%, 5s, base [text english.json#citadel_ability_hornet_sting_desc +2]
+- **bullet resist shred** · Crow Familiar (slot 3): 6%, 5s, base, T3 14% 7s [text english.json#citadel_ability_hornet_sting_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **healing reduction** · Crow Familiar (slot 3): 35%, 5s, T1 [text english.json#citadel_ability_hornet_sting_t1_desc +2]
+- **healing reduction** · Crow Familiar (slot 3): 35%, 5s, T1, T3 7s [text english.json#citadel_ability_hornet_sting_t1_desc +3]
   - confirmed · Leech reduces (innate)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -154,7 +154,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit resist shred** · Crow Familiar (slot 3): 6%, 5s, base [file ability-cards.json#hero_hornet.3.Info1 +2]
+- **spirit resist shred** · Crow Familiar (slot 3): 6%, 5s, base, T3 14% 7s [file ability-cards.json#hero_hornet.3.Info1 +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -163,8 +163,8 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **bullet on hit** · Flight (slot 2): self, 10 spirit damage, 13s, base, in flight [text english.json#citadel_ability_hornet_leap_desc +2]
-- **weapon damage** · Assassinate (ultimate): self, 6 weapon damage, base, per killing blow on hero [text english.json#citadel_ability_hornet_snipe_desc +1]
+- **bullet on hit** · Flight (slot 2): self, 10 spirit damage +0.18 x SP, 13s, base, T2 23s, T3 20 spirit damage, in flight [text english.json#citadel_ability_hornet_leap_desc +4]
+- **weapon damage** · Assassinate (ultimate): self, 6 weapon damage, base, T3 10 weapon damage, per killing blow on hero [text english.json#citadel_ability_hornet_snipe_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Flight (slot 2): channel 0.2 s; Channelled

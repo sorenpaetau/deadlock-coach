@@ -118,11 +118,10 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockup** · Burrow (slot 2): 1s, base, emerging [text english.json#ability_burrow_desc +1]
+- **knockup** · Burrow (slot 2): 1s (not extended by duration items), base, emerging [text english.json#ability_burrow_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Burrow (slot 2): 8%, 0.3s, base, emerging [text english.json#ability_burrow_desc +2]
+- **slow** · Burrow (slot 2): 8%, 0.3s (not extended by duration items), base, emerging [text english.json#ability_burrow_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -133,21 +132,21 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **dash reduction** · Sand Blast (slot 3): 28%, 2.5s, T2 [text english.json#ability_throw_sand_t2_desc +2]
+- **dash reduction** · Sand Blast (slot 3): 28%, 2.5s, T2, T3 4s [text english.json#ability_throw_sand_t2_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **disarm** · Sand Blast (slot 3): 2.5s, base [text english.json#ability_throw_sand_desc +1]
+- **disarm** · Sand Blast (slot 3): 2.5s, base, T3 4s [text english.json#ability_throw_sand_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Sand Blast (slot 3): 28%, 2.5s, T2 [text english.json#ability_throw_sand_t2_desc +2]
+- **slow** · Sand Blast (slot 3): 28%, 2.5s, T2, T3 4s [text english.json#ability_throw_sand_t2_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -158,8 +157,8 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **periodic damage** · Combo (ultimate): 35 DPS, 2.4s, base, during channel [text english.json#ability_ult_combo_desc +2]
-- **stun** · Combo (ultimate): 2.4s, base, during channel [text english.json#ability_ult_combo_desc +1]
+- **periodic damage** · Combo (ultimate): 35 DPS +0.54 x SP, 2.4s, base, T3 70 DPS 3.1s, during channel [text english.json#ability_ult_combo_desc +3]
+- **stun** · Combo (ultimate): 2.4s, base, T3 3.1s, during channel [text english.json#ability_ult_combo_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
@@ -168,7 +167,7 @@ On enemies:
 On self and allies:
 - **healing** · Scorn (slot 1): self, 1.3 x, base, damage dealt to heroes [text english.json#ability_intimidate_desc +1]
 - **bullet resist** · Burrow (slot 2): self, 60%, base, underground [text english.json#ability_burrow_desc +1]
-- **move speed** · Burrow (slot 2): self, 5 m/s, base, underground, reduced by hero damage [text english.json#ability_burrow_desc +1]
+- **move speed** · Burrow (slot 2): self, 5 m/s, base, T3 9 m/s, underground, reduced by hero damage [text english.json#ability_burrow_desc +2]
 - **spirit resist** · Burrow (slot 2): self, 30%, base, underground [text english.json#ability_burrow_desc +1]
 - **bullet resist** · Combo (ultimate): self, 50%, T2 [text english.json#ability_ult_combo_t2_desc +1]
 - **lifesteal** · Combo (ultimate): self, 100%, T1 [text english.json#ability_ult_combo_t1_desc +1]

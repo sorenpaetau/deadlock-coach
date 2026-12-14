@@ -110,11 +110,10 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **periodic damage** · Siphon Life (slot 1): 22 spirit DPS, 4s, base, nearby enemies [text english.json#citadel_ability_bull_heal_desc +2]
-- **pull** · Shoulder Charge (slot 2): base, during charge [text english.json#citadel_ability_bull_charge_desc]
+- **periodic damage** · Siphon Life (slot 1): 22 spirit DPS +0.6 x SP, 4s, base, T2 6s, T3 44 spirit DPS, nearby enemies [text english.json#citadel_ability_bull_heal_desc +4]
+- **pull** · Shoulder Charge (slot 2): duration: while carried by the charge, base, during charge [text english.json#citadel_ability_bull_charge_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **slow** · Shoulder Charge (slot 2): 32%, 3s, T1 [text english.json#citadel_ability_bull_charge_t1_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
@@ -126,21 +125,21 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Shoulder Charge (slot 2): 0.3s, base, drive hero into wall [text english.json#citadel_ability_bull_charge_desc +1]
+- **stun** · Shoulder Charge (slot 2): 0.3s, base, T2 1.1s, drive hero into wall [text english.json#citadel_ability_bull_charge_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Seismic Impact (ultimate): 1.6s, base, landing [text english.json#citadel_ability_bull_leap_desc +1]
+- **stun** · Seismic Impact (ultimate): 1.6s, base, T2 2.4s, landing [text english.json#citadel_ability_bull_leap_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Siphon Life (slot 1): self, 70%, 4s, base, of damage to heroes [text english.json#citadel_ability_bull_heal_desc +2]
+- **healing** · Siphon Life (slot 1): self, 70%, 4s, base, T2 6s, of damage to heroes [text english.json#citadel_ability_bull_heal_desc +3]
 - **weapon damage** · Shoulder Charge (slot 2): self, 1.5 weapon damage, 6s, T3, on hero collide [text english.json#citadel_ability_bull_charge_t3_desc +2]
-- **healing** · Infernal Resilience (slot 3): self, 13%, 20s, base, regenerate a portion of incoming damage [text english.json#citadel_ability_passive_beefy_desc +2]
+- **healing** · Infernal Resilience (slot 3): self, 13%, 20s (not extended by duration items), base, T3 22%, regenerate a portion of incoming damage [text english.json#citadel_ability_passive_beefy_desc +3]
 - **max health** · Infernal Resilience (slot 3): self, 200 HP, T1 [file ability-cards.json#hero_atlas.3.Upgrades.0 +1]
 - **melee lifesteal** · Infernal Resilience (slot 3): self, 18%, T2 [file ability-cards.json#hero_atlas.3.Upgrades.1 +1]
 - **unstoppable** · Seismic Impact (ultimate): self, 5s, T3, on cast [text english.json#citadel_ability_bull_leap_t3_desc +1]

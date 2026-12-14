@@ -133,9 +133,9 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Rake (slot 1): self, 25 HP, base, per kill [text english.json#ability_vampirebat_steallife_desc +1]
+- **healing** · Rake (slot 1): self, 25 HP +0.3 x SP, base, T2 55 HP, T3 55 HP, per kill [text english.json#ability_vampirebat_steallife_desc +3]
 - **fire rate** · Sanguine Retreat (slot 2): self, 25%, 8s, T1, cast [text english.json#ability_vampirebat_batblink_t1_desc +2]
-- **untargetable** · Sanguine Retreat (slot 2): self, 0.65s, base, during flight [text english.json#ability_vampirebat_batblink_desc +1]
+- **untargetable** · Sanguine Retreat (slot 2): self, 0.65s (not extended by duration items), base, during flight [text english.json#ability_vampirebat_batblink_desc +1]
 - **fire rate** · Love Bites (slot 3): self, 25%, 5s, T3, bite procs [text english.json#ability_vampirebat_lovebites_t3_desc +2]
 - **extra projectiles** · Nox Nostra (ultimate): self, 2 bats, base, permanent increase per Love Bites proc against a hero [text english.json#ability_vampirebat_batswarm_desc +1]
 

@@ -17,19 +17,19 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Freeze | crowd control | [1](#freeze) |  | 4 |
 | Hex | crowd control | [2](#hex) |  | 3 |
 | Item lock | crowd control | [1](#item-lock) |  | 3 |
-| Knockback | crowd control | [6](#knockback) | [1](#knockback-self-and-allies) | 2 |
-| Knockup | crowd control | [11](#knockup) | [2](#knockup-self-and-allies) | 2 |
+| Knockback | crowd control | [6](#knockback) | [1](#knockback-self-and-allies) | 1 |
+| Knockup | crowd control | [11](#knockup) | [2](#knockup-self-and-allies) | 1 |
 | Lift | crowd control | [4](#lift) |  | 4 |
 | Movement silence | crowd control | [10](#movement-silence) |  | 5 |
 | Petrify | crowd control | [2](#petrify) |  | 3 |
-| Pull | crowd control | [10](#pull) | [3](#pull-self-and-allies) | 2 |
+| Pull | crowd control | [10](#pull) | [3](#pull-self-and-allies) | 1 |
 | Root | crowd control | [7](#root) |  | 7 |
 | Silence | crowd control | [16](#silence) | [1](#silence-self-and-allies) | 7 |
 | Sleep | crowd control | [2](#sleep) |  | 5 |
 | Stamina lock | crowd control | [5](#stamina-lock) | [1](#stamina-lock-self-and-allies) | 5 |
 | Stamina regen lock | crowd control | [4](#stamina-regen-lock) | [1](#stamina-regen-lock-self-and-allies) | 5 |
 | Stun | crowd control | [26](#stun) | [1](#stun-self-and-allies) | 7 |
-| Swap | crowd control | [1](#swap) | [1](#swap-self-and-allies) | 2 |
+| Swap | crowd control | [1](#swap) | [1](#swap-self-and-allies) | 1 |
 | Tether | crowd control | [1](#tether) |  | 4 |
 | Time stop | crowd control | [2](#time-stop) |  | 5 |
 | Accuracy reduction | debuff | [1](#accuracy-reduction) |  | 4 |
@@ -70,9 +70,10 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Stamina loss | damage or event | [2](#stamina-loss) |  | no |
 | Teleport | damage or event |  | [1](#teleport-self-and-allies) | no |
 | Ultimate copy | damage or event |  | [1](#ultimate-copy-self-and-allies) | no |
-| Ability duration | buff |  | [2](#ability-duration-self-and-allies) | 2 |
-| Ability radius | buff |  | [1](#ability-radius-self-and-allies) | 2 |
-| Ability range | buff |  | [2](#ability-range-self-and-allies) | 2 |
+| Ability charges | buff |  | [2](#ability-charges-self-and-allies) | 2 |
+| Ability duration | buff |  | [6](#ability-duration-self-and-allies) | 2 |
+| Ability radius | buff |  | [2](#ability-radius-self-and-allies) | 2 |
+| Ability range | buff |  | [13](#ability-range-self-and-allies) | 2 |
 | Action speed | buff |  | [1](#action-speed-self-and-allies) | 2 |
 | Barrier | buff |  | [22](#barrier-self-and-allies) | 2 |
 | Barrier amp | buff |  | [1](#barrier-amp-self-and-allies) | 2 |
@@ -80,7 +81,8 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Bullet evasion | buff |  | [3](#bullet-evasion-self-and-allies) | 2 |
 | Bullet lifesteal | buff |  | [10](#bullet-lifesteal-self-and-allies) | 2 |
 | Bullet resist | buff |  | [18](#bullet-resist-self-and-allies) | 2 |
-| Cooldown reduction | buff |  | [2](#cooldown-reduction-self-and-allies) | 2 |
+| Charge cooldown reduction | buff |  | [1](#charge-cooldown-reduction-self-and-allies) | 2 |
+| Cooldown reduction | buff |  | [13](#cooldown-reduction-self-and-allies) | 2 |
 | Damage cap | buff |  | [1](#damage-cap-self-and-allies) | 2 |
 | Damage deferral | buff |  | [2](#damage-deferral-self-and-allies) | 2 |
 | Damage resist | buff | [1](#damage-resist) | [4](#damage-resist-self-and-allies) | 2 |
@@ -90,8 +92,9 @@ Appliers link to the section; *answers* counts the rows of its Answered by table
 | Incoming healing amp | buff |  | [2](#incoming-healing-amp-self-and-allies) | 2 |
 | Invisibility | buff |  | [3](#invisibility-self-and-allies) | 2 |
 | Invulnerability | buff |  | [9](#invulnerability-self-and-allies) | 2 |
-| Item duration | buff |  | [1](#item-duration-self-and-allies) | 2 |
-| Item range | buff |  | [1](#item-range-self-and-allies) | 2 |
+| Item cooldown reduction | buff |  | [1](#item-cooldown-reduction-self-and-allies) | 2 |
+| Item duration | buff |  | [2](#item-duration-self-and-allies) | 2 |
+| Item range | buff |  | [2](#item-range-self-and-allies) | 2 |
 | Lifesteal | buff |  | [6](#lifesteal-self-and-allies) | 2 |
 | Max health | buff |  | [5](#max-health-self-and-allies) | 2 |
 | Melee damage bonus | buff |  | [2](#melee-damage-bonus-self-and-allies) | 2 |
@@ -140,7 +143,7 @@ Each class statement once. *covers*: the effect kinds the rule acts on (debuff r
 | debuff-duration reducers | `blood_tribute_resist` | Blood Tribute | reduces debuff duration | debuff, crowd control |  | base | 8% |  | self |  | file | item-data.json#upgrade_blood_tribute.InnateStatusResistancePercent +2 |
 | debuff-duration reducers | `debuff_reducer_duration` | Debuff Reducer | reduces duration of all negative effects | debuff, crowd control |  | base | 25% |  | self | ✓ 1 named | text | english.json#upgrade_debuff_reducer_desc +1 |
 | debuff-duration reducers | `frenzy_resist` | Frenzy | reduces debuff duration | debuff, crowd control |  | base | 40% |  | self |  | text | english.json#upgrade_fervor_passive +2 |
-| debuff-duration reducers | `ability_baba_bench_run_debuff_resist` | Granny Long Legs (Baba) | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self |  | text | english.json#ability_baba_bench_run_desc +2 |
+| debuff-duration reducers | `ability_baba_bench_run_debuff_resist` | Granny Long Legs (Baba) | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self |  | text | english.json#ability_baba_bench_run_desc +3 |
 | debuff-duration reducers | `citadel_ability_passive_beefy_debuff_resist` | Infernal Resilience (Abrams) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 20% |  | self |  | text | english.json#citadel_ability_passive_beefy_t3_desc +1 |
 | debuff-duration reducers | `ability_frank_selfzap_debuff_resist` | Jumpstart (Victor) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 50% |  | self |  | text | english.json#ability_frank_selfzap_t3_desc +1 |
 | debuff-duration reducers | `quantum_entanglement_reduces_debuffs` | Quantum Entanglement (Dynamo) T3 | reduces non-ultimate debuffs | debuff, crowd control | from ultimates | T3 | 50% |  | self | does not remove ultimate debuffs | text | english.json#citadel_ability_void_sphere_t3_desc +1 |
@@ -149,7 +152,7 @@ Each class statement once. *covers*: the effect kinds the rule acts on (debuff r
 | debuff-duration reducers | `citadel_ability_sticky_bomb_debuff_resist` | Sticky Bomb (Bebop) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 25% |  | self |  | text | english.json#citadel_ability_sticky_bomb_t3_desc +2 |
 | debuff-duration reducers | `unstoppable_resist` | Unstoppable | reduces debuff duration | debuff, crowd control |  | base | 25% |  | self |  | file | item-data.json#upgrade_unstoppable.StatusResistancePercent +2 |
 | debuff-duration reducers | `weighted_shots_resist` | Weighted Shots | reduces debuff duration | debuff, crowd control |  | base | 22% |  | self |  | file | item-data.json#upgrade_weighted_shots.StatusResistancePercent +2 |
-| debuff-duration reducers | `ability_warden_high_alert_debuff_resist` | Willpower (Warden) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 30% |  | self |  | text | english.json#ability_warden_high_alert_t3_desc +2 |
+| debuff-duration reducers | `ability_warden_high_alert_debuff_resist` | Willpower (Warden) T3 | reduces debuff duration | debuff, crowd control |  | T3 | 30% |  | self |  | text | english.json#ability_warden_high_alert_t3_desc +3 |
 
 Named wiki confirmations appear in the effect sections as `confirmed (wiki)` rows for that source; the full list is in `rules.json` (`confirmed`, `exceptions`).
 
@@ -185,7 +188,7 @@ Applied by (3, all on enemies):
 |---|---|---|---|---|---|---|
 | Apollo · Itani Lo Sahn |  | 1.8s | base | during slow motion | file | ability-data.json#ability_fencer_ultimate.TargetModifier +1 |
 | Cursed Relic (item) |  | 3.25s | base |  | text | english.json#upgrade_glitch_desc +1 |
-| Grey Talon · Spirit Snare |  | 2.25s | base | trap triggers, interrupts and prevents item use | text | english.json#ability_immobilize_trap_desc +1 |
+| Grey Talon · Spirit Snare |  | 2.25s | base | trap triggers, interrupts and prevents item use | text | english.json#ability_immobilize_trap_desc +2 |
 
 Answered by:
 
@@ -207,10 +210,10 @@ Applied by (8, all on enemies):
 | Apollo · Itani Lo Sahn |  | 1.8s | base | during slow motion | file | ability-data.json#ability_fencer_ultimate.TargetModifier +1 |
 | Cursed Relic (item) |  | 3.25s | base |  | text | english.json#upgrade_glitch_desc +1 |
 | Disarming Hex (item) |  | 4.25s | base |  | text | english.json#upgrade_greater_withering_whip_desc +1 |
-| Grey Talon · Spirit Snare |  | 2.25s | base | trap triggers, interrupts and prevents item use | text | english.json#ability_immobilize_trap_desc +1 |
-| Mo & Krill · Sand Blast |  | 2.5s | base |  | text | english.json#ability_throw_sand_desc +1 |
+| Grey Talon · Spirit Snare |  | 2.25s | base | trap triggers, interrupts and prevents item use | text | english.json#ability_immobilize_trap_desc +2 |
+| Mo & Krill · Sand Blast |  | 2.5s | base |  | text | english.json#ability_throw_sand_desc +2 |
 | Phantom Strike (item) |  |  | base |  | text | english.json#upgrade_phantom_strike_desc +1 |
-| Silver (Transformed) · Tail Whack |  | 2s | base |  | text | english.json#ability_werewolf_cripplingslash_desc +1 |
+| Silver (Transformed) · Tail Whack |  | 2s | base |  | text | english.json#ability_werewolf_cripplingslash_desc +2 |
 | Wraith · Telekinesis |  |  | base | lift modifier | file | ability-data.json#citadel_ability_psychic_lift.LiftModifier.DisarmModifier |
 
 Answered by:
@@ -271,8 +274,8 @@ Applied by (2, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Baba · Feed The Birds |  | 2.75s | base | maximum at end of channel, scales with bread count | text | english.json#ability_baba_ultimate_2_desc +1 |
-| Sinclair · Rabbit Hex |  | 2s | base | most actions blocked, does not interrupt abilities | text | english.json#ability_magician_animalhexarea_desc +1 |
+| Baba · Feed The Birds |  | 2.75s | base | maximum at end of channel, scales with bread count | text | english.json#ability_baba_ultimate_2_desc +2 |
+| Sinclair · Rabbit Hex |  | 2s | base | most actions blocked, does not interrupt abilities | text | english.json#ability_magician_animalhexarea_desc +2 |
 
 Answered by:
 
@@ -320,7 +323,6 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
-| reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
 
 ### Knockup
 
@@ -347,7 +349,6 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
-| reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
 
 ### Lift
 
@@ -385,10 +386,10 @@ Applied by (10, all on enemies):
 | Capacitor (item) |  |  | base | movement items and abilities | text | english.json#upgrade_capacitor_desc +1 |
 | Nurse Harrow · Lurking Terrors |  |  | base | looking at Harrow | text | english.json#ability_nurse_fear_desc |
 | Rem · Naptime |  |  | base | in gaze | text | english.json#ability_familiar_ability01_desc |
-| Silver · Entangling Bola |  | 1.5s | base |  | text | english.json#ability_werewolf_netshot_desc +1 |
+| Silver · Entangling Bola |  | 1.5s | base |  | text | english.json#ability_werewolf_netshot_desc +2 |
 | Slowing Hex (item) |  | 3.5s | base | movement items and abilities, does not affect stamina usage | text | english.json#upgrade_containment_desc +1 |
-| Vortex Web (item) |  |  | base | if applied Slowing Hex inherits its silence | inferred | english.json#upgrade_aoe_root_active +2 |
-| Wraith · Telekinesis |  |  | base | on slam | text | english.json#citadel_ability_psychic_lift_slam_desc |
+| Vortex Web (item) |  | 4s | base | if applied Slowing Hex inherits its silence | inferred | english.json#upgrade_aoe_root_active +2 |
+| Wraith · Telekinesis |  | 2.25s | base | on slam | text | english.json#citadel_ability_psychic_lift_slam_desc +3 |
 
 Answered by:
 
@@ -408,8 +409,8 @@ Applied by (2, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Vyper · Petrifying Bola |  | 2.2s | base | direct hit, blocks damage except Lethal Venom | text | english.json#ability_viper_petrifybola_desc +2 |
-| Vyper · Petrifying Bola |  |  | T3 | all enemies in area | text | english.json#ability_viper_petrifybola_t3_desc |
+| Vyper · Petrifying Bola |  | 2.2s | base | direct hit, blocks damage except Lethal Venom | text | english.json#ability_viper_petrifybola_desc +3 |
+| Vyper · Petrifying Bola |  | 3.2s | T3 | all enemies in area | text | english.json#ability_viper_petrifybola_t3_desc +2 |
 
 Answered by:
 
@@ -428,12 +429,12 @@ Applied by (10, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Abrams · Shoulder Charge |  |  | base | during charge | text | english.json#citadel_ability_bull_charge_desc |
-| Baba · Threadsap | 7 m |  | T3 | on hit | text | english.json#ability_baba_bubbling_brew_t3_desc +1 |
+| Baba · Threadsap | 7 m | 0.6s | T3 | on hit | text | english.json#ability_baba_bubbling_brew_t3_desc +2 |
 | Bebop · Grapple Arm |  |  | base | first character hit | text | english.json#citadel_ability_hook_desc |
 | Billy · Bashdown |  | 0.75s | base | slam pulls down | text | english.json#ability_punkgoat_ult_desc +1 |
 | Billy · Chain Gang |  | 0.8s | base | delayed, broken by losing line of sight | text | english.json#ability_punkgoat_tether_desc +1 |
 | Dynamo · Singularity |  |  | base | within channel radius | text | english.json#citadel_ability_self_vacuum_desc +1 |
-| Holliday · Spirit Lasso |  | 2.25s | base | extended when using Bounce Pad | text | english.json#ability_gravity_lasso_desc +2 |
+| Holliday · Spirit Lasso |  | 2.25s | base | extended when using Bounce Pad | text | english.json#ability_gravity_lasso_desc +3 |
 | Phantom Strike (item) |  |  | base | to ground | text | english.json#upgrade_phantom_strike_desc +1 |
 | The Doorman · Luggage Cart |  |  | base | along cart path | text | english.json#ability_doorman_luggage_cart_desc |
 | Vortex Web (item) |  |  | base | enemies in capture area | text | english.json#upgrade_aoe_root_active +1 |
@@ -443,7 +444,6 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
-| reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
 
 ### Root
 
@@ -453,13 +453,13 @@ Applied by (7, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Graves · Grasping Hands |  | 1s | base | passes through rift | text | english.json#ability_necro_zombiewall_desc +1 |
+| Graves · Grasping Hands |  | 1s | base | passes through rift | text | english.json#ability_necro_zombiewall_desc +2 |
 | Ivy · Entangling Thorns |  | 1.6s | T3 | 2s in thorns | text | english.json#citadel_ability_tengu_urn_t3_desc +1 |
-| Paige · Captivating Read |  | 1s | base | delayed detonation | text | english.json#ability_bookworm_aoemagic_desc +1 |
-| Solomon · Rook Battery |  | 1s | base |  | text | english.json#ability_chessmaster_forkpiece_desc +1 |
-| Venator · Hex-Lined Snap Trap |  | 1.25s | base | first enemy after arming | text | english.json#ability_priest_beartrap_desc +1 |
+| Paige · Captivating Read |  | 1s | base | delayed detonation | text | english.json#ability_bookworm_aoemagic_desc +2 |
+| Solomon · Rook Battery |  | 1s | base |  | text | english.json#ability_chessmaster_forkpiece_desc +2 |
+| Venator · Hex-Lined Snap Trap |  | 1.25s | base | first enemy after arming | text | english.json#ability_priest_beartrap_desc +2 |
 | Vortex Web (item) |  | 0.5s | base |  | file | item-data.json#upgrade_aoe_root.TetherDuration +1 |
-| Warden · Binding Word |  | 1.75s | base | target fails to escape | text | english.json#ability_warden_lock_down_desc +2 |
+| Warden · Binding Word |  | 1.75s | base | target fails to escape | text | english.json#ability_warden_lock_down_desc +3 |
 
 Answered by:
 
@@ -482,19 +482,19 @@ Applied by (16, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Apollo · Itani Lo Sahn |  | 1.8s | base | during slow motion | file | ability-data.json#ability_fencer_ultimate.TargetModifier +1 |
-| Baba · Baba's Brew |  | 2.75s | base | silence brew | text | english.json#ability_baba_hexing_brew_desc +1 |
-| Celeste · Dazzling Trick |  | 1.75s | base | barrier destroyed, nearby enemies | text | english.json#ability_unicorn_prismaticguard_desc +1 |
+| Baba · Baba's Brew |  | 2.75s | base | silence brew | text | english.json#ability_baba_hexing_brew_desc +2 |
+| Celeste · Dazzling Trick |  | 1.75s | base | barrier destroyed, nearby enemies | text | english.json#ability_unicorn_prismaticguard_desc +2 |
 | Cursed Relic (item) |  | 3.25s | base |  | text | english.json#upgrade_glitch_desc +1 |
 | Drifter · Rend |  | 2s | T3 | close range | text | english.json#drifter_blood_blast_t3_desc +1 |
 | Focus Lens (item) |  | 4.5s | base | 35% of damage dealt during silence reapplied when it ends | text | english.json#upgrade_focus_lens_desc +1 |
-| Grey Talon · Spirit Snare |  | 2.25s | base | trap triggers, interrupts and prevents item use | text | english.json#ability_immobilize_trap_desc +1 |
+| Grey Talon · Spirit Snare |  | 2.25s | base | trap triggers, interrupts and prevents item use | text | english.json#ability_immobilize_trap_desc +2 |
 | Ivy · Air Drop |  | 3s | T3 | on hit | text | english.json#citadel_ability_tengu_airlift_t3_desc +1 |
 | Lady Geist · Soul Exchange |  | 3s | T2 | within 25m | text | english.json#ability_health_swap_t2_desc +1 |
 | Mina · Nox Nostra |  | 1.25s | base | bat hit | text | english.json#ability_vampirebat_batswarm_desc +1 |
 | Paradox · Time Wall |  | 2.3s | T2 | touch wall | text | english.json#citadel_ability_chrono_time_wall_t2_desc +1 |
 | Silence Wave (item) |  | 3s | base | does not interrupt channeled abilities | text | english.json#upgrade_targeted_silence_desc +1 |
 | Silencer (item) |  | 2.5s | base | bullet buildup, immune to more buildup for 10s after silence | text | english.json#upgrade_proc_silence_desc +1 |
-| Violet · Abstract Landscape |  | 2s | base | leaving | text | english.json#ability_artist_bamboogrove_desc +1 |
+| Violet · Abstract Landscape |  | 2s | base | leaving | text | english.json#ability_artist_bamboogrove_desc +2 |
 | Warden · Binding Word |  |  | T3 | until escape or immobilization | text | english.json#ability_warden_lock_down_t3_desc |
 | Wraith · Telekinesis |  |  | base | lift modifier | file | ability-data.json#citadel_ability_psychic_lift.LiftModifier.SilenceModifier |
 
@@ -518,8 +518,8 @@ Applied by (2, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Haze · Sleep Dagger |  | 2.75s | base | damage wakes after a delay, does not interrupt channels or break Haze's invisibility | text | english.json#ability_sleep_dagger_desc +1 |
-| Rem · Naptime |  | 4s | base | channel ends | text | english.json#ability_familiar_ability01_desc +1 |
+| Haze · Sleep Dagger |  | 2.75s | base | damage wakes after a delay, does not interrupt channels or break Haze's invisibility | text | english.json#ability_sleep_dagger_desc +2 |
+| Rem · Naptime |  | 4s | base | channel ends | text | english.json#ability_familiar_ability01_desc +2 |
 
 Answered by:
 
@@ -542,8 +542,8 @@ Applied by (5, all on enemies):
 | Apollo · Riposte |  |  | base | counterattack hits | text | english.json#ability_fencer_riposte_desc |
 | Capacitor (item) |  |  | base |  | text | english.json#upgrade_capacitor_desc +1 |
 | Nurse Harrow · Lurking Terrors |  |  | base | looking at Harrow | text | english.json#ability_nurse_fear_desc |
-| Silver · Entangling Bola |  | 1.5s | base |  | text | english.json#ability_werewolf_netshot_desc +1 |
-| Wraith · Telekinesis |  |  | base | on slam | text | english.json#citadel_ability_psychic_lift_slam_desc |
+| Silver · Entangling Bola |  | 1.5s | base |  | text | english.json#ability_werewolf_netshot_desc +2 |
+| Wraith · Telekinesis |  | 2.25s | base | on slam | text | english.json#citadel_ability_psychic_lift_slam_desc +3 |
 
 Answered by:
 
@@ -563,10 +563,10 @@ Applied by (4, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Arctic Blast (item) |  |  | base | while slowed after freeze | text | english.json#upgrade_arctic_blast_desc +1 |
+| Arctic Blast (item) |  | 4s | base | while slowed after freeze | text | english.json#upgrade_arctic_blast_desc +1 |
 | Kelvin · Frost Grenade |  | 4s | T2 | grenade debuff | text | english.json#ability_ice_grenade_t2_desc +1 |
-| Rem · Naptime |  |  | T1 | asleep | text | english.json#ability_familiar_ability01_t1_desc |
-| Silver · Entangling Bola |  | 1.5s | base |  | file | ability-data.json#ability_werewolf_netshot.DebuffModifier +1 |
+| Rem · Naptime |  | 4s | T1 | asleep | text | english.json#ability_familiar_ability01_t1_desc +2 |
+| Silver · Entangling Bola |  | 1.5s | base |  | file | ability-data.json#ability_werewolf_netshot.DebuffModifier +2 |
 
 Answered by:
 
@@ -586,32 +586,32 @@ Applied by (26, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Abrams · Seismic Impact |  | 1.6s | base | landing | text | english.json#citadel_ability_bull_leap_desc +1 |
-| Abrams · Shoulder Charge |  | 0.3s | base | drive hero into wall | text | english.json#citadel_ability_bull_charge_desc +1 |
+| Abrams · Seismic Impact |  | 1.6s | base | landing | text | english.json#citadel_ability_bull_leap_desc +2 |
+| Abrams · Shoulder Charge |  | 0.3s | base | drive hero into wall | text | english.json#citadel_ability_bull_charge_desc +2 |
 | Crushing Fists (item) |  | 0.75s | base | at 6 melee stacks, heavy melee applies two | text | english.json#upgrade_crushing_fists_desc +1 |
-| Deadman Danny · Close The Deal |  | 0.5s | base |  | file | ability-data.json#ability_deadpack_ultimate.StunDuration |
+| Deadman Danny · Close The Deal |  | 0.5s | base |  | file | ability-data.json#ability_deadpack_ultimate.StunDuration +1 |
 | Dynamo · Singularity |  |  | base | within channel radius | text | english.json#citadel_ability_self_vacuum_desc +1 |
 | Grey Talon · Guided Owl |  | 0.75s | base | explosion | text | english.json#ability_guided_arrow_desc +1 |
 | Holliday · Bounce Pad |  | 0.7s | T3 | stomp | text | english.json#ability_bounce_pad_t3_desc +1 |
-| Holliday · Spirit Lasso |  | 2.25s | base | extended when using Bounce Pad | text | english.json#ability_gravity_lasso_desc +2 |
-| Infernus · Concussive Combustion |  | 1.25s | base | delayed explosion, cannot interrupt once cast | text | english.json#ability_fire_bomb_desc +1 |
-| Ivy · Stone Form |  | 0.75s | base | landing | text | english.json#citadel_ability_tengu_stone_form_desc +1 |
+| Holliday · Spirit Lasso |  | 2.25s | base | extended when using Bounce Pad | text | english.json#ability_gravity_lasso_desc +3 |
+| Infernus · Concussive Combustion |  | 1.25s | base | delayed explosion, cannot interrupt once cast | text | english.json#ability_fire_bomb_desc +2 |
+| Ivy · Stone Form |  | 0.75s | base | landing | text | english.json#citadel_ability_tengu_stone_form_desc +2 |
 | Knockdown (item) |  | 0.5s | base | after 2s, lasts longer on airborne targets | text | english.json#upgrade_target_stun_desc +1 |
 | Lash · Death Slam |  |  | base | latched in sight and range through channel | text | english.json#citadel_ability_lash_ultimate_desc |
 | Lash · Death Slam |  | 1.2s | T3 | landing radius | text | english.json#citadel_ability_lash_ultimate_t3_desc +1 |
 | Lightning Scroll (item) |  | 0.75s | base | 3s after ultimate damage, once per target per ultimate | text | english.json#upgrade_ultimate_burst_desc +2 |
 | Mirage · Djinn's Mark |  | 0.5s | T3 | maximum marks | text | english.json#mirage_sand_phantom_t3_desc +1 |
-| Mo & Krill · Combo |  | 2.4s | base | during channel | text | english.json#ability_ult_combo_desc +1 |
-| Paige · Rallying Charge |  | 1s | base |  | file | ability-cards.json#hero_bookworm.4.Info1 +1 |
-| Seven · Static Charge |  | 0.9s | base | within radius at detonation | text | english.json#citadel_ability_static_charge_desc +1 |
+| Mo & Krill · Combo |  | 2.4s | base | during channel | text | english.json#ability_ult_combo_desc +2 |
+| Paige · Rallying Charge |  | 1s | base |  | file | ability-cards.json#hero_bookworm.4.Info1 +2 |
+| Seven · Static Charge |  | 0.9s | base | within radius at detonation | text | english.json#citadel_ability_static_charge_desc +2 |
 | Solomon · Develop Queen |  | 1.25s | base | delayed squares | text | english.json#ability_chessmaster_queen_desc_active +1 |
 | The Doorman · Hotel Guest |  | 1.5s | T2 | failed checkout | text | english.json#ability_doorman_hotel_t2_desc +1 |
 | The Doorman · Luggage Cart |  | 1.25s | T3 | wall impact | text | english.json#ability_doorman_luggage_cart_t3_desc +1 |
-| Venator · Gutshot |  | 0.6s | base | enemy near wall | text | english.json#ability_priest_knockback_desc +1 |
-| Victor · Shocking Reanimation |  | 1.5s | base | nearby upon reanimation | text | english.json#ability_frank_revive_desc +1 |
-| Violet · Still Life |  | 0.9s | base | sketch completed | text | english.json#ability_artist_tether_desc +1 |
-| Viscous · Goo Ball |  | 0.5s | base | impact | text | english.json#viscous_goo_bowling_ball_desc +1 |
-| Wraith · Telekinesis |  |  | base | lifted | file | ability-data.json#citadel_ability_psychic_lift.LiftModifier |
+| Venator · Gutshot |  | 0.6s | base | enemy near wall | text | english.json#ability_priest_knockback_desc +2 |
+| Victor · Shocking Reanimation |  | 1.5s | base | nearby upon reanimation | text | english.json#ability_frank_revive_desc +2 |
+| Violet · Still Life |  | 0.9s | base | sketch completed | text | english.json#ability_artist_tether_desc +2 |
+| Viscous · Goo Ball |  | 0.5s | base | impact | text | english.json#viscous_goo_bowling_ball_desc +2 |
+| Wraith · Telekinesis |  | 1.25s | base | lifted | file | ability-data.json#citadel_ability_psychic_lift.LiftModifier +2 |
 
 Answered by:
 
@@ -640,7 +640,6 @@ Answered by:
 | role | how | answer | applies to (and detail) | src |
 |---|---|---|---|---|
 | blocker | by rule | all [debuff blocks](#general-rules) | covered sources |  |
-| reducer | by rule | all [debuff-duration reducers](#general-rules) | covered sources |  |
 
 ### Tether
 
@@ -650,7 +649,7 @@ Applied by (1, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Vindicta · Stake |  | 1.75s | base | movement limited to tether length | text | english.json#citadel_ability_hornet_chain_desc +1 |
+| Vindicta · Stake |  | 1.75s | base | movement limited to tether length | text | english.json#citadel_ability_hornet_chain_desc +2 |
 
 Answered by:
 
@@ -670,7 +669,7 @@ Applied by (2, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Apollo · Itani Lo Sahn |  | 1.8s | base | cannot act during slow motion | text | english.json#ability_fencer_ultimate_desc +2 |
-| Paradox · Kinetic Carbine |  | 0.4s | base | maximum on charged shot | text | english.json#citadel_ability_chrono_kinetic_carbine_desc +1 |
+| Paradox · Kinetic Carbine |  | 0.4s | base | maximum on charged shot | text | english.json#citadel_ability_chrono_kinetic_carbine_desc +2 |
 
 Answered by:
 
@@ -690,7 +689,7 @@ Applied by (1, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| The Doorman · Call Bell | 40% |  | base | explosion | text | english.json#ability_doorman_bomb_desc +1 |
+| The Doorman · Call Bell | 40% | 4s | base | explosion | text | english.json#ability_doorman_bomb_desc +3 |
 
 Answered by:
 
@@ -709,10 +708,10 @@ Applied by (4, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Drifter · Stalker's Mark | 2% current HP/s | 5s | base | first target | text | english.json#drifter_shadow_mark_desc +2 |
-| Shiv · Serrated Knives | 10 DPS | 5s | base | per stack, hits refresh | text | english.json#citadel_ability_shiv_dagger_desc +2 |
+| Drifter · Stalker's Mark | 2% current HP/s | 5s | base | first target | text | english.json#drifter_shadow_mark_desc +4 |
+| Shiv · Serrated Knives | 10 DPS | 5s | base | per stack, hits refresh | text | english.json#citadel_ability_shiv_dagger_desc +4 |
 | Toxic Bullets (item) | 1.9% max HP/s | 4s | base | bullet buildup | text | english.json#upgrade_toxic_bullets_desc +2 |
-| Vindicta · Crow Familiar | 2.2% current HP | 5s | base |  | text | english.json#citadel_ability_hornet_sting_desc +2 |
+| Vindicta · Crow Familiar | 2.2% current HP | 5s | base |  | text | english.json#citadel_ability_hornet_sting_desc +4 |
 
 Answered by:
 
@@ -736,24 +735,24 @@ Applied by (22, all on enemies):
 | Bullet Resist Shredder (item) | 10% | 8s | base | spirit damage | text | english.json#upgrade_bullet_resist_shredder_desc +2 |
 | Crippling Headshot (item) | 16% | 12s | base | headshot | text | english.json#upgrade_banshee_slugs_headshots_desc +2 |
 | Crushing Fists (item) | 5% | 8s | base | per melee stack up to 6, heavy melee applies two | text | english.json#upgrade_crushing_fists_desc +2 |
-| Deadman Danny · Jettison Fuel | 15% | 7s | base |  | text | english.json#ability_deadpack_flamethrower_desc +2 |
+| Deadman Danny · Jettison Fuel | 15% | 7s | base |  | text | english.json#ability_deadpack_flamethrower_desc +3 |
 | Disarming Hex (item) | 13% | 4.25s | base |  | text | english.json#upgrade_greater_withering_whip_desc +2 |
-| Drifter · Stalker's Mark | 8% | 5s | T1 |  | text | english.json#drifter_shadow_mark_t1_desc +2 |
+| Drifter · Stalker's Mark | 8% | 5s | T1 |  | text | english.json#drifter_shadow_mark_t1_desc +3 |
 | Dynamo · Kinetic Pulse | 15% | 4s | T2 | on hit | text | english.json#citadel_ability_stomp_t2_desc +2 |
 | Grey Talon · Spirit Snare | 15% | 10s | T2 |  | text | english.json#ability_immobilize_trap_t2_desc +2 |
 | Haze · Sleep Dagger | 10% | 6s | T1 | wake-up | text | english.json#ability_sleep_dagger_t1_desc +2 |
 | Holliday · Crackshot | 6% | 5s | T2 | headshot | text | english.json#ability_crackshot_t2_desc +2 |
 | Hollow Point (item) | 10% | 8s | base | bullet hit while above 65% HP | text | english.json#upgrade_hollow_point_rounds_desc +2 |
 | Hunter's Aura (item) | 10% |  | base | within 15m, doubled vs a lone hero | text | english.json#upgrade_bullet_armor_reduction_aura_desc +1 |
-| Rat King · Rat Swarm | 1% | 4s | base | per bite | text | english.json#ability_ratking_ratnibble_desc +2 |
+| Rat King · Rat Swarm | 1% | 4s | base | per bite | text | english.json#ability_ratking_ratnibble_desc +4 |
 | Rusted Barrel (item) | 8% | 5s | base |  | text | english.json#upgrade_withering_whip_desc +2 |
-| Silver (Transformed) · Mauling Leap | 8% | 6s | base |  | text | english.json#ability_werewolf_maulingleap_desc +2 |
+| Silver (Transformed) · Mauling Leap | 8% | 6s | base |  | text | english.json#ability_werewolf_maulingleap_desc +3 |
 | Stalker (item) | 6% | 5s | base | weapon damage within 8m | text | english.json#upgrade_weapon_backstabber_desc +2 |
-| Vindicta · Crow Familiar | 6% | 5s | base |  | text | english.json#citadel_ability_hornet_sting_desc +2 |
+| Vindicta · Crow Familiar | 6% | 5s | base |  | text | english.json#citadel_ability_hornet_sting_desc +3 |
 | Vyper · Screwjab Dagger | 8% | 10s | T2 | initial hit | text | english.json#ability_viper_debuffdagger_t2_desc +2 |
 | Vyper · Screwjab Dagger | 6% | 10s | T2 | per stack | text | english.json#ability_viper_debuffdagger_t2_desc +2 |
 | Weakening Headshot (item) | 12% | 12s | base | headshot | text | english.json#upgrade_headshot_booster2_desc +2 |
-| Wraith · Card Trick | 7% | 5s | base | diamond or joker | file | ability-cards.json#hero_wraith.1.Info2 +3 |
+| Wraith · Card Trick | 7% | 5s | base | diamond or joker | file | ability-cards.json#hero_wraith.1.Info2 +4 |
 
 Answered by:
 
@@ -773,14 +772,14 @@ Applied by (10, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Billy · Blasted | 10% | 7s | base | Wrecked on melee hit, bullets only | text | english.json#ability_punkgoat_blasted_desc +2 |
+| Billy · Blasted | 10% | 7s | base | Wrecked on melee hit, bullets only | text | english.json#ability_punkgoat_blasted_desc +3 |
 | Escalating Exposure (item) | 4.5% | 12s | base | only your spirit damage, per spirit hit stack up to 12 | text | english.json#upgrade_escalating_exposure_desc +2 |
-| Infernus · Napalm | 16% | 8s | base | from Infernus only | file | ability-data.json#ability_incendiary_projectile.IncomingDamagePercentFromCaster +1 |
-| Lady Geist · Malice | 7% | 9s | base | per stack, from Lady Geist only | text | english.json#ability_blood_shards_desc +2 |
+| Infernus · Napalm | 16% | 8s | base | from Infernus only | file | ability-data.json#ability_incendiary_projectile.IncomingDamagePercentFromCaster +2 |
+| Lady Geist · Malice | 7% | 9s | base | per stack, from Lady Geist only | text | english.json#ability_blood_shards_desc +3 |
 | McGinnis · Spectral Wall | 20% | 7s | T1 | from McGinnis only | text | english.json#citadel_ability_fissure_wall_t1_desc +2 |
 | Mo & Krill · Scorn | 15% | 16s | T3 | stacking, Mo & Krill only | text | english.json#ability_intimidate_t3_desc +2 |
-| Paradox · Pulse Grenade | 4% | 8s | base | per pulse, Paradox only | text | english.json#citadel_ability_chrono_pulse_grenade_desc +2 |
-| Sinclair · Rabbit Hex | 15% | 2s | base | transformed targets | text | english.json#ability_magician_animalhexarea_desc +2 |
+| Paradox · Pulse Grenade | 4% | 8s | base | per pulse, Paradox only | text | english.json#citadel_ability_chrono_pulse_grenade_desc +3 |
+| Sinclair · Rabbit Hex | 15% | 2s | base | transformed targets | text | english.json#ability_magician_animalhexarea_desc +4 |
 | Venator · Hex-Lined Snap Trap | 30% |  | T3 | revealed target, Venator only | text | english.json#ability_priest_beartrap_t3_desc +1 |
 | Victor · Aura of Suffering | 16% |  | T3 | in aura | text | english.json#ability_frank_painaura_t3_desc +1 |
 
@@ -802,15 +801,15 @@ Applied by (11, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Baba · Baba's Brew | 12 spirit DPS | 8s | base | burn brew | text | english.json#ability_baba_hexing_brew_desc +2 |
+| Baba · Baba's Brew | 12 spirit DPS | 8s | base | burn brew | text | english.json#ability_baba_hexing_brew_desc +3 |
 | Decay (item) | 1.95% current HP/s | 12s | base | nonlethal, does not proc items | text | english.json#upgrade_rupture_desc +2 |
-| Holliday · Powder Keg | 13.3333 DPS | 3s | base | burn stacks across barrels | text | english.json#ability_explosive_barrel_desc +2 |
-| Infernus · Afterburn | 14 spirit DPS | 3s | base | weapon buildup, abilities refresh and weapon hits extend | text | english.json#ability_afterburn_desc +2 |
-| Mirage · Fire Scarabs | 8 DPS | 5s | base |  | file | ability-data.json#mirage_fire_beetles.DPS +1 |
-| Nurse Harrow · Leech Therapy | 23 spirit DPS | 5s | base | leeches attached | text | english.json#ability_nurse_leech_therapy_desc +2 |
-| Pocket · Affliction | 32 spirit DPS | 10s | base | non-lethal, no item procs | text | english.json#synth_affliction_desc +2 |
-| Rat King · Rat Swarm | 8 spirit damage per bite | 4s | base | per bite of each attached rat, dash shakes one off | text | english.json#ability_ratking_ratnibble_desc +2 |
-| Silver (Transformed) · Mauling Leap | 15 spirit DPS | 6s | base |  | text | english.json#ability_werewolf_maulingleap_desc +2 |
+| Holliday · Powder Keg | 13.3333 DPS | 3s | base | burn stacks across barrels | text | english.json#ability_explosive_barrel_desc +3 |
+| Infernus · Afterburn | 14 spirit DPS | 3s | base | weapon buildup, abilities refresh and weapon hits extend | text | english.json#ability_afterburn_desc +3 |
+| Mirage · Fire Scarabs | 8 DPS | 5s | base |  | file | ability-data.json#mirage_fire_beetles.DPS +4 |
+| Nurse Harrow · Leech Therapy | 23 spirit DPS | 5s | base | leeches attached | text | english.json#ability_nurse_leech_therapy_desc +3 |
+| Pocket · Affliction | 32 spirit DPS | 10s | base | non-lethal, no item procs | text | english.json#synth_affliction_desc +4 |
+| Rat King · Rat Swarm | 8 spirit damage per bite | 4s | base | per bite of each attached rat, dash shakes one off | text | english.json#ability_ratking_ratnibble_desc +4 |
+| Silver (Transformed) · Mauling Leap | 15 spirit DPS | 6s | base |  | text | english.json#ability_werewolf_maulingleap_desc +3 |
 | Spirit Burn (item) | 24 damage/s | 7s | base | 500 spirit damage in 5s, per enemy | text | english.json#upgrade_spirit_burn_desc +2 |
 | Stalker (item) | 17 spirit damage/s | 5s | base | weapon damage within 8m | text | english.json#upgrade_weapon_backstabber_desc +2 |
 
@@ -834,7 +833,7 @@ Applied by (5, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Inhibitor (item) | 30% | 5s | base | bullet buildup | text | english.json#upgrade_inhibitor_desc +2 |
-| Mirage · Fire Scarabs | 20% | 5s | base |  | text | english.json#mirage_fire_beetles_desc +2 |
+| Mirage · Fire Scarabs | 20% | 5s | base |  | text | english.json#mirage_fire_beetles_desc +4 |
 | Silencer (item) | 25% | 6s | base | bullets, outgoing spirit only | text | english.json#upgrade_proc_silence_debuff_desc +2 |
 | Silver · Boot Kick | 35% | 5s | T3 | on kick | text | english.json#ability_werewolf_kickflip_t3_desc +2 |
 | Violet · Still Life | 35% |  | T2 | subject while drawing | text | english.json#ability_artist_tether_t2_desc +1 |
@@ -858,12 +857,12 @@ Applied by (13, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Celeste · Shining Wonder | 22% | 1.5s | base | orb impact | text | english.json#ability_unicorn_dazzlingorb_desc +2 |
+| Celeste · Shining Wonder | 22% | 1.5s | base | orb impact | text | english.json#ability_unicorn_dazzlingorb_desc +3 |
 | Colossus (item) | 22% | 7s | base | within 14m of caster | file | item-data.json#upgrade_colossus.GroundDashReductionPercent +3 |
 | Haze · Sleep Dagger |  | 3s | T3 | wake-up, text and field differ on magnitude | text | english.json#ability_sleep_dagger_t3_desc +1 |
 | Kelvin · Arctic Beam | 18% | 0.6s | base | maximum after sustained beam | file | ability-cards.json#hero_kelvin.3.Info1 +2 |
 | McGinnis · Heavy Barrage | 16% | 1s | T1 |  | text | english.json#citadel_ability_rocket_barrage_t1_desc +2 |
-| Mo & Krill · Sand Blast | 28% | 2.5s | T2 |  | text | english.json#ability_throw_sand_t2_desc +2 |
+| Mo & Krill · Sand Blast | 28% | 2.5s | T2 |  | text | english.json#ability_throw_sand_t2_desc +3 |
 | Mystic Slow (item) | 12% | 2s | base | spirit damage | file | item-data.json#upgrade_magic_slow.GroundDashReductionPercent +3 |
 | Rem · Naptime | 20% |  | base | in gaze | text | english.json#ability_familiar_ability01_desc +1 |
 | Slowing Bullets (item) | 20% | 3.5s | base | bullet buildup | file | item-data.json#upgrade_slowing_bullets.GroundDashReductionPercent +3 |
@@ -894,10 +893,10 @@ Applied by (15, all on enemies):
 | Bebop · Exploding Uppercut | 14% | 5s | base | other enemies near landing | text | english.json#citadel_ability_uppercut_desc +2 |
 | Hunter's Aura (item) | 15% |  | base | within 15m, doubled vs a lone hero | text | english.json#upgrade_bullet_armor_reduction_aura_desc +1 |
 | Juggernaut (item) | 40% | 4s | base | enemies shooting you | text | english.json#upgrade_juggernaut_slow_desc +2 |
-| Kelvin · Arctic Beam | 20% | 0.6s | base | maximum after sustained beam | text | english.json#ability_icebeam_desc +2 |
+| Kelvin · Arctic Beam | 20% | 0.6s | base | maximum after sustained beam | text | english.json#ability_icebeam_desc +3 |
 | Kelvin · Frozen Shelter | 20% |  | T2 | inside dome | text | english.json#ability_ice_dome_t2_desc +1 |
-| Lash · Flog | 30% |  | T2 |  | text | english.json#ability_lash_flog_t2_desc +1 |
-| Nurse Harrow · Lurking Terrors | 30% |  | base |  | file | ability-cards.json#hero_nurse.4.Info1 +1 |
+| Lash · Flog | 30% | 3s | T2 |  | text | english.json#ability_lash_flog_t2_desc +2 |
+| Nurse Harrow · Lurking Terrors | 30% |  | base |  | file | ability-cards.json#hero_nurse.4.Info1 +2 |
 | Pocket · Enchanter's Satchel | 40% | 4s | T3 |  | text | english.json#synth_pulse_t3_desc +2 |
 | Rem · Pillow Toss | 35% | 3s | T2 |  | text | english.json#ability_familiar_ability02_t2_desc +2 |
 | Rusted Barrel (item) | 32% | 5s | base |  | text | english.json#upgrade_withering_whip_desc +2 |
@@ -946,14 +945,14 @@ Applied by (11, all on enemies):
 |---|---|---|---|---|---|---|
 | Crippling Headshot (item) | 40% | 12s | base | headshot | text | english.json#upgrade_banshee_slugs_headshots_desc +2 |
 | Decay (item) | 55% | 12s | base | on target | file | item-data.json#upgrade_rupture.HealAmpReceivePenaltyPercent +2 |
-| Drifter · Stalker's Mark | 40% | 5s | T3 |  | text | english.json#drifter_shadow_mark_t3_desc +2 |
+| Drifter · Stalker's Mark | 40% | 8s | T3 |  | text | english.json#drifter_shadow_mark_t3_desc +3 |
 | Healbane (item) | 35% | 8s | base | spirit damage | text | english.json#upgrade_healbane_desc +2 |
 | Infernus · Napalm | 33% | 8s | T3 | coated targets | text | english.json#ability_incendiary_projectile_t3_desc +2 |
 | Inhibitor (item) | 40% | 5s | base | bullet buildup | text | english.json#upgrade_inhibitor_desc +2 |
 | Spirit Burn (item) | 70% | 7s | base | 500 spirit damage in 5s, per enemy | text | english.json#upgrade_spirit_burn_desc +2 |
 | Toxic Bullets (item) | 40% | 4s | base | bullet buildup, while bleeding | text | english.json#upgrade_toxic_bullets_desc +2 |
-| Venator · Consecrating Grenade | 30% | 3.5s | base | burning target | text | english.json#ability_priest_flashbang_desc +2 |
-| Vindicta · Crow Familiar | 35% | 5s | T1 |  | text | english.json#citadel_ability_hornet_sting_t1_desc +2 |
+| Venator · Consecrating Grenade | 30% | 3.5s | base | burning target | text | english.json#ability_priest_flashbang_desc +4 |
+| Vindicta · Crow Familiar | 35% | 5s | T1 |  | text | english.json#citadel_ability_hornet_sting_t1_desc +3 |
 | Vyper · Lethal Venom | 40% |  | T2 |  | text | english.json#ability_viper_venom_t2_desc +1 |
 
 Answered by:
@@ -1040,15 +1039,15 @@ Applied by (82, all on enemies):
 |---|---|---|---|---|---|---|
 | Abrams · Shoulder Charge | 32% | 3s | T1 |  | text | english.json#citadel_ability_bull_charge_t1_desc +2 |
 | Apollo · Disengaging Sigil | 24% | 4s | base |  | text | english.json#ability_fencer_throwblade_desc +2 |
-| Apollo · Riposte | 50% | 2s | base | counterattack hits | text | english.json#ability_fencer_riposte_desc +2 |
+| Apollo · Riposte | 50% | 2s | base | counterattack hits | text | english.json#ability_fencer_riposte_desc +3 |
 | Arctic Blast (item) | 48% | 4s | base | after freeze | text | english.json#upgrade_arctic_blast_desc +2 |
-| Baba · Feed The Birds | 32% |  | base | maximum while stacking bread | text | english.json#ability_baba_ultimate_2_desc +1 |
+| Baba · Feed The Birds | 32% |  | base | maximum while stacking bread | text | english.json#ability_baba_ultimate_2_desc +2 |
 | Baba · Granny Long Legs | 50% | 2s | base | heavy melee | text | english.json#ability_baba_bench_run_desc +2 |
 | Bebop · Grapple Arm | 72% | 0.5s | base |  | file | ability-data.json#citadel_ability_hook.TargetModifier.RestrictionModifier +2 |
 | Bebop · Hyper Beam | 20% | 0.5s | base | beam contact | text | english.json#citadel_ability_bebop_laser_beam_desc +2 |
 | Billy · Chain Gang | 35% |  | base | maximum when straining chain | text | english.json#ability_punkgoat_tether_desc +1 |
 | Capacitor (item) | 60% | 3s | base | decays from maximum | text | english.json#upgrade_capacitor_desc +2 |
-| Celeste · Shining Wonder | 28% | 1.5s | base | orb impact | text | english.json#ability_unicorn_dazzlingorb_desc +2 |
+| Celeste · Shining Wonder | 28% | 1.5s | base | orb impact | text | english.json#ability_unicorn_dazzlingorb_desc +3 |
 | Cold Front (item) | 48% | 4s | base |  | text | english.json#upgrade_cold_front_desc +2 |
 | Colossus (item) | 24% | 7s | base | within 14m of caster | text | english.json#upgrade_colossus_desc +2 |
 | Deadman Danny · Strix Salvo | 40% | 1.5s | base | fades after charged shot consumes mark | text | english.json#ability_deadpack_chargeblast_desc +2 |
@@ -1059,11 +1058,11 @@ Applied by (82, all on enemies):
 | Grey Talon · Spirit Snare | 24% |  | base | trap triggers | text | english.json#ability_immobilize_trap_desc +1 |
 | Haze · Fixation | 12% | 2s | T1 | every 20 stacks | text | english.json#ability_stacking_damage_t1_desc +2 |
 | Haze · Sleep Dagger | 40% | 3s | T3 | wake-up | text | english.json#ability_sleep_dagger_t3_desc +2 |
-| Holliday · Crackshot | 40% | 2s | base | fading penalty on headshot off cooldown | text | english.json#ability_crackshot_desc +2 |
+| Holliday · Crackshot | 40% | 2s | base | fading penalty on headshot off cooldown | text | english.json#ability_crackshot_desc +3 |
 | Infernus · Napalm | 28% | 4s | base |  | text | english.json#ability_incendiary_projectile_desc +2 |
 | Ivy · Air Drop | 32% | 3s | T1 | on hit | text | english.json#citadel_ability_tengu_airlift_t1_desc +2 |
 | Ivy · Entangling Thorns | 28% |  | base | inside thorns | text | english.json#citadel_ability_tengu_urn_desc +1 |
-| Kelvin · Arctic Beam | 16% | 0.6s | base | maximum after sustained beam | text | english.json#ability_icebeam_desc +2 |
+| Kelvin · Arctic Beam | 16% | 0.6s | base | maximum after sustained beam | text | english.json#ability_icebeam_desc +3 |
 | Kelvin · Frost Grenade | 32% | 4s | base |  | text | english.json#ability_ice_grenade_desc +2 |
 | Kelvin · Frozen Shelter | 28% |  | base | inside dome | text | english.json#ability_ice_dome_desc +1 |
 | Lady Geist · Malice | 12% | 4s | base | fading per stack | text | english.json#ability_blood_shards_desc +2 |
@@ -1073,15 +1072,15 @@ Applied by (82, all on enemies):
 | Lifestrike (item) | 48% | 2.5s | base | melee hit | text | english.json#upgrade_boxing_glove_desc +2 |
 | Lightning Scroll (item) | 24% |  | base | spirit damage | file | item-data.json#upgrade_ultimate_burst.MovementSpeedSlow +2 |
 | McGinnis · Heavy Barrage | 24% | 1s | T1 |  | text | english.json#citadel_ability_rocket_barrage_t1_desc +2 |
-| McGinnis · Spectral Wall | 16% | 2.5s | base | wall passes through | text | english.json#citadel_ability_fissure_wall_desc +2 |
+| McGinnis · Spectral Wall | 16% | 2.5s | base | wall passes through | text | english.json#citadel_ability_fissure_wall_desc +3 |
 | Mina · Love Bites | 24% | 3s | T1 | bite procs | text | english.json#ability_vampirebat_lovebites_t1_desc +2 |
 | Mirage · Djinn's Mark | 48% | 0.8s | T1 | fading on proc | text | english.json#mirage_sand_phantom_t1_desc +2 |
 | Mirage · Dust Devil | 24% | 3s | base |  | text | english.json#mirage_tornado_desc +2 |
 | Mo & Krill · Burrow | 8% | 0.3s | base | emerging | text | english.json#ability_burrow_desc +2 |
-| Mo & Krill · Sand Blast | 28% | 2.5s | T2 |  | text | english.json#ability_throw_sand_t2_desc +2 |
+| Mo & Krill · Sand Blast | 28% | 2.5s | T2 |  | text | english.json#ability_throw_sand_t2_desc +3 |
 | Mystic Reverb (item) | 32% |  | base | imbued ability hit | text | english.json#upgrade_tech_bleed_desc +1 |
 | Mystic Slow (item) | 24% | 2s | base | spirit damage | text | english.json#upgrade_magic_slow_desc +2 |
-| Nurse Harrow · Lurking Terrors | 30% |  | base |  | file | ability-cards.json#hero_nurse.4.Info1 +1 |
+| Nurse Harrow · Lurking Terrors | 30% |  | base |  | file | ability-cards.json#hero_nurse.4.Info1 +2 |
 | Paige · Captivating Read | 36% | 0.5s | base |  | text | english.json#ability_bookworm_aoemagic_desc +2 |
 | Paradox · Pulse Grenade | 20% | 0.2s | base | time slow per pulse | text | english.json#citadel_ability_chrono_pulse_grenade_desc +2 |
 | Paradox · Time Wall | 64% |  | base | touch wall | text | english.json#citadel_ability_chrono_time_wall_desc +1 |
@@ -1090,34 +1089,34 @@ Applied by (82, all on enemies):
 | Pocket · Enchanter's Satchel | 32% | 4s | T3 |  | text | english.json#synth_pulse_t3_desc +2 |
 | Point Blank (item) | 20% | 2.5s | base | bullet hits within 15m | text | english.json#upgrade_close_quarter_combat_desc +2 |
 | Rat King · Rule, Ratannia! | 40% |  | base | banner slam | text | english.json#ability_ratking_standard_bearer_slam_desc +1 |
-| Rat King · Scrap Grenade | 40% | 4s | base | final detonation | text | english.json#ability_ratking_scrap_grenade_big_explosion_desc +2 |
+| Rat King · Scrap Grenade | 40% | 4s | base | final detonation | text | english.json#ability_ratking_scrap_grenade_big_explosion_desc +3 |
 | Rat King · Scrap Grenade | 20% | 4s | base | regular detonation | text | english.json#ability_ratking_scrap_grenade_desc +2 |
 | Rem · Naptime | 20% |  | base | in gaze | text | english.json#ability_familiar_ability01_desc +1 |
 | Rem · Pillow Toss | 36% | 3s | base | fading | file | ability-cards.json#hero_familiar.1.Info1 +2 |
 | Seven · Lightning Ball | 28% |  | T2 | on hit | text | english.json#citadel_ability_lightning_ball_t2_desc +1 |
 | Shiv · Serrated Knives | 28% |  | base | ultimate unlocked, full rage, bleeding target | text | english.json#citadel_ability_shiv_dagger_max_rage_desc +1 |
-| Silver · Entangling Bola | 16% | 1.5s | base |  | text | english.json#ability_werewolf_netshot_desc +2 |
-| Silver (Transformed) · Tail Whack | 24% | 2s | base |  | text | english.json#ability_werewolf_cripplingslash_desc +2 |
+| Silver · Entangling Bola | 16% | 1.5s | base |  | text | english.json#ability_werewolf_netshot_desc +4 |
+| Silver (Transformed) · Tail Whack | 24% | 2s | base |  | text | english.json#ability_werewolf_cripplingslash_desc +4 |
 | Slowing Bullets (item) | 24% | 3.5s | base | bullet buildup | text | english.json#upgrade_slowing_bullets_desc +2 |
 | Slowing Hex (item) | 16% | 3.5s | base | also increases gravity | text | english.json#upgrade_containment_desc +2 |
-| Solomon · Develop Queen | 15% | 1.5s | base |  | file | ability-data.json#ability_chessmaster_queen.SlowPercent +1 |
-| Solomon · Setup Bishop | 30% | 3s | base | fading on move through enemy | text | english.json#ability_chessmaster_throwbishop_desc +2 |
-| The Doorman · Call Bell | 28% |  | base | explosion | text | english.json#ability_doorman_bomb_desc +1 |
+| Solomon · Develop Queen | 15% | 1.5s | base |  | file | ability-data.json#ability_chessmaster_queen.SlowPercent +2 |
+| Solomon · Setup Bishop | 30% | 3s | base | fading on move through enemy | text | english.json#ability_chessmaster_throwbishop_desc +3 |
+| The Doorman · Call Bell | 28% | 4s | base | explosion | text | english.json#ability_doorman_bomb_desc +3 |
 | Victor · Aura of Suffering | 20% |  | T1 | in aura | text | english.json#ability_frank_painaura_t1_desc +1 |
 | Victor · Pain Battery | 32% | 2s | T1 | on hit | text | english.json#ability_frank_shocktarget2_t1_desc +2 |
 | Victor · Shocking Reanimation | 120% | 3s | base | diminishing, after lethal damage | text | english.json#ability_frank_revive_desc +2 |
 | Vindicta · Stake | 40% |  | base |  | file | ability-cards.json#hero_hornet.1.Info1 +1 |
 | Violet · Abstract Landscape | 30% |  | base | leaving | text | english.json#ability_artist_bamboogrove_desc +1 |
 | Violet · Flow State | 60% | 2s | base | fading on brush contact | text | english.json#ability_artist_rollingprojectile_desc +2 |
-| Viscous · Puddle Punch | 24% |  | base | can be parried | text | english.json#viscous_telepunch_desc +1 |
+| Viscous · Puddle Punch | 24% | 3s | base | can be parried | text | english.json#viscous_telepunch_desc +3 |
 | Viscous · Splatter | 28% |  | base | in goo puddle | text | english.json#viscous_goo_grenade_desc +1 |
 | Vortex Web (item) | 28% | 4s | base | Slowing Hex in capture area | text | english.json#upgrade_aoe_root_active +2 |
 | Vyper · Petrifying Bola | 40% | 1.5s | base | explosion without direct hit, before T3 | text | english.json#ability_viper_petrifybola_desc +2 |
 | Vyper · Screwjab Dagger | 28% | 2s | base | increases on repeated hits | text | english.json#ability_viper_debuffdagger_desc +2 |
 | Warden · Alchemical Flask | 16% | 3s | base |  | text | english.json#ability_warden_crowd_control_desc +2 |
 | Weighted Shots (item) | 24% | 3.5s | base | bullet buildup | text | english.json#upgrade_weighted_shots_desc +2 |
-| Wraith · Card Trick | 24% | 3s | base | club or joker | file | ability-cards.json#hero_wraith.1.Info3 +3 |
-| Wraith · Telekinesis | 32% |  | base | on slam | text | english.json#citadel_ability_psychic_lift_slam_desc +1 |
+| Wraith · Card Trick | 24% | 3s | base | club or joker | file | ability-cards.json#hero_wraith.1.Info3 +4 |
+| Wraith · Telekinesis | 32% | 2.25s | base | on slam | text | english.json#citadel_ability_psychic_lift_slam_desc +4 |
 | Yamato · Flying Slash | 40% | 2.5s | base | on arrival | text | english.json#citadel_ability_flying_strike_desc +2 |
 | Yamato · Power Slash | 32% | 3s | T1 |  | text | english.json#citadel_ability_power_slash_t1_desc +2 |
 
@@ -1168,7 +1167,7 @@ Applied by (4, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Baba · Threadsap | 10 Spirit | 10s | base | steal Spirit | text | english.json#ability_baba_bubbling_brew_desc +2 |
+| Baba · Threadsap | 10 Spirit | 10s | base | steal Spirit | text | english.json#ability_baba_bubbling_brew_desc +3 |
 | Focus Lens (item) | 30 power |  | base |  | file | item-data.json#upgrade_focus_lens.TechPowerReduction +1 |
 | Spirit Sap (item) | 30 power | 12s | base |  | text | english.json#upgrade_spirit_sap_desc +2 |
 | Spirit Snatch (item) | 25 power | 10s | base | melee hero hit, 30% less on light hits | text | english.json#upgrade_spirit_snatch_desc +2 |
@@ -1191,24 +1190,24 @@ Applied by (18, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Baba · Baba's Brew | 15% | 8s | base | burn brew | text | english.json#ability_baba_hexing_brew_desc +2 |
+| Baba · Baba's Brew | 15% | 8s | base | burn brew | text | english.json#ability_baba_hexing_brew_desc +3 |
 | Crippling Headshot (item) | 16% | 12s | base | headshot | text | english.json#upgrade_banshee_slugs_headshots_desc +2 |
 | Escalating Exposure (item) | 8% |  | base | spirit damage | file | item-data.json#upgrade_escalating_exposure.TechArmorDamageReduction +2 |
 | Focus Lens (item) | 9% | 12s | base |  | file | item-data.json#upgrade_focus_lens.MagicResistReduction +2 |
-| Graves · Essence Theft | 10% |  | base | maximum stolen per target | text | english.json#ability_necro_fear_desc +1 |
+| Graves · Essence Theft | 10% |  | base | maximum stolen per target | text | english.json#ability_necro_fear_desc +2 |
 | Mystic Vulnerability (item) | 8% | 7s | base | spirit damage | text | english.json#upgrade_magic_vulnerability_desc +2 |
 | Paige · Captivating Read | 18% | 6s | T3 | on hit | text | english.json#ability_bookworm_aoemagic_t3_desc +2 |
 | Seven · Power Surge | 15% |  | T3 |  | text | english.json#ability_power_surge_t3_desc +1 |
-| Shiv · Slice and Dice | 6% | 14s | base | stacking on hit | text | english.json#citadel_ability_shiv_dash_desc +2 |
-| Solomon · Setup Bishop | 5% | 10s | T3 | per impact, stacks five times | text | english.json#ability_chessmaster_throwbishop_t3_desc +2 |
+| Shiv · Slice and Dice | 6% | 14s | base | stacking on hit | text | english.json#citadel_ability_shiv_dash_desc +3 |
+| Solomon · Setup Bishop | 5% | 10s | T3 | per impact, stacks five times | text | english.json#ability_chessmaster_throwbishop_t3_desc +3 |
 | Spirit Rend (item) | 8% | 8s | base | bullet hit | text | english.json#upgrade_spellslinger_headshots_part1_desc +2 |
 | Spirit Rend (item) | 7% | 8s | base | per additional headshot stack, up to 4 | text | english.json#upgrade_spellslinger_headshots_part2_desc +2 |
 | Spirit Sap (item) | 9% | 12s | base |  | text | english.json#upgrade_spirit_sap_desc +2 |
 | Spirit Shredder (item) | 8% | 8s | base | bullet hit | text | english.json#upgrade_tech_defense_shredders_desc +2 |
 | Spirit Snatch (item) | 12% | 10s | base | melee hero hit, 30% less on light hits | text | english.json#upgrade_spirit_snatch_desc +2 |
 | Spirit Strike (item) | 6% | 6s | base | melee hero hit, light melee doubles cooldown | text | english.json#upgrade_acolytes_glove_desc +2 |
-| Vindicta · Crow Familiar | 6% | 5s | base |  | file | ability-cards.json#hero_hornet.3.Info1 +2 |
-| Wraith · Card Trick | 7% | 5s | base | diamond or joker | file | ability-cards.json#hero_wraith.1.Info2 +3 |
+| Vindicta · Crow Familiar | 6% | 5s | base |  | file | ability-cards.json#hero_hornet.3.Info1 +3 |
+| Wraith · Card Trick | 7% | 5s | base | diamond or joker | file | ability-cards.json#hero_wraith.1.Info2 +4 |
 
 Answered by:
 
@@ -1247,7 +1246,7 @@ Applied by (1, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Drifter · Eternal Night | 15 m | 6.5s | base | nearby enemy heroes; vision limited to this distance | text | english.json#drifter_darkness_desc +2 |
+| Drifter · Eternal Night | 15 m | 6.5s | base | nearby enemy heroes; vision limited to this distance | text | english.json#drifter_darkness_desc +3 |
 
 Answered by:
 
@@ -1265,8 +1264,8 @@ Applied by (2, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Graves · Essence Theft | 25 weapon damage |  | base | maximum weapon damage stolen per target, over time | text | english.json#ability_necro_fear_desc +1 |
-| Warden · Alchemical Flask | 30% | 7s | base |  | text | english.json#ability_warden_crowd_control_desc +2 |
+| Graves · Essence Theft | 25 weapon damage |  | base | maximum weapon damage stolen per target, over time | text | english.json#ability_necro_fear_desc +2 |
+| Warden · Alchemical Flask | 30% | 7s | base |  | text | english.json#ability_warden_crowd_control_desc +3 |
 
 Answered by:
 
@@ -1300,7 +1299,7 @@ Applied by (3, all on enemies):
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
 | Armor Piercer (item) |  |  | base | 60% chance for a bullet to be unavoidable, pierce and ignore bullet resistance | text | english.json#upgrade_aprounds_desc +1 |
-| Haze · Bullet Dance | 7 bonus damage | 3.5s | base | added to weapon fire against nearby enemies | text | english.json#ability_bullet_flurry_desc +2 |
+| Haze · Bullet Dance | 7 bonus damage | 3.5s | base | added to weapon fire against nearby enemies | text | english.json#ability_bullet_flurry_desc +3 |
 | Ricochet (item) | 65% original damage |  | base | up to 2 nearby targets within 13m, applies bullet procs | text | english.json#upgrade_ricochet_desc +1 |
 
 Answered by:
@@ -1382,22 +1381,22 @@ Applied by (17, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Abrams · Siphon Life | 22 spirit DPS | 4s | base | nearby enemies | text | english.json#citadel_ability_bull_heal_desc +2 |
+| Abrams · Siphon Life | 22 spirit DPS | 4s | base | nearby enemies | text | english.json#citadel_ability_bull_heal_desc +4 |
 | Alchemical Fire (item) | 45 spirit damage/s | 5s | base | increases while in the area | text | english.json#upgrade_thermal_detonator_desc +2 |
-| Deadman Danny · Close The Deal |  |  | base | both heroes take Spirit damage while falling | text | english.json#ability_deadpack_ultimate_desc |
+| Deadman Danny · Close The Deal | 3 damage per m fallen |  | base | both heroes take Spirit damage while falling | text | english.json#ability_deadpack_ultimate_desc +2 |
 | Deadman Danny · Jettison Fuel | 30 weapon DPS |  | base | in fuel spray | text | english.json#ability_deadpack_flamethrower_desc +1 |
-| Dynamo · Singularity | 75 spirit DPS | 2.75s | base | within channel radius | text | english.json#citadel_ability_self_vacuum_desc +2 |
-| Infernus · Flame Dash | 30 spirit DPS |  | base | in flame trail | text | english.json#ability_flame_dash_desc +1 |
-| Ivy · Entangling Thorns | 40 DPS |  | base | inside thorns | text | english.json#citadel_ability_tengu_urn_desc +1 |
+| Dynamo · Singularity | 75 spirit DPS | 2.75s | base | within channel radius | text | english.json#citadel_ability_self_vacuum_desc +3 |
+| Infernus · Flame Dash | 30 spirit DPS |  | base | in flame trail | text | english.json#ability_flame_dash_desc +2 |
+| Ivy · Entangling Thorns | 40 DPS |  | base | inside thorns | text | english.json#citadel_ability_tengu_urn_desc +2 |
 | Lady Geist · Essence Bomb | 30% original damage/s | 6s | T3 | in spill | text | english.json#ability_blood_bomb_t3_desc +2 |
-| Lady Geist · Life Drain | 24 HP/s | 2.5s | base | in range with line of sight | text | english.json#ability_life_drain_desc +2 |
-| Mo & Krill · Combo | 35 DPS | 2.4s | base | during channel | text | english.json#ability_ult_combo_desc +2 |
-| Nurse Harrow · Lurking Terrors | 60 spirit DPS |  | base | in front, half damage facing away unless feared | text | english.json#ability_nurse_fear_desc +1 |
-| Paige · Bookwyrm | 30 DPS |  | base | in burning trail | text | english.json#ability_bookworm_dragonfire_desc +1 |
+| Lady Geist · Life Drain | 24 HP/s | 2.5s | base | in range with line of sight | text | english.json#ability_life_drain_desc +5 |
+| Mo & Krill · Combo | 35 DPS | 2.4s | base | during channel | text | english.json#ability_ult_combo_desc +3 |
+| Nurse Harrow · Lurking Terrors | 60 spirit DPS |  | base | in front, half damage facing away unless feared | text | english.json#ability_nurse_fear_desc +3 |
+| Paige · Bookwyrm | 30 DPS |  | base | in burning trail | text | english.json#ability_bookworm_dragonfire_desc +2 |
 | Scourge (item) | 2.3% max HP/s | 10s | base | while in the friendly target's 10m aura | text | english.json#upgrade_discord_desc +2 |
-| Seven · Storm Cloud | 95 DPS | 7s | base | in radius and line of sight | text | english.json#citadel_ability_storm_cloud_desc +2 |
+| Seven · Storm Cloud | 95 DPS | 7s | base | in radius and line of sight | text | english.json#citadel_ability_storm_cloud_desc +4 |
 | Venator · Consecrating Grenade | 10 pure DPS |  | base | enemies near burning target | text | english.json#ability_priest_flashbang_desc +1 |
-| Victor · Aura of Suffering | 58 spirit DPS |  | base | maximum while channeling | text | english.json#ability_frank_painaura_desc +1 |
+| Victor · Aura of Suffering | 58 spirit DPS |  | base | maximum while channeling | text | english.json#ability_frank_painaura_desc +2 |
 | Violet · Still Life | 30 spirit DPS |  | base | looking at subject | text | english.json#ability_artist_tether_desc +1 |
 
 Answered by:
@@ -1412,11 +1411,11 @@ Applied by (12, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Celeste · Light Eater | 15 damage | 8s | base | each Celeste attack on a blasted enemy | text | english.json#ability_unicorn_radiantblast_desc +3 |
+| Celeste · Light Eater | 15 damage | 8s | base | each Celeste attack on a blasted enemy | text | english.json#ability_unicorn_radiantblast_desc +4 |
 | Celeste · Light Eater |  |  | base | triggers on every Celeste bullet hit, and on light or heavy melee, while the debuff lasts | wiki | Celeste#Abilities |
-| Grey Talon · Charged Shot | 80 damage |  | base | piercing shot | file | ability-cards.json#hero_orion.1.Info1 +2 |
-| Haze · Fixation | 40 damage |  | T1 | every 20 stacks | text | english.json#ability_stacking_damage_t1_desc +1 |
-| McGinnis · Mini Turret | 24 DPS |  | base | turret shoots the target | text | english.json#citadel_ability_shieldedsentry_desc +1 |
+| Grey Talon · Charged Shot | 80 damage |  | base | piercing shot | file | ability-cards.json#hero_orion.1.Info1 +4 |
+| Haze · Fixation | 40 damage |  | T1 | every 20 stacks | text | english.json#ability_stacking_damage_t1_desc +2 |
+| McGinnis · Mini Turret | 24 DPS |  | base | turret shoots the target | text | english.json#citadel_ability_shieldedsentry_desc +2 |
 | Mercurial Magnum (item) | 20 damage |  | base | bonus on bullets after imbued ability use until next reload | text | english.json#upgrade_ethereal_bullets_desc +1 |
 | Mercurial Magnum (item) | 60 damage |  | base | charged imbued ability | text | english.json#upgrade_ethereal_bullets_desc +1 |
 | Mystic Burst (item) | 40 damage |  | base | when charged, abilities dealing over 80 damage | text | english.json#upgrade_magic_burst_desc +1 |
@@ -1492,7 +1491,7 @@ Applied by (1, all on enemies):
 
 | source | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|
-| Sinclair · Rabbit Hex | 36% | 2s | base | transformed targets | text | english.json#ability_magician_animalhexarea_desc +2 |
+| Sinclair · Rabbit Hex | 36% | 2s | base | transformed targets | text | english.json#ability_magician_animalhexarea_desc +3 |
 
 Answered by:
 
@@ -1505,16 +1504,38 @@ Answered by:
 
 Buffs, heals and the holder's own costs. Grouped by kind (buffs, events, then debuffs and crowd control on the holder), then by name. Answers to a debuff or crowd control are listed once, in its enemy section.
 
-### Ability duration (self and allies)
+### Ability charges (self and allies)
 
-Longer ability durations. Kind: buff; stat: duration.
+Kind: buff; stat: max charges.
 
 Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
+| Extra Charge (item) | self | 1 charges |  | base | max charges; abilities the files mark as charge-scaled (max_charges) | text | english.json#upgrade_extra_charge_desc +1 |
+| Rapid Recharge (item) | self | 2 charges |  | base | max charges; abilities the files mark as charge-scaled (max_charges) | file | item-data.json#upgrade_rapid_recharge.BonusAbilityCharges +1 |
+
+Answered by (what an opponent can do about it):
+
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| remover | by rule | all [buff strips](#general-rules) | covered sources |  |
+| reducer | by rule | all [buff-duration reducers](#general-rules) | covered sources |  |
+
+### Ability duration (self and allies)
+
+Longer ability durations. Kind: buff; stat: duration.
+
+Applied by (6):
+
+| source | target | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|---|
 | Arcane Surge (item) | self | 15% |  | base | next ability within 7s of dash-jump | text | english.json#upgrade_arcane_surge_desc +1 |
+| Diviner's Kevlar (item) | self | 15% |  | base |  | file | item-data.json#upgrade_diviners_kevlar.BonusAbilityDurationPercent +1 |
 | Duration Extender (item) | self | 22% |  | base | imbued ability only | text | english.json#upgrade_arcane_extension_desc +1 |
+| Magic Carpet (item) | self | 15% |  | base |  | file | item-data.json#upgrade_magic_carpet.BonusAbilityDurationPercent +1 |
+| Spiritual Overflow (item) | self | 13% |  | base |  | file | item-data.json#upgrade_tech_overflow.BonusAbilityDurationPercent +1 |
+| Superior Duration (item) | self | 28% |  | base |  | text | english.json#upgrade_imbued_duration_extender_desc +1 |
 
 Answered by (what an opponent can do about it):
 
@@ -1527,10 +1548,11 @@ Answered by (what an opponent can do about it):
 
 Larger ability radius. Kind: buff; stat: radius.
 
-Applied by (1):
+Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
+| Greater Expansion (item) | self | 30% |  | base |  | text | english.json#upgrade_tech_range_desc +1 |
 | Mystic Expansion (item) | self | 20% |  | base | imbued ability only | text | english.json#upgrade_magic_reach_desc +1 |
 
 Answered by (what an opponent can do about it):
@@ -1544,12 +1566,23 @@ Answered by (what an opponent can do about it):
 
 Longer ability cast range. Kind: buff; stat: range.
 
-Applied by (2):
+Applied by (13):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
+| Arcane Surge (item) | self | 12% |  | base | next ability within 7s of dash-jump | text | english.json#upgrade_arcane_surge_desc +1 |
 | Ballistic Enchantment (item) | self | 22% |  | base | imbued ability only | text | english.json#upgrade_bulletshredimbue_desc +1 |
+| Cultist Sacrifice (item) | self | 12% | 160s | base | after consuming an enemy NPC | text | english.json#upgrade_non_player_bonus_sacrifice_desc +2 |
+| Divine Barrier (item) | self | 10% |  | base |  | file | item-data.json#upgrade_divine_barrier.TechRangeMultiplier +1 |
+| Greater Expansion (item) | self | 30% |  | base |  | text | english.json#upgrade_tech_range_desc +1 |
+| Guardian Ward (item) | self | 8% |  | base |  | file | item-data.json#upgrade_guardian_ward.TechRangeMultiplier +1 |
+| Healing Nova (item) | self | 5% |  | base |  | file | item-data.json#upgrade_health_nova.TechRangeMultiplier +1 |
+| Knockdown (item) | self | 5% |  | base |  | file | item-data.json#upgrade_target_stun.TechRangeMultiplier +1 |
 | Mystic Expansion (item) | self | 20% |  | base | imbued ability only | text | english.json#upgrade_magic_reach_desc +1 |
+| Rescue Beam (item) | self | 6% |  | base |  | file | item-data.json#upgrade_rescue_beam.TechRangeMultiplier +1 |
+| Spirit Burn (item) | self | 6% |  | base |  | file | item-data.json#upgrade_spirit_burn.TechRangeMultiplier +1 |
+| Trophy Collector (item) | self | 0.75 per stack |  | base | per kill or assist, up to 16 stacks, kept through death | text | english.json#upgrade_trophy_collector_desc +1 |
+| Vortex Web (item) | self | 8% |  | base |  | file | item-data.json#upgrade_aoe_root.TechRangeMultiplier +1 |
 
 Answered by (what an opponent can do about it):
 
@@ -1566,7 +1599,7 @@ Applied by (1):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Nurse Harrow · Wretched Vapors | ally/self | 25% | 4s | base | specter rush, all actions faster | text | english.json#ability_nurse_adrenaline_rush_desc +2 |
+| Nurse Harrow · Wretched Vapors | ally/self | 25% | 4s | base | specter rush, all actions faster | text | english.json#ability_nurse_adrenaline_rush_desc +4 |
 
 Answered by (what an opponent can do about it):
 
@@ -1583,28 +1616,28 @@ Applied by (22):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Baba · Baba's Brew | ally | 90 HP | 8s | base | barrier brew | inferred | english.json#ability_baba_hexing_brew_desc +2 |
-| Celeste · Dazzling Trick | self | 100 HP | 4s | base |  | text | english.json#ability_unicorn_prismaticguard_desc +2 |
+| Baba · Baba's Brew | ally | 90 HP | 8s | base | barrier brew | inferred | english.json#ability_baba_hexing_brew_desc +3 |
+| Celeste · Dazzling Trick | self | 100 HP | 4s | base |  | text | english.json#ability_unicorn_prismaticguard_desc +3 |
 | Divine Barrier (item) | ally/self | 600 HP | 6s | base | half cooldown on another hero | text | english.json#upgrade_divine_barrier_desc +2 |
 | Diviner's Kevlar (item) | self | 1000 HP | 20s | base | on ultimate cast | text | english.json#upgrade_diviners_kevlar_desc +2 |
 | Grit (item) | self | 200 HP | 4s | base |  | text | english.json#upgrade_grit_desc +2 |
 | Guardian Ward (item) | ally/self | 250 HP | 6s | base | half cooldown on another hero | text | english.json#upgrade_guardian_ward_desc +2 |
 | Indomitable (item) | self | 325 HP | 10s | base | after automatically cleansing stun, chain, root, sleep, silence or fear | text | english.json#upgrade_upgrade_auto_cleanse_desc +2 |
-| Ivy · Air Drop | ally+self | 300 HP |  | T2 | flight ends | text | english.json#citadel_ability_tengu_airlift_t2_desc +1 |
+| Ivy · Air Drop | ally+self | 300 HP |  | T2 | flight ends | text | english.json#citadel_ability_tengu_airlift_t2_desc +3 |
 | Majestic Leap (item) | self | 200 HP | 8s | base | locked for 5s after hero attack | text | english.json#upgrade_rocket_booster_desc +2 |
-| Mirage · Traveler | self | 400 HP |  | base | after teleport | text | english.json#mirage_teleport_desc +1 |
-| Paige · Plot Armor | ally | 125 HP | 5s | base |  | text | english.json#ability_bookworm_knightbarrier_desc +2 |
-| Paradox · Paradoxical Swap | self | 200 HP | 8s | T1 |  | text | english.json#citadel_ability_chrono_swap_t1_desc +2 |
-| Rat King · Royal Pestments | self | 15% max HP | 6s | base | does not benefit from resists | text | english.json#ability_ratking_ratarmor_desc +2 |
+| Mirage · Traveler | self | 400 HP |  | base | after teleport | text | english.json#mirage_teleport_desc +2 |
+| Paige · Plot Armor | ally | 125 HP | 5s | base |  | text | english.json#ability_bookworm_knightbarrier_desc +4 |
+| Paradox · Paradoxical Swap | self | 200 HP | 8s | T1 |  | text | english.json#citadel_ability_chrono_swap_t1_desc +3 |
+| Rat King · Royal Pestments | self | 15% max HP | 6s | base | does not benefit from resists | text | english.json#ability_ratking_ratarmor_desc +4 |
 | Reactive Barrier (item) | self | 325 HP | 10s | base | when stunned, chained, rooted, slept or silenced | text | english.json#upgrade_vex_barrier_desc +2 |
-| Solomon · Kingside Knight | ally | 80 HP | 7s | base |  | text | english.json#ability_chessmaster_knightbuff_desc +2 |
+| Solomon · Kingside Knight | ally | 80 HP | 7s | base |  | text | english.json#ability_chessmaster_knightbuff_desc +3 |
 | Solomon · Kingside Knight | self |  | 7s | base | double ally barrier, no stamina | text | english.json#ability_chessmaster_knightbuff_desc +1 |
 | Spirit Shielding (item) | self | 300 HP | 8s | base | 225 spirit damage from enemy heroes in 3.5s | text | english.json#upgrade_spirit_bubble_desc +2 |
-| The Doorman · Doorway | self | 250 HP | 12s | T2 | first trip through doors | inferred | english.json#ability_doorman_doorway_t2_desc +2 |
-| Vyper · Slither | self | 180 HP | 4s | T3 | on slide | text | english.json#ability_viper_snakedash_t3_desc +2 |
-| Warden · Willpower | self | 125 HP | 5s | base |  | text | english.json#ability_warden_high_alert_desc +2 |
+| The Doorman · Doorway | self | 250 HP | 12s | T2 | first trip through doors | inferred | english.json#ability_doorman_doorway_t2_desc +3 |
+| Vyper · Slither | self | 180 HP | 4s | T3 | on slide | text | english.json#ability_viper_snakedash_t3_desc +3 |
+| Warden · Willpower | self | 125 HP | 5s | base |  | text | english.json#ability_warden_high_alert_desc +5 |
 | Weapon Shielding (item) | self | 300 HP | 8s | base | 250 weapon damage from enemy heroes in 4.0s | text | english.json#upgrade_weapon_shielding_desc +2 |
-| Wraith · Project Mind | self | 300 HP | 5s | T2 |  | text | english.json#citadel_ability_projectmind_t2_desc +2 |
+| Wraith · Project Mind | self | 300 HP | 5s | T2 |  | text | english.json#citadel_ability_projectmind_t2_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -1638,7 +1671,7 @@ Applied by (1):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Rat King · Royal Pestments | self | 15% | 6s | base | chance per bullet while the armor holds, deflected back at the attacker | text | english.json#ability_ratking_ratarmor_desc +2 |
+| Rat King · Royal Pestments | self | 15% | 6s | base | chance per bullet while the armor holds, deflected back at the attacker | text | english.json#ability_ratking_ratarmor_desc +4 |
 
 Answered by (what an opponent can do about it):
 
@@ -1656,8 +1689,8 @@ Applied by (3):
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
 | Grey Talon · Rain of Arrows | self | 30% |  | T3 | airborne | text | english.json#ability_power_jump_t3_desc +1 |
-| Haze · Bullet Dance | self | 30% | 3.5s | base |  | file | ability-cards.json#hero_haze.4.Info1 +2 |
-| Mirage · Dust Devil | self | 30% | 4s | base | after emerging | text | english.json#mirage_tornado_desc +2 |
+| Haze · Bullet Dance | self | 30% | 3.5s | base |  | file | ability-cards.json#hero_haze.4.Info1 +3 |
+| Mirage · Dust Devil | self | 30% | 4s | base | after emerging | text | english.json#mirage_tornado_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -1680,7 +1713,7 @@ Applied by (10):
 | Fury Trance (item) | self | 15% |  | base |  | file | item-cards.json#upgrade_fury_trance.Info1 |
 | Grey Talon · Rain of Arrows | self | 30% |  | T3 | airborne | text | english.json#ability_power_jump_t3_desc +1 |
 | Haze · Smoke Bomb | self | 50% | 5s | T3 |  | text | english.json#ability_smoke_bomb_t3_desc +2 |
-| Ivy · Kudzu Connection | ally+self | 15% | 12s | base | linked with line of sight, healing replicated | text | english.json#citadel_ability_tangotether_desc +2 |
+| Ivy · Kudzu Connection | ally+self | 15% | 12s | base | linked with line of sight, healing replicated | text | english.json#citadel_ability_tangotether_desc +4 |
 | Leech (item) | self | 30% |  | base |  | file | item-cards.json#upgrade_damage_recycler.Info1 |
 | Vampiric Burst (item) | self | 15% |  | base |  | file | item-cards.json#upgrade_surging_power.Info1 |
 | Vampiric Burst (item) | self | 75% | 5s | base |  | text | english.json#upgrade_surging_power_active +3 |
@@ -1712,12 +1745,29 @@ Applied by (18):
 | Seven · Storm Cloud | self | 55% |  | T1 | channeling | text | english.json#citadel_ability_storm_cloud_t1_desc +1 |
 | Silver · Lycan Curse | self | 15% |  | T1 | in wolf form | text | english.json#ability_werewolf_transformation_t1_desc +1 |
 | Silver (Transformed) · Lycan Curse | self | 15% |  | T1 | in wolf form | text | english.json#ability_werewolf_transformation_t1_desc +1 |
-| Viscous · Goo Ball | self | 35% | 11s | base |  | text | english.json#viscous_goo_bowling_ball_desc +2 |
-| Warden · Last Stand | self | 50% |  | base | channeling | text | english.json#ability_warden_riot_protocol_desc +1 |
+| Viscous · Goo Ball | self | 35% | 11s | base |  | text | english.json#viscous_goo_bowling_ball_desc +4 |
+| Warden · Last Stand | self | 50% |  | base | channeling | text | english.json#ability_warden_riot_protocol_desc +2 |
 | Warp Stone (item) | self | 30% | 6s | base | after teleport | text | english.json#upgrade_warp_stone_desc +2 |
 | Weapon Shielding (item) | self | 18% |  | base | granted with the barrier on 250 weapon damage from enemy heroes in 4.0s | file | item-data.json#upgrade_weapon_shielding.BulletResist +1 |
 | Yamato · Power Slash | self | 60% |  | base |  | file | ability-cards.json#hero_yamato.1.Info1 +1 |
-| Yamato · Shadow Transformation | self | 30% | 5s | base |  | text | english.json#citadel_ability_infinity_slash_desc +2 |
+| Yamato · Shadow Transformation | self | 30% | 5s | base |  | text | english.json#citadel_ability_infinity_slash_desc +3 |
+
+Answered by (what an opponent can do about it):
+
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| remover | by rule | all [buff strips](#general-rules) | covered sources |  |
+| reducer | by rule | all [buff-duration reducers](#general-rules) | covered sources |  |
+
+### Charge cooldown reduction (self and allies)
+
+Kind: buff; stat: charge cooldown.
+
+Applied by (1):
+
+| source | target | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|---|
+| Rapid Recharge (item) | self | 30% |  | base | time between charges | file | item-data.json#upgrade_rapid_recharge.CooldownBetweenChargeReduction +1 |
 
 Answered by (what an opponent can do about it):
 
@@ -1730,12 +1780,23 @@ Answered by (what an opponent can do about it):
 
 Shorter cooldowns. Kind: buff; stat: cooldown.
 
-Applied by (2):
+Applied by (13):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
 | Compress Cooldown (item) | self | 18% |  | base | imbued ability only | text | english.json#upgrade_magic_tempo_desc +1 |
+| Divine Barrier (item) | self | 50% |  | base | this item, when cast on another hero | text | english.json#upgrade_divine_barrier_desc +1 |
+| Diviner's Kevlar (item) | self | 10% |  | base | ultimate only | file | item-data.json#upgrade_diviners_kevlar.UltimateCooldownReduction +1 |
 | Enchanter's Emblem (item) | self | 5% |  | base | above 65% health | text | english.json#upgrade_magic_shield_desc +1 |
+| Guardian Ward (item) | self | 50% |  | base | this item, when cast on another hero | text | english.json#upgrade_guardian_ward_desc +1 |
+| Indomitable (item) | self | 20% |  | base | all ability cooldowns, once, when it cleanses | text | english.json#upgrade_upgrade_auto_cleanse_desc +1 |
+| Ivy · Air Drop | self | 30% |  | base | this ability, when used on an ally | text | english.json#citadel_ability_tengu_airlift_desc +1 |
+| Rapid Recharge (item) | self | 14% |  | base | abilities with charges | file | item-data.json#upgrade_rapid_recharge.CooldownReductionOnChargedAbilities +1 |
+| Spellslinger (item) | self | 5% |  | base |  | file | item-data.json#upgrade_enchanted_holsters.CooldownReduction +1 |
+| Superior Cooldown (item) | self | 20% |  | base |  | text | english.json#upgrade_cooldown_reduction_desc +1 |
+| Transcendent Cooldown (item) | self | 25% |  | base |  | text | english.json#upgrade_transcendent_cooldown_desc +1 |
+| Violet · Living Ink | self | 1.5 s |  | base | per empowered bullet hit on a hero, all ability cooldowns; half as much for item cooldowns | text | english.json#ability_artist_homingbrush_desc_active +2 |
+| Witchmail (item) | self | 4 s |  | base | one random ability, per 75+ spirit damage hit from an enemy | text | english.json#upgrade_absorbing_armor_desc +1 |
 
 Answered by (what an opponent can do about it):
 
@@ -1769,8 +1830,8 @@ Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Nurse Harrow · Wretched Vapors | ally/self | 100% | 4s | base | rush, healing clears specters first, remaining damage amplified on crash | text | english.json#ability_nurse_adrenaline_rush_desc +2 |
-| Shiv · Bloodletting | self | 25% | 6s | base | activation clears a portion | text | english.json#citadel_ability_shiv_defer_damage_desc +2 |
+| Nurse Harrow · Wretched Vapors | ally/self | 100% | 4s | base | rush, healing clears specters first, remaining damage amplified on crash | text | english.json#ability_nurse_adrenaline_rush_desc +3 |
+| Shiv · Bloodletting | self | 25% | 6s | base | activation clears a portion | text | english.json#citadel_ability_shiv_defer_damage_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -1788,9 +1849,9 @@ Applied by (4):
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
 | Nurse Harrow · Lurking Terrors | self | 50% |  | T3 | while channeling | text | english.json#ability_nurse_fear_t3_desc +1 |
-| Rat King · Rule, Ratannia! | ally | 15% |  | base | near banner | text | english.json#ability_ratking_standard_bearer_desc +2 |
+| Rat King · Rule, Ratannia! | ally | 15% |  | base | near banner | text | english.json#ability_ratking_standard_bearer_desc +3 |
 | Rat King · Rule, Ratannia! | ally |  |  | base | the wiki calls this pure damage resist and lists the banner as its only source | wiki | Damage_Resistance#(section not recorded) |
-| Rem · Naptime | self | 30% |  | base | while channeling | file | ability-cards.json#hero_familiar.4.Info1 +1 |
+| Rem · Naptime | self | 30% |  | base | while channeling | file | ability-cards.json#hero_familiar.4.Info1 +2 |
 
 Answered by (what an opponent can do about it):
 
@@ -1834,12 +1895,12 @@ Applied by (35):
 | Frenzy (item) | self | 40% | 10s | base | below 50% health | text | english.json#upgrade_fervor_passive +2 |
 | Fury Trance (item) | self | 32% | 6.5s | base |  | text | english.json#upgrade_fury_trance_active +2 |
 | Glass Cannon (item) | self | 7% |  | base | per hero kill up to 8 stacks, lose one on death | text | english.json#upgrade_glass_cannon_desc +1 |
-| Haze · Bullet Dance | self | 25% | 3.5s | base |  | file | ability-cards.json#hero_haze.4.Info1 +2 |
+| Haze · Bullet Dance | self | 25% | 3.5s | base |  | file | ability-cards.json#hero_haze.4.Info1 +3 |
 | Healing Tempo (item) | ally | 35% | 7s | base | when healed by holder, excludes innate regen and passive bullet/spirit lifesteal | text | english.json#upgrade_healbuff_desc +2 |
 | Healing Tempo (item) | self | 35% | 7s | base | when healed by holder, excludes innate regen and passive bullet/spirit lifesteal | text | english.json#upgrade_healbuff_desc +2 |
 | Heroic Aura (item) | ally | 26% | 7s | base | self and allies within 35m | text | english.json#upgrade_dps_aura_active_desc +2 |
 | Heroic Aura (item) | self | 26% | 7s | base | self and allies within 35m | text | english.json#upgrade_dps_aura_active_desc +2 |
-| Ivy · Kudzu Connection | ally+self | 10% | 12s | base | linked with line of sight, healing replicated | text | english.json#citadel_ability_tangotether_desc +2 |
+| Ivy · Kudzu Connection | ally+self | 10% | 12s | base | linked with line of sight, healing replicated | text | english.json#citadel_ability_tangotether_desc +4 |
 | Kinetic Dash (item) | self | 25% | 7s | base | after dash-jump until next reload | text | english.json#upgrade_kinetic_sash_desc +2 |
 | Lady Geist · Soul Exchange | self | 40% | 8s | T3 | on cast | text | english.json#ability_health_swap_t3_desc +2 |
 | Mercurial Magnum (item) | self | 22% |  | base | charged imbued ability use | text | english.json#upgrade_ethereal_bullets_desc +1 |
@@ -1847,7 +1908,7 @@ Applied by (35):
 | Mina · Sanguine Retreat | self | 25% | 8s | T1 | cast | text | english.json#ability_vampirebat_batblink_t1_desc +2 |
 | Mirage · Traveler | self | 20% |  | T1 |  | text | english.json#mirage_teleport_t1_desc +1 |
 | Nurse Harrow · Leech Therapy | self | 5% |  | base | permanent per leech picked up | text | english.json#ability_nurse_leech_therapy_leech_desc +2 |
-| Paige · Plot Armor | ally | 14% |  | T1 | while barrier holds | text | english.json#ability_bookworm_knightbarrier_t1_desc +1 |
+| Paige · Plot Armor | ally | 14% |  | T1 | while barrier holds | text | english.json#ability_bookworm_knightbarrier_t1_desc +2 |
 | Quicksilver Reload (item) | self | 10% |  | base | charged imbued ability use | text | english.json#upgrade_quick_silver_desc +1 |
 | Rat King · Rule, Ratannia! | ally |  |  | base | planted banner | text | english.json#ability_ratking_standard_bearer_flag_desc |
 | Silver · Lycan Curse | self | 60% |  | base | maximum, stacking on enemy heroes in wolf form | text | english.json#ability_werewolf_transformation_desc +1 |
@@ -1858,7 +1919,7 @@ Applied by (35):
 | Vampiric Burst (item) | self | 34% | 5s | base |  | text | english.json#upgrade_surging_power_active +2 |
 | Victor · Shocking Reanimation | self | 15% |  | T1 | on cooldown | text | english.json#ability_frank_revive_t1_desc +1 |
 | Violet · Living Ink | self | 10% | 10s | T2 | per Empower stack, up to five | text | english.json#ability_artist_homingbrush_t2_desc +2 |
-| Wraith · Full Auto | self | 20% | 5s | base |  | text | english.json#citadel_ability_wraith_rapidfire_desc +2 |
+| Wraith · Full Auto | self | 20% | 5s | base |  | text | english.json#citadel_ability_wraith_rapidfire_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -1937,8 +1998,25 @@ Applied by (9):
 | Rem · Tag Along | self |  |  | base | immune to damage while napping; knocked off by an ultimate stun | wiki | Rem#(section not recorded) |
 | Solomon · Kingside Knight | ally/self |  |  | base | piece moving before landing | text | english.json#ability_chessmaster_knightbuff_desc |
 | Victor · Shocking Reanimation | self |  |  | base | reviving | file | ability-data.json#ability_frank_revive.RevivingModifier |
-| Viscous · The Cube | ally/self |  | 3s | base | damage protection, cannot act, can exit early | inferred | english.json#viscous_restorative_goo_desc +1 |
+| Viscous · The Cube | ally/self |  | 3s | base | damage protection, cannot act, can exit early | inferred | english.json#viscous_restorative_goo_desc +2 |
 | Yamato · Shadow Transformation | self |  |  | base | initial transformation only | text | english.json#citadel_ability_infinity_slash_desc |
+
+Answered by (what an opponent can do about it):
+
+| role | how | answer | applies to (and detail) | src |
+|---|---|---|---|---|
+| remover | by rule | all [buff strips](#general-rules) | covered sources |  |
+| reducer | by rule | all [buff-duration reducers](#general-rules) | covered sources |  |
+
+### Item cooldown reduction (self and allies)
+
+Kind: buff; stat: item cooldown.
+
+Applied by (1):
+
+| source | target | magnitude | duration | tier | condition | tag | src |
+|---|---|---|---|---|---|---|---|
+| Transcendent Cooldown (item) | self | 25% |  | base |  | text | english.json#upgrade_transcendent_cooldown_desc +1 |
 
 Answered by (what an opponent can do about it):
 
@@ -1951,11 +2029,12 @@ Answered by (what an opponent can do about it):
 
 Longer item effect durations. Kind: buff; stat: item duration.
 
-Applied by (1):
+Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
 | Rem · Tag Along | self | 35% |  | T2 | while napping | text | english.json#ability_familiar_attach_t2_desc +1 |
+| Superior Duration (item) | self | 28% |  | base |  | text | english.json#upgrade_imbued_duration_extender_desc +1 |
 
 Answered by (what an opponent can do about it):
 
@@ -1968,10 +2047,11 @@ Answered by (what an opponent can do about it):
 
 Longer item cast range. Kind: buff; stat: item range.
 
-Applied by (1):
+Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
+| Greater Expansion (item) | self | 30% |  | base |  | text | english.json#upgrade_tech_range_desc +1 |
 | Rem · Tag Along | self | 35% |  | T2 | while napping | text | english.json#ability_familiar_attach_t2_desc +1 |
 
 Answered by (what an opponent can do about it):
@@ -2013,8 +2093,8 @@ Applied by (5):
 |---|---|---|---|---|---|---|---|
 | Abrams · Infernal Resilience | self | 200 HP |  | T1 |  | file | ability-cards.json#hero_atlas.3.Upgrades.0 +1 |
 | Billy · Rising Ram | self | 15% | 20s | T3 |  | file | ability-cards.json#hero_punkgoat.2.Upgrades.2 +2 |
-| Silver · Lycan Curse | self | 125 HP |  | base | in wolf form | text | english.json#ability_werewolf_transformation_desc +1 |
-| Silver (Transformed) · Lycan Curse | self | 125 HP |  | base | in wolf form | text | english.json#ability_werewolf_transformation_desc +1 |
+| Silver · Lycan Curse | self | 125 HP |  | base | in wolf form | text | english.json#ability_werewolf_transformation_desc +2 |
+| Silver (Transformed) · Lycan Curse | self | 125 HP |  | base | in wolf form | text | english.json#ability_werewolf_transformation_desc +2 |
 | Siphon Bullets (item) | self | 2.5% of victim max HP | 17s | base | stolen by bullet hits on heroes, kept until each stack expires | text | english.json#upgrade_siphon_bullets_desc_passive2 +2 |
 
 Answered by (what an opponent can do about it):
@@ -2033,7 +2113,7 @@ Applied by (2):
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
 | Colossus (item) | self | 30% | 7s | base |  | text | english.json#upgrade_colossus_desc +2 |
-| Yamato · Crimson Slash | self | 30% | 4s | T1 | on hit | text | english.json#citadel_ability_healing_slash_t1_desc +2 |
+| Yamato · Crimson Slash | self | 30% | 4s | T1 | on hit | text | english.json#citadel_ability_healing_slash_t1_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -2068,7 +2148,7 @@ Applied by (1):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Baba · Granny Long Legs | self | 25% | 10s | base |  | text | english.json#ability_baba_bench_run_desc +2 |
+| Baba · Granny Long Legs | self | 25% | 10s | base |  | text | english.json#ability_baba_bench_run_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -2085,10 +2165,10 @@ Applied by (36):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Baba · Granny Long Legs | self | 5 m/s | 10s | base |  | text | english.json#ability_baba_bench_run_desc +2 |
+| Baba · Granny Long Legs | self | 5 m/s | 10s | base |  | text | english.json#ability_baba_bench_run_desc +3 |
 | Bebop · Sticky Bomb | self | 5 m/s | 6s | T3 | on cast | text | english.json#citadel_ability_sticky_bomb_t3_desc +2 |
-| Calico · Ava | self | 65% | 15s | base | maximum, reset by enemy hero damage | text | english.json#ability_nano_catform_desc +2 |
-| Calico · Return to Shadows | self | 20% |  | base | in shadows | text | english.json#ability_nano_shadow_pulse_desc +1 |
+| Calico · Ava | self | 65% | 15s | base | maximum, reset by enemy hero damage | text | english.json#ability_nano_catform_desc +4 |
+| Calico · Return to Shadows | self | 20% |  | base | in shadows | text | english.json#ability_nano_shadow_pulse_desc +2 |
 | Celeste · Dazzling Trick | self | 3.5 m/s |  | T1 |  | file | ability-cards.json#hero_unicorn.2.Upgrades.0 +1 |
 | Counterspell (item) | self | 1.75 m/s | 6s | base | successful spell parry | text | english.json#upgrade_counterspell_desc +2 |
 | Dispel Magic (item) | self | 2 m/s | 3s | base | if anything was purged | text | english.json#upgrade_reduce_debuff_duration_active_desc +2 |
@@ -2105,21 +2185,21 @@ Applied by (36):
 | Heroic Aura (item) | self | 2.25 m/s | 7s | base | self and allies within 35m | text | english.json#upgrade_dps_aura_active_desc +2 |
 | Holliday · Bounce Pad | ally+self | 4 m/s | 4s | T2 | landing | text | english.json#ability_bounce_pad_t2_desc +2 |
 | Ivy · Kudzu Connection | ally+self | 2 m/s |  | T1 | linked | file | ability-cards.json#hero_tengu.2.Upgrades.0 +1 |
-| Kelvin · Ice Path | ally+self | 2 m/s |  | base | on path | text | english.json#ability_icepath_desc +1 |
+| Kelvin · Ice Path | ally+self | 2 m/s |  | base | on path | text | english.json#ability_icepath_desc +2 |
 | Mirage · Traveler | self | 3 m/s |  | T1 |  | text | english.json#mirage_teleport_t1_desc +1 |
-| Mo & Krill · Burrow | self | 5 m/s |  | base | underground, reduced by hero damage | text | english.json#ability_burrow_desc +1 |
+| Mo & Krill · Burrow | self | 5 m/s |  | base | underground, reduced by hero damage | text | english.json#ability_burrow_desc +2 |
 | Paradox · Kinetic Carbine | self |  |  | base | charging | text | english.json#citadel_ability_chrono_kinetic_carbine_desc |
-| Rat King · Rule, Ratannia! | ally | 5 m/s |  | base | near banner | text | english.json#ability_ratking_standard_bearer_desc +1 |
-| Rem · Lil Helpers | ally | 3 m/s | 8s | base | fading on followed hero | text | english.json#ability_familiar_helpinghands_desc +2 |
+| Rat King · Rule, Ratannia! | ally | 5 m/s |  | base | near banner | text | english.json#ability_ratking_standard_bearer_desc +2 |
+| Rem · Lil Helpers | ally | 3 m/s | 8s | base | fading on followed hero | text | english.json#ability_familiar_helpinghands_desc +3 |
 | Seven · Power Surge | self | 3 m/s |  | T2 |  | text | english.json#ability_power_surge_t2_desc +1 |
-| Silver · Lycan Curse | self | 1.5 m/s |  | base | in wolf form | file | ability-cards.json#hero_werewolf.4.Info1 +1 |
-| Silver (Transformed) · Lycan Curse | self | 1.5 m/s |  | base | in wolf form | file | ability-cards.json#hero_werewolf_transformed.4.Info1 +1 |
+| Silver · Lycan Curse | self | 1.5 m/s |  | base | in wolf form | file | ability-cards.json#hero_werewolf.4.Info1 +2 |
+| Silver (Transformed) · Lycan Curse | self | 1.5 m/s |  | base | in wolf form | file | ability-cards.json#hero_werewolf_transformed.4.Info1 +2 |
 | Surge of Power (item) | self | 1.75 m/s | 8s | base | when imbued ability is used | text | english.json#upgrade_magic_storm_desc +2 |
 | Venator · Ira Domini | self | 1.2 m/s |  | T1 | while active | text | english.json#ability_priest_weaponswap_t1_desc +1 |
-| Victor · Jumpstart | self | 3 m/s | 4.5s | base | decaying | text | english.json#ability_frank_selfzap_desc +2 |
+| Victor · Jumpstart | self | 3 m/s | 4.5s | base | decaying | text | english.json#ability_frank_selfzap_desc +3 |
 | Violet · Still Life | self | 20% |  | T3 |  | text | english.json#ability_artist_tether_t3_desc +1 |
 | Viscous · The Cube | ally/self | 2.5 m/s | 8s | T1 | on exit | text | english.json#viscous_restorative_goo_buff_desc +3 |
-| Warden · Willpower | self | 20% | 5s | base |  | text | english.json#ability_warden_high_alert_desc +2 |
+| Warden · Willpower | self | 20% | 5s | base |  | text | english.json#ability_warden_high_alert_desc +4 |
 | Yamato · Shadow Transformation | self | 4 m/s |  | T2 |  | text | english.json#citadel_ability_infinity_slash_t2_desc +1 |
 
 Answered by (what an opponent can do about it):
@@ -2140,14 +2220,14 @@ Applied by (12):
 |---|---|---|---|---|---|---|---|
 | Bebop · Grapple Arm | self | 20% | 6s | T1 | weapon damage against victim | text | english.json#citadel_ability_hook_t1_desc +2 |
 | Calico · Ava | self | 18% | 8s | T3 | maximum, duration is linger time | text | english.json#ability_nano_catform_t3_desc +2 |
-| Drifter · Bloodscent | self | 15% |  | base | isolated target per passive card | text | english.json#ability_drifter_hunger_passive_desc +1 |
-| Haze · Fixation | self | 0.2 bullet damage | 6s | base | per stack against target, one per bullet or three per headshot | text | english.json#ability_stacking_damage_desc +3 |
+| Drifter · Bloodscent | self | 15% |  | base | isolated target per passive card | text | english.json#ability_drifter_hunger_passive_desc +2 |
+| Haze · Fixation | self | 0.2 bullet damage | 6s | base | per stack against target, one per bullet or three per headshot | text | english.json#ability_stacking_damage_desc +5 |
 | Ivy · Air Drop | ally+self | 20% | 8s | base | flight ends | text | english.json#citadel_ability_tengu_airlift_desc +2 |
 | Paige · Plot Armor | ally | 25% |  | base | weapon damage while barrier holds | text | english.json#ability_bookworm_knightbarrier_desc +1 |
-| Pocket · Barrage | self | 6% | 15s | base | per projectile hitting a hero | text | english.json#synth_barrage_desc +2 |
+| Pocket · Barrage | self | 6% | 15s | base | per projectile hitting a hero | text | english.json#synth_barrage_desc +3 |
 | Pocket · Flying Cloak | self | 5 weapon damage | 6s | T2 |  | text | english.json#synth_plasma_flux_t2_desc +2 |
 | Rebuttal (item) | self | 30% | 6s | base | successful parry against hero | text | english.json#upgrade_melee_rebuttal_desc +2 |
-| Shiv · Killing Blow | self | 8% |  | base | full rage | text | english.json#citadel_ability_shiv_killing_blow_passive_desc +1 |
+| Shiv · Killing Blow | self | 8% |  | base | full rage | text | english.json#citadel_ability_shiv_killing_blow_passive_desc +2 |
 | Violet · Flow State | self | 20% | 6s | T3 | maximum on slide | text | english.json#ability_artist_rollingprojectile_t3_desc +2 |
 | Warden · Binding Word | self | 20% | 5s | T1 | Warden's bullets against trapped heroes only | text | english.json#ability_warden_lock_down_t1_desc +2 |
 
@@ -2184,7 +2264,7 @@ Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Celeste · Radiant Daggers | self | 6% | 30s | base | Spirit damage per enemy hero hit | text | english.json#ability_unicorn_luminousstrike_desc +3 |
+| Celeste · Radiant Daggers | self | 6% | 30s | base | Spirit damage per enemy hero hit | text | english.json#ability_unicorn_luminousstrike_desc +4 |
 | Celeste · Radiant Daggers | self |  |  | base | the amp also covers flat spirit damage from items such as Stalker | wiki | Celeste#Abilities |
 
 Answered by (what an opponent can do about it):
@@ -2202,7 +2282,7 @@ Applied by (14):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Celeste · Light Eater | self | 18% | 8s | base | attacking blasted heroes | text | english.json#ability_unicorn_radiantblast_desc +2 |
+| Celeste · Light Eater | self | 18% | 8s | base | attacking blasted heroes | text | english.json#ability_unicorn_radiantblast_desc +3 |
 | Grey Talon · Rain of Arrows | self | 30% |  | T3 | airborne | text | english.json#ability_power_jump_t3_desc +1 |
 | Infuser (item) | self | 15% |  | base |  | file | item-cards.json#upgrade_infuser.Info1 |
 | Infuser (item) | self | 75% | 7s | base |  | text | english.json#upgrade_infuser_desc +2 |
@@ -2248,7 +2328,7 @@ Applied by (18):
 | Spirit Snatch (item) | self | 25 power | 10s | base | melee hero hit, 30% less on light hits | text | english.json#upgrade_spirit_snatch_desc +2 |
 | Spiritual Overflow (item) | self | 30 power | 15s | base | after charging by shooting heroes | text | english.json#upgrade_tech_overflow_desc +2 |
 | Surge of Power (item) | self | 28 power |  | base | imbued ability only | text | english.json#upgrade_magic_storm_desc +1 |
-| Violet · Abstract Landscape | ally | 25 Spirit |  | base | inside | text | english.json#ability_artist_bamboogrove_desc +1 |
+| Violet · Abstract Landscape | ally | 25 Spirit |  | base | inside | text | english.json#ability_artist_bamboogrove_desc +2 |
 | Yamato · Flying Slash | self | 35 Spirit | 6s | T2 |  | text | english.json#citadel_ability_flying_strike_t2_desc +2 |
 
 Answered by (what an opponent can do about it):
@@ -2273,16 +2353,16 @@ Applied by (17):
 | Lady Geist · Soul Exchange | self | 50% | 8s | T3 | on cast | text | english.json#ability_health_swap_t3_desc +2 |
 | McGinnis · Medicinal Specter | ally | 40% |  | T3 | nearby | text | english.json#citadel_ability_mobile_resupply_t3_desc +1 |
 | Mo & Krill · Burrow | self | 30% |  | base | underground | text | english.json#ability_burrow_desc +1 |
-| Rem · Lil Helpers | ally | 12% | 8s | base | following hero, can be cast during Tag Along | text | english.json#ability_familiar_helpinghands_desc +2 |
+| Rem · Lil Helpers | ally | 12% | 8s | base | following hero, can be cast during Tag Along | text | english.json#ability_familiar_helpinghands_desc +3 |
 | Scourge (item) | ally/self | 40% | 10s | base |  | text | english.json#upgrade_discord_desc +2 |
 | Silver · Lycan Curse | self | 15% |  | T1 | in wolf form | text | english.json#ability_werewolf_transformation_t1_desc +1 |
 | Silver (Transformed) · Lycan Curse | self | 15% |  | T1 | in wolf form | text | english.json#ability_werewolf_transformation_t1_desc +1 |
 | Spirit Resilience (item) | self | 15% |  | base | additional below 50% HP | text | english.json#upgrade_tech_purge_desc +1 |
 | Spirit Shielding (item) | self | 15% |  | base | granted with the barrier on 225 spirit damage from enemy heroes in 3.5s | file | item-data.json#upgrade_spirit_bubble.TechResist +1 |
 | Spirit Snatch (item) | self | 12% | 10s | base | melee hero hit, 30% less on light hits | text | english.json#upgrade_spirit_snatch_desc +2 |
-| Viscous · Goo Ball | self | 35% | 11s | base |  | text | english.json#viscous_goo_bowling_ball_desc +2 |
-| Warden · Last Stand | self | 50% |  | base | channeling | text | english.json#ability_warden_riot_protocol_desc +1 |
-| Yamato · Shadow Transformation | self | 30% | 5s | base |  | text | english.json#citadel_ability_infinity_slash_desc +2 |
+| Viscous · Goo Ball | self | 35% | 11s | base |  | text | english.json#viscous_goo_bowling_ball_desc +4 |
+| Warden · Last Stand | self | 50% |  | base | channeling | text | english.json#ability_warden_riot_protocol_desc +2 |
+| Yamato · Shadow Transformation | self | 30% | 5s | base |  | text | english.json#citadel_ability_infinity_slash_desc +3 |
 
 Answered by (what an opponent can do about it):
 
@@ -2346,16 +2426,16 @@ Applied by (17):
 | Berserker (item) | self | 7% | 10s | base | per 120 damage taken, up to 10 stacks | text | english.json#upgrade_berserker_desc +2 |
 | Billy · Rising Ram | self | 25% | 5s | T1 | on impact | text | english.json#ability_punkgoat_goatflip_t1_desc +2 |
 | Drifter · Bloodscent | self | 3 weapon damage |  | base | permanent, per isolated hero death nearby | text | english.json#ability_drifter_hunger_passive_desc +2 |
-| Grey Talon · Rain of Arrows | self | 3 weapon damage |  | base | airborne | text | english.json#ability_power_jump_desc +1 |
+| Grey Talon · Rain of Arrows | self | 3 weapon damage |  | base | airborne | text | english.json#ability_power_jump_desc +2 |
 | Hollow Point (item) | self | 35% |  | base | above 65% health | text | english.json#upgrade_hollow_point_rounds_desc +1 |
 | Intensifying Magazine (item) | self | 45% |  | base | maximum after firing continuously for 2.5s | text | english.json#upgrade_intensifying_clip_desc +1 |
 | Lash · Grapple | self | 7 weapon damage | 6s | T2 |  | text | english.json#citadel_ability_lash_t2_desc +2 |
 | Lucky Shot (item) | self | 100% |  | base | 25% chance on bullet hit, bonus cannot crit | text | english.json#upgrade_critshot_desc +1 |
 | Opening Rounds (item) | self | 25% |  | base | against enemies above 50% health | text | english.json#upgrade_pristine_emblem_desc +1 |
-| Paradox · Time Wall | ally+self | 30% |  | base | friendly bullets through the wall | text | english.json#citadel_ability_chrono_time_wall_desc +1 |
+| Paradox · Time Wall | ally+self | 30% |  | base | friendly bullets through the wall | text | english.json#citadel_ability_chrono_time_wall_desc +2 |
 | Shadow Weave (item) | self | 50% | 5s | base | ambush after breaking stealth with attack or ability | text | english.json#upgrade_cloaking_device_active_ambush_desc +2 |
 | Split Shot (item) | self | 8% | 12s | base | per multishot hitting multiple heroes, up to 5 stacks | text | english.json#upgrade_split_shot_desc +2 |
-| Vindicta · Assassinate | self | 6 weapon damage |  | base | per killing blow on hero | text | english.json#citadel_ability_hornet_snipe_desc +1 |
+| Vindicta · Assassinate | self | 6 weapon damage |  | base | per killing blow on hero | text | english.json#citadel_ability_hornet_snipe_desc +2 |
 | Yamato · Shadow Transformation | self | 7 weapon damage |  | T1 |  | file | ability-cards.json#hero_yamato.4.Upgrades.0 +1 |
 
 Answered by (what an opponent can do about it):
@@ -2373,8 +2453,8 @@ Applied by (2):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Victor · Shocking Reanimation | self | 6 spirit damage |  | T1 | while on cooldown | text | english.json#ability_frank_revive_t1_desc +1 |
-| Vindicta · Flight | self | 10 spirit damage | 13s | base | in flight | text | english.json#citadel_ability_hornet_leap_desc +2 |
+| Victor · Shocking Reanimation | self | 6 spirit damage |  | T1 | while on cooldown | text | english.json#ability_frank_revive_t1_desc +2 |
+| Vindicta · Flight | self | 10 spirit damage | 13s | base | in flight | text | english.json#citadel_ability_hornet_leap_desc +4 |
 
 Answered by (what an opponent can do about it):
 
@@ -2463,64 +2543,64 @@ Applied by (60):
 
 | source | target | magnitude | duration | tier | condition | tag | src |
 |---|---|---|---|---|---|---|---|
-| Abrams · Infernal Resilience | self | 13% | 20s | base | regenerate a portion of incoming damage | text | english.json#citadel_ability_passive_beefy_desc +2 |
-| Abrams · Siphon Life | self | 70% | 4s | base | of damage to heroes | text | english.json#citadel_ability_bull_heal_desc +2 |
-| Apollo · Flawless Advance | self | 35 HP |  | T1 | perfect hit on hero | text | english.json#ability_fencer_lunge_t1_desc +1 |
+| Abrams · Infernal Resilience | self | 13% | 20s | base | regenerate a portion of incoming damage | text | english.json#citadel_ability_passive_beefy_desc +3 |
+| Abrams · Siphon Life | self | 70% | 4s | base | of damage to heroes | text | english.json#citadel_ability_bull_heal_desc +3 |
+| Apollo · Flawless Advance | self | 35 HP |  | T1 | perfect hit on hero | text | english.json#ability_fencer_lunge_t1_desc +2 |
 | Bebop · Exploding Uppercut | self | 18% |  | T3 | of missing health on hero hit | text | english.json#citadel_ability_uppercut_t3_desc +1 |
 | Bebop · Hyper Beam | self | 65% |  | T3 | of beam damage to heroes | text | english.json#citadel_ability_bebop_laser_beam_t3_desc +1 |
 | Calico · Ava | self | 15 HP/s |  | T2 | while possessing Ava | text | english.json#ability_nano_catform_t2_desc +1 |
-| Calico · Leaping Slash | self | 40 HP |  | base | hit at least one hero | text | english.json#ability_nano_dash_desc +1 |
+| Calico · Leaping Slash | self | 40 HP |  | base | hit at least one hero | text | english.json#ability_nano_dash_desc +2 |
 | Calico · Return to Shadows | self | 450 HP |  | T3 | on completion | text | english.json#ability_nano_shadow_pulse_t3_desc +1 |
 | Counterspell (item) | self | 150 HP |  | base | successful spell parry | text | english.json#upgrade_counterspell_desc +1 |
-| Deadman Danny · Chimera Mk1 | self | 125 HP |  | T2 | on hero hit | text | english.json#ability_deadpack_rocketeer_t2_desc +1 |
+| Deadman Danny · Chimera Mk1 | self | 125 HP |  | T2 | on hero hit | text | english.json#ability_deadpack_rocketeer_t2_desc +2 |
 | Dispel Magic (item) | self | 250 HP |  | base | if anything was purged | text | english.json#upgrade_reduce_debuff_duration_active_desc +1 |
-| Drifter · Bloodscent | self | 24% |  | T2 | missing health on isolated hero death | text | english.json#ability_drifter_hunger_t2_desc +1 |
-| Dynamo · Rejuvenating Aurora | ally+self | 30 HP/s | 5s | base | nearby | text | english.json#citadel_ability_nikuman_desc +2 |
+| Drifter · Bloodscent | self | 24% |  | T2 | missing health on isolated hero death | text | english.json#ability_drifter_hunger_t2_desc +2 |
+| Dynamo · Rejuvenating Aurora | ally+self | 30 HP/s | 5s | base | nearby | text | english.json#citadel_ability_nikuman_desc +3 |
 | Dynamo · Rejuvenating Aurora | ally+self | 2.5% max HP/s |  | T3 | nearby, per second | text | english.json#citadel_ability_nikuman_t3_desc +1 |
 | Fortitude (item) | self | 2.25% max HP regen |  | base | after 10s without taking damage | text | english.json#upgrade_chonky_desc +1 |
-| Graves · Jar of Dead | self | 5 HP |  | T1 | per death pickup | text | english.json#ability_necro_hauntingskull_t1_desc +1 |
+| Graves · Jar of Dead | self | 5 HP |  | T1 | per death pickup | text | english.json#ability_necro_hauntingskull_t1_desc +2 |
 | Headhunter (item) | self | 4% |  | base | headshot against a hero | text | english.json#upgrade_headhunter_desc +1 |
 | Healbane (item) | self | 170 HP |  | base | enemy hero dies under its healing reduction | text | english.json#upgrade_healbane_desc +1 |
 | Healing Nova (item) | ally | 325 HP | 2s | base | total over duration, self and allies within 18m | text | english.json#upgrade_health_nova_desc +2 |
 | Healing Nova (item) | self | 325 HP | 2s | base | total over duration, self and allies within 18m | text | english.json#upgrade_health_nova_desc +2 |
 | Healing Rite (item) | ally/self | 300 HP | 20s | base | total over duration, broken by enemy player or objective damage | text | english.json#upgrade_health_stimpak_desc +2 |
-| Ivy · Kudzu Connection | ally+self | 35% | 12s | base | linked with line of sight, healing replicated | text | english.json#citadel_ability_tangotether_desc +2 |
-| Ivy · Stone Form | self | 6% |  | base | of maximum health | text | english.json#citadel_ability_tengu_stone_form_desc +1 |
-| Kelvin · Frost Grenade | ally | 60 HP |  | base |  | text | english.json#ability_ice_grenade_desc +1 |
-| Kelvin · Frozen Shelter | ally | 90 HP/s |  | base | inside dome | text | english.json#ability_ice_dome_desc +1 |
+| Ivy · Kudzu Connection | ally+self | 35% | 12s | base | linked with line of sight, healing replicated | text | english.json#citadel_ability_tangotether_desc +3 |
+| Ivy · Stone Form | self | 6% |  | base | of maximum health | text | english.json#citadel_ability_tengu_stone_form_desc +2 |
+| Kelvin · Frost Grenade | ally | 60 HP |  | base |  | text | english.json#ability_ice_grenade_desc +3 |
+| Kelvin · Frozen Shelter | ally | 90 HP/s |  | base | inside dome | text | english.json#ability_ice_dome_desc +2 |
 | Lady Geist · Life Drain | ally |  |  | base | alternate cast | text | english.json#ability_life_drain_desc |
 | Lady Geist · Life Drain | self |  |  | base | draining enemy | text | english.json#ability_life_drain_desc |
-| Lash · Flog | self | 40% |  | base | of damage dealt to heroes | text | english.json#ability_lash_flog_desc +1 |
+| Lash · Flog | self | 40% |  | base | of damage dealt to heroes | text | english.json#ability_lash_flog_desc +2 |
 | Lifestrike (item) | self | 120 HP |  | base | melee hit on hero, plus 35% of melee damage | text | english.json#upgrade_boxing_glove_desc +1 |
 | McGinnis · Medicinal Specter | ally | 25 HP/s |  | base | nearby | text | english.json#citadel_ability_mobile_resupply_desc +1 |
 | McGinnis · Medicinal Specter | ally | 2% max HP/s |  | T3 | nearby, per second | text | english.json#citadel_ability_mobile_resupply_t3_desc +1 |
 | Melee Lifesteal (item) | self | 100 HP |  | base | next melee hit on hero | text | english.json#upgrade_lifestrike_gauntlets_desc +1 |
-| Mina · Rake | self | 25 HP |  | base | per kill | text | english.json#ability_vampirebat_steallife_desc +1 |
+| Mina · Rake | self | 25 HP |  | base | per kill | text | english.json#ability_vampirebat_steallife_desc +3 |
 | Mo & Krill · Scorn | self | 1.3 x |  | base | damage dealt to heroes | text | english.json#ability_intimidate_desc +1 |
 | Mystic Regeneration (item) | self | 4 HP/s | 7s | base | spirit damage to a hero, stacks on distinct heroes | text | english.json#upgrade_mystic_regeneration_desc +2 |
-| Nurse Harrow · Healing Needles | ally | 22 HP |  | base | per syringe hit | text | english.json#ability_nurse_healing_needles_desc +1 |
+| Nurse Harrow · Healing Needles | ally | 22 HP |  | base | per syringe hit | text | english.json#ability_nurse_healing_needles_desc +3 |
 | Nurse Harrow · Leech Therapy | self | 0.6 HP/s |  | base | permanent regen per leech picked up | text | english.json#ability_nurse_leech_therapy_leech_desc +2 |
 | Nurse Harrow · Leech Therapy | self | 100% |  | base | of drained health on pickup | text | english.json#ability_nurse_leech_therapy_leech_desc +1 |
-| Paige · Rallying Charge | ally | 125 HP |  | base | increases with distance traveled | text | english.json#ability_bookworm_knightcharge_desc +1 |
+| Paige · Rallying Charge | ally | 125 HP |  | base | increases with distance traveled | text | english.json#ability_bookworm_knightcharge_desc +2 |
 | Radiant Regeneration (item) | self | 4 HP/s | 7s | base | spirit damage to a hero, stacks on distinct heroes | text | english.json#upgrade_mystic_regeneration_desc +2 |
 | Radiant Regeneration (item) | self | 40 HP |  | base | ability cast in combat | text | english.json#upgrade_resonant_healing_desc +1 |
 | Rebuttal (item) | self | 100% of damage parried |  | base | successful parry against hero | text | english.json#upgrade_melee_rebuttal_desc +1 |
-| Rem · Tag Along | ally+self | 42 HP/s | 2s | base | after burst | text | english.json#ability_familiar_attach_desc +2 |
-| Rem · Tag Along | ally+self | 15% missing HP |  | base | burst once per ally | text | english.json#ability_familiar_attach_desc +1 |
+| Rem · Tag Along | ally+self | 42 HP/s | 2s | base | after burst | text | english.json#ability_familiar_attach_desc +3 |
+| Rem · Tag Along | ally+self | 15% missing HP |  | base | burst once per ally | text | english.json#ability_familiar_attach_desc +2 |
 | Rescue Beam (item) | ally/self | 20% max HP | 2.5s | base | target and caster over channel | text | english.json#upgrade_rescue_beam_desc +2 |
 | Restorative Locket (item) | self | 16 HP |  | base | per stack from enemy ability casts within 32m, up to 25 | text | english.json#upgrade_restorative_locket_active_desc +1 |
 | Restorative Shot (item) | self | 50 HP |  | base | next bullet hits a hero | text | english.json#upgrade_medic_bullets_desc +1 |
 | Silver · Lycan Curse | self | 30% |  | base | of missing health on transform | file | ability-cards.json#hero_werewolf.4.Info1 +1 |
-| Silver (Transformed) · Go For The Throat | self | 40% |  | base | of damage dealt | text | english.json#ability_werewolf_frenzy_desc +1 |
+| Silver (Transformed) · Go For The Throat | self | 40% |  | base | of damage dealt | text | english.json#ability_werewolf_frenzy_desc +2 |
 | Silver (Transformed) · Lycan Curse | self | 30% |  | base | of missing health on transform | file | ability-cards.json#hero_werewolf_transformed.4.Info1 +1 |
 | Veil Walker (item) | self | 85 HP |  | base | crossing a cosmic veil | text | english.json#upgrade_veil_walker_desc +1 |
-| Victor · Jumpstart | self | 100 HP total | 4.5s | base | decaying regen after self damage | text | english.json#ability_frank_selfzap_desc +2 |
-| Victor · Pain Battery | self | 15% |  | T3 | missing health on hero hit | text | english.json#ability_frank_shocktarget2_t3_desc +1 |
-| Violet · Still Life | self | 15 HP/s | 4s | T1 | while drawing | text | english.json#ability_artist_tether_t1_desc +2 |
-| Viscous · The Cube | ally/self | 40 HP/s | 3s | base | while cubed | text | english.json#viscous_restorative_goo_desc +2 |
-| Warden · Last Stand | self | 70% | 6s | base | of pulse damage to heroes | text | english.json#ability_warden_riot_protocol_desc +2 |
-| Wraith · Card Trick | self | 45 HP |  | base | heart or joker hits hero | inferred | ability-cards.json#hero_wraith.1.Info3 +2 |
-| Yamato · Crimson Slash | self | 55 HP |  | base | hit hero | text | english.json#citadel_ability_healing_slash_desc +1 |
+| Victor · Jumpstart | self | 100 HP total | 4.5s | base | decaying regen after self damage | text | english.json#ability_frank_selfzap_desc +4 |
+| Victor · Pain Battery | self | 15% |  | T3 | missing health on hero hit | text | english.json#ability_frank_shocktarget2_t3_desc +2 |
+| Violet · Still Life | self | 15 HP/s | 4s | T1 | while drawing | text | english.json#ability_artist_tether_t1_desc +3 |
+| Viscous · The Cube | ally/self | 40 HP/s | 3s | base | while cubed | text | english.json#viscous_restorative_goo_desc +3 |
+| Warden · Last Stand | self | 70% | 6s | base | of pulse damage to heroes | text | english.json#ability_warden_riot_protocol_desc +4 |
+| Wraith · Card Trick | self | 45 HP |  | base | heart or joker hits hero | inferred | ability-cards.json#hero_wraith.1.Info3 +3 |
+| Yamato · Crimson Slash | self | 55 HP |  | base | hit hero | text | english.json#citadel_ability_healing_slash_desc +2 |
 | Yamato · Crimson Slash | self | 6% |  | T2 | of max health on hero hit | text | english.json#citadel_ability_healing_slash_t2_desc +1 |
 | Yamato · Shadow Transformation | self | 15% max HP |  | base | hero kill | text | english.json#citadel_ability_infinity_slash_desc +1 |
 

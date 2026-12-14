@@ -111,7 +111,7 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **fire rate slow** · Alchemical Flask (slot 1): 30%, T3 [text english.json#ability_warden_crowd_control_t3_desc +1]
+- **fire rate slow** · Alchemical Flask (slot 1): 30%, duration: not stated: slow (SlowDuration) or weapon debuff (DebuffDuration) timer, T3 [text english.json#ability_warden_crowd_control_t3_desc +1]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -130,14 +130,14 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **stamina loss** · Alchemical Flask (slot 1): 1 stamina, T1 [text english.json#ability_warden_crowd_control_t1_desc +1]
-- **weapon damage reduction** · Alchemical Flask (slot 1): 30%, 7s, base [text english.json#ability_warden_crowd_control_desc +2]
+- **weapon damage reduction** · Alchemical Flask (slot 1): 30%, 7s, base, T2 55% [text english.json#ability_warden_crowd_control_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **root** · Binding Word (slot 3): 1.75s, base, target fails to escape [text english.json#ability_warden_lock_down_desc +2]
+- **root** · Binding Word (slot 3): 1.75s, base, T2 2.5s, target fails to escape [text english.json#ability_warden_lock_down_desc +3]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -145,7 +145,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **silence** · Binding Word (slot 3): T3, until escape or immobilization [text english.json#ability_warden_lock_down_t3_desc]
+- **silence** · Binding Word (slot 3): duration: until the target escapes or is rooted, T3, until escape or immobilization [text english.json#ability_warden_lock_down_t3_desc]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -155,13 +155,13 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **barrier** · Willpower (slot 2): self, 125 HP, 5s, base [text english.json#ability_warden_high_alert_desc +2]
-- **move speed** · Willpower (slot 2): self, 20%, 5s, base [text english.json#ability_warden_high_alert_desc +2]
+- **barrier** · Willpower (slot 2): self, 125 HP +0.8 x SP, 5s, base, T1 175 HP, T2 7s, T3 175 HP [text english.json#ability_warden_high_alert_desc +5]
+- **move speed** · Willpower (slot 2): self, 20%, 5s, base, T1 40%, T2 7s [text english.json#ability_warden_high_alert_desc +4]
 - **outgoing damage amp** · Binding Word (slot 3): self, 20%, 5s, T1, Warden's bullets against trapped heroes only [text english.json#ability_warden_lock_down_t1_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
-- **bullet resist** · Last Stand (ultimate): self, 50%, base, channeling [text english.json#ability_warden_riot_protocol_desc +1]
-- **healing** · Last Stand (ultimate): self, 70%, 6s, base, of pulse damage to heroes [text english.json#ability_warden_riot_protocol_desc +2]
-- **spirit resist** · Last Stand (ultimate): self, 50%, base, channeling [text english.json#ability_warden_riot_protocol_desc +1]
+- **bullet resist** · Last Stand (ultimate): self, 50%, base, T3 80%, channeling [text english.json#ability_warden_riot_protocol_desc +2]
+- **healing** · Last Stand (ultimate): self, 70%, 6s, base, T2 90%, T3 10s, of pulse damage to heroes [text english.json#ability_warden_riot_protocol_desc +4]
+- **spirit resist** · Last Stand (ultimate): self, 50%, base, T3 80%, channeling [text english.json#ability_warden_riot_protocol_desc +2]
 - **unstoppable** · Last Stand (ultimate): self, T3, channeling [text english.json#ability_warden_riot_protocol_t3_desc]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

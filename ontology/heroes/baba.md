@@ -115,25 +115,22 @@ Caution, not counted in full: Threadsap, Granny Long Legs (reasons listed above)
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **pull** · Threadsap (slot 1): 7 m, T3, on hit [text english.json#ability_baba_bubbling_brew_t3_desc +1]
+- **pull** · Threadsap (slot 1): 7 m, 0.6s (not extended by duration items), T3, on hit [text english.json#ability_baba_bubbling_brew_t3_desc +2]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit power reduction** · Threadsap (slot 1): 10 Spirit, 10s, base, steal Spirit [text english.json#ability_baba_bubbling_brew_desc +2]
+- **spirit power reduction** · Threadsap (slot 1): 10 Spirit, 10s, base, T2 16s, steal Spirit [text english.json#ability_baba_bubbling_brew_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockback** · Granny Long Legs (slot 2): 0.45s, base, light melee [text english.json#ability_baba_bench_run_desc +1]
+- **knockback** · Granny Long Legs (slot 2): 0.45s (not extended by duration items), base, light melee [text english.json#ability_baba_bench_run_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockup** · Granny Long Legs (slot 2): 0.3s, base, heavy melee [text english.json#ability_baba_bench_run_desc +1]
+- **knockup** · Granny Long Legs (slot 2): 0.3s (not extended by duration items), base, heavy melee [text english.json#ability_baba_bench_run_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **slow** · Granny Long Legs (slot 2): 50%, 2s, base, heavy melee [text english.json#ability_baba_bench_run_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
@@ -145,14 +142,14 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage over time** · Baba's Brew (slot 3): 12 spirit DPS, 8s, base, burn brew [text english.json#ability_baba_hexing_brew_desc +2]
+- **damage over time** · Baba's Brew (slot 3): 12 spirit DPS +0.13 x SP, 8s, base, T3 13.3333 spirit DPS, burn brew [text english.json#ability_baba_hexing_brew_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **silence** · Baba's Brew (slot 3): 2.75s, base, silence brew [text english.json#ability_baba_hexing_brew_desc +1]
+- **silence** · Baba's Brew (slot 3): 2.75s, base, T3 4.0833s, silence brew [text english.json#ability_baba_hexing_brew_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -160,20 +157,20 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit resist shred** · Baba's Brew (slot 3): 15%, 8s, base, burn brew [text english.json#ability_baba_hexing_brew_desc +2]
+- **spirit resist shred** · Baba's Brew (slot 3): 15%, 8s, base, T3 13.6667%, burn brew [text english.json#ability_baba_hexing_brew_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **hex** · Feed The Birds (ultimate): 2.75s, base, maximum at end of channel, scales with bread count [text english.json#ability_baba_ultimate_2_desc +1]
+- **hex** · Feed The Birds (ultimate): 2.75s, base, T3 3.25s, maximum at end of channel, scales with bread count [text english.json#ability_baba_ultimate_2_desc +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Feed The Birds (ultimate): 32%, base, maximum while stacking bread [text english.json#ability_baba_ultimate_2_desc +1]
+- **slow** · Feed The Birds (ultimate): 32%, duration: builds during the channel, base, T1 64%, maximum while stacking bread [text english.json#ability_baba_ultimate_2_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -186,9 +183,9 @@ On enemies:
 
 On self and allies:
 - **melee lifesteal** · Granny Long Legs (slot 2): self, 50%, T3 [text english.json#ability_baba_bench_run_t3_desc +1]
-- **melee resist** · Granny Long Legs (slot 2): self, 25%, 10s, base [text english.json#ability_baba_bench_run_desc +2]
-- **move speed** · Granny Long Legs (slot 2): self, 5 m/s, 10s, base [text english.json#ability_baba_bench_run_desc +2]
-- **barrier** · Baba's Brew (slot 3): ally, 90 HP, 8s, base, barrier brew [inferred english.json#ability_baba_hexing_brew_desc +2]
+- **melee resist** · Granny Long Legs (slot 2): self, 25%, 10s, base, T3 40% [text english.json#ability_baba_bench_run_desc +3]
+- **move speed** · Granny Long Legs (slot 2): self, 5 m/s, 10s, base, T1 7.5 m/s [text english.json#ability_baba_bench_run_desc +3]
+- **barrier** · Baba's Brew (slot 3): ally, 90 HP +0.7 x SP, 8s, base, T3 91.3333 HP, barrier brew [inferred english.json#ability_baba_hexing_brew_desc +3]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Baba's Brew (slot 3): channel 1.0 s; Channelled, CannotCancel, CooldownOnChannelEnd, HoldsAtMaxChannel

@@ -120,21 +120,21 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bleed** · Stalker's Mark (slot 2): 2% current HP/s, 5s, base, first target [text english.json#drifter_shadow_mark_desc +2]
+- **bleed** · Stalker's Mark (slot 2): 2% current HP/s +0.015 x SP, 5s, base, T2 8s, T3 3.5% current HP/s, first target [text english.json#drifter_shadow_mark_desc +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bullet resist shred** · Stalker's Mark (slot 2): 8%, 5s, T1 [text english.json#drifter_shadow_mark_t1_desc +2]
+- **bullet resist shred** · Stalker's Mark (slot 2): 8%, 5s, T1, T2 8s [text english.json#drifter_shadow_mark_t1_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **healing reduction** · Stalker's Mark (slot 2): 40%, 5s, T3 [text english.json#drifter_shadow_mark_t3_desc +2]
+- **healing reduction** · Stalker's Mark (slot 2): 40%, 8s, T3 [text english.json#drifter_shadow_mark_t3_desc +3]
   - confirmed · Leech reduces (innate)
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
@@ -148,7 +148,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **vision reduction** · Eternal Night (ultimate): 15 m, 6.5s, base, nearby enemy heroes; vision limited to this distance [text english.json#drifter_darkness_desc +2]
+- **vision reduction** · Eternal Night (ultimate): 15 m, 6.5s, base, T3 9.25s, nearby enemy heroes; vision limited to this distance [text english.json#drifter_darkness_desc +3]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -156,9 +156,9 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Bloodscent (slot 3): self, 24%, T2, missing health on isolated hero death [text english.json#ability_drifter_hunger_t2_desc +1]
+- **healing** · Bloodscent (slot 3): self, 24%, T2, missing health on isolated hero death [text english.json#ability_drifter_hunger_t2_desc +2]
 - **move speed** · Bloodscent (slot 3): self, 3 m/s, T1, around an isolated enemy hero [text english.json#ability_drifter_hunger_t1_desc +1]
-- **outgoing damage amp** · Bloodscent (slot 3): self, 15%, base, isolated target per passive card [text english.json#ability_drifter_hunger_passive_desc +1]
+- **outgoing damage amp** · Bloodscent (slot 3): self, 15%, base, T3 27%, isolated target per passive card [text english.json#ability_drifter_hunger_passive_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **weapon damage** · Bloodscent (slot 3): self, 3 weapon damage, base, permanent, per isolated hero death nearby [text english.json#ability_drifter_hunger_passive_desc +2]
 

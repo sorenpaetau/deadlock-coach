@@ -120,10 +120,9 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockback** · Pillow Toss (slot 1): 0.4s, base [text english.json#ability_familiar_ability02_desc +1]
+- **knockback** · Pillow Toss (slot 1): 0.4s (not extended by duration items), base [text english.json#ability_familiar_ability02_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **slow** · Pillow Toss (slot 1): 36%, 3s, base, fading [file ability-cards.json#hero_familiar.1.Info1 +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
@@ -135,26 +134,26 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **dash reduction** · Naptime (ultimate): 20%, base, in gaze [text english.json#ability_familiar_ability01_desc +1]
+- **dash reduction** · Naptime (ultimate): 20%, duration: while in the gaze, base, in gaze [text english.json#ability_familiar_ability01_desc +1]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **movement silence** · Naptime (ultimate): base, in gaze [text english.json#ability_familiar_ability01_desc]
+- **movement silence** · Naptime (ultimate): duration: while in the gaze, base, in gaze [text english.json#ability_familiar_ability01_desc]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **sleep** · Naptime (ultimate): 4s, base, channel ends [text english.json#ability_familiar_ability01_desc +1]
+- **sleep** · Naptime (ultimate): 4s, base, T2 4.75s, channel ends [text english.json#ability_familiar_ability01_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Naptime (ultimate): 20%, base, in gaze [text english.json#ability_familiar_ability01_desc +1]
+- **slow** · Naptime (ultimate): 20%, duration: while in the gaze, base, in gaze [text english.json#ability_familiar_ability01_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -165,7 +164,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **stamina loss** · Naptime (ultimate): 1 stamina, T1, on waking [text english.json#ability_familiar_ability01_t1_desc +1]
-- **stamina regen lock** · Naptime (ultimate): T1, asleep [text english.json#ability_familiar_ability01_t1_desc]
+- **stamina regen lock** · Naptime (ultimate): 4s, T1, T2 4.75s, asleep [text english.json#ability_familiar_ability01_t1_desc +2]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -174,8 +173,8 @@ On enemies:
 
 On self and allies:
 - **barrier amp** · Tag Along (slot 2): self, 35%, T2, while napping [text english.json#ability_familiar_attach_t2_desc +1]
-- **healing** · Tag Along (slot 2): ally+self, 42 HP/s, 2s, base, after burst [text english.json#ability_familiar_attach_desc +2]
-- **healing** · Tag Along (slot 2): ally+self, 15% missing HP, base, burst once per ally [text english.json#ability_familiar_attach_desc +1]
+- **healing** · Tag Along (slot 2): ally+self, 42 HP/s +0.4 x SP, 2s, base, T3 42 HP/s, after burst [text english.json#ability_familiar_attach_desc +3]
+- **healing** · Tag Along (slot 2): ally+self, 15% missing HP +0.03 x SP, base, T3 15% missing HP, burst once per ally [text english.json#ability_familiar_attach_desc +2]
 - **invulnerability** · Tag Along (slot 2): self, base, immune to damage while napping; knocked off by an ultimate stun [wiki Rem#(section not recorded)]
 - **item duration** · Tag Along (slot 2): self, 35%, T2, while napping [text english.json#ability_familiar_attach_t2_desc +1]
 - **item range** · Tag Along (slot 2): self, 35%, T2, while napping [text english.json#ability_familiar_attach_t2_desc +1]
@@ -183,9 +182,9 @@ On self and allies:
 - **spirit power** · Tag Along (slot 2): self, 35 Spirit, 10s, T3, while napping and after [text english.json#ability_familiar_attach_t3_desc +2]
 - **spirit power** · Tag Along (slot 2): self, 15%, 10s, T3, while napping and after [text english.json#ability_familiar_attach_t3_desc +2]
 - **untargetable** · Tag Along (slot 2): self, base, untargetable while napping [wiki Rem#(section not recorded)]
-- **move speed** · Lil Helpers (slot 3): ally, 3 m/s, 8s, base, fading on followed hero [text english.json#ability_familiar_helpinghands_desc +2]
-- **spirit resist** · Lil Helpers (slot 3): ally, 12%, 8s, base, following hero, can be cast during Tag Along [text english.json#ability_familiar_helpinghands_desc +2]
-- **damage resist** · Naptime (ultimate): self, 30%, base, while channeling [file ability-cards.json#hero_familiar.4.Info1 +1]
+- **move speed** · Lil Helpers (slot 3): ally, 3 m/s, 8s, base, T1 4.5 m/s, fading on followed hero [text english.json#ability_familiar_helpinghands_desc +3]
+- **spirit resist** · Lil Helpers (slot 3): ally, 12%, 8s, base, T3 27%, following hero, can be cast during Tag Along [text english.json#ability_familiar_helpinghands_desc +3]
+- **damage resist** · Naptime (ultimate): self, 30%, base, T3 80%, while channeling [file ability-cards.json#hero_familiar.4.Info1 +2]
 - **unstoppable** · Naptime (ultimate): self, T3, channeling [text english.json#ability_familiar_ability01_t3_desc]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):

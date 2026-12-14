@@ -142,7 +142,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage over time** · Affliction (ultimate): 32 spirit DPS, 10s, base, non-lethal, no item procs [text english.json#synth_affliction_desc +2]
+- **damage over time** · Affliction (ultimate): 32 spirit DPS +0.21 x SP, 10s, base, T2 13s, T3 45 spirit DPS, non-lethal, no item procs [text english.json#synth_affliction_desc +4]
   - confirmed (wiki) · Divine Barrier removes (active) — also removes ultimate debuffs
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
@@ -150,7 +150,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **outgoing damage amp** · Barrage (slot 1): self, 6%, 15s, base, per projectile hitting a hero [text english.json#synth_barrage_desc +2]
+- **outgoing damage amp** · Barrage (slot 1): self, 6%, 15s, base, T3 10%, per projectile hitting a hero [text english.json#synth_barrage_desc +3]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)
 - **outgoing damage amp** · Flying Cloak (slot 2): self, 5 weapon damage, 6s, T2 [text english.json#synth_plasma_flux_t2_desc +2]
   - by rule · Cursed Relic removes (active) (holder cost: damage reduction 25% 3.25s)

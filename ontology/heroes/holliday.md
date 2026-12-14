@@ -109,21 +109,19 @@ The calculator applies weapon damage to bullets only, so weapon-scaled ability d
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **damage over time** · Powder Keg (slot 1): 13.3333 DPS, 3s, base, burn stacks across barrels [text english.json#ability_explosive_barrel_desc +2]
+- **damage over time** · Powder Keg (slot 1): 13.3333 DPS +0.175 x SP, 3s, base, T3 26.6666 DPS, burn stacks across barrels [text english.json#ability_explosive_barrel_desc +3]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **knockup** · Powder Keg (slot 1): 0.4s, base, barrel explodes [text english.json#ability_explosive_barrel_desc +1]
+- **knockup** · Powder Keg (slot 1): 0.4s (not extended by duration items), base, barrel explodes [text english.json#ability_explosive_barrel_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **knockup** · Bounce Pad (slot 2): base, any hero on pad [text english.json#ability_bounce_pad_desc]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **stun** · Bounce Pad (slot 2): 0.7s, T3, stomp [text english.json#ability_bounce_pad_t3_desc +1]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
@@ -136,7 +134,7 @@ On enemies:
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Crackshot (slot 3): 40%, 2s, base, fading penalty on headshot off cooldown [text english.json#ability_crackshot_desc +2]
+- **slow** · Crackshot (slot 3): 40%, 2s, base, T1 60%, fading penalty on headshot off cooldown [text english.json#ability_crackshot_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -147,11 +145,10 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **pull** · Spirit Lasso (ultimate): 2.25s, base, extended when using Bounce Pad [text english.json#ability_gravity_lasso_desc +2]
+- **pull** · Spirit Lasso (ultimate): 2.25s, base, T2 3s, extended when using Bounce Pad [text english.json#ability_gravity_lasso_desc +3]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **stun** · Spirit Lasso (ultimate): 2.25s, base, extended when using Bounce Pad [text english.json#ability_gravity_lasso_desc +2]
+- **stun** · Spirit Lasso (ultimate): 2.25s, base, T2 3s, extended when using Bounce Pad [text english.json#ability_gravity_lasso_desc +3]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - by rule · Counterspell blocks (passive)

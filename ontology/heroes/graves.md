@@ -122,7 +122,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **root** · Grasping Hands (slot 2): 1s, base, passes through rift [text english.json#ability_necro_zombiewall_desc +1]
+- **root** · Grasping Hands (slot 2): 1s, base, T3 1.75s, passes through rift [text english.json#ability_necro_zombiewall_desc +2]
   - confirmed · Unstoppable blocks (active)
   - confirmed · Indomitable removes (passive)
   - confirmed (wiki) · Dispel Magic removes (active)
@@ -130,14 +130,14 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **spirit resist shred** · Essence Theft (slot 3): 10%, base, maximum stolen per target [text english.json#ability_necro_fear_desc +1]
+- **spirit resist shred** · Essence Theft (slot 3): 10%, duration: not stated on the card, base, T1 15%, maximum stolen per target [text english.json#ability_necro_fear_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **weapon damage reduction** · Essence Theft (slot 3): 25 weapon damage, base, maximum weapon damage stolen per target, over time [text english.json#ability_necro_fear_desc +1]
+- **weapon damage reduction** · Essence Theft (slot 3): 25 weapon damage +0.25 x SP, duration: not stated on the card, base, T2 45 weapon damage, maximum weapon damage stolen per target, over time [text english.json#ability_necro_fear_desc +2]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -156,7 +156,7 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **healing** · Jar of Dead (slot 1): self, 5 HP, T1, per death pickup [text english.json#ability_necro_hauntingskull_t1_desc +1]
+- **healing** · Jar of Dead (slot 1): self, 5 HP +0.16 x SP, T1, per death pickup [text english.json#ability_necro_hauntingskull_t1_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Borrowed Decree (slot ult): channel 0.66 s; Channelled, CannotCancel, CooldownOnChannelEnd, **RefundFull**

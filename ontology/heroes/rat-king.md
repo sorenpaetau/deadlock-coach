@@ -117,7 +117,7 @@ Caution, not counted in full: Scrap Grenade, Rat Swarm, Rule, Ratannia! (reasons
 Generated from `ontology/structured/` through `query.py`: `effects_table()` rows for this hero (effect, ability, target if not an enemy, magnitude, duration, first upgrade tier, condition, [tag source]) and, under each effect that works against enemies, `answers_for_hero_rows()`: the shop items that block, remove or reduce it, each marked confirmed / confirmed (wiki) / by rule / inferred / gets through (wiki) / not removed (wiki). Rules and modes: `ontology/mechanics/effects.md`.
 
 On enemies:
-- **slow** · Scrap Grenade (slot 1): 40%, 4s, base, final detonation [text english.json#ability_ratking_scrap_grenade_big_explosion_desc +2]
+- **slow** · Scrap Grenade (slot 1): 40%, 4s, base, T3 40%, final detonation [text english.json#ability_ratking_scrap_grenade_big_explosion_desc +3]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -128,7 +128,7 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Scrap Grenade (slot 1): 20%, 4s, base, regular detonation [text english.json#ability_ratking_scrap_grenade_desc +2]
+- **slow** · Scrap Grenade (slot 1): 20% +0.08 x SP, 4s, base, regular detonation [text english.json#ability_ratking_scrap_grenade_desc +2]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -139,14 +139,14 @@ On enemies:
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **bullet resist shred** · Rat Swarm (slot 2): 1%, 4s, base, per bite [text english.json#ability_ratking_ratnibble_desc +2]
+- **bullet resist shred** · Rat Swarm (slot 2): 1%, 4s, base, T2 8s, T3 2%, per bite [text english.json#ability_ratking_ratnibble_desc +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **damage over time** · Rat Swarm (slot 2): 8 spirit damage per bite, 4s, base, per bite of each attached rat, dash shakes one off [text english.json#ability_ratking_ratnibble_desc +2]
+- **damage over time** · Rat Swarm (slot 2): 8 spirit damage per bite +0.08 x SP, 4s, base, T2 8s, T3 16 spirit damage per bite, per bite of each attached rat, dash shakes one off [text english.json#ability_ratking_ratnibble_desc +4]
   - confirmed (wiki) · Dispel Magic removes (active)
   - by rule · Divine Barrier removes (active)
   - by rule · Cheat Death removes (passive) (holder cost: healing reduction 60% 4.5s; damage reduction 60% 4.5s)
@@ -154,11 +154,10 @@ On enemies:
   - by rule · Unstoppable blocks (active)
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 - **ability trigger** · Rule, Ratannia! (ultimate): base, rats from the banner slam hit enemies [text english.json#ability_ratking_standard_bearer_slam_desc]
-- **knockup** · Rule, Ratannia! (ultimate): 1.2s, base, banner slam [text english.json#ability_ratking_standard_bearer_slam_desc +1]
+- **knockup** · Rule, Ratannia! (ultimate): 1.2s (not extended by duration items), base, banner slam [text english.json#ability_ratking_standard_bearer_slam_desc +1]
   - by rule · Counterspell blocks (passive)
   - by rule · Unstoppable blocks (active)
-  - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
-- **slow** · Rule, Ratannia! (ultimate): 40%, base, banner slam [text english.json#ability_ratking_standard_bearer_slam_desc +1]
+- **slow** · Rule, Ratannia! (ultimate): 40%, duration: not stated in files, base, banner slam [text english.json#ability_ratking_standard_bearer_slam_desc +1]
   - inferred · Unstoppable blocks (active)
   - confirmed · Magic Carpet blocks (active)
   - confirmed · Enduring Speed reduces (passive)
@@ -170,13 +169,13 @@ On enemies:
   - by rule · shorter duration (debuff resist): Debuff Reducer 25%, Spellbreaker 25%, Unstoppable 25%, Weighted Shots 22%, Blood Tribute 8%, Blood Tribute 35%, Frenzy 40%, Scourge 20%
 
 On self and allies:
-- **barrier** · Royal Pestments (slot 3): self, 15% max HP, 6s, base, does not benefit from resists [text english.json#ability_ratking_ratarmor_desc +2]
-- **bullet deflect** · Royal Pestments (slot 3): self, 15%, 6s, base, chance per bullet while the armor holds, deflected back at the attacker [text english.json#ability_ratking_ratarmor_desc +2]
+- **barrier** · Royal Pestments (slot 3): self, 15% max HP, 6s, base, T1 10s, T3 25% max HP, does not benefit from resists [text english.json#ability_ratking_ratarmor_desc +4]
+- **bullet deflect** · Royal Pestments (slot 3): self, 15% +0.1 x SP, 6s, base, T1 10s, T2 35%, chance per bullet while the armor holds, deflected back at the attacker [text english.json#ability_ratking_ratarmor_desc +4]
 - **damage cap** · Royal Pestments (slot 3): self, 250 damage per hit, T3, any single hit capped while wearing it [text english.json#ability_ratking_ratarmor_t3_desc +1]
-- **damage resist** · Rule, Ratannia! (ultimate): ally, 15%, base, near banner [text english.json#ability_ratking_standard_bearer_desc +2]
+- **damage resist** · Rule, Ratannia! (ultimate): ally, 15%, base, T3 25%, near banner [text english.json#ability_ratking_standard_bearer_desc +3]
 - **damage resist** · Rule, Ratannia! (ultimate): ally, base, the wiki calls this pure damage resist and lists the banner as its only source [wiki Damage_Resistance#(section not recorded)]
 - **fire rate** · Rule, Ratannia! (ultimate): ally, base, planted banner [text english.json#ability_ratking_standard_bearer_flag_desc]
-- **move speed** · Rule, Ratannia! (ultimate): ally, 5 m/s, base, near banner [text english.json#ability_ratking_standard_bearer_desc +1]
+- **move speed** · Rule, Ratannia! (ultimate): ally, 5 m/s, base, T1 7 m/s, near banner [text english.json#ability_ratking_standard_bearer_desc +2]
 
 Channels and interrupt flags (`channels_and_interrupts.md`, [file]):
 - Rule, Ratannia! (slot ult): channel — s; Channelled

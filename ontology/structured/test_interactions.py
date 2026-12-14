@@ -375,6 +375,57 @@ class InteractionTests(unittest.TestCase):
         m = query.graph_for("matchup", "Haze", "Warden")
         self.assertTrue({n["id"] for n in g["nodes"]} <= {n["id"] for n in m["nodes"]})
 
+    # Timers (2026-12-13): values checked by hand against the tooltip text in english.json.
+    def _row(self, s, o):
+        return next(r for r in query.applications if r["s"] == s and r["o"] == o)
+
+    def test_timer_facts(self):
+        # Static Charge: "+1.1s Stun Duration" at T3 on a 0.9s stun; the 3.5s delay has no duration marker.
+        stun = self._row("ability:seven_static_charge", "effect:stun")["q"]
+        self.assertEqual((stun["duration_s"], stun["tiers"], stun["duration_scales"]),
+                         (0.9, [{"tier": 3, "duration_s": 2.0}], True))
+        self.assertIs(self._row("ability:seven_static_charge", "effect:static_charge")["q"]["duration_scales"], False)
+        timing = {t["field"]: t for t in query.entities["ability:seven_static_charge"]["timing"]}
+        self.assertEqual((timing["AbilityCooldown"]["value"], timing["AbilityCooldown"]["tiers"]),
+                         (42.0, [{"tier": 1, "value": 22.0}]))
+        self.assertEqual(timing["ShockDelay"]["scales"], [])
+        # Stalker's Mark: T2 "+3s Duration" also lengthens the T3 anti-heal (5s -> 8s).
+        self.assertEqual(self._row("ability:drifter_stalker_s_mark", "effect:healing_reduction")["q"]["duration_s"], 8)
+        # Telekinesis: slam debuffs 2.25s, T3 "+1.5s Debuff Duration".
+        slow = self._row("ability:wraith_telekinesis", "effect:slow")["q"]
+        self.assertEqual((slow["duration_s"], slow["tiers"]), (2.25, [{"tier": 3, "duration_s": 3.75}]))
+        # Blank durations carry a reason.
+        for r in query.applications:
+            q = r["q"]
+            if q["target"] == "enemy":
+                self.assertTrue("duration_s" in q or q.get("duration_note"), (r["s"], r["o"]))
+                self.assertTrue("magnitude" in q or q.get("magnitude_note"), (r["s"], r["o"]))
+        # Timer modifiers: Superior Duration 28% on all abilities; Extra Charge +1.
+        mods = {(m["holder"], m["effect"]): m for m in query.timer_modifiers()}
+        self.assertEqual(mods["Superior Duration", "ability_duration"]["magnitude"], 28)
+        self.assertEqual(mods["Extra Charge", "ability_charges"]["magnitude"], 1)
+        self.assertEqual(mods["Debuff Reducer", "debuff_resist"]["magnitude"], 25)
+
+    def test_ability_numbers(self):
+        res = query.ability_numbers("Static Charge", tier=3, duration_pct=22, cdr_pct=20, target_resist_pct=25)
+        props = {p["field"]: p for p in res["properties"]}
+        self.assertAlmostEqual(props["AbilityCooldown"]["value"], 17.6)
+        self.assertEqual(props["ShockDelay"]["value"], 3.5)
+        stun = next(e for e in res["effects"] if e["effect"] == "stun")
+        self.assertAlmostEqual(stun["duration"]["value"], 2.0 * 1.22 * 0.75, places=3)
+        self.assertEqual([s["tag"] for s in stun["duration"]["steps"]], ["file", "file", "inferred", "inferred"])
+        self.assertTrue(res["uptime"])
+        # Base state returns the file values unchanged; Spirit adds coefficient x SP.
+        base = query.ability_numbers("Static Charge")
+        self.assertEqual(next(e for e in base["effects"] if e["effect"] == "stun")["duration"]["value"], 0.9)
+        storm = query.ability_numbers("Storm Cloud", spirit=100)
+        dps = next(e for e in storm["effects"] if e["effect"] == "periodic damage")["magnitude"]
+        self.assertAlmostEqual(dps["value"], 95 + 0.6 * 100)
+        card = query.hero_card("Seven", compact=True)
+        self.assertIn("cd 42s, T1 22s", card)
+        self.assertIn("stun → enemy 0.9s [T3 2s]", card)
+        self.assertIn("95 DPS +0.6/SP", card)
+
     # Fix 8: an alternative output folder, and determinism.
     def test_build_out_is_deterministic(self):
         with tempfile.TemporaryDirectory() as tmp:
