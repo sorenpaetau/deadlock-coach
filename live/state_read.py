@@ -137,7 +137,7 @@ def signed_k(v):
 
 def cap_of(q):
     """Capture time of a reading that keeps its order across midnight (file time when read_frame kept it)."""
-    return q['captured_epoch'] if q.get('captured_epoch') is not None else cap_of(q)
+    return T.capture_s(q)       # the else branch called cap_of(q) again: unbounded recursion on older readings
 
 
 def val(field):

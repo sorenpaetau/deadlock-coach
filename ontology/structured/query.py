@@ -415,6 +415,55 @@ def item_card(name, compact=False):
     return "\n".join(_compact_card(iid) if compact else _card(iid))
 
 
+def _fact_rows(eid):
+    """The relations and rules a card shows for one entity, as dicts (the compact card's effect lines as data):
+    verb, effect (lower-case name, None for a rule), effect_id, kind (the effect's kind), target, magnitude, unit,
+    duration_s, tier, part, condition, scaling, tag, src, and `line`, the compact card's own line for it."""
+    out = []
+    for r in relations + rules:
+        if r["s"] != eid or r["tag"] == "wiki" or ("o" in r and not r["o"].startswith("effect:")):
+            continue
+        q = r["q"]
+        o = r.get("o")
+        out.append({"verb": r["p"], "effect": _name(o).lower() if o else None, "effect_id": o,
+                    "kind": entities[o]["props"].get("kind") if o else r["o_class"].get("kind"),
+                    "covers": [] if o else list(r["o_class"].get("covers", [])),
+                    "target": q.get("target"), "also_self": bool(q.get("also_self") or q.get("can_self_cast")),
+                    "magnitude": q.get("magnitude"), "unit": q.get("unit", ""), "duration_s": q.get("duration_s"),
+                    "tier": q.get("at_tier", 0), "part": q.get("part"), "scope": q.get("scope"),
+                    "condition": q.get("condition") or "", "scaling": q.get("scaling", []), "tag": r["tag"],
+                    "src": r["src"], "line": _compact(r)})
+    return out
+
+
+def hero_card_rows(name):
+    """The hero card as data: {name, id, props (max_health, stamina, move_speed_mps), abilities: [{name, id, slot
+    ('1'..'3' or 'ult'), timing (the card's cooldown / charges / channel text), props, summary, distances,
+    effects (_fact_rows), upgrades [{tier, text}]}]} in slot order."""
+    hid = _find(name, "hero")
+    e = entities[hid]
+    abilities = []
+    for aid in sorted(_kit(hid), key=lambda a: (slots[a]["q"]["is_ultimate"], slots[a]["q"]["slot"])):
+        a = entities[aid]
+        s = slots[aid]["q"]
+        abilities.append({"name": a["name"], "id": aid, "slot": "ult" if s["is_ultimate"] else str(s["slot"]),
+                          "timing": _head_timing(a) if "timing" in a else "", "props": dict(a["props"]),
+                          "summary": (a.get("summary") or {}).get("text"),
+                          "distances": _range_text(a["ranges"]) if a.get("ranges") else "",
+                          "effects": _fact_rows(aid),
+                          "upgrades": [{"tier": u["tier"], "text": _upgrade_text(u)} for u in a.get("upgrades", [])]})
+    return {"name": e["name"], "id": hid, "props": dict(e["props"]), "abilities": abilities}
+
+
+def item_card_rows(name):
+    """The item card as data: {name, id, props (slot, tier, cost, activation, cooldown_s, stats), summary,
+    effects (_fact_rows)}."""
+    iid = _find(name, "item")
+    e = entities[iid]
+    return {"name": e["name"], "id": iid, "props": dict(e["props"]),
+            "summary": (e.get("summary") or {}).get("text"), "effects": _fact_rows(iid)}
+
+
 def team_cards(names, compact=True):
     """Cards for several heroes, separated by blank lines."""
     if isinstance(names, str):
