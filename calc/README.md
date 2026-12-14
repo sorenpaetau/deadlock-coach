@@ -1,103 +1,113 @@
-# deadlock_calc: naive item maths
+# deadlock_calc: item and ability maths
 
-One stdlib Python script. It loads the game files (build 6913) and prints a hero's numbers for a given soul
-count and item list: bullet damage, fire rate, burst / sustained DPS, Spirit Power, damage per cast of each
-ability, max health, resists and effective health. `--compare` adds each candidate item in turn and prints the
-change, also per 1,000 souls actually paid (an upgrade pays only the difference and replaces its component).
-Buying an upgrade consumes its component: if `--items` lists an item together with anything it upgrades into
-(directly or through a chain, e.g. Extra Spirit with Boundless Spirit), the component's stats and cost are dropped
-and a note says so. `--compare` uses the same chain rule, so Boundless Spirit over an owned Extra Spirit costs
-5,600 [inferred: that the shop discounts a component two steps down].
-Formulas and their sources: `ontology/mechanics/formulas.md`. Every guessed rule is a named setting at the top
-of `deadlock_calc.py`; the Sandbox test sheet at the end of `formulas.md` says how to settle each one.
+Stdlib Python (`deadlock_calc.py` plus `item_models.py`). It loads the game files (build 6913) and prints, for a
+hero, a soul count and an item list:
+
+- **Gun:** bullet damage, headshot, fire rate, clip, reload, burst / sustained DPS, falloff, DPS vs a target
+  after its resist and your shred, and **gun DPS in a fight** (headshot rate, resist-ignoring bullets, bullet
+  procs such as Tesla Bullets, Mystic Shot, Headhunter, Lucky Shot, Express Shot, Mercurial Magnum).
+- **Abilities, responding to the build:** per ability, cooldown (after cooldown reduction, including imbued and
+  ultimate-only sources), charges and time between charges, cast range, duration, every timer on the card
+  (stun, slow, lifetime...) with "not extended by duration items" where the card has no duration marker, the
+  timer **on the target after its debuff resist**, uptime (duration / cooldown), casts in a fight, each damage
+  line as base + coefficient x Spirit Power, and damage in a fight vs the target.
+- **Item damage in a fight:** Toxic Bullets, Mystic Burst, Tankbuster, Decay, Scourge, Alchemical Fire, Torment
+  Pulse, the active nukes (Cold Front, Arctic Blast, Silence Wave, Phantom Strike...), Spirit Burn, Lightning
+  Scroll, Focus Lens; plus damage to other enemies (Ricochet, Tesla jumps, Mystic Reverb), kept separate.
+- **Defence:** max health, regen, resists, debuff resist, lifesteal, effective HP; and **EHP in a fight**,
+  adding barriers (Grit, Ward, shields, Kevlar...), heals (Headhunter, Healing Nova, Medic Bullets...), bullet
+  immunity (Metal Skin), deflection (Plated Armor), and what you do to the enemy's damage (Inhibitor,
+  Juggernaut, Rusted Barrel, Silencer).
+- `--compare`: each candidate in turn, the change to every number above (ability cooldowns, durations,
+  uptime, damage per ability included), per 1,000 souls paid, the investment step it crosses, the item's
+  effects with their assumptions, the change at the low and high end of those assumptions, one "no number
+  for:" line (movement, stealth, crowd control, help to teammates...) and the unsettled rules it touches.
+
+Per-item notes (what each line becomes, with which assumption, and what has no number): `MODEL_NOTES.md`.
+Formulas and sources: `ontology/mechanics/formulas.md`, `timers.md`, `wiki_lookups.md` section 13.
 
 ```powershell
 $py = "C:\Users\Soren\AppData\Local\Programs\Python\Python313\python.exe"
-& $py calc\deadlock_calc.py Haze --souls 9000 --items "Rapid Rounds" "Extended Magazine" --compare "Headhunter" "Swift Striker"
-& $py calc\deadlock_calc.py Seven --level 15 --tiers 1,1,1,0 --target-spirit-resist 20
-& $py calc\deadlock_calc.py --selfcheck        # every hero and item loads; DPS vs the files' own values
+& $py -I calc\deadlock_calc.py Seven --souls 18000 --items "Extra Spirit" "Mystic Burst" "Extra Charge" --tiers 1,2,1,0 `
+      --imbue "Duration Extender:2" --target Haze --target-items "Debuff Reducer" `
+      --compare "Superior Cooldown" "Duration Extender" "Improved Spirit"
+& $py -I calc\deadlock_calc.py Haze --souls 20000 --items "Swift Striker" "Extended Magazine" "Headshot Booster" `
+      --target Abrams --target-items "Bullet Resilience" --compare "Toxic Bullets" "Tesla Bullets" "Headhunter"
+& $py -I calc\deadlock_calc.py --assumptions     # the assumption table
+& $py -I calc\deadlock_calc.py --item-notes      # per-item notes (source of MODEL_NOTES.md)
+& $py -I calc\deadlock_calc.py --selfcheck
 ```
 
-Options: `--souls N` (souls earned, sets boons) or `--level L`; default souls = cost of the items. `--tiers
-a,b,c,d` ability upgrade levels. `--range M` gun falloff at M metres. `--target-bullet-resist` /
-`--target-spirit-resist` (enemy %, for "vs target" numbers, with your own shred assumed on). `--barrier N`.
-`--data` / `--api` / `--sheets` point at the data folders (defaults: `data/deadlock-data/data`,
-`data/api_assets`, `out/heroes`).
+Options (old ones unchanged): `--souls N` or `--level L`; `--items`; `--compare`; `--tiers a,b,c,d`;
+`--range M`; `--target-bullet-resist`, `--target-spirit-resist`, `--target-crit-reduction`; `--barrier N`;
+`--data` / `--api` / `--sheets`. New: `--target HERO [--target-souls N] [--target-items ...]` (the target's max
+HP, resists, debuff resist and headshot reduction come from the calculator; explicit `--target-*` flags win),
+`--target-debuff-resist PCT`, `--target-hp N`, `--imbue "Item:slot"`, `--assume name=value` (repeatable),
+`--assumptions`, `--item-notes`.
 
-## Worked examples (real output, trimmed with "...")
+## Facts, assumptions and unsettled rules are printed apart
 
-**Gun carry: Haze, 9,000 souls, Rapid Rounds + Extended Magazine + Headshot Booster + Extra Health**
+- **Facts** come from the cards: every number an item or ability line contributes is read by its key, with its
+  Spirit Power and per-boon scaling.
+- **Assumptions** are about how a fight goes (fight length 10 s, 25% headshots, half the fight above 65% HP...).
+  They live in one table, `ASSUMPTIONS` at the top of `deadlock_calc.py`, each with a default, a low and a high
+  end. Every number that depends on one is printed with `[name=value]`; `--compare` adds the change at the low
+  and high end. Change any with `--assume fight_s=20 hs_rate=0.4`.
+- **Unsettled rules** (no file value, no wiki statement) stay named settings at the top of the script, listed
+  in `UNSETTLED`. A number that passes through one is marked `*NAME`, and the report ends with the list.
+  Rules the wiki settled on 2026-12-13 are tagged `[wiki]` there and are not flagged: several duration / CDR /
+  range sources combine as 1 - prod(1 - x); lifesteal the same way; Boundless Spirit's % multiplies total SP;
+  ability CDR does not touch items (Transcendent Cooldown's item CDR does) or time between charges; bonus
+  charges need a charged ability; debuff resist shortens durations, not delays; Ability Duration also lengthens
+  item effects (except fixed-total heals).
 
-```
-  bullet damage   8.93   (weapon damage +23%, x1.230)
-  DPS burst       92.7  (all headshots 153.0)   sustained 55.9
-+ Headhunter - Weapon T3, 3,200 souls, you pay 2,400 (replaces Headshot Booster)  [item's own stats modelled: partial]
-  Weapon investment 2,400 -> 4,800 souls: bonus +15% weapon dmg -> +46% weapon dmg   <- threshold crossed
-  sustained DPS                                            55.9       72.2      +16.4          6.81  +29.3%
-+ Toxic Bullets - Weapon T3, 3,200 souls, you pay 3,200  [item's own stats modelled: none]
-  sustained DPS                                            55.9       70.0      +14.1          4.40  +25.2%
-+ Swift Striker - Weapon T2, 1,600 souls, you pay 800 (replaces Rapid Rounds)  [item's own stats modelled: full]
-  sustained DPS                                            55.9       60.6       +4.7          5.89  +8.4%
-```
-Most of Headhunter's gain is the 4,800 Weapon investment step, not the item. Its headshot bonus is listed as
-not modelled.
+Two views of the target's resist: "after shred" assumes every shred you own is on the target (the old meaning,
+used for "sustained DPS vs target"); "fight average" multiplies each conditional shred by its uptime
+assumption and is used for every "in a fight" number.
 
-**Spirit caster: Seven, 12,000 souls, tiers 1,1,1,0, target 20% spirit resist**
+## Checks (`--selfcheck`, 2026-12-13)
 
-```
-SPIRIT  power 52.8
-      Damage: 35.0 + 0.792137 x SP = 76.8   vs target 61.5
-+ Improved Spirit ... you pay 800 (replaces Extra Spirit)
-  spirit power                                             52.8       64.8      +12.0         15.00  +22.7%
-  [2] Static Charge: Damage vs target                      61.5       69.1       +7.6          9.51  +12.4%
-+ Mystic Vulnerability ... you pay 1,600
-  [2] Static Charge: Damage vs target                      61.5       69.1       +7.7          4.78  +12.5%
-  note: its shred is assumed always on the target (ASSUME_OWN_SHRED_ON_TARGET)
-+ Boundless Spirit ... you pay 6,400
-  spirit power                                             52.8      137.8      +85.0         13.28  +160.9%
-```
-(Output from before the 2026-12-12 upgrade fix. If the build holds Extra Spirit, Boundless Spirit now replaces it
-and costs 5,600, so its gain is smaller.)
+- 45 of 45 heroes: burst and sustained DPS, per-boon gains, health and SP per boon match `hero-data.json`,
+  deadlock-api and the hero sheets: 0 mismatches (unchanged).
+- 156 of 156 items load and compute. **Every stat line of every item card is accounted for**: used as a plain
+  stat (19 items have only unconditional lines), read by an item model (137 items), or declared as having no
+  number with a category. 0 unaccounted lines; the check fails if a patch adds a line nobody handles.
+- Tooltip arithmetic: Extra Health, Extra Spirit, Rapid Rounds, Bullet Resilience, Extra Regen, Glass Cannon,
+  Debuff Reducer change their stat by exactly the card value; Superior Cooldown, Superior Duration and Greater
+  Expansion change a cooldown / duration / cast range by exactly the card %; Mystic Shot's proc equals 40 +
+  0.9 x SP at the SP the build gives; all 145 spirit-scaled ability damage lines agree with `ability-data.json`
+  (base and coefficient); timers.md's worked example (Static Charge T3 + Duration Extender vs 25% debuff resist
+  = 2.44 s / 1.83 s) reproduces.
+- Upgrade rule: Headshot Booster + Headhunter, and Extra Spirit + Boundless Spirit, equal the upgrade alone.
+- `eval/test_gameplay_regressions.py` CalculatorTests (written by the red team): 9 of 9 pass.
 
-**Tank: Abrams, 15,000 souls, six cheap items (4,800 Vitality spent)**
+## What is still not a number
 
-```
-  max health 2,917   regen 1.5/s   bullet resist 0.0%   spirit resist 0.0%
-+ Bullet Resilience - Vitality T3, 3,200 souls, you pay 3,200
-  EHP vs bullet                                           2,917      4,713     +1,796        561.23  +61.6%
-+ Spirit Resilience - Vitality T3, 3,200 souls, you pay 3,200
-  EHP vs spirit                                           2,917      4,376     +1,459        456.03  +50.0%
-+ Fortitude - Vitality T3, 3,200 souls, you pay 2,400 (replaces Extra Health)
-  EHP vs bullet                                           2,917      3,155       +238         99.27  +8.2%
-```
+- Movement, stealth and vision, aim (bullet speed, zoom), regen out of combat, souls and economy, NPC-only
+  stats, crowd control (stuns, slows, silences: their durations are printed, their value in a fight is not),
+  help to teammates, removing or blocking enemy effects (Dispel, Unstoppable, Spell parry), damage that
+  depends on what the enemy does (Return Fire, Witchmail, Rebuttal's return), Cheat Death. Each item's line
+  says which of these it has.
+- Weapon-scaled ability damage (Fixation, Chimera...): scales on bonus weapon damage only [wiki], the
+  per-ability formula is not in the files. Per-second ability damage with no duration on the card (Lightning
+  Ball): printed, not in the fight total (time on target unknown).
+- Shooting and casting compete for time; the fight total adds them anyway and says so.
+- Enhanced and Corrupted item variants.
+- Lines only in the cards' hidden `Other` block (Improved Spirit +75 HP, Refresher +15/+14 resist, Witchmail 7%
+  CDR...): not on the tooltip, not counted (`COUNT_HIDDEN_STATS`), listed in the output.
 
-## Checks (`--selfcheck`, 2026-12-12)
+## Sandbox tests (two minutes each, Hero Labs / sandbox)
 
-45 of 45 heroes and 156 of 156 shop items load. For all 45 heroes, base burst and sustained DPS match
-`hero-data.json` `Weapon.DPS` / `SustainedDPS`, the per-boon gain matches `LevelScaling.DPS` /
-`SustainedDPS`, health and per-boon health / SP match deadlock-api `heroes.json`, and DPS matches
-`out/heroes/*.md`: 0 mismatches. Items: 19 fully modelled, 120 partly, 17 not at all. Upgrade rule: Headshot
-Booster + Headhunter, and Extra Spirit + Boundless Spirit, give the same numbers as the upgrade alone.
-Re-run after the wiki settings (2026-12-12): output identical, 0 mismatches. What moved: "vs target" numbers
-with shred against a resisted target (Haze with Bullet Resist Shredder vs 30% bullet resist: 23.0% →
-20.0% resist after shred, sustained DPS at 30 m 26.6 → 27.7).
+Earlier tests S1-S15 are in `formulas.md`, the timer tests in `timers.md`. New ones from this pass:
 
-## Not modelled
-
-- Conditional, triggered, active and proc item effects (each is printed per item as "not modelled: ...").
-- Enhanced and Corrupted item variants. Melee, move speed, stamina, range (listed as "other stats").
-- Cooldown reduction, ability duration / range, DoT totals, crowd control, weapon-scaled ability damage.
-- Healing in a fight, anti-heal, barriers from items (`--barrier` adds a flat one).
-- The diminishing curves for lifesteal (summed here, which overstates), CDR, move speed, damage amps.
-- Resist cap, Armor Piercer / Tankbuster ignoring resist, spin-up time, burst timing within a clip.
-- Rules taken from the Deadlock Wiki (read 2026-12-12, `ontology/mechanics/wiki_lookups.md`; tagged `[wiki]`
-  in the settings, not yet tested in game): headshot = 1 + 0.65 × (1 + attacker crit bonus) × (1 − target
-  crit reduction); resists multiply; shreds multiply with each other and the total is subtracted from the
-  resist total, which can go below 0 (`SHRED_MODEL = "subtract_stacked"`); a hero's per-boon and per-SP
-  resists add to each other and count as one source; item fire-rate bonuses add; Vitality investment is % of
-  starting + boon health, flat item HP added after; falloff is linear.
-- Still guessed (settings at the top of the script): weapon damage items + investment add (the wiki formula
-  implies it but does not say it); Boundless Spirit % multiplies all SP; investment is a step function;
-  ability scale upgrades add; clip rounds.
-- `--target-crit-reduction PCT` applies the target's headshot reduction (hero-data `CritDamageReceivedPercent`:
-  Seven 55, Mo & Krill 20, Silver (Transformed) 20, Rem 10, Viscous 10).
+- **T1 build-up (BUILDUP_RULE).** Toxic Bullets on a slow-firing hero and a fast one
+  (Haze): count shots until the bleed icon appears on a dummy. If both need about 79 hits (100 / 1.28), build-up
+  is per hit; if the count differs, it scales with damage or fire rate.
+- **T2 Lucky Shot (LUCKY_SHOT).** Shoot a dummy with no other items; read a normal and a Lucky hit's number. Is
+  the bonus +100% of the bullet (2x) or something else?
+- **T3 Express Shot (EXPRESS_SHOT).** Same, after the 8 s cooldown: one shot or two with the +165%?
+- **T4 Heroic Aura on self (AURA_INCLUDES_SELF).** Check your bullet resist stat with and without Heroic Aura.
+- **T5 Falloff range items (FALLOFF_RANGE_ITEMS).** Long Range 8%: damage at the old falloff start + 1 m.
+- **T6 Hidden stats (COUNT_HIDDEN_STATS).** Buy Improved Spirit: does max health rise by 75? Buy Refresher: do
+  the resists rise by 15 / 14? Witchmail: do cooldowns drop by 7%?
+- **T7 Intensifying Magazine (INTENSIFY_RAMP).** Fire 1, 2, 3 s and read the bullet number: linear ramp?
