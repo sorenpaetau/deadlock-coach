@@ -188,6 +188,88 @@ def rules_block(items="full"):
     return "\n\n".join(parts)
 
 
+# Buy requests (round 2): the four mechanics pages (~45k chars) and the whole item list (~62k) were mostly unread by
+# the test coaches. A buy request gets these sections verbatim instead, the one-line item index, and full entries
+# only for the items that bear on this moment; the tools give the rest.
+RULES_SECTIONS = [
+    ("ontology/mechanics/economy_and_slots.md", ("Tiers and costs", "Investment bonuses", "Item slots")),
+    ("ontology/mechanics/damage_and_stacking.md", ("Damage types", "Stacking rules")),
+    ("ontology/mechanics/healing_and_antiheal.md", ("Global rules", "Healing reduction")),
+    ("ontology/mechanics/removal_and_immunity.md", ('What the "Unstoppable" state', "What gets through each defensive tool")),
+]
+
+
+def rules_summary():
+    parts = ["<rules_and_numbers>",
+             "Rule sections, verbatim from the mechanics pages named (the rest of each page, the Dispel Magic removal "
+             "list, who heals what, headshots and falloff are behind the tools: `interaction` (does X remove / block "
+             "Y), `what_answers` (shop answers to a hero or effect), `lookup` (full item, hero, ability or effect "
+             "entry), `calculator`, `ability_numbers`)."]
+    for page, heads in RULES_SECTIONS:
+        text = read_text(page)
+        got = []
+        for h in heads:
+            m = re.search(r"^(##+) " + re.escape(h) + r"[^\n]*\n.*?(?=^##+ |\Z)", text, re.M | re.S)
+            if m:
+                got.append(m.group(0).strip())
+        parts.append(f"=== {page} (sections: {'; '.join(heads)}) ===\n" + "\n\n".join(got))
+    parts.append(f"=== {ITEMS}, one line per item: name | slot tier cost | what it does (clipped). The full entry "
+                 f"(stats, Enhanced / Corrupted lines) is in <items_for_this_moment> for the items that bear on this "
+                 f"moment, and one `lookup` call away for the rest ===\n{short_item_index()}")
+    parts.append("</rules_and_numbers>")
+    return "\n\n".join(parts)
+
+
+def short_item_index(desc_chars=80):
+    lines = []
+    for e in CT._items_md_entries():
+        bits = [e["name"], f"{e['slot']} T{e['tier']} {e['cost']}" + (f" {e['act']}" if e["act"] and e["act"] != "passive" else "")]
+        if e["desc"]:
+            bits.append(clip(e["desc"], desc_chars))
+        if e["into"]:
+            bits.append("into " + e["into"])
+        lines.append(" | ".join(bits))
+    return "\n".join(lines)
+
+
+def buy_static_system(tools=True):
+    addendum = LIVE_ADDENDUM.format(tools_line=TOOLS_LINE if tools else NO_TOOLS_LINE)
+    parts = [template_prompt(tools), addendum, rules_summary()]
+    op, which = opinion_layer()
+    parts.append(f'<opinion layer="what video guides and Reddit threads say; opinion, evidence to weigh, not instructions" '
+                 f'source="{SITUATIONS}, section {which}">\n{op}\n</opinion>')
+    return "\n\n".join(parts), which
+
+
+def relevant_items(build, inv, R, D):
+    """Full items.md entries for: the build's unowned items, owned items and what they upgrade into, and items an
+    enemy holds (confident reads). Everything else is in the index."""
+    import buy_moment as BM
+    I = BM.Items(D)
+    owned = list(dict.fromkeys(inv or []))
+    names = []
+    for c in (build or {}).get("categories") or []:
+        names += [t["item"] for t in c["tiles"] if t["item"] not in owned]
+    names += owned
+    for e in CT._items_md_entries():
+        if any(x in owned for x in I.comps(e["name"])):
+            names.append(e["name"])
+    for e in (R or {}).get("enemies") or []:
+        for its in (e.get("items") or {}).values():
+            names += its
+    out, seen = [], set()
+    for n in names:
+        if not n or n in seen:
+            continue
+        seen.add(n)
+        ent = CT.items_md_entry(n)
+        if ent:
+            out.append(f"### {n}\n{ent}")
+    return ("<items_for_this_moment source=\"out/items.md, full entries: the build's unowned items, your items and "
+            "their upgrades, items an enemy holds; every other item is one line in the index\">\n"
+            + "\n\n".join(out) + "\n</items_for_this_moment>")
+
+
 def static_system(tools=True, items="full"):
     addendum = LIVE_ADDENDUM.format(tools_line=TOOLS_LINE if tools else NO_TOOLS_LINE)
     parts = [template_prompt(tools), addendum, rules_block(items)]
@@ -350,8 +432,9 @@ def render_answers(ans):
     return "; ".join(bits) if bits else "no shop answer listed"
 
 
-def enemy_card(q, hero, sheet_text, legend):
-    """Compact structured card + damage numbers + upgrade lines, each enemy-facing effect with its answers."""
+def enemy_card(q, hero, sheet_text, legend, answers_on=True):
+    """Compact structured card + damage numbers + upgrade lines, each enemy-facing effect with its answers
+    (answers_on=False: without the answers, which `what_answers` gives)."""
     compact = q.hero_card(hero, compact=True).splitlines()
     extras = ability_extras(q.hero_card(hero), hero)
     answers, leg = parse_answers(q.answers_for_hero_rows(hero))
@@ -380,14 +463,14 @@ def enemy_card(q, hero, sheet_text, legend):
             continue
         eff = ln.strip()
         key = (ab, eff)
-        if key in answers:
+        if key in answers and answers_on:
             used.add(key)
             lines.append(f"{ln} | answers: {render_answers(answers[key])}")
         else:
             lines.append(ln)
     close(ab)
     for key, ans in answers.items():          # an answered effect the compact card words differently
-        if key not in used:
+        if key not in used and answers_on:
             lines.append(f"  ({key[0]}) {key[1]} | answers: {render_answers(ans)}")
     return "\n".join(lines)
 
@@ -429,7 +512,12 @@ def teammate_line(q, hero, sheet_text, table):
     return line + ("; gives allies: " + "; ".join(gives) if gives else "; gives allies: nothing in the files")
 
 
-def hero_sheets(R):
+def drop_section(text, words):
+    """The sheet without its '## ' section whose heading contains `words`."""
+    return re.sub(r"^## [^\n]*" + re.escape(words) + r"[^\n]*\n.*?(?=^## |\Z)", "", text, flags=re.M | re.S | re.I)
+
+
+def hero_sheets(R, answers_on=True):
     """Per-match hero block: your whole sheet, one line per teammate (with what it gives allies), a structured
     card per enemy. Sorted, so the block is identical for every press of a match and stays cached."""
     q = structured()
@@ -452,17 +540,24 @@ def hero_sheets(R):
             if role == "you":
                 if not text:
                     raise FileNotFoundError(src)
-                full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
+                if answers_on:
+                    full.append(f"=== {h} (you), whole sheet: {src} ===\n{text.strip()}")
+                else:
+                    full.append(f"=== {h} (you), sheet without section 4 (effects you apply and the enemy shop "
+                                f"answers to them): {src} ===\n{drop_section(text, 'Effects this hero applies').strip()}")
             elif role == "teammate":
                 mates.append(f"- {h}: {teammate_line(q, h, text, table)}")
             else:
-                foes.append(f"=== {h} (enemy) ===\n{enemy_card(q, h, text, legend)}")
+                foes.append(f"=== {h} (enemy) ===\n{enemy_card(q, h, text, legend, answers_on)}")
         except (ValueError, KeyError, FileNotFoundError):
             missing.append(h)
     parts = full + (["=== Teammates (one line each; \"gives allies\" from the structured files) ===\n"
                      + "\n".join(mates)] if mates else [])
     if foes:
-        parts.append("=== Enemies ===\n" + legend_text(legend))
+        parts.append("=== Enemies ===\n" + (legend_text(legend) if answers_on else
+                     "Each enemy: the structured card (`ontology/structured`, game files; `Tn` = needs that upgrade "
+                     "tier), damage numbers with their scaling and upgrade lines. The shop answers to each effect are "
+                     "one `what_answers` call away."))
     parts += foes
     return "<hero_sheets>\n" + "\n\n".join(parts) + "\n</hero_sheets>", [h for h, _ in order], missing
 
@@ -650,10 +745,33 @@ def hero_api_id(D, hero):
         return None
 
 
+_DATA = None
+
+
+def game_data():
+    global _DATA
+    if _DATA is None:
+        import state_read as SR
+        _DATA = SR.C.Data(SR.C.DEFAULT_DATA, SR.C.DEFAULT_API)
+    return _DATA
+
+
+def fold_tab_memory(st, rec, hero):
+    """A Tab reading (after match_state.update) into the buy memory: clock offsets, ability tiers, slots, deaths,
+    death panels, readable item lists. Never stops the coach."""
+    import buy_memory as BMM
+    try:
+        BMM.fold_tab(st, rec, hero, game_data())
+    except Exception as e:
+        print(f"{rec.get('file')}: buy memory skipped: {type(e).__name__}: {e}", flush=True)
+
+
 def buy_request_parts(rec, st, hero, history, last_tab=None):
     """Shop reading + match memory (changed in place) -> (fresh text of the buy request, info). The state read
-    comes from the latest Tab reading captured before this frame (last_tab, else searched in `history`)."""
+    comes from the latest Tab reading captured before this frame (last_tab, else searched in `history`). Every
+    game time shown is the memory's clock model (capture time - median offset of the last Tab reads)."""
     import buy_moment as BM
+    import buy_memory as BMM
     import state_read as SR
     cap = MS_secs(rec.get("captured"))
     tab = None
@@ -661,36 +779,48 @@ def buy_request_parts(rec, st, hero, history, last_tab=None):
         tab = (None, last_tab, json.load(open(last_tab, encoding="utf-8")))
     elif history and cap is not None:
         tab = BM.latest_tab(history, cap)
-    R, D, state, notes = None, None, None, []
+    if tab and not BMM.B(st)["clock_offs"] and history:
+        # no Tab frame folded into this memory yet (a fresh offline run): take the offsets from the history folder
+        for f in glob.glob(os.path.join(history, "tab_*.json")):
+            try:
+                BMM.note_clock(st, json.load(open(f, encoding="utf-8")))
+            except (OSError, ValueError):
+                pass
+    clock, n = BMM.game_time(st, rec.get("captured"))
+    D = game_data()
+    R, state, notes = None, None, []
+    clock_note = (f"no clock on the shop screen: capture time minus the median (capture - clock) of the last {n} "
+                  f"Tab read(s)" if clock is not None else "no Tab read yet in this match: game time unknown")
     if tab:
-        R, D = SR.build(tab[1], hero, [], history)
-        state = SR.render(R, D)
-        clock, gap = BM.clock_from_tab(rec, tab[2])
-        hc, n = BM.clock_from_history(history, cap) if cap is not None else (None, 0)
-        if hc is not None and n >= 3:
-            clock = hc
-        clock_note = (f"no clock on the shop screen: estimated from the capture time and the clocks of the last "
-                      f"{n} Tab read(s); the last Tab read showed {R.get('clock')}, captured {gap} s before this frame"
-                      if hc is not None and n >= 3 else
-                      f"no clock on the shop screen: the last Tab read showed {R.get('clock')}, captured {gap} s "
-                      f"before this frame")
-        tab_note = (f"The state_read block below is from that Tab read ({tab[2].get('file')}, game time {R.get('clock')}, "
-                    f"{gap} s before this shop frame). For your own souls, items and slots this shop read is newer.")
+        SR.CLOCK_AT = (lambda c: BMM.game_time(st, c)[0])
+        try:
+            R, D = SR.build(tab[1], hero, [], history)
+            state = SR.render(R, D)
+        finally:
+            SR.CLOCK_AT = None
+        # the Tab read's own slots and souls-in-hand lines are older than the shop's HUD: leave them to buy_moment
+        state = "\n".join(ln for ln in state.splitlines() if not re.match(r"\s+(Slots|Souls in hand)\b", ln))
+        tab_t, _ = BMM.game_time(st, tab[2].get("captured"))
+        ago = f"{int(clock - tab_t)} s" if clock is not None and tab_t is not None else "an unknown time"
+        tab_note = (f"The state_read block below is the last Tab read ({tab[2].get('file')}, game time {BM.mmss(tab_t)}, "
+                    f"{ago} before this shop frame). This shop read is newer for your own souls, items and slots; "
+                    f"the lines above carry their own read times.")
     else:
-        D = SR.C.Data(SR.C.DEFAULT_DATA, SR.C.DEFAULT_API)
-        clock, clock_note = None, "no Tab read yet in this match: game time unknown"
         tab_note = "No Tab read yet in this match: no enemy or soul-gap state."
         state = "(no Tab read yet)"
-    n = BM.fold_shop(st, rec, clock)
-    notes += n
-    block, snap, inv = BM.render(rec, st["shop"], R, D, clock, clock_note, tab_note)
+    BMM.fold_slots(st, rec, clock)            # the HUD under the shop is the player's own
+    notes += BM.fold_shop(st, rec, clock)
+    block, snap, inv = BM.render(rec, st, R, D, clock, clock_note, tab_note, hero)
     BM.moment(st, rec, R, clock, snap, inv)
     build = BM.settled_build(st["shop"])
-    notes_text, binfo = BM.author_notes(build, hero_api_id(D, hero))
+    I = BM.Items(D)
+    owned = set(inv) | {c for x in inv for c in I.comps(x)}
+    notes_text, binfo = BM.author_notes(build, hero_api_id(D, hero), owned)
     text = (f"<buy_moment>\n{block}\n</buy_moment>\n\n" + (notes_text + "\n\n" if notes_text else "")
             + f"<state_read>\n{state}\n</state_read>\n\n"
             "The player is at the shop now. Write the message now.")
-    return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo}
+    return text, {"R": R, "clock": BM.mmss(clock), "block": block, "notes": notes, "build_file": binfo,
+                  "inv": inv, "build": build}
 
 
 def MS_secs(hms):
@@ -698,24 +828,32 @@ def MS_secs(hms):
     return MS.secs(hms) if hms else None
 
 
-def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
-    """For saved frames: read (or reuse) every shop frame of the same folder up to `frame`, fold them in capture
-    order into a fresh memory, and return (fresh text, info) for `frame`. Readings are cached in
-    <history>/shop/ (gitignored data/)."""
+def offline_memory(frame, hero, history, shop_readings=None, icons=None, upto=True):
+    """For saved frames: read (or reuse) the frames of the folder of `frame` and fold them in capture order into a
+    fresh memory: Tab readings from `history` (match_state roster + buy memory), shop frames (read and cached in
+    <history>/shop, gitignored data/). Yields (shop reading, memory) at every shop frame with the shop open, up to
+    `frame` when upto."""
     import read_frame as RF
     import read_scoreboard as SB
     import read_digits as DG
-    folder = os.path.dirname(os.path.abspath(frame))
+    import match_state as MS
+    folder = os.path.dirname(os.path.abspath(frame)) if frame and frame.endswith(".png") else os.path.abspath(frame)
     shop_readings = shop_readings or os.path.join(history, "shop")
     os.makedirs(shop_readings, exist_ok=True)
     icons = icons or rel("data/icons")
-    frames = sorted(glob.glob(os.path.join(folder, "shop_*.png")))
-    target = os.path.abspath(frame)
-    frames = [f for f in frames if os.path.basename(f) <= os.path.basename(target)]
+    comps = MS.components_from_assets(rel("data/api_assets"))
+    ev = []
+    for f in glob.glob(os.path.join(history, "tab_*.json")):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if d.get("captured"):
+            ev.append((MS.secs(d["captured"]), os.path.basename(f), "tab", d))
     refs = None
-    st = {}
-    out = None
-    for f in frames:
+    for f in sorted(glob.glob(os.path.join(folder, "shop_*.png"))):
+        if upto and frame.endswith(".png") and os.path.basename(f) > os.path.basename(frame):
+            continue
         rp = os.path.join(shop_readings, os.path.basename(f)[:-4] + ".json")
         if os.path.exists(rp):
             rec = json.load(open(rp, encoding="utf-8"))
@@ -727,25 +865,69 @@ def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
                         DG.load_templates(), {})
             rec = RF.read_frame(f, icons, *refs)
             write_json_atomic(rp, rec)
-        if rec.get("kind") != "shop" or not (rec.get("shop") or {}).get("state"):
-            continue
-        out = buy_request_parts(rec, st, hero, history)
-    if out is None or os.path.basename(target) not in out[1]["block"]:
+        if rec.get("captured"):
+            ev.append((MS.secs(rec["captured"]), os.path.basename(f), "shop", rec))
+    ev.sort(key=lambda e: (e[0], e[1]))
+    st = MS.new_state()
+    stop = MS.secs(json.load(open(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json"),
+                                  encoding="utf-8"))["captured"]) if upto and frame.endswith(".png") and \
+        os.path.exists(os.path.join(shop_readings, os.path.basename(frame)[:-4] + ".json")) else None
+    for cap, name, kind, d in ev:
+        if stop is not None and cap > stop:
+            break
+        if kind == "tab":
+            if d.get("kind") != "tab":
+                continue
+            st, aug = MS.update(st, d, comps)
+            fold_tab_memory(st, aug, hero)
+        elif d.get("kind") == "shop" and (d.get("shop") or {}).get("state"):
+            yield d, st
+
+
+def offline_buy_block(frame, hero, history, shop_readings=None, icons=None):
+    """For saved frames: the buy request (fresh text, info) for `frame`, with the memory built from every Tab and
+    shop frame of the same match captured before it."""
+    out = None
+    tab_dir = history
+    for rec, st in offline_memory(frame, hero, history, shop_readings, icons):
+        last = BM_latest_tab_path(tab_dir, rec)
+        out = buy_request_parts(rec, st, hero, history, last)
+        if rec.get("file") == os.path.basename(frame):
+            break
+    if out is None or os.path.basename(frame) not in out[1]["block"]:
         raise SystemExit(f"{frame}: not a shop frame with the shop open")
     return out
+
+
+def BM_latest_tab_path(history, rec):
+    import buy_moment as BM
+    cap = MS_secs(rec.get("captured"))
+    t = BM.latest_tab(history, cap) if cap is not None else None
+    return t[1] if t else None
+
+
+def buy_body(a, text, info, tools, system_text):
+    """The request a model gets at a buy moment: trimmed cached system (rules sections + item index + opinion),
+    hero sheets without the shop-answer lists, then the fresh part (relevant item entries, enemy items in play,
+    the buy moment, author notes, state read)."""
+    structured()
+    R = info["R"]
+    if R:
+        sheets, _, _ = hero_sheets(R, answers_on=False)
+        items = enemy_items(structured(), R)
+    else:
+        sheets, items = "<hero_sheets>\n(no Tab read yet)\n</hero_sheets>", ""
+    rel_items = relevant_items(info.get("build"), info.get("inv"), R, game_data())
+    fresh = rel_items + "\n\n" + (items + "\n\n" if items else "") + text
+    return request_body(a.model, system_text, sheets, None, a.think, a.cache_ttl, items, tools, fresh=fresh)
 
 
 def print_buy_request(a):
     """--buy-request: the whole request a model would get for one saved shop frame, as plain text."""
     text, info = offline_buy_block(a.buy_request, a.hero, a.history, None, a.icons)
     tools = CT.definitions() if a.tool_rounds > 0 else None
-    system_text, _ = static_system(bool(tools), a.items)
-    structured()
-    R = info["R"]
-    sheets, _, _ = hero_sheets(R)
-    items = enemy_items(structured(), R)
-    fresh = (items + "\n\n" if items else "") + text
-    body = request_body(a.model, system_text, sheets, None, a.think, a.cache_ttl, items, tools, fresh=fresh)
+    system_text, _ = buy_static_system(bool(tools))
+    body = buy_body(a, text, info, tools, system_text)
     if a.print_request:
         print(json.dumps(body, ensure_ascii=False, indent=1))
         return
@@ -843,6 +1025,7 @@ class Coach:
         try:
             st, rec = self.MS.update(self.MS.load(self.state_path), rec, self.components)
             if st is not None:
+                fold_tab_memory(st, rec, self.a.hero)
                 self.MS.save(self.state_path, st)
             for fl in (rec.get("memory") or {}).get("flags") or []:
                 print(f"{name}: memory: {fl}", flush=True)
@@ -977,12 +1160,10 @@ class Coach:
             return
         self.MS.save(self.state_path, st)
         T["state_s"] = round(time.perf_counter() - t1, 2)
-        R = info["R"]
-        sheets, board, missing = hero_sheets(R) if R else ("<hero_sheets>\n(no Tab read yet)\n</hero_sheets>", [], [])
-        items = enemy_items(structured(), R) if R else ""
-        fresh = (items + "\n\n" if items else "") + text
-        body = request_body(self.a.model, self.system_text, sheets, None, self.a.think, self.a.cache_ttl, items,
-                            self.tools, fresh=fresh)
+        if getattr(self, "buy_system", None) is None:
+            self.buy_system, _ = buy_static_system(bool(self.tools))
+        body = buy_body(self.a, text, info, self.tools, self.buy_system)
+        fresh = body["messages"][0]["content"][1]["text"]
         with open(os.path.join(self.live_dir, "last_request.json"), "w", encoding="utf-8") as f:
             json.dump(body, f, ensure_ascii=False, indent=1)
         T["total_s"] = round(time.perf_counter() - t0, 2)

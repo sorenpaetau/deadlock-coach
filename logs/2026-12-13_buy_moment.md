@@ -133,3 +133,98 @@ loaded build's title".
   K/D/A 0 / 9, souls 505/0/11, match id 1 / 17. Same as the reader-fixes numbers.
 - Live dry run (`--replay` tab + shop frames, `--dry-run`, `--print-request`): works; a shop frame takes about
   0.5 s to read and 0.1 s to build the block.
+
+# Round 2 (2026-12-14): the gaps two test coaches found, fixed at the source
+
+## 1. Ability tiers (`live/read_abilities.py`, new; scored by `live/score_abilities.py`, new)
+- Screen facts, checked on frames: every scoreboard column has 4 ability icons at x = cell_x + 1 + 26.2 i, with
+  3 bars above each (6 px pitch); a green bar (~(85,173,121)) = a tier bought. The board cannot tell a locked
+  ability from an unlocked one with no tier. The own upgrade panel (bottom centre of every Tab frame, the
+  player's own even while spectating) shows bought / open / affordable pills and a "LOCKED" column. Shop frames
+  show no tiers at all. Unspent ability points ("N" by a diamond, ~(1720,1418)): Windows OCR returned nothing on
+  4 crops, not read.
+- Board bars, iterations: expected icon top at ROW0+dy-28 was wrong (-40); green bars were taken for the icon
+  (icon must be grey, ptp < 30): m1 1154 right / 8 wrong / 18 unread, m2 2104 / 32 / 1, all wrong reads too low.
+  Added a 3-way bar test (green / clearly darker than the gap row / unsure): 0 wrong but 200 / 259 unread,
+  because tinted panels (orange-brown, bar (68,53,39) vs gap (95,75,56), ptp 29) failed an absolute ptp < 25.
+  Final rule: empty = bar mean < 0.9 x gap mean and not green. Final: m1 1148 right / 0 wrong / 32 unread / 20
+  in flux; m2 2093 / 0 / 44 / 23. Own panel: m1 tiers 83 / 0 / 11, unlocked 83 / 0 / 11; m2 159 / 0 / 14, 159 / 0 / 14.
+- Wired into read_frame (Tab frames: per player `ability_tiers`, `rec['ability_panel']`), kept in the memory as
+  the highest read per ability (`live/buy_memory.py`), printed with its read time and as a tool argument
+  `ability_tiers: [3, 0, 2, 1]` (-1 = not unlocked, null = not read).
+- Own tiers in the 8 test requests vs the record at their read time: right where read; at m1 moment 1 no Tab read
+  had the panel yet (line says not read). They are as of the last Tab read, which is labelled (e.g. m2 moment 2:
+  as of 8:01, LE went to T3 at 10:46 after that).
+
+## 2. Slots
+- The shop HUD said 0 locked because the old padlock test (bright blob on a flat cell) missed faint padlocks on
+  map backgrounds. Replaced by NCC of the cell's gradient against a padlock template cut from both matches'
+  HUDs (`live/glyphs_shop/padlock_gradient.png`, UI glyph). Own-HUD frames: padlocks 0.41-1.0, others <= 0.3,
+  PADLOCK_MIN 0.4. No false padlock on either match; Tab-frame HUDs still miss one now and then (a tooltip or an
+  orange map streak over the cell).
+- Record: enemy Walkers are team_objective_id 5/7/8 of the enemy team (m1: one at 28:09; m2: 13:35 and 30:29).
+- Memory: a shop-frame count sets the value directly (43 of 43 shop counts right); a Tab-frame count is the max
+  of the last 3 own-HUD reads and never goes up; a read with any flex cell unread is skipped (the first m2 shop
+  frames had no grid drawn and read 0). Settled count at every shop moment vs the record: m1 23 / 0, m2 20 / 0.
+  A first version (window rule for shop frames too) was late after each Walker: 2 + 1 wrong.
+- One line in the block: "Slots: N usable (9 base + k flex open), F filled, X free now; L flex locked".
+
+## 3. Nothing stale passed off as current
+- Death panels: one per death in the memory, tied to the death count read with it; the block lists every panel
+  (total, killer, top 4 sources with amount and type), says "as of" for the death count, and "You have died
+  again since the last panel read (N deaths now); no panel was read for death no. N" when the count rose. With
+  no panel: "No death panel read yet: damage sources unknown; enemy builds are the only evidence."
+  Panel identity by total failed (7,753 vs 7,737 OCR of the same panel); keyed by death number instead.
+- Enemy and teammate item lists: per hero, the last read of a column with no covered cell and no incomplete
+  flag, "as of mm:ss, N s before this moment"; never-readable columns say "not readable". "New since the
+  previous shop moment" compares two such confident reads only ("no newer readable list" otherwise).
+- Own items: a delta only between two fully read HUDs (otherwise "not compared"); Spirit Shielding (owned since
+  10:31) came from an unread cell at the earlier moment.
+
+## 4. Shadow Weave on Warden (m1 shop_124312_026)
+- Cause: the 15:47 Tab read matched Warden's last cell to Shadow Weave with low confidence; state_read only
+  flagged it in "Reading quality" and kept it in the item list, so it reached spend, the item effects and
+  `enemy_items_in_play` (match_state already kept low-confidence items out of its memory).
+- Fix (general): state_read moves every low-confidence match out of the item list into `unsure` before spend,
+  lean, effects and deltas; the block shows it as "unsure (low-confidence icon match, left out)".
+- Re-score of the enemy items shown in the 8 new requests (scratch `score_enemy_lists.py`, record inventory at
+  each list's read time +-5 s): 254 right, 0 wrong, 0 missing; 1 list not readable (Warden at 4:06, covered);
+  unsure: Shadow Weave (wrong, left out), Torment Pulse on Graves (right, left out).
+
+## 5. Gap and clock
+- Gap: printed with its range (header totals +-500 each; player sums +-500 per player), the 5% and +-25% calls
+  labelled as this reader's conventions, and "the call changes within the range" when it does (m1 moment 3:
+  -4.9k, range -10.9k to +1.1k).
+- Clock: `state_read.CLOCK_AT` (new, optional) replaces each reading's clock by the memory's median model while
+  a buy request is built, so the misread 23:45 is gone everywhere (m1 moment 4 now shows 27:45 for that read).
+
+## 6. What is hurting the player / teammates / imbue
+- Running death-panel summary (above); teammate item lines (same confident-read rule). Imbue target: not shown
+  on the shop or Tab screen as read; listed under "cannot show".
+
+## 7. Trim
+- Buy requests get: the template, the rule sections verbatim (economy: tiers, investment, slots; stacking:
+  damage types, stacking rules; healing: global rules, anti-heal; removal: Unstoppable, what gets through), a
+  short item index (one line per item, 17k), the opinion section; hero sheets without the own section 4 and
+  without the enemy "answers:" tails; fresh part: full items.md entries for the build's unowned items, owned
+  items and their upgrades, enemy-held items; author notes only for categories / items not owned.
+- Sizes (characters, whole request as printed): round 1 173.9k / 175.7k / 177.7k / 181.0k (m1),
+  174.1k / 175.4k / 178.3k / 181.0k (m2); round 2 104.8k / 110.0k / 118.1k / 127.7k (m1), 111.5k / 110.9k /
+  123.0k / 130.6k (m2). The Tab state request is a separate path and unchanged.
+
+## 8. One command for a new match
+- `python -X utf8 -I live/buy_session.py FRAMES_DIR --hero H [--write all | NAMES...] [--out DIR]`: reads new
+  frames into FRAMES_DIR/buy_readings (Tab) and .../shop, folds everything in capture order, lists the shop
+  moments (game time, souls in hand, deaths so far), writes one request per chosen frame. Not run on match3.
+- Round-2 requests: data/buy_tests/round2/ (same 8 moments, so answers.md unchanged).
+
+## Tools side (coordinator note)
+- Block prints `ability_tiers` in the tool shape, the HUD level when read, and the tool arguments `budget` and
+  `owned_items` (HUD items plus shop-marked ones); snapshot_prompt names `brief: true` for the calculator at the
+  shop. "pays the difference" now cited [record].
+
+## Checks
+- unittest: 78 tests OK. score_reader: m1 and m2 identical to round 1. score_shop: m1 identical; m2 now 22 frames
+  (the 22nd is now cached), 0 false marks, 5 owned-not-marked, HUD 115/0/7, souls 20/20 in bracket.
+- Dry run: `coach_live.py --dry-run --replay` (2 Tab + 1 shop frame of m2) and `--buy-request ... --print-request`
+  (JSON parses) work.

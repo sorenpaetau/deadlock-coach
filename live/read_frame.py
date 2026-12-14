@@ -31,6 +31,7 @@ import read_kda as KDA               # noqa: E402
 import read_names as NM              # noqa: E402
 import ocr_win as OCR                # noqa: E402
 import read_shop as RS               # noqa: E402
+import read_abilities as RA          # noqa: E402
 
 REF_CX = 1720.0
 
@@ -128,6 +129,38 @@ def hud_grid_y(img, items):
     return best[1]
 
 
+# Padlocked flex slot: NCC of the cell's gradient against a padlock template cut from HUD frames of both test
+# matches (live/glyphs_shop/padlock_gradient.png). The old test (a bright blob on a flat cell) missed faint
+# padlocks on bright map backgrounds (shop frames said 0 locked where the Tab frame and the record said 2).
+# Own-HUD frames of both matches: padlocks score 0.41-1.0, empty and item cells <= 0.3.
+PADLOCK_MIN = 0.4
+_PADLOCK = None
+
+
+def _zn(x):
+    x = x - x.mean()
+    n = np.linalg.norm(x)
+    return x / n if n else x
+
+
+def padlock_score(img, x, y):
+    global _PADLOCK
+    if _PADLOCK is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'glyphs_shop', 'padlock_gradient.png')
+        _PADLOCK = _zn(np.asarray(Image.open(p).convert('L')).astype(np.float64))
+    cl = np.asarray(img.crop((x, y, x + HUD_SLOT, y + HUD_SLOT)).convert('L').resize((36, 36), Image.LANCZOS)).astype(np.float64)
+    gy, gx = np.gradient(cl)
+    gm = np.hypot(gx, gy)
+    h, w = _PADLOCK.shape
+    best = -1.0
+    for dy in range(-3, 4):
+        for dx in range(-3, 4):
+            q = gm[6 + dy:6 + dy + h, 6 + dx:6 + dx + w]
+            if q.shape == _PADLOCK.shape:
+                best = max(best, float(_zn(q).ravel() @ _PADLOCK.ravel()))
+    return round(best, 3)
+
+
 def read_hud(img, items):
     out = {}
     gy = hud_grid_y(img, items)
@@ -164,17 +197,19 @@ def read_hud(img, items):
             cell = img.crop((x, y, x + HUD_SLOT, y + HUD_SLOT)).resize((SB.CELL, SB.CELL), Image.LANCZOS)
             a = np.asarray(cell).astype(np.float32)
             g = a.mean(-1)
+            lock = padlock_score(img, x, y)
+            if lock >= PADLOCK_MIN:
+                slots.append({'row': r, 'col': c, 'state': 'locked', 'padlock': lock})
+                continue
             if g[4:-4, 4:-4].std() < 9:
-                # flat grey: empty; a padlock glyph shows as a small bright blob in the middle
-                centre = g[12:26, 12:24]
-                state = 'locked' if (centre.max() - np.median(g)) > 35 else 'empty'
-                slots.append({'row': r, 'col': c, 'state': state})
+                slots.append({'row': r, 'col': c, 'state': 'empty', 'padlock': lock})
                 continue
             big = img.crop((x - 2, y - 2, x + HUD_SLOT + 2, y + HUD_SLOT + 2)).resize((SB.CELL + 2, SB.CELL + 2), Image.LANCZOS)
             slot, _ = SB.badge_slot(a)
             sc = SB.match_item(np.asarray(big).astype(np.float32), items, slot)
-            st = 'item' if sc[0][0] >= 0.6 else ('locked' if (g[12:26, 12:24].max() - np.median(g)) > 35 and g.std() < 25 else 'unknown')
-            slots.append({'row': r, 'col': c, 'state': st, 'item': sc[0][1]['name'], 'score': round(sc[0][0], 3)})
+            st = 'item' if sc[0][0] >= 0.6 else 'unknown'
+            slots.append({'row': r, 'col': c, 'state': st, 'item': sc[0][1]['name'], 'score': round(sc[0][0], 3),
+                          'padlock': lock})
     out['items'] = {'value': [s['item'] for s in slots if s['state'] == 'item'], 'slots': slots,
                     'method': 'program:icon'}
     return out
@@ -422,6 +457,13 @@ def read_frame(path, icons_dir, items, heroes, hero_names, item_names, T, cache)
                 'dimmed': col.get('dimmed'),
             })
         rec['players'] = players
+        if sb['layout'] == 'normal':
+            # ability tiers: green bars over each player's ability icons (all 12), and the own upgrade panel
+            tiers = RA.board(a, dy, players)
+            for p in players:
+                p['ability_tiers'] = {'value': tiers[(p['team'], p['index'])], 'method': 'program:pixel (board bars)',
+                                      'note': '0 = locked or unlocked with no tier (the board does not tell)'}
+            rec['ability_panel'] = RA.own_panel(a)
         rec['warnings'] = []
         if sb['layout'] != 'normal' and all(v['value'] is not None for v in txt['team_souls'].values()):
             # Street Brawl has no team-souls header; both read means a 6v6 board whose header colours missed the

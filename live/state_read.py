@@ -275,9 +275,21 @@ def tier_prices(D):
 
 
 # ------------------------------------------------------------------ earlier readings
+# Optional clock model, set by a caller that has one (the buy request: game time = capture time - the median
+# (capture - clock) of the last Tab reads). When set, every reading's clock is replaced by the model's value, so a
+# misread clock (27:45 read as 23:45) is never shown; the frame's own read stays in 'frame_value'.
+CLOCK_AT = None
+
+
 def load(path):
     d = json.load(open(path, encoding='utf-8'))
     d['_path'] = os.path.abspath(path)
+    if CLOCK_AT is not None and d.get('kind') == 'tab' and d.get('captured'):
+        t = CLOCK_AT(d['captured'])
+        if t is not None:
+            c = d.get('clock') or {}
+            d['clock'] = {'value': f'{int(t) // 60}:{int(t) % 60:02d}', 'frame_value': c.get('value'),
+                          'method': 'median of (capture - clock) over the last Tab reads'}
     return d
 
 
@@ -578,6 +590,7 @@ def damage_section(D, d, earlier, enemies_on_board):
     P = damage_panel(D, d, enemies_on_board)
     if P:
         P['from'] = 'this snapshot'
+        P['_reading'] = d
         first = None
         for q in reversed(earlier):                   # walk back while the same panel is on screen
             if not q.get('incoming_damage'):
@@ -598,6 +611,7 @@ def damage_section(D, d, earlier, enemies_on_board):
             Q = damage_panel(D, q, enemies_on_board)
             if Q:
                 Q['from'] = 'an earlier snapshot'
+                Q['_reading'] = q
                 Q['source_file'] = os.path.basename(q['_path'])
                 Q['clock'] = val(q['clock'])
                 Q['captured_before_s'] = cap_sec(d['captured']) - cap_sec(q['captured'])
@@ -658,6 +672,13 @@ def build(reading, hero, prevs=None, hist_dir=None):
         if dups:
             F.append(f'{side} team shows {", ".join(dups)} in two columns (a name or portrait is misread)')
     apply_memory(players, F)
+    # only confident item reads count as items: a low-confidence icon match (Shadow Weave read on a Warden who
+    # never bought it, match 153174882 at 15:47) is moved to 'unsure' and kept out of spend, lean, effects and deltas
+    for p in players:
+        lc = set(x for x in p['items'].get('low_confidence', []) if x)
+        if lc:
+            p['items']['unsure'] = sorted(lc)
+            p['items']['value'] = [x for x in p['items']['value'] if x not in lc]
     # visible item value far below the player's souls: cells covered (tooltip, banner) or not read. Over the 25
     # real Tab readings of the test match, the lowest share with an uncovered board was 0.55; a covered board
     # (tab_124439_028) gave 0.11-0.25.
@@ -681,7 +702,7 @@ def build(reading, hero, prevs=None, hist_dir=None):
                 F.append(f'{h}: {f} not read' + (f' (raw "{raw}", score {p[f].get("score")} under the cut)' if raw else ''))
         lc = [x for x in p['items'].get('low_confidence', []) if x]
         if lc:
-            F.append(f'{h}: low-confidence item match: {", ".join(lc)}')
+            F.append(f'{h}: low-confidence item match, left out of the item lists: {", ".join(lc)}')
         unk = [x for x in p['items']['value'] if x and x != '?hidden' and not item_info(D, x)]
         if unk:
             F.append(f'{h}: item not in the shop data (no cost): {", ".join(unk)}')
@@ -702,8 +723,18 @@ def build(reading, hero, prevs=None, hist_dir=None):
     if a is not None and b is not None:
         gap = a - b
         gp = gap * 100 / b
+        # each total is rounded to the nearest 1k on screen (header or a sum of six rounded player values), so the
+        # true gap is within +-1k (header totals) or +-6k (player sums) of the read value
+        err = (500 if sa == 'header' else 500 * ts[mine]['players_read']) + \
+              (500 if sb == 'header' else 500 * ts[theirs]['players_read'])
+        lo, hi = gap - err, gap + err
         R['gap'] = {'souls': gap, 'pct_of_enemy': round(gp, 1),
-                    'call': 'ahead' if gp >= GAP_PCT else 'behind' if gp <= -GAP_PCT else 'even'}
+                    'call': 'ahead' if gp >= GAP_PCT else 'behind' if gp <= -GAP_PCT else 'even',
+                    'range': (lo, hi), 'range_pct': (round(lo * 100 / b, 1), round(hi * 100 / b, 1)),
+                    'range_note': ('the screen rounds each total to 1k' if sa == sb == 'header' else
+                                   'summed from per-player values each rounded to 1k')}
+        callof = lambda x: 'ahead' if x * 100 / b >= GAP_PCT else 'behind' if x * 100 / b <= -GAP_PCT else 'even'
+        R['gap']['call_settled'] = callof(lo) == callof(hi)
     else:
         R['gap'] = None
     if pv:
@@ -788,9 +819,20 @@ def build(reading, hero, prevs=None, hist_dir=None):
     # ---- incoming damage
     enemy_names = {p['_hero'].rstrip('?') for p in players if p['team'] == theirs}
     P = damage_section(D, d, earlier, enemy_names)
+    my_key = (me['team'], me['index'])
+
+    def my_deaths(rd):
+        q = next((x for x in rd.get('players') or [] if (x['team'], x['index']) == my_key), None)
+        v = val(q['kda']) if q else None
+        return v[1] if v else None
+    R['deaths_now'] = my_deaths(d)
     if P:
         F.extend(P['flags'])
         P['by_enemy'], P['by_type'] = damage_totals(P)
+        src = P.pop('_reading', None) or d
+        # the panel belongs to the death the player had just died when it was read
+        P['death_no'] = my_deaths(src)
+        P['panel_clock'] = val(src.get('clock'))
     R['incoming_damage'] = P
 
     # ---- local player
@@ -901,6 +943,11 @@ def render_damage(P):
     else:
         head = (f'Incoming damage, {title} panel from an earlier snapshot ({P["source_file"]}, clock '
                 f'{P["clock"] or "not read"}, captured {fmt_sec(P["captured_before_s"])} before this one; not on screen now)')
+    if P.get('death_no') is not None:
+        head += f'; it belongs to your death no. {P["death_no"]} (read at clock {P.get("panel_clock") or "not read"})'
+    if P.get('deaths_now') is not None and P.get('death_no') is not None and P['deaths_now'] > P['death_no']:
+        head += (f'. YOU HAVE DIED AGAIN SINCE ({P["deaths_now"]} deaths now); no panel was read for '
+                 + ('that death' if P['deaths_now'] - P['death_no'] == 1 else 'those deaths'))
     if tot is None:
         hid = 'panel total not read, so the part behind "Show More" is unknown'
     elif rs > tot:
@@ -946,8 +993,11 @@ def render(R, D):
       f'({ts["theirs_players_read"]}/6 read)')
     g = R['gap']
     if g:
-        W(f'  Gap: {signed_k(g["souls"])} ({g["pct_of_enemy"]:+.1f}% of enemy souls) -> {g["call"].upper()} '
-          f'(rule: ahead/behind at >= {GAP_PCT:g}% of enemy souls, else even; totals are shown to the nearest 1k)')
+        lo, hi = g['range']
+        W(f'  Gap: {signed_k(g["souls"])} ({g["pct_of_enemy"]:+.1f}% of enemy souls), honest range {signed_k(lo)} to '
+          f'{signed_k(hi)} ({g["range_pct"][0]:+.1f}% to {g["range_pct"][1]:+.1f}%): {g["range_note"]} -> '
+          f'{g["call"].upper()}{"" if g["call_settled"] else " (the call changes within the range)"} by this reader\'s own convention (ahead/behind at >= {GAP_PCT:g}% of enemy souls, else '
+          f'even; a reading convention, not a game rule)')
     else:
         W('  Gap: not read (a team total is missing or implausible and its player sum is incomplete)')
     sp = R.get('since_prev')
@@ -964,7 +1014,8 @@ def render(R, D):
             line += 'gap then not read'
         W(line)
     med = R['median_souls']
-    W(f'Souls ranking (lobby median {k(med)}; fed > +{FED_PCT:g}% = {k(med * (1 + FED_PCT / 100)) if med else "-"}, '
+    W(f'Souls ranking (lobby median {k(med)}; FED / POOR are this reader\'s own convention, not a game rule: fed > '
+      f'+{FED_PCT:g}% = {k(med * (1 + FED_PCT / 100)) if med else "-"}, '
       f'poor < -{FED_PCT:g}% = {k(med * (1 - FED_PCT / 100)) if med else "-"}; E = enemy, * = you; '
       f'[hero damage profile from ontology/heroes (no-item ability share of damage: spirit >= 60%, gun <= 40%, '
       f'else hybrid); lean of the visible items]):')
@@ -999,6 +1050,8 @@ def render(R, D):
                                                  for n, v in its.items()))
     W('Enemy item effects (wording from ontology/structured and ontology/mechanics/*.md):' + ('' if effl else ' none listed'))
     L.extend(effl)
+    if R['incoming_damage'] is not None:
+        R['incoming_damage']['deaths_now'] = R.get('deaths_now')
     L.extend(render_damage(R['incoming_damage']))
     W(f'You ({loc["hero"]} [base kit, no items: {loc["profile"] or "n/a"}], {k(loc["souls"])}): spent '
       f'{k(sum(loc["spend"].values()))} = {pct_str(loc["spend"])} -> {loc["lean"]}'

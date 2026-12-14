@@ -15,7 +15,9 @@ What it joins
     items match what is on screen.
 Facts only: no advice. Each line says where it comes from.
 
-Game time: the shop covers the clock. A shop frame's time = the last Tab read's clock + the capture-time gap.
+Game time: the shop covers the clock. A shop frame's time = capture time - the median (capture - clock) of the last
+10 Tab reads (live/buy_memory.py). Ability tiers, slots, deaths, death panels and item lists come from the
+match memory in live/buy_memory.py, each with the game time it was read.
 """
 import argparse
 import difflib
@@ -30,6 +32,7 @@ ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import match_state as MS          # noqa: E402
 import read_shop as RS            # noqa: E402
+import buy_memory as BMM          # noqa: E402
 
 SAME_PLACE = 15          # px: a tile read at the same place in two frames
 SWITCH_MIN_TILES = 6     # a build switch needs at least this many lattice tiles in the frame ...
@@ -254,14 +257,15 @@ def enemy_snapshot(R):
 
 
 # ---------------------------------------------------------------- the block
-def render(rd, sh, R, D, clock_s, clock_note, tab_note, hero_id=None):
+def render(rd, st, R, D, clock_s, clock_note, tab_note, hero=None):
+    sh = st.get('shop') or {}
     I = Items(D)
     out = []
     s = rd.get('shop') or {}
     build = settled_build(sh)
     souls = ((rd.get('hud') or {}).get('souls_in_hand') or {}).get('value')
     inv, unread, empty, locked, ncells = hud_items(rd)
-    out.append(f"Shop open at about {mmss(clock_s)} ({clock_note}). Frame {rd.get('file')}.")
+    out.append(f"Shop open at game time about {mmss(clock_s)} ({clock_note}). Frame {rd.get('file')}.")
     if s.get('state') == 'dimmed':
         out.append("The shop is dimmed by a dialog (e.g. choosing an ability to imbue); owned marks not read.")
     if s.get('popups'):
@@ -273,14 +277,18 @@ def render(rd, sh, R, D, clock_s, clock_note, tab_note, hero_id=None):
         prices = {t: v[0] for t, v in SR.tier_prices(D).items()}
     except Exception:
         pass
+    lv = ((rd.get('hud') or {}).get('level') or {}).get('value')
+    out.append(f"Level: {lv} [HUD read]." if lv is not None else "Level: not read on this frame.")
     if souls is not None:
         aff = [f"T{t} {p:,}: {souls // p}" for t, p in sorted(prices.items())]
         out.append(f"Souls in hand: {souls:,} [HUD read]. Items of each tier affordable now (price: count): "
                    + '; '.join(aff) + " [prices: game files].")
     else:
         out.append("Souls in hand: not read on this frame.")
-    out.append(f"Own item cells [HUD read]: {len(inv)} items read, {len(unread)} cell(s) not read, {empty} empty, "
-               f"{locked} locked flex slot(s) (padlock), of {ncells}. Read: " + (', '.join(inv) or 'none') + '.')
+    out.append(f"Own items [HUD read]: {len(inv)} read" + (f", {len(unread)} cell(s) not read" if unread else '')
+               + ": " + (', '.join(inv) or 'none') + '.')
+    out.append(BMM.render_slots(st, clock_s, len(inv) + len(unread) if ncells else None)
+               + (f" This frame: {locked} padlock(s), {empty} empty cell(s)." if ncells else ''))
     owned = set(inv)
     held_comps = {c: x for x in inv for c in I.comps(x)}
     # the build
@@ -296,7 +304,7 @@ def render(rd, sh, R, D, clock_s, clock_note, tab_note, hero_id=None):
         out.append("Build in its order (category by category; inside a category left to right, top to bottom). "
                    "Marks: OWNED = in your items; in X = consumed into X you hold (the shop stamps it OWNED); "
                    "shop mark = stamped OWNED, not in the HUD read; comp Y held = Y is a component, the upgrade "
-                   "costs the difference [inferred, economy_and_slots.md]; buy = affordable now; short N; "
+                   "costs the difference [record, economy_and_slots.md]; buy = affordable now; short N; "
                    "? = tile not read this frame (last mark and when).")
         next_req, next_any = None, None
         for c in build['categories']:
@@ -323,6 +331,9 @@ def render(rd, sh, R, D, clock_s, clock_note, tab_note, hero_id=None):
                     have = [x for x in I.comps(it) if x in owned]
                     pay = cost - sum(I.cost(x) or 0 for x in have) if cost else None
                     m2 = (f"comp {', '.join(have)} held, pays {pay:,}" if have else f"{cost:,}") if cost else ''
+                    lack = [x for x in I.comps(it) if x not in owned and x not in held_comps]
+                    if cost and lack and not have:
+                        m2 += f" (component {', '.join(lack)} not held)"
                     if souls is not None and pay is not None:
                         m2 += ', buy' if pay <= souls else f", short {pay - souls:,}"
                     mark = (mark + '; ' if mark else '') + m2
@@ -351,47 +362,66 @@ def render(rd, sh, R, D, clock_s, clock_note, tab_note, hero_id=None):
         gone = [x for x in prev.get('inv') or [] if x not in owned and x not in marked
                 and not any(x in I.comps(y) for y in owned)]
         newi = [x for x in inv if x not in (prev.get('inv') or [])]
-        out.append(f"Since the previous shop moment ({mmss(prev['clock_s'])}): your new items: {', '.join(newi) or 'none'}; "
-                   f"gone without an upgrade read (sold, or a cell not read now): {', '.join(gone) or 'none'} [HUD reads].")
-    # enemies since the previous shop moment
-    snap = enemy_snapshot(R)
-    if R:
-        if prev and prev.get('enemies'):
-            lines = []
-            for h, items in snap.items():
-                if not prev['enemies'].get(h):
-                    if items:
-                        lines.append(f"{h}: no items read at the previous moment, {len(items)} now")
-                    continue
-                was = set(prev['enemies'].get(h) or [])
-                new = [x for x in items if x not in was]
-                if new:
-                    lines.append(f"{h} +{', +'.join(new)}")
-            out.append(f"Enemy items new since the previous shop moment (Tab read {prev.get('tab_clock') or '?'} -> "
-                       f"{R.get('clock')}): " + ('; '.join(lines) or 'none seen') + '.')
+        if unread or prev.get('unread'):
+            out.append(f"Your items since the previous shop moment ({mmss(prev['clock_s'])}): not compared "
+                       f"({len(unread)} own cell(s) not read now, {prev.get('unread') or 0} then; a delta needs two full reads).")
         else:
-            out.append("Enemy items new since the previous shop moment: no earlier shop moment in this match.")
+            out.append(f"Since the previous shop moment ({mmss(prev['clock_s'])}): your new items: {', '.join(newi) or 'none'}; "
+                       f"gone without an upgrade read (sold): {', '.join(gone) or 'none'} [HUD reads].")
+    snap = enemy_snapshot(R)
+    # abilities, deaths, enemies, teammates, the gap: from the match memory (Tab frames), each with its time
+    enemies = [p['hero'].rstrip('?') for p in (R or {}).get('players') or [] if p.get('team') == 'enemy']
+    mates = [p['hero'].rstrip('?') for p in (R or {}).get('players') or [] if p.get('team') == 'ours' and not p.get('you')]
+    if not enemies:
+        lists = BMM.B(st)['lists']
+        enemies = sorted(h for h, L in lists.items() if L.get('team') == 'enemy')
+        mates = sorted(h for h, L in lists.items() if L.get('team') == 'ours' and h.lower() != (hero or '').lower())
+    if hero:
+        out.extend(BMM.render_abilities(st, hero, clock_s, enemies))
+    out.extend(BMM.render_deaths(st, clock_s))
+    prevl = prev.get('lists') if prev else None
+    out.append("Enemy items [confident icon reads of a column with no covered cell; each list is as of its own read]"
+               + ("" if prev else "; no earlier shop moment in this match") + ":")
+    out.extend(BMM.render_lists(st, clock_s, 'enemy', enemies, prevl if prev else None))
+    if mates:
+        out.append("Teammates' items [same rule]:")
+        out.extend(BMM.render_lists(st, clock_s, 'ours', mates))
+    if R:
         g = R.get('gap') or {}
         sp = R.get('since_prev') or {}
-        trend = (f", was {sp['gap_was']:+,} at {sp['clock']}" if sp.get('gap_was') is not None else '')
         if g.get('souls') is not None:
-            out.append(f"Soul gap at the Tab read {R.get('clock')}: {g['souls']:+,} ({g.get('pct_of_enemy')}% of enemy souls, "
-                       f"{g.get('call')}){trend}. Per enemy (souls, lean of visible items, fed/poor): "
-                       + '; '.join(f"{p['hero']} {p['souls']:,}" + (f" {p['lean']}" if p.get('lean') else '')
-                                   + (f" {p['mark']}" if p.get('mark') else '')
-                                   for p in R.get('players') or [] if p.get('team') == 'enemy' and p.get('souls')) + '.')
+            lo, hi = g.get('range') or (g['souls'], g['souls'])
+            trend = (f"; it was {sp['gap_was']:+,} at {sp['clock']}" if sp.get('gap_was') is not None else '')
+            out.append(f"Soul gap at the Tab read {R.get('clock')} (us minus them): {g['souls']:+,} "
+                       f"({g.get('pct_of_enemy')}% of enemy souls), honest range {lo:+,} to {hi:+,} because the "
+                       f"screen rounds souls to 1k{trend}. Called {str(g.get('call')).upper()} by this reader's own "
+                       f"convention (5% of enemy souls), not a game rule"
+                       + ("" if g.get('call_settled', True) else "; the call changes within the range") + ".")
+        else:
+            out.append(f"Soul gap at the Tab read {R.get('clock')}: not read.")
+        out.append("Per enemy (souls at that read; FED/POOR = this reader's convention, +-25% of the lobby median): "
+                   + '; '.join(f"{p['hero']} {p['souls']:,}" + (f" {p['mark'].upper()}" if p.get('mark') else '')
+                               for p in R.get('players') or [] if p.get('team') == 'enemy' and p.get('souls')) + '.')
     out.append(tab_note)
     # what the read cannot show
-    cannot = ["the shop shows no clock (time is estimated from capture time and earlier Tab reads)",
+    cannot = ["the shop shows no clock (game time is capture time minus the median offset of earlier Tab reads)",
+              "the shop shows no ability tiers, kills or enemy items (those lines come from Tab frames, with their time)",
+              "the imbue target of Mystic Expansion-type items (not shown on either screen as read)",
               "a tile covered by a tooltip, banner or the Sell bubble keeps its last mark",
               "HUD cells marked not read may hold an item"]
     if unread:
         cannot.append(f"{len(unread)} own item cell(s) not read on this frame")
     out.append("This read cannot show: " + '; '.join(cannot) + '.')
+    out.append("Tool arguments for this moment: budget: " + (f"{souls}" if souls is not None else "null")
+               + " (souls in hand) and owned_items: [" + ', '.join(f'"{x}"' for x in inv + [
+                   t['item'] for c in s.get('categories') or [] for t in c['tiles']
+                   if t.get('owned_mark') and t['item'] not in owned and t['item'] not in held_comps])
+               + "] for `what_answers` and `lookup` (affordable answers first, with the price to pay given what is owned);"
+               " the calculator's `brief: true` gives one line per candidate.")
     return '\n'.join(out), snap, inv
 
 
-def author_notes(build, hero_id):
+def author_notes(build, hero_id, owned=()):
     if not build:
         return '', None
     on_screen = {t['item'] for c in build['categories'] for t in c['tiles']}
@@ -400,14 +430,22 @@ def author_notes(build, hero_id):
     if not hb:
         return '', None
     lines = []
+    owned = set(owned or ())
+    skipped = 0
     for i, c in enumerate(hb['details']['mod_categories'], 1):
+        names = [idn.get(m['ability_id'], m['ability_id']) for m in c['mods']]
+        if names and all(n in owned for n in names):
+            skipped += 1
+            continue                     # every item of this category is owned: its notes no longer bear on a buy
         head = f"{i}. {c['name']}" + (' (optional)' if c.get('optional') else '')
         if c.get('description'):
             head += f" - {c['description'].strip()}"
         lines.append(head)
-        for m in c['mods']:
-            if m.get('annotation'):
-                lines.append(f"   {idn.get(m['ability_id'], m['ability_id'])}: {m['annotation'].strip()}")
+        for m, n in zip(c['mods'], names):
+            if m.get('annotation') and n not in owned:
+                lines.append(f"   {n}: {m['annotation'].strip()}")
+    if skipped:
+        lines.append(f"({skipped} categor{'y' if skipped == 1 else 'ies'} left out: every item in it is owned)")
     api_order = [[idn.get(m['ability_id']) for m in c['mods']] for c in hb['details']['mod_categories']]
     screen_order = [[t['item'] for t in c['tiles']] for c in build['categories']]
     flat_api = [x for c in api_order for x in c]
@@ -475,8 +513,9 @@ def latest_tab(hist, captured_s):
 
 
 def moment(st, rd, R, clock_s, snap, inv):
+    unread = sum(1 for x in (((rd.get('hud') or {}).get('items') or {}).get('slots') or []) if x.get('state') == 'unknown')
     st['shop']['moments'].append({'file': rd.get('file'), 'clock_s': clock_s, 'tab_clock': (R or {}).get('clock'),
-                                  'inv': inv, 'enemies': snap,
+                                  'inv': inv, 'enemies': snap, 'unread': unread, 'lists': BMM.lists_snapshot(st),
                                   'souls': ((rd.get('hud') or {}).get('souls_in_hand') or {}).get('value')})
 
 
