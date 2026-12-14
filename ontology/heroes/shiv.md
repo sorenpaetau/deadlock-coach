@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 16 s; range: none on the card; channel 0.2 s; charges 2, 2 s between charges
 - Spirit scaling [file]: Bleed DPS Per Knife +0.13 x SP; Current Health Damage +0.015 x SP
 - Other card stats [file]: Bleed Duration 5s; Current Health Damage 4%; Movement Slow 28%
-- T1: file: BleedDuration 2 [file]
-- T2: +2 Charges [text]; file: AbilityCharges 2 [file]
-- T3: +12 Bleed DPS with increased Spirit scaling [text]; file: BleedDPSPerStack 12 (spirit scale +0.07), FullRageCurrentHealthDamagePct 0 (spirit scale +0.01) [file]
+- T1: file: BleedDuration +2 -> 7 [file]
+- T2: +2 Charges [text]; file: AbilityCharges +2 -> 4 [file]
+- T3: +12 Bleed DPS with increased Spirit scaling [text]; file: BleedDPSPerStack  (spirit scale +0.07), FullRageCurrentHealthDamagePct  (spirit scale +0.01) [file]
 
 ### Ability 2: Slice and Dice
 - What it does [text]: Perform a dash forward, damaging enemies along the path. Hit Enemies have their Spirit Resist reduced. This debuff can stack.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 16 s; range Time Window 12 m
 - Spirit scaling [file]: Impact Damage +1.2 x SP
 - Other card stats [file]: Spirit Resist -6%; Debuff Duration 14s
-- T1: file: AbilityCooldown -6 [file]
-- T2: +50 Impact Damage +2m Dash Range [text]; file: ImpactDamage 50, DashRange 2 [file]
-- T3: -4% Spirit Resist -2s Cooldown per Hero hit. [text]; file: TechArmorDamageReduction -4, CooldownReductionOnHit 2, CooldownReductionOnHitNonHero 1, MaxCooldownReductionsFromHits 8 [file]
+- T1: file: AbilityCooldown -6 -> 10 [file]
+- T2: +50 Impact Damage +2m Dash Range [text]; file: ImpactDamage +50 -> 125, DashRange +2 -> 14 [file]
+- T3: -4% Spirit Resist -2s Cooldown per Hero hit. [text]; file: TechArmorDamageReduction -4 -> -10, CooldownReductionOnHit +2, CooldownReductionOnHitNonHero +1, MaxCooldownReductionsFromHits +8 [file]
 
 ### Ability 3: Bloodletting
 - What it does [text]: Take only a portion of incoming damage immediately and defer the rest to be taken over time. Activate to clear a portion of the deferred damage.
@@ -61,18 +61,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range: none on the card
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Incoming Damage Deferred 25%; Deferred Damage Duration 6s; Deferred Damage Cleared 30%; Incoming Damage Deferred 15%
-- T1: file: AbilityCooldown -15 [file]
-- T2: file: DeferClearPct 40 [file]
-- T3: file: DamagePctDeferred 15 [file]
+- T1: file: AbilityCooldown -15 -> 10 [file]
+- T2: file: DeferClearPct +40 -> 70 [file]
+- T3: file: DamagePctDeferred +15 -> 40 [file]
 
 ### Ultimate: Killing Blow
 - Base damage [file]: Damage 200
 - Numbers [file]: cooldown 145 s; range Cast Range 12 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Enemy health threshold 18%; Full Rage Damage Bonus 8%
-- T1: +6 m Range +2 m/s in Full Rage. [text]; file: BonusMoveSpeed 2, AbilityCastRange 6 [file]
-- T2: +16% Full Rage Bonus Damage -25s Cooldown [text]; file: BuffDamage 16, AbilityCooldown -25 [file]
-- T3: +8% Enemy Health Threshold [text]; file: EnemyHealthPercent 8 [file]
+- T1: +6 m Range +2 m/s in Full Rage. [text]; file: BonusMoveSpeed +2, AbilityCastRange +6 -> 18 [file]
+- T2: +16% Full Rage Bonus Damage -25s Cooldown [text]; file: BuffDamage +16 -> 24, AbilityCooldown -25 -> 120 [file]
+- T3: +8% Enemy Health Threshold [text]; file: EnemyHealthPercent +8 -> 26 [file]
 
 ## 3. Damage profile [inferred]
 

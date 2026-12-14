@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Cast Range 35 m
 - Spirit scaling [file]: Damage +0.62 x SP; Marked Damage +1.012 x SP
 - Other card stats [file]: Fading Slow 40%; Mark Duration 10s; Slow Duration 1.5s; Explode Delay 6s
-- T1: -12s Cooldown [text]; file: AbilityCooldown -12 [file]
-- T2: +30 Damage +45 Marked Damage [text]; file: Damage 30, CoatedDamage 45 [file]
-- T3: +2 Missiles, Longer Range, and Improved Spirit Scaling [text]; file: MarksTotal 2, Range 14, CoatedDamage 0 (spirit scale +0.322), Damage 0 (spirit scale +0.322) [file]
+- T1: -12s Cooldown [text]; file: AbilityCooldown -12 -> 14 [file]
+- T2: +30 Damage +45 Marked Damage [text]; file: Damage +30 -> 57, CoatedDamage +45 -> 90 [file]
+- T3: +2 Missiles, Longer Range, and Improved Spirit Scaling [text]; file: MarksTotal +2, Range +14, CoatedDamage  (spirit scale +0.322), Damage  (spirit scale +0.322) [file]
 
 ### Ability 2: Chimera Mk1
 - What it does [text]: Hold [mantle] to fly, building up heat. When max heat is reached, your jetpack will begin to overheat. Overheating: After a short delay, dive to the ground. Upon impact, create an explosion that deals damage and launches you and nearby enemies.
@@ -52,8 +52,8 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Spirit scaling [file]: Explosion Damage +1.5 x SP
 - Other card stats [file]: Cooldown 21s; Explosion Damage 70; Self Stun 1.3s; Self Damage 10% Max Health
 - T1: Heat vents faster while grounded [text]; file: HeatDrainRate -4 [file]
-- T2: On Hero Hit: Heal and take no self damage [text]; file: HealOnHit 125 (spirit scale +1.7), SelfDamageReductionOnPlayerHitPercent 100 [file]
-- T3: On Hero Hit: -50% Cooldown and +120 Spirit Damage [text]; file: ExplosionDamage 120, OverheatLockoutDurationReductionOnPlayerHitPercent 50 [file]
+- T2: On Hero Hit: Heal and take no self damage [text]; file: HealOnHit  (spirit scale +1.7), SelfDamageReductionOnPlayerHitPercent +100 [file]
+- T3: On Hero Hit: -50% Cooldown and +120 Spirit Damage [text]; file: ExplosionDamage +120 -> 190, OverheatLockoutDurationReductionOnPlayerHitPercent +50 [file]
 
 ### Ability 3: Jettison Fuel
 - What it does [text]: Spray fuel dealing Weapon DPS and shredding Bullet Resist, building up to a huge backblast that deals Spirit Damage and knocks you backwards. Vents the jetpack when dealing damage.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 22 s; range: none on the card; duration 2 s
 - Spirit scaling [file]: Burst Damage +0.95 x SP
 - Other card stats [file]: Damage Per Second 30; Bullet Resist -15%; Debuff Duration 7s
-- T1: file: AbilityCooldown -8 [file]
-- T2: +60 Burst Damage On Backblast Hit: +18% Fire Rate for 7s [text]; file: ScorchDamage 60, BonusFireRate 18, BuffDuration 7 [file]
-- T3: -10% Bullet Resist Shred On Backblast Hit: Apply a Mark [text]; file: BulletResistReduction -10, BurstMarkStacks 1 [file]
+- T1: file: AbilityCooldown -8 -> 14 [file]
+- T2: +60 Burst Damage On Backblast Hit: +18% Fire Rate for 7s [text]; file: ScorchDamage +60 -> 95, BonusFireRate +18, BuffDuration +7 [file]
+- T3: -10% Bullet Resist Shred On Backblast Hit: Apply a Mark [text]; file: BulletResistReduction -10 -> -25, BurstMarkStacks +1 [file]
 
 ### Ultimate: Close The Deal
 - What it does [text]: Grab an enemy and give them a hands-on demonstration, flying high into the air before crashing back to the ground. You and the participant take Spirit DPS while falling and Spirit Damage upon impact. Damage is increased to enemies under 50% health.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 135 s; range Cast Range 10 m
 - Spirit scaling [file]: Damage +1 x SP; Falling Damage +0.09 x SP
 - Other card stats [file]: Stun Duration 0.5s; Self Damage 25%; Bonus Damage 55%
-- T1: file: Damage 90 [file]
-- T2: file: AbilityCooldown -35 [file]
-- T3: +0.5s Stun +8 Damage / Meter [text]; file: DamagePerMeter 8, StunDuration 0.5 [file]
+- T1: file: Damage +90 -> 160 [file]
+- T2: file: AbilityCooldown -35 -> 100 [file]
+- T3: +0.5s Stun +8 Damage / Meter [text]; file: DamagePerMeter +8 -> 11, StunDuration +0.5 -> 1 [file]
 
 ## 3. Damage profile [inferred]
 

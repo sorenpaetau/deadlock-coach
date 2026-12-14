@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 32 s; range Radius 4.5 m; channel 2 s
 - Spirit scaling [file]: Damage Per Projectile +0.465 x SP
 - Other card stats [file]: Amp Per Stack 6%; Move Speed 24; Projectile Amount 4; Slow Duration 1.5s; Amp Duration 15s
-- T1: file: DamagePerProjectile 16 [file]
-- T2: file: AbilityCooldown -16 [file]
-- T3: +4% Amp Per Stack and 3m Radius [text]; file: AmpPercentPerStack 4, Radius 3 [file]
+- T1: file: DamagePerProjectile +16 -> 48 [file]
+- T2: file: AbilityCooldown -16 -> 16 [file]
+- T3: +4% Amp Per Stack and 3m Radius [text]; file: AmpPercentPerStack +4 -> 10, Radius +3 -> 7.5 [file]
 
 ### Ability 2: Flying Cloak
 - What it does [text]: Launch a sentient cloak that travels forward and damages enemies. You can press [ability2] to teleport to its location.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Radius 5 m
 - Spirit scaling [file]: Damage +1.3 x SP
 - Other card stats [file]: Lifetime 3.8s
-- T1: file: Damage 70 [file]
-- T2: +5 Weapon Damage for 6s [text]; file: WeaponDamageBonus 5, WeaponDamageBonusDuration 6 [file]
-- T3: +1.6s Lifetime and -10s Cooldown. [text]; file: MaxLifetime 1.6, AbilityCooldown -10 [file]
+- T1: file: Damage +70 -> 130 [file]
+- T2: +5 Weapon Damage for 6s [text]; file: WeaponDamageBonus +5, WeaponDamageBonusDuration +6 [file]
+- T3: +1.6s Lifetime and -10s Cooldown. [text]; file: MaxLifetime +1.6 -> 5.4, AbilityCooldown -10 -> 16 [file]
 
 ### Ability 3: Enchanter's Satchel
 - What it does [text]: Escape into your suitcase. When the duration ends, deal Spirit Damage to nearby enemies. Duration can be ended early by performing any action.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 17 s; range Radius 12 m; channel 1.5 s
 - Spirit scaling [file]: Damage +1.1 x SP
 - Other card stats [file]: Escape Duration 1.5s
-- T1: file: AbilityCooldown -5 [file]
-- T2: file: Damage 90 [file]
-- T3: +1.5s Duration +4m Radius -32% Move Speed and Fire Rate for 4s [text]; file: FireRateSlow 40, MoveSlowPercent 32, DebuffDuration 4, AbilityChannelTime 1.5, Radius 4 [file]
+- T1: file: AbilityCooldown -5 -> 12 [file]
+- T2: file: Damage +90 -> 155 [file]
+- T3: +1.5s Duration +4m Radius -32% Move Speed and Fire Rate for 4s [text]; file: FireRateSlow +40, MoveSlowPercent +32, DebuffDuration +4, AbilityChannelTime +1.5 -> 3, Radius +4 -> 16 [file]
 
 ### Ultimate: Affliction
 - What it does [text]: Applies Spirit Icondamage over time to enemies nearby. Affliction's damage is non-lethal and does not apply item procs.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 170 s; range Radius 9 m
 - Spirit scaling [file]: Damage Per Second +0.21 x SP
 - Other card stats [file]: Debuff Duration 10s
-- T1: file: AbilityCooldown -35 [file]
-- T2: +3s Duration and +4m Radius [text]; file: DebuffDuration 3, Radius 4 [file]
-- T3: Prevents all healing +13 DPS with increased Spirit scaling [text]; file: DPS 13 (spirit scale +0.1), DisableHealing 1 [file]
+- T1: file: AbilityCooldown -35 -> 135 [file]
+- T2: +3s Duration and +4m Radius [text]; file: DebuffDuration +3 -> 13, Radius +4 -> 13 [file]
+- T3: Prevents all healing +13 DPS with increased Spirit scaling [text]; file: DPS  (spirit scale +0.1), DisableHealing +1 [file]
 
 ## 3. Damage profile [inferred]
 

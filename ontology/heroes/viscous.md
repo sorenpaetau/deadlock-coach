@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Radius 5 m
 - Spirit scaling [file]: Damage +0.7 x SP
 - Other card stats [file]: Bounces 2; Move Speed 28%; Puddle Duration 10s
-- T1: +45 Damage and +1.5m Radius [text]; file: Damage 45, Radius 1.5 [file]
-- T2: file: AbilityCooldown -14 [file]
-- T3: +1 Bounce and improved Spirit Scaling [text]; file: MaxBounces 1, Damage 0 (spirit scale +0.9) [file]
+- T1: +45 Damage and +1.5m Radius [text]; file: Damage +45 -> 100, Radius +1.5 -> 6.5 [file]
+- T2: file: AbilityCooldown -14 -> 12 [file]
+- T3: +1 Bounce and improved Spirit Scaling [text]; file: MaxBounces +1 -> 3, Damage  (spirit scale +0.9) [file]
 
 ### Ability 2: The Cube
 - What it does [text]: Encase the target in a cube of restorative goo that protects from damage, and increases health regen. Target is unable to take any new actions while cubed. Can be used on self. Press [mantle] to escape early.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 42 s; range Cast Range 20 m; duration 3 s
 - Spirit scaling [file]: Health Regen +0.3 x SP
 - Other card stats [file]: Health Regen 40; Duration 3s; Buff Duration 8s
-- T1: Increases Move Speed and Stamina Recovery [text]; file: BonusMoveSpeed 2.5, StaminaCooldownReduction 30, PostCubeBuff 1 [file]
-- T2: +25 Health Regen and +1s Duration [text]; file: BonusHealthRegen 25, AbilityDuration 1 [file]
-- T3: Removes all non-ult Debuffs and -20s Cooldown [text]; file: AbilityCooldown -20, PurgeDebuffs 1 [file]
+- T1: Increases Move Speed and Stamina Recovery [text]; file: BonusMoveSpeed +2.5, StaminaCooldownReduction +30, PostCubeBuff +1 [file]
+- T2: +25 Health Regen and +1s Duration [text]; file: BonusHealthRegen +25 -> 65, AbilityDuration +1 -> 4 [file]
+- T3: Removes all non-ult Debuffs and -20s Cooldown [text]; file: AbilityCooldown -20 -> 22, PurgeDebuffs +1 [file]
 
 ### Ability 3: Puddle Punch
 - What it does [text]: Materialize a fist in the world that punches everyone in the area, applying Knock Up. Punching an enemy deals Melee Damage and applies Slow. Enemies can Parry this attack. You and your allies have increased Air Control.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 24 s; range Cast Range 40 m, Radius 4 m; charges 1, 1.7 s between charges
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage 20; Move Speed 24%; Duration 0.6s; Slow Duration 3s
-- T1: +1 Charge and +20 Damage [text]; file: AbilityCharges 1, Damage 20 [file]
-- T2: +1.5m Radius and +60% Lifesteal [text]; file: Radius 1.5, LifeStealPercentOnHit 60 [file]
-- T3: -14s Cooldown and now deals Heavy Melee Damage [text]; file: AbilityCooldown -14, UseHeavyMelee 1, DamageHeavyMelee 40, Damage -40 [file]
+- T1: +1 Charge and +20 Damage [text]; file: AbilityCharges +1 -> 2, Damage +20 -> 40 [file]
+- T2: +1.5m Radius and +60% Lifesteal [text]; file: Radius +1.5 -> 5.5, LifeStealPercentOnHit +60 [file]
+- T3: -14s Cooldown and now deals Heavy Melee Damage [text]; file: AbilityCooldown -14 -> 10, UseHeavyMelee +1, DamageHeavyMelee , Damage  [file]
 
 ### Ultimate: Goo Ball
 - What it does [text]: Morph into a large goo ball that deals damage and stuns enemies on impact. The ball grants large amounts of Bullet and Spirit resist, bounces off walls and can double jump.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 150 s; range: none on the card; duration 11 s
 - Spirit scaling [file]: Damage +1 x SP
 - Other card stats [file]: Stun Duration 0.5s; Ball Radius 1.4m; Spirit Resist 35%; Bullet Resist 35%
-- T1: file: AbilityCooldown -25 [file]
-- T2: +70 Damage and +20% Resists [text]; file: Damage 70, BulletResist 20, TechResist 20 [file]
-- T3: +7s Duration, +0.3s Stun Duration, and +0.2 Spirit Scaling [text]; file: AbilityDuration 7, StunDuration 0.3, Damage 0 (spirit scale +0.2) [file]
+- T1: file: AbilityCooldown -25 -> 125 [file]
+- T2: +70 Damage and +20% Resists [text]; file: Damage +70 -> 180, BulletResist +20 -> 55, TechResist +20 -> 55 [file]
+- T3: +7s Duration, +0.3s Stun Duration, and +0.2 Spirit Scaling [text]; file: AbilityDuration +7 -> 18, StunDuration +0.3 -> 0.8, Damage  (spirit scale +0.2) [file]
 
 ## 3. Damage profile [inferred]
 

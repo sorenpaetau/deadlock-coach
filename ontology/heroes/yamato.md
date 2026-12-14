@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 12 s; range Slash Length 22 m
 - Spirit scaling [file]: Full Charge Damage +1.96 x SP
 - Other card stats [file]: Bullet Resist 60%
-- T1: +32% Movement Slow for 3s [text]; file: SlowDuration 3, SlowPercent 32 [file]
-- T2: -4s Ability Cooldown [text]; file: AbilityCooldown -4 [file]
-- T3: +8m Cast Range +150 Damage and Increases Spirit Power scaling [text]; file: FullChargeDamage 150 (spirit scale +0.53), SlashLength 8 [file]
+- T1: +32% Movement Slow for 3s [text]; file: SlowDuration +3, SlowPercent +32 [file]
+- T2: -4s Ability Cooldown [text]; file: AbilityCooldown -4 -> 8 [file]
+- T3: +8m Cast Range +150 Damage and Increases Spirit Power scaling [text]; file: FullChargeDamage  (spirit scale +0.53), SlashLength +8 -> 30 [file]
 
 ### Ability 2: Flying Slash
 - What it does [text]: Throw a grappling hook to reel yourself towards an enemy, dealingMelee Damage and slowing the target when you arrive.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 36 s; range Cast Range 23 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Move Speed 40%; Slow Duration 2.5s
-- T1: file: AbilityCooldown -18 [file]
-- T2: Gain +35 Spirit Power for 6s [text]; file: SpiritBonus 35, BuffDuration 6 [file]
-- T3: Alt-Cast to Grapple allies +8m Cast Range Gains 1 extra charge [text]; file: AbilityCastRange 8, CanGrappleAllyHeroes 1, AbilityCharges 2 [file]
+- T1: file: AbilityCooldown -18 -> 18 [file]
+- T2: Gain +35 Spirit Power for 6s [text]; file: SpiritBonus +35, BuffDuration +6 [file]
+- T3: Alt-Cast to Grapple allies +8m Cast Range Gains 1 extra charge [text]; file: AbilityCastRange +8 -> 31, CanGrappleAllyHeroes +1, AbilityCharges +2 [file]
 
 ### Ability 3: Crimson Slash
 - What it does [text]: Slash enemies in front of you, damaging them and slowing their fire rate. If any enemy heroes are hit, you heal.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 16 s; range Radius 13 m
 - Spirit scaling [file]: Damage +0.37 x SP; Heal on hero hit +1.03587 x SP
 - Other card stats [file]: Heal on hero hit 55; Fire Rate 30%; Debuff Duration 4s
-- T1: On Hit : +30% Melee Damage for 4s [text]; file: BuffDuration 4, BuffMeleeDamage 30 [file]
-- T2: On Hero Hit : +6% Max Health Heal [text]; file: HealMaxHealth 6 [file]
-- T3: -10s Cooldown and increases scaling [text]; file: AbilityCooldown -10, Damage 0 (spirit scale +0.6), HealFixedHealth 0 (spirit scale +0.4) [file]
+- T1: On Hit : +30% Melee Damage for 4s [text]; file: BuffDuration +4, BuffMeleeDamage +30 [file]
+- T2: On Hero Hit : +6% Max Health Heal [text]; file: HealMaxHealth +6 [file]
+- T3: -10s Cooldown and increases scaling [text]; file: AbilityCooldown -10 -> 6, Damage  (spirit scale +0.6), HealFixedHealth  (spirit scale +0.4) [file]
 
 ### Ultimate: Shadow Transformation
 - What it does [text]: Become infused with Yamato's shadow soul. After an initial invincible transformation your abilities are refreshed and are 60% faster. You gain immunity to negative status effects and have greatly increased bullet and spirit resist.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 160 s; range: none on the card; duration 5 s; channel 1.5 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Duration 5s; Ability Speed 60%; Max HP Heal On Kill 15%; Bullet Resist 30%; Spirit Resist 30%; Duration On Kill 2s
-- T1: file: WeaponDamageBonus 7 [file]
-- T2: +4m Move Speed and -30 Cooldown [text]; file: BonusMoveSpeed 4, AbilityCooldown -30 [file]
-- T3: +3s Duration +30% Bullet Resist +30% Spirit Resist [text]; file: AbilityDuration 3, BulletResist 30, TechResist 30 [file]
+- T1: file: WeaponDamageBonus +7 [file]
+- T2: +4m Move Speed and -30 Cooldown [text]; file: BonusMoveSpeed +4, AbilityCooldown -30 -> 130 [file]
+- T3: +3s Duration +30% Bullet Resist +30% Spirit Resist [text]; file: AbilityDuration +3 -> 8, BulletResist +30 -> 60, TechResist +30 -> 60 [file]
 
 ## 3. Damage profile [inferred]
 

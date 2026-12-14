@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 24 s; range Cast Range 500 m, Radius 3.25 m; charges 1, 3 s between charges
 - Spirit scaling [file]: Minimum Damage +0.93 x SP; Max Damage +1.86 x SP
 - Other card stats [file]: Assistant Damage 50%; Time for Max Damage 2s
-- T1: Bolts apply -25% Fire Rate for 5s. [text]; file: FireRateSlow 25, DebuffDuration 5 [file]
-- T2: file: AbilityCooldown -13 [file]
-- T3: +126 Max Damage. +50% Assistant Damage. [text]; file: MaxDamage 126, CloneDamagePercentage 50 [file]
+- T1: Bolts apply -25% Fire Rate for 5s. [text]; file: FireRateSlow +25, DebuffDuration +5 [file]
+- T2: file: AbilityCooldown -13 -> 11 [file]
+- T3: +126 Max Damage. +50% Assistant Damage. [text]; file: MaxDamage +126 -> 246, CloneDamagePercentage +50 -> 100 [file]
 
 ### Ability 2: Spectral Assistant
 - What it does [text]: Summon an Assistant at the targeted location. The Assistant attacks whenever you fire your weapon, dealing Damage. While the Assistant is out, you can press [ability2] to swap positions with your Assistant. Casting Spectral Assistant also reloads your weapon.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Cast Range 15 m; duration 6 s
 - Spirit scaling [file]: Damage +0.36 x SP
 - Other card stats [file]: Duration 6s; Max Swaps 2
-- T1: file: AbilityCooldown -10 [file]
-- T2: +7s Duration & 5m Range [text]; file: AbilityDuration 7, AbilityCastRange 5, LeashRadius 5 [file]
-- T3: +60% Fire Rate and +12.6 Assistant Damage [text]; file: BonusFireRate 60, Damage 12.6 [file]
+- T1: file: AbilityCooldown -10 -> 30 [file]
+- T2: +7s Duration & 5m Range [text]; file: AbilityDuration +7 -> 13, AbilityCastRange +5 -> 20, LeashRadius +5 [file]
+- T3: +60% Fire Rate and +12.6 Assistant Damage [text]; file: BonusFireRate +60, Damage +12.6 -> 27.6 [file]
 
 ### Ability 3: Rabbit Hex
 - What it does [text]: Hex a target area and transform all enemies into a Rabbit for a limited duration. Rabbits are small and move faster, but take increased Damage and are unable to perform most actions. Hex does not interrupt abilities.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Cast Range 24 m, Radius 6 m
 - Spirit scaling [file]: Damage Amp +0.0558 x SP
 - Other card stats [file]: Hex Duration 2s; Damage Amp 15%; Move Speed bonus 36%
-- T1: file: AbilityCooldown -10 [file]
-- T2: file: HexDuration 1 [file]
-- T3: +7% Damage Amp and +2m Radius [text]; file: Radius 2, DamageAmpPercentage 7 [file]
+- T1: file: AbilityCooldown -10 -> 16 [file]
+- T2: file: HexDuration +1 -> 3 [file]
+- T3: +7% Damage Amp and +2m Radius [text]; file: Radius +2 -> 8, DamageAmpPercentage +7 -> 22 [file]
 
 ### Ultimate: Audience Participation
 - What it does [text]: Copy the Ultimate of an enemy hero for a limited time. Reactivating the ability will use the Copied Ultimate instead. Copies will inherit this ability's upgrade points. Audience Participation will also copy the cooldown.

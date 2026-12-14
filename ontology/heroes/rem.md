@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range Cast Range 40 m, Radius 5 m; charges 1, 8 s between charges
 - Spirit scaling [file]: Damage +1.6 x SP
 - Other card stats [file]: Fading Move Speed 36%; Duration 0.4s; Debuff Duration 3s; Cooldown On Pillow Hit 5s
-- T1: file: AbilityCooldown -7 [file]
-- T2: +2m Radius and applies -35% Fire Rate [text]; file: FireRateSlow 35, Radius 2 [file]
-- T3: +100 Damage and +1 Charge [text]; file: Damage 100, AbilityCharges 1 [file]
+- T1: file: AbilityCooldown -7 -> 18 [file]
+- T2: +2m Radius and applies -35% Fire Rate [text]; file: FireRateSlow +35, Radius +2 -> 7 [file]
+- T3: +100 Damage and +1 Charge [text]; file: Damage +100 -> 175, AbilityCharges +1 -> 2 [file]
 
 ### Ability 2: Tag Along
 - What it does [text]: Jump to an ally and nap alongside them. Both you and the ally receive a burst Heal based on missing health followed by lingering Regen. Hop between allies with [ability2] to apply the heal, once per ally. You are knocked off if stunned by an ultimate ability.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Cast Range 23 m; duration 5.5 s
 - Spirit scaling [file]: Missing Health Burst +0.03 x SP; Health Restored +0.4 x SP
 - Other card stats [file]: Missing Health Burst 15%; Health Restored 42/s; Regen Duration 2s
-- T1: file: AbilityCooldown -8 [file]
-- T2: 35% Bonus Item Range, Duration, and Barrier Effectiveness while napping [text]; file: BonusBarrierAmpPercent 35, BonusItemDurationPercent 35, BonusItemRangePercent 35 [file]
-- T3: +15% Spirit Power and +35 Spirit Power while napping and for 10s after napping Improved Spirit Scaling [text]; file: TechPowerPercent 15, BonusSpiritPower 35, HopOffEffecDuration 10, MissingHealthBurstPct 0 (spirit scale +0.016), HealingPerSecond 0 (spirit scale +0.34) [file]
+- T1: file: AbilityCooldown -8 -> 32 [file]
+- T2: 35% Bonus Item Range, Duration, and Barrier Effectiveness while napping [text]; file: BonusBarrierAmpPercent +35, BonusItemDurationPercent +35, BonusItemRangePercent +35 [file]
+- T3: +15% Spirit Power and +35 Spirit Power while napping and for 10s after napping Improved Spirit Scaling [text]; file: TechPowerPercent +15, BonusSpiritPower +35, HopOffEffecDuration +10, MissingHealthBurstPct  (spirit scale +0.016), HealingPerSecond  (spirit scale +0.34) [file]
 
 ### Ability 3: Lil Helpers
 - What it does [text]: Signal a Helper to lend a hand. They can collect boxes, do Sinner's Sacrifices, or be sent to support allies and troopers. Follow a hero: Provides a short burst of Spirit Resist and fading Move Speed.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range Cast Range 45 m
 - Spirit scaling [file]: Trooper Heal +0.14 x SP
 - Other card stats [file]: Spirit Resist 12%; Move Speed 3m; Duration 8s; Damage / Resists 30%; Trooper Heal 8/s; Duration 50s
-- T1: +1 Helper +1.5m/s Move Speed [text]; file: HelperCount 1, BonusMoveSpeed 1.5 [file]
-- T2: +1 Helper +15% Trooper Damage and Resist [text]; file: HelperCount 1, InfestDamageTakenPercent 15 [file]
-- T3: +1 Helper +15% Spirit Resist [text]; file: HelperCount 1, TechArmorGain 15 [file]
+- T1: +1 Helper +1.5m/s Move Speed [text]; file: HelperCount +1, BonusMoveSpeed +1.5 -> 4.5 [file]
+- T2: +1 Helper +15% Trooper Damage and Resist [text]; file: HelperCount +1 -> 2, InfestDamageTakenPercent +15 -> 45 [file]
+- T3: +1 Helper +15% Spirit Resist [text]; file: HelperCount +1 -> 3, TechArmorGain +15 -> 27 [file]
 
 ### Ultimate: Naptime
 - What it does [text]: Cast your gaze forward, piercing walls and floors. Enemies in the gaze are slowed, have reduced dash distance, and cannot use movement abilities. When the channel ends they fall asleep before waking up to a splitting headache that deals heavy Spirit Damage.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 200 s; range Cast Range 24 m, Radius 19 m; channel 1.9 s
 - Spirit scaling [file]: Wake Damage +1.6 x SP
 - Other card stats [file]: Sleep Damage Threshold 100; Move/Dash Slow 20%; Sleep Duration 4s; Min Sleep Time 0.5s; Channel Damage Resist 30%
-- T1: -1 Stamina On Wake and no Stamina Regen while sleeping [text]; file: ConsumeStaminaOnWake 1, NoStaminaRegenDuringSleep 1 [file]
-- T2: +3m Radius and +0.75s Sleep Duration [text]; file: SleepDuration 0.75, Radius 3 [file]
-- T3: -55s cooldown Reduced damage and unstoppable while channeling [text]; file: DamageResistPctWhileChanneling 50, UnstoppableWhileChanneling 1, AbilityCooldown -55 [file]
+- T1: -1 Stamina On Wake and no Stamina Regen while sleeping [text]; file: ConsumeStaminaOnWake +1, NoStaminaRegenDuringSleep +1 [file]
+- T2: +3m Radius and +0.75s Sleep Duration [text]; file: SleepDuration +0.75 -> 4.75, Radius +3 -> 22 [file]
+- T3: -55s cooldown Reduced damage and unstoppable while channeling [text]; file: DamageResistPctWhileChanneling +50 -> 80, UnstoppableWhileChanneling +1, AbilityCooldown -55 -> 145 [file]
 
 ## 3. Damage profile [inferred]
 

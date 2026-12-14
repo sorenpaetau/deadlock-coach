@@ -326,8 +326,9 @@ bonus[slot] = Bonus of the highest GoldThreshold ≤ spent   (step function)
   as a step, 218 / 176 / 215 interpolated (setting `INVESTMENT_INTERPOLATE` = step). The measured step can lag a
   purchase by up to about a minute (an item's own stats show at once, its investment step later).
 - Weapon investment and item weapon damage add `[record]` (section 1.2).
-- An upgrade counts its full cost: you pay the difference, so the total paid equals the upgrade's cost either
-  way `[inferred]`. Sold items stop counting `[wiki: Items]`.
+- An upgrade counts its full cost: you pay the difference `[record]` (net-worth test over the three local match
+  records, `calc/record_check.py --upgrades`; see economy_and_slots.md), so the total paid equals the upgrade's
+  cost. Sold items stop counting `[wiki: Items]`.
 - `PercentOnGraph` is a UI value `[inferred]`.
 - Practical consequence `[inferred from the table]`: the step from 3,200 to 4,800 is the biggest single gain in
   every category (Weapon +28 points). An item that crosses 4,800 in its category gets that gain on top of its

@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range Radius 6.5 m; charges 2, 7 s between charges
 - Spirit scaling [file]: Damage +0.6 x SP; Heal Amount +0.8 x SP
 - Other card stats [file]: Heal Amount 60; Move Speed 32%; Slow Duration 4s
-- T1: +30 Damage and +30 Heal Amount [text]; file: Damage 30, HealAmount 30 [file]
-- T2: -10 Cooldown and debuff now freezes Stamina Regen [text]; file: PauseStaminaRegen 1, AbilityCooldown -10 [file]
-- T3: +2m Radius. Damage and Heal Spirit Scaling increased. [text]; file: Radius 2, HealAmount 0 (spirit scale +0.9), Damage 0 (spirit scale +0.8) [file]
+- T1: +30 Damage and +30 Heal Amount [text]; file: Damage +30 -> 90, HealAmount +30 -> 90 [file]
+- T2: -10 Cooldown and debuff now freezes Stamina Regen [text]; file: PauseStaminaRegen +1, AbilityCooldown -10 -> 20 [file]
+- T3: +2m Radius. Damage and Heal Spirit Scaling increased. [text]; file: Radius +2 -> 8.5, HealAmount  (spirit scale +0.9), Damage  (spirit scale +0.8) [file]
 
 ### Ability 2: Ice Path
 - What it does [text]: Kelvin creates a floating trail of ice and snow that gives movement bonuses to him and his allies. Kelvin gains 60% slow resistance for the duration. Enemies can also walk on the floating trail. Press [roll] / [crouch] to travel up or down while in Ice Path.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 50 s; range: none on the card; duration 8 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Move Speed 2m; Sprint Speed 2m; Ice Trail Duration 18s
-- T1: +2m Move Speed and +35% Bullet Resist for Kelvin while on Ice Path [text]; file: MoveSpeedBonus 2, BulletResist 35 [file]
-- T2: file: AbilityCooldown -25 [file]
-- T3: +30% Spirit and +20 Spirit for Kelvin while on Ice Path [text]; file: BonusSpiritPct 30, BonusSpirit 20 [file]
+- T1: +2m Move Speed and +35% Bullet Resist for Kelvin while on Ice Path [text]; file: MoveSpeedBonus +2 -> 4, BulletResist +35 [file]
+- T2: file: AbilityCooldown -25 -> 25 [file]
+- T3: +30% Spirit and +20 Spirit for Kelvin while on Ice Path [text]; file: BonusSpiritPct +30, BonusSpirit +20 [file]
 
 ### Ability 3: Arctic Beam
 - What it does [text]: Shoot freezing cold energy out in front of you, damaging targets and progressively increasing your damage and reducing their movement and fire rate the longer you sustain the beam on them. You have reduced move speed while using Arctic Beam.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 29 s; range Beam Length 25 m; duration 5 s
 - Spirit scaling [file]: Damage Per Second +0.32 x SP
 - Other card stats [file]: Max Move Speed 16%; Max Fire Rate 20%; Time To Max Debuff 2.5s; Debuff Linger Duration 2s; Max Dash Slow -18%
-- T1: -20% to Fire Rate and Move Speed [text]; file: MaxSlowPercent 20, MaxFireRateSlowPercent 25 [file]
-- T2: +20 DPS and increased Spirit Scaling [text]; file: DPS 20 (spirit scale +0.5) [file]
-- T3: -13s Cooldown and Fires 2 additional Arctic Beams within 10m of the last target hit. [text]; file: BeamSplit 10, BeamSplitCount 2, AbilityCooldown -13 [file]
+- T1: -20% to Fire Rate and Move Speed [text]; file: MaxSlowPercent +20 -> 36, MaxFireRateSlowPercent +25 -> 45 [file]
+- T2: +20 DPS and increased Spirit Scaling [text]; file: DPS  (spirit scale +0.5) [file]
+- T3: -13s Cooldown and Fires 2 additional Arctic Beams within 10m of the last target hit. [text]; file: BeamSplit , BeamSplitCount +2, AbilityCooldown -13 -> 16 [file]
 
 ### Ultimate: Frozen Shelter
 - What it does [text]: Target yourself or a Hero to freeze the air and create an impenetrable dome around them. While in the dome, allies gain rapid Regen and enemies are slowed. Objectives become Invulnerable and Frozen under Frozen Shelter
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 190 s; range Cast Range 8 m, Radius 10 m; duration 5 s
 - Spirit scaling [file]: Health Regen +0.2 x SP
 - Other card stats [file]: Health Regen 90; Move Speed 28%
-- T1: file: AbilityCooldown -30 [file]
-- T2: +1.5s Duration Applies -20% Fire Rate [text]; file: AbilityDuration 1.5, FireRateSlow 20 [file]
-- T3: Purges non-ult debuffs for you and your allies. +75 Health Regen and increased Spirit Scaling [text]; file: BonusHealthRegen 75 (spirit scale +1), PurgeOnCast 1 [file]
+- T1: file: AbilityCooldown -30 -> 160 [file]
+- T2: +1.5s Duration Applies -20% Fire Rate [text]; file: AbilityDuration +1.5 -> 6.5, FireRateSlow +20 [file]
+- T3: Purges non-ult debuffs for you and your allies. +75 Health Regen and increased Spirit Scaling [text]; file: BonusHealthRegen  (spirit scale +1), PurgeOnCast +1 [file]
 
 ## 3. Damage profile [inferred]
 

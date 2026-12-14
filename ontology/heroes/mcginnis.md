@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 18 s; range Cast Range 20 m, Attack Range 30 m; charges 1, 3 s between charges
 - Spirit scaling [file]: Turret DPS +0.42 x SP
 - Other card stats [file]: Turret Health 100; Lifetime 35s
-- T1: +10 Turret DPS and +10m Attack Range [text]; file: TurretAttackRange 10, TurretDPS 10 [file]
-- T2: file: AbilityCharges 2 [file]
-- T3: +25% Turret Fire Rate and +12s Turret Lifetime [text]; file: AttackSpeedMult 25, TurretLifetime 12 [file]
+- T1: +10 Turret DPS and +10m Attack Range [text]; file: TurretAttackRange +10 -> 40, TurretDPS +10 -> 34 [file]
+- T2: file: AbilityCharges +2 -> 3 [file]
+- T3: +25% Turret Fire Rate and +12s Turret Lifetime [text]; file: AttackSpeedMult +25, TurretLifetime +12 -> 47 [file]
 
 ### Ability 2: Medicinal Specter
 - What it does [text]: Deploy a spirit that provides Healing to nearby allies.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 50 s; range Cast Range 15 m, Heal Radius 6 m; duration 6.5 s
 - Spirit scaling [file]: Health Regen +0.3 x SP
 - Other card stats [file]: Health Regen 25/s
-- T1: +1.5s Duration [text]; file: AbilityDuration 1.5 [file]
-- T2: -20s Cooldown and provides +100% Stamina Recovery [text]; file: AbilityCooldown -20, StaminaCooldownReduction 100 [file]
-- T3: +2% Max HP Regen +3m Heal Radius +40% Spirit Resist [text]; file: MaxHealthRegenPct 2, HealRadius 3, SpiritResist 40 [file]
+- T1: +1.5s Duration [text]; file: AbilityDuration +1.5 -> 8 [file]
+- T2: -20s Cooldown and provides +100% Stamina Recovery [text]; file: AbilityCooldown -20 -> 30, StaminaCooldownReduction +100 [file]
+- T3: +2% Max HP Regen +3m Heal Radius +40% Spirit Resist [text]; file: MaxHealthRegenPct +2, HealRadius +3 -> 9, SpiritResist +40 [file]
 
 ### Ability 3: Spectral Wall
 - What it does [text]: Cast a wall that applies slow on enemies it passes through. Erupt the wall to divide the terrain in half and damage nearby enemies. After casting, press[attack]or[ability3]to erupt the wall early. Can be Destroyed with Melee Attacks
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 50 s; range Cast Range 50 m, Minimum Range 5 m, Impact Range 5 m; duration 6 s
 - Spirit scaling [file]: Damage +0.731203 x SP
 - Other card stats [file]: Move Speed 16%; Slow Duration 2.5s
-- T1: Amplifies McGinnis's damage by +20% on hit enemies for 7s [text]; file: BonusDamagePercent 20, DebuffDuration 7 [file]
-- T2: -20s Cooldown and +2s Duration [text]; file: AbilityCooldown -20, AbilityDuration 2 [file]
-- T3: Deploy 2 Mini Turrets near the wall for 8s +24% Slow [text]; file: CreateTurrets 2, TurretLifeTime 8, SlowPercent 24 [file]
+- T1: Amplifies McGinnis's damage by +20% on hit enemies for 7s [text]; file: BonusDamagePercent +20, DebuffDuration +7 [file]
+- T2: -20s Cooldown and +2s Duration [text]; file: AbilityCooldown -20 -> 30, AbilityDuration +2 -> 8 [file]
+- T3: Deploy 2 Mini Turrets near the wall for 8s +24% Slow [text]; file: CreateTurrets +2, TurretLifeTime +8, SlowPercent +24 -> 40 [file]
 
 ### Ultimate: Heavy Barrage
 - What it does [text]: Unleashes a volley of rockets that home in on a targeted location. McGinnis is slowed and is still able to use stamina.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 200 s; range Cast Range 36 m, Explosion Radius 4.5 m, Min Range 8.5 m; duration 8 s
 - Spirit scaling [file]: Damage Per Rocket +0.2 x SP
 - Other card stats [file]: Rockets per second 6; Duration 8s
-- T1: Applies 24% movement and dash slow for 1s [text]; file: MoveSlowPercent 24, EnemyDashSlowPercent -16, MoveSlowDuration 1 [file]
-- T2: -45s Cooldown and +6s Duration [text]; file: AbilityCooldown -45, AbilityDuration 6 [file]
-- T3: +2m Radius and +15 Damage per Rocket with increased spirit scaling [text]; file: DamagePerRocket 15 (spirit scale +0.16), ExplosionRadius 2 [file]
+- T1: Applies 24% movement and dash slow for 1s [text]; file: MoveSlowPercent +24, EnemyDashSlowPercent -16, MoveSlowDuration +1 [file]
+- T2: -45s Cooldown and +6s Duration [text]; file: AbilityCooldown -45 -> 155, AbilityDuration +6 -> 14 [file]
+- T3: +2m Radius and +15 Damage per Rocket with increased spirit scaling [text]; file: DamagePerRocket  (spirit scale +0.16), ExplosionRadius +2 -> 6.5 [file]
 
 ## 3. Damage profile [inferred]
 

@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Base damage [file]: Damage 80 (+1 x SP)
 - Numbers [file]: cooldown 17 s; range: none on the card; channel held (9999 = until released or ended); charges 1, 4 s between charges
 - Spirit scaling [file]: Damage +1 x SP
-- T1: file: AbilityCharges 1 [file]
-- T2: +54 Damage and -2s Charge Delay [text]; file: Damage 54, AbilityCooldownBetweenCharge -2 [file]
-- T3: Improved damage scaling Ricochets once off walls, floors, and ceilings [text]; file: WallRicochet 1, Damage 0 (spirit scale +1) [file]
+- T1: file: AbilityCharges +1 -> 2 [file]
+- T2: +54 Damage and -2s Charge Delay [text]; file: Damage +54 -> 134, AbilityCooldownBetweenCharge -2 -> 2 [file]
+- T3: Improved damage scaling Ricochets once off walls, floors, and ceilings [text]; file: WallRicochet +1, Damage  (spirit scale +1) [file]
 
 ### Ability 2: Rain of Arrows
 - What it does [text]: Launches you high in the air, allowing you to glide slowly. While airborne, you gain Weapon Damage and multishot on your weapon. [altcast]for reduced jump height. Press[mantle]to cancel the glide.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range: none on the card; duration 4 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Weapon Multishot 5; Weapon Damage 3
-- T1: While airborne, +3 Weapon Damage and weapon damage applies 24% movement slow for 1.5s [text]; file: WeaponDamageBonus 3, SlowPercent 24, SlowDuration 1.5 [file]
-- T2: file: AbilityCooldown -12 [file]
-- T3: While airborne, +30% Bullet Lifesteal, +30% Spirit Lifesteal and +30% Bullet Evasion [text]; file: BulletLifestealPercent 30, TechLifestealPercent 30, EvasionPercent 30 [file]
+- T1: While airborne, +3 Weapon Damage and weapon damage applies 24% movement slow for 1.5s [text]; file: WeaponDamageBonus +3 -> 6, SlowPercent +24, SlowDuration +1.5 [file]
+- T2: file: AbilityCooldown -12 -> 13 [file]
+- T3: While airborne, +30% Bullet Lifesteal, +30% Spirit Lifesteal and +30% Bullet Evasion [text]; file: BulletLifestealPercent +30, TechLifestealPercent +30, EvasionPercent +30 [file]
 
 ### Ability 3: Spirit Snare
 - What it does [text]: Throw out a trap that begins to arm itself. Once armed, the trap will trigger when an enemy enters its radius, applying Curse and Movement Slow that interrupts, Silences, Disarms, and prevents item usage.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 34 s; range Radius 6.5 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Curse Duration 2.25s; Lifetime 22s; Arm Time 2s; Move Speed 24%; Charged Shot Radius 30%
-- T1: file: AbilityCooldown -20 [file]
-- T2: Applies -15% Bullet Resist for 10s [text]; file: BulletArmorReduction -15, DebuffDuration 10 [file]
-- T3: +1s Curse Duration and +1.5m Radius [text]; file: TetherDuration 1, Radius 1.5 [file]
+- T1: file: AbilityCooldown -20 -> 14 [file]
+- T2: Applies -15% Bullet Resist for 10s [text]; file: BulletArmorReduction -15, DebuffDuration +10 [file]
+- T3: +1s Curse Duration and +1.5m Radius [text]; file: TetherDuration +1 -> 3.25, Radius +1.5 -> 8 [file]
 
 ### Ultimate: Guided Owl
 - What it does [text]: After 1.5s cast time, launch a spirit owl that you control and which explodes on impact, damaging and stunning enemies. Hold[moveforward]to accelerate the owl. Press[mantle]to release control.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 125 s; range Explosion Radius 12 m; channel 20 s
 - Spirit scaling [file]: Damage +0.93744 x SP
 - Other card stats [file]: Stun Duration 0.75s; Spirit Power Per Kill 8
-- T1: file: Damage 85 [file]
-- T2: file: AbilityCooldown -40 [file]
-- T3: After hit, kills enemies that are below 22% Health [text]; file: LowHealthEnemyThresholdPct 22 [file]
+- T1: file: Damage +85 -> 315 [file]
+- T2: file: AbilityCooldown -40 -> 85 [file]
+- T3: After hit, kills enemies that are below 22% Health [text]; file: LowHealthEnemyThresholdPct +22 [file]
 
 ## 3. Damage profile [inferred]
 

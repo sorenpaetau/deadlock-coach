@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 14 s; range Radius 3 m
 - Spirit scaling [file]: Damage +0.644 x SP
 - Other card stats [file]: Bomb Count 4
-- T1: file: AbilityCooldown -3 [file]
-- T2: Per Bomb Touch : -6% Melee Resist for 6s [text]; file: MeleeResistReduction -6, MeleeResistReductionDuration 6 [file]
-- T3: file: GrenadeCount 3 [file]
+- T1: file: AbilityCooldown -3 -> 11 [file]
+- T2: Per Bomb Touch : -6% Melee Resist for 6s [text]; file: MeleeResistReduction -6, MeleeResistReductionDuration +6 [file]
+- T3: file: GrenadeCount +3 -> 7 [file]
 
 ### Ability 2: Leaping Slash
 - What it does [text]: Dash forward before slashing all enemies in a circle, dealing Melee Damage. If the ability hits at least one hero, Heal a small amount of health.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 13 s; range Cast Range 9 m, Slash Radius 4 m
 - Spirit scaling [file]: Heal Amount +1.4 x SP
 - Other card stats [file]: Impact Damage 10; Heal Amount 40
-- T1: file: HealAmount 25 [file]
-- T2: Heroes killed within 3s grant +200 souls [text]; file: BonusGoldOnKill 200, BountyDuration 3 [file]
-- T3: +100 Damage & On Hero Hit: 60% Cooldown Refund [text]; file: CooldownRefundPercent 60, ImpactDamage 100 [file]
+- T1: file: HealAmount +25 -> 65 [file]
+- T2: Heroes killed within 3s grant +200 souls [text]; file: BonusGoldOnKill +200, BountyDuration +3 [file]
+- T3: +100 Damage & On Hero Hit: 60% Cooldown Refund [text]; file: CooldownRefundPercent +60, ImpactDamage +100 -> 110 [file]
 
 ### Ability 3: Ava
 - What it does [text]: Turn to shadows and possess Ava. You gain Move Speed that increases over time, and become hidden on the minimap. Taking damage from an enemy hero resets your bonus move speed and puts Ava on a brief cooldown.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range: none on the card
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Min Move Speed 30%; Max Move Speed 65%; Buff Duration 15s; Time for Max Bonus 4s; Interrupt Cooldown 6s
-- T1: file: BuffDuration 15 [file]
-- T2: +15 Health Regen & +40% Max Move Speed [text]; file: MaxBonusMoveSpeedPercent 40, HealthRegen 15 [file]
-- T3: Gain Damage Amp over time, up to 18%. Lingers for 8s [text]; file: OutgoingDamagePercent 18, DamageAmpDuration 8, DamageAmpBuildDuration 10 [file]
+- T1: file: BuffDuration +15 -> 30 [file]
+- T2: +15 Health Regen & +40% Max Move Speed [text]; file: MaxBonusMoveSpeedPercent +40 -> 105, HealthRegen +15 [file]
+- T3: Gain Damage Amp over time, up to 18%. Lingers for 8s [text]; file: OutgoingDamagePercent +18, DamageAmpDuration +8, DamageAmpBuildDuration +10 [file]
 
 ### Ultimate: Return to Shadows
 - What it does [text]: Instantly turn to shadows, becoming untargetable, gaining Move Speed, and dealing Spirit Damage. After a delay, return from the shadows, dealing Spirit Damage again.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 115 s; range Radius 7.5 m; channel 3 s
 - Spirit scaling [file]: Damage +0.609336 x SP
 - Other card stats [file]: Move Speed 20%; Explosion Delay 3s
-- T1: file: AbilityCooldown -20 [file]
-- T2: +75 Damage and +20% Move Speed [text]; file: Damage 75, BonusMoveSpeedPercent 20 [file]
-- T3: On Completion: Heal for 450 and refund all ability cooldowns [text]; file: RefundCooldowns 1, HealAmount 450 [file]
+- T1: file: AbilityCooldown -20 -> 95 [file]
+- T2: +75 Damage and +20% Move Speed [text]; file: Damage +75 -> 225, BonusMoveSpeedPercent +20 -> 40 [file]
+- T3: On Completion: Heal for 450 and refund all ability cooldowns [text]; file: RefundCooldowns +1, HealAmount +450 [file]
 
 ## 3. Damage profile [inferred]
 

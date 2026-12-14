@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 0.6 s; range Cast Range 500 m, Radius 4 m; charges 2
 - Spirit scaling [file]: Damage +0.55 x SP; Heal +0.5 x SP
 - Other card stats [file]: Bonus Damage 60%; Bullet and Spirit Resist Reduction -7%; Move Speed 24%; Heal 45
-- T1: file: AbilityCharges 2 [file]
-- T2: +40 Damage and increased Spirit Scaling [text]; file: Damage 40 (spirit scale +0.4) [file]
-- T3: All suits are improved and higher chance for Jokers +8% Card Summon Rate [text]; file: ImprovedJokerChance 1, SpadeDamageBonus 40, DiamondResistShred -4, HeartHeal 75 (spirit scale +0.5), CardResourceGenPctScale 8, ClubSlowPercent 12 [file]
+- T1: file: AbilityCharges +2 -> 4 [file]
+- T2: +40 Damage and increased Spirit Scaling [text]; file: Damage  (spirit scale +0.4) [file]
+- T3: All suits are improved and higher chance for Jokers +8% Card Summon Rate [text]; file: ImprovedJokerChance +1, SpadeDamageBonus +40 -> 100, DiamondResistShred -4 -> -11, HeartHeal  (spirit scale +0.5), CardResourceGenPctScale +8, ClubSlowPercent +12 -> 36 [file]
 
 ### Ability 2: Project Mind
 - What it does [text]: Teleport to the targeted location.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 50 s; range Cast Range 25 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Cast Range 25m
-- T1: file: AbilityCastRange 15 [file]
-- T2: 300 Barrier for 5s. Barrier scales with Spirit Power. [text]; file: CombatBarrier 300 (spirit scale +1.7), BarrierDuration 5 [file]
-- T3: file: AbilityCooldown -32 [file]
+- T1: file: AbilityCastRange +15 -> 40 [file]
+- T2: 300 Barrier for 5s. Barrier scales with Spirit Power. [text]; file: CombatBarrier  (spirit scale +1.7), BarrierDuration +5 [file]
+- T3: file: AbilityCooldown -32 -> 18 [file]
 
 ### Ability 3: Full Auto
 - What it does [text]: Temporarily boost your fire rate and deal bonus Spirit Damage
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 45 s; range: none on the card; duration 5 s
 - Spirit scaling [file]: Spirit Damage Per Bullet +0.045 x SP
 - Other card stats [file]: Fire Rate 20%
-- T1: file: AbilityCooldown -20 [file]
-- T2: +10% Fire Rate and +3s Duration [text]; file: BonusFireRate 10, AbilityDuration 3 [file]
-- T3: Unlimited Ammo and Increased Scaling on Spirit Damage Per Bullet [text]; file: MagicDamagePerBullet 0 (spirit scale +0.03), UnlimitedAmmo 1 [file]
+- T1: file: AbilityCooldown -20 -> 25 [file]
+- T2: +10% Fire Rate and +3s Duration [text]; file: BonusFireRate +10 -> 30, AbilityDuration +3 -> 8 [file]
+- T3: Unlimited Ammo and Increased Scaling on Spirit Damage Per Bullet [text]; file: MagicDamagePerBullet  (spirit scale +0.03), UnlimitedAmmo +1 [file]
 
 ### Ultimate: Telekinesis
 - What it does [text]: Lift an enemy hero into the air and then slam them towards the target location.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 150 s; range Cast Range 10 m; duration 2.25 s; channel 1.25 s
 - Spirit scaling [file]: Damage +1 x SP
 - Other card stats [file]: Throw Range 13m; Channel Duration 1.25s; Duration 2.25s; Move Speed 32%
-- T1: file: Damage 100 [file]
-- T2: file: AbilityCooldown -45 [file]
-- T3: +1.5s Debuff Duration and +6m Throw and Cast Range [text]; file: AbilityDuration 1.5, TossDistance 6, AbilityCastRange 6 [file]
+- T1: file: Damage +100 -> 200 [file]
+- T2: file: AbilityCooldown -45 -> 105 [file]
+- T3: +1.5s Debuff Duration and +6m Throw and Cast Range [text]; file: AbilityDuration +1.5 -> 3.75, TossDistance +6 -> 19, AbilityCastRange +6 -> 16 [file]
 
 ## 3. Damage profile [inferred]
 

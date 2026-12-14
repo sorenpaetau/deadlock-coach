@@ -44,9 +44,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Cast Range 35 m, Explosion Radius 3.5 m; charges 1, 6 s between charges
 - Spirit scaling [file]: Spirit Damage Per Bullet +0.3 x SP
 - Other card stats [file]: Spirit Stolen per Hit 10; Stolen Spirit Effectiveness 175%; Debuff Duration 10s; Max Spirit Stolen 45
-- T1: file: MagicDamagePerBullet 8 [file]
-- T2: -12s Cooldown +6s Debuff Duration [text]; file: AbilityCooldown -12, DebuffDuration 6 [file]
-- T3: +1 Charge On Hit: Pull enemies 7m [text]; file: AbilityCharges 1, PullDistance 7 [file]
+- T1: file: MagicDamagePerBullet +8 -> 26 [file]
+- T2: -12s Cooldown +6s Debuff Duration [text]; file: AbilityCooldown -12 -> 14, DebuffDuration +6 -> 16 [file]
+- T3: +1 Charge On Hit: Pull enemies 7m [text]; file: AbilityCharges +1 -> 2, PullDistance +7 [file]
 
 ### Ability 2: Granny Long Legs
 - What it does [text]: Your bench's legs extend, granting Move Speed, higher jumps, Debuff Resistance and Melee Resistance. Light Melee: Perform a kick that knocks enemies back and deals Spirit Damage.
@@ -54,9 +54,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range Radius 8 m, Light Melee Knockback 8 m; duration 10 s
 - Spirit scaling [file]: Light Melee Spirit Damage +0.32 x SP; Heavy Melee Damage +0.9 x SP
 - Other card stats [file]: Move Speed 5m; Debuff Resist 25%; Melee Resist 25%; Heavy Melee Movement Slow 50%; Heavy Melee Slow Duration 2s
-- T1: +2.5m Move Speed [text]; file: BonusMoveSpeed 2.5 [file]
-- T2: -7s Cooldown [text]; file: AbilityCooldown -7 [file]
-- T3: +15% Resists +50% Melee Lifesteal [text]; file: StatusResistancePercent 15, MeleeResist 15, MeleeLifesteal 50 [file]
+- T1: +2.5m Move Speed [text]; file: BonusMoveSpeed +2.5 -> 7.5 [file]
+- T2: -7s Cooldown [text]; file: AbilityCooldown -7 -> 23 [file]
+- T3: +15% Resists +50% Melee Lifesteal [text]; file: StatusResistancePercent +15 -> 40, MeleeResist +15 -> 40, MeleeLifesteal +50 [file]
 
 ### Ability 3: Baba's Brew
 - What it does [text]: Brew a pot of tea that applies a magical effect in an area when thrown, cycling over time in a random order between a soothing Barrier, Silence, or scalding burn that deals Spirit DPS and reduces Spirit Resist. Press [ads] to pause or resume brewing.
@@ -64,9 +64,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 28 s; range Cast Range 12 m, Radius 6 m; channel 1 s
 - Spirit scaling [file]: Barrier +0.7 x SP; Burn DPS +0.13 x SP
 - Other card stats [file]: Barrier 90; Barrier Duration 8s; Silence Duration 2.75s; Burn Spirit Resist -15; Burn Duration 8s
-- T1: file: Radius 3 [file]
-- T2: file: AbilityCooldown -14 [file]
-- T3: +33.33% Brew Effectiveness [text]; file: BrewEffectiveness 33.33, DamagePerSecond 1.3333 (spirit scale +1.3333), CombatBarrier 1.3333 (spirit scale +1.3333), SilenceDuration 1.3333, SpiritResistReduction 1.3333 [file]
+- T1: file: Radius +3 -> 9 [file]
+- T2: file: AbilityCooldown -14 -> 14 [file]
+- T3: +33.33% Brew Effectiveness [text]; file: BrewEffectiveness +33.33, DamagePerSecond  (spirit scale +1.3333), CombatBarrier  (spirit scale +1.3333), SilenceDuration , SpiritResistReduction  [file]
 
 ### Ultimate: Feed The Birds
 - What it does [text]: Cover targets in front of you with bread, adding a stacking Slow . When the channel ends a flock of pigeons bombard the targets, dealing Spirit Damage and hexing each target into a pigeon, increasing in both damage and duration based on bread count.
@@ -74,9 +74,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 150 s; range Cast Range 20 m; channel 6.5 s
 - Spirit scaling [file]: Max Damage +1.6 x SP
 - Other card stats [file]: Max Pigeon Duration 2.75s; Time To Max Stacks 4s; Max Slow 32
-- T1: +5m Cast Range +32% Max Slow [text]; file: MaxSlow 32, AbilityCastRange 5 [file]
-- T2: file: AbilityCooldown -55 [file]
-- T3: +125 Max Damage +1.5 Spirit Scaling +0.5s Max Duration [text]; file: BarrageMaxDamage 125 (spirit scale +1.5), HexDuration 0.5 [file]
+- T1: +5m Cast Range +32% Max Slow [text]; file: MaxSlow +32 -> 64, AbilityCastRange +5 -> 25 [file]
+- T2: file: AbilityCooldown -55 -> 95 [file]
+- T3: +125 Max Damage +1.5 Spirit Scaling +0.5s Max Duration [text]; file: BarrageMaxDamage  (spirit scale +1.5), HexDuration +0.5 -> 3.25 [file]
 
 ## 3. Damage profile [inferred]
 

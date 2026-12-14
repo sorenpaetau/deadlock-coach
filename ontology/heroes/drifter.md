@@ -40,9 +40,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Base damage [file]: Damage 40 (+1.4 x SP)
 - Numbers [file]: cooldown 16 s; range Cast Range 16 m, Close Range 8 m
 - Spirit scaling [file]: Damage +1.4 x SP
-- T1: file: BonusDamage 40 [file]
-- T2: -8s Cooldown [text]; file: AbilityCooldown -8 [file]
-- T3: Deals 55% Heavy Melee Damage Silences enemies for 2s if close range [text]; file: DebuffDuration 2, UseHeavyMelee 1, DamageHeavyMelee 0, Damage 0 [file]
+- T1: file: BonusDamage +40 -> 80 [file]
+- T2: -8s Cooldown [text]; file: AbilityCooldown -8 -> 8 [file]
+- T3: Deals 55% Heavy Melee Damage Silences enemies for 2s if close range [text]; file: DebuffDuration +2, UseHeavyMelee +1, DamageHeavyMelee , Damage  [file]
 
 ### Ability 2: Stalker's Mark
 - What it does [text]: Send out a mark that bleeds the first target it hits, dealing Spirit DPS based on their current health. While the enemy is bleeding you can re-activate Stalker's Mark to instantly appear behind their back.
@@ -51,8 +51,8 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Spirit scaling [file]: Current Health per second +0.015 x SP
 - Other card stats [file]: Current Health per second 2% DPS; Duration 5s
 - T1: -8% Bullet Resist [text]; file: BulletResistReduction -8 [file]
-- T2: -10s Cooldown and +3s Duration [text]; file: AbilityDuration 3, AbilityCooldown -10 [file]
-- T3: +1.5% Bleed and -40% Incoming Healing [text]; file: DotHealthPercent 1.5, HealAmpReceivePenaltyPercent -40, HealAmpRegenPenaltyPercent -40 [file]
+- T2: -10s Cooldown and +3s Duration [text]; file: AbilityDuration +3 -> 8, AbilityCooldown -10 -> 16 [file]
+- T3: +1.5% Bleed and -40% Incoming Healing [text]; file: DotHealthPercent +1.5 -> 3.5, HealAmpReceivePenaltyPercent -40, HealAmpRegenPenaltyPercent -40 [file]
 
 ### Ability 3: Bloodscent
 - What it does [text]: When enemy heroes are low on health you deal amplified damage against them. These enemies leave a lingering blood trail as they move.
@@ -60,9 +60,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range Cast Range 80 m, Isolation Range 20 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Amplified Damage 15%; Permanent Weapon Damage 3%
-- T1: +3m/s Move Speed when around an isolated enemy hero [text]; file: BonusMoveSpeed 3 [file]
-- T2: On isolated hero death: Heal 24% of your missing health and restores 2 Stamina [text]; file: HealOnKillPct 24, StaminaToRestore 2 [file]
-- T3: file: AmpDamagePercent 12 [file]
+- T1: +3m/s Move Speed when around an isolated enemy hero [text]; file: BonusMoveSpeed +3 [file]
+- T2: On isolated hero death: Heal 24% of your missing health and restores 2 Stamina [text]; file: HealOnKillPct +24, StaminaToRestore +2 [file]
+- T3: file: AmpDamagePercent +12 -> 27 [file]
 
 ### Ultimate: Eternal Night
 - What it does [text]: Surround nearby enemy heroes in darkness, severely limiting their vision of other units. Affected enemies are briefly revealed to you and are considered isolated for the duration. You gain Sprint Speed.
@@ -70,9 +70,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 145 s; range Cast Range 100 m, Reduced Vision 15 m; duration 6.5 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Sprint Speed 2m; Max Targets 2
-- T1: file: BonusSprintSpeed 10 [file]
-- T2: file: AbilityCooldown -40 [file]
-- T3: +2.75s Duration and +1 Max Target. [text]; file: AbilityDuration 2.75, MaxTargets 1 [file]
+- T1: file: BonusSprintSpeed +10 -> 12 [file]
+- T2: file: AbilityCooldown -40 -> 105 [file]
+- T3: +2.75s Duration and +1 Max Target. [text]; file: AbilityDuration +2.75 -> 9.25, MaxTargets +1 -> 3 [file]
 
 ## 3. Damage profile [inferred]
 

@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 14 s; range Radius 7 m
 - Spirit scaling [file]: Damage +1.3 x SP
 - Other card stats [file]: Health Cost 50%; Arming Duration 0.8s
-- T1: file: AbilityCooldown -5 [file]
-- T2: +2m Radius and +45 Damage. [text]; file: Damage 45, Radius 2 [file]
-- T3: Bombs leave a toxic mess on the ground, dealing 30% of the original damage per second, for 6s. [text]; file: BloodSpillDPSPercent 30, BloodSpillDuration 6 [file]
+- T1: file: AbilityCooldown -5 -> 9 [file]
+- T2: +2m Radius and +45 Damage. [text]; file: Damage +45 -> 130, Radius +2 -> 9 [file]
+- T3: Bombs leave a toxic mess on the ground, dealing 30% of the original damage per second, for 6s. [text]; file: BloodSpillDPSPercent +30, BloodSpillDuration +6 [file]
 
 ### Ability 2: Life Drain
 - What it does [text]: Create a tether that drains enemy health over time and heals you. Target must be in line of sight and within max range to drain. You can shoot and use other abilities during the drain, but your move speed is reduced.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 34 s; range Cast Range 18 m, Max Tether Range 28 m; duration 2.5 s
 - Spirit scaling [file]: Damage Per Second +0.3225 x SP
 - Other card stats [file]: Damage to Heal 100%
-- T1: file: LifeDrainPerSecond 13 [file]
-- T2: file: AbilityDuration 2.5 [file]
-- T3: Enables and Grants +2 Charges. Increases spirit scaling. [text]; file: AbilityCharges 3, LifeDrainPerSecond 0 (spirit scale +0.45) [file]
+- T1: file: LifeDrainPerSecond +13 -> 37 [file]
+- T2: file: AbilityDuration +2.5 -> 5 [file]
+- T3: Enables and Grants +2 Charges. Increases spirit scaling. [text]; file: AbilityCharges +3, LifeDrainPerSecond  (spirit scale +0.45) [file]
 
 ### Ability 3: Malice
 - What it does [text]: Sacrifice some of your health to launch blood shards that apply a stack of Malice. Each stack slows the victim and increases the damage they take from you. The slow effect decreases over time.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 6 s; range: none on the card
 - Spirit scaling [file]: Damage +0.558 x SP
 - Other card stats [file]: Health Cost 9%; Blood Shards 3; Max Stacks 5; Damage Amplification 7%; Movement Slow 12%; Debuff Duration 9s; Slow Duration 4s
-- T1: file: AbilityCooldown -3 [file]
-- T2: +25.2 Damage and +4 Blood Shards [text]; file: HealthToDamage 25.2, NumBloodShards 4, SpreadAngleDegrees 22 [file]
-- T3: +8% Damage Amp [text]; file: VulnerabilityPerStack 8 [file]
+- T1: file: AbilityCooldown -3 -> 3 [file]
+- T2: +25.2 Damage and +4 Blood Shards [text]; file: HealthToDamage +25.2 -> 48.2, NumBloodShards +4 -> 7, SpreadAngleDegrees +22 [file]
+- T3: +8% Damage Amp [text]; file: VulnerabilityPerStack +8 -> 15 [file]
 
 ### Ultimate: Soul Exchange
 - What it does [text]: Swaps health levels with an enemy target. There is a minimum health percentage that enemies can be brought down to and a minimum amount of health received based on victims current health.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 220 s; range Cast Range 5.5 m; duration 0.25 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Enemy Min Health 30%; Min Health Received 30%
-- T1: file: AbilityCooldown -50 [file]
-- T2: Silence enemies within 25m for 3s [text]; file: SilenceDuration 3, SilenceRadius 25 [file]
-- T3: On cast, +60 Spirit Power, +40% Fire Rate and +50% Spirit Resistance for 8s. [text]; file: SelfBuffDuration 8, TechResist 50, BonusFireRate 40, BonusSpirit 60 [file]
+- T1: file: AbilityCooldown -50 -> 170 [file]
+- T2: Silence enemies within 25m for 3s [text]; file: SilenceDuration +3, SilenceRadius +25 [file]
+- T3: On cast, +60 Spirit Power, +40% Fire Rate and +50% Spirit Resistance for 8s. [text]; file: SelfBuffDuration +8, TechResist +50, BonusFireRate +40, BonusSpirit +60 [file]
 
 ## 3. Damage profile [inferred]
 

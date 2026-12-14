@@ -22,8 +22,12 @@ Notes:
 - Sell price ratio: `citadel_item_sell_price_ratio 0.5` `[file]`. You get back half of the cost; the full
   price if you sell before leaving the shop area `[wiki: Items]`. No convar for that window was found.
 - Corrupted items (the Broker's offer) carry stat variance of ±15% `[file]` (convar).
-- An upgrade consumes its component, and you pay the difference `[inferred]` (consistent with the shop UI;
-  not stated in the data).
+- An upgrade consumes its component, and you pay the difference `[record]`. Checked 2026-12-14 with
+  `python -X utf8 -I calc/record_check.py --all --upgrades` on the three local match records: at every stats
+  sample (324 player-samples, 242 with an upgrade bought over an owned component), the souls paid for items so
+  far under "pays the difference" never exceed the net worth (smallest margin 85 souls); under "pays the list
+  price" 59 samples would have spent more than was earned (by up to 3,486). Sales counted as half back, all back
+  when sold within 15 s (stand-in for the shop-area undo above). Not stated in the game files.
 
 ## Investment bonuses (souls spent per category) `[file]`
 

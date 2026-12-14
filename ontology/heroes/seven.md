@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Radius 4.25 m; charges 1, 6 s between charges
 - Spirit scaling [file]: Damage Per Second +0.5 x SP
 - Other card stats [file]: Lifetime 5s
-- T1: file: AbilityCharges 1 [file]
-- T2: -28% move speed on hit targets and +1s Lifetime [text]; file: SlowPercent 28, MaxLifetime 1 [file]
-- T3: +58.5 DPS and +1.75m radius [text]; file: DPS 58.5, ShockRadius 1.75 [file]
+- T1: file: AbilityCharges +1 -> 2 [file]
+- T2: -28% move speed on hit targets and +1s Lifetime [text]; file: SlowPercent +28, MaxLifetime +1 -> 6 [file]
+- T3: +58.5 DPS and +1.75m radius [text]; file: DPS +58.5 -> 133.5, ShockRadius +1.75 -> 6 [file]
 
 ### Ability 2: Static Charge
 - What it does [text]: Apply a charge to a target enemy hero. After a short duration, the static charge stuns and damages enemies within the radius.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 42 s; range Cast Range 15 m, Radius 5 m
 - Spirit scaling [file]: Damage +0.792137 x SP
 - Other card stats [file]: Stun Duration 0.9s; Delay Before Stun 3.5s
-- T1: file: AbilityCooldown -20 [file]
-- T2: +7m Radius +5m Cast range [text]; file: ShockRadius 7, AbilityCastRange 5 [file]
-- T3: +1.1s Stun Duration +160 Damage [text]; file: StunDuration 1.1, Damage 160 [file]
+- T1: file: AbilityCooldown -20 -> 22 [file]
+- T2: +7m Radius +5m Cast range [text]; file: ShockRadius +7 -> 12, AbilityCastRange +5 -> 20 [file]
+- T3: +1.1s Stun Duration +160 Damage [text]; file: StunDuration +1.1 -> 2, Damage +160 -> 195 [file]
 
 ### Ability 3: Power Surge
 - What it does [text]: Power up your weapon with a shock effect, making your bullets proc shock damage on your target. This shock damage bounces to enemies near your target. Occurs once per burst shot.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 50 s; range Jump Radius 10 m; duration 10 s
 - Spirit scaling [file]: Shock Damage +0.14 x SP
 - Other card stats [file]: Max Jumps 4
-- T1: file: AbilityCooldown -18 [file]
-- T2: +3m Move Speed +8 Damage and increased scaling [text]; file: BonusMoveSpeed 3, BonusPerChain 8 (spirit scale +0.23), DamagePerChain 8 (spirit scale +0.23) [file]
-- T3: +10s Duration Applies -15% Spirit Resist [text]; file: TechResistDebuff -15, AbilityDuration 10 [file]
+- T1: file: AbilityCooldown -18 -> 32 [file]
+- T2: +3m Move Speed +8 Damage and increased scaling [text]; file: BonusMoveSpeed +3, BonusPerChain  (spirit scale +0.23), DamagePerChain  (spirit scale +0.23) [file]
+- T3: +10s Duration Applies -15% Spirit Resist [text]; file: TechResistDebuff -15, AbilityDuration +10 -> 20 [file]
 
 ### Ultimate: Storm Cloud
 - What it does [text]: Channel an expanding storm cloud around you that damages all enemies within its radius. Enemies do not take damage when they are out of line-of-sight.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 205 s; range Radius 30 m, Initial Radius 10 m, Strike Radius 7 m; channel 7 s
 - Spirit scaling [file]: Damage Per Second +0.6 x SP; Strike Damage +0.5 x SP
 - Other card stats [file]: Flight Speed 1.5m
-- T1: +55% Bullet Resist while channeling Storm Cloud [text]; file: BulletResistOnActive 55 [file]
-- T2: +7s Channel Time +10m Final Radius +5m Initial Radius [text]; file: Radius 10, InitialRadius 5, AbilityChannelTime 7 [file]
-- T3: +65 DPS +4m Flight Speed [text]; file: DPS 65, FlightControlEnabled 4 [file]
+- T1: +55% Bullet Resist while channeling Storm Cloud [text]; file: BulletResistOnActive +55 [file]
+- T2: +7s Channel Time +10m Final Radius +5m Initial Radius [text]; file: Radius +10 -> 40, InitialRadius +5 -> 15, AbilityChannelTime +7 -> 14 [file]
+- T3: +65 DPS +4m Flight Speed [text]; file: DPS +65 -> 160, FlightControlEnabled +4 -> 5.5 [file]
 
 ## 3. Damage profile [inferred]
 

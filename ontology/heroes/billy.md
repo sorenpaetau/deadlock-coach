@@ -41,18 +41,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 35 s; range Cast Range 4 m, WaveEndRadius 8 m; channel 0.3 s; charges 1, 8 s between charges
 - Spirit scaling [file]: Damage +1.1 x SP
 - Other card stats [file]: Duration 0.4s
-- T1: -10s Cooldown [text]; file: AbilityCooldown -10 [file]
-- T2: +1 Charge and +2m Radius [text]; file: AbilityCastRange 2, AbilityCharges 1 [file]
-- T3: -3s Charge Time Now deals 50% Heavy Melee Damage [text]; file: CountsAsLightMelee -1, CountsAsHeavyMelee 1, HeavyMeleeDamage 0, MeleeDamage 0, AbilityCooldownBetweenCharge -3 [file]
+- T1: -10s Cooldown [text]; file: AbilityCooldown -10 -> 25 [file]
+- T2: +1 Charge and +2m Radius [text]; file: AbilityCastRange +2 -> 6, AbilityCharges +1 -> 2 [file]
+- T3: -3s Charge Time Now deals 50% Heavy Melee Damage [text]; file: CountsAsLightMelee -1, CountsAsHeavyMelee +1, HeavyMeleeDamage , MeleeDamage , AbilityCooldownBetweenCharge -3 -> 5 [file]
 
 ### Ability 2: Rising Ram
 - What it does [text]: Charge head-first into an enemy and send them into the air along with Billy. Cooldown reduced by 50% on impact.
 - Base damage [file]: Damage 40 (+1.9 x SP) [On Impact]
 - Numbers [file]: cooldown 32 s; range: none on the card; duration 0.3 s
 - Spirit scaling [file]: Damage +1.9 x SP
-- T1: On Impact: +25% Weapon Damage for 5s [text]; file: WeaponDamageBurst 25, WeaponDamageBurstDuration 5 [file]
-- T2: 0.4s Charge Duration [text]; file: AbilityDuration 0.4 [file]
-- T3: file: MaxHealthBuffPct 15, MaxHealthBuffDuration 20, AbilityCooldown -13 [file]
+- T1: On Impact: +25% Weapon Damage for 5s [text]; file: WeaponDamageBurst +25, WeaponDamageBurstDuration +5 [file]
+- T2: 0.4s Charge Duration [text]; file: AbilityDuration +0.4 -> 0.7 [file]
+- T3: file: MaxHealthBuffPct +15, MaxHealthBuffDuration +20, AbilityCooldown -13 -> 19 [file]
 
 ### Ability 3: Blasted
 - What it does [text]: Passive: Melee hits restore ammo and inflict wrecked on the victim for 7s.
@@ -60,9 +60,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range: none on the card; duration 8 s
 - Spirit scaling [file]: Melee Bonus Health +0.6 x SP
 - Other card stats [file]: Melee Bonus Health 70; Wrecked Bullet Amp 10%; Health Boost Duration 11s
-- T1: While Blasted: +2.25m/s Move Speed [text]; file: BonusMoveSpeed 2.25 [file]
-- T2: +1 Bashdown Charge on use and +7% Wrecked Bullet Amp [text]; file: GainSlamOnUse 1, BulletDamageAmp 7 [file]
-- T3: +50 Melee Bonus Health and increases spirit scaling [text]; file: MaxHealthMelee 50 (spirit scale +0.6) [file]
+- T1: While Blasted: +2.25m/s Move Speed [text]; file: BonusMoveSpeed +2.25 [file]
+- T2: +1 Bashdown Charge on use and +7% Wrecked Bullet Amp [text]; file: GainSlamOnUse +1, BulletDamageAmp +7 -> 17 [file]
+- T3: +50 Melee Bonus Health and increases spirit scaling [text]; file: MaxHealthMelee  (spirit scale +0.6) [file]
 
 ### Ultimate: Chain Gang
 - What it does [text]: Chain nearby enemies to you. Chained enemies cannot use movement abilities and receive a heavy Slow when they pull on the chain. After a delay, yank everyone towards Billy and deal Spirit Damage. The chain breaks if you lose line of sight for a short while.
@@ -70,9 +70,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 175 s; range Cast Range 12 m; duration 2.8 s
 - Spirit scaling [file]: Damage +0.7 x SP
 - Other card stats [file]: Duration 2.8s; Velocity Slow 35%
-- T1: +40% Spirit Resist & Bullet Resist [text]; file: BulletResist 40, TechResist 40 [file]
-- T2: file: AbilityCooldown -40 [file]
-- T3: +5m Range +1.3s of Unstoppable Per Hero pulled in [text]; file: UnstoppablePerHero 1.3, AbilityCastRange 5 [file]
+- T1: +40% Spirit Resist & Bullet Resist [text]; file: BulletResist +40, TechResist +40 [file]
+- T2: file: AbilityCooldown -40 -> 135 [file]
+- T3: +5m Range +1.3s of Unstoppable Per Hero pulled in [text]; file: UnstoppablePerHero +1.3, AbilityCastRange +5 -> 17 [file]
 
 ## 3. Damage profile [inferred]
 

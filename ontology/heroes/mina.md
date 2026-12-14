@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 16 s; range Cast Range 10 m
 - Spirit scaling [file]: Damage +1 x SP; Heal Per Kill +0.3 x SP
 - Other card stats [file]: Missing Health Damage 6%; Heal Per Kill 25
-- T1: file: Damage 60 [file]
-- T2: +30 Heal per Kill -8s Cooldown [text]; file: RakeHealPerKill 30, AbilityCooldown -8 [file]
-- T3: +7% Missing health damage and increased Heal per Kill Spirit scaling [text]; file: MissingHealthDamagePercentage 7, RakeHealPerKill 0 (spirit scale +1.2) [file]
+- T1: file: Damage +60 -> 120 [file]
+- T2: +30 Heal per Kill -8s Cooldown [text]; file: RakeHealPerKill +30 -> 55, AbilityCooldown -8 -> 8 [file]
+- T3: +7% Missing health damage and increased Heal per Kill Spirit scaling [text]; file: MissingHealthDamagePercentage +7 -> 13, RakeHealPerKill  (spirit scale +1.2) [file]
 
 ### Ability 2: Sanguine Retreat
 - What it does [text]: Briefly disperse, becoming untargetable and flying to a target location. Can be recast within a brief window.
@@ -51,18 +51,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 32 s; range Cast Range 9 m; duration 0.65 s
 - Spirit scaling [file]: Cast Range +0.02 x SP
 - Other card stats [file]: Cast Range 9m; Recast Window 4s
-- T1: On Cast: Gain +25% Fire Rate for 8s and add 8 bullets [text]; file: BonusFireRate 25, BuffDuration 8, BonusBullets 8 [file]
-- T2: file: AbilityCooldown -10 [file]
-- T3: +1 Recast +3m Range [text]; file: MaxRecasts 1, AbilityCastRange 3 [file]
+- T1: On Cast: Gain +25% Fire Rate for 8s and add 8 bullets [text]; file: BonusFireRate +25, BuffDuration +8, BonusBullets +8 [file]
+- T2: file: AbilityCooldown -10 -> 22 [file]
+- T3: +1 Recast +3m Range [text]; file: MaxRecasts +1, AbilityCastRange +3 -> 12 [file]
 
 ### Ability 3: Love Bites
 - What it does [text]: Your bullets apply additional Spirit Damage. Dealing damage with your abilities builds up to a vicious bite, dealing a burst of Bonus Spirit Damage. Love Bites has a unique cooldown per target.
 - Base damage [file]: Spirit Damage Per Bullet 4 (+0.09 x SP); Bonus Damage 45 (+1.5 x SP) [On Proc]
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card
 - Spirit scaling [file]: Spirit Damage Per Bullet +0.09 x SP; Bonus Damage +1.5 x SP
-- T1: On Proc: +24% Slow for 3s [text]; file: SlowDuration 3, SlowPercent 24 [file]
-- T2: +3 Spirit Damage per Bullet & +45 Bonus Damage with increased Spirit scaling [text]; file: MagicDamagePerBullet 3, BonusDamage 45 (spirit scale +0.35) [file]
-- T3: -5 Cooldown On Proc: +25% Fire Rate for 5s [text]; file: PerTargetCooldown -5, BonusFireRate 25, BuffDuration 5 [file]
+- T1: On Proc: +24% Slow for 3s [text]; file: SlowDuration +3, SlowPercent +24 [file]
+- T2: +3 Spirit Damage per Bullet & +45 Bonus Damage with increased Spirit scaling [text]; file: MagicDamagePerBullet +3 -> 7, BonusDamage  (spirit scale +0.35) [file]
+- T3: -5 Cooldown On Proc: +25% Fire Rate for 5s [text]; file: PerTargetCooldown -5 -> 5, BonusFireRate +25, BuffDuration +5 [file]
 
 ### Ultimate: Nox Nostra
 - What it does [text]: Active: Unleash a cloud of bats that seek out targets, each dealing Spirit Damage and applying Silence. Passive: Triggering Love Bites against heroes permanently increases the number of bats released.
@@ -70,9 +70,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 150 s; range Cast Range 40 m
 - Spirit scaling [file]: Damage +0.094 x SP
 - Other card stats [file]: Bats per Second 30; Debuff Duration 1.25s; Additional Bats Per Love Bite 2; Total Bats Released 75
-- T1: file: Damage 1.9 [file]
-- T2: file: AbilityCooldown -45 [file]
-- T3: On Hit: Deal +0.5% Current Health as Damage [text]; file: CurrentHealthPercent 0.5 [file]
+- T1: file: Damage +1.9 -> 6.5 [file]
+- T2: file: AbilityCooldown -45 -> 105 [file]
+- T3: On Hit: Deal +0.5% Current Health as Damage [text]; file: CurrentHealthPercent +0.5 [file]
 
 ## 3. Damage profile [inferred]
 

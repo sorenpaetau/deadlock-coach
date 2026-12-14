@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range Cast Range 20 m; charges 1, 6 s between charges
 - Spirit scaling [file]: Damage +0.6 x SP
 - Other card stats [file]: Move Speed 28%; Slow Duration 4s; Damage Taken 16%; Debuff Duration 8s
-- T1: file: AbilityCharges 1 [file]
-- T2: Napalm Effect: +20% Lifesteal [text]; file: LifestealPercentHero 20 [file]
-- T3: Napalm Effect: +17% Damage Taken and -33% Healing [text]; file: IncomingDamagePercentFromCaster 17, HealAmpReceivePenaltyPercent -33, HealAmpRegenPenaltyPercent -33 [file]
+- T1: file: AbilityCharges +1 -> 2 [file]
+- T2: Napalm Effect: +20% Lifesteal [text]; file: LifestealPercentHero +20 [file]
+- T3: Napalm Effect: +17% Damage Taken and -33% Healing [text]; file: IncomingDamagePercentFromCaster +17 -> 33, HealAmpReceivePenaltyPercent -33, HealAmpRegenPenaltyPercent -33 [file]
 
 ### Ability 2: Flame Dash
 - What it does [text]: Dash forward, gaining Slow Resistance while leaving a flaming trail that deals Spirit DPS. Hold[moveforward]while active to dash farther.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 38 s; range Trail Width 4.5 m; duration 3 s
 - Spirit scaling [file]: Damage Per Second +0.7 x SP
 - Other card stats [file]: Max Dash Speed 20m; Trail Duration 4s; Slow Resistance 50%
-- T1: file: AbilityCooldown -12 [file]
-- T2: +1s Trail Duration and +20 DPS [text]; file: DPS 20, GroundFlameDuration 1 [file]
-- T3: Enable 2 Ability Charges with 14s Recharge time [text]; file: AbilityCharges 2 [file]
+- T1: file: AbilityCooldown -12 -> 26 [file]
+- T2: +1s Trail Duration and +20 DPS [text]; file: DPS +20 -> 50, GroundFlameDuration +1 -> 5 [file]
+- T3: Enable 2 Ability Charges with 14s Recharge time [text]; file: AbilityCharges +2 [file]
 
 ### Ability 3: Afterburn
 - What it does [text]: Weapon hits build up a burning effect, dealing Spirit DPS. Abilities refresh to the base burn duration and weapon hits extend it.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card
 - Spirit scaling [file]: Damage Per Second +0.66 x SP
 - Other card stats [file]: Base Burn Duration 3; Max Burn Duration 3s; Buildup Per Bullet 8.1%; Buildup Per Headshot 15.4%; Extend Per Bullet 0.5; Extend Per Headshot 1s
-- T1: file: DPS 16 [file]
+- T1: file: DPS +16 -> 30 [file]
 - T2: Burn Effect: -35% Spirit Damage [text]; file: OutgoingTechDamagePercent -35 [file]
-- T3: +3s Max Burn Duration [text]; file: BurnDuration 3 [file]
+- T3: +3s Max Burn Duration [text]; file: BurnDuration +3 -> 6 [file]
 
 ### Ultimate: Concussive Combustion
 - What it does [text]: Become a living bomb, dealing Spirit Damage and applying Stun to all nearby enemies after a delay. Once cast, Concussive Combustion cannot be interrupted.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 190 s; range Radius 12 m
 - Spirit scaling [file]: Damage +0.974938 x SP
 - Other card stats [file]: Explosion Delay 3.25s; Stun Duration 1.25s
-- T1: file: Damage 100 [file]
-- T2: -65s Cooldown and +100% Explosion Lifesteal [text]; file: AbilityCooldown -65, LifeStealPercentOnHit 100 [file]
-- T3: +0.9s Stun Duration and +10m Radius Increased Spirit Scaling [text]; file: StunDuration 0.9, Radius 10, Damage 0 (spirit scale +0.4) [file]
+- T1: file: Damage +100 -> 225 [file]
+- T2: -65s Cooldown and +100% Explosion Lifesteal [text]; file: AbilityCooldown -65 -> 125, LifeStealPercentOnHit +100 [file]
+- T3: +0.9s Stun Duration and +10m Radius Increased Spirit Scaling [text]; file: StunDuration +0.9 -> 2.15, Radius +10 -> 22, Damage  (spirit scale +0.4) [file]
 
 ## 3. Damage profile [inferred]
 

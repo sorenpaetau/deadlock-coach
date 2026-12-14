@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range Radius 4.5 m, Burn Radius 4.5 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage 35; Incoming Healing -30%; Damage Per Second 10; Burn Duration 3.5s
-- T1: file: AbilityCooldown -5 [file]
-- T2: +1.5m Radius & +1s Burn Duration [text]; file: Radius 1.5, BurnRadius 1.5, BurnDuration 1 [file]
-- T3: -20% Incoming Healing and allow Charges [text]; file: HealAmpReceivePenaltyPercent -20, HealAmpRegenPenaltyPercent -20, AbilityCharges 1 [file]
+- T1: file: AbilityCooldown -5 -> 20 [file]
+- T2: +1.5m Radius & +1s Burn Duration [text]; file: Radius +1.5 -> 6, BurnRadius +1.5 -> 6, BurnDuration +1 -> 4.5 [file]
+- T3: -20% Incoming Healing and allow Charges [text]; file: HealAmpReceivePenaltyPercent -20 -> -50, HealAmpRegenPenaltyPercent -20, AbilityCharges +1 [file]
 
 ### Ability 2: Gutshot
 - What it does [text]: Fire a blast with your shotgun, dealing Weapon Damage and pushing enemies back. Enemies near a wall receive Stun and take Bullet Damage.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 20 s; range Cast Range 10 m, Wall Stun Range 7 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage 60; Bonus Damage 30; Stun Duration 0.6s
-- T1: file: Damage 25 [file]
-- T2: -10s Ability Cooldown and +0.4s Stun Duration [text]; file: AbilityCooldown -10, StunDuration 0.4 [file]
-- T3: On Wall Stun: Your next heavy melee is blessed [text]; file: BuffDuration 5 [file]
+- T1: file: Damage +25 -> 85 [file]
+- T2: -10s Ability Cooldown and +0.4s Stun Duration [text]; file: AbilityCooldown -10 -> 10, StunDuration +0.4 -> 1 [file]
+- T3: On Wall Stun: Your next heavy melee is blessed [text]; file: BuffDuration +5 [file]
 
 ### Ability 3: Hex-Lined Snap Trap
 - What it does [text]: Kick a trap that arms after a brief delay. The trap springs on the first enemy it touches, dealing Spirit Damage, applying Immobilize, and revealing enemies for a duration afterwards.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 28 s; range Radius 2 m; charges 2, 8 s between charges
 - Spirit scaling [file]: Damage +2.2 x SP
 - Other card stats [file]: Immobilize Duration 1.25s; Reveal Duration 6s; Lifetime 30s
-- T1: file: AbilityCooldown -11 [file]
-- T2: file: ImmobilizeDuration 1 [file]
-- T3: +1 Charge Deal +30% damage against revealed targets [text]; file: IncomingDamagePercentFromCaster 30, AbilityCharges 1 [file]
+- T1: file: AbilityCooldown -11 -> 17 [file]
+- T2: file: ImmobilizeDuration +1 -> 2.25 [file]
+- T3: +1 Charge Deal +30% damage against revealed targets [text]; file: IncomingDamagePercentFromCaster +30, AbilityCharges +1 -> 3 [file]
 
 ### Ultimate: Ira Domini
 - What it does [text]: Load your crossbow with 3 stakes, dealing massively increased Weapon Damage. The final stake is blessed, dealing bonus Pure Damage and executing low-health enemies.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 160 s; range: none on the card; duration 15 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage 120; Execute Threshold 8%
-- T1: While Active: Gain 1.2 m/s Move Speed [text]; file: BonusMoveSpeed 1.2 [file]
-- T2: -15s Ability Cooldown and +65 Bonus Damage [text]; file: BonusDamage 65, AbilityCooldown -15 [file]
-- T3: All Stakes are Blessed [text]; file: AllStakesBlessed 1 [file]
+- T1: While Active: Gain 1.2 m/s Move Speed [text]; file: BonusMoveSpeed +1.2 [file]
+- T2: -15s Ability Cooldown and +65 Bonus Damage [text]; file: BonusDamage +65 -> 160, AbilityCooldown -15 -> 145 [file]
+- T3: All Stakes are Blessed [text]; file: AllStakesBlessed +1 [file]
 
 ## 3. Damage profile [inferred]
 

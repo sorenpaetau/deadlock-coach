@@ -288,6 +288,43 @@ ORDER = ["exact", "within rounding", "own-state item", "investment lag", "pickup
          "hero ability", "dead at sample", "unexplained"]
 
 
+def upgrade_payment(AS, paths):
+    """Does an upgrade cost its list price or the difference over the owned component? At every stats sample of
+    every player, souls paid for items so far under each rule against the net worth then (souls earned: held +
+    spent). Paying more than you have earned is impossible, so a rule that needs it is wrong. Sales refund half
+    the price, or all of it when sold within 15 s of buying (the shop's undo window)."""
+    cost = {iid: (i.get("cost") or 0) for iid, i in AS.items.items()}
+    out = {"difference": [0, 0, None], "list price": [0, 0, None]}
+    upgrades = 0
+    for path in paths:
+        m = load(path)
+        m = m.get("match_info", m)
+        for p in m.get("players") or []:
+            buys = sorted((b for b in p.get("items") or [] if AS.is_shop(b["item_id"])), key=lambda b: b["game_time_s"])
+            for s in p.get("stats") or []:
+                t, nw = s["time_stamp_s"], s["net_worth"]
+                held, paid_d, paid_f = set(), 0, 0
+                for b in buys:
+                    if b["game_time_s"] > t:
+                        break
+                    c = cost.get(b["item_id"], 0)
+                    comps = [x for x in AS.comp.get(b["item_id"], []) if x in held]
+                    paid_f += c
+                    paid_d += c - sum(cost[x] for x in comps)
+                    held -= set(comps)
+                    held.add(b["item_id"])
+                refund = sum(cost.get(b["item_id"], 0) // (1 if b["sold_time_s"] - b["game_time_s"] <= 15 else 2)
+                             for b in buys if b["game_time_s"] <= t and b.get("sold_time_s") and b["sold_time_s"] <= t)
+                upgrades += paid_f != paid_d
+                for k, paid in (("difference", paid_d), ("list price", paid_f)):
+                    slack = nw + refund - paid
+                    o = out[k]
+                    o[0] += 1
+                    o[1] += slack < 0
+                    o[2] = slack if o[2] is None else min(o[2], slack)
+    return out, upgrades
+
+
 def mmss(t):
     return f"{int(t) // 60}:{int(t) % 60:02d}"
 
@@ -302,6 +339,8 @@ def main(argv=None):
     ap.add_argument("--tol", type=float, default=1.0, help="|calc - measured| counted as rounding (default 1)")
     ap.add_argument("--no-pickups", action="store_true", help="leave permanent pickups out (to see their effect)")
     ap.add_argument("--legacy", action="store_true", help="compare the fight-average numbers instead of the panel")
+    ap.add_argument("--upgrades", action="store_true",
+                    help="check whether an upgrade pays the difference over its owned component (net worth test)")
     ap.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
                     help="override a deadlock_calc setting for this run, e.g. INVESTMENT_INTERPOLATE=True")
     a = ap.parse_args(argv)
@@ -322,8 +361,16 @@ def main(argv=None):
     if not paths or not os.path.exists(os.path.join(ASSETS, "items.json")):
         print("record_check: no local match record or data/api_assets (data/ is not in git); nothing to check.")
         return 0
-    D = C.Data(C.DEFAULT_DATA)
     AS = Assets()
+    if a.upgrades:
+        out, n = upgrade_payment(AS, paths)
+        print(f"upgrade payment, {len(paths)} record(s); {n} player-samples include an upgrade bought over an owned "
+              f"component")
+        for k, (tot, bad, low) in out.items():
+            print(f"  upgrade pays the {k}: {bad} of {tot} samples would have spent more souls than earned "
+                  f"(smallest margin {low:,})")
+        return 0
+    D = C.Data(C.DEFAULT_DATA)
     rows = []
     for p in paths:
         rows += rows_for(D, AS, p, a.hero, not a.no_pickups, a.legacy)

@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range Search Range 7 m, Dash Range 15 m; charges 4, 13 s between charges
 - Spirit scaling [file]: Damage +0.25 x SP
 - Other card stats [file]: Deadheads 4
-- T1: Collecting death heals 5 health per pickup [text]; file: HealPerPickup 5 (spirit scale +0.16) [file]
-- T2: On Hit: Apply 24% Slow for 1s [text]; file: SlowPercent 24, SlowDuration 1 [file]
-- T3: +2 Deadheads +4s Deadhead Lifetime [text]; file: SkullCount 2, SkullLifetime 4 [file]
+- T1: Collecting death heals 5 health per pickup [text]; file: HealPerPickup  (spirit scale +0.16) [file]
+- T2: On Hit: Apply 24% Slow for 1s [text]; file: SlowPercent +24, SlowDuration +1 [file]
+- T3: +2 Deadheads +4s Deadhead Lifetime [text]; file: SkullCount +2 -> 6, SkullLifetime +4 -> 14 [file]
 
 ### Ability 2: Grasping Hands
 - What it does [text]: Unearth a line of grasping hands, summoning a Ghoul and leaving behind a rift. Enemies who pass through take Spirit Damage and receive Immobilize. Alt-Cast [altcast] rotates the orientation of the wall.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 34 s; range Cast Range 24 m; duration 5 s
 - Spirit scaling [file]: Damage +1.6 x SP; Wall Length +0.05 x SP
 - Other card stats [file]: Ghouls Raised 1; Immobilize Duration 1s
-- T1: file: AbilityDuration 2 [file]
-- T2: +90 Damage and +10m Wall Length [text]; file: Damage 90, ZombieWallLength 10 [file]
-- T3: +1 Ghouls Raised -14s Cooldown +0.75s Immobilize Duration [text]; file: ImmobilizeDuration 0.75, SummonCount 1, AbilityCooldown -14 [file]
+- T1: file: AbilityDuration +2 -> 7 [file]
+- T2: +90 Damage and +10m Wall Length [text]; file: Damage +90 -> 180, ZombieWallLength +10 -> 24 [file]
+- T3: +1 Ghouls Raised -14s Cooldown +0.75s Immobilize Duration [text]; file: ImmobilizeDuration +0.75 -> 1.75, SummonCount +1 -> 2, AbilityCooldown -14 -> 20 [file]
 
 ### Ability 3: Essence Theft
 - What it does [text]: Your weapon steals Weapon Damage and Spirit Resist over time, up to a maximum amount per target.
@@ -61,18 +61,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card; duration 4 s
 - Spirit scaling [file]: Max Weapon Damage Stolen +0.25 x SP
 - Other card stats [file]: Max Weapon Damage Stolen 25%; Max Spirit Resist Stolen 10%; Max Steal Targets 3; Time for Max Damage 4s
-- T1: file: MaxStolenSpiritResist 5 [file]
-- T2: file: MaxStolenAttackDamage 20 [file]
-- T3: +1 Max Steal Targets All Summons now apply Essence Theft [text]; file: SkullBuildUp 0.15, ZombieMeleeBuildUp 0.15, ZombieExplosionBuildUp 1, MaxStolenTargets 1 [file]
+- T1: file: MaxStolenSpiritResist +5 -> 15 [file]
+- T2: file: MaxStolenAttackDamage +20 -> 45 [file]
+- T3: +1 Max Steal Targets All Summons now apply Essence Theft [text]; file: SkullBuildUp +0.15, ZombieMeleeBuildUp +0.15, ZombieExplosionBuildUp +1, MaxStolenTargets +1 -> 4 [file]
 
 ### Ultimate: Borrowed Decree
 - Base damage [file]: Damage 115 (+1.27 x SP)
 - Numbers [file]: cooldown 140 s; range Cast Range 20 m; duration 16 s; channel 0.66 s
 - Spirit scaling [file]: Damage +1.27 x SP; Melee Damage +0.5 x SP; Duration +0.04 x SP
 - Other card stats [file]: Move Speed 64%; Summon Health 180; Melee Damage 40; Summon Lifetime 20s; Slow Duration 1.25s; Explosion Radius 6.5m; Time to Summon 4s
-- T1: +25% Ghoul Speed -15s Cooldown [text]; file: AbilityCooldown -15, MoveSpeedPercent 25 [file]
-- T2: +10s Duration [text]; file: AbilityDuration 10 [file]
-- T3: On Death: Deal +5% Current Health as Damage -0.3s Time To Spawn [text]; file: CurrentHealthDamagePercentage 5, SummonFrequency -0.3 [file]
+- T1: +25% Ghoul Speed -15s Cooldown [text]; file: AbilityCooldown -15 -> 125, MoveSpeedPercent +25 [file]
+- T2: +10s Duration [text]; file: AbilityDuration +10 -> 26 [file]
+- T3: On Death: Deal +5% Current Health as Damage -0.3s Time To Spawn [text]; file: CurrentHealthDamagePercentage +5, SummonFrequency -0.3 -> 3.7 [file]
 
 ## 3. Damage profile [inferred]
 

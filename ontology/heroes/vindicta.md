@@ -42,18 +42,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Capture Radius 9 m, Tether Length 9 m
 - Spirit scaling [file]: Damage +0.5 x SP
 - Other card stats [file]: Tether Duration 1.75s; Move Speed 40%
-- T1: file: Damage 45 [file]
-- T2: file: AbilityCooldown -22 [file]
-- T3: +0.75s Tether Duration and +2m Capture Radius [text]; file: ChainDuration 0.75, CaptureRadius 2 [file]
+- T1: file: Damage +45 -> 85 [file]
+- T2: file: AbilityCooldown -22 -> 18 [file]
+- T3: +0.75s Tether Duration and +2m Capture Radius [text]; file: ChainDuration +0.75 -> 2.5, CaptureRadius +2 -> 11 [file]
 
 ### Ability 2: Flight
 - What it does [text]: Leap into the air and fly. While in flight your weapon deals bonus spirit damage and your items have increased range.
 - Base damage [file]: Spirit Damage Per Bullet 10 (+0.18 x SP)
 - Numbers [file]: cooldown 42 s; range Item Range 50 m; duration 13 s; channel 0.2 s
 - Spirit scaling [file]: Spirit Damage Per Bullet +0.18 x SP
-- T1: +50% base Ammo while flying [text]; file: BonusClipSizePercent 50 [file]
-- T2: file: AbilityDuration 10 [file]
-- T3: Hero Kills Refresh Duration. +10 Spirit Damage with increased Spirit scaling [text]; file: MagicDamagePerBullet 10 (spirit scale +0.1), RefreshOnKill 1 [file]
+- T1: +50% base Ammo while flying [text]; file: BonusClipSizePercent +50 [file]
+- T2: file: AbilityDuration +10 -> 23 [file]
+- T3: Hero Kills Refresh Duration. +10 Spirit Damage with increased Spirit scaling [text]; file: MagicDamagePerBullet  (spirit scale +0.1), RefreshOnKill +1 [file]
 
 ### Ability 3: Crow Familiar
 - What it does [text]: Your crow familiar deals impact damage, reduces their bullet resist and applies a bleed that deals damage based on the target's current health.
@@ -62,8 +62,8 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Spirit scaling [file]: Impact Damage +0.744 x SP
 - Other card stats [file]: Bleed Damage 2.2% DPS; Debuff Duration 5s; Bullet Resist -6%; Spirit Resist -6%
 - T1: Reduces Incoming Healing by -35% [text]; file: HealAmpReceivePenaltyPercent -35, HealAmpRegenPenaltyPercent -35 [file]
-- T2: +0.5% Bleed Damage -16s Cooldown [text]; file: AbilityCooldown -16, DotHealthPercent 0.5 [file]
-- T3: +2s Duration -8% Bullet Resist -8% Spirit Resist [text]; file: BulletResistReduction -8, TechArmorDamageReduction -8, DebuffDuration 2 [file]
+- T2: +0.5% Bleed Damage -16s Cooldown [text]; file: AbilityCooldown -16 -> 16, DotHealthPercent +0.5 -> 2.7 [file]
+- T3: +2s Duration -8% Bullet Resist -8% Spirit Resist [text]; file: BulletResistReduction -8 -> -14, TechArmorDamageReduction -8 -> -14, DebuffDuration +2 -> 7 [file]
 
 ### Ultimate: Assassinate
 - What it does [text]: Use your scoped rifle to fire a powerful shot over long distances. Deal only partial damage until fully charged after 1s of being scoped. Does bonus damage to enemies with less than 50% health remaining.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 55 s; range: none on the card; charges 2, 2.5 s between charges
 - Spirit scaling [file]: Damage +0.93 x SP; Max Bonus Damage +2.3 x SP
 - Other card stats [file]: Weapon Damage Per Kill 6%; Full Charge Time 1s; No Charge Damage 50%; Headshot Damage 20%
-- T1: file: AbilityCooldown -15 [file]
-- T2: file: LowHealthEnemyDamageBonus 80 [file]
-- T3: file: WeaponDamageBonusPerKill 4 [file]
+- T1: file: AbilityCooldown -15 -> 40 [file]
+- T2: file: LowHealthEnemyDamageBonus +80 -> 170 [file]
+- T3: file: WeaponDamageBonusPerKill +4 -> 10 [file]
 
 ## 3. Damage profile [inferred]
 

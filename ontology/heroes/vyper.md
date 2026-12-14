@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 10 s; range: none on the card; charges 2, 4 s between charges
 - Spirit scaling [file]: Damage +0.8 x SP; Damage per Stack +0.4 x SP
 - Other card stats [file]: Move Speed 28%; Move Speed per Stack 12%; Stack Duration 10s; Max Stacks 3
-- T1: file: AbilityCharges 1 [file]
+- T1: file: AbilityCharges +1 -> 3 [file]
 - T2: On Hit: -8% Bullet Resist and -6% Bullet Resist per Stack [text]; file: BulletResistReduction -8, BulletResistReductionPerStack -6 [file]
-- T3: +2 Max Stacks -2s Charge Delay On Hit: Refund 55% Charge Cooldown [text]; file: CooldownRefundPercent 55, MaxStacks 2, AbilityCooldownBetweenCharge -2 [file]
+- T3: +2 Max Stacks -2s Charge Delay On Hit: Refund 55% Charge Cooldown [text]; file: CooldownRefundPercent +55, MaxStacks +2 -> 5, AbilityCooldownBetweenCharge -2 -> 2 [file]
 
 ### Ability 2: Lethal Venom
 - What it does [text]: Inject a target with lethal venom. After a delay the venom triggers, dealing Spirit Damage. The damage is increased by the target's missing health. Lethal Venom will ignore Petrify's damage block.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 28 s; range Cast Range 10 m
 - Spirit scaling [file]: Minimum Venom Damage +0.651 x SP; Max Venom Damage +2.79 x SP
 - Other card stats [file]: Health for Max Damage 30%; Venom Buildup Duration 3s
-- T1: file: VenomMaxDamage 31.5 [file]
-- T2: -40% Incoming Healing and -12s Cooldown [text]; file: HealAmpRegenPenaltyPercent -40, HealAmpReceivePenaltyPercent -40, AbilityCooldown -12 [file]
-- T3: Bullets also build up Lethal Venom [text]; file: BuildUpPerShot 4.5 [file]
+- T1: file: VenomMaxDamage +31.5 -> 171.5 [file]
+- T2: -40% Incoming Healing and -12s Cooldown [text]; file: HealAmpRegenPenaltyPercent -40, HealAmpReceivePenaltyPercent -40, AbilityCooldown -12 -> 16 [file]
+- T3: Bullets also build up Lethal Venom [text]; file: BuildUpPerShot +4.5 [file]
 
 ### Ability 3: Slither
 - What it does [text]: You have increased Slide Distance, can Slide up hills, and can turn faster while Sliding.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Slide Distance 15%
-- T1: file: SlideScale 20 [file]
-- T2: file: Stamina 2 [file]
-- T3: On Slide: Gain 180 barrier for 4s [text]; file: BuffDuration 4, CombatBarrier 180 (spirit scale +0.8), AbilityCooldown 8 [file]
+- T1: file: SlideScale +20 -> 35 [file]
+- T2: file: Stamina +2 [file]
+- T3: On Slide: Gain 180 barrier for 4s [text]; file: BuffDuration +4, CombatBarrier  (spirit scale +0.8), AbilityCooldown +8 [file]
 
 ### Ultimate: Petrifying Bola
 - What it does [text]: Throw an explosive bola. On exploding, the bola Slows and Damages all enemies in the area. Direct hits deal Additional Damage and Petrify instead. Petrified units block all damage, but cannot take actions.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 115 s; range: none on the card
 - Spirit scaling [file]: Damage +0.744 x SP; Petrify Damage +2.046 x SP
 - Other card stats [file]: Petrify Duration 2.2s; Move Speed 40%; Slow Duration 1.5s
-- T1: file: PetrifyDamage 49.5 [file]
-- T2: file: AbilityCooldown -20 [file]
-- T3: +1s Petrify Duration. Petrifies all enemies in the area. [text]; file: PetrifyDuration 1 [file]
+- T1: file: PetrifyDamage +49.5 -> 229.5 [file]
+- T2: file: AbilityCooldown -20 -> 95 [file]
+- T3: +1s Petrify Duration. Petrifies all enemies in the area. [text]; file: PetrifyDuration +1 -> 3.2 [file]
 
 ## 3. Damage profile [inferred]
 

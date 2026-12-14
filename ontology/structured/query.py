@@ -912,7 +912,9 @@ def item_threat_lines(items, detail=False):
             if fact["o"][7:] in DAMAGE_KEYS:
                 types = _damage_types(fact["o"][7:], [fact])
                 ans = (f"{'/'.join(types)} damage: the answers to that type below" if types else
-                       "damage of a type the files do not name for this line")
+                       "damage type not stated: the game text says only 'damage over time' (it scales with Spirit "
+                       "Power, which does not make it spirit damage), so which resist reduces it is unknown; "
+                       "barriers absorb any type")
             elif not shown:
                 ans = NO_SHOP
             elif detail:
@@ -1186,6 +1188,15 @@ def damage_section_short(hid, build=None):
         for line in damage_answer_lines(kind, hits, top=0, barriers=False):
             if line.startswith(("confirmed · ", "inferred · ")) and " over " in line:
                 out.append("    " + line)
+                if not build or "tiers not given" in (build.get("said") or ""):
+                    # tiers unknown: T0 was assumed; the same check at max tiers shows the range
+                    b3 = _build_hits(hid, {"tiers": [3, 3, 3, 3], "spirit": (build or {}).get("spirit") or 0.0})
+                    h3 = [(a, max(v for _, v, _ in b3[a]), 0, 3) for a in dict.fromkeys(h[0] for h in
+                                                                                      [x for _, _, x in srcs if x]) if a in b3]
+                    for l3 in damage_answer_lines(kind, h3, top=0, barriers=False):
+                        if l3.split(" — ")[0] == line.split(" — ")[0] and " over " in l3:
+                            out.append("      tiers not given, so T0 was assumed above; at max tiers (T3), same Spirit "
+                                       "Power: " + l3.split("this build): ", 1)[-1])
         top = []
         if rows["immune"] and kind != "melee":
             top.append("immune " + ", ".join(x["item"] for x in rows["immune"][:3]))

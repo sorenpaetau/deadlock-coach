@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Base damage [file]: Stomp Damage 60 (+0.7905 x SP); Damage Per Meter 5.5 (+0.04 x SP); Damage Per Meter (25m+) 4.2 (+0.008137 x SP)
 - Numbers [file]: cooldown 18 s; range Radius 10 m
 - Spirit scaling [file]: Stomp Damage +0.7905 x SP; Damage Per Meter +0.04 x SP
-- T1: file: AbilityCooldown -10 [file]
-- T2: Struck enemies are knocked up and slowed by 40% for 3s [text]; file: EnemySlowPct 40, SlowDuration 3, StompBounceHeight 400, TossDuration 1 [file]
-- T3: Damage Per Meter +120% and improved scaling [text]; file: StompDamagePerMeterPrimary 2.2 (spirit scale +0.04), StompDamagePerMeterSecondary 2.2 (spirit scale +0.008137) [file]
+- T1: file: AbilityCooldown -10 -> 8 [file]
+- T2: Struck enemies are knocked up and slowed by 40% for 3s [text]; file: EnemySlowPct +40, SlowDuration +3, StompBounceHeight +400, TossDuration +1 [file]
+- T3: Damage Per Meter +120% and improved scaling [text]; file: StompDamagePerMeterPrimary  (spirit scale +0.04), StompDamagePerMeterSecondary  (spirit scale +0.008137) [file]
 
 ### Ability 2: Grapple
 - What it does [text]: Pull yourself through the air toward a target. Using Grapple also resets your limit of air jumps and dashes.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 35 s; range Cast Range 30 m; charges 1, 2 s between charges
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Jump Velocity 20m
-- T1: file: AbilityCooldown -17 [file]
-- T2: +20m Cast Range and gain +7 Weapon Damage for 6s [text]; file: AbilityCastRange 20, WeaponDamageBonus 7, WeaponDamageBonusDuration 6 [file]
-- T3: +1 Charges OnCast : +1 Stamina and +60% Air Control +4m Jump Velocity [text]; file: AbilityCharges 1, RestoreStaminaOnUse 1, AirControlPercent 60, JumpVelocity 4 [file]
+- T1: file: AbilityCooldown -17 -> 18 [file]
+- T2: +20m Cast Range and gain +7 Weapon Damage for 6s [text]; file: AbilityCastRange +20 -> 50, WeaponDamageBonus +7, WeaponDamageBonusDuration +6 [file]
+- T3: +1 Charges OnCast : +1 Stamina and +60% Air Control +4m Jump Velocity [text]; file: AbilityCharges +1 -> 2, RestoreStaminaOnUse +1, AirControlPercent +60, JumpVelocity +4 -> 24 [file]
 
 ### Ability 3: Flog
 - What it does [text]: Strike enemies in front of you with your whip, Healing for a portion of the damage dealt.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Cast Range 20 m, Attack Angle 40 m
 - Spirit scaling [file]: Damage +0.85 x SP
 - Other card stats [file]: Heal vs heroes 40%; Heal vs non-heroes 16%
-- T1: Apply -28% Move speed for 3s [text]; file: EnemySlowDuration 3, EnemySlowPct 28 [file]
-- T2: Apply -30% Fire Rate -16s Cooldown [text]; file: AbilityCooldown -16, FireRateSlow 30 [file]
-- T3: +80 Damage +25 Attack angle +15% Heal [text]; file: Damage 80, TargetingConeAngle 25, HealPctVsHeroes 15, HealPctVsNonHeroes 6 [file]
+- T1: Apply -28% Move speed for 3s [text]; file: EnemySlowDuration +3, EnemySlowPct +28 [file]
+- T2: Apply -30% Fire Rate -16s Cooldown [text]; file: AbilityCooldown -16 -> 10, FireRateSlow +30 [file]
+- T3: +80 Damage +25 Attack angle +15% Heal [text]; file: Damage +80 -> 145, TargetingConeAngle +25 -> 65, HealPctVsHeroes +15 -> 55, HealPctVsNonHeroes +6 -> 22 [file]
 
 ### Ultimate: Death Slam
 - What it does [text]: Focus on enemies to connect whips to them. After channeling, connected enemies are lifted and stunned then slammed into the ground. Your victims and any enemies in the landing zone will be damaged and slowed. Press[attack]to throw connected enemies early.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 170 s; range Cast Range 20 m; channel 2.3 s
 - Spirit scaling [file]: Impact Damage +0.974938 x SP; Max Throw Distance +0.14 x SP
 - Other card stats [file]: Max Throw Distance 14m; Move Speed 40%; Slow Duration 4s; Charge Time 0.3s
-- T1: file: ThrowDistance 12 [file]
-- T2: file: AbilityCooldown -35 [file]
-- T3: Stun enemies in Radius for 1.2s +6m Cast Range [text]; file: StunDuration 1.2, AbilityCastRange 6 [file]
+- T1: file: ThrowDistance +12 -> 26 [file]
+- T2: file: AbilityCooldown -35 -> 135 [file]
+- T3: Stun enemies in Radius for 1.2s +6m Cast Range [text]; file: StunDuration +1.2, AbilityCastRange +6 -> 26 [file]
 
 ## 3. Damage profile [inferred]
 

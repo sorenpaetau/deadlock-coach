@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 33 s; range Radius 4 m, Dragon Travel Range 20 m; duration 5 s; charges 1, 7 s between charges
 - Spirit scaling [file]: Damage +1.3 x SP; Damage Per Second +0.3 x SP
 - Other card stats [file]: Trail Duration 3s
-- T1: -12s Cooldown [text]; file: AbilityCooldown -12 [file]
-- T2: +1 Charge +2s Trail Duration +1m Radius [text]; file: GroundFlameDuration 2, Radius 1, AbilityCharges 1 [file]
-- T3: +12m Travel Range +100 Damage +30 DPS [text]; file: Damage 100, DPS 30, DragonTravelRange 12 [file]
+- T1: -12s Cooldown [text]; file: AbilityCooldown -12 -> 21 [file]
+- T2: +1 Charge +2s Trail Duration +1m Radius [text]; file: GroundFlameDuration +2 -> 5, Radius +1 -> 5, AbilityCharges +1 -> 2 [file]
+- T3: +12m Travel Range +100 Damage +30 DPS [text]; file: Damage +100 -> 160, DPS +30 -> 60, DragonTravelRange +12 -> 32 [file]
 
 ### Ability 2: Plot Armor
 - What it does [text]: Grant an ally a Barrier. While the barrier holds, they gain Bullet Damage.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 28 s; range Cast Range 35 m; duration 5 s
 - Spirit scaling [file]: Barrier +1.5 x SP; Weapon Damage +0.3 x SP
 - Other card stats [file]: Barrier 125; Weapon Damage 25%
-- T1: On Barrier: +14% Fire Rate [text]; file: BonusFireRate 14 (spirit scale +0.16) [file]
-- T2: +100 Barrier and +2s Duration [text]; file: CombatBarrier 100, AbilityDuration 2 [file]
-- T3: Affects up to 2 additional allies. Increases barrier scaling. [text]; file: CombatBarrier 0 (spirit scale +0.5), BonusTargets 2, BonusTargetsBarrierPercentage 100 [file]
+- T1: On Barrier: +14% Fire Rate [text]; file: BonusFireRate  (spirit scale +0.16) [file]
+- T2: +100 Barrier and +2s Duration [text]; file: CombatBarrier +100 -> 225, AbilityDuration +2 -> 7 [file]
+- T3: Affects up to 2 additional allies. Increases barrier scaling. [text]; file: CombatBarrier  (spirit scale +0.5), BonusTargets +2, BonusTargetsBarrierPercentage +100 [file]
 
 ### Ability 3: Captivating Read
 - What it does [text]: Target an area with latent magic, applying Slow. The magic detonates after a delay, dealing Spirit Damage and applying Immobilize.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range Cast Range 30 m
 - Spirit scaling [file]: Damage +1.3 x SP
 - Other card stats [file]: Immobilize Duration 1s; Move Speed 36%; Slow Duration 0.5s
-- T1: file: AbilityCooldown -14 [file]
-- T2: file: ImmobilizeDuration 1 [file]
-- T3: +2m Radius On Hit: Reduce Spirit Resist by -18% for 6s [text]; file: TechArmorDamageReduction -18, DebuffDuration 6, Radius 2 [file]
+- T1: file: AbilityCooldown -14 -> 16 [file]
+- T2: file: ImmobilizeDuration +1 -> 2 [file]
+- T3: +2m Radius On Hit: Reduce Spirit Resist by -18% for 6s [text]; file: TechArmorDamageReduction -18, DebuffDuration +6, Radius +2 -> 9.5 [file]
 
 ### Ultimate: Rallying Charge
 - What it does [text]: Release a wave of spectral knights and steeds that charge across the entire city, Healing allies and dealing Spirit Damage to enemies. The strength of the Heal and Spirit Damage is amplified as the knights travel further.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 210 s; range Cast Range 600 m, Distance for Max Amp 250 m; duration 13 s; channel 0.7 s
 - Spirit scaling [file]: Damage +1 x SP; Heal Amount +1.6 x SP
 - Other card stats [file]: Stun Duration 1s; Heal Amount 125; Move Speed 5m; Max Amp 100%
-- T1: file: HealAmount 150 [file]
-- T2: Increase width by +4 Steeds -45 Cooldown [text]; file: KnightCount 4, KnightCountInFirstWave 4, AbilityCooldown -45 [file]
-- T3: +160 Damage +0.5s Stun Duration +70% Max Amp [text]; file: Damage 160, StunDuration 0.5, MaxAmp 70 [file]
+- T1: file: HealAmount +150 -> 275 [file]
+- T2: Increase width by +4 Steeds -45 Cooldown [text]; file: KnightCount +4, KnightCountInFirstWave +4, AbilityCooldown -45 -> 165 [file]
+- T3: +160 Damage +0.5s Stun Duration +70% Max Amp [text]; file: Damage +160 -> 285, StunDuration +0.5 -> 1.5, MaxAmp +70 -> 170 [file]
 
 ## 3. Damage profile [inferred]
 

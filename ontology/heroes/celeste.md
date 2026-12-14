@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 20 s; range Cast Range 10 m; duration 8 s
 - Spirit scaling [file]: Flare Damage +0.47 x SP; Duration +0.05 x SP; Damage +0.34 x SP
 - Other card stats [file]: Spirit Lifesteal 18%; Duration 8s
-- T1: file: AbilityLifestealPercentHero 15 [file]
-- T2: -10s Cooldown and +3m Cast Range [text]; file: AbilityCastRange 3, AbilityCooldown -10 [file]
-- T3: +22 Damage and Increased Spirit Scaling [text]; file: Damage 22 (spirit scale +0.2) [file]
+- T1: file: AbilityLifestealPercentHero +15 -> 33 [file]
+- T2: -10s Cooldown and +3m Cast Range [text]; file: AbilityCastRange +3 -> 13, AbilityCooldown -10 -> 10 [file]
+- T3: +22 Damage and Increased Spirit Scaling [text]; file: Damage  (spirit scale +0.2) [file]
 
 ### Ability 2: Dazzling Trick
 - What it does [text]: Surround yourself in a protective prism. If the barrier is destroyed, it silences nearby enemies and deals a portion of the barrier as damage.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 38 s; range Explosion Radius 14 m
 - Spirit scaling [file]: Barrier +0.8 x SP
 - Other card stats [file]: Barrier 100; Buff Duration 4s; Debuff Duration 1.75s; Barrier Damage 50%
-- T1: file: BonusMoveSpeed 3.5 [file]
-- T2: +70 Barrier and Increased Barrier Spirit Scaling [text]; file: CombatBarrier 70 (spirit scale +0.76) [file]
-- T3: +0.75 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce. [text]; file: DebuffDuration 0.75, AbilityCooldown -20 [file]
+- T1: file: BonusMoveSpeed +3.5 [file]
+- T2: +70 Barrier and Increased Barrier Spirit Scaling [text]; file: CombatBarrier  (spirit scale +0.76) [file]
+- T3: +0.75 Silence Duration and -20s Cooldown. Allows Shining Wonder Bounce. [text]; file: DebuffDuration +0.75 -> 2.5, AbilityCooldown -20 -> 18 [file]
 
 ### Ability 3: Radiant Daggers
 - What it does [text]: Call down a beam of light from the sky. After a short duration, the beam will fully form, causing an explosion that deals Spirit Damage to all targets in the area.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 33 s; range Cast Range 25 m, Explosion Radius 8 m; charges 1, 2 s between charges
 - Spirit scaling [file]: Impact Damage +0.63 x SP
 - Other card stats [file]: Spirit Amp per Stack 6%; Beam Form Duration 1.4s; Max Stacks 6; Buff Duration 30s
-- T1: file: AbilityCharges 2 [file]
-- T2: -22s Cooldown, +70 Impact Damage and +5m Cast Range [text]; file: ImpactDamage 70, AbilityCooldown -22, AbilityCastRange 5 [file]
-- T3: file: MagicIncreasePerStack 5, FireRatePerStack 9 [file]
+- T1: file: AbilityCharges +2 -> 3 [file]
+- T2: -22s Cooldown, +70 Impact Damage and +5m Cast Range [text]; file: ImpactDamage +70 -> 125, AbilityCooldown -22 -> 11, AbilityCastRange +5 -> 30 [file]
+- T3: file: MagicIncreasePerStack +5 -> 11, FireRatePerStack +9 [file]
 
 ### Ultimate: Shining Wonder
 - What it does [text]: Launch a deadly orb of light that deals Spirit Damage and applies Slow and reduces Dash Distance on impact. The orb then bounces to the enemies within range. If no target is found, the orb will linger for a short duration while continuing to look for targets.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 170 s; range Bounce Range 15 m; channel held (9999 = until released or ended)
 - Spirit scaling [file]: Damage +0.6 x SP
 - Other card stats [file]: Move Speed 28%; Bounces 8; Dash Distance -22%; Slow Duration 1.5s; Max Linger Duration 3.25
-- T1: -14% Move Speed and -14% Dash Distance [text]; file: GroundDashReductionPercent -14, SlowPercent 14 [file]
-- T2: +90 Damage and Increased Spirit Scaling [text]; file: Damage 90 (spirit scale +0.45) [file]
-- T3: +6 Max Bounces and -30s Cooldown [text]; file: MaxBounces 6, AbilityCooldown -30 [file]
+- T1: -14% Move Speed and -14% Dash Distance [text]; file: GroundDashReductionPercent -14 -> -36, SlowPercent +14 -> 42 [file]
+- T2: +90 Damage and Increased Spirit Scaling [text]; file: Damage  (spirit scale +0.45) [file]
+- T3: +6 Max Bounces and -30s Cooldown [text]; file: MaxBounces +6 -> 14, AbilityCooldown -30 -> 140 [file]
 
 ## 3. Damage profile [inferred]
 

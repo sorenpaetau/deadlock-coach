@@ -537,12 +537,29 @@ def ability_block(D, hk, slot, card, base_R):
         other.append(f"{p.get('Name') or D.label(p.get('Key', ''))} {g(p.get('Value'))}{u}")
     if other:
         out.append("- Other card stats [file]: " + "; ".join(other))
+    # running value per field through the tiers, by the same operations ability_numbers uses
+    # (ontology/structured/upgrade_ops.py: a number adds, a dict entry may multiply), so the sheet states the total
+    # (Radiant Daggers T1: AbilityCharges +2 -> 3 charges), not a bare delta that reads as the new value
+    from ontology.structured import upgrade_ops as UO
+    run = {k: num(h.get("Value")) for k, h in hd.items()}
+    run.update({p.get("Key"): num(p.get("Value")) for p in card_props(card) if p.get("Key")})
     for i, up in enumerate(card.get("Upgrades") or [], 1):
         txt = clean(D, L.get(up.get("DescKey", ""), ""))
-        deltas = ", ".join(f"{k} {g(v.get('Value')) if isinstance(v, dict) else g(v)}"
-                           + (f" (spirit scale +{g(spirit_k(v.get('Scale')))})" if isinstance(v, dict)
-                              and spirit_k(v.get("Scale")) else "")
-                           for k, v in up.items() if k != "DescKey")
+        parts = []
+        for k, v in up.items():
+            if k == "DescKey":
+                continue
+            before = run.get(k)
+            after, _ = UO.apply(before, {}, v)
+            run[k] = after
+            mult = isinstance(v, dict) and v.get("Multiply")
+            dv = num(v)
+            delta = (f"x{g(dv)}" if mult else f"{'+' if (dv or 0) >= 0 else ''}{g(dv)}") if dv is not None else ""
+            parts.append(f"{k} {delta}" + (f" -> {g(after)}" if after is not None and before not in (None, 0)
+                                            and dv is not None else "")
+                         + (f" (spirit scale +{g(spirit_k(v.get('Scale')))})" if isinstance(v, dict)
+                            and spirit_k(v.get("Scale")) else ""))
+        deltas = ", ".join(parts)
         s = f"- T{i}: "
         if txt:
             s += f"{txt} [text]"

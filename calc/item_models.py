@@ -687,6 +687,17 @@ def _needs_ability_hit(c, thr):
     return best > thr, best
 
 
+def _who_clears(c, thr):
+    """' (cleared by: Shining Wonder 125; not: Radiant Daggers 62)': which of the hero's unlocked abilities hit
+    over an item's threshold, at this build."""
+    named = c.env.get("ability_hit_named") or {}
+    if c.phase != 3 or not named:
+        return ""
+    yes = [f"{n} {h:.0f}" for n, h in named.values() if h > thr]
+    no = [f"{n} {h:.0f}" for n, h in named.values() if 0 < h <= thr]
+    return (f" (cleared by: {', '.join(yes) or 'none'}" + (f"; not: {', '.join(no)}" if no else "") + ")")
+
+
 @model("upgrade_magic_burst")
 def _(c):
     thr = c.v("MinimumDamage")
@@ -694,7 +705,7 @@ def _(c):
     d = c.v("Damage")
     n = c.procs(c.block_cd("Damage")) if ok else 0
     c.add("spirit_extra", ("Mystic Burst", d * n, "spirit"), f"+{d:g} on an ability hit over {thr:g} x {n:g}"
-                                                             + ("" if ok else " (no ability hits that hard)"))
+                                                             + _who_clears(c, thr))
 
 
 @model("upgrade_magic_reach")
@@ -921,7 +932,7 @@ def _(c):
     thp = c.env["target_hp"]
     d = c.v("Damage") + c.v("CurrentHealthDamage") / 100 * thp * f
     c.add("spirit_extra", ("Tankbuster", d * n, "true"), f"{c.v('Damage'):g} + {c.v('CurrentHealthDamage'):g}% of current HP "
-          f"({f:.2f} x {thp:,.0f}) on an ability hit over {thr:g}, x {n:g}; ignores spirit resist" + ("" if ok else " (no ability hits that hard)"))
+          f"({f:.2f} x {thp:,.0f}) on an ability hit over {thr:g}, x {n:g}; ignores spirit resist" + _who_clears(c, thr))
     c.read("ReProcLockoutTime", "WatcherMaxDuration")
 
 

@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 42 s; range Radius 8 m; duration 4 s
 - Spirit scaling [file]: Damage Per Second +0.6 x SP
 - Other card stats [file]: Duration 4s; Lifesteal 70%; Lifesteal vs Non-Heroes 35%
-- T1: file: AbilityCooldown -20 [file]
-- T2: file: AbilityDuration 2 [file]
-- T3: +2m Radius and +22 DPS with improved Spirit scaling [text]; file: DPS 22 (spirit scale +0.12), Radius 2 [file]
+- T1: file: AbilityCooldown -20 -> 22 [file]
+- T2: file: AbilityDuration +2 -> 6 [file]
+- T3: +2m Radius and +22 DPS with improved Spirit scaling [text]; file: DPS  (spirit scale +0.12), Radius +2 -> 10 [file]
 
 ### Ability 2: Shoulder Charge
 - What it does [text]: Charge forward, Pulling enemies you hit. Pushing a hero into a wall applies Stun. If you collide with a hero you move faster during your charge.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 33 s; range: none on the card; duration 1.4 s
 - Spirit scaling [file]: Damage +1.4 x SP
 - Other card stats [file]: Stun Duration 0.3s
-- T1: Applies +32% Slow for 3s [text]; file: SlowPercent 32, SlowDuration 3 [file]
-- T2: On Wall Hit: +0.8s Stun Duration [text]; file: StunDuration 0.8 [file]
-- T3: -18s Cooldown On Hero Collide: +1.5 Weapon Damage for 6s [text]; file: AbilityCooldown -18, WeaponDamageBonus 1.5, WeaponPowerIncreaseDuration 6 [file]
+- T1: Applies +32% Slow for 3s [text]; file: SlowPercent +32, SlowDuration +3 [file]
+- T2: On Wall Hit: +0.8s Stun Duration [text]; file: StunDuration +0.8 -> 1.1 [file]
+- T3: -18s Cooldown On Hero Collide: +1.5 Weapon Damage for 6s [text]; file: AbilityCooldown -18 -> 15, WeaponDamageBonus +1.5, WeaponPowerIncreaseDuration +6 [file]
 
 ### Ability 3: Infernal Resilience
 - What it does [text]: Gain bonus defensive attributes. Taking damage grants temporary Regen for a portion of the damage taken.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Damage Regenerated 13%; Regeneration Time 20s; Health Regen 1
-- T1: file: BonusMaxHealth 200 [file]
-- T2: file: MeleeLifesteal 18 [file]
-- T3: +20% Debuff Resist and +9% Damage Regenerated [text]; file: RegenIncomingDamagePercent 9, StatusResistancePercent 20 [file]
+- T1: file: BonusMaxHealth +200 [file]
+- T2: file: MeleeLifesteal +18 [file]
+- T3: +20% Debuff Resist and +9% Damage Regenerated [text]; file: RegenIncomingDamagePercent +9 -> 22, StatusResistancePercent +20 [file]
 
 ### Ultimate: Seismic Impact
 - What it does [text]: Leap high into the air before crashing into the ground, dealing Spirit Damage and applying Stun.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 215 s; range Impact Radius 9 m
 - Spirit scaling [file]: Damage +2.325 x SP
 - Other card stats [file]: Stun Duration 1.6s
-- T1: file: AbilityCooldown -30 [file]
-- T2: file: StunDuration 0.8 [file]
-- T3: On cast, become Unstoppable for 5s and +6m Impact Radius [text]; file: ImmunityDuration 5, ImpactRadius 6 [file]
+- T1: file: AbilityCooldown -30 -> 185 [file]
+- T2: file: StunDuration +0.8 -> 2.4 [file]
+- T3: On cast, become Unstoppable for 5s and +6m Impact Radius [text]; file: ImmunityDuration +5, ImpactRadius +6 -> 15 [file]
 
 ## 3. Damage profile [inferred]
 

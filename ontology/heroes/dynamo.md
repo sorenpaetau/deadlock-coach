@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range Pulse Range 16 m, Pulse Width 5.5 m; charges 1, 5 s between charges
 - Spirit scaling [file]: Damage +1.55 x SP
 - Other card stats [file]: Duration 1s
-- T1: +1 Charge [text]; file: AbilityCharges 1 [file]
-- T2: On Hit: -15% Bullet Resist and -24% Move Speed for 4s [text]; file: BulletResistReduction -15, SlowPercent 24, SlowDuration 4 [file]
-- T3: +135 Damage and +20m Cast Range [text]; file: Damage 135, StompRange 20 [file]
+- T1: +1 Charge [text]; file: AbilityCharges +1 -> 2 [file]
+- T2: On Hit: -15% Bullet Resist and -24% Move Speed for 4s [text]; file: BulletResistReduction -15, SlowPercent +24, SlowDuration +4 [file]
+- T3: +135 Damage and +20m Cast Range [text]; file: Damage +135 -> 250, StompRange +20 -> 36 [file]
 
 ### Ability 2: Quantum Entanglement
 - What it does [text]: Briefly become untargetable while teleporting to the target location. Restores stamina upon use. [altcast]: Bring nearby allies with you.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 20 s; range Cast Range 10 m, Ally Distance 13 m; duration 1.4 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Cast Range 10m; Duration 1.4s; Stamina Restored 1
-- T1: file: AbilityCastRange 6 [file]
-- T2: file: AbilityCooldown -6 [file]
-- T3: Reduces non-ult debuffs by 50% Replenishes 1 Charge [text]; file: ReduceDebuffs 50, ChargeReplenish 1 [file]
+- T1: file: AbilityCastRange +6 -> 16 [file]
+- T2: file: AbilityCooldown -6 -> 14 [file]
+- T3: Reduces non-ult debuffs by 50% Replenishes 1 Charge [text]; file: ReduceDebuffs +50, ChargeReplenish +1 [file]
 
 ### Ability 3: Rejuvenating Aurora
 - What it does [text]: While channeling, restore health over time to you and any allies nearby. You can dash and melee without breaking the channel.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 48 s; range Friendly Heal Radius 8 m; channel 5 s
 - Spirit scaling [file]: Health Restored +0.4 x SP
 - Other card stats [file]: Health Restored 30/s; Channel Duration 5s
-- T1: Aura provides +4m Move Speed during channel [text]; file: MovementSpeedBonus 4, MovementSpeedBonusDuration 8 [file]
-- T2: -20s Cooldown and +1s Duration [text]; file: AbilityCooldown -20, AbilityChannelTime 1 [file]
-- T3: Full move and ability use and additionally heals +2.5% of Max Health per second [text]; file: NoChannel 1, HealMaxHealthPercent 2.5 [file]
+- T1: Aura provides +4m Move Speed during channel [text]; file: MovementSpeedBonus +4, MovementSpeedBonusDuration +8 [file]
+- T2: -20s Cooldown and +1s Duration [text]; file: AbilityCooldown -20 -> 28, AbilityChannelTime +1 -> 6 [file]
+- T3: Full move and ability use and additionally heals +2.5% of Max Health per second [text]; file: NoChannel +1, HealMaxHealthPercent +2.5 [file]
 
 ### Ultimate: Singularity
 - What it does [text]: Create a singularity in your hands, dealing Spirit DPS, applying Stun, and pulling in nearby enemies.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 250 s; range Singularity Radius 7 m; channel 2.75 s
 - Spirit scaling [file]: Damage Per Second +0.28 x SP
 - Other card stats [file]: Channel Duration 2.75s
-- T1: file: VacuumRadius 2 [file]
-- T2: file: AbilityChannelTime 0.75 [file]
-- T3: file: DPSPercentHealth 6 [file]
+- T1: file: VacuumRadius +2 -> 9 [file]
+- T2: file: AbilityChannelTime +0.75 -> 3.5 [file]
+- T3: file: DPSPercentHealth +6 [file]
 
 ## 3. Damage profile [inferred]
 

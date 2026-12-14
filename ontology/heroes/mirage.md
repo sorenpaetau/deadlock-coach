@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 35 s; range: none on the card; charges 2, 1 s between charges
 - Spirit scaling [file]: Health Steal Per Sec +0.1 x SP
 - Other card stats [file]: Health Steal Per Sec 8; Damage Penalty -20%; Steal Duration 5s
-- T1: file: DPS 7 [file]
-- T2: +1 Charge +2s Duration [text]; file: AbilityCharges 1, StealDuration 2 [file]
-- T3: -15% Damage Penalty Increased Spirit scaling [text]; file: OutgoingDamagePenaltyPercent -15, DPS 0 (spirit scale +0.13) [file]
+- T1: file: DPS +7 -> 15 [file]
+- T2: +1 Charge +2s Duration [text]; file: AbilityCharges +1 -> 3, StealDuration +2 -> 7 [file]
+- T3: -15% Damage Penalty Increased Spirit scaling [text]; file: OutgoingDamagePenaltyPercent -15 -> -35, DPS  (spirit scale +0.13) [file]
 
 ### Ability 2: Dust Devil
 - What it does [text]: Transform yourself into a whirlwind that travels forward, damaging enemies, slowing their move speed and lifting them up in the air. After emerging from the tornado you gain bullet evasion.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 36 s; range Cast Range 20 m, Radius 4 m
 - Spirit scaling [file]: Damage +0.3 x SP
 - Other card stats [file]: Lift Duration 0.3s; Bullet Evasion Chance 30%; Bullet Evasion Duration 4s; Move Speed 24%; Slow Duration 3s
-- T1: +60 Damage [text]; file: Damage 60 [file]
-- T2: -12s Cooldown +30% Evasion [text]; file: AbilityCooldown -12, WhirlwindEvasionChance 30 [file]
-- T3: Recast within 6s. Increases spirit scaling. [text]; file: RecastWindow 6, Damage 0 (spirit scale +0.6) [file]
+- T1: +60 Damage [text]; file: Damage +60 -> 125 [file]
+- T2: -12s Cooldown +30% Evasion [text]; file: AbilityCooldown -12 -> 24, WhirlwindEvasionChance +30 -> 60 [file]
+- T3: Recast within 6s. Increases spirit scaling. [text]; file: RecastWindow +6, Damage  (spirit scale +0.6) [file]
 
 ### Ability 3: Djinn's Mark
 - What it does [text]: Active: Consume all Djinn Marks to deal their damage now.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 2.75 s; range Max Marks 4 m
 - Spirit scaling [file]: Base Damage +0.35 x SP
 - Other card stats [file]: Damage Per Mark 2x; Per Target Cooldown 2.75s; Djinn's Mark Duration 5s; Reveal Duration 6s; Proc Max Range 40m
-- T1: On Proc: Apply a fading 48% Slow for 0.8s [text]; file: MovementSpeedSlow 48, SlowDuration 0.8 [file]
-- T2: +20 Base Damage and +3s Multiplier Duration [text]; file: ProcDamageBase 20, VictimStackDuration 3 [file]
-- T3: -0.75s Cooldown +1 Max Marks Stun Victim for 0.5s on Max Marks [text]; file: AbilityCooldown -0.75, ProcCooldown -0.75, StunDuration 0.5, MaxStacks 1 [file]
+- T1: On Proc: Apply a fading 48% Slow for 0.8s [text]; file: MovementSpeedSlow +48, SlowDuration +0.8 [file]
+- T2: +20 Base Damage and +3s Multiplier Duration [text]; file: ProcDamageBase +20 -> 31, VictimStackDuration +3 -> 8 [file]
+- T3: -0.75s Cooldown +1 Max Marks Stun Victim for 0.5s on Max Marks [text]; file: AbilityCooldown -0.75 -> 2, ProcCooldown -0.75 -> 2, StunDuration +0.5, MaxStacks +1 -> 5 [file]
 
 ### Ultimate: Traveler
 - What it does [text]: Target a location on the minimap. After a brief wait, teleport to that location. Taking damage or being Stunned, Immobilized, put to Sleep or Movement Silenced during the wait period causes the teleport to be interrupted. After teleporting, gain a Barrier.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 140 s; range: none on the card
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Wait Time 3s; Barrier 400; Buff Duration 12s; Interrupt Cooldown 5s
-- T1: +3m Move Speed and +20% Fire Rate [text]; file: BonusMoveSpeed 3, BonusFireRate 20 [file]
-- T2: file: AbilityCooldown -65 [file]
-- T3: Cannot be interrupted by damage Barrier gains Spirit Scaling [text]; file: UninterruptibleByDamage 1, CombatBarrier 0 (spirit scale +0.8) [file]
+- T1: +3m Move Speed and +20% Fire Rate [text]; file: BonusMoveSpeed +3, BonusFireRate +20 [file]
+- T2: file: AbilityCooldown -65 -> 75 [file]
+- T3: Cannot be interrupted by damage Barrier gains Spirit Scaling [text]; file: UninterruptibleByDamage +1, CombatBarrier  (spirit scale +0.8) [file]
 
 ## 3. Damage profile [inferred]
 

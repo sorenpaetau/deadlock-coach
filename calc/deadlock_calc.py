@@ -750,6 +750,8 @@ def abilities(D, hkey, sp, boons, tiers, target_factor, T=10):
     out = []
     for slot in ("1", "2", "3", "4"):
         tier = tiers[int(slot) - 1] if len(tiers) >= int(slot) else 0
+        if tier < 0:
+            continue                          # not unlocked
         a = ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, target_factor, 0.0, set())
         if a:
             out.append(a)
@@ -771,7 +773,10 @@ def base_ability_cds(D, hkey, tiers):
         c = (D.acards.get(hkey) or {}).get(slot) or {}
         cd = num(((c.get("Headers") or {}).get("AbilityCooldown") or {}).get("Value"))
         if cd and cd > 0:
-            for u in (c.get("Upgrades") or [])[:tiers[int(slot) - 1] if len(tiers) >= int(slot) else 0]:
+            t = tiers[int(slot) - 1] if len(tiers) >= int(slot) else 0
+            if t is not None and t < 0:
+                continue                      # not unlocked
+            for u in (c.get("Upgrades") or [])[:t]:
                 if num(u.get("AbilityCooldown")) is not None:
                     cd += num(u["AbilityCooldown"])
             cds.append(cd)
@@ -844,7 +849,10 @@ def parse_pickups(text):
 def parse_enemy_shred(D, a, hk, souls, A):
     """--attacker-items / --enemy-shred (and --target-items as the default attacker) -> compute's enemy_shred,
     with a note saying where it came from. None when nothing was given."""
-    src = a.attacker_items if a.attacker_items is not None else (a.target_items if a.target and a.target_items else None)
+    # a shred figure alone is the whole shred: the target's items are not added to it (they would count twice when
+    # the figure was read from the same enemies); give attacker items with the figure to add both
+    src = a.attacker_items if a.attacker_items is not None else (
+        a.target_items if a.target and a.target_items and not a.enemy_shred else None)
     es, said = None, []
     if src is not None:
         ah = D.find_hero(a.target) if a.target else hk
@@ -866,16 +874,18 @@ def parse_enemy_shred(D, a, hk, souls, A):
                 es[n] += [float(x) for x in v.split("+") if x]
             except ValueError:
                 raise SystemExit(f"enemy shred for {n} is not a number: '{v}'")
-        said.append(f"shred figure given: {a.enemy_shred}")
+        said.append(f"shred figure given: {a.enemy_shred}" + (" (taken as the whole shred: target items not added)"
+                                                              if a.attacker_items is None and a.target_items else ""))
     if es is not None:
-        print("note: enemy shred on you from " + "; ".join(said) + ". Fight-average values (uptime assumptions of the "
-              "item models); hero abilities' shred is not modelled, add it as a figure.")
+        print("note: enemy shred on you from " + "; ".join(said) + ("." if getattr(a, "brief", False) else
+              ". Fight-average values (uptime assumptions of the item models); hero abilities' shred is not "
+              "modelled, add it as a figure."))
     return es
 
 
 def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=0.0, target_sr=0.0, barrier=0.0,
             target_crit=0.0, A=None, imbue=None, target_hp=None, target_dr=0.0, no_invest=False, damage_mix=None,
-            pickups=None, enemy_shred=None):
+            pickups=None, enemy_shred=None, invest_spent=None):
     """enemy_shred: {"bullet": [pct, ...], "spirit": [pct, ...]} (positive percent numbers): resist shred the
     enemies put on this hero, applied to its own resists for effective health by the settled rule (resists stack
     multiplicatively, shreds stack the same way separately, then subtract [wiki: wiki_lookups.md section 2]).
@@ -944,7 +954,10 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         if pickups.get(pk):
             put(ch, pickups[pk])
     R["spent"] = {SLOT_NAME[s]: v for s, v in spent.items()}
-    inv = {SLOT_NAME[s]: (0 if no_invest else D.investment_bonus(s, v)) for s, v in spent.items()}
+    # invest_spent {"Weapon"/"Vitality"/"Spirit": souls}: the investment bonus as at that spending instead (a compare
+    # row's "from the item" part holds the step fixed at the baseline's)
+    inv = {SLOT_NAME[s]: (0 if no_invest else D.investment_bonus(
+        s, (invest_spent or {}).get(SLOT_NAME[s], v) if invest_spent is not None else v)) for s, v in spent.items()}
     R["investment"] = inv
 
     effects = []
@@ -1086,8 +1099,13 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
     mods["imbue"] = imbue_slots
     dr = combine([target_dr], DEBUFF_RESIST_STACKING) if target_dr else 0.0
     abl = []
+    R["locked"] = []
     for slot in ("1", "2", "3", "4"):
         tier = tiers[int(slot) - 1] if len(tiers) >= int(slot) else 0
+        if tier is not None and tier < 0:
+            # not unlocked yet (tier -1): no damage, no casts, nothing for items that need an ability hit
+            R["locked"].append(((D.acards.get(hkey) or {}).get(slot) or {}).get("Name", f"ability {slot}"))
+            continue
         a = ability_numbers(D, hkey, slot, tier, sp, boons, mods, T, spirit_f, dr, rules, A["ability_hit_rate"])
         if a:
             abl.append(a)
@@ -1097,6 +1115,7 @@ def compute(D, hkey, item_keys, boons, tiers=(0, 0, 0, 0), dist=None, target_br=
         pass   # multiplicative [wiki]: settled
     env["max_hit"] = max((a["max_hit"] for a in abl), default=0.0)
     env["ability_hit"] = {int(a["slot"]): a["max_hit"] for a in abl}
+    env["ability_hit_named"] = {int(a["slot"]): (a["name"], a["max_hit"]) for a in abl}
     env["ability_casts"] = {int(a["slot"]): a["casts"] or 0 for a in abl}
 
     # --- health and resists
@@ -1286,6 +1305,11 @@ def shred_words(R):
 
 
 # ----------------------------------------------------------------------------------------- output
+def tier_text(tiers):
+    """'1,0,2,locked'."""
+    return ",".join("locked" if t is not None and t < 0 else str(t) for t in tiers)
+
+
 def immune_words(R):
     """'immune to bullets 3.5 of 10 s' / 'immune to bullets for the whole 5 s fight'."""
     T = R["A"]["fight_s"]
@@ -1332,7 +1356,7 @@ def print_report(D, R, item_keys, souls, tiers):
     A = R["A"]
     level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
     print(f"\n{R['hero']} | souls {souls:,} -> level {level}, {R['boons']} boons | items: "
-          + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none") + f" | ability tiers {','.join(map(str, tiers))}")
+          + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none") + f" | ability tiers {tier_text(tiers)}")
     sp_ = R["spent"]; iv = R["investment"]
     print(f"  souls spent  Weapon {sp_['Weapon']:,} (+{iv['Weapon']:g}% weapon dmg)  Vitality {sp_['Vitality']:,} "
           f"(+{iv['Vitality']:g}% base HP)  Spirit {sp_['Spirit']:,} (+{iv['Spirit']:g} SP)")
@@ -1551,6 +1575,137 @@ COMPACT_COLS = (("EHP vs this damage mix in a fight", "EHP mix fight"), ("EHP vs
                 ("fight total vs target", "fight dmg vs target"), ("gun DPS in a fight vs target", "gun DPS fight"))
 
 
+# stats a compare row can move that no headline number (EHP, fight damage) counts: said as "not valued"
+NOT_IN_NUMBERS = (("spirit lifesteal %", "spirit lifesteal"), ("bullet lifesteal %", "bullet lifesteal"),
+                  ("regen /s", "regen"), ("debuff resist %", "debuff resist"))
+ALTERNATIVES = ("rows are alternatives, each against the same current build: do not add them (two 800-soul "
+                "items do not both get the same spending-step bonus)")
+
+
+def analyze_candidate(D, hkey, item_keys, boons, tiers, kw, base, ck, res):
+    """What a compare row needs, for the compact and brief forms: per headline number the gain, the part that
+    comes from crossing an investment (spending) step rather than from the item, and the gain at the low end of
+    the assumptions the item's lines rest on; the unsettled rules; what the item does that no number values."""
+    new_items, cost, comps = res
+    R = compute(D, hkey, new_items, boons, tiers, **kw)
+    old = {n: v for n, v, _ in metric_rows(base)}
+    new = {n: v for n, v, _ in metric_rows(R)}
+    used = sorted({n for e in R["effects"] if e["key"] == ck for n in e["uses"] if n not in NO_RANGE and n in ASSUMPTIONS})
+    if any("damage in a fight" in n and abs(v - old.get(n, v)) > 1e-9 for n, v in new.items()):
+        used = sorted(set(used) | {"ability_hit_rate"})
+    # the same build with the investment bonus held at the baseline's spending: the item's own part
+    step = {}
+    cat = SLOT_NAME[D.shop[ck]["Slot"]]
+    if R["investment"][cat] != base["investment"][cat]:
+        Rf = compute(D, hkey, new_items, boons, tiers, **dict(kw, invest_spent=base["spent"]))
+        fixed = {n: v for n, v, _ in metric_rows(Rf)}
+        step = {n: new[n] - fixed.get(n, new[n]) for n in new}
+        step["_what"] = (f"{cat} spending {base['spent'][cat]:,} -> {R['spent'][cat]:,} souls crosses a step: "
+                         f"bonus {base['investment'][cat]:g} -> {R['investment'][cat]:g}"
+                         + {"Weapon": "% weapon damage", "Vitality": "% base health", "Spirit": " spirit power"}[cat])
+    low = {}
+    if used:
+        A0 = base["A"]
+        kl = dict(kw, A=dict(A0, **{n: ASSUMPTIONS[n][1] for n in used}))
+        bl = {n: v for n, v, _ in metric_rows(compute(D, hkey, item_keys, boons, tiers, **kl))}
+        nl = {n: v for n, v, _ in metric_rows(compute(D, hkey, new_items, boons, tiers, **kl))}
+        low = {n: nl.get(n, 0) - bl.get(n, 0) for n in nl}
+    gains = {n: new.get(n, 0) - old.get(n, 0) for n in new}
+    notval = [f"{label} {f(old.get(n, 0), 0)} -> {f(new[n], 0)}{'%' if '%' in n else ''}" for n, label in NOT_IN_NUMBERS
+              if n in new and abs(new[n] - old.get(n, 0)) > 1e-9]
+    immune = (abs(R["bullet_immune_s"] - base["bullet_immune_s"]) > 1e-9
+              or abs(R["all_immune_s"] - base["all_immune_s"]) > 1e-9)
+    clears = next((re.search(r"\((cleared by: [^)]*)\)", e.get("text") or "").group(1) for e in R["effects"]
+                   if e["key"] == ck and "cleared by:" in (e.get("text") or "")), "")
+    miss = [x for x in (D.shop[ck].get("Components") or []) if x in D.shop and x not in comps]
+    path = (f"builds from {', '.join(D.shop[x]['Name'] + ' ' + format(D.shop[x]['Cost'], ',') for x in miss)}, "
+            f"not owned: bought as the upgrade it costs the full {cost:,}" if miss else "")
+    return {"R": R, "cost": cost, "comps": comps, "path": path, "clears": clears, "old": old, "new": new, "gains": gains, "step": step,
+            "low": low, "used": used, "rules": sorted(R["rules"] - base["rules"]), "notval": notval,
+            "cv": cannot_value(D, ck), "immune": immune,
+            "heal": R["fight_heal_active"] - base["fight_heal_active"]}
+
+
+def gain_brief(an, cols, A):
+    """'mix EHP +254 (+23%), bullet EHP +39% [IF debuff_uptime=1; low ends: +164] [step +59]'."""
+    out = []
+    for i, (n, short) in enumerate(cols[:2]):
+        d, v0 = an["gains"][n], an["old"].get(n, 0)
+        pc = f"{d / v0 * 100:+.0f}%" if v0 else ""
+        out.append(f"{short} {'+' if d > 0 else ''}{f(d, 0)}" + (f" ({pc})" if pc else "") if i == 0 else f"{short} {pc or f(d, 0)}")
+    if not cols:
+        return ""
+    n = cols[0][0]
+    d = an["gains"][n]
+    t = ", ".join(out)
+    lo = an["low"].get(n) if an["low"] else None
+    if lo is not None and abs(lo - d) > max(1.0, 0.1 * abs(d)):
+        t += f" [IF {', '.join(f'{u}={A[u]:g}' for u in an['used'])}; at their low ends {'+' if lo > 0 else ''}{f(lo, 0)}]"
+    st = an["step"].get(n, 0) if an["step"] else 0
+    if abs(st) > 0.5:
+        t += f" [{'+' if st > 0 else ''}{f(st, 0)} of it is the spending step, not the item]"
+    return t
+
+
+def gain_text(an, n, short, A):
+    """'+414 (+39%)' with its conditions: the investment-step part, the assumption it rests on and the gain at
+    that assumption's low end, an unsettled rule."""
+    d, v0 = an["gains"].get(n, 0), an["old"].get(n, 0)
+    if abs(d) < 1e-9:
+        return ""
+    t = f"{short} {'+' if d > 0 else ''}{f(d, 0)}" + (f" ({d / v0 * 100:+.0f}%)" if v0 else "")
+    st = an["step"].get(n, 0) if an["step"] else 0
+    if abs(st) > 0.5:
+        t += f" [of which {'+' if st > 0 else ''}{f(st, 0)} from the spending step, not the item]"
+    lo = an["low"].get(n) if an["low"] else None
+    if lo is not None and abs(lo - d) > max(1.0, 0.1 * abs(d)):
+        t += (f" [IF {', '.join(f'{u}={A[u]:g}' for u in an['used'])}; at "
+              f"{', '.join(f'{u}={ASSUMPTIONS[u][1]:g}' for u in an['used'])}: {'+' if lo > 0 else ''}{f(lo, 0)}]")
+    return t
+
+
+BRIEF_COLS = (("EHP vs this damage mix in a fight", "mix EHP"), ("EHP vs bullet in a fight", "bullet EHP"),
+              ("EHP vs spirit in a fight", "spirit EHP"), ("EHP vs melee in a fight", "melee EHP"),
+              ("fight total vs target", "fight damage"))
+
+
+def print_compare_brief(D, hkey, item_keys, boons, tiers, cands, kw):
+    """The live form: one line per candidate (cost, the two largest gains with what each rests on, immunity,
+    what is not valued), aimed at about 1.5k characters for five candidates. The long form is 'detail'."""
+    base = compute(D, hkey, item_keys, boons, tiers, **kw)
+    A0 = base["A"]
+    print(f"COMPARE (brief), each row alone vs the current build (alternatives: do not add rows); order as given, "
+          f"not ranked; IF = rests on a fight assumption, not comparable with a flat stat."
+          + (" No enemy shred assumed." if base.get("enemy_shred") is None else ""))
+    for cname in cands:
+        ck, res = _candidate(D, item_keys, cname)
+        name = D.shop[ck]["Name"]
+        if isinstance(res, str):
+            print(f"- {name}: {res}"); continue
+        an = analyze_candidate(D, hkey, item_keys, boons, tiers, kw, base, ck, res)
+        cols = [(n, sh) for n, sh in BRIEF_COLS if n in an["gains"] and abs(an["gains"][n]) > 1e-9
+                and not (n == "EHP vs this damage mix in a fight" and not base.get("damage_mix"))]
+        # the mix first when given, then the largest relative gains
+        cols.sort(key=lambda x: (x[0] != "EHP vs this damage mix in a fight",
+                                 -abs(an["gains"][x[0]]) / (abs(an["old"].get(x[0], 0)) or 1)))
+        bits = [gain_brief(an, cols, A0)]
+        if an["immune"]:
+            bits.insert(0, immune_words(an["R"]).split(" [")[0] + " (not in EHP)")
+        if an["heal"] > 1e-9:
+            bits.append(f"active heal {f(an['heal'], 0)} if pressed")
+        nv = an["notval"] + [x.split(" (")[0] for x in an["cv"]]
+        if nv:
+            bits.append("not valued: " + ", ".join(nv[:3]))
+        if an["rules"]:
+            bits.append("*unsettled: " + ", ".join(an["rules"]))
+        if an["path"]:
+            bits.append(an["path"].split(", not owned")[0])
+        if an["clears"]:
+            bits.append("threshold " + an["clears"])
+        pay = f"{an['cost']:,}" + (f" (replaces {', '.join(D.shop[c]['Name'] for c in an['comps'])})" if an["comps"] else "")
+        print(f"- {name} {pay}: " + ("; ".join(b for b in bits if b) or "no change in these numbers"))
+
+
 def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
     """One row per candidate: the change in the headline numbers, then one line of what else changed and what
     the numbers rest on. The assumptions are listed once at the end."""
@@ -1561,6 +1716,8 @@ def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
     print(f"\nCOMPARE for {base['hero']} at {boons} boons (souls held fixed) | current items: "
           + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none"))
     print("  " + target_words(kw))
+    print("  " + ALTERNATIVES + "; order as given, not ranked. CONDITIONAL GAIN = rests on fight assumptions "
+          "(the line says which, and the gain at their low ends): not comparable with a flat stat")
     # equal EHP columns (two resists that happen to match) are printed once, with why, not as four equal numbers
     groups = {}
     for n, short in COMPACT_COLS:
@@ -1615,7 +1772,9 @@ def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
                   or abs(R["all_immune_s"] - base["all_immune_s"]) > 1e-9)
         print(f"  + {name[:24]:24} {cost:>7,} " + " ".join(f"{c:>17}" for c in cells)
               + (f"  (replaces {', '.join(D.shop[c]['Name'] for c in comps)})" if comps else "")
-              + ("  [IMMUNITY: not ranked on EHP]" if immune else ""))
+              + ("  [IMMUNITY: not ranked on EHP]" if immune else "")
+              + (f"  *rests on unsettled rule {', '.join(sorted(R['rules'] - base['rules']))}"
+                 if R["rules"] - base["rules"] else ""))
         if immune:
             any_immune.append(name)
             print(f"      IMMUNITY, NOT IN THESE EHP NUMBERS: {immune_words(R)}. Damage that lands inside the window "
@@ -1642,6 +1801,28 @@ def print_compare_compact(D, hkey, item_keys, boons, tiers, cands, kw):
         for line in conditional_lines(R):
             if line not in conditional_lines(base):
                 notes.append(line.replace("conditional: ", "conditional, "))
+        an = analyze_candidate(D, hkey, item_keys, boons, tiers, kw, base, ck, _candidate(D, item_keys, name)[1])
+        if an["step"]:
+            st = next(((short, an["step"][n]) for n, short in cols if abs(an["step"].get(n, 0)) > 0.5), None)
+            notes.insert(0, f"SPENDING STEP (not the item): {an['step']['_what']}"
+                         + (f"; {st[0]} {'+' if st[1] > 0 else ''}{f(st[1], 0)} of the row" if st else ""))
+        for n, short in cols:
+            d, lo = an["gains"].get(n, 0), (an["low"] or {}).get(n)
+            if lo is not None and abs(d) > 1e-9 and abs(lo - d) > max(1.0, 0.1 * abs(d)):
+                notes = [x for x in notes if not x.startswith("rests on: ")]
+                notes.insert(0, f"CONDITIONAL GAIN: {short} {'+' if d > 0 else ''}{f(d, 0)} IF "
+                             f"{', '.join(f'{u}={A0[u]:g}' for u in an['used'])}; at their low ends "
+                             f"{'+' if lo > 0 else ''}{f(lo, 0)}")
+                break
+        if an["notval"]:
+            notes.append("not valued in these numbers: " + ", ".join(an["notval"]))
+            notes = [x if not x.startswith("also: ") else "also: " + "; ".join(
+                b for b in x[6:].split("; ") if not any(b.startswith(n + " ") for n, _ in NOT_IN_NUMBERS)) for x in notes]
+        if an["path"]:
+            notes.append(an["path"])
+        if an["clears"]:
+            notes.append(f"ability-hit threshold {an['clears']} (at these tiers and Spirit Power; a locked "
+                         f"ability does not count)")
         if R["fight_heal_active"] - base["fight_heal_active"] > 1e-9:
             notes.append(f"heal from its active, if pressed: {f(R['fight_heal_active'] - base['fight_heal_active'], 0)} HP "
                          f"(not in EHP)")
@@ -1664,6 +1845,8 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
     print("  current items: " + (", ".join(D.shop[k]["Name"] for k in item_keys) or "none"))
     print("  " + target_words(kw))
     print("  " + shred_words(base))
+    print("  " + ALTERNATIVES + "; order as given, not ranked. A change with a low..high range rests on the "
+          "assumptions listed under it and is not comparable with a flat stat")
     for line in conditional_lines(base):
         print("  now, " + line)
     for cname in cands:
@@ -1676,7 +1859,7 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
             print(f"\n+ {it['Name']}: already part of {D.shop[owned_up[0]]['Name']}"); continue
         comps = [c for c in item_keys if ck in D.builds_into.get(c, ())]
         new_items = [k for k in item_keys if k not in comps] + [ck]
-        cost = it["Cost"] - sum(D.shop[c]["Cost"] for c in comps)      # pay the difference [inferred]
+        cost = it["Cost"] - sum(D.shop[c]["Cost"] for c in comps)      # pay the difference [record: record_check --upgrades]
         R = compute(D, hkey, new_items, boons, tiers, **kw)
         rows = metric_rows(R)
         rep = f" (replaces {', '.join(D.shop[c]['Name'] for c in comps)})" if comps else ""
@@ -1686,7 +1869,19 @@ def print_compare(D, hkey, item_keys, boons, tiers, cands, kw):
         unit = {"Weapon": "% weapon dmg", "Vitality": "% base HP", "Spirit": " SP"}[cat]
         b0, b1 = base["investment"][cat], R["investment"][cat]
         print(f"  {cat} investment {base['spent'][cat]:,} -> {R['spent'][cat]:,} souls: bonus +{b0:g}{unit} -> +{b1:g}{unit}"
-              + ("   <- threshold crossed" if b1 != b0 else ""))
+              + ("   <- SPENDING STEP crossed: part of every change below comes from the step, not the item "
+                 "(any item of this slot that crosses it gets the same)" if b1 != b0 else ""))
+        if b1 != b0:
+            an = analyze_candidate(D, hkey, item_keys, boons, tiers, kw, base, ck, (new_items, cost, comps))
+            parts = [f"{n} {'+' if an['step'][n] > 0 else ''}{f(an['step'][n], 0)}" for n in HEADLINE
+                     if n in an["step"] and abs(an["step"][n]) > 0.5]
+            if parts:
+                print("  of the changes, from the spending step: " + "; ".join(parts))
+        nv = {n: v for n, v, _ in metric_rows(R)}
+        ov = {n: v for n, v, _ in base_rows}
+        for n, lab in NOT_IN_NUMBERS:
+            if n in nv and abs(nv[n] - ov.get(n, 0)) > 1e-9:
+                print(f"  not valued in EHP / damage: {lab} {f(ov.get(n, 0), 0)} -> {f(nv[n], 0)}")
         # assumptions this item's effects use: range with all of them at their low / high end
         mine = [e for e in R["effects"] if e["key"] == ck]
         used = {n for e in mine for n in e["uses"] if n not in NO_RANGE and n in ASSUMPTIONS}
@@ -2045,6 +2240,9 @@ def main(argv=None):
     g.add_argument("--level", type=int, help="hero level 1-36 (level 1 = 0 boons)")
     ap.add_argument("--items", nargs="*", default=[], help="owned items, by name")
     ap.add_argument("--compare", nargs="*", default=[], help="candidate items to add, one at a time")
+    ap.add_argument("--brief", action="store_true", help="with --compare: one line per candidate (live use)")
+    ap.add_argument("--locked", type=int, nargs="*", default=[],
+                    help="ability slots 1-4 not unlocked yet (same as L in --tiers)")
     ap.add_argument("--tiers", default=None, help="ability upgrade tiers for abilities 1-4, e.g. 1,2,0,1 (not given: "
                     "0,0,0,0 is assumed and said so)")
     ap.add_argument("--imbue", nargs="*", default=[], help="imbue targets, 'Item:slot' or 'Item:Ability name', e.g. "
@@ -2117,15 +2315,34 @@ def main(argv=None):
     else:
         souls = sum(D.shop[k]["Cost"] for k in keys)
     boons = D.boons_from_souls(souls)
+    if not a.level and a.souls and a.souls >= 1000 and a.souls % 1000 == 0:
+        lo_b, hi_b = D.boons_from_souls(max(0, souls - 500)), D.boons_from_souls(souls + 499)
+        if lo_b != hi_b:
+            print(f"note: souls {souls:,} look rounded (the scoreboard shows 1k steps): boons {lo_b}-{hi_b} fit it, "
+                  f"{boons} used; max health and ability scaling move with boons. Give the level when it is known.")
     if a.tiers is None:
         tiers = (0, 0, 0, 0)
-        print("note: ABILITY TIERS NOT GIVEN: assumed 0,0,0,0 (no upgrades bought). Ability damage, cooldowns and items "
-              "that need a big ability hit (Tankbuster) read as at T0; give --tiers for the real numbers.")
+        print("note: ABILITY TIERS NOT GIVEN: assumed 0,0,0,0 with all four abilities unlocked (the ultimate "
+              "included)" + ("." if a.brief else ". Ability damage, cooldowns and items that need a big ability hit "
+              "(Tankbuster, Mystic Burst) read as at T0; give the tiers (and a locked ability as L) for the real "
+              "numbers."))
     else:
         try:
-            tiers = tuple(int(x) for x in a.tiers.split(","))
+            tiers = tuple(-1 if x.strip().upper() in ("L", "-1", "LOCKED", "X") else int(x) for x in a.tiers.split(","))
+            if len(tiers) != 4 or any(t not in (-1, 0, 1, 2, 3) for t in tiers):
+                raise ValueError
         except ValueError:
-            raise SystemExit(f"tiers must be four numbers 0-3 for abilities 1-4, e.g. 1,2,0,1 (got '{a.tiers}')")
+            raise SystemExit(f"tiers must be four values 0-3 (or L for not unlocked) for abilities 1-4, e.g. "
+                             f"1,2,0,L (got '{a.tiers}')")
+    for sl in a.locked or []:
+        if sl not in (1, 2, 3, 4):
+            raise SystemExit(f"locked abilities are slots 1-4 (got {sl})")
+        tiers = tuple(-1 if i + 1 == sl else t for i, t in enumerate(tiers))
+    if any(t < 0 for t in tiers):
+        nm = [((D.acards.get(hk) or {}).get(str(i + 1)) or {}).get("Name", f"ability {i + 1}")
+              for i, t in enumerate(tiers) if t < 0]
+        print(f"note: NOT UNLOCKED: {', '.join(nm)}: no damage or casts from it, and items that need an ability hit "
+              f"cannot use it.")
     A = {}
     for s in a.assume:
         n, _, v = s.partition("=")
@@ -2181,9 +2398,14 @@ def main(argv=None):
     kw = dict(dist=a.dist, target_br=t_br, target_sr=t_sr, barrier=a.barrier, target_crit=t_cr, A=A, imbue=imbue,
               target_hp=t_hp, target_dr=t_dr, damage_mix=mix, pickups=pk, enemy_shred=es)
     R = compute(D, hk, keys, boons, tiers, **kw)
+    if a.compare and a.brief:
+        level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
+        print(f"{R['hero']} | souls {souls:,} -> level {level} | ability tiers {tier_text(tiers)}")
+        print_compare_brief(D, hk, keys, boons, tiers, a.compare, kw)
+        return
     if a.compare and a.compact:
         level = sum(1 for r in D.souls_rows if r["RequiredSouls"] <= souls)
-        print(f"{R['hero']} | souls {souls:,} -> level {level}, {boons} boons | ability tiers {','.join(map(str, tiers))}")
+        print(f"{R['hero']} | souls {souls:,} -> level {level}, {boons} boons | ability tiers {tier_text(tiers)}")
         print_compare_compact(D, hk, keys, boons, tiers, a.compare, kw)
         return
     print_report(D, R, keys, souls, tiers)

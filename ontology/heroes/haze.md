@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range: none on the card
 - Spirit scaling [file]: Damage +2.2 x SP; Wake Up Delay +0.002 x SP
 - Other card stats [file]: Sleep Duration 2.75s; Min Sleep Time 0.2s; Wake Up Delay 0.1s; Sleep Movespeed 1.5m
-- T1: -10% Bullet Resist Reduction for 6s on wake-up [text]; file: BulletResistReduction -10, BulletResistReductionDuration 6 [file]
-- T2: +1s Sleep Duration Applies 15 Fixation Stacks [text]; file: SleepDuration 1, FixationStacks 15 [file]
-- T3: -17s Cooldown -40% Move and Dash Speed for 3s on wake-up [text]; file: AbilityCooldown -17, SlowPercent 40, GroundDashReductionPercent -45, DebuffDuration 3 [file]
+- T1: -10% Bullet Resist Reduction for 6s on wake-up [text]; file: BulletResistReduction -10, BulletResistReductionDuration +6 [file]
+- T2: +1s Sleep Duration Applies 15 Fixation Stacks [text]; file: SleepDuration +1 -> 3.75, FixationStacks +15 [file]
+- T3: -17s Cooldown -40% Move and Dash Speed for 3s on wake-up [text]; file: AbilityCooldown -17 -> 13, SlowPercent +40, GroundDashReductionPercent -45, DebuffDuration +3 [file]
 
 ### Ability 2: Smoke Bomb
 - What it does [text]: Fade out of sight, becoming invisible and gaining sprint speed. Attacking removes invisibility, but using items does not. Close enemies can see through your invisibility.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 33 s; range Spot Radius 18 m; duration 8 s
 - Spirit scaling [file]: Duration +0.1 x SP
 - Other card stats [file]: Fade Time 1.5s
-- T1: file: InvisMoveSpeedMod 7 [file]
-- T2: Enable 2 Ability Charges [text]; file: AbilityCharges 2 [file]
-- T3: Dispels non-ult debuffs Grants +50% Bullet Lifesteal for 5s [text]; file: BulletLifesteal 50, PostInvisBuffDuration 5, DispelOnUse 1 [file]
+- T1: file: InvisMoveSpeedMod +7 [file]
+- T2: Enable 2 Ability Charges [text]; file: AbilityCharges +2 [file]
+- T3: Dispels non-ult debuffs Grants +50% Bullet Lifesteal for 5s [text]; file: BulletLifesteal +50, PostInvisBuffDuration +5, DispelOnUse +1 [file]
 
 ### Ability 3: Fixation
 - What it does [text]: Shooting a target increases your bullet damage on that target. Gain one stack per bullet hit, three if the hit is a headshot.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card; duration 6 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Weapon Damage 0.2/stack; Max Stacks 40
-- T1: 40 Spirit damage and 12% slow for 2s to target every 20 stacks [text]; file: ProcDamage 40 (spirit scale +0.8), ProcDamageStackCount 20, SlowPercent 12, SlowDuration 2 [file]
-- T2: +40 Max Stacks and +5s Duration [text]; file: AbilityDuration 5, MaxStacks 40 [file]
-- T3: +0.11/ per Stack Scales with Weapon Damage [text]; file: DamageBonusFixedPerStack 0.11 [file]
+- T1: 40 Spirit damage and 12% slow for 2s to target every 20 stacks [text]; file: ProcDamage  (spirit scale +0.8), ProcDamageStackCount +20, SlowPercent +12, SlowDuration +2 [file]
+- T2: +40 Max Stacks and +5s Duration [text]; file: AbilityDuration +5 -> 11, MaxStacks +40 -> 80 [file]
+- T3: +0.11/ per Stack Scales with Weapon Damage [text]; file: DamageBonusFixedPerStack  [file]
 
 ### Ultimate: Bullet Dance
 - What it does [text]: Enter a flurry, firing your weapon at nearby enemies with perfect accuracy and added Bullet Damage.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 165 s; range Radius 16 m; duration 3.5 s
 - Spirit scaling [file]: Duration +0.03 x SP
 - Other card stats [file]: Fire Rate 25%; Bullet Damage 7; Targets Hit Per Shot 1; Bullet Evasion 30%; Dance Movespeed 4
-- T1: file: WeaponDamageBonus 7 [file]
-- T2: +10% Fire Rate +3m Movespeed [text]; file: BonusFireRate 10, ChannelMoveSpeed 3 [file]
-- T3: +40% Evasion -65s Cooldown [text]; file: EvasionPercent 40, AbilityCooldown -65 [file]
+- T1: file: WeaponDamageBonus +7 -> 14 [file]
+- T2: +10% Fire Rate +3m Movespeed [text]; file: BonusFireRate +10 -> 35, ChannelMoveSpeed +3 -> 7 [file]
+- T3: +40% Evasion -65s Cooldown [text]; file: EvasionPercent +40 -> 70, AbilityCooldown -65 -> 100 [file]
 
 ## 3. Damage profile [inferred]
 

@@ -290,6 +290,70 @@ class ToolTests(unittest.TestCase):
         self.assertTrue(bad["is_error"])
         self.assertIn("'pickups' is an object", bad["content"])
 
+    def test_buy_moment_calls_round5(self):
+        """The calls the buy-moment coaches complained about (data/buy_tests/m1_gaps.md, m2_gaps.md, 2026-12-14)."""
+        def run(name, inp):
+            r = CT.run_tool(name, inp)
+            self.assertFalse(r["is_error"], r["content"])
+            return r["content"]
+        cel = ["Extra Regen", "Headshot Booster", "Mystic Expansion", "Opening Rounds"]
+        # a locked ultimate: said, and it cannot clear an item's ability-hit threshold
+        out = run("calculator", {"hero": "Celeste", "souls": 1848, "items": ["Extra Regen"],
+                                 "ability_tiers": [0, 0, 1, -1], "candidates": ["Mystic Burst"]})
+        self.assertIn("NOT UNLOCKED: Shining Wonder", out)
+        self.assertIn("cleared by: none", out)
+        out = run("calculator", {"hero": "Celeste", "souls": 1848, "items": ["Extra Regen"],
+                                 "locked_abilities": [4], "candidates": ["Mystic Burst"]})
+        self.assertIn("NOT UNLOCKED", out)
+        self.assertIn("ABILITY TIERS NOT GIVEN", run("calculator", {"hero": "Celeste", "souls": 4000,
+                                                                       "candidates": ["Extra Spirit"]}))
+        # brief: one line per candidate, short; rows are alternatives; the step and the assumptions on the line
+        inp = {"hero": "Celeste", "souls": 5717, "items": cel, "imbue": ["Mystic Expansion:Radiant Daggers"],
+               "ability_tiers": [1, 0, 1, 0], "damage_mix": {"bullet": 65, "spirit": 30, "melee": 5},
+               "candidates": ["Suppressor", "Spirit Shielding", "Spirit Lifesteal", "Battle Vest", "Rusted Barrel"],
+               "brief": True}
+        out = run("calculator", inp)
+        self.assertLess(len(out), 1600)
+        self.assertIn("do not add rows", out)
+        rows = {ln[2:].split(" 1,")[0].split(" 800")[0]: ln for ln in out.splitlines() if ln.startswith("- ")}
+        self.assertIn("debuff_uptime=1", rows["Suppressor"])
+        self.assertIn("triggers=1", rows["Spirit Shielding"])
+        self.assertIn("spending step, not the item", out)
+        self.assertIn("not valued: spirit lifesteal", out)
+        compact = run("calculator", dict(inp, brief=False))
+        self.assertIn("CONDITIONAL GAIN", compact)
+        self.assertIn("SPENDING STEP (not the item)", compact)
+        self.assertIn("not valued in these numbers: spirit lifesteal", compact)
+        out = run("calculator", {"hero": "Celeste", "souls": 14000, "items": cel, "ability_tiers": [2, 1, 1, 1],
+                                 "candidates": ["Mystic Reverb", "Juggernaut", "Reactive Barrier"], "brief": True})
+        self.assertIn("*unsettled: REVERB_TARGETS", out)
+        self.assertIn("builds from Enduring Speed", out)
+        self.assertIn("cc_taken=1", out)
+        self.assertIn("look rounded", out)
+        # shred figure alone is the whole shred
+        out = run("calculator", {"hero": "Celeste", "souls": 16000, "items": cel, "target_hero": "Shiv",
+                                 "target_items": ["Escalating Exposure"], "enemy_shred": {"spirit": 10},
+                                 "candidates": ["Spirit Resilience"]})
+        self.assertIn("target items not added", out)
+        self.assertNotIn("8% + 10%", out)
+        # what_answers at the shop: affordable first with the price, the rest on one line
+        out = run("what_answers", {"hero": "Drifter", "budget": 2317, "owned_items": cel})
+        self.assertIn("affordable now", out)
+        self.assertIn("not affordable yet:", out)
+        self.assertLess(len(out), 3500)
+        # enemy thresholds at tier 0: the max-tier result shown too
+        self.assertIn("at max tiers (T3)", run("what_answers", {"hero": "Victor"}))
+        # lookup: upgrade path and what you pay
+        out = run("lookup", {"name": "Rapid Recharge", "owned_items": ["Extra Charge"]})
+        self.assertIn("builds from: Extra Charge", out)
+        self.assertIn("you pay 2,400", out)
+        out = run("ability_numbers", {"name": "Celeste/Radiant Daggers"})
+        self.assertIn("Tier not given: 0 assumed", out)
+        self.assertIn("NOT UNLOCKED", run("ability_numbers", {"name": "Celeste/Shining Wonder", "locked": True}))
+        # Decay's damage type is said to be unstated, not 'a type the files do not name'
+        out = run("what_answers", {"hero": "Shiv", "hero_items": ["Decay"]})
+        self.assertIn("damage type not stated", out)
+
     def test_gap_report_calls_round4(self):
         """The tool calls that went wrong in data/reviews/*_context_gaps_test3.md (2026-12-13)."""
         def run(name, inp):
@@ -355,6 +419,50 @@ RECORDS = [os.path.join(ROOT, "data", "matches", f"{m}.json") for m in ("1531748
 @unittest.skipUnless(all(os.path.exists(p) for p in RECORDS)
                      and os.path.exists(os.path.join(ROOT, "data", "api_assets", "items.json")),
                      "match records not local (data/ is gitignored)")
+class SheetToolAgreementTests(unittest.TestCase):
+    """Hero sheets (ontology/heroes/*.md) and ability_numbers state the same base and per-tier numbers for every
+    ability (2026-12-14: Radiant Daggers T1 read as 2 charges on the sheet, 3 in the tool; the files add +2 to 1)."""
+    def test_every_upgrade_total_agrees(self):
+        import re
+        from ontology.structured import query as Q
+        Q.load(os.path.join(ROOT, "ontology", "structured"))
+        her = os.path.join(ROOT, "ontology", "heroes")
+        bad, checked = [], 0
+
+        def vals(r, key):
+            out = [p["value"] for p in r["properties"] if p["field"] == key]
+            out += [e["magnitude"]["value"] for e in r["effects"] if e.get("field") == key and e.get("magnitude")]
+            return out
+
+        def same(a, b):
+            return (a is None and float(b) == -1) or (a is not None and abs(abs(float(a)) - abs(float(b))) < 1e-6)
+        for fn in sorted(os.listdir(her)):
+            if not fn.endswith(".md") or fn == "README.md":
+                continue
+            text = CT._read(os.path.join(her, fn))
+            hero = re.search(r"^# (.+?):", text, re.M).group(1)
+            for m in re.finditer(r"^### (?:Ability \d|Ultimate): ([^\n]+)\n(.*?)(?=^### |^## |\Z)", text, re.M | re.S):
+                ab, body = m.group(1).strip(), m.group(2)
+                base = Q.ability_numbers(f"{hero}/{ab}", tier=0)
+                nums = re.search(r"^- Numbers \[file\]: (.*)$", body, re.M)
+                for label, key in (("cooldown", "AbilityCooldown"), ("charges", "AbilityCharges")):
+                    mm = re.search(label + r" ([\d.]+)", nums.group(1)) if nums else None
+                    if mm and vals(base, key):
+                        checked += 1
+                        if not any(same(v, mm.group(1)) for v in vals(base, key)):
+                            bad.append((hero, ab, 0, key, mm.group(1), vals(base, key)))
+                for t, line in re.findall(r"^- T(\d): (.*)$", body, re.M):
+                    r = Q.ability_numbers(f"{hero}/{ab}", tier=int(t))
+                    for key, total in re.findall(r"(\w+) [+x-][\d.]+ -> (-?[\d.]+)", line.split("file: ", 1)[-1]):
+                        v = vals(r, key)
+                        if v:
+                            checked += 1
+                            if not any(same(x, total) for x in v):
+                                bad.append((hero, ab, t, key, total, v))
+        self.assertGreater(checked, 500)
+        self.assertEqual(bad, [])
+
+
 class RecordCheckTests(unittest.TestCase):
     """The calculator's stat panel against the three local match records (calc/record_check.py)."""
 

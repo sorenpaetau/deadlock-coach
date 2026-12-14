@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 12 s; range Radius 5.5 m
 - Spirit scaling [file]: Damage +0.63 x SP
 - Other card stats [file]: Move Speed 16%; Weapon Damage -30%; Slow Duration 3s; Weapon Debuff Duration 7s
-- T1: Hit enemies lose 1 Stamina [text]; file: StaminaReduction 1 [file]
-- T2: +35 Damage and -25% Weapon Damage [text]; file: Damage 35, WeaponPowerDebuff -25 [file]
-- T3: -7s Cooldown and +2m Radius Applies -30% Fire Rate [text]; file: FireRateSlow 30, AbilityCooldown -7, Radius 2 [file]
+- T1: Hit enemies lose 1 Stamina [text]; file: StaminaReduction +1 [file]
+- T2: +35 Damage and -25% Weapon Damage [text]; file: Damage +35 -> 95, WeaponPowerDebuff -25 -> -55 [file]
+- T3: -7s Cooldown and +2m Radius Applies -30% Fire Rate [text]; file: FireRateSlow +30, AbilityCooldown -7 -> 5, Radius +2 -> 7.5 [file]
 
 ### Ability 2: Willpower
 - What it does [text]: Gain a Barrier and bonus move speed.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range: none on the card; duration 5 s
 - Spirit scaling [file]: Barrier +0.8 x SP
 - Other card stats [file]: Barrier 125; Move Speed bonus 20%
-- T1: +20% Move Speed and +50 Barrier [text]; file: MoveSpeedBonusPct 20, CombatBarrier 50 [file]
-- T2: -24s Cooldown and +2s Duration [text]; file: AbilityCooldown -24, AbilityDuration 2 [file]
-- T3: +30% Debuff Resistance and improved Barrier scaling [text]; file: StatusResistancePercent 30, CombatBarrier 0 (spirit scale +2.1) [file]
+- T1: +20% Move Speed and +50 Barrier [text]; file: MoveSpeedBonusPct +20 -> 40, CombatBarrier +50 -> 175 [file]
+- T2: -24s Cooldown and +2s Duration [text]; file: AbilityCooldown -24 -> 16, AbilityDuration +2 -> 7 [file]
+- T3: +30% Debuff Resistance and improved Barrier scaling [text]; file: StatusResistancePercent +30, CombatBarrier  (spirit scale +2.1) [file]
 
 ### Ability 3: Binding Word
 - What it does [text]: Curse an enemy hero. If they don't move away from their initial position within the escape time, they will be damaged and immobilized.
@@ -62,9 +62,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 34 s; range Cast Range 15 m, Escape Range 20 m
 - Spirit scaling [file]: Damage +2.43734 x SP
 - Other card stats [file]: Immobilize Duration 1.75s; Escape Time 2.8s
-- T1: Warden deals +20% more Bullet Damage to trapped Heroes for 5s [text]; file: BulletArmorReduction 20, BulletArmorReductionDuration 5 [file]
-- T2: +0.75s Duration [text]; file: ImmobilizeDuration 0.75 [file]
-- T3: -14s Cooldown Silences enemies until they escape or are immobilized [text]; file: AbilityCooldown -14, SilenceDebuff 1 [file]
+- T1: Warden deals +20% more Bullet Damage to trapped Heroes for 5s [text]; file: BulletArmorReduction +20, BulletArmorReductionDuration +5 [file]
+- T2: +0.75s Duration [text]; file: ImmobilizeDuration +0.75 -> 2.5 [file]
+- T3: -14s Cooldown Silences enemies until they escape or are immobilized [text]; file: AbilityCooldown -14 -> 20, SilenceDebuff +1 [file]
 
 ### Ultimate: Last Stand
 - What it does [text]: After charging for 2s, release pulses that damage enemies and heal you based on the damage done. While channeling Last Stand you have greatly increased bullet and spirit resist. Immune to fear while Last Stand is active.
@@ -72,9 +72,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 180 s; range Radius 11 m; duration 6 s
 - Spirit scaling [file]: DPS +1.3 x SP
 - Other card stats [file]: Hero Lifesteal 70%; Pulse Interval 0.5s; Non-Hero Lifesteal 15%; Bullet Resist 50%; Spirit Resist 50%
-- T1: file: Radius 4 [file]
-- T2: +40 DPS -40s Cooldown +20% Hero Lifesteal [text]; file: PulseDPS 40, AbilityCooldown -40, HealthStealPctHero 20 [file]
-- T3: +4s Duration Unstoppable and +30% Resists while channeling [text]; file: AbilityDuration 4, UnstoppableCastDelay 1, BulletResist 30, TechResist 30 [file]
+- T1: file: Radius +4 -> 15 [file]
+- T2: +40 DPS -40s Cooldown +20% Hero Lifesteal [text]; file: PulseDPS +40 -> 105, AbilityCooldown -40 -> 140, HealthStealPctHero +20 -> 90 [file]
+- T3: +4s Duration Unstoppable and +30% Resists while channeling [text]; file: AbilityDuration +4 -> 10, UnstoppableCastDelay +1, BulletResist +30 -> 80, TechResist +30 -> 80 [file]
 
 ## 3. Damage profile [inferred]
 

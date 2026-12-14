@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 32 s; range Radius 5.5 m, Radius Per Pulse 1 m; duration 3.2 s
 - Spirit scaling [file]: Pulse Damage +0.3 x SP
 - Other card stats [file]: Damage Amp per stack 4%; Pulse Interval 0.8s; Amp Duration 8s; Time Slow 20%; Slow Duration 0.2s
-- T1: file: AbilityCooldown -12 [file]
-- T2: +20 Pulse Damage and increased Spirit scaling [text]; file: PulseDamage 20 (spirit scale +0.5) [file]
-- T3: +4% Damage Amp and +1.6s Duration [text]; file: DamageAmplificationPerStack 4, AbilityDuration 1.6 [file]
+- T1: file: AbilityCooldown -12 -> 20 [file]
+- T2: +20 Pulse Damage and increased Spirit scaling [text]; file: PulseDamage  (spirit scale +0.5) [file]
+- T3: +4% Damage Amp and +1.6s Duration [text]; file: DamageAmplificationPerStack +4 -> 8, AbilityDuration +1.6 -> 4.8 [file]
 
 ### Ability 2: Time Wall
 - What it does [text]: Create a time warping wall that stops time for all enemy projectiles and bullets that touch it and increases the speed and damage of friendly bullets. Enemies that touch the wall will be briefly slowed.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range Cast Range 5.08 m; duration 5.5 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Movement Slow 64%; Time Stop Duration 0.5s; Ally Weapon Damage 30%; Wall Width 8m; Wall Height 4m; Ally Bullet Speed 2x
-- T1: +3.5s Duration +3m Width +1m Height [text]; file: TimeWallWidth 3, TimeWallHeight 1, AbilityDuration 3.5 [file]
-- T2: Silences enemies for 2.3s +35% Weapon Damage [text]; file: FriendlyBulletDamageBonus 35, DebuffDuration 2.3 [file]
-- T3: +2 Ability Charges [text]; file: AbilityCharges 3 [file]
+- T1: +3.5s Duration +3m Width +1m Height [text]; file: TimeWallWidth +3 -> 11, TimeWallHeight +1 -> 5, AbilityDuration +3.5 -> 9 [file]
+- T2: Silences enemies for 2.3s +35% Weapon Damage [text]; file: FriendlyBulletDamageBonus +35 -> 65, DebuffDuration +2.3 [file]
+- T3: +2 Ability Charges [text]; file: AbilityCharges +3 [file]
 
 ### Ability 3: Kinetic Carbine
 - What it does [text]: Charge up a powerful shot of time energy, dealing Spirit Damage and applying a Time-Stop to enemies hit. The damage dealt increases with Weapon Damage. Move speed is increased while charging. While in the air and charging, [ads] to timeslow your movement.
@@ -61,18 +61,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 28 s; range: none on the card
 - Spirit scaling [file]: Bonus Speed +0.13 x SP
 - Other card stats [file]: Max Time-Stop 0.4s; Bonus Speed 25%; Charge Hold Duration 3.5s; HeadShot Bonus 14%
-- T1: file: MaxSlowDuration 0.4 [file]
-- T2: -12s Cooldown Increases Speed Scaling [text]; file: AbilityCooldown -12, SpeedChange 0 (spirit scale +0.06) [file]
-- T3: +2s Charge Hold Duration and +40% Damage Scaling [text]; file: SpeedBoostDuration 2, MaxBonusBulletDamage 0 [file]
+- T1: file: MaxSlowDuration +0.4 -> 0.8 [file]
+- T2: -12s Cooldown Increases Speed Scaling [text]; file: AbilityCooldown -12 -> 16, SpeedChange  (spirit scale +0.06) [file]
+- T3: +2s Charge Hold Duration and +40% Damage Scaling [text]; file: SpeedBoostDuration +2 -> 5.5, MaxBonusBulletDamage  [file]
 
 ### Ultimate: Paradoxical Swap
 - What it does [text]: Fire a projectile that swaps your position with the target enemy hero.
 - Base damage [file]: Swap Damage 150 (+1.1 x SP)
 - Numbers [file]: cooldown 95 s; range Cast Range 25 m
 - Spirit scaling [file]: Swap Damage +1.1 x SP
-- T1: 200 Barrier for 8s. Barrier scales with Spirit [text]; file: CombatBarrier 200 (spirit scale +1.5), BarrierDuration 8 [file]
-- T2: -30s Cooldown and +13m Cast Range [text]; file: AbilityCastRange 13, AbilityCooldown -30 [file]
-- T3: Swaps all enemies within 7m of hit target and +10% Max Health Damage [text]; file: MultiSwap 7, MaxHealthDamage 10 [file]
+- T1: 200 Barrier for 8s. Barrier scales with Spirit [text]; file: CombatBarrier  (spirit scale +1.5), BarrierDuration +8 [file]
+- T2: -30s Cooldown and +13m Cast Range [text]; file: AbilityCastRange +13 -> 38, AbilityCooldown -30 -> 65 [file]
+- T3: Swaps all enemies within 7m of hit target and +10% Max Health Damage [text]; file: MultiSwap +7, MaxHealthDamage +10 [file]
 
 ## 3. Damage profile [inferred]
 

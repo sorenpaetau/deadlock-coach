@@ -41,18 +41,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range Cast Range 0.0254 m, Weapon Accuracy -30 m; duration 5 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Max Shots 3; Fire Rate 300%; Current Health as Damage 2.5%; Weapon Damage vs. NPCs 100%
-- T1: file: BaseAttackDamagePercent 15 [file]
-- T2: file: AbilityCooldown -10 [file]
-- T3: If you hit all shots, deal +7% current health as damage [text]; file: StackDuration 3, MaxStacks 3, BonusCurrentHealthDamagePercentage 7 [file]
+- T1: file: BaseAttackDamagePercent +15 [file]
+- T2: file: AbilityCooldown -10 -> 15 [file]
+- T3: If you hit all shots, deal +7% current health as damage [text]; file: StackDuration +3, MaxStacks +3, BonusCurrentHealthDamagePercentage +7 [file]
 
 ### Ability 2: Boot Kick
 - Base damage [file]: Bonus Damage 25 (+2 x SP)
 - Numbers [file]: cooldown 21 s; range Cast Range 10.6 m; channel 0.35 s
 - Spirit scaling [file]: Bonus Damage +2 x SP
 - Other card stats [file]: Mark Duration 3s
-- T1: file: AbilityCooldown -6 [file]
-- T2: On Hero Hit: Restore 2 Stamina [text]; file: StaminaRestore 2 [file]
-- T3: +80 Bonus Damage and kicked enemies deal -35% Damage for 5s [text]; file: OutgoingDamagePercent -35, DebuffDuration 5, BonusDamage 80 [file]
+- T1: file: AbilityCooldown -6 -> 15 [file]
+- T2: On Hero Hit: Restore 2 Stamina [text]; file: StaminaRestore +2 [file]
+- T3: +80 Bonus Damage and kicked enemies deal -35% Damage for 5s [text]; file: OutgoingDamagePercent -35, DebuffDuration +5, BonusDamage +80 -> 105 [file]
 
 ### Ability 3: Entangling Bola
 - What it does [text]: Throw a bola, dealing Spirit Damage, applying Slow and preventing movement abilities or stamina.
@@ -60,9 +60,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 23 s; range: none on the card
 - Spirit scaling [file]: Damage +1.6 x SP
 - Other card stats [file]: Move Speed 16%; Debuff Duration 1.5s; Gravity Scale 100%
-- T1: file: SlowPercent 20 [file]
-- T2: file: AbilityCooldown -8 [file]
-- T3: +0.75s Debuff Duration. Bola ricochets to 2 additional targets [text]; file: RicochetCount 2, RicochetRange 15, DebuffDuration 0.75 [file]
+- T1: file: SlowPercent +20 -> 36 [file]
+- T2: file: AbilityCooldown -8 -> 15 [file]
+- T3: +0.75s Debuff Duration. Bola ricochets to 2 additional targets [text]; file: RicochetCount +2, RicochetRange +15, DebuffDuration +0.75 -> 2.25 [file]
 
 ### Ultimate: Lycan Curse
 - What it does [text]: Passive: Dealing damage generates bloodlust, increased at low health. At max bloodlust, you automatically cast Lycan Curse.
@@ -70,9 +70,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 60 s; range: none on the card; duration 15 s
 - Spirit scaling [file]: Fire Rate +0.45 x SP
 - Other card stats [file]: Bonus Health 125; Move Speed 1.5m; Fire Rate 60%; Missing Health as Healing 30%
-- T1: +15% Bullet & Spirit Resistance [text]; file: BulletResist 15, TechResist 15 [file]
-- T2: +4 m/s Move Speed and 200 Bonus Health [text]; file: BonusMoveSpeed 4, BonusHealth 200 [file]
-- T3: On Hero Kill: Refresh abilities and duration [text]; file: KillDurationBonus 15, KillCreditWindow 1.5 [file]
+- T1: +15% Bullet & Spirit Resistance [text]; file: BulletResist +15, TechResist +15 [file]
+- T2: +4 m/s Move Speed and 200 Bonus Health [text]; file: BonusMoveSpeed +4 -> 5.5, BonusHealth +200 -> 325 [file]
+- T3: On Hero Kill: Refresh abilities and duration [text]; file: KillDurationBonus +15, KillCreditWindow +1.5 [file]
 
 ## 3. Damage profile [inferred]
 

@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Base damage [file]: Damage 100 (+1.6 x SP)
 - Numbers [file]: cooldown 2 s; range Cast Range 28 m
 - Spirit scaling [file]: Damage +1.6 x SP
-- T1: On Hit: Apply 32% Slow for 2s [text]; file: SlowPercent 32, SlowDuration 2s [file]
-- T2: file: Damage 50 [file]
-- T3: On Hero Hit: Heal for 15% of your missing health and increased Spirit scaling [text]; file: MissingHealthPercentHeal 15, Damage 0 (spirit scale +0.6) [file]
+- T1: On Hit: Apply 32% Slow for 2s [text]; file: SlowPercent +32, SlowDuration +2 [file]
+- T2: file: Damage +50 -> 150 [file]
+- T3: On Hero Hit: Heal for 15% of your missing health and increased Spirit scaling [text]; file: MissingHealthPercentHeal +15, Damage  (spirit scale +0.6) [file]
 
 ### Ability 2: Jumpstart
 - What it does [text]: Deal Spirit Damage to yourself. Then, gain bonus Regen and Move Speed, decaying over time.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range: none on the card; duration 4.5 s; channel 0.35 s; charges 1, 8 s between charges
 - Spirit scaling [file]: Total HP Regen +1.2 x SP
 - Other card stats [file]: Current Health 15%; Total HP Regen 100; Move Speed 3m
-- T1: file: BonusMoveSpeed 3 [file]
-- T2: +70 Total HP Regen and -8s Cooldown [text]; file: TotalHealthRegen 70, AbilityCooldown -8 [file]
-- T3: +1 Charge +50% Debuff Resistance Increases spirit scaling [text]; file: AbilityCharges 1, TotalHealthRegen 0 (spirit scale +0.9), StatusResistancePercent 50 [file]
+- T1: file: BonusMoveSpeed +3 -> 6 [file]
+- T2: +70 Total HP Regen and -8s Cooldown [text]; file: TotalHealthRegen +70 -> 170, AbilityCooldown -8 -> 22 [file]
+- T3: +1 Charge +50% Debuff Resistance Increases spirit scaling [text]; file: AbilityCharges +1 -> 2, TotalHealthRegen  (spirit scale +0.9), StatusResistancePercent +50 [file]
 
 ### Ability 3: Aura of Suffering
 - What it does [text]: Unleash pain, dealing Spirit DPS to both enemies and yourself. The damage continues to increase the longer the ability is channeled, up to a maximum amount.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 2 s; range Radius 8 m; duration 8 s
 - Spirit scaling [file]: Minimum DPS +0.15 x SP; Max DPS +0.72 x SP
 - Other card stats [file]: Self Damage 70%
-- T1: Enemies receive 20% Move and Dash Slow [text]; file: SlowPercent 20, EnemyDashSlowPercent -22, DebuffDuration 0.5 [file]
-- T2: +6 Min DPS and +34 Max DPS [text]; file: MinDps 6, MaxDPS 34 [file]
-- T3: +1m Radius Enemies take +16% Damage [text]; file: IncomingDamagePercent 16, Radius 1 [file]
+- T1: Enemies receive 20% Move and Dash Slow [text]; file: SlowPercent +20, EnemyDashSlowPercent -22, DebuffDuration +0.5 [file]
+- T2: +6 Min DPS and +34 Max DPS [text]; file: MinDps +6, MaxDPS +34 -> 92 [file]
+- T3: +1m Radius Enemies take +16% Damage [text]; file: IncomingDamagePercent +16, Radius +1 -> 9 [file]
 
 ### Ultimate: Shocking Reanimation
 - What it does [text]: Release a wave after taking lethal damage, applying a diminishing Slow. After a brief channel you reanimate, dealing Spirit Damage and applying Stun to nearby enemies.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 240 s; range Radius 18 m; channel 3 s
 - Spirit scaling [file]: Damage +2 x SP
 - Other card stats [file]: Rebirth Health 50%; Stun Duration 1.5s; Move Speed 120%; Slow Duration 3s
-- T1: While On Cooldown: Gain +15% Fire Rate and 6 Spirit Damage per Bullet [text]; file: BonusDamagePerBullet 6 (spirit scale +0.06), BonusFireRate 15 [file]
-- T2: file: RespawnHealthPercent 50 [file]
-- T3: +175 Damage +1.5 Stun -95s Cooldown [text]; file: Damage 175, StunDuration 1.5, AbilityCooldown -95 [file]
+- T1: While On Cooldown: Gain +15% Fire Rate and 6 Spirit Damage per Bullet [text]; file: BonusDamagePerBullet  (spirit scale +0.06), BonusFireRate +15 [file]
+- T2: file: RespawnHealthPercent +50 -> 100 [file]
+- T3: +175 Damage +1.5 Stun -95s Cooldown [text]; file: Damage +175 -> 375, StunDuration +1.5 -> 3, AbilityCooldown -95 -> 145 [file]
 
 ## 3. Damage profile [inferred]
 

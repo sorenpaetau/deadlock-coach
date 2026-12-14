@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 26 s; range: none on the card
 - Spirit scaling [file]: Move Speed +0.08 x SP
 - Other card stats [file]: Detonation Damage 60; Move Speed 20%; Detonations 3; Detonation Radius 8m; Slow Duration 4s; Big Detonation Move Speed 40%; Slow Duration 4s
-- T1: file: AbilityCooldown -8 [file]
-- T2: file: DamagePerShrapnel 60 [file]
-- T3: Add an additional final Bigger Detonation [text]; file: Detonations 1, BigExplosionDamage 275, BigExplosionRadius 14, BigExplosionSlowPercent 0 (spirit scale +0.12) [file]
+- T1: file: AbilityCooldown -8 -> 18 [file]
+- T2: file: DamagePerShrapnel +60 -> 120 [file]
+- T3: Add an additional final Bigger Detonation [text]; file: Detonations +1 -> 4, BigExplosionDamage , BigExplosionRadius , BigExplosionSlowPercent  (spirit scale +0.12) [file]
 
 ### Ability 2: Rat Swarm
 - What it does [text]: Call forth a swarm of rats that leap onto enemies, dealing Spirit DPS and reducing their Bullet Resist with every bite. The more rats are attached, the faster they will bite the target.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 24 s; range Cast Range 50 m; duration 6 s; charges 1, 8 s between charges
 - Spirit scaling [file]: Damage per Bite +0.08 x SP
 - Other card stats [file]: Bite Interval per Rat 1s; Debuff Duration 4s; Max Attached Rats 5
-- T1: file: AbilityCharges 1 [file]
-- T2: Increased Swarm Size +4s Debuff Duration [text]; file: RatSwarmCols 2, RatSwarmRows 1, RatSwarmWidth 100, DebuffDuration 4 [file]
-- T3: +8 Damage and -1% Bullet Resist per Bite [text]; file: ArmorReductionPerBite -1, DamagePerBite 8 [file]
+- T1: file: AbilityCharges +1 -> 2 [file]
+- T2: Increased Swarm Size +4s Debuff Duration [text]; file: RatSwarmCols +2, RatSwarmRows +1, RatSwarmWidth +100, DebuffDuration +4 -> 8 [file]
+- T3: +8 Damage and -1% Bullet Resist per Bite [text]; file: ArmorReductionPerBite -1 -> -2, DamagePerBite +8 -> 16 [file]
 
 ### Ability 3: Royal Pestments
 - What it does [text]: Adorn scrappy armor, gaining Barrier based on your Max Health. As long as the armor holds, bullets have a chance to be deflected back towards the attacker. The barrier does not benefit from resists.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 22 s; range: none on the card; duration 6 s
 - Spirit scaling [file]: Bullet Return Chance +0.1 x SP
 - Other card stats [file]: Max Health as Barrier 15%; Bullet Return Chance 15%
-- T1: +7 Rat Count and +4s Duration [text]; file: AbilityDuration 4 [file]
-- T2: -8s Cooldown +20% Bullet Return Chance [text]; file: ReturnFireChance 20, AbilityCooldown -8 [file]
-- T3: Reduce all damage to a max of 250 +10% Max Health as Barrier [text]; file: MaxHealthPct 10, MaxDamagePerHit 250 [file]
+- T1: +7 Rat Count and +4s Duration [text]; file: AbilityDuration +4 -> 10 [file]
+- T2: -8s Cooldown +20% Bullet Return Chance [text]; file: ReturnFireChance +20 -> 35, AbilityCooldown -8 -> 14 [file]
+- T3: Reduce all damage to a max of 250 +10% Max Health as Barrier [text]; file: MaxHealthPct +10 -> 25, MaxDamagePerHit +250 [file]
 
 ### Ultimate: Rule, Ratannia!
 - What it does [text]: Charge up and summon the banner of Ratannia, granting all nearby allies increased Move Speed, immunity from slows, and reduced incoming damage while near the banner.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 180 s; range: none on the card; duration 10 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Move Speed 5m; Damage Reduction 15%; Radius 20m; Damage 200; Move Speed 40%; Flag Duration 12s; Radius 20m
-- T1: +2m Move Speed -25s Cooldown [text]; file: BonusMoveSpeed 2, AbilityCooldown -25 [file]
-- T2: +5s Flag Duration +8m Radius [text]; file: FlagDuration 5, Radius 8 [file]
-- T3: +150 Damage and +10% Damage Reduction [text]; file: Damage 150, AllyDamageReduction 10 [file]
+- T1: +2m Move Speed -25s Cooldown [text]; file: BonusMoveSpeed +2 -> 7, AbilityCooldown -25 -> 155 [file]
+- T2: +5s Flag Duration +8m Radius [text]; file: FlagDuration +5 -> 17, Radius +8 -> 28 [file]
+- T3: +150 Damage and +10% Damage Reduction [text]; file: Damage +150 -> 350, AllyDamageReduction +10 -> 25 [file]
 
 ## 3. Damage profile [inferred]
 

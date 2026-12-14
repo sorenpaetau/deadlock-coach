@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 22 s; range Landing Radius 14 m
 - Spirit scaling [file]: Area Damage +0.6 x SP; Fire Rate +-0.186 x SP
 - Other card stats [file]: Uppercut Damage 0.01; Duration 0.5s; Fire Rate -14%
-- T1: file: AbilityCooldown -11 [file]
-- T2: On Hero Hit: Gain fast spin-up time, 2x weapon range and +30% weapon damage for 9s [text]; file: UppercutBuffOnHit 9, BuffBaseWeaponPct 30 [file]
-- T3: On Hero Hit: Set Grapple Arm cooldown to 0 and restores +18% of your missing health [text]; file: RestoreHookCooldown 1, MissingHPHeal 18 [file]
+- T1: file: AbilityCooldown -11 -> 11 [file]
+- T2: On Hero Hit: Gain fast spin-up time, 2x weapon range and +30% weapon damage for 9s [text]; file: UppercutBuffOnHit +9, BuffBaseWeaponPct +30 [file]
+- T3: On Hero Hit: Set Grapple Arm cooldown to 0 and restores +18% of your missing health [text]; file: RestoreHookCooldown +1, MissingHPHeal +18 [file]
 
 ### Ability 2: Sticky Bomb
 - What it does [text]: Attach a bomb that explodes after a delay, dealing Spirit Damage to nearby enemies. If the bomb hits or kills a hero, you gain permanent bonus damage on Sticky Bomb. Stacks diminish by half after 60 hits and 7 kills
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 18 s; range Cast Range 6 m, Radius 8 m; duration 3.5 s
 - Spirit scaling [file]: Damage +1.5 x SP; Sticky Bomb Damage +0.0015 x SP; Sticky Bomb Damage +0.01 x SP
 - Other card stats [file]: Fuse Time 3.5s; Sticky Bomb Damage 1%; Sticky Bomb Damage 2.5%
-- T1: file: AbilityCooldown -8 [file]
-- T2: file: Damage 85 [file]
-- T3: On Cast: +5m Move Speed and +25% Debuff Resistance for 6s [text]; file: MovementSpeedBonus 5, StatusResistancePercent 25, MovementSpeedBonusDuration 6 [file]
+- T1: file: AbilityCooldown -8 -> 10 [file]
+- T2: file: Damage +85 -> 170 [file]
+- T3: On Cast: +5m Move Speed and +25% Debuff Resistance for 6s [text]; file: MovementSpeedBonus +5, StatusResistancePercent +25, MovementSpeedBonusDuration +6 [file]
 
 ### Ability 3: Grapple Arm
 - What it does [text]: Launch out a mechanical hand that Pulls the first character it hits, reeling them in. Grapple Arm can be used on allies.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 23 s; range Cast Range 30 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Cast Range 30m
-- T1: +20% weapon damage against victims for 6s [text]; file: BulletAmp 20, BulletAmpDuration 6 [file]
-- T2: file: AbilityCastRange 30 [file]
-- T3: file: AbilityCooldown -11.5 [file]
+- T1: +20% weapon damage against victims for 6s [text]; file: BulletAmp +20, BulletAmpDuration +6 [file]
+- T2: file: AbilityCastRange +30 -> 60 [file]
+- T3: file: AbilityCooldown -11.5 -> 11.5 [file]
 
 ### Ultimate: Hyper Beam
 - What it does [text]: Channel a powerful torrent of energy that deals Spirit Damage and applies Slow.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 120 s; range Beam Length 70 m; channel 11 s
 - Spirit scaling [file]: Damage Per Second +2.511 x SP
 - Other card stats [file]: Move Speed 20%; Beam Width 2.9m
-- T1: file: AbilityCooldown -20 [file]
-- T2: file: DPS 108 [file]
-- T3: Hyper Beam heals Bebop for 65% of its damage on Heroes. 20% on non-hero [text]; file: BeamLifesteal 65, BeamLifestealNonHeroPercent 20 [file]
+- T1: file: AbilityCooldown -20 -> 100 [file]
+- T2: file: DPS +108 -> 268 [file]
+- T3: Hyper Beam heals Bebop for 65% of its damage on Heroes. 20% on non-hero [text]; file: BeamLifesteal +65, BeamLifestealNonHeroPercent +20 [file]
 
 ## 3. Damage profile [inferred]
 

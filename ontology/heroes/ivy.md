@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 32 s; range Radius 6 m; duration 4 s; charges 1, 5 s between charges
 - Spirit scaling [file]: Damage Per Second +0.55 x SP
 - Other card stats [file]: Move Speed 28%
-- T1: file: AbilityCharges 1 [file]
-- T2: +2m Radius and increased DPS Spirit scaling [text]; file: Radius 2, DPS 0 (spirit scale +0.5) [file]
-- T3: Enemies caught in thorns for 2s are Immobilized for +1.6s [text]; file: TimeToEntangle 2, EntangleDuration 1.6 [file]
+- T1: file: AbilityCharges +1 -> 2 [file]
+- T2: +2m Radius and increased DPS Spirit scaling [text]; file: Radius +2 -> 8, DPS  (spirit scale +0.5) [file]
+- T3: Enemies caught in thorns for 2s are Immobilized for +1.6s [text]; file: TimeToEntangle +2, EntangleDuration +1.6 [file]
 
 ### Ability 2: Kudzu Connection
 - What it does [text]: Connect with a nearby ally to gain bonuses, replicated healing, and ignore the move speed penalty while shooting. Receive 50% of Bonuses with no connection Connection requires line of sight.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 37 s; range Cast Range 16 m; duration 12 s
 - Spirit scaling [file]: Fire Rate +0.18 x SP; Bullet Lifesteal +0.15 x SP
 - Other card stats [file]: Fire Rate 10%; Bullet Lifesteal 15%; Replicated Healing 35%; Tether Count 1
-- T1: file: MoveSpeedBonus 2 [file]
-- T2: +8% Fire Rate and +8% Bullet Lifesteal [text]; file: BonusFireRate 8, BulletLifestealPercent 8 [file]
-- T3: Ability is always active [text]; file: AbilityDuration -13, AbilityCooldown -37 [file]
+- T1: file: MoveSpeedBonus +2 [file]
+- T2: +8% Fire Rate and +8% Bullet Lifesteal [text]; file: BonusFireRate +8 -> 18, BulletLifestealPercent +8 -> 23 [file]
+- T3: Ability is always active [text]; file: AbilityDuration -13 -> -1, AbilityCooldown -37 -> 0 [file]
 
 ### Ability 3: Stone Form
 - What it does [text]: Turn yourself into impervious stone and smash into the ground, stunning and damaging enemies nearby. Heals you for a percentage of your max health.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Radius 5.75 m; duration 3 s
 - Spirit scaling [file]: Damage +0.6 x SP
 - Other card stats [file]: Stun Duration 0.75s; Max Health Heal 6%
-- T1: file: MaxHealthRegen 6 [file]
-- T2: file: StunDuration 0.75 [file]
-- T3: -25s Cooldown and increased Damage spirit scaling [text]; file: AbilityCooldown -25, Damage 0 (spirit scale +1.2) [file]
+- T1: file: MaxHealthRegen +6 -> 12 [file]
+- T2: file: StunDuration +0.75 -> 1.5 [file]
+- T3: -25s Cooldown and increased Damage spirit scaling [text]; file: AbilityCooldown -25 -> 15, Damage  (spirit scale +1.2) [file]
 
 ### Ultimate: Air Drop
 - What it does [text]: Grab an ally and take flight with them. Drop your ally to cause an explosion, dealing Spirit Damage. You and your ally gain increased Outgoing Damage when flying ends. Cooldown reduced by 30% when used on allies.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 100 s; range Cast Range 22 m, Explode Radius 20 m; duration 21 s
 - Spirit scaling [file]: Explode Damage +0.7 x SP
 - Other card stats [file]: Outgoing Damage Bonus 20%; Buff Duration 8s
-- T1: +32% Slow for 3s on enemies hit [text]; file: SlowPercent 32, DebuffDuration 3 [file]
-- T2: On Fly End : 300 Barrier to Ivy and ally that scales with Spirit [text]; file: AirDropBulletShield 300 (spirit scale +0.7) [file]
-- T3: Silence for 3s on enemies hit. Increases damage and barrier scaling. [text]; file: SilenceDuration 3, ExplodeDamage 0 (spirit scale +1.5), AirDropBulletShield 0 (spirit scale +1) [file]
+- T1: +32% Slow for 3s on enemies hit [text]; file: SlowPercent +32, DebuffDuration +3 [file]
+- T2: On Fly End : 300 Barrier to Ivy and ally that scales with Spirit [text]; file: AirDropBulletShield  (spirit scale +0.7) [file]
+- T3: Silence for 3s on enemies hit. Increases damage and barrier scaling. [text]; file: SilenceDuration +3, ExplodeDamage  (spirit scale +1.5), AirDropBulletShield  (spirit scale +1) [file]
 
 ## 3. Damage profile [inferred]
 

@@ -278,3 +278,48 @@ Death Slam 1,505 -> 1,739 (damage line added); `target` / `target_spirit_resist`
 - Checks: unittest 4 modules 75 tests OK; selfcheck failures 0, structured cross-check 0 differ; record_check
   unchanged (exact 260/199/251, unexplained 12/12/14); both dry runs exit 0. ontology/structured JSON untouched
   (query.py only), so no rebuild or effects-page regeneration.
+
+## Round 5 (2026-12-14): the live buy moment (data/buy_tests/m1_gaps.md, m2_gaps.md)
+
+Before/after of the complained-about calls: scratchpad script `r5/calls.py` run on a `git archive HEAD` copy
+(before) and the working tree (after).
+
+- **Sheet vs tool, Radiant Daggers T1 charges.** Game file: base AbilityCharges 1, T1 entry `AbilityCharges: 2`.
+  Upgrade entries add (Dynamo Kinetic Pulse text "+1 Charge" on entry 1; Shiv Serrated Knives "+2 Charges" on
+  entry 2), so T1 = 3: ability_numbers was right, the sheet (which printed the entry as the value) was wrong.
+  `build_hero_sheets.py` upgrade lines now print the signed delta and the running total ("AbilityCharges +2 -> 3");
+  45 sheets regenerated. New test `SheetToolAgreementTests`: every sheet base cooldown/charges and every tier
+  total against `ability_numbers` (absolute values: the sheet keeps a shred's sign; game value -1 = the tool's
+  "no limit"). 500+ numbers checked, 0 disagree.
+- **Tiers and unlocks.** Calculator: tier -1 / `L` in `--tiers` or `--locked 4` = not unlocked (no damage, no
+  casts, no item proc on it; header prints "locked"; "NOT UNLOCKED: <name>" note). Not given: one line saying
+  0,0,0,0 with all four unlocked. Tool: `ability_tiers` takes -1 or null, `locked_abilities` [slots].
+  ability_numbers: `locked`, and "Tier not given: 0 assumed" whenever tier is missing. Enemy thresholds in
+  what_answers: when tiers are not given, the T3 result follows each T0 threshold line.
+- **Which ability clears an item's hit threshold.** Mystic Burst / Tankbuster lines now say "cleared by: X n; not:
+  Y m" from the build's unlocked abilities; shown in compact and brief rows.
+- **Brief mode.** `brief: true` with candidates: one line per candidate (pay, the top gain and a second, IF
+  assumptions with the low-end gain, spending-step share, not valued, unsettled rules, build-from note, threshold).
+  Five candidates: 1,296 chars (m2 call), 1,755 with the rounded-souls note. Compact stays the default.
+- **Misleading columns** (compact, brief and long): rows-are-alternatives line; spending step split via a new
+  `compute(..., invest_spent=)` (investment bonus held at the baseline's spending) -> "of which +N from the
+  spending step"; CONDITIONAL GAIN line with the assumption values and the gain at their low ends (Suppressor
+  debuff_uptime, Spirit Shielding triggers, Reactive Barrier cc_taken); unsettled rule on the row; lifesteal,
+  regen and debuff resist changes listed as not valued.
+- **what_answers budget / owned_items.** Items named as answers grouped by price you pay (owned components
+  subtracted), affordable first, the rest one line; plus the affordable resist/barrier answers for the damage
+  kinds the kit deals. Drifter at 2,317 souls: Healbane plus five spirit and five bullet resist items at 1,600.
+- **lookup item + owned_items.** Builds from (direct, then chain), builds into, what you pay now and for each
+  upgrade after it. Rapid Recharge with Extra Charge owned: pay 2,400.
+- **Upgrades pay the difference, [inferred] -> [record].** `calc/record_check.py --all --upgrades`: per stats
+  sample, souls paid so far under each rule vs net worth. Difference: 0 of 324 samples overspend (smallest margin
+  85). List price: 59 of 324 overspend (by up to 3,486). Sales: half back, full back within 15 s. First pass had
+  2 overspends under "difference", both buy-and-sell-within-seconds (Dispel Magic 18:45 -> 18:47), fixed by the
+  15 s full refund. Retagged in ontology/mechanics/economy_and_slots.md and formulas.md (prose pages: the rule is
+  not in the structured files) and the calculator comment.
+- **Other.** Shred figure without attacker items is the whole shred (target items no longer added: before
+  "spirit 8% + 10%", after "10%"). Decay damage line: "damage type not stated ... which resist reduces it is
+  unknown". Rounded souls (a multiple of 1,000) get a note with the boon range that fits.
+- Checks: 4 unittest modules 78 OK; selfcheck failures 0, structured cross-check 0 differ; record_check unchanged
+  (unexplained 12 / 12 / 14); both review dry runs and the live dry run exit 0; build.py rebuild leaves the
+  structured JSON unchanged; hero sheets regenerate identically.

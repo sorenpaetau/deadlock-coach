@@ -40,9 +40,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 22 s; range Radius 2.5 m, Max Drawing Size 25 m; duration 10 s; charges 2, 7 s between charges
 - Spirit scaling [file]: Damage +0.7 x SP; Max Drawing Size +0.12 x SP
 - Other card stats [file]: Cooldown Reduction per Hit 1.5s; Bullet Damage 120%; Drawing Duration 20s
-- T1: -4s Cooldown +15m Max Drawing Distance [text]; file: AbilityCooldown -4, MaxDrawDistance 15 [file]
-- T2: On Empower: Gain +10% Fire Rate for 10s, stacking 5 times [text]; file: MaxStacks 5, StackDuration 10, BonusFireRatePerStack 10 [file]
-- T3: +45% Bullet Damage +1s Cooldown Reduction Per Hit Increased Spirit Damage Scaling [text]; file: BulletDamageMultiplier 45, CooldownReductionPerHit 1, Damage 0 (spirit scale +0.4) [file]
+- T1: -4s Cooldown +15m Max Drawing Distance [text]; file: AbilityCooldown -4 -> 18, MaxDrawDistance +15 -> 40 [file]
+- T2: On Empower: Gain +10% Fire Rate for 10s, stacking 5 times [text]; file: MaxStacks +5, StackDuration +10, BonusFireRatePerStack +10 [file]
+- T3: +45% Bullet Damage +1s Cooldown Reduction Per Hit Increased Spirit Damage Scaling [text]; file: BulletDamageMultiplier +45 -> 165, CooldownReductionPerHit +1 -> 2.5, Damage  (spirit scale +0.4) [file]
 
 ### Ability 2: Flow State
 - What it does [text]: Drag a brush that continues to travel forward, leaving a trail that grants bonus slide distance for allies and a fading Slow and Spirit Damage to enemies it passes through, increased the further it travels.
@@ -50,9 +50,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 23 s; range Explosion Radius 15 m
 - Spirit scaling [file]: Minimum Damage +0.9 x SP; Max Damage +1.8 x SP
 - Other card stats [file]: Slide Distance 100%; Time for Max Damage 2s; Fading Move Speed 60%; Slow Duration 2s
-- T1: On Slide: +150% Stamina Regeneration [text]; file: StaminaCooldownReduction 150 [file]
-- T2: -6s Cooldown +8m Flick Range +4s Trail Duration [text]; file: AbilityCooldown -6, ExplosionRadius 8, GroundAuraDuration 4 [file]
-- T3: On Slide: Gain Damage Amp over time, up to 20% for 6s [text]; file: OutgoingDamagePercent 20, DamageAmpBuildDuration 4, DamageAmpDuration 6 [file]
+- T1: On Slide: +150% Stamina Regeneration [text]; file: StaminaCooldownReduction +150 [file]
+- T2: -6s Cooldown +8m Flick Range +4s Trail Duration [text]; file: AbilityCooldown -6 -> 17, ExplosionRadius +8 -> 23, GroundAuraDuration +4 -> 10 [file]
+- T3: On Slide: Gain Damage Amp over time, up to 20% for 6s [text]; file: OutgoingDamagePercent +20, DamageAmpBuildDuration +4, DamageAmpDuration +6 [file]
 
 ### Ability 3: Still Life
 - What it does [text]: Choose a hero to be your subject, dealing Spirit DPS as long as you are looking at them. If the sketch is completed they take additional Spirit Damage, suffer from Stun, and drop a sketch that can be picked up.
@@ -60,9 +60,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 35 s; range Cast Range 25 m; channel 2.6 s
 - Spirit scaling [file]: Damage Per Second +0.7 x SP; Damage +1.4 x SP
 - Other card stats [file]: Stun Duration 0.9s
-- T1: While Drawing: Gain 15 Health Regen, refreshed for 4s on pickup [text]; file: BuffDuration 4, HealthRegen 15 (spirit scale +0.15) [file]
+- T1: While Drawing: Gain 15 Health Regen, refreshed for 4s on pickup [text]; file: BuffDuration +4, HealthRegen  (spirit scale +0.15) [file]
 - T2: While Drawing: Subjects deal -35% Damage [text]; file: OutgoingDamagePercent -35 [file]
-- T3: +20% Move Speed -11s Cooldown +0.45s Stun Duration [text]; file: AbilityCooldown -11, StunDuration 0.45, BonusMoveSpeedPercent 20 [file]
+- T3: +20% Move Speed -11s Cooldown +0.45s Stun Duration [text]; file: AbilityCooldown -11 -> 24, StunDuration +0.45 -> 1.35, BonusMoveSpeedPercent +20 [file]
 
 ### Ultimate: Abstract Landscape
 - What it does [text]: Create a circular display of ink that blocks vision and grants allies Spirit. Enemies inside are revealed, and leaving causes them to take Spirit Damage and suffer from Silence and Slow, destroying the ink in the process.
@@ -70,9 +70,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 180 s; range Display Radius 18 m; duration 6 s; channel 0.6 s
 - Spirit scaling [file]: Damage +1.4 x SP; Duration +0.01 x SP
 - Other card stats [file]: Spirit Power 25; Move Speed 30%; Silence Duration 2s
-- T1: file: AbilityCooldown -20 [file]
-- T2: On Buff: +25% Spirit Lifesteal +15 Spirit Power [text]; file: AbilityLifestealPercentHero 25, TechPower 15 [file]
-- T3: +1.25s Silence Duration +4s Ability Duration [text]; file: SilenceDuration 1.25, AbilityDuration 4 [file]
+- T1: file: AbilityCooldown -20 -> 160 [file]
+- T2: On Buff: +25% Spirit Lifesteal +15 Spirit Power [text]; file: AbilityLifestealPercentHero +25, TechPower +15 -> 40 [file]
+- T3: +1.25s Silence Duration +4s Ability Duration [text]; file: SilenceDuration +1.25 -> 3.25, AbilityDuration +4 -> 10 [file]
 
 ## 3. Damage profile [inferred]
 

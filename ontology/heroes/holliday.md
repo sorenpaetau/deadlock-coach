@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 28 s; range Radius 6 m; charges 2, 7.5 s between charges
 - Spirit scaling [file]: Impact Damage +0.525 x SP; Damage Per Second +0.175 x SP
 - Other card stats [file]: Duration 0.4s; Burn Duration 3s; Arm Time 0.1s
-- T1: file: AbilityCooldown -10 [file]
-- T2: file: AbilityCharges 1 [file]
-- T3: +40 Impact Damage +13.3333 Burn Damage per Second -5s Charge Time Improved Spirit Scaling [text]; file: ImpactDamage 40 (spirit scale +0.25), DPS 13.3333 (spirit scale +0.083333), AbilityCooldownBetweenCharge -5 [file]
+- T1: file: AbilityCooldown -10 -> 18 [file]
+- T2: file: AbilityCharges +1 -> 3 [file]
+- T3: +40 Impact Damage +13.3333 Burn Damage per Second -5s Charge Time Improved Spirit Scaling [text]; file: ImpactDamage  (spirit scale +0.25), DPS  (spirit scale +0.083333), AbilityCooldownBetweenCharge -5 -> 2.5 [file]
 
 ### Ability 2: Bounce Pad
 - What it does [text]: Drop a bounce pad in the world that launches any hero. You explode on landing, dealing Damage to any nearby enemies. The explosion can only occur once per person per Bounce Pad.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 41 s; range Radius 9 m; duration 22 s; charges 1, 3.5 s between charges
 - Spirit scaling [file]: Stomp Damage +0.372 x SP
 - Other card stats [file]: Air Control 100%
-- T1: -10s Cooldown [text]; file: AbilityCooldown -10 [file]
-- T2: You and allies gain a +4m/s move speed bonus for 4s on landing [text]; file: SpeedOnLand 4, SpeedOnLandDuration 4 [file]
-- T3: +0.7s Stomp Stun [text]; file: StompStunDuration 0.7 [file]
+- T1: -10s Cooldown [text]; file: AbilityCooldown -10 -> 31 [file]
+- T2: You and allies gain a +4m/s move speed bonus for 4s on landing [text]; file: SpeedOnLand +4, SpeedOnLandDuration +4 [file]
+- T3: +0.7s Stomp Stun [text]; file: StompStunDuration +0.7 [file]
 
 ### Ability 3: Crackshot
 - What it does [text]: Headshots deal bonus Damage and applies a Fading Move Speed penalty. This effect can only occur when off cooldown. Cooldown is reduced by 50% on NPC hits. Crackshot ignores range damage fall-off and does not apply to objectives.
@@ -61,8 +61,8 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 20 s; range: none on the card
 - Spirit scaling [file]: Damage +0.9 x SP
 - Other card stats [file]: Fading Move Speed 40%; Debuff Duration 2s
-- T1: -20% Fading Move Speed [text]; file: FadingSlowPercent 20 [file]
-- T2: +49.5 Damage and -6% Bullet Resist for 5s [text]; file: Damage 49.5, BulletResistReduction -6, BulletResistReductionDuration 5 [file]
+- T1: -20% Fading Move Speed [text]; file: FadingSlowPercent +20 -> 60 [file]
+- T2: +49.5 Damage and -6% Bullet Resist for 5s [text]; file: Damage +49.5 -> 104.5, BulletResistReduction -6, BulletResistReductionDuration +5 [file]
 - T3: -6s Cooldown on Hero Headshots. -3s on NPC Headshots [text]; file: AbilityCooldownPerHeadshot -6, AbilityCooldownPerHeadshotNPC -3 [file]
 
 ### Ultimate: Spirit Lasso
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 130 s; range Cast Range 20 m; duration 2.25 s
 - Spirit scaling [file]: Damage +0.93 x SP
 - Other card stats [file]: Duration 2.25s; Cast Range 20m; Extended Duration from Bounce Pad 1.25s
-- T1: file: Damage 80 [file]
-- T2: file: AbilityDuration 0.75 [file]
-- T3: file: AbilityCooldown -40 [file]
+- T1: file: Damage +80 -> 160 [file]
+- T2: file: AbilityDuration +0.75 -> 3 [file]
+- T3: file: AbilityCooldown -40 -> 90 [file]
 
 ## 3. Damage profile [inferred]
 

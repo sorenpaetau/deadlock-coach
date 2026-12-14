@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 11 s; range Radius 6.5 m
 - Spirit scaling [file]: Damage +1.3 x SP
 - Other card stats [file]: Move Speed 24%; Slow Duration 4s
-- T1: Gain +25% Fire Rate and +25% Bullet Speed for 8s [text]; file: BonusFireRate 25, BonusBulletSpeedPercent 25, BuffDuration 8 [file]
-- T2: On Player Hit: +1 stamina restored and resets Air Jump/Dash limit [text]; file: StaminaToRestore 1, ResetsAirLimit 1 [file]
-- T3: Can be Recast within 4s [text]; file: RecastTime 4 [file]
+- T1: Gain +25% Fire Rate and +25% Bullet Speed for 8s [text]; file: BonusFireRate +25, BonusBulletSpeedPercent +25, BuffDuration +8 [file]
+- T2: On Player Hit: +1 stamina restored and resets Air Jump/Dash limit [text]; file: StaminaToRestore +1, ResetsAirLimit +1 [file]
+- T3: Can be Recast within 4s [text]; file: RecastTime +4 [file]
 
 ### Ability 2: Riposte
 - What it does [text]: Prepare to deflect all incoming ability and melee damage. On a successful deflection, briefly become invulnerable and gain the ability to dash to an enemy hero whose attack you deflected.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 20 s; range Cast Range 35 m; channel 0.8 s
 - Spirit scaling [file]: Damage +1.5 x SP
 - Other card stats [file]: Invulnerability Duration 0.3s; Move Speed 50%; Slow Duration 2s
-- T1: file: AbilityCooldown -9 [file]
-- T2: +100 Damage +1.25s Debuff Duration [text]; file: Damage 100, SlowDuration 1.25 [file]
-- T3: Gain 75% Bullet, Spirit &amp; Melee Lifesteal against the Riposte target for 13s [text]; file: TargetLifesteal 75, TargetLifestealDuration 13 [file]
+- T1: file: AbilityCooldown -9 -> 11 [file]
+- T2: +100 Damage +1.25s Debuff Duration [text]; file: Damage +100 -> 200, SlowDuration +1.25 -> 3.25 [file]
+- T3: Gain 75% Bullet, Spirit &amp; Melee Lifesteal against the Riposte target for 13s [text]; file: TargetLifesteal +75, TargetLifestealDuration +13 [file]
 
 ### Ability 3: Flawless Advance
 - What it does [text]: Perform a series of lunges in any direction, delivering piercing stabs ahead of you. Hold your ability key to time your attacks, dealing more damage the longer it's held. Releasing your attack during the perfect window deals maximum damage.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range Slash Length 13 m; duration 8 s
 - Spirit scaling [file]: Base Hold Damage +0.55 x SP; Max Hold Damage +0.9 x SP; Perfect Damage +1.55 x SP
 - Other card stats [file]: Max Lunges 3
-- T1: Perfect Hit on Hero: Heal 35 [text]; file: HealFixedHealth 35 (spirit scale +1.3) [file]
-- T2: -12s Cooldown. Gain +60% Bullet Resist during lunge [text]; file: AbilityCooldown -12, BulletResist 60, DashBuffDuration 1.5 [file]
-- T3: +65 Perfect Damage with improved Spirit scaling. Increased lunge speed & distance. [text]; file: BaseDamage 30 (spirit scale +1.15), MaxDamageBeforePerfect 45 (spirit scale +1.15), PerfectDamage 65 (spirit scale +1.15), AttackDashRange 3, DashSpeed 13.97 [file]
+- T1: Perfect Hit on Hero: Heal 35 [text]; file: HealFixedHealth  (spirit scale +1.3) [file]
+- T2: -12s Cooldown. Gain +60% Bullet Resist during lunge [text]; file: AbilityCooldown -12 -> 18, BulletResist +60, DashBuffDuration +1.5 [file]
+- T3: +65 Perfect Damage with improved Spirit scaling. Increased lunge speed & distance. [text]; file: BaseDamage  (spirit scale +1.15), MaxDamageBeforePerfect  (spirit scale +1.15), PerfectDamage  (spirit scale +1.15), AttackDashRange +3, DashSpeed +13.97 [file]
 
 ### Ultimate: Itani Lo Sahn
 - What it does [text]: Charge up and perform a long range slash. Struck enemies cannot take action or heal and are stuck in slow motion. When this effect expires, they suffer devastating damage, dealing bonus damage against half-health enemies.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 145 s; range Time Window 27 m; channel held (9999 = until released or ended)
 - Spirit scaling [file]: Delayed Damage +2.6 x SP
 - Other card stats [file]: Bonus Damage 60%; Time Slow Damage Reduction 70%; Low Health Threshold 50%; Debuff Duration 1.8s
-- T1: file: DashRange 8 [file]
-- T2: file: AbilityCooldown -35 [file]
-- T3: IGNORED[]% Max Health Damage [text]; file: BonusDamagePercent 60 [file]
+- T1: file: DashRange +8 -> 35 [file]
+- T2: file: AbilityCooldown -35 -> 110 [file]
+- T3: IGNORED[]% Max Health Damage [text]; file: BonusDamagePercent +60 -> 120 [file]
 
 ## 3. Damage profile [inferred]
 

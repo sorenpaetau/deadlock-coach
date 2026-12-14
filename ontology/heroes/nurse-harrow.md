@@ -41,9 +41,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 30 s; range Radius 6.5 m, Leech Crawl Range 8 m; duration 5 s
 - Spirit scaling [file]: Damage Per Second +0.19 x SP
 - Other card stats [file]: Buff Duration Drain Per Second 0.65s; Health Regen Per Leech 0.6; Fire Rate Per Leech 5%; Max Leech Stacks 10
-- T1: Leeches drain stamina and restore it to you on pickup [text]; file: LeechStaminaDrain 0.3 [file]
-- T2: -10s Cooldown +4 Spirit Power Per Leech [text]; file: AbilityCooldown -10, SpiritPowerPerLeechStack 4 [file]
-- T3: +1m Radius +0.3 Spirit Scaling +8 Max Leech Stacks [text]; file: MaxLeechBonusStacks 8, DPS 0 (spirit scale +0.3), Radius 1 [file]
+- T1: Leeches drain stamina and restore it to you on pickup [text]; file: LeechStaminaDrain +0.3 [file]
+- T2: -10s Cooldown +4 Spirit Power Per Leech [text]; file: AbilityCooldown -10 -> 20, SpiritPowerPerLeechStack +4 [file]
+- T3: +1m Radius +0.3 Spirit Scaling +8 Max Leech Stacks [text]; file: MaxLeechBonusStacks +8 -> 18, DPS  (spirit scale +0.3), Radius +1 -> 7.5 [file]
 
 ### Ability 2: Wretched Vapors
 - What it does [text]: Crack open a vial to release an ethereal vapor onto yourself or an ally that causes a rush, then a crash. Specter Rush: While it lasts, increases the speed of all actions and temporarily numbs all incoming damage creating looming specters.
@@ -51,9 +51,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Cast Range 13 m; duration 4 s
 - Spirit scaling [file]: Rush Speed +0.06 x SP
 - Other card stats [file]: Rush Speed 25%; Duration 4s; Extra Damage Taken 30%; Crash Duration 4s; Crash Slowdown 20%
-- T1: -15s Cooldown +7m Cast Range [text]; file: AbilityCooldown -15, AbilityCastRange 7 [file]
-- T2: +1s Duration +20% Incoming Healing [text]; file: AbilityDuration 1, HealingEffectivenessPercent 20, HealAmpRegenPercent 20 [file]
-- T3: +20% Rush Speed Dispels non-ult debuffs [text]; file: RushTimeScaleBonusPercent 20, DispelDebuffs 1 [file]
+- T1: -15s Cooldown +7m Cast Range [text]; file: AbilityCooldown -15 -> 25, AbilityCastRange +7 -> 20 [file]
+- T2: +1s Duration +20% Incoming Healing [text]; file: AbilityDuration +1 -> 5, HealingEffectivenessPercent +20, HealAmpRegenPercent +20 [file]
+- T3: +20% Rush Speed Dispels non-ult debuffs [text]; file: RushTimeScaleBonusPercent +20 -> 45, DispelDebuffs +1 [file]
 
 ### Ability 3: Healing Needles
 - What it does [text]: Load your weapon with a full clip of syringes that Heal allies. Dealing damage recovers charges, and each leech you have collected slowly restores them. Reloading spends a charge for a fresh clip. Unused syringes are refunded as a partial charge.
@@ -61,9 +61,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown: none (passive or charge-based); range: none on the card; charges 1
 - Spirit scaling [file]: Heal Per Shot +0.24 x SP
 - Other card stats [file]: Heal Per Shot 22; Headshot Heal Bonus 15%; Charge Per Leech 0.15%/s
-- T1: +1 Max Charge [text]; file: AbilityCharges 1 [file]
-- T2: +16 Heal Per Shot Shots restore 0.6 stamina [text]; file: StaminaRestorePerHit 0.6, HealRegen 16 [file]
-- T3: +0.4 Spirit Scaling Shots extend non-ultimate buff durations by 6%, up to their max duration [text]; file: HealRegen 0 (spirit scale +0.4), BuffExtendPercentPerShot 6 [file]
+- T1: +1 Max Charge [text]; file: AbilityCharges +1 -> 2 [file]
+- T2: +16 Heal Per Shot Shots restore 0.6 stamina [text]; file: StaminaRestorePerHit +0.6, HealRegen +16 -> 38 [file]
+- T3: +0.4 Spirit Scaling Shots extend non-ultimate buff durations by 6%, up to their max duration [text]; file: HealRegen  (spirit scale +0.4), BuffExtendPercentPerShot +6 [file]
 
 ### Ultimate: Lurking Terrors
 - What it does [text]: Open your bag and reveal the horrors you carry inside, dealing Spirit DPS to enemies in front of you. Enemies looking at you build up terror and cannot use stamina or movement abilities. At max terror, they flee in fear away from you.
@@ -71,9 +71,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 200 s; range Cast Range 35 m; channel 7 s
 - Spirit scaling [file]: Damage Per Second +0.3 x SP
 - Other card stats [file]: Fear Duration 2.2s; Fear Buildup Time 1.75; Fear Duration Per Leech 0.1s; Move Speed 30%; Fire Rate 30%
-- T1: file: AbilityCooldown -50 [file]
-- T2: -20% Move Speed and Fire Rate +30 DPS [text]; file: SlowPercent 20, FireRateSlow 20, DPS 30 [file]
-- T3: +3s Channel Time +0.5 Spirit Scaling Takes 50% Reduced Damage while channeling [text]; file: DamageResistPctWhileChanneling 50, AbilityChannelTime 3, DPS 0 (spirit scale +0.5) [file]
+- T1: file: AbilityCooldown -50 -> 150 [file]
+- T2: -20% Move Speed and Fire Rate +30 DPS [text]; file: SlowPercent +20 -> 50, FireRateSlow +20 -> 50, DPS +30 -> 90 [file]
+- T3: +3s Channel Time +0.5 Spirit Scaling Takes 50% Reduced Damage while channeling [text]; file: DamageResistPctWhileChanneling +50, AbilityChannelTime +3 -> 10, DPS  (spirit scale +0.5) [file]
 
 ## 3. Damage profile [inferred]
 

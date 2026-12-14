@@ -41,27 +41,27 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 18 s; range Radius 5.5 m; duration 4 s; charges 1, 7 s between charges
 - Spirit scaling [file]: Impact Damage +0.7 x SP; Explosion Damage +1.2 x SP
 - Other card stats [file]: Weapon Accuracy -40%; Move Speed 28%; Bell Lifetime 3; Debuff Duration 4s
-- T1: +1 Charge [text]; file: AbilityCharges 1 [file]
-- T2: +30 Impact Damage +40 Explosion Damage [text]; file: ImpactDamage 30, ExplosionDamage 40 [file]
-- T3: +4.5m Radius +26s Bell Lifetime Improved Scaling [text]; file: ProjectileFuse 26, Radius 4.5, ImpactDamage 0 (spirit scale +0.35), ExplosionDamage 0 (spirit scale +0.35) [file]
+- T1: +1 Charge [text]; file: AbilityCharges +1 -> 2 [file]
+- T2: +30 Impact Damage +40 Explosion Damage [text]; file: ImpactDamage +30 -> 70, ExplosionDamage +40 -> 95 [file]
+- T3: +4.5m Radius +26s Bell Lifetime Improved Scaling [text]; file: ProjectileFuse +26 -> 29, Radius +4.5 -> 10, ImpactDamage  (spirit scale +0.35), ExplosionDamage  (spirit scale +0.35) [file]
 
 ### Ability 2: Doorway
 - What it does [text]: Place two connected doors in the world. Players and most projectiles entering one door will exit out through the other. The doors will close at the end of the duration. The two doors must be placed within the doorway distance of each other.
 - Base damage [file]: none on the card
 - Numbers [file]: cooldown 45 s; range Cast Range 50 m, Doorway Distance 65 m; duration 15 s
 - Spirit scaling [file]: none on the card
-- T1: file: AbilityDuration 20 [file]
-- T2: Grants a Barrier first time traveling through doors [text]; file: CombatBarrier 250 (spirit scale +1.5), BarrierDuration 12 [file]
-- T3: +30m Cast Range. +40m Doorway Distance and scales with Spirit Power. [text]; file: DoorwayDistance 40 (spirit scale +0.15), AbilityCastRange 30 [file]
+- T1: file: AbilityDuration +20 -> 35 [file]
+- T2: Grants a Barrier first time traveling through doors [text]; file: CombatBarrier  (spirit scale +1.5), BarrierDuration +12 [file]
+- T3: +30m Cast Range. +40m Doorway Distance and scales with Spirit Power. [text]; file: DoorwayDistance  (spirit scale +0.15), AbilityCastRange +30 -> 80 [file]
 
 ### Ability 3: Luggage Cart
 - What it does [text]: Send out a Luggage Cart that deals Spirit Damage and Pulls enemy heroes along its path. Can be alt cast with [altcast] to target friendly heroes instead.
 - Base damage [file]: Cart Damage 60 (+0.75 x SP)
 - Numbers [file]: cooldown 30 s; range Cast Range 20 m; duration 6 s
 - Spirit scaling [file]: Cart Damage +0.75 x SP
-- T1: file: CartDamage 80 [file]
-- T2: +25m Cast Range +90 Damage on wall impact [text]; file: AbilityCastRange 25, WallImpactDamage 90 (spirit scale +0.6) [file]
-- T3: -18s Cooldown and 1.25s Stun on wall impact [text]; file: StunDuration 1.25, AbilityCooldown -18 [file]
+- T1: file: CartDamage +80 -> 140 [file]
+- T2: +25m Cast Range +90 Damage on wall impact [text]; file: AbilityCastRange +25 -> 45, WallImpactDamage  (spirit scale +0.6) [file]
+- T3: -18s Cooldown and 1.25s Stun on wall impact [text]; file: StunDuration +1.25, AbilityCooldown -18 -> 12 [file]
 
 ### Ultimate: Hotel Guest
 - What it does [text]: Send the target's physical body to be a guest at the Baroness Hotel. The guest is to promptly make their way to the exit elevator, where they'll be sent back to their original position. A stay at the Baroness Hotel is paid for in Spirit Damage.
@@ -69,9 +69,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 140 s; range Cast Range 7 m; duration 6.5 s; channel 1 s
 - Spirit scaling [file]: Damage +1 x SP; Damage +1.5 x SP
 - Other card stats [file]: Check-Out Time 6.5s
-- T1: 1 Stamina Drain and -20 Cooldown [text]; file: AbilityCooldown -20, StaminaDrain 1 [file]
-- T2: +150 Damage +1.5s Stun on Failure to Check Out [text]; file: Damage 150, LateCheckoutDamage 150, LateCheckoutStun 1.5 [file]
-- T3: Unstoppable while the Baroness is occupied. 15s Cooldown on Failure to Check Out. [text]; file: UnstoppableWhileHotelOccupied 1, LateCheckoutCooldown 15 [file]
+- T1: 1 Stamina Drain and -20 Cooldown [text]; file: AbilityCooldown -20 -> 120, StaminaDrain +1 [file]
+- T2: +150 Damage +1.5s Stun on Failure to Check Out [text]; file: Damage +150 -> 225, LateCheckoutDamage +150 -> 275, LateCheckoutStun +1.5 [file]
+- T3: Unstoppable while the Baroness is occupied. 15s Cooldown on Failure to Check Out. [text]; file: UnstoppableWhileHotelOccupied +1, LateCheckoutCooldown +15 [file]
 
 ## 3. Damage profile [inferred]
 

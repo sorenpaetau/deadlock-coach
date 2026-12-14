@@ -42,9 +42,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 12 s; range Cast Range 20 m
 - Spirit scaling [file]: Impact Damage +2 x SP; Damage +0.85 x SP
 - Other card stats [file]: Fading Move Speed 30%; Square Range 2; Move Distance 12m; Slow Duration 3s; Move Cooldown 3s
-- T1: +5m Move Distance +25% Fading Slow [text]; file: MoveDistance 5, FadingSlowPercent 25 [file]
-- T2: +1 Max Pieces Can Recast within 8s [text]; file: MaxPieces 1, RecastWindow 8 [file]
-- T3: +1 Square Range Impacts reduce Spirit Resist by -5%, stacking 5 times [text]; file: TechArmorDamageReductionPerStack -5, MaxStacks 5, StackDuration 10, TileSteps 1 [file]
+- T1: +5m Move Distance +25% Fading Slow [text]; file: MoveDistance +5 -> 17, FadingSlowPercent +25 -> 55 [file]
+- T2: +1 Max Pieces Can Recast within 8s [text]; file: MaxPieces +1, RecastWindow +8 [file]
+- T3: +1 Square Range Impacts reduce Spirit Resist by -5%, stacking 5 times [text]; file: TechArmorDamageReductionPerStack -5, MaxStacks +5, StackDuration +10, TileSteps +1 -> 3 [file]
 
 ### Ability 2: Kingside Knight
 - What it does [text]: Promote an ally to be a knight, granting bonus stamina and Barrier for a duration. If self-cast you develop yourself as king instead, granting double the Barrier but no stamina.
@@ -52,9 +52,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 25 s; range Cast Range 28 m
 - Spirit scaling [file]: Barrier +0.8 x SP
 - Other card stats [file]: Barrier 80; Stamina 1; King Move Distance 7m; Move Distance 13m; Buff Duration 7s
-- T1: file: AbilityCooldown -8 [file]
-- T2: +80 Barrier +1 Stamina [text]; file: Stamina 1, CombatBarrier 80 [file]
-- T3: Can target two allies within radius. On Self: Remove all debuffs after a move [text]; file: MaxPieces 1, BonusTargetRadius 20, RemoveDebuffs 1 [file]
+- T1: file: AbilityCooldown -8 -> 17 [file]
+- T2: +80 Barrier +1 Stamina [text]; file: Stamina +1 -> 2, CombatBarrier +80 -> 160 [file]
+- T3: Can target two allies within radius. On Self: Remove all debuffs after a move [text]; file: MaxPieces +1, BonusTargetRadius +20, RemoveDebuffs +1 [file]
 
 ### Ability 3: Rook Battery
 - What it does [text]: Release a pair of rooks that travel forward, dealing Spirit Damage and applying Immobilize. If the rooks hit a wall, they reflect back in the opposite direction. Re-Activate: Split the rooks perpendicularly.
@@ -62,18 +62,18 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 33 s; range: none on the card
 - Spirit scaling [file]: Damage +0.9 x SP
 - Other card stats [file]: Immobilize Duration 1s; Wall Reflects 1
-- T1: On Hit: Reduce 25% Fire Rate for 5s [text]; file: FireRateSlow 25, DebuffDuration 5 [file]
-- T2: On Hit: 5% Current Health as Damage [text]; file: CurrentHealthPercent 5 [file]
-- T3: +1 Wall Reflects -10s Cooldown +0.5s Immobilize Duration [text]; file: AbilityCooldown -10, ImmobilizeDuration 0.5, MaxReflectCount 1 [file]
+- T1: On Hit: Reduce 25% Fire Rate for 5s [text]; file: FireRateSlow +25, DebuffDuration +5 [file]
+- T2: On Hit: 5% Current Health as Damage [text]; file: CurrentHealthPercent +5 [file]
+- T3: +1 Wall Reflects -10s Cooldown +0.5s Immobilize Duration [text]; file: AbilityCooldown -10 -> 23, ImmobilizeDuration +0.5 -> 1.5, MaxReflectCount +1 -> 2 [file]
 
 ### Ultimate: Develop Queen
 - Base damage [file]: Damage 120 (+1.6 x SP) (card prop not typed as damage)
 - Numbers [file]: cooldown 240 s; range Cast Range 30 m
 - Spirit scaling [file]: Damage +1.6 x SP
 - Other card stats [file]: Checkmate Threshold 100; Stun Duration 1.25s; Square Range 3; Move Distance 16m; Move Cooldown 5s; Additional Moves 2; Move Speed 15%; Slow Duration 1.5s
-- T1: file: AbilityCooldown -40 [file]
-- T2: +15% Slow +150 Checkmate Threshold [text]; file: CheckmateThreshold 150, SlowPercent 15 [file]
-- T3: +2 Moves +1 Square Range [text]; file: TileSteps 1, QueenBonusMoves 2 [file]
+- T1: file: AbilityCooldown -40 -> 200 [file]
+- T2: +15% Slow +150 Checkmate Threshold [text]; file: CheckmateThreshold +150 -> 250, SlowPercent +15 -> 30 [file]
+- T3: +2 Moves +1 Square Range [text]; file: TileSteps +1 -> 4, QueenBonusMoves +2 -> 4 [file]
 
 ## 3. Damage profile [inferred]
 

@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 13 s; range Radius 9 m
 - Spirit scaling [file]: Damage +0.675 x SP
 - Other card stats [file]: Hero Damage to Heal 1.3x; Damage to Heal 0.35x
-- T1: file: Damage 30 [file]
-- T2: -5s Cooldown +1m Radius [text]; file: AbilityCooldown -5, Radius 1 [file]
-- T3: Adds a debuff to enemies that lets Mo & Krill deal +15% Damage to them. Stacks and lasts 16s. [text]; file: DamageBonus 15, DebuffDuration 16 [file]
+- T1: file: Damage +30 -> 75 [file]
+- T2: -5s Cooldown +1m Radius [text]; file: AbilityCooldown -5 -> 8, Radius +1 -> 10 [file]
+- T3: Adds a debuff to enemies that lets Mo & Krill deal +15% Damage to them. Stacks and lasts 16s. [text]; file: DamageBonus +15, DebuffDuration +16 [file]
 
 ### Ability 2: Burrow
 - What it does [text]: Burrow underground, moving faster, and gaining spirit and bullet armor. Damage from enemy heroes will reduce the speed bonus. When you jump out, deal Spirit Damage, Slow, and Knock Up.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Radius 5.5 m; channel 5 s
 - Spirit scaling [file]: Damage Per Second +1.339 x SP
 - Other card stats [file]: Move Speed 5m; Spin Duration 1.5s; Duration 1s; Bullet Resist 60%; Spirit Resist 30%
-- T1: +45 Spin DPS [text]; file: DPS 45 [file]
-- T2: +4s Burrow time and +2m radius [text]; file: AbilityChannelTime 4, Radius 2 [file]
-- T3: -20 Cooldown and +4m/s Move Speed [text]; file: AbilityCooldown -20, BonusMoveSpeed 4 [file]
+- T1: +45 Spin DPS [text]; file: DPS +45 -> 110 [file]
+- T2: +4s Burrow time and +2m radius [text]; file: AbilityChannelTime +4 -> 9, Radius +2 -> 7.5 [file]
+- T3: -20 Cooldown and +4m/s Move Speed [text]; file: AbilityCooldown -20 -> 20, BonusMoveSpeed +4 -> 9 [file]
 
 ### Ability 3: Sand Blast
 - What it does [text]: Spray sand that disarms enemies in front of you and deals damage.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 40 s; range Cast Range 25 m; duration 2.5 s
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Duration 2.5s
-- T1: +45 Damage and +5m Range [text]; file: Damage 45, AbilityCastRange 5 [file]
-- T2: Slow targets by -28% and reduces dash distances by -28% [text]; file: SlowPercent 28, GroundDashReductionPercent -28 [file]
-- T3: +1.5s Duration and -25 Cooldown [text]; file: AbilityCooldown -25, AbilityDuration 1.5 [file]
+- T1: +45 Damage and +5m Range [text]; file: Damage +45 -> 80, AbilityCastRange +5 -> 30 [file]
+- T2: Slow targets by -28% and reduces dash distances by -28% [text]; file: SlowPercent +28, GroundDashReductionPercent -28 [file]
+- T3: +1.5s Duration and -25 Cooldown [text]; file: AbilityCooldown -25 -> 15, AbilityDuration +1.5 -> 4 [file]
 
 ### Ultimate: Combo
 - What it does [text]: Hold the target in place, stunning them and dealing damage during the channel. If they die during, or within 3 seconds of Combo ending, you permanently gain max health.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 150 s; range Cast Range 4 m; channel 2.4 s
 - Spirit scaling [file]: Damage Per Second +0.54 x SP
 - Other card stats [file]: Bonus Max Health Per Kill 50
-- T1: +100% lifesteal [text]; file: LifeStealPercentOnHit 100 [file]
-- T2: -30s Cooldown and +50% Bullet Resist [text]; file: AbilityCooldown -30, BulletResist 50 [file]
-- T3: +0.7s Duration and +35 Damage Per Second and increased scaling [text]; file: AbilityChannelTime 0.7, DPS 35 (spirit scale +0.36) [file]
+- T1: +100% lifesteal [text]; file: LifeStealPercentOnHit +100 [file]
+- T2: -30s Cooldown and +50% Bullet Resist [text]; file: AbilityCooldown -30 -> 120, BulletResist +50 [file]
+- T3: +0.7s Duration and +35 Damage Per Second and increased scaling [text]; file: AbilityChannelTime +0.7 -> 3.1, DPS  (spirit scale +0.36) [file]
 
 ## 3. Damage profile [inferred]
 

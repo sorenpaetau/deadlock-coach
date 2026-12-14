@@ -43,9 +43,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 6.5 s; range Cast Range 7.5 m
 - Spirit scaling [file]: none on the card
 - Other card stats [file]: Missing Health Damage 6%; Unknown(LifeStealPercentOnHit) 40
-- T1: file: Damage 30 [file]
-- T2: file: LifeStealPercentOnHit 25 [file]
-- T3: file: MissingHealthDamagePercentage 4 [file]
+- T1: file: Damage +30 [file]
+- T2: file: LifeStealPercentOnHit +25 -> 65 [file]
+- T3: file: MissingHealthDamagePercentage +4 -> 10 [file]
 
 ### Ability 2: Mauling Leap
 - What it does [text]: Leap forward, mauling the first enemy hit for Melee Damage. They suffer from reduced Bullet Resist and take Spirit Damage over time.
@@ -53,9 +53,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 16 s; range Cast Range 18.1 m; channel 0.55 s
 - Spirit scaling [file]: Damage Per Second +0.15 x SP
 - Other card stats [file]: Bullet Resist -8%; Debuff Duration 6s
-- T1: file: DPS 10 [file]
-- T2: file: AbilityCooldown -9 [file]
-- T3: file: BulletArmorReduction -12 [file]
+- T1: file: DPS +10 -> 25 [file]
+- T2: file: AbilityCooldown -9 -> 7 [file]
+- T3: file: BulletArmorReduction -12 -> -20 [file]
 
 ### Ability 3: Tail Whack
 - What it does [text]: Smash enemies around you, dealing Spirit Damage. They suffer from disarm and a brief Slow.
@@ -63,9 +63,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 18 s; range: none on the card
 - Spirit scaling [file]: Damage +1.5 x SP
 - Other card stats [file]: Disarm Duration 2s; Move Speed 24%
-- T1: file: Damage 25 [file]
-- T2: file: SlowPercent 32 [file]
-- T3: +1.5s Debuff Duration [text]; file: DisarmDuration 1.5, SlowDuration 1.5 [file]
+- T1: file: Damage +25 -> 70 [file]
+- T2: file: SlowPercent +32 -> 56 [file]
+- T3: +1.5s Debuff Duration [text]; file: DisarmDuration +1.5 -> 3.5, SlowDuration +1.5 [file]
 
 ### Ultimate: Lycan Curse
 - What it does [text]: Passive: Dealing damage generates bloodlust, increased at low health. At max bloodlust, you automatically cast Lycan Curse.
@@ -73,9 +73,9 @@ Numbers are base values before Spirit Power, upgrades or items. `x SP` and `/SP`
 - Numbers [file]: cooldown 60 s; range: none on the card; duration 15 s
 - Spirit scaling [file]: Fire Rate +0.45 x SP
 - Other card stats [file]: Bonus Health 125; Move Speed 1.5m; Fire Rate 60%; Missing Health as Healing 30%
-- T1: +15% Bullet & Spirit Resistance [text]; file: BulletResist 15, TechResist 15 [file]
-- T2: +4 m/s Move Speed and 200 Bonus Health [text]; file: BonusMoveSpeed 4, BonusHealth 200 [file]
-- T3: On Hero Kill: Refresh abilities and duration [text]; file: KillDurationBonus 15, KillCreditWindow 1.5 [file]
+- T1: +15% Bullet & Spirit Resistance [text]; file: BulletResist +15, TechResist +15 [file]
+- T2: +4 m/s Move Speed and 200 Bonus Health [text]; file: BonusMoveSpeed +4 -> 5.5, BonusHealth +200 -> 325 [file]
+- T3: On Hero Kill: Refresh abilities and duration [text]; file: KillDurationBonus +15, KillCreditWindow +1.5 [file]
 
 ## 3. Damage profile [inferred]
 
