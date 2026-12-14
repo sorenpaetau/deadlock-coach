@@ -1,0 +1,1939 @@
+{
+ "version": 1,
+ "at": {
+  "clock_s": 2065,
+  "source": "screen",
+  "kind": "shop",
+  "frame": "fixture_venator_shop_alive.png",
+  "clock_reads": 10,
+  "board_clock_s": 1983,
+  "board_age_s": 82
+ },
+ "me": {
+  "hero": "Venator",
+  "level": 30,
+  "souls_in_hand": 7866,
+  "net_worth": 30000,
+  "kda": [
+   6,
+   5,
+   4
+  ],
+  "items": [
+   "Restorative Shot",
+   "Extra Health",
+   "Titanic Magazine",
+   "Fleetfoot",
+   "Berserker",
+   "Spellslinger",
+   "Close Quarters",
+   "Swift Striker",
+   "Battle Vest",
+   "Spirit Resilience",
+   "Rapid Recharge"
+  ],
+  "items_unread": 0,
+  "alive": true,
+  "respawn_in_s": null,
+  "slots": {
+   "usable": 12,
+   "filled": 11,
+   "free": 1,
+   "flex_locked": 0
+  },
+  "abilities": [
+   {
+    "name": "Consecrating Grenade",
+    "tier": 3
+   },
+   {
+    "name": "Gutshot",
+    "tier": 3
+   },
+   {
+    "name": "Hex-Lined Snap Trap",
+    "tier": 1
+   },
+   {
+    "name": "Ira Domini",
+    "tier": 3
+   }
+  ],
+  "abilities_age_s": 82,
+  "spend": {
+   "weapon": 16000,
+   "vitality": 5600,
+   "spirit": 3200
+  },
+  "next_step": {
+   "weapon": {
+    "spent": 16000,
+    "bonus_now": 86,
+    "threshold": 22400,
+    "need": 6400,
+    "bonus_next": 100,
+    "unit": "% weapon damage"
+   },
+   "vitality": {
+    "spent": 5600,
+    "bonus_now": 38,
+    "threshold": 6400,
+    "need": 800,
+    "bonus_next": 42,
+    "unit": "% base health"
+   },
+   "spirit": {
+    "spent": 3200,
+    "bonus_now": 19,
+    "threshold": 4800,
+    "need": 1600,
+    "bonus_next": 38,
+    "unit": " spirit power"
+   }
+  },
+  "income_per_min": 1020.0,
+  "income_span_s": 182,
+  "last_shop_s": 1883,
+  "new_since_last_shop": [],
+  "sold_since_last_shop": [],
+  "max_health": 3080,
+  "max_health_read": 3140,
+  "resists": {
+   "bullet": 33.5,
+   "spirit": 34.3
+  },
+  "ehp": {
+   "bullet": 4631,
+   "spirit": 4691
+  },
+  "items_not_in_build": []
+ },
+ "plan": {
+  "build_read": true,
+  "shop_reads": 26,
+  "tiles_seen_now": 39,
+  "categories": [
+   {
+    "index": 1,
+    "name": "Category 1",
+    "optional": false,
+    "tiles": [
+     {
+      "item": "Restorative Shot",
+      "tier": 1,
+      "slot": "weapon",
+      "cost": 800,
+      "mark": "owned"
+     },
+     {
+      "item": "Close Quarters",
+      "tier": 1,
+      "slot": "weapon",
+      "cost": 800,
+      "mark": "owned"
+     },
+     {
+      "item": "Swift Striker",
+      "tier": 2,
+      "slot": "weapon",
+      "cost": 1600,
+      "mark": "owned"
+     },
+     {
+      "item": "Titanic Magazine",
+      "tier": 2,
+      "slot": "weapon",
+      "cost": 1600,
+      "mark": "owned"
+     },
+     {
+      "item": "Battle Vest",
+      "tier": 2,
+      "slot": "vitality",
+      "cost": 1600,
+      "mark": "owned"
+     },
+     {
+      "item": "Extra Health",
+      "tier": 1,
+      "slot": "vitality",
+      "cost": 800,
+      "mark": "owned"
+     },
+     {
+      "item": "Fortitude",
+      "tier": 3,
+      "slot": "vitality",
+      "cost": 3200,
+      "mark": null,
+      "pay": 2400,
+      "held_components": [
+       "Extra Health"
+      ],
+      "missing_components": [],
+      "shares_component_with": [
+       "Colossus"
+      ],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "Category 2",
+    "optional": true,
+    "tiles": [
+     {
+      "item": "Extra Regen",
+      "tier": 1,
+      "slot": "vitality",
+      "cost": 800,
+      "mark": null,
+      "pay": 800,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Reactive Barrier",
+      "tier": 2,
+      "slot": "vitality",
+      "cost": 1600,
+      "mark": null,
+      "pay": 1600,
+      "held_components": [],
+      "missing_components": [
+       "Grit"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Spirit Shielding",
+      "tier": 2,
+      "slot": "vitality",
+      "cost": 1600,
+      "mark": null,
+      "pay": 1600,
+      "held_components": [],
+      "missing_components": [
+       "Grit"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Melee Charge",
+      "tier": 2,
+      "slot": "weapon",
+      "cost": 1600,
+      "mark": null,
+      "pay": 1600,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "name": "Category 3",
+    "optional": false,
+    "tiles": [
+     {
+      "item": "Fleetfoot",
+      "tier": 2,
+      "slot": "weapon",
+      "cost": 1600,
+      "mark": "owned"
+     },
+     {
+      "item": "Berserker",
+      "tier": 3,
+      "slot": "weapon",
+      "cost": 3200,
+      "mark": "owned"
+     },
+     {
+      "item": "Weighted Shots",
+      "tier": 3,
+      "slot": "weapon",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [
+       "Slowing Bullets"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Spellslinger",
+      "tier": 4,
+      "slot": "weapon",
+      "cost": 6400,
+      "mark": "owned"
+     },
+     {
+      "item": "Rapid Recharge",
+      "tier": 3,
+      "slot": "spirit",
+      "cost": 3200,
+      "mark": "owned"
+     },
+     {
+      "item": "Spirit Resilience",
+      "tier": 3,
+      "slot": "vitality",
+      "cost": 3200,
+      "mark": "owned"
+     },
+     {
+      "item": "Vampiric Burst",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "Bullet Lifesteal"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "name": "Category 4",
+    "optional": true,
+    "tiles": [
+     {
+      "item": "Monster Rounds",
+      "tier": 1,
+      "slot": "weapon",
+      "cost": 800,
+      "mark": null,
+      "pay": 800,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Cultist Sacrifice",
+      "tier": 3,
+      "slot": "weapon",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [
+       "Monster Rounds"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "name": "Category 5",
+    "optional": false,
+    "tiles": [
+     {
+      "item": "Silencer",
+      "tier": 4,
+      "slot": "weapon",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Inhibitor",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Siphon Bullets",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Crippling Headshot",
+      "tier": 4,
+      "slot": "weapon",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "Weakening Headshot"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Colossus",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 5600,
+      "held_components": [
+       "Extra Health"
+      ],
+      "missing_components": [],
+      "shares_component_with": [
+       "Fortitude"
+      ],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Ethereal Shift",
+      "tier": 4,
+      "slot": "spirit",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Ricochet",
+      "tier": 4,
+      "slot": "weapon",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "name": "Category 6",
+    "optional": true,
+    "tiles": [
+     {
+      "item": "Recharging Rush",
+      "tier": 2,
+      "slot": "weapon",
+      "cost": 1600,
+      "mark": null,
+      "pay": 1600,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Hollow Point",
+      "tier": 3,
+      "slot": "weapon",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Point Blank",
+      "tier": 3,
+      "slot": "weapon",
+      "cost": 3200,
+      "mark": null,
+      "pay": 2400,
+      "held_components": [
+       "Close Quarters"
+      ],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Ballistic Enchantment",
+      "tier": 3,
+      "slot": "weapon",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [
+       "Mystic Expansion"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   },
+   {
+    "index": 7,
+    "name": "Category 7",
+    "optional": true,
+    "tiles": [
+     {
+      "item": "Counterspell",
+      "tier": 3,
+      "slot": "vitality",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Dispel Magic",
+      "tier": 3,
+      "slot": "vitality",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Metal Skin",
+      "tier": 3,
+      "slot": "vitality",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Warp Stone",
+      "tier": 3,
+      "slot": "vitality",
+      "cost": 3200,
+      "mark": null,
+      "pay": 3200,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Juggernaut",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "Enduring Speed",
+       "Sprint Boots"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Indomitable",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "Reactive Barrier",
+       "Grit"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Unstoppable",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "Debuff Reducer"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Spellbreaker",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "Debuff Reducer"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Plated Armor",
+      "tier": 4,
+      "slot": "vitality",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     },
+     {
+      "item": "Armor Piercer",
+      "tier": 4,
+      "slot": "weapon",
+      "cost": 6400,
+      "mark": null,
+      "pay": 6400,
+      "held_components": [],
+      "missing_components": [
+       "High-Velocity Rounds"
+      ],
+      "shares_component_with": [],
+      "affordable": true,
+      "short": 0,
+      "short_min": null
+     }
+    ]
+   }
+  ],
+  "next": {
+   "item": "Fortitude",
+   "category": 1
+  },
+  "next_any": {
+   "item": "Fortitude",
+   "category": 1
+  },
+  "author_notes": {
+   "version": 220,
+   "order_check": "same",
+   "categories": [
+    {
+     "index": 1,
+     "name": "Category 1",
+     "optional": false,
+     "description": "(author's description of category 1)",
+     "items": [
+      {
+       "item": "Restorative Shot",
+       "note": "(author's note on Restorative Shot)"
+      },
+      {
+       "item": "Close Quarters",
+       "note": "(author's note on Close Quarters)"
+      },
+      {
+       "item": "Swift Striker",
+       "note": "(author's note on Swift Striker)"
+      },
+      {
+       "item": "Titanic Magazine",
+       "note": ""
+      },
+      {
+       "item": "Battle Vest",
+       "note": "(author's note on Battle Vest)"
+      },
+      {
+       "item": "Extra Health",
+       "note": "(author's note on Extra Health)"
+      },
+      {
+       "item": "Fortitude",
+       "note": "(author's note on Fortitude)"
+      }
+     ]
+    },
+    {
+     "index": 2,
+     "name": "Category 2",
+     "optional": true,
+     "description": "(author's description of category 2)",
+     "items": [
+      {
+       "item": "Extra Regen",
+       "note": "(author's note on Extra Regen)"
+      },
+      {
+       "item": "Reactive Barrier",
+       "note": "(author's note on Reactive Barrier)"
+      },
+      {
+       "item": "Spirit Shielding",
+       "note": "(author's note on Spirit Shielding)"
+      },
+      {
+       "item": "Melee Charge",
+       "note": "(author's note on Melee Charge)"
+      }
+     ]
+    },
+    {
+     "index": 3,
+     "name": "Category 3",
+     "optional": false,
+     "description": "(author's description of category 3)",
+     "items": [
+      {
+       "item": "Fleetfoot",
+       "note": ""
+      },
+      {
+       "item": "Berserker",
+       "note": ""
+      },
+      {
+       "item": "Weighted Shots",
+       "note": "(author's note on Weighted Shots)"
+      },
+      {
+       "item": "Spellslinger",
+       "note": "(author's note on Spellslinger)"
+      },
+      {
+       "item": "Rapid Recharge",
+       "note": "(author's note on Rapid Recharge)"
+      },
+      {
+       "item": "Spirit Resilience",
+       "note": "(author's note on Spirit Resilience)"
+      },
+      {
+       "item": "Vampiric Burst",
+       "note": "(author's note on Vampiric Burst)"
+      }
+     ]
+    },
+    {
+     "index": 4,
+     "name": "Category 4",
+     "optional": true,
+     "description": "",
+     "items": [
+      {
+       "item": "Monster Rounds",
+       "note": "(author's note on Monster Rounds)"
+      },
+      {
+       "item": "Cultist Sacrifice",
+       "note": "(author's note on Cultist Sacrifice)"
+      }
+     ]
+    },
+    {
+     "index": 5,
+     "name": "Category 5",
+     "optional": false,
+     "description": "(author's description of category 5)",
+     "items": [
+      {
+       "item": "Silencer",
+       "note": "(author's note on Silencer)"
+      },
+      {
+       "item": "Inhibitor",
+       "note": "(author's note on Inhibitor)"
+      },
+      {
+       "item": "Siphon Bullets",
+       "note": "(author's note on Siphon Bullets)"
+      },
+      {
+       "item": "Crippling Headshot",
+       "note": "(author's note on Crippling Headshot)"
+      },
+      {
+       "item": "Colossus",
+       "note": "(author's note on Colossus)"
+      },
+      {
+       "item": "Ethereal Shift",
+       "note": "(author's note on Ethereal Shift)"
+      },
+      {
+       "item": "Ricochet",
+       "note": "(author's note on Ricochet)"
+      }
+     ]
+    },
+    {
+     "index": 6,
+     "name": "Category 6",
+     "optional": true,
+     "description": "(author's description of category 6)",
+     "items": [
+      {
+       "item": "Recharging Rush",
+       "note": "(author's note on Recharging Rush)"
+      },
+      {
+       "item": "Hollow Point",
+       "note": "(author's note on Hollow Point)"
+      },
+      {
+       "item": "Point Blank",
+       "note": "(author's note on Point Blank)"
+      },
+      {
+       "item": "Ballistic Enchantment",
+       "note": "(author's note on Ballistic Enchantment)"
+      }
+     ]
+    },
+    {
+     "index": 7,
+     "name": "Category 7",
+     "optional": true,
+     "description": "",
+     "items": [
+      {
+       "item": "Counterspell",
+       "note": "(author's note on Counterspell)"
+      },
+      {
+       "item": "Dispel Magic",
+       "note": "(author's note on Dispel Magic)"
+      },
+      {
+       "item": "Metal Skin",
+       "note": "(author's note on Metal Skin)"
+      },
+      {
+       "item": "Warp Stone",
+       "note": "(author's note on Warp Stone)"
+      },
+      {
+       "item": "Juggernaut",
+       "note": "(author's note on Juggernaut)"
+      },
+      {
+       "item": "Indomitable",
+       "note": "(author's note on Indomitable)"
+      },
+      {
+       "item": "Unstoppable",
+       "note": "(author's note on Unstoppable)"
+      },
+      {
+       "item": "Spellbreaker",
+       "note": "(author's note on Spellbreaker)"
+      },
+      {
+       "item": "Plated Armor",
+       "note": "(author's note on Plated Armor)"
+      },
+      {
+       "item": "Armor Piercer",
+       "note": ""
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "allies": [
+  {
+   "hero": "Dynamo",
+   "souls": 39000,
+   "kda": [
+    4,
+    2,
+    8
+   ],
+   "items": [
+    "Compress Cooldown",
+    "Headhunter",
+    "Healing Tempo",
+    "Mercurial Magnum",
+    "Mystic Reverb",
+    "Rapid Recharge",
+    "Reactive Barrier",
+    "Spirit Burn",
+    "Titanic Magazine",
+    "Trophy Collector"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0
+  },
+  {
+   "hero": "Mina",
+   "souls": 31000,
+   "kda": [
+    0,
+    5,
+    4
+   ],
+   "items": [
+    "Boundless Spirit",
+    "Compress Cooldown",
+    "Greater Expansion",
+    "Quicksilver Reload",
+    "Reactive Barrier",
+    "Spirit Burn",
+    "Spirit Rend",
+    "Stamina Mastery",
+    "Tankbuster"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0
+  },
+  {
+   "hero": "Shiv",
+   "souls": 31000,
+   "kda": [
+    1,
+    4,
+    7
+   ],
+   "items": [
+    "Boundless Spirit",
+    "Escalating Exposure",
+    "Extra Charge",
+    "Healbane",
+    "Infuser",
+    "Restorative Shot",
+    "Superior Cooldown"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0
+  },
+  {
+   "hero": "Bebop",
+   "souls": 29000,
+   "kda": [
+    10,
+    5,
+    6
+   ],
+   "items": [
+    "Boundless Spirit",
+    "Echo Shard",
+    "Enchanter's Emblem",
+    "Enduring Speed",
+    "Spirit Snatch",
+    "Superior Cooldown",
+    "Tankbuster"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0
+  },
+  {
+   "hero": "Solomon",
+   "souls": 28000,
+   "kda": [
+    3,
+    6,
+    8
+   ],
+   "items": [
+    "Bullet Resilience",
+    "Greater Expansion",
+    "High-Velocity Rounds",
+    "Improved Spirit",
+    "Stamina Mastery",
+    "Superior Cooldown",
+    "Superior Duration",
+    "Tankbuster"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0
+  }
+ ],
+ "enemies": [
+  {
+   "hero": "Seven",
+   "souls": 43000,
+   "kda": [
+    7,
+    2,
+    5
+   ],
+   "rich": "fed",
+   "items": [
+    "Battle Vest",
+    "Boundless Spirit",
+    "Cultist Sacrifice",
+    "Enchanter's Emblem",
+    "Escalating Exposure",
+    "Healbane",
+    "Mystic Expansion",
+    "Opening Rounds",
+    "Rapid Recharge",
+    "Spirit Burn",
+    "Spirit Lifesteal",
+    "Superior Duration"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0,
+   "new_items": [],
+   "new_since_s": 1868,
+   "tiers": [
+    3,
+    2,
+    3,
+    3
+   ],
+   "tiers_age_s": 82,
+   "spend": {
+    "weapon": 4800,
+    "vitality": 6400,
+    "spirit": 26400
+   },
+   "next_step": {
+    "weapon": {
+     "spent": 4800,
+     "bonus_now": 46,
+     "threshold": 6400,
+     "need": 1600,
+     "bonus_next": 54,
+     "unit": "% weapon damage"
+    },
+    "vitality": {
+     "spent": 6400,
+     "bonus_now": 42,
+     "threshold": 8000,
+     "need": 1600,
+     "bonus_next": 46,
+     "unit": "% base health"
+    },
+    "spirit": {
+     "spent": 26400,
+     "bonus_now": 75,
+     "threshold": 28800,
+     "need": 2400,
+     "bonus_next": 100,
+     "unit": " spirit power"
+    }
+   }
+  },
+  {
+   "hero": "Rem",
+   "souls": 38000,
+   "kda": [
+    0,
+    3,
+    8
+   ],
+   "rich": null,
+   "items": [
+    "Boundless Spirit",
+    "Greater Expansion",
+    "Healing Booster",
+    "Knockdown",
+    "Rapid Recharge",
+    "Silence Wave",
+    "Tankbuster",
+    "Transcendent Cooldown"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0,
+   "new_items": [],
+   "new_since_s": 1868,
+   "tiers": [
+    3,
+    3,
+    3,
+    2
+   ],
+   "tiers_age_s": 82,
+   "spend": {
+    "weapon": 0,
+    "vitality": 1600,
+    "spirit": 28800
+   },
+   "next_step": {
+    "weapon": {
+     "spent": 0,
+     "bonus_now": 0,
+     "threshold": 800,
+     "need": 800,
+     "bonus_next": 9,
+     "unit": "% weapon damage"
+    },
+    "vitality": {
+     "spent": 1600,
+     "bonus_now": 12,
+     "threshold": 2400,
+     "need": 800,
+     "bonus_next": 15,
+     "unit": "% base health"
+    },
+    "spirit": {
+     "spent": 28800,
+     "bonus_now": 100,
+     "threshold": null,
+     "need": null,
+     "bonus_next": null,
+     "unit": " spirit power"
+    }
+   }
+  },
+  {
+   "hero": "Drifter",
+   "souls": 36000,
+   "kda": [
+    4,
+    4,
+    9
+   ],
+   "rich": null,
+   "items": [
+    "Bullet Resist Shredder",
+    "Burst Fire",
+    "Mercurial Magnum",
+    "Point Blank",
+    "Slowing Hex",
+    "Stalker",
+    "Surge of Power",
+    "Tankbuster",
+    "Toxic Bullets",
+    "Trophy Collector",
+    "Vampiric Burst"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0,
+   "new_items": [
+    "Mercurial Magnum",
+    "Toxic Bullets"
+   ],
+   "new_since_s": 1868,
+   "tiers": [
+    2,
+    3,
+    3,
+    3
+   ],
+   "tiers_age_s": 82,
+   "spend": {
+    "weapon": 11200,
+    "vitality": 8000,
+    "spirit": 16000
+   },
+   "next_step": {
+    "weapon": {
+     "spent": 11200,
+     "bonus_now": 74,
+     "threshold": 16000,
+     "need": 4800,
+     "bonus_next": 86,
+     "unit": "% weapon damage"
+    },
+    "vitality": {
+     "spent": 8000,
+     "bonus_now": 46,
+     "threshold": 11200,
+     "need": 3200,
+     "bonus_next": 50,
+     "unit": "% base health"
+    },
+    "spirit": {
+     "spent": 16000,
+     "bonus_now": 66,
+     "threshold": 22400,
+     "need": 6400,
+     "bonus_next": 75,
+     "unit": " spirit power"
+    }
+   }
+  },
+  {
+   "hero": "Lash",
+   "souls": 33000,
+   "kda": [
+    3,
+    6,
+    13
+   ],
+   "rich": null,
+   "items": [
+    "Boundless Spirit",
+    "Enchanter's Emblem",
+    "Extra Charge",
+    "Headhunter",
+    "Mystic Expansion",
+    "Mystic Shot",
+    "Quicksilver Reload",
+    "Stamina Mastery",
+    "Superior Cooldown",
+    "Tankbuster",
+    "Warp Stone"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0,
+   "new_items": [],
+   "new_since_s": 1868,
+   "tiers": [
+    3,
+    1,
+    3,
+    3
+   ],
+   "tiers_age_s": 82,
+   "spend": {
+    "weapon": 4800,
+    "vitality": 8000,
+    "spirit": 16000
+   },
+   "next_step": {
+    "weapon": {
+     "spent": 4800,
+     "bonus_now": 46,
+     "threshold": 6400,
+     "need": 1600,
+     "bonus_next": 54,
+     "unit": "% weapon damage"
+    },
+    "vitality": {
+     "spent": 8000,
+     "bonus_now": 46,
+     "threshold": 11200,
+     "need": 3200,
+     "bonus_next": 50,
+     "unit": "% base health"
+    },
+    "spirit": {
+     "spent": 16000,
+     "bonus_now": 66,
+     "threshold": 22400,
+     "need": 6400,
+     "bonus_next": 75,
+     "unit": " spirit power"
+    }
+   }
+  },
+  {
+   "hero": "Billy",
+   "souls": 32000,
+   "kda": [
+    4,
+    6,
+    7
+   ],
+   "rich": null,
+   "items": [
+    "Crushing Fists",
+    "Dispel Magic",
+    "Enduring Speed",
+    "Extra Regen",
+    "Lifestrike",
+    "Point Blank",
+    "Spirit Resilience",
+    "Spirit Shielding",
+    "Weighted Shots"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0,
+   "new_items": [],
+   "new_since_s": 1868,
+   "tiers": [
+    3,
+    3,
+    2,
+    2
+   ],
+   "tiers_age_s": 82,
+   "spend": {
+    "weapon": 12800,
+    "vitality": 13600,
+    "spirit": 0
+   },
+   "next_step": {
+    "weapon": {
+     "spent": 12800,
+     "bonus_now": 74,
+     "threshold": 16000,
+     "need": 3200,
+     "bonus_next": 86,
+     "unit": "% weapon damage"
+    },
+    "vitality": {
+     "spent": 13600,
+     "bonus_now": 50,
+     "threshold": 16000,
+     "need": 2400,
+     "bonus_next": 54,
+     "unit": "% base health"
+    },
+    "spirit": {
+     "spent": 0,
+     "bonus_now": 0,
+     "threshold": 800,
+     "need": 800,
+     "bonus_next": 7,
+     "unit": " spirit power"
+    }
+   }
+  },
+  {
+   "hero": "Silver",
+   "souls": 30000,
+   "kda": [
+    9,
+    3,
+    6
+   ],
+   "rich": null,
+   "items": [
+    "Battle Vest",
+    "Berserker",
+    "Enduring Speed",
+    "Fortitude",
+    "Greater Expansion",
+    "Hunter's Aura",
+    "Melee Lifesteal",
+    "Point Blank",
+    "Rebuttal",
+    "Restorative Shot",
+    "Stamina Mastery",
+    "Weighted Shots"
+   ],
+   "items_age_s": 82,
+   "items_unsure": [],
+   "hidden_cells": 0,
+   "new_items": [
+    "Fortitude",
+    "Greater Expansion"
+   ],
+   "new_since_s": 1868,
+   "tiers": [
+    3,
+    2,
+    2,
+    3
+   ],
+   "tiers_age_s": 82,
+   "spend": {
+    "weapon": 13600,
+    "vitality": 11200,
+    "spirit": 3200
+   },
+   "next_step": {
+    "weapon": {
+     "spent": 13600,
+     "bonus_now": 74,
+     "threshold": 16000,
+     "need": 2400,
+     "bonus_next": 86,
+     "unit": "% weapon damage"
+    },
+    "vitality": {
+     "spent": 11200,
+     "bonus_now": 50,
+     "threshold": 16000,
+     "need": 4800,
+     "bonus_next": 54,
+     "unit": "% base health"
+    },
+    "spirit": {
+     "spent": 3200,
+     "bonus_now": 19,
+     "threshold": 4800,
+     "need": 1600,
+     "bonus_next": 38,
+     "unit": " spirit power"
+    }
+   }
+  }
+ ],
+ "score": {
+  "board_clock_s": 1983,
+  "kills": [
+   24,
+   27
+  ],
+  "souls": [
+   189000,
+   210000
+  ],
+  "gap": -21000,
+  "gap_pct": -10.0,
+  "gap_range": [
+   -22000,
+   -20000
+  ],
+  "lean": "behind",
+  "lean_settled": true,
+  "gap_disputed": null,
+  "gap_was": -25000,
+  "gap_was_s": 1918,
+  "gap_change": 4000,
+  "enemy_avg_souls": 35333,
+  "lobby_median_souls": 31500.0,
+  "enemy_walkers_destroyed": 3
+ },
+ "deaths": {
+  "count": 5,
+  "first_seen": [
+   {
+    "no": 1,
+    "s": 1055
+   },
+   {
+    "no": 3,
+    "s": 1392
+   },
+   {
+    "no": 4,
+    "s": 1660
+   },
+   {
+    "no": 5,
+    "s": 1813
+   }
+  ],
+  "panels": [
+   {
+    "no": 4,
+    "read_at_s": 1663,
+    "total": 4175,
+    "hidden": 1427,
+    "killer": "Billy",
+    "rows": [
+     {
+      "attacker": "Seven",
+      "source": "Lightning Ball",
+      "type": "spirit",
+      "amount": 945,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Billy",
+      "source": "Melee",
+      "type": "melee",
+      "amount": 601,
+      "killing_blow": true
+     },
+     {
+      "attacker": "Seven",
+      "source": "Power Surge",
+      "type": "spirit",
+      "amount": 437,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Rem",
+      "source": "Pillow Toss",
+      "type": "spirit",
+      "amount": 284,
+      "killing_blow": false
+     },
+     {
+      "attacker": null,
+      "source": "Trooper (not a hero)",
+      "type": "non-hero damage",
+      "amount": 252,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Lash",
+      "source": "Gun Damage",
+      "type": "bullet",
+      "amount": 229,
+      "killing_blow": false
+     }
+    ]
+   },
+   {
+    "no": 5,
+    "read_at_s": 1847,
+    "total": 3140,
+    "hidden": 257,
+    "killer": "Seven",
+    "rows": [
+     {
+      "attacker": "Seven",
+      "source": "Storm Cloud",
+      "type": "spirit",
+      "amount": 1850,
+      "killing_blow": true
+     },
+     {
+      "attacker": "Billy",
+      "source": "Bashdown",
+      "type": "unknown (melee+spirit on the card)",
+      "amount": 391,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Billy",
+      "source": "Melee",
+      "type": "melee",
+      "amount": 311,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Billy",
+      "source": "Crushing Fists",
+      "type": "melee",
+      "amount": 121,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Drifter",
+      "source": "Gun Damage",
+      "type": "bullet",
+      "amount": 105,
+      "killing_blow": false
+     },
+     {
+      "attacker": "Billy",
+      "source": "Chain Gang",
+      "type": "spirit",
+      "amount": 105,
+      "killing_blow": false
+     }
+    ]
+   }
+  ],
+  "without_panel": [
+   1,
+   2,
+   3
+  ],
+  "dead_now_read": null
+ },
+ "damage_taken": {
+  "panels": 2,
+  "deaths": 5,
+  "total": 7315,
+  "by_type": {
+   "spirit": 3621,
+   "melee": 1033,
+   "non-hero": 252,
+   "bullet": 334,
+   "untyped": 391
+  },
+  "by_enemy": {
+   "Seven": {
+    "spirit": 3232
+   },
+   "Billy": {
+    "melee": 1033,
+    "untyped": 391,
+    "spirit": 105
+   },
+   "Rem": {
+    "spirit": 284
+   },
+   "Lash": {
+    "bullet": 229
+   },
+   "Drifter": {
+    "bullet": 105
+   }
+  },
+  "hidden": 1684,
+  "killing_blows": {
+   "Billy": 1,
+   "Seven": 1
+  },
+  "kb_not_read": 0,
+  "mix": {
+   "bullet": 7,
+   "spirit": 73,
+   "melee": 21
+  }
+ },
+ "coverage": {
+  "mine": {
+   "anti_heal": [
+    "Consecrating Grenade (kit)"
+   ],
+   "lockdown": [
+    "Gutshot (kit)",
+    "Hex-Lined Snap Trap (kit)"
+   ],
+   "sustain": [
+    "Restorative Shot"
+   ],
+   "area_damage": [
+    "Consecrating Grenade (kit)",
+    "Hex-Lined Snap Trap (kit)"
+   ]
+  },
+  "allies": {
+   "anti_heal": [
+    {
+     "hero": "Dynamo",
+     "source": "Spirit Burn"
+    },
+    {
+     "hero": "Mina",
+     "source": "Spirit Burn"
+    },
+    {
+     "hero": "Shiv",
+     "source": "Healbane"
+    }
+   ],
+   "resist_shred": [
+    {
+     "hero": "Mina",
+     "source": "Spirit Rend"
+    },
+    {
+     "hero": "Shiv",
+     "source": "Escalating Exposure"
+    },
+    {
+     "hero": "Bebop",
+     "source": "Spirit Snatch"
+    }
+   ],
+   "sustain": [
+    {
+     "hero": "Dynamo",
+     "source": "Headhunter"
+    },
+    {
+     "hero": "Dynamo",
+     "source": "Healing Tempo"
+    },
+    {
+     "hero": "Dynamo",
+     "source": "Mystic Reverb"
+    },
+    {
+     "hero": "Mina",
+     "source": "Spirit Rend"
+    },
+    {
+     "hero": "Shiv",
+     "source": "Healbane"
+    },
+    {
+     "hero": "Shiv",
+     "source": "Infuser"
+    },
+    {
+     "hero": "Shiv",
+     "source": "Restorative Shot"
+    }
+   ]
+  },
+  "enemies": {
+   "anti_heal": [
+    {
+     "hero": "Seven",
+     "source": "Healbane"
+    },
+    {
+     "hero": "Seven",
+     "source": "Spirit Burn"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Stalker's Mark (kit)"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Toxic Bullets"
+    }
+   ],
+   "resist_shred": [
+    {
+     "hero": "Seven",
+     "source": "Power Surge (kit)"
+    },
+    {
+     "hero": "Seven",
+     "source": "Escalating Exposure"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Stalker's Mark (kit)"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Bullet Resist Shredder"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Stalker"
+    },
+    {
+     "hero": "Billy",
+     "source": "Crushing Fists"
+    },
+    {
+     "hero": "Silver",
+     "source": "Hunter's Aura"
+    }
+   ],
+   "lockdown": [
+    {
+     "hero": "Seven",
+     "source": "Static Charge (kit)"
+    },
+    {
+     "hero": "Rem",
+     "source": "Naptime (kit)"
+    },
+    {
+     "hero": "Rem",
+     "source": "Knockdown"
+    },
+    {
+     "hero": "Rem",
+     "source": "Silence Wave"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Rend (kit)"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Slowing Hex"
+    },
+    {
+     "hero": "Lash",
+     "source": "Death Slam (kit)"
+    },
+    {
+     "hero": "Billy",
+     "source": "Chain Gang (kit)"
+    },
+    {
+     "hero": "Billy",
+     "source": "Crushing Fists"
+    },
+    {
+     "hero": "Silver",
+     "source": "Entangling Bola (kit)"
+    }
+   ],
+   "cleanse": [
+    {
+     "hero": "Rem",
+     "source": "Naptime (kit)"
+    },
+    {
+     "hero": "Billy",
+     "source": "Chain Gang (kit)"
+    },
+    {
+     "hero": "Billy",
+     "source": "Dispel Magic"
+    },
+    {
+     "hero": "Billy",
+     "source": "Weighted Shots"
+    },
+    {
+     "hero": "Silver",
+     "source": "Weighted Shots"
+    }
+   ],
+   "sustain": [
+    {
+     "hero": "Seven",
+     "source": "Healbane"
+    },
+    {
+     "hero": "Seven",
+     "source": "Spirit Lifesteal"
+    },
+    {
+     "hero": "Rem",
+     "source": "Tag Along (kit)"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Bloodscent (kit)"
+    },
+    {
+     "hero": "Drifter",
+     "source": "Vampiric Burst"
+    },
+    {
+     "hero": "Lash",
+     "source": "Flog (kit)"
+    },
+    {
+     "hero": "Lash",
+     "source": "Headhunter"
+    },
+    {
+     "hero": "Billy",
+     "source": "Dispel Magic"
+    },
+    {
+     "hero": "Billy",
+     "source": "Extra Regen"
+    },
+    {
+     "hero": "Billy",
+     "source": "Lifestrike"
+    },
+    {
+     "hero": "Silver",
+     "source": "Lycan Curse (kit)"
+    },
+    {
+     "hero": "Silver",
+     "source": "Fortitude"
+    },
+    {
+     "hero": "Silver",
+     "source": "Melee Lifesteal"
+    },
+    {
+     "hero": "Silver",
+     "source": "Rebuttal"
+    },
+    {
+     "hero": "Silver",
+     "source": "Restorative Shot"
+    }
+   ],
+   "area_damage": [
+    {
+     "hero": "Seven",
+     "source": "Storm Cloud (kit)"
+    },
+    {
+     "hero": "Rem",
+     "source": "Pillow Toss (kit)"
+    },
+    {
+     "hero": "Rem",
+     "source": "Naptime (kit)"
+    },
+    {
+     "hero": "Lash",
+     "source": "Ground Strike (kit)"
+    }
+   ]
+  },
+  "enemy_spend": {
+   "weapon": 47200,
+   "vitality": 48800,
+   "spirit": 90400
+  }
+ },
+ "stakes": {
+  "respawn_s": 77,
+  "richer_pct": -15.1,
+  "richer_extra_s": 0
+ },
+ "unknown": [
+  "3 of your 5 deaths have no death panel read (no. 1, 2, 3): killer and damage not known",
+  "1,684 of the 7,315 damage in the panels read was behind 'Show More' (not read)",
+  "391 damage in the panels read has no type (the source's card has two types or it was not matched)",
+  "enemy ultimates: whether each is up or on cooldown is not on the screens read",
+  "Mid Boss: alive, respawning or being taken is not read",
+  "Walkers: which of ours are standing is not read (enemy Walkers destroyed = your open flex slots)",
+  "where the next fight is, and whether your team groups or splits: not read",
+  "your role on this team (front or back line, diving or being dived): not read"
+ ]
+}

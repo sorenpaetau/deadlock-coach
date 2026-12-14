@@ -1,0 +1,150 @@
+"""The request builder on saved Snapshots: every section renders, --without drops exactly its block, an
+off-by-default section appears with --with, the request is deterministic. Needs only tracked files
+(eval/fixtures/snapshots/, ontology/, playbook/, stats/matchups.json): no game data, no screenshots.
+
+    python -X utf8 -m unittest eval.test_sections
+"""
+import glob
+import json
+import os
+import unittest
+
+from coach import request as RQ
+from coach import sections as S
+from coach import snapshot as SNAP
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FIXTURES = sorted(glob.glob(os.path.join(HERE, "fixtures", "snapshots", "*.json")))
+
+
+def read(path):
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def load(name):
+    return read(os.path.join(HERE, "fixtures", "snapshots", name))
+
+
+def blocks(req):
+    """{section name: its wrapped text} from a built request."""
+    text = "\n\n".join([req["system"], req["match"], req["turn"]])
+    out = {}
+    for n in req["sections"]:
+        start = text.index(f"<{n} kind=")
+        out[n] = text[start:text.index(f"</{n}>", start) + len(n) + 3]
+    return out
+
+
+class Fixtures(unittest.TestCase):
+    def test_fixtures_present(self):
+        self.assertGreaterEqual(len(FIXTURES), 2)
+
+    def test_round_trip(self):
+        for p in FIXTURES:
+            s = read(p)
+            self.assertEqual(json.loads(json.dumps(s)), s)
+            for key in ("version", "at", "me", "plan", "allies", "enemies", "score", "deaths", "damage_taken",
+                        "coverage", "stakes", "unknown"):
+                self.assertIn(key, s, f"{os.path.basename(p)}: {key}")
+
+    def test_no_build_title_or_player_names(self):
+        for p in FIXTURES:
+            s = read(p)
+            self.assertNotIn("title", s["plan"])
+            text = json.dumps(s).lower()
+            for word in ("account", "steam", "match_id"):
+                self.assertNotIn(word, text)
+
+
+class Sections(unittest.TestCase):
+    def test_every_section_renders(self):
+        for p in FIXTURES:
+            ctx = S.Ctx(read(p))
+            for name, sec in S.SECTIONS.items():
+                with self.subTest(fixture=os.path.basename(p), section=name):
+                    out = sec["fn"](ctx)
+                    self.assertTrue(out is None or (isinstance(out, str) and out.strip()))
+
+    def test_default_sections_all_present_on_a_full_moment(self):
+        req = RQ.build("live_buy", S.Ctx(load("venator_shop_alive.json")))
+        want = [n for n in S.MODES["live_buy"]["sections"] if S.SECTIONS[n]["default"]]
+        self.assertEqual(req["sections"], want)
+
+    def test_without_removes_exactly_its_block(self):
+        ctx = S.Ctx(load("venator_shop_alive.json"))
+        full = RQ.build("live_buy", ctx)
+        fb = blocks(full)
+        for name in full["sections"]:
+            with self.subTest(section=name):
+                req = RQ.build("live_buy", ctx, without=[name])
+                self.assertEqual(req["sections"], [n for n in full["sections"] if n != name])
+                b = blocks(req)
+                self.assertNotIn(f"<{name} kind=", req["system"] + req["match"] + req["turn"])
+                self.assertEqual(b, {n: t for n, t in fb.items() if n != name})
+
+    def test_off_by_default_appears_with_with(self):
+        ctx = S.Ctx(load("venator_shop_alive.json"))
+        base = RQ.build("live_buy", ctx)
+        off = [n for n in S.MODES["live_buy"]["sections"] if not S.SECTIONS[n]["default"]]
+        self.assertIn("measured.matchups", off)
+        self.assertIn("method.book", off)
+        for name in off:
+            with self.subTest(section=name):
+                self.assertNotIn(name, base["sections"])
+                req = RQ.build("live_buy", ctx, with_=[name])
+                self.assertIn(name, req["sections"])
+                self.assertIn(f"<{name} kind=\"{S.SECTIONS[name]['kind']}\">", req["system"] + req["match"])
+                self.assertIn(f"- {name} (", req["system"])          # the "what each block is" line
+
+    def test_matchups_names_each_enemy(self):
+        s = load("venator_shop_alive.json")
+        text = S.SECTIONS["measured.matchups"]["fn"](S.Ctx(s))
+        for e in s["enemies"]:
+            self.assertIn(f"vs {e['hero']}:", text)
+
+    def test_deterministic(self):
+        for p in FIXTURES:
+            s = read(p)
+            a = RQ.text(RQ.build("live_buy", S.Ctx(s)))
+            b = RQ.text(RQ.build("live_buy", S.Ctx(json.loads(json.dumps(s)))))
+            self.assertEqual(a, b)
+
+    def test_cache_order(self):
+        req = RQ.build("live_buy", S.Ctx(load("venator_shop_alive.json")))
+        tiers = [S.SECTIONS[n]["cache"] for n in req["sections"]]
+        self.assertEqual(tiers, sorted(tiers, key=S.TIERS.index))
+        body = RQ.body(req, "claude-sonnet-5-5")
+        self.assertIn("cache_control", body["system"][0])
+        self.assertIn("cache_control", body["messages"][0]["content"][0])
+
+    def test_unknown_section_name(self):
+        with self.assertRaises(KeyError):
+            S.mode_sections("live_buy", with_=["no.such.section"])
+
+    def test_candidates_capped_and_unranked(self):
+        for p in FIXTURES:
+            text = S.SECTIONS["items.candidates"]["fn"](S.Ctx(read(p))) or ""
+            rows = [ln for ln in text.splitlines() if ln.startswith("- ")]
+            self.assertLessEqual(len(rows), S.MAX_CANDIDATES)
+
+    def test_brief_body_only(self):
+        self.assertNotIn("Status:", RQ.brief("live_buy"))
+
+
+class Rules(unittest.TestCase):
+    def test_respawn_table(self):
+        # ontology/mechanics/macro.md, Respawn time: 8 s to 5:00, 38 s at 20:00, 70 s at 30:00, 85 s at 40:00
+        self.assertEqual([SNAP.respawn_s(t) for t in (0, 300, 1200, 1800, 2400)], [8, 8, 38, 70, 85])
+        self.assertEqual(SNAP.respawn_s(750), 23)                 # halfway between 5:00 and 20:00
+        self.assertIsNone(SNAP.respawn_s(None))
+
+    def test_richer_extra(self):
+        self.assertEqual(SNAP.richer_extra_s(500, 50), 0)         # before 10:00: none
+        self.assertEqual(SNAP.richer_extra_s(1500, 20), 22)       # 25:00, 20% richer: all of it
+        self.assertEqual(SNAP.richer_extra_s(2000, -10), 0)       # poorer: none
+        self.assertEqual(SNAP.richer_extra_s(600, 20), 6)         # 10:00: the smallest
+
+
+if __name__ == "__main__":
+    unittest.main()
