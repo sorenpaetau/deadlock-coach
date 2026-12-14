@@ -146,5 +146,37 @@ class Rules(unittest.TestCase):
         self.assertEqual(SNAP.richer_extra_s(600, 20), 6)         # 10:00: the smallest
 
 
+class CoverageClasses(unittest.TestCase):
+    """What a player means by each class (step 5): lockdown stops an enemy acting or moving; cleanse or protection
+    removes or blocks it on yourself or allies; sustain is healing or lifesteal in a fight."""
+
+    def kit(self, hero, ability):
+        return dict(SNAP.kit_jobs(hero))[ability]
+
+    def test_own_unstoppable_while_casting_is_not_protection(self):
+        self.assertNotIn("cleanse", self.kit("Rem", "Naptime"))
+        self.assertNotIn("cleanse", self.kit("Billy", "Chain Gang"))
+        self.assertIn("cleanse", self.kit("Kelvin", "Frozen Shelter"))       # removes debuffs on allies
+        for it in ("Dispel Magic", "Unstoppable", "Divine Barrier", "Indomitable"):
+            self.assertIn("cleanse", SNAP.item_jobs(it), it)
+        for it in ("Debuff Reducer", "Spellbreaker", "Weighted Shots"):    # shorter debuffs only
+            self.assertNotIn("cleanse", SNAP.item_jobs(it), it)
+
+    def test_one_off_heals_are_not_sustain(self):
+        self.assertNotIn("sustain", SNAP.item_jobs("Healbane"))           # heal on a kill
+        self.assertNotIn("sustain", SNAP.item_jobs("Dispel Magic"))       # heal on a purge
+        self.assertIn("sustain", SNAP.item_jobs("Bullet Lifesteal"))
+        self.assertIn("anti_heal", SNAP.item_jobs("Healbane"))
+
+    def test_soft_cc_is_not_lockdown(self):
+        self.assertNotIn("lockdown", SNAP.item_jobs("Slowing Hex"))
+        self.assertIn("lockdown", SNAP.item_jobs("Knockdown"))
+        self.assertIn("lockdown", self.kit("Rem", "Naptime"))             # the sleep
+
+    def test_line_is_short(self):
+        cov = {"sustain": [{"hero": "x", "source": f"I{n}"} for n in range(7)] + [{"hero": "y", "source": "I0"}]}
+        self.assertIn("I0 x2, I1, I2, I3, +3 more", S.coverage_line(cov))
+
+
 if __name__ == "__main__":
     unittest.main()

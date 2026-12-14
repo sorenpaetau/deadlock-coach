@@ -40,9 +40,12 @@ Snapshot = {
 }
 
 Reader conventions (the text says them once): lean = the team soul gap against GAP_PCT of the enemy's souls;
-rich = FED_PCT above / below the lobby median. Coverage jobs (JOBS) are classed from ontology/structured rows,
-never from text.
+rich = FED_PCT above / below the lobby median. Coverage jobs (JOBS) are classed from ontology/structured rows
+(verb, effect, target, kind; for a heal, the row's short condition says whether it is a one-off), never from
+shop text.
 """
+import re
+
 from game import economy as ECON
 from live import buy_memory as BMM
 from live import state_read as SR
@@ -67,13 +70,20 @@ RICHER_FROM, RICHER_FULL, RICHER_MIN, RICHER_MAX, RICHER_PCT = 600, 1500, 6, 22,
 JOBS = ("anti_heal", "resist_shred", "lockdown", "cleanse", "sustain", "area_damage")
 JOB_SAYS = {"anti_heal": "anti-heal (healing reduction on enemies)",
             "resist_shred": "resist shred on enemies",
-            "lockdown": "lockdown (crowd control on enemies, displacement left out)",
-            "cleanse": "cleanse or lockdown protection (removes, blocks or shortens crowd control on self or allies)",
-            "sustain": "lifesteal or healing on self or allies",
+            "lockdown": "lockdown (stops an enemy acting or moving: stun, sleep, root, silence, disarm and the like; "
+                        "displacement, movement silence and stamina locks left out)",
+            "cleanse": "cleanse or lockdown protection (removes or blocks crowd control on self or allies; shorter "
+                       "debuffs and an ability's own unstoppable while it runs left out)",
+            "sustain": "lifesteal, healing or regen on self or allies in a fight (one-off heals on a kill, a parry, "
+                       "a purge or out of combat left out)",
             "area_damage": "area damage (an ability with a radius that damages enemies)"}
 JOB_NAME = {"anti_heal": "anti-heal", "resist_shred": "resist shred", "lockdown": "lockdown",
             "cleanse": "cleanse or CC protection", "sustain": "healing or lifesteal", "area_damage": "area damage"}
 DISPLACEMENT = {"knockback", "knockup", "pull", "swap", "lift"}
+# Crowd control that limits movement abilities or stamina but leaves the enemy free to act and walk: not lockdown.
+SOFT_CC = {"movement silence", "stamina lock", "stamina regen lock"}
+# A heal on one of these triggers is a bonus, not sustain in a fight (Healbane's heal on a kill, Dispel's on a purge).
+ONE_OFF = re.compile(r"\b(kill|dies|death|parr\w*|purged|without taking damage|on transform|on completion)\b", re.I)
 SUSTAIN = {"healing", "health regen", "lifesteal", "spirit lifesteal", "bullet lifesteal", "melee lifesteal"}
 DAMAGE = {"spirit damage", "bullet damage", "melee damage", "periodic damage", "damage over time", "bleed"}
 SUSTAIN_PROPS = ("spirit_lifesteal_pct", "bullet_lifesteal_pct", "health_regen_per_s")
@@ -102,15 +112,14 @@ def jobs_of(card, ability=False):
                 out.add("anti_heal")
             elif eff and eff.endswith("resist shred"):
                 out.add("resist_shred")
-            elif r.get("kind") == "crowd_control" and eff not in DISPLACEMENT:
+            elif r.get("kind") == "crowd_control" and eff not in DISPLACEMENT and eff not in SOFT_CC:
                 out.add("lockdown")
         elif verb == "applies" and tgt in ("self", "ally"):
-            if eff in SUSTAIN:
+            if eff in SUSTAIN and not ONE_OFF.search(r.get("condition") or ""):
                 out.add("sustain")
-            if eff == "unstoppable":
+            if eff == "unstoppable" and (tgt == "ally" or not ability):     # Naptime's, Chain Gang's: only while it runs
                 out.add("cleanse")
-        elif verb in ("removes", "blocks", "reduces") and tgt in ("self", "ally", None) and "crowd_control" in covers \
-                and (verb != "reduces" or r.get("effect") is None):
+        elif verb in ("removes", "blocks") and tgt in ("self", "ally", None) and "crowd_control" in covers:
             out.add("cleanse")
     if any((card.get("props") or {}).get(k) for k in SUSTAIN_PROPS):
         out.add("sustain")

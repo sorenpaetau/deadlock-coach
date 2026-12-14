@@ -174,21 +174,25 @@ def matchups(ctx):
 
 
 # ---------------------------------------------------------------- turn: this moment
-def coverage_line(cov, who=True):
+COVER_MAX = 4      # names shown per class; the rest as "+N more"
+
+
+def coverage_line(cov):
+    """One short line per side: each class with its source names (kit abilities marked, a name held twice as x2),
+    at most COVER_MAX, then "+N more". Who holds what is in the hero lines and the cards."""
     from coach import snapshot as SNAP
     parts = []
     for j in SNAP.JOBS:
-        srcs = cov.get(j)
-        if not srcs:
+        names = {}
+        for s in cov.get(j) or []:
+            n = s["source"] if isinstance(s, dict) else s
+            names[n] = names.get(n, 0) + 1
+        if not names:
             parts.append(f"{SNAP.JOB_NAME[j]}: none")
             continue
-        if who:
-            by = {}
-            for s in srcs:
-                by.setdefault(s["hero"], []).append(s["source"])
-            parts.append(f"{SNAP.JOB_NAME[j]}: " + "; ".join(f"{h} {', '.join(v)}" for h, v in by.items()))
-        else:
-            parts.append(f"{SNAP.JOB_NAME[j]}: {', '.join(srcs)}")
+        shown = [n + (f" x{c}" if c > 1 else "") for n, c in names.items()]
+        more = len(shown) - COVER_MAX
+        parts.append(f"{SNAP.JOB_NAME[j]}: " + ", ".join(shown[:COVER_MAX]) + (f", +{more} more" if more > 0 else ""))
     return " | ".join(parts)
 
 
@@ -263,7 +267,7 @@ def situation(ctx):
         L.append(f"Rich: {names(fed)}; poor: {names(poor)} (more than {SNAP.FED_PCT:g}% off the lobby median "
                  f"{k(None if med is None else round(med))}).")
     cov = s["coverage"]
-    mine = {j: [{"hero": "you", "source": x} for x in v] for j, v in cov["mine"].items()}
+    mine = {j: list(v) for j, v in cov["mine"].items()}           # yours first, then teammates'
     for j, v in cov["allies"].items():
         mine.setdefault(j, []).extend(v)
     L.append("Your side brings (your kit and items, teammates' items): " + coverage_line(mine) + ".")
